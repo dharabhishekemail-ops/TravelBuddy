@@ -12,12 +12,14 @@ Founder: Abhishek Dhar.  Repository created 6 December 2026.  No application cod
 |---|---|
 | `docs/requirements/` | The source documents: Product Description v1.0 and Product Requirements v1.0, v1.1, v1.2 (all dated 4 December 2026). v1.2 is current: 92 requirements, 8 journeys, 69 use cases, 24 worked exercises |
 | `docs/FEASIBILITY_STUDY.md` | Feasibility, market, unit economics and opinion study (6 December 2026). Read this before planning implementation |
+| `docs/ZERO_COST_PLAN.md` | The solo, near-zero fixed-cost delivery plan: unavoidable costs, division of labour between Claude and Abhishek, the free stack, phases and guardrails |
+| `CLAUDE.md` | Working rules for the Claude sessions that do the work in this repository |
 
 ## Status
 
-Pre-build.  The feasibility study recommends a four-week demand test (interviews, a pre-order page, a
-concierge pilot and two agency conversations) before the first line of app code, and a cut-down "Japan Pass"
-MVP scope if the test passes.  Implementation planning starts after that decision.
+Pre-build.  Solo founder, all work done by Claude cloud sessions in this repository, fixed cost held near zero
+(Google Play fee only; Apple fee deferred until Android revenue covers it).  Next step is the four-week,
+zero-cost demand test in `docs/ZERO_COST_PLAN.md` phase 0, then the Android "Japan Pass" MVP if it passes.
 
 ## Working notes
 

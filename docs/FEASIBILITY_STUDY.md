@@ -5,6 +5,10 @@ Prepared 6 December 2026 for Abhishek Dhar from the four TravelBuddy documents d
 sources found on 6 December 2026 and are cited at the end; treat every number as an estimate with the
 caveat beside it.  Nothing here is a forecast of profit.
 
+Amended later on 6 December 2026: Abhishek confirmed he is solo and wants fixed cost near zero.  The cash
+figures in sections 4 and 7 now show the zero-cost path from `ZERO_COST_PLAN.md` beside the original ones.
+The market verdict is unchanged.
+
 ## 1. The short answer
 
 **Is it useful?**  Yes.  The problem is real: a traveler in a country whose language and transport they do not
@@ -154,7 +158,8 @@ Grouped by how hard each part is for one developer.
 
 | Scope | Elapsed time, solo with AI assistance | Cash before revenue |
 |---|---|---|
-| Thin Japan pass (section 5) | 6 to 9 months | INR 15 to 30 lakh |
+| Thin Japan pass, zero-cost path (`ZERO_COST_PLAN.md`: no commissioned art, no field trips, no paid review, Android first) | 6 to 9 months | INR 2,100 to 10,600 |
+| Thin Japan pass with commissioned avatar art, two Japan field trips and a paid bilingual reviewer | 6 to 9 months | INR 15 to 30 lakh |
 | All PILOT-tagged requirements incl. avatar animation and merchant portal | 12 to 18 months | INR 30 to 50 lakh |
 | BOTH and SCALE as written | Not a solo product | Team and capital |
 
@@ -277,7 +282,7 @@ companion is while integration is still hard for the giants to care about.
 
 | Outcome | Rough likelihood | What it looks like |
 |---|---|---|
-| Ships, few hundred paying users, costs exceed revenue | 60 to 70 % | INR 15 to 30 lakh spent, under INR 5 lakh a year earned, a strong portfolio piece |
+| Ships, few hundred paying users, costs exceed revenue | 60 to 70 % | Under INR 5 lakh a year earned; on the zero-cost path the loss is your time plus about INR 10,000, otherwise INR 15 to 30 lakh; a strong portfolio piece either way |
 | Finds the niche through agencies | 20 to 30 % | INR 10 to 40 lakh a year revenue, a side business, maybe one hire |
 | Breaks out to multi-destination English market | 5 to 10 % | INR 1 crore or more a year, needs a team and capital, you become a CEO |
 | Acquisition | under 2 % | The only "millionaire" route, and acquirers want booking funnels |
