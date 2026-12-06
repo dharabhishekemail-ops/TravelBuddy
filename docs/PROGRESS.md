@@ -42,10 +42,15 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 
 ## Waiting on Abhishek
 
+Decision of 6-Dec-2026: the setup below is deferred.  Development continues on everything that needs no
+secrets (WP-04, WP-05, WP-06, WP-10, and the offline parts of later WPs); debug APKs keep coming from CI.
+Latest sensible dates: Cloudflare and Google Cloud before WP-03 and WP-11 start (about two weeks);
+Apple before WP-16 (iOS notification and background behaviour must be tested on the iPhone);
+Play Console account early enough for its 14-day closed test before the planned store release.
+
 | Item | Where described | Unblocks |
 |---|---|---|
 | Install the debug APK from the latest CI run on the Android phone and confirm it opens | RELEASE_SETUP.md, "How to get a build onto your phones" | WP-01 done |
-| Bundle identifier decision (default `com.travelbuddy.travelbuddy`) | RELEASE_SETUP.md A | WP-02 |
 | Android secrets (4) from the generated keystore; Play Console app | RELEASE_SETUP.md B | WP-02 Android |
 | App ID, App Store Connect app, API key, Team ID, `travelbuddy-certs` repo, PAT, match passphrase (8 secrets) | RELEASE_SETUP.md C | WP-02 iOS, TestFlight on the iPhone 17 |
 | Cloudflare account and token | RELEASE_SETUP.md D | WP-03 |

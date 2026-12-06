@@ -10,8 +10,8 @@ repository (the CI secret scan would fail the build anyway).
 
 ## A. Decide the bundle identifier (do this first, it is painful to change later)
 
-Default: `com.travelbuddy.travelbuddy` for both stores.  If you prefer another (for example
-`in.abhishekdhar.travelbuddy`), tell me before step B and I will change it in the app.
+**Decided 6 December 2026: `com.travelbuddy.travelbuddy` for both stores.**  Do not change it after the first
+store upload.
 
 ## B. Android (Google Play)
 
