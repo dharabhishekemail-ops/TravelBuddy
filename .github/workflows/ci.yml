@@ -12,12 +12,16 @@ on:
     branches: [main]
     paths:
       - "app/**"
+      - "content/**"
       - "tools/**"
+      - "docs/WORK_PACKAGES.md"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "app/**"
+      - "content/**"
       - "tools/**"
+      - "docs/WORK_PACKAGES.md"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
@@ -43,6 +47,14 @@ jobs:
       - name: Secret scan (fails on key-shaped strings in tracked files)
         working-directory: .
         run: python3 tools/check_secrets.py
+
+      - name: Coverage registry is valid and the app copy matches (GLB-01)
+        working-directory: .
+        run: python3 -I tools/registry/validate_registry.py
+
+      - name: Every v1.2 requirement has a work package
+        working-directory: .
+        run: python3 -I tools/check_traceability.py
 
       - uses: actions/setup-java@v4
         with:

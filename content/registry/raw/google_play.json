@@ -1,0 +1,733 @@
+{
+"source": "https://support.google.com/googleplay/android-developer/answer/9306917",
+"retrieved": "2026-12-06",
+"registration": {
+"Albania": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Algeria": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"American Samoa": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Antigua and Barbuda": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Argentina": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Armenia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Australia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "AUD"
+},
+"Austria": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Azerbaijan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Bahamas": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Bahrain": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Bangladesh": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Belarus": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Belgium": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Belize": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Benin": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Bhutan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Bolivia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Botswana": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Brazil": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "BRL"
+},
+"Brunei": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Bulgaria": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Burundi": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Cambodia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Canada": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "CAD"
+},
+"Central African Republic": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"China": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Congo (DRC)": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Cote d'Ivoire": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Croatia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Cyprus": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Czechia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "CZK"
+},
+"Denmark": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "DKK"
+},
+"Dominica": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Dominican Republic": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Ecuador": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Equatorial Guinea": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Eritrea": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Estonia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Eswatini": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Fiji": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Finland": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"France": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"French Guiana": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Gambia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Germany": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Ghana": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Greece": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Grenada": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Guadeloupe": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Guam": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Guatemala": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Guinea": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Guinea-Bissau": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Guyana": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Haiti": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Honduras": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Hong Kong": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "HKD"
+},
+"Hungary": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "HUF"
+},
+"Iceland": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"India": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "INR"
+},
+"Ireland": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Israel": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "ILS"
+},
+"Italy": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Jamaica": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Japan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "JPY"
+},
+"Jordan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Kazakhstan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Kenya": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Kiribati": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Kuwait": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Laos": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Lesotho": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Liberia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Libya": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Lithuania": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Luxembourg": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Malawi": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Maldives": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Mali": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Marshall Islands": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Martinique": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Mauritania": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Mauritius": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Mayotte Island": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Mexico": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "MXN"
+},
+"Micronesia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Moldova": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Mongolia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Mozambique": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Myanmar": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Namibia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Netherlands": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"New Zealand": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "NZD"
+},
+"Nicaragua": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Niger": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Nigeria": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Northern Mariana Islands": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"North Macedonia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Norway": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "NOK"
+},
+"Oman": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Palau": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Palestine": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Panama": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Paraguay": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Peru": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "PEN"
+},
+"Poland": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "PLN"
+},
+"Portugal": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Puerto Rico": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Qatar": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Reunion Island": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Russia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Serbia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Sierra Leone": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Singapore": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "SGD"
+},
+"Slovakia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Slovenia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Somalia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"South Africa": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "ZAR"
+},
+"South Korea": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "KRW"
+},
+"Spain": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "EUR"
+},
+"Sri Lanka": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"St. Kitts & Nevis": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"St. Lucia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"St. Vincent & Grenadines": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Suriname": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Sweden": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "SEK"
+},
+"Switzerland": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "CHF"
+},
+"Taiwan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Tanzania": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Togo": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Trinidad and Tobago": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Tunisia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Turkmenistan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"U.S. Virgin Islands": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Uganda": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"United Kingdom": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "GBP"
+},
+"United States": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Uruguay": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Uzbekistan": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Vanuatu": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Venezuela": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Yemen": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Zambia": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+},
+"Zimbabwe": {
+"developer_registration": true,
+"merchant_registration": true,
+"currency": "USD"
+}
+},
+"paid_apps_users_source": "https://support.google.com/googleplay/answer/2843119",
+"paid_apps_users": null
+}

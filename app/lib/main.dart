@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'registry/coverage_screen.dart';
+
 /// TravelBuddy application entry point.
 ///
 /// WP-01 shell: the eight proposed screens of Requirements v1.2
@@ -67,6 +69,17 @@ class ShellScreen extends StatelessWidget {
             child: Text(
               TravelBuddyApp.aiDisclosure,
               style: TextStyle(fontStyle: FontStyle.italic),
+            ),
+          ),
+          ListTile(
+            key: const Key('open-coverage'),
+            leading: const Icon(Icons.public),
+            title: const Text('Where TravelBuddy can help'),
+            subtitle: const Text(
+              'Every country and territory, with its coverage status (GLB-01)',
+            ),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const CoverageScreen()),
             ),
           ),
           for (final screen in DeskScreen.values)

@@ -9,7 +9,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-01 | Flutter scaffold and CI | in progress | 6-Dec-2026: CI green on main (run 47660200601): analyze, 3 tests, debug APK artifact 75 MB, iOS no-codesign build on macOS in 4 min. Remaining: Abhishek installs the APK on the Android phone and confirms it opens |
 | WP-02 | Release pipeline | blocked (Abhishek, secrets in RELEASE_SETUP.md B and C) | 6-Dec-2026: workflows parse and are tag-only; fastlane match lanes written; upload keystore generated in the session scratch area and handed over in chat (not in git). First `v0.1.0` tag after the secrets are set; the iOS lane is unverified until then |
 | WP-03 | Backend scaffold | todo | Needs Cloudflare account and token (RELEASE_SETUP.md D) |
-| WP-04 | Coverage registry v1 | todo | |
+| WP-04 | Coverage registry v1 | done (6-Dec-2026) | `content/registry/`: 250 countries and territories (ISO 3166-1, UN M49), 172 languages, 244 emergency records (Wikipedia, sourced-unreviewed), 172 App Store and 145 Play registration markets, IANA zones, currencies; `build_registry.py`, `validate_registry.py` and `check_traceability.py` run in CI; coverage screen and card in the app with layer labels; Worker refresh waits for WP-03 |
 | WP-05 | Localization pipeline | todo | |
 | WP-06 | App shell, navigation, accessibility | todo | |
 | WP-10 | Account and trip | todo | |

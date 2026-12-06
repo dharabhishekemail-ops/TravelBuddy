@@ -1,0 +1,7884 @@
+[
+{
+"cca2": "AW",
+"cca3": "ABW",
+"ccn3": "533",
+"name": "Aruba",
+"official": "Aruba",
+"native": {
+"nld": "Aruba",
+"pap": "Aruba"
+},
+"altSpellings": [
+"AW"
+],
+"currencies": {
+"AWG": "Aruban florin"
+},
+"languages": {
+"nld": "Dutch",
+"pap": "Papiamento"
+},
+"idd": "+297",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Oranjestad"
+]
+},
+{
+"cca2": "AF",
+"cca3": "AFG",
+"ccn3": "004",
+"name": "Afghanistan",
+"official": "Islamic Republic of Afghanistan",
+"native": {
+"prs": "افغانستان",
+"pus": "افغانستان",
+"tuk": "Owganystan"
+},
+"altSpellings": [
+"AF",
+"Afġānistān"
+],
+"currencies": {
+"AFN": "Afghan afghani"
+},
+"languages": {
+"prs": "Dari",
+"pus": "Pashto",
+"tuk": "Turkmen"
+},
+"idd": "+93",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kabul"
+]
+},
+{
+"cca2": "AO",
+"cca3": "AGO",
+"ccn3": "024",
+"name": "Angola",
+"official": "Republic of Angola",
+"native": {
+"por": "Angola"
+},
+"altSpellings": [
+"AO",
+"República de Angola",
+"ʁɛpublika de an'ɡɔla"
+],
+"currencies": {
+"AOA": "Angolan kwanza"
+},
+"languages": {
+"por": "Portuguese"
+},
+"idd": "+244",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Luanda"
+]
+},
+{
+"cca2": "AI",
+"cca3": "AIA",
+"ccn3": "660",
+"name": "Anguilla",
+"official": "Anguilla",
+"native": {
+"eng": "Anguilla"
+},
+"altSpellings": [
+"AI"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1264",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"The Valley"
+]
+},
+{
+"cca2": "AX",
+"cca3": "ALA",
+"ccn3": "248",
+"name": "Åland Islands",
+"official": "Åland Islands",
+"native": {
+"swe": "Åland"
+},
+"altSpellings": [
+"AX",
+"Aaland",
+"Aland",
+"Ahvenanmaa"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"swe": "Swedish"
+},
+"idd": "+35818",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Mariehamn"
+]
+},
+{
+"cca2": "AL",
+"cca3": "ALB",
+"ccn3": "008",
+"name": "Albania",
+"official": "Republic of Albania",
+"native": {
+"sqi": "Shqipëria"
+},
+"altSpellings": [
+"AL",
+"Shqipëri",
+"Shqipëria",
+"Shqipnia"
+],
+"currencies": {
+"ALL": "Albanian lek"
+},
+"languages": {
+"sqi": "Albanian"
+},
+"idd": "+355",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tirana"
+]
+},
+{
+"cca2": "AD",
+"cca3": "AND",
+"ccn3": "020",
+"name": "Andorra",
+"official": "Principality of Andorra",
+"native": {
+"cat": "Andorra"
+},
+"altSpellings": [
+"AD",
+"Principality of Andorra",
+"Principat d'Andorra"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"cat": "Catalan"
+},
+"idd": "+376",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Andorra la Vella"
+]
+},
+{
+"cca2": "AE",
+"cca3": "ARE",
+"ccn3": "784",
+"name": "United Arab Emirates",
+"official": "United Arab Emirates",
+"native": {
+"ara": "الإمارات"
+},
+"altSpellings": [
+"AE",
+"UAE",
+"Emirates"
+],
+"currencies": {
+"AED": "United Arab Emirates dirham"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+971",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Abu Dhabi"
+]
+},
+{
+"cca2": "AR",
+"cca3": "ARG",
+"ccn3": "032",
+"name": "Argentina",
+"official": "Argentine Republic",
+"native": {
+"grn": "Argentina",
+"spa": "Argentina"
+},
+"altSpellings": [
+"AR",
+"Argentine Republic",
+"República Argentina"
+],
+"currencies": {
+"ARS": "Argentine peso"
+},
+"languages": {
+"grn": "Guaraní",
+"spa": "Spanish"
+},
+"idd": "+54",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Buenos Aires"
+]
+},
+{
+"cca2": "AM",
+"cca3": "ARM",
+"ccn3": "051",
+"name": "Armenia",
+"official": "Republic of Armenia",
+"native": {
+"hye": "Հայաստան"
+},
+"altSpellings": [
+"AM",
+"Hayastan",
+"Republic of Armenia",
+"Հայաստանի Հանրապետություն"
+],
+"currencies": {
+"AMD": "Armenian dram"
+},
+"languages": {
+"hye": "Armenian"
+},
+"idd": "+374",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Yerevan"
+]
+},
+{
+"cca2": "AS",
+"cca3": "ASM",
+"ccn3": "016",
+"name": "American Samoa",
+"official": "American Samoa",
+"native": {
+"eng": "American Samoa",
+"smo": "Sāmoa Amelika"
+},
+"altSpellings": [
+"AS",
+"Amerika Sāmoa",
+"Amelika Sāmoa",
+"Sāmoa Amelika"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English",
+"smo": "Samoan"
+},
+"idd": "+1684",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Pago Pago"
+]
+},
+{
+"cca2": "AQ",
+"cca3": "ATA",
+"ccn3": "010",
+"name": "Antarctica",
+"official": "Antarctica",
+"native": {},
+"altSpellings": [
+"AQ"
+],
+"currencies": {},
+"languages": {},
+"idd": "",
+"region": "Antarctic",
+"subregion": "",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": []
+},
+{
+"cca2": "TF",
+"cca3": "ATF",
+"ccn3": "260",
+"name": "French Southern and Antarctic Lands",
+"official": "Territory of the French Southern and Antarctic Lands",
+"native": {
+"fra": "Terres australes et antarctiques françaises"
+},
+"altSpellings": [
+"TF",
+"French Southern Territories"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+262",
+"region": "Antarctic",
+"subregion": "",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Port-aux-Français"
+]
+},
+{
+"cca2": "AG",
+"cca3": "ATG",
+"ccn3": "028",
+"name": "Antigua and Barbuda",
+"official": "Antigua and Barbuda",
+"native": {
+"eng": "Antigua and Barbuda"
+},
+"altSpellings": [
+"AG"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1268",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Saint John's"
+]
+},
+{
+"cca2": "AU",
+"cca3": "AUS",
+"ccn3": "036",
+"name": "Australia",
+"official": "Commonwealth of Australia",
+"native": {
+"eng": "Australia"
+},
+"altSpellings": [
+"AU"
+],
+"currencies": {
+"AUD": "Australian dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+61",
+"region": "Oceania",
+"subregion": "Australia and New Zealand",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Canberra"
+]
+},
+{
+"cca2": "AT",
+"cca3": "AUT",
+"ccn3": "040",
+"name": "Austria",
+"official": "Republic of Austria",
+"native": {
+"bar": "Österreich"
+},
+"altSpellings": [
+"AT",
+"Osterreich",
+"Oesterreich"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"bar": "Austro-Bavarian German"
+},
+"idd": "+43",
+"region": "Europe",
+"subregion": "Central Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Vienna"
+]
+},
+{
+"cca2": "AZ",
+"cca3": "AZE",
+"ccn3": "031",
+"name": "Azerbaijan",
+"official": "Republic of Azerbaijan",
+"native": {
+"aze": "Azərbaycan",
+"rus": "Азербайджан"
+},
+"altSpellings": [
+"AZ",
+"Republic of Azerbaijan",
+"Azərbaycan Respublikası"
+],
+"currencies": {
+"AZN": "Azerbaijani manat"
+},
+"languages": {
+"aze": "Azerbaijani",
+"rus": "Russian"
+},
+"idd": "+994",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Baku"
+]
+},
+{
+"cca2": "BI",
+"cca3": "BDI",
+"ccn3": "108",
+"name": "Burundi",
+"official": "Republic of Burundi",
+"native": {
+"fra": "Burundi",
+"run": "Uburundi"
+},
+"altSpellings": [
+"BI",
+"Republic of Burundi",
+"Republika y'Uburundi",
+"République du Burundi"
+],
+"currencies": {
+"BIF": "Burundian franc"
+},
+"languages": {
+"fra": "French",
+"run": "Kirundi"
+},
+"idd": "+257",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Gitega"
+]
+},
+{
+"cca2": "BE",
+"cca3": "BEL",
+"ccn3": "056",
+"name": "Belgium",
+"official": "Kingdom of Belgium",
+"native": {
+"deu": "Belgien",
+"fra": "Belgique",
+"nld": "België"
+},
+"altSpellings": [
+"BE",
+"België",
+"Belgie",
+"Belgien",
+"Belgique",
+"Kingdom of Belgium",
+"Koninkrijk België",
+"Royaume de Belgique",
+"Königreich Belgien"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"deu": "German",
+"fra": "French",
+"nld": "Dutch"
+},
+"idd": "+32",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Brussels"
+]
+},
+{
+"cca2": "BJ",
+"cca3": "BEN",
+"ccn3": "204",
+"name": "Benin",
+"official": "Republic of Benin",
+"native": {
+"fra": "Bénin"
+},
+"altSpellings": [
+"BJ",
+"Republic of Benin",
+"République du Bénin"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+229",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Porto-Novo"
+]
+},
+{
+"cca2": "BF",
+"cca3": "BFA",
+"ccn3": "854",
+"name": "Burkina Faso",
+"official": "Burkina Faso",
+"native": {
+"fra": "Burkina Faso"
+},
+"altSpellings": [
+"BF"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+226",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ouagadougou"
+]
+},
+{
+"cca2": "BD",
+"cca3": "BGD",
+"ccn3": "050",
+"name": "Bangladesh",
+"official": "People's Republic of Bangladesh",
+"native": {
+"ben": "বাংলাদেশ"
+},
+"altSpellings": [
+"BD",
+"People's Republic of Bangladesh",
+"Gônôprôjatôntri Bangladesh"
+],
+"currencies": {
+"BDT": "Bangladeshi taka"
+},
+"languages": {
+"ben": "Bengali"
+},
+"idd": "+880",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Dhaka"
+]
+},
+{
+"cca2": "BG",
+"cca3": "BGR",
+"ccn3": "100",
+"name": "Bulgaria",
+"official": "Republic of Bulgaria",
+"native": {
+"bul": "България"
+},
+"altSpellings": [
+"BG",
+"Republic of Bulgaria",
+"Република България"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"bul": "Bulgarian"
+},
+"idd": "+359",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Sofia"
+]
+},
+{
+"cca2": "BH",
+"cca3": "BHR",
+"ccn3": "048",
+"name": "Bahrain",
+"official": "Kingdom of Bahrain",
+"native": {
+"ara": "البحرين"
+},
+"altSpellings": [
+"BH",
+"Kingdom of Bahrain",
+"Mamlakat al-Baḥrayn"
+],
+"currencies": {
+"BHD": "Bahraini dinar"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+973",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Manama"
+]
+},
+{
+"cca2": "BS",
+"cca3": "BHS",
+"ccn3": "044",
+"name": "Bahamas",
+"official": "Commonwealth of the Bahamas",
+"native": {
+"eng": "Bahamas"
+},
+"altSpellings": [
+"BS",
+"Commonwealth of the Bahamas"
+],
+"currencies": {
+"BSD": "Bahamian dollar",
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1242",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Nassau"
+]
+},
+{
+"cca2": "BA",
+"cca3": "BIH",
+"ccn3": "070",
+"name": "Bosnia and Herzegovina",
+"official": "Bosnia and Herzegovina",
+"native": {
+"bos": "Bosna i Hercegovina",
+"hrv": "Bosna i Hercegovina",
+"srp": "Боснa и Херцеговина"
+},
+"altSpellings": [
+"BA",
+"Bosnia-Herzegovina",
+"Босна и Херцеговина"
+],
+"currencies": {
+"BAM": "Bosnia and Herzegovina convertible mark"
+},
+"languages": {
+"bos": "Bosnian",
+"hrv": "Croatian",
+"srp": "Serbian"
+},
+"idd": "+387",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Sarajevo"
+]
+},
+{
+"cca2": "BL",
+"cca3": "BLM",
+"ccn3": "652",
+"name": "Saint Barthélemy",
+"official": "Collectivity of Saint Barthélemy",
+"native": {
+"fra": "Saint-Barthélemy"
+},
+"altSpellings": [
+"BL",
+"St. Barthelemy",
+"Collectivity of Saint Barthélemy",
+"Collectivité de Saint-Barthélemy"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+590",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Gustavia"
+]
+},
+{
+"cca2": "SH",
+"cca3": "SHN",
+"ccn3": "654",
+"name": "Saint Helena, Ascension and Tristan da Cunha",
+"official": "Saint Helena, Ascension and Tristan da Cunha",
+"native": {
+"eng": "Saint Helena, Ascension and Tristan da Cunha"
+},
+"altSpellings": [
+"Saint Helena",
+"St. Helena, Ascension and Tristan da Cunha"
+],
+"currencies": {
+"GBP": "Pound sterling",
+"SHP": "Saint Helena pound"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+2",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Jamestown"
+]
+},
+{
+"cca2": "BY",
+"cca3": "BLR",
+"ccn3": "112",
+"name": "Belarus",
+"official": "Republic of Belarus",
+"native": {
+"bel": "Белару́сь",
+"rus": "Беларусь"
+},
+"altSpellings": [
+"BY",
+"Bielaruś",
+"Republic of Belarus",
+"Белоруссия",
+"Республика Белоруссия"
+],
+"currencies": {
+"BYN": "Belarusian ruble"
+},
+"languages": {
+"bel": "Belarusian",
+"rus": "Russian"
+},
+"idd": "+375",
+"region": "Europe",
+"subregion": "Eastern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Minsk"
+]
+},
+{
+"cca2": "BZ",
+"cca3": "BLZ",
+"ccn3": "084",
+"name": "Belize",
+"official": "Belize",
+"native": {
+"bjz": "Belize",
+"eng": "Belize",
+"spa": "Belice"
+},
+"altSpellings": [
+"BZ"
+],
+"currencies": {
+"BZD": "Belize dollar"
+},
+"languages": {
+"bjz": "Belizean Creole",
+"eng": "English",
+"spa": "Spanish"
+},
+"idd": "+501",
+"region": "Americas",
+"subregion": "Central America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Belmopan"
+]
+},
+{
+"cca2": "BM",
+"cca3": "BMU",
+"ccn3": "060",
+"name": "Bermuda",
+"official": "Bermuda",
+"native": {
+"eng": "Bermuda"
+},
+"altSpellings": [
+"BM",
+"The Islands of Bermuda",
+"The Bermudas",
+"Somers Isles"
+],
+"currencies": {
+"BMD": "Bermudian dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1441",
+"region": "Americas",
+"subregion": "North America",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Hamilton"
+]
+},
+{
+"cca2": "BO",
+"cca3": "BOL",
+"ccn3": "068",
+"name": "Bolivia",
+"official": "Plurinational State of Bolivia",
+"native": {
+"aym": "Wuliwya",
+"grn": "Volívia",
+"que": "Buliwya",
+"spa": "Bolivia"
+},
+"altSpellings": [
+"BO",
+"Buliwya",
+"Wuliwya",
+"Bolivia, Plurinational State of",
+"Plurinational State of Bolivia",
+"Estado Plurinacional de Bolivia",
+"Buliwya Mamallaqta",
+"Wuliwya Suyu",
+"Tetã Volívia"
+],
+"currencies": {
+"BOB": "Bolivian boliviano"
+},
+"languages": {
+"aym": "Aymara",
+"grn": "Guaraní",
+"que": "Quechua",
+"spa": "Spanish"
+},
+"idd": "+591",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Sucre"
+]
+},
+{
+"cca2": "BQ",
+"cca3": "BES",
+"ccn3": "535",
+"name": "Caribbean Netherlands",
+"official": "Bonaire, Sint Eustatius and Saba",
+"native": {
+"nld": "Caribisch Nederland",
+"pap": "Boneiru, Sint Eustatius y Saba"
+},
+"altSpellings": [
+"BES islands",
+"Bonaire Sint Eustatius and Saba"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English",
+"nld": "Dutch",
+"pap": "Papiamento"
+},
+"idd": "+599",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Kralendijk",
+"Oranjestad",
+"The Bottom"
+]
+},
+{
+"cca2": "BR",
+"cca3": "BRA",
+"ccn3": "076",
+"name": "Brazil",
+"official": "Federative Republic of Brazil",
+"native": {
+"por": "Brasil"
+},
+"altSpellings": [
+"BR",
+"Brasil",
+"Federative Republic of Brazil",
+"República Federativa do Brasil"
+],
+"currencies": {
+"BRL": "Brazilian real"
+},
+"languages": {
+"por": "Portuguese"
+},
+"idd": "+55",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Brasília"
+]
+},
+{
+"cca2": "BB",
+"cca3": "BRB",
+"ccn3": "052",
+"name": "Barbados",
+"official": "Barbados",
+"native": {
+"eng": "Barbados"
+},
+"altSpellings": [
+"BB"
+],
+"currencies": {
+"BBD": "Barbadian dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1246",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bridgetown"
+]
+},
+{
+"cca2": "BN",
+"cca3": "BRN",
+"ccn3": "096",
+"name": "Brunei",
+"official": "Nation of Brunei, Abode of Peace",
+"native": {
+"msa": "Negara Brunei Darussalam"
+},
+"altSpellings": [
+"BN",
+"Brunei Darussalam",
+"Nation of Brunei",
+"the Abode of Peace"
+],
+"currencies": {
+"BND": "Brunei dollar",
+"SGD": "Singapore dollar"
+},
+"languages": {
+"msa": "Malay"
+},
+"idd": "+673",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bandar Seri Begawan"
+]
+},
+{
+"cca2": "BT",
+"cca3": "BTN",
+"ccn3": "064",
+"name": "Bhutan",
+"official": "Kingdom of Bhutan",
+"native": {
+"dzo": "འབྲུག་ཡུལ་"
+},
+"altSpellings": [
+"BT",
+"Kingdom of Bhutan"
+],
+"currencies": {
+"BTN": "Bhutanese ngultrum",
+"INR": "Indian rupee"
+},
+"languages": {
+"dzo": "Dzongkha"
+},
+"idd": "+975",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Thimphu"
+]
+},
+{
+"cca2": "BV",
+"cca3": "BVT",
+"ccn3": "074",
+"name": "Bouvet Island",
+"official": "Bouvet Island",
+"native": {
+"nor": "Bouvetøya"
+},
+"altSpellings": [
+"BV",
+"Bouvetøya",
+"Bouvet-øya"
+],
+"currencies": {},
+"languages": {
+"nor": "Norwegian"
+},
+"idd": "+47",
+"region": "Antarctic",
+"subregion": "",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": []
+},
+{
+"cca2": "BW",
+"cca3": "BWA",
+"ccn3": "072",
+"name": "Botswana",
+"official": "Republic of Botswana",
+"native": {
+"eng": "Botswana",
+"tsn": "Botswana"
+},
+"altSpellings": [
+"BW",
+"Republic of Botswana",
+"Lefatshe la Botswana"
+],
+"currencies": {
+"BWP": "Botswana pula"
+},
+"languages": {
+"eng": "English",
+"tsn": "Tswana"
+},
+"idd": "+267",
+"region": "Africa",
+"subregion": "Southern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Gaborone"
+]
+},
+{
+"cca2": "CF",
+"cca3": "CAF",
+"ccn3": "140",
+"name": "Central African Republic",
+"official": "Central African Republic",
+"native": {
+"fra": "République centrafricaine",
+"sag": "Bêafrîka"
+},
+"altSpellings": [
+"CF",
+"Central African Republic",
+"République centrafricaine"
+],
+"currencies": {
+"XAF": "Central African CFA franc"
+},
+"languages": {
+"fra": "French",
+"sag": "Sango"
+},
+"idd": "+236",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bangui"
+]
+},
+{
+"cca2": "CA",
+"cca3": "CAN",
+"ccn3": "124",
+"name": "Canada",
+"official": "Canada",
+"native": {
+"eng": "Canada",
+"fra": "Canada"
+},
+"altSpellings": [
+"CA"
+],
+"currencies": {
+"CAD": "Canadian dollar"
+},
+"languages": {
+"eng": "English",
+"fra": "French"
+},
+"idd": "+1",
+"region": "Americas",
+"subregion": "North America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ottawa"
+]
+},
+{
+"cca2": "CC",
+"cca3": "CCK",
+"ccn3": "166",
+"name": "Cocos (Keeling) Islands",
+"official": "Territory of the Cocos (Keeling) Islands",
+"native": {
+"eng": "Cocos (Keeling) Islands"
+},
+"altSpellings": [
+"CC",
+"Keeling Islands",
+"Cocos Islands"
+],
+"currencies": {
+"AUD": "Australian dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+61",
+"region": "Oceania",
+"subregion": "Australia and New Zealand",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"West Island"
+]
+},
+{
+"cca2": "CH",
+"cca3": "CHE",
+"ccn3": "756",
+"name": "Switzerland",
+"official": "Swiss Confederation",
+"native": {
+"fra": "Suisse",
+"gsw": "Schweiz",
+"ita": "Svizzera",
+"roh": "Svizra"
+},
+"altSpellings": [
+"CH",
+"Swiss Confederation",
+"Schweiz",
+"Suisse",
+"Svizzera",
+"Svizra"
+],
+"currencies": {
+"CHF": "Swiss franc"
+},
+"languages": {
+"fra": "French",
+"gsw": "Swiss German",
+"ita": "Italian",
+"roh": "Romansh"
+},
+"idd": "+41",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bern"
+]
+},
+{
+"cca2": "CL",
+"cca3": "CHL",
+"ccn3": "152",
+"name": "Chile",
+"official": "Republic of Chile",
+"native": {
+"spa": "Chile"
+},
+"altSpellings": [
+"CL",
+"Republic of Chile",
+"República de Chile"
+],
+"currencies": {
+"CLP": "Chilean peso"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+56",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Santiago"
+]
+},
+{
+"cca2": "CN",
+"cca3": "CHN",
+"ccn3": "156",
+"name": "China",
+"official": "People's Republic of China",
+"native": {
+"zho": "中国"
+},
+"altSpellings": [
+"CN",
+"Zhōngguó",
+"Zhongguo",
+"Zhonghua",
+"People's Republic of China",
+"中华人民共和国",
+"Zhōnghuá Rénmín Gònghéguó"
+],
+"currencies": {
+"CNY": "Chinese yuan"
+},
+"languages": {
+"zho": "Chinese"
+},
+"idd": "+86",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Beijing"
+]
+},
+{
+"cca2": "CI",
+"cca3": "CIV",
+"ccn3": "384",
+"name": "Ivory Coast",
+"official": "Republic of Côte d'Ivoire",
+"native": {
+"fra": "Côte d'Ivoire"
+},
+"altSpellings": [
+"CI",
+"Côte d'Ivoire",
+"Cote d'Ivoire",
+"Ivory Coast",
+"Republic of Côte d'Ivoire",
+"République de Côte d'Ivoire"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+225",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Yamoussoukro"
+]
+},
+{
+"cca2": "CM",
+"cca3": "CMR",
+"ccn3": "120",
+"name": "Cameroon",
+"official": "Republic of Cameroon",
+"native": {
+"eng": "Cameroon",
+"fra": "Cameroun"
+},
+"altSpellings": [
+"CM",
+"Republic of Cameroon",
+"République du Cameroun"
+],
+"currencies": {
+"XAF": "Central African CFA franc"
+},
+"languages": {
+"eng": "English",
+"fra": "French"
+},
+"idd": "+237",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Yaoundé"
+]
+},
+{
+"cca2": "CD",
+"cca3": "COD",
+"ccn3": "180",
+"name": "DR Congo",
+"official": "Democratic Republic of the Congo",
+"native": {
+"fra": "RD Congo",
+"kon": "Repubilika ya Kongo Demokratiki",
+"lin": "Republiki ya Kongó Demokratiki",
+"lua": "Ditunga dia Kongu wa Mungalaata",
+"swa": "Jamhuri ya Kidemokrasia ya Kongo"
+},
+"altSpellings": [
+"CD",
+"DR Congo",
+"Congo-Kinshasa",
+"Congo, the Democratic Republic of the",
+"Democratic Republic of Congo",
+"DRC"
+],
+"currencies": {
+"CDF": "Congolese franc"
+},
+"languages": {
+"fra": "French",
+"kon": "Kikongo",
+"lin": "Lingala",
+"lua": "Tshiluba",
+"swa": "Swahili"
+},
+"idd": "+243",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kinshasa"
+]
+},
+{
+"cca2": "CG",
+"cca3": "COG",
+"ccn3": "178",
+"name": "Congo",
+"official": "Republic of the Congo",
+"native": {
+"fra": "République du Congo",
+"kon": "Repubilika ya Kongo",
+"lin": "Republíki ya Kongó"
+},
+"altSpellings": [
+"CG",
+"Congo",
+"Congo-Brazzaville"
+],
+"currencies": {
+"XAF": "Central African CFA franc"
+},
+"languages": {
+"fra": "French",
+"kon": "Kikongo",
+"lin": "Lingala"
+},
+"idd": "+242",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Brazzaville"
+]
+},
+{
+"cca2": "CK",
+"cca3": "COK",
+"ccn3": "184",
+"name": "Cook Islands",
+"official": "Cook Islands",
+"native": {
+"eng": "Cook Islands",
+"rar": "Kūki 'Āirani"
+},
+"altSpellings": [
+"CK",
+"Kūki 'Āirani"
+],
+"currencies": {
+"CKD": "Cook Islands dollar",
+"NZD": "New Zealand dollar"
+},
+"languages": {
+"eng": "English",
+"rar": "Cook Islands Māori"
+},
+"idd": "+682",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Avarua"
+]
+},
+{
+"cca2": "CO",
+"cca3": "COL",
+"ccn3": "170",
+"name": "Colombia",
+"official": "Republic of Colombia",
+"native": {
+"spa": "Colombia"
+},
+"altSpellings": [
+"CO",
+"Republic of Colombia",
+"República de Colombia"
+],
+"currencies": {
+"COP": "Colombian peso"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+57",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bogotá"
+]
+},
+{
+"cca2": "KM",
+"cca3": "COM",
+"ccn3": "174",
+"name": "Comoros",
+"official": "Union of the Comoros",
+"native": {
+"ara": "جزر القمر",
+"fra": "Comores",
+"zdj": "Komori"
+},
+"altSpellings": [
+"KM",
+"Union of the Comoros",
+"Union des Comores",
+"Udzima wa Komori",
+"al-Ittiḥād al-Qumurī"
+],
+"currencies": {
+"KMF": "Comorian franc"
+},
+"languages": {
+"ara": "Arabic",
+"fra": "French",
+"zdj": "Comorian"
+},
+"idd": "+269",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Moroni"
+]
+},
+{
+"cca2": "CV",
+"cca3": "CPV",
+"ccn3": "132",
+"name": "Cape Verde",
+"official": "Republic of Cabo Verde",
+"native": {
+"por": "Cabo Verde"
+},
+"altSpellings": [
+"CV",
+"Republic of Cabo Verde",
+"República de Cabo Verde"
+],
+"currencies": {
+"CVE": "Cape Verdean escudo"
+},
+"languages": {
+"por": "Portuguese"
+},
+"idd": "+238",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Praia"
+]
+},
+{
+"cca2": "CR",
+"cca3": "CRI",
+"ccn3": "188",
+"name": "Costa Rica",
+"official": "Republic of Costa Rica",
+"native": {
+"spa": "Costa Rica"
+},
+"altSpellings": [
+"CR",
+"Republic of Costa Rica",
+"República de Costa Rica"
+],
+"currencies": {
+"CRC": "Costa Rican colón"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+506",
+"region": "Americas",
+"subregion": "Central America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"San José"
+]
+},
+{
+"cca2": "CU",
+"cca3": "CUB",
+"ccn3": "192",
+"name": "Cuba",
+"official": "Republic of Cuba",
+"native": {
+"spa": "Cuba"
+},
+"altSpellings": [
+"CU",
+"Republic of Cuba",
+"República de Cuba"
+],
+"currencies": {
+"CUP": "Cuban peso"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+53",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Havana"
+]
+},
+{
+"cca2": "CW",
+"cca3": "CUW",
+"ccn3": "531",
+"name": "Curaçao",
+"official": "Country of Curaçao",
+"native": {
+"eng": "Curaçao",
+"nld": "Curaçao",
+"pap": "Pais Kòrsou"
+},
+"altSpellings": [
+"CW",
+"Curacao",
+"Kòrsou",
+"Country of Curaçao",
+"Land Curaçao",
+"Pais Kòrsou"
+],
+"currencies": {
+"XCG": "Caribbean guilder"
+},
+"languages": {
+"eng": "English",
+"nld": "Dutch",
+"pap": "Papiamento"
+},
+"idd": "+599",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Willemstad"
+]
+},
+{
+"cca2": "CX",
+"cca3": "CXR",
+"ccn3": "162",
+"name": "Christmas Island",
+"official": "Territory of Christmas Island",
+"native": {
+"eng": "Christmas Island"
+},
+"altSpellings": [
+"CX",
+"Territory of Christmas Island"
+],
+"currencies": {
+"AUD": "Australian dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+61",
+"region": "Oceania",
+"subregion": "Australia and New Zealand",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Flying Fish Cove"
+]
+},
+{
+"cca2": "KY",
+"cca3": "CYM",
+"ccn3": "136",
+"name": "Cayman Islands",
+"official": "Cayman Islands",
+"native": {
+"eng": "Cayman Islands"
+},
+"altSpellings": [
+"KY"
+],
+"currencies": {
+"KYD": "Cayman Islands dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1345",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"George Town"
+]
+},
+{
+"cca2": "CY",
+"cca3": "CYP",
+"ccn3": "196",
+"name": "Cyprus",
+"official": "Republic of Cyprus",
+"native": {
+"ell": "Κύπρος",
+"tur": "Kıbrıs"
+},
+"altSpellings": [
+"CY",
+"Kýpros",
+"Kıbrıs",
+"Republic of Cyprus",
+"Κυπριακή Δημοκρατία",
+"Kıbrıs Cumhuriyeti"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"ell": "Greek",
+"tur": "Turkish"
+},
+"idd": "+357",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Nicosia"
+]
+},
+{
+"cca2": "CZ",
+"cca3": "CZE",
+"ccn3": "203",
+"name": "Czechia",
+"official": "Czech Republic",
+"native": {
+"ces": "Česko",
+"slk": "Česko"
+},
+"altSpellings": [
+"CZ",
+"Česká republika",
+"Česko"
+],
+"currencies": {
+"CZK": "Czech koruna"
+},
+"languages": {
+"ces": "Czech",
+"slk": "Slovak"
+},
+"idd": "+420",
+"region": "Europe",
+"subregion": "Central Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Prague"
+]
+},
+{
+"cca2": "DE",
+"cca3": "DEU",
+"ccn3": "276",
+"name": "Germany",
+"official": "Federal Republic of Germany",
+"native": {
+"deu": "Deutschland"
+},
+"altSpellings": [
+"DE",
+"Federal Republic of Germany",
+"Bundesrepublik Deutschland"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"deu": "German"
+},
+"idd": "+49",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Berlin"
+]
+},
+{
+"cca2": "DJ",
+"cca3": "DJI",
+"ccn3": "262",
+"name": "Djibouti",
+"official": "Republic of Djibouti",
+"native": {
+"ara": "جيبوتي",
+"fra": "Djibouti"
+},
+"altSpellings": [
+"DJ",
+"Jabuuti",
+"Gabuuti",
+"Republic of Djibouti",
+"République de Djibouti",
+"Gabuutih Ummuuno",
+"Jamhuuriyadda Jabuuti"
+],
+"currencies": {
+"DJF": "Djiboutian franc"
+},
+"languages": {
+"ara": "Arabic",
+"fra": "French"
+},
+"idd": "+253",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Djibouti"
+]
+},
+{
+"cca2": "DM",
+"cca3": "DMA",
+"ccn3": "212",
+"name": "Dominica",
+"official": "Commonwealth of Dominica",
+"native": {
+"eng": "Dominica"
+},
+"altSpellings": [
+"DM",
+"Dominique",
+"Wai‘tu kubuli",
+"Commonwealth of Dominica"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1767",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Roseau"
+]
+},
+{
+"cca2": "DK",
+"cca3": "DNK",
+"ccn3": "208",
+"name": "Denmark",
+"official": "Kingdom of Denmark",
+"native": {
+"dan": "Danmark"
+},
+"altSpellings": [
+"DK",
+"Danmark",
+"Kingdom of Denmark",
+"Kongeriget Danmark"
+],
+"currencies": {
+"DKK": "Danish krone"
+},
+"languages": {
+"dan": "Danish"
+},
+"idd": "+45",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Copenhagen"
+]
+},
+{
+"cca2": "DO",
+"cca3": "DOM",
+"ccn3": "214",
+"name": "Dominican Republic",
+"official": "Dominican Republic",
+"native": {
+"spa": "República Dominicana"
+},
+"altSpellings": [
+"DO"
+],
+"currencies": {
+"DOP": "Dominican peso"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+1",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Santo Domingo"
+]
+},
+{
+"cca2": "DZ",
+"cca3": "DZA",
+"ccn3": "012",
+"name": "Algeria",
+"official": "People's Democratic Republic of Algeria",
+"native": {
+"ara": "الجزائر"
+},
+"altSpellings": [
+"DZ",
+"Dzayer",
+"Algérie"
+],
+"currencies": {
+"DZD": "Algerian dinar"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+213",
+"region": "Africa",
+"subregion": "Northern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Algiers"
+]
+},
+{
+"cca2": "EC",
+"cca3": "ECU",
+"ccn3": "218",
+"name": "Ecuador",
+"official": "Republic of Ecuador",
+"native": {
+"spa": "Ecuador"
+},
+"altSpellings": [
+"EC",
+"Republic of Ecuador",
+"República del Ecuador"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+593",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Quito"
+]
+},
+{
+"cca2": "EG",
+"cca3": "EGY",
+"ccn3": "818",
+"name": "Egypt",
+"official": "Arab Republic of Egypt",
+"native": {
+"ara": "مصر"
+},
+"altSpellings": [
+"EG",
+"Arab Republic of Egypt"
+],
+"currencies": {
+"EGP": "Egyptian pound"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+20",
+"region": "Africa",
+"subregion": "Northern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Cairo"
+]
+},
+{
+"cca2": "ER",
+"cca3": "ERI",
+"ccn3": "232",
+"name": "Eritrea",
+"official": "State of Eritrea",
+"native": {
+"ara": "إريتريا",
+"eng": "Eritrea",
+"tir": "ኤርትራ"
+},
+"altSpellings": [
+"ER",
+"State of Eritrea",
+"ሃገረ ኤርትራ",
+"Dawlat Iritriyá",
+"ʾErtrā",
+"Iritriyā"
+],
+"currencies": {
+"ERN": "Eritrean nakfa"
+},
+"languages": {
+"ara": "Arabic",
+"eng": "English",
+"tir": "Tigrinya"
+},
+"idd": "+291",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Asmara"
+]
+},
+{
+"cca2": "EH",
+"cca3": "ESH",
+"ccn3": "732",
+"name": "Western Sahara",
+"official": "Sahrawi Arab Democratic Republic",
+"native": {
+"ber": "Western Sahara",
+"mey": "الصحراء الغربية",
+"spa": "Sahara Occidental"
+},
+"altSpellings": [
+"EH",
+"Taneẓroft Tutrimt"
+],
+"currencies": {
+"DZD": "Algerian dinar",
+"MAD": "Moroccan dirham",
+"MRU": "Mauritanian ouguiya"
+},
+"languages": {
+"ber": "Berber",
+"mey": "Hassaniya",
+"spa": "Spanish"
+},
+"idd": "+2",
+"region": "Africa",
+"subregion": "Northern Africa",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"El Aaiún"
+]
+},
+{
+"cca2": "ES",
+"cca3": "ESP",
+"ccn3": "724",
+"name": "Spain",
+"official": "Kingdom of Spain",
+"native": {
+"spa": "España"
+},
+"altSpellings": [
+"ES",
+"Kingdom of Spain",
+"Reino de España"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+34",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Madrid"
+]
+},
+{
+"cca2": "EE",
+"cca3": "EST",
+"ccn3": "233",
+"name": "Estonia",
+"official": "Republic of Estonia",
+"native": {
+"est": "Eesti"
+},
+"altSpellings": [
+"EE",
+"Eesti",
+"Republic of Estonia",
+"Eesti Vabariik"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"est": "Estonian"
+},
+"idd": "+372",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tallinn"
+]
+},
+{
+"cca2": "ET",
+"cca3": "ETH",
+"ccn3": "231",
+"name": "Ethiopia",
+"official": "Federal Democratic Republic of Ethiopia",
+"native": {
+"amh": "ኢትዮጵያ"
+},
+"altSpellings": [
+"ET",
+"ʾĪtyōṗṗyā",
+"Federal Democratic Republic of Ethiopia",
+"የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ"
+],
+"currencies": {
+"ETB": "Ethiopian birr"
+},
+"languages": {
+"amh": "Amharic"
+},
+"idd": "+251",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Addis Ababa"
+]
+},
+{
+"cca2": "FI",
+"cca3": "FIN",
+"ccn3": "246",
+"name": "Finland",
+"official": "Republic of Finland",
+"native": {
+"fin": "Suomi",
+"swe": "Finland"
+},
+"altSpellings": [
+"FI",
+"Suomi",
+"Republic of Finland",
+"Suomen tasavalta",
+"Republiken Finland"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fin": "Finnish",
+"swe": "Swedish"
+},
+"idd": "+358",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Helsinki"
+]
+},
+{
+"cca2": "FJ",
+"cca3": "FJI",
+"ccn3": "242",
+"name": "Fiji",
+"official": "Republic of Fiji",
+"native": {
+"eng": "Fiji",
+"fij": "Viti",
+"hif": "फिजी"
+},
+"altSpellings": [
+"FJ",
+"Viti",
+"Republic of Fiji",
+"Matanitu ko Viti",
+"Fijī Gaṇarājya"
+],
+"currencies": {
+"FJD": "Fijian dollar"
+},
+"languages": {
+"eng": "English",
+"fij": "Fijian",
+"hif": "Fiji Hindi"
+},
+"idd": "+679",
+"region": "Oceania",
+"subregion": "Melanesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Suva"
+]
+},
+{
+"cca2": "FK",
+"cca3": "FLK",
+"ccn3": "238",
+"name": "Falkland Islands",
+"official": "Falkland Islands",
+"native": {
+"eng": "Falkland Islands"
+},
+"altSpellings": [
+"FK",
+"Islas Malvinas",
+"Falkland Islands (Malvinas)"
+],
+"currencies": {
+"FKP": "Falkland Islands pound"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+500",
+"region": "Americas",
+"subregion": "South America",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Stanley"
+]
+},
+{
+"cca2": "FR",
+"cca3": "FRA",
+"ccn3": "250",
+"name": "France",
+"official": "French Republic",
+"native": {
+"fra": "France"
+},
+"altSpellings": [
+"FR",
+"French Republic",
+"République française"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+33",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Paris"
+]
+},
+{
+"cca2": "FO",
+"cca3": "FRO",
+"ccn3": "234",
+"name": "Faroe Islands",
+"official": "Faroe Islands",
+"native": {
+"dan": "Færøerne",
+"fao": "Føroyar"
+},
+"altSpellings": [
+"FO",
+"Føroyar",
+"Færøerne",
+"Faeroe Islands"
+],
+"currencies": {
+"DKK": "Danish krone",
+"FOK": "Faroese króna"
+},
+"languages": {
+"dan": "Danish",
+"fao": "Faroese"
+},
+"idd": "+298",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Tórshavn"
+]
+},
+{
+"cca2": "FM",
+"cca3": "FSM",
+"ccn3": "583",
+"name": "Micronesia",
+"official": "Federated States of Micronesia",
+"native": {
+"eng": "Micronesia"
+},
+"altSpellings": [
+"FM",
+"Federated States of Micronesia",
+"Micronesia, Federated States of"
+],
+"currencies": {},
+"languages": {
+"eng": "English"
+},
+"idd": "+691",
+"region": "Oceania",
+"subregion": "Micronesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Palikir"
+]
+},
+{
+"cca2": "GA",
+"cca3": "GAB",
+"ccn3": "266",
+"name": "Gabon",
+"official": "Gabonese Republic",
+"native": {
+"fra": "Gabon"
+},
+"altSpellings": [
+"GA",
+"Gabonese Republic",
+"République Gabonaise"
+],
+"currencies": {
+"XAF": "Central African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+241",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Libreville"
+]
+},
+{
+"cca2": "GB",
+"cca3": "GBR",
+"ccn3": "826",
+"name": "United Kingdom",
+"official": "United Kingdom of Great Britain and Northern Ireland",
+"native": {
+"eng": "United Kingdom"
+},
+"altSpellings": [
+"GB",
+"UK",
+"Great Britain"
+],
+"currencies": {
+"GBP": "British pound"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+44",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"London"
+]
+},
+{
+"cca2": "GE",
+"cca3": "GEO",
+"ccn3": "268",
+"name": "Georgia",
+"official": "Georgia",
+"native": {
+"kat": "საქართველო"
+},
+"altSpellings": [
+"GE",
+"Sakartvelo"
+],
+"currencies": {
+"GEL": "lari"
+},
+"languages": {
+"kat": "Georgian"
+},
+"idd": "+995",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tbilisi"
+]
+},
+{
+"cca2": "GG",
+"cca3": "GGY",
+"ccn3": "831",
+"name": "Guernsey",
+"official": "Bailiwick of Guernsey",
+"native": {
+"eng": "Guernsey",
+"fra": "Guernesey",
+"nfr": "Dgèrnésiais"
+},
+"altSpellings": [
+"GG",
+"Bailiwick of Guernsey",
+"Bailliage de Guernesey"
+],
+"currencies": {
+"GBP": "British pound",
+"GGP": "Guernsey pound"
+},
+"languages": {
+"eng": "English",
+"fra": "French",
+"nfr": "Guernésiais"
+},
+"idd": "+44",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"St. Peter Port"
+]
+},
+{
+"cca2": "GH",
+"cca3": "GHA",
+"ccn3": "288",
+"name": "Ghana",
+"official": "Republic of Ghana",
+"native": {
+"eng": "Ghana"
+},
+"altSpellings": [
+"GH"
+],
+"currencies": {
+"GHS": "Ghanaian cedi"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+233",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Accra"
+]
+},
+{
+"cca2": "GI",
+"cca3": "GIB",
+"ccn3": "292",
+"name": "Gibraltar",
+"official": "Gibraltar",
+"native": {
+"eng": "Gibraltar"
+},
+"altSpellings": [
+"GI"
+],
+"currencies": {
+"GIP": "Gibraltar pound"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+350",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Gibraltar"
+]
+},
+{
+"cca2": "GN",
+"cca3": "GIN",
+"ccn3": "324",
+"name": "Guinea",
+"official": "Republic of Guinea",
+"native": {
+"fra": "Guinée"
+},
+"altSpellings": [
+"GN",
+"Republic of Guinea",
+"République de Guinée"
+],
+"currencies": {
+"GNF": "Guinean franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+224",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Conakry"
+]
+},
+{
+"cca2": "GP",
+"cca3": "GLP",
+"ccn3": "312",
+"name": "Guadeloupe",
+"official": "Guadeloupe",
+"native": {
+"fra": "Guadeloupe"
+},
+"altSpellings": [
+"GP",
+"Gwadloup"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+590",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Basse-Terre"
+]
+},
+{
+"cca2": "GM",
+"cca3": "GMB",
+"ccn3": "270",
+"name": "Gambia",
+"official": "Republic of the Gambia",
+"native": {
+"eng": "Gambia"
+},
+"altSpellings": [
+"GM",
+"Republic of the Gambia"
+],
+"currencies": {
+"GMD": "dalasi"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+220",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Banjul"
+]
+},
+{
+"cca2": "GW",
+"cca3": "GNB",
+"ccn3": "624",
+"name": "Guinea-Bissau",
+"official": "Republic of Guinea-Bissau",
+"native": {
+"por": "Guiné-Bissau",
+"pov": "Guiné-Bissau"
+},
+"altSpellings": [
+"GW",
+"Republic of Guinea-Bissau",
+"República da Guiné-Bissau"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"por": "Portuguese",
+"pov": "Upper Guinea Creole"
+},
+"idd": "+245",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bissau"
+]
+},
+{
+"cca2": "GQ",
+"cca3": "GNQ",
+"ccn3": "226",
+"name": "Equatorial Guinea",
+"official": "Republic of Equatorial Guinea",
+"native": {
+"fra": "Guinée équatoriale",
+"por": "Guiné Equatorial",
+"spa": "Guinea Ecuatorial"
+},
+"altSpellings": [
+"GQ",
+"Republic of Equatorial Guinea",
+"República de Guinea Ecuatorial",
+"République de Guinée équatoriale",
+"República da Guiné Equatorial"
+],
+"currencies": {
+"XAF": "Central African CFA franc"
+},
+"languages": {
+"fra": "French",
+"por": "Portuguese",
+"spa": "Spanish"
+},
+"idd": "+240",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ciudad de la Paz"
+]
+},
+{
+"cca2": "GR",
+"cca3": "GRC",
+"ccn3": "300",
+"name": "Greece",
+"official": "Hellenic Republic",
+"native": {
+"ell": "Ελλάδα"
+},
+"altSpellings": [
+"GR",
+"Elláda",
+"Hellenic Republic",
+"Ελληνική Δημοκρατία"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"ell": "Greek"
+},
+"idd": "+30",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Athens"
+]
+},
+{
+"cca2": "GD",
+"cca3": "GRD",
+"ccn3": "308",
+"name": "Grenada",
+"official": "Grenada",
+"native": {
+"eng": "Grenada"
+},
+"altSpellings": [
+"GD"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1473",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"St. George's"
+]
+},
+{
+"cca2": "GL",
+"cca3": "GRL",
+"ccn3": "304",
+"name": "Greenland",
+"official": "Greenland",
+"native": {
+"kal": "Kalaallit Nunaat"
+},
+"altSpellings": [
+"GL",
+"Grønland"
+],
+"currencies": {
+"DKK": "krone"
+},
+"languages": {
+"kal": "Greenlandic"
+},
+"idd": "+299",
+"region": "Americas",
+"subregion": "North America",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Nuuk"
+]
+},
+{
+"cca2": "GT",
+"cca3": "GTM",
+"ccn3": "320",
+"name": "Guatemala",
+"official": "Republic of Guatemala",
+"native": {
+"spa": "Guatemala"
+},
+"altSpellings": [
+"GT"
+],
+"currencies": {
+"GTQ": "Guatemalan quetzal"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+502",
+"region": "Americas",
+"subregion": "Central America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Guatemala City"
+]
+},
+{
+"cca2": "GF",
+"cca3": "GUF",
+"ccn3": "254",
+"name": "French Guiana",
+"official": "Guiana",
+"native": {
+"fra": "Guyane française"
+},
+"altSpellings": [
+"GF",
+"Guiana",
+"Guyane"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+594",
+"region": "Americas",
+"subregion": "South America",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Cayenne"
+]
+},
+{
+"cca2": "GU",
+"cca3": "GUM",
+"ccn3": "316",
+"name": "Guam",
+"official": "Guam",
+"native": {
+"cha": "Guåhån",
+"eng": "Guam",
+"spa": "Guam"
+},
+"altSpellings": [
+"GU",
+"Guåhån"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"cha": "Chamorro",
+"eng": "English",
+"spa": "Spanish"
+},
+"idd": "+1671",
+"region": "Oceania",
+"subregion": "Micronesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Hagåtña"
+]
+},
+{
+"cca2": "GY",
+"cca3": "GUY",
+"ccn3": "328",
+"name": "Guyana",
+"official": "Co-operative Republic of Guyana",
+"native": {
+"eng": "Guyana"
+},
+"altSpellings": [
+"GY",
+"Co-operative Republic of Guyana"
+],
+"currencies": {
+"GYD": "Guyanese dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+592",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Georgetown"
+]
+},
+{
+"cca2": "HK",
+"cca3": "HKG",
+"ccn3": "344",
+"name": "Hong Kong",
+"official": "Hong Kong Special Administrative Region of the People's Republic of China",
+"native": {
+"eng": "Hong Kong",
+"zho": "香港"
+},
+"altSpellings": [
+"HK"
+],
+"currencies": {
+"HKD": "Hong Kong dollar"
+},
+"languages": {
+"eng": "English",
+"zho": "Chinese"
+},
+"idd": "+852",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"City of Victoria"
+]
+},
+{
+"cca2": "HM",
+"cca3": "HMD",
+"ccn3": "334",
+"name": "Heard Island and McDonald Islands",
+"official": "Heard Island and McDonald Islands",
+"native": {
+"eng": "Heard Island and McDonald Islands"
+},
+"altSpellings": [
+"HM",
+"Heard Island and McDonald Islands"
+],
+"currencies": {},
+"languages": {
+"eng": "English"
+},
+"idd": "",
+"region": "Antarctic",
+"subregion": "",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": []
+},
+{
+"cca2": "HN",
+"cca3": "HND",
+"ccn3": "340",
+"name": "Honduras",
+"official": "Republic of Honduras",
+"native": {
+"spa": "Honduras"
+},
+"altSpellings": [
+"HN",
+"Republic of Honduras",
+"República de Honduras"
+],
+"currencies": {
+"HNL": "Honduran lempira"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+504",
+"region": "Americas",
+"subregion": "Central America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tegucigalpa"
+]
+},
+{
+"cca2": "HR",
+"cca3": "HRV",
+"ccn3": "191",
+"name": "Croatia",
+"official": "Republic of Croatia",
+"native": {
+"hrv": "Hrvatska"
+},
+"altSpellings": [
+"HR",
+"Hrvatska",
+"Republic of Croatia",
+"Republika Hrvatska"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"hrv": "Croatian"
+},
+"idd": "+385",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Zagreb"
+]
+},
+{
+"cca2": "HT",
+"cca3": "HTI",
+"ccn3": "332",
+"name": "Haiti",
+"official": "Republic of Haiti",
+"native": {
+"fra": "Haïti",
+"hat": "Ayiti"
+},
+"altSpellings": [
+"HT",
+"Republic of Haiti",
+"République d'Haïti",
+"Repiblik Ayiti"
+],
+"currencies": {
+"HTG": "Haitian gourde"
+},
+"languages": {
+"fra": "French",
+"hat": "Haitian Creole"
+},
+"idd": "+509",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Port-au-Prince"
+]
+},
+{
+"cca2": "HU",
+"cca3": "HUN",
+"ccn3": "348",
+"name": "Hungary",
+"official": "Hungary",
+"native": {
+"hun": "Magyarország"
+},
+"altSpellings": [
+"HU"
+],
+"currencies": {
+"HUF": "Hungarian forint"
+},
+"languages": {
+"hun": "Hungarian"
+},
+"idd": "+36",
+"region": "Europe",
+"subregion": "Central Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Budapest"
+]
+},
+{
+"cca2": "ID",
+"cca3": "IDN",
+"ccn3": "360",
+"name": "Indonesia",
+"official": "Republic of Indonesia",
+"native": {
+"ind": "Indonesia"
+},
+"altSpellings": [
+"ID",
+"Republic of Indonesia",
+"Republik Indonesia"
+],
+"currencies": {
+"IDR": "Indonesian rupiah"
+},
+"languages": {
+"ind": "Indonesian"
+},
+"idd": "+62",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Jakarta"
+]
+},
+{
+"cca2": "IM",
+"cca3": "IMN",
+"ccn3": "833",
+"name": "Isle of Man",
+"official": "Isle of Man",
+"native": {
+"eng": "Isle of Man",
+"glv": "Mannin"
+},
+"altSpellings": [
+"IM",
+"Ellan Vannin",
+"Mann",
+"Mannin"
+],
+"currencies": {
+"GBP": "British pound",
+"IMP": "Manx pound"
+},
+"languages": {
+"eng": "English",
+"glv": "Manx"
+},
+"idd": "+44",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Douglas"
+]
+},
+{
+"cca2": "IN",
+"cca3": "IND",
+"ccn3": "356",
+"name": "India",
+"official": "Republic of India",
+"native": {
+"eng": "India",
+"hin": "भारत",
+"tam": "இந்தியா"
+},
+"altSpellings": [
+"IN",
+"Bhārat",
+"Republic of India",
+"Bharat Ganrajya",
+"இந்தியா"
+],
+"currencies": {
+"INR": "Indian rupee"
+},
+"languages": {
+"eng": "English",
+"hin": "Hindi",
+"tam": "Tamil"
+},
+"idd": "+91",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"New Delhi"
+]
+},
+{
+"cca2": "IO",
+"cca3": "IOT",
+"ccn3": "086",
+"name": "British Indian Ocean Territory",
+"official": "British Indian Ocean Territory",
+"native": {
+"eng": "British Indian Ocean Territory"
+},
+"altSpellings": [
+"IO"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+246",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Diego Garcia"
+]
+},
+{
+"cca2": "IE",
+"cca3": "IRL",
+"ccn3": "372",
+"name": "Ireland",
+"official": "Republic of Ireland",
+"native": {
+"eng": "Ireland",
+"gle": "Éire"
+},
+"altSpellings": [
+"IE",
+"Éire",
+"Republic of Ireland",
+"Poblacht na hÉireann"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"eng": "English",
+"gle": "Irish"
+},
+"idd": "+353",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Dublin"
+]
+},
+{
+"cca2": "IR",
+"cca3": "IRN",
+"ccn3": "364",
+"name": "Iran",
+"official": "Islamic Republic of Iran",
+"native": {
+"fas": "ایران"
+},
+"altSpellings": [
+"IR",
+"Islamic Republic of Iran",
+"Iran, Islamic Republic of",
+"Jomhuri-ye Eslāmi-ye Irān"
+],
+"currencies": {
+"IRR": "Iranian rial"
+},
+"languages": {
+"fas": "Persian (Farsi)"
+},
+"idd": "+98",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tehran"
+]
+},
+{
+"cca2": "IQ",
+"cca3": "IRQ",
+"ccn3": "368",
+"name": "Iraq",
+"official": "Republic of Iraq",
+"native": {
+"ara": "العراق",
+"arc": "ܩܘܼܛܢܵܐ",
+"ckb": "کۆماری"
+},
+"altSpellings": [
+"IQ",
+"Republic of Iraq",
+"Jumhūriyyat al-‘Irāq"
+],
+"currencies": {
+"IQD": "Iraqi dinar"
+},
+"languages": {
+"ara": "Arabic",
+"arc": "Aramaic",
+"ckb": "Sorani"
+},
+"idd": "+964",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Baghdad"
+]
+},
+{
+"cca2": "IS",
+"cca3": "ISL",
+"ccn3": "352",
+"name": "Iceland",
+"official": "Iceland",
+"native": {
+"isl": "Ísland"
+},
+"altSpellings": [
+"IS",
+"Island",
+"Republic of Iceland",
+"Lýðveldið Ísland"
+],
+"currencies": {
+"ISK": "Icelandic króna"
+},
+"languages": {
+"isl": "Icelandic"
+},
+"idd": "+354",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Reykjavik"
+]
+},
+{
+"cca2": "IL",
+"cca3": "ISR",
+"ccn3": "376",
+"name": "Israel",
+"official": "State of Israel",
+"native": {
+"ara": "إسرائيل",
+"heb": "ישראל"
+},
+"altSpellings": [
+"IL",
+"State of Israel",
+"Medīnat Yisrā'el"
+],
+"currencies": {
+"ILS": "Israeli new shekel"
+},
+"languages": {
+"ara": "Arabic",
+"heb": "Hebrew"
+},
+"idd": "+972",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Jerusalem"
+]
+},
+{
+"cca2": "IT",
+"cca3": "ITA",
+"ccn3": "380",
+"name": "Italy",
+"official": "Italian Republic",
+"native": {
+"ita": "Italia"
+},
+"altSpellings": [
+"IT",
+"Italian Republic",
+"Repubblica italiana"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"ita": "Italian"
+},
+"idd": "+39",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Rome"
+]
+},
+{
+"cca2": "JM",
+"cca3": "JAM",
+"ccn3": "388",
+"name": "Jamaica",
+"official": "Jamaica",
+"native": {
+"eng": "Jamaica",
+"jam": "Jamaica"
+},
+"altSpellings": [
+"JM"
+],
+"currencies": {
+"JMD": "Jamaican dollar"
+},
+"languages": {
+"eng": "English",
+"jam": "Jamaican Patois"
+},
+"idd": "+1876",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kingston"
+]
+},
+{
+"cca2": "JE",
+"cca3": "JEY",
+"ccn3": "832",
+"name": "Jersey",
+"official": "Bailiwick of Jersey",
+"native": {
+"eng": "Jersey",
+"fra": "Jersey",
+"nrf": "Jèrri"
+},
+"altSpellings": [
+"JE",
+"Bailiwick of Jersey",
+"Bailliage de Jersey",
+"Bailliage dé Jèrri"
+],
+"currencies": {
+"GBP": "British pound",
+"JEP": "Jersey pound"
+},
+"languages": {
+"eng": "English",
+"fra": "French",
+"nrf": "Jèrriais"
+},
+"idd": "+44",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Saint Helier"
+]
+},
+{
+"cca2": "JO",
+"cca3": "JOR",
+"ccn3": "400",
+"name": "Jordan",
+"official": "Hashemite Kingdom of Jordan",
+"native": {
+"ara": "الأردن"
+},
+"altSpellings": [
+"JO",
+"Hashemite Kingdom of Jordan",
+"al-Mamlakah al-Urdunīyah al-Hāshimīyah"
+],
+"currencies": {
+"JOD": "Jordanian dinar"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+962",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Amman"
+]
+},
+{
+"cca2": "JP",
+"cca3": "JPN",
+"ccn3": "392",
+"name": "Japan",
+"official": "Japan",
+"native": {
+"jpn": "日本"
+},
+"altSpellings": [
+"JP",
+"Nippon",
+"Nihon"
+],
+"currencies": {
+"JPY": "Japanese yen"
+},
+"languages": {
+"jpn": "Japanese"
+},
+"idd": "+81",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tokyo"
+]
+},
+{
+"cca2": "KZ",
+"cca3": "KAZ",
+"ccn3": "398",
+"name": "Kazakhstan",
+"official": "Republic of Kazakhstan",
+"native": {
+"kaz": "Қазақстан",
+"rus": "Казахстан"
+},
+"altSpellings": [
+"KZ",
+"Qazaqstan",
+"Казахстан",
+"Republic of Kazakhstan",
+"Қазақстан Республикасы",
+"Qazaqstan Respublïkası",
+"Республика Казахстан",
+"Respublika Kazakhstan"
+],
+"currencies": {
+"KZT": "Kazakhstani tenge"
+},
+"languages": {
+"kaz": "Kazakh",
+"rus": "Russian"
+},
+"idd": "+7",
+"region": "Asia",
+"subregion": "Central Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Astana"
+]
+},
+{
+"cca2": "KE",
+"cca3": "KEN",
+"ccn3": "404",
+"name": "Kenya",
+"official": "Republic of Kenya",
+"native": {
+"eng": "Kenya",
+"swa": "Kenya"
+},
+"altSpellings": [
+"KE",
+"Republic of Kenya",
+"Jamhuri ya Kenya"
+],
+"currencies": {
+"KES": "Kenyan shilling"
+},
+"languages": {
+"eng": "English",
+"swa": "Swahili"
+},
+"idd": "+254",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Nairobi"
+]
+},
+{
+"cca2": "KG",
+"cca3": "KGZ",
+"ccn3": "417",
+"name": "Kyrgyzstan",
+"official": "Kyrgyz Republic",
+"native": {
+"kir": "Кыргызстан",
+"rus": "Киргизия"
+},
+"altSpellings": [
+"KG",
+"Киргизия",
+"Kyrgyz Republic",
+"Кыргыз Республикасы",
+"Kyrgyz Respublikasy"
+],
+"currencies": {
+"KGS": "Kyrgyzstani som"
+},
+"languages": {
+"kir": "Kyrgyz",
+"rus": "Russian"
+},
+"idd": "+996",
+"region": "Asia",
+"subregion": "Central Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bishkek"
+]
+},
+{
+"cca2": "KH",
+"cca3": "KHM",
+"ccn3": "116",
+"name": "Cambodia",
+"official": "Kingdom of Cambodia",
+"native": {
+"khm": "Kâmpŭchéa"
+},
+"altSpellings": [
+"KH",
+"Kingdom of Cambodia"
+],
+"currencies": {
+"KHR": "Cambodian riel",
+"USD": "United States dollar"
+},
+"languages": {
+"khm": "Khmer"
+},
+"idd": "+855",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Phnom Penh"
+]
+},
+{
+"cca2": "KI",
+"cca3": "KIR",
+"ccn3": "296",
+"name": "Kiribati",
+"official": "Independent and Sovereign Republic of Kiribati",
+"native": {
+"eng": "Kiribati",
+"gil": "Kiribati"
+},
+"altSpellings": [
+"KI",
+"Republic of Kiribati",
+"Ribaberiki Kiribati"
+],
+"currencies": {
+"AUD": "Australian dollar",
+"KID": "Kiribati dollar"
+},
+"languages": {
+"eng": "English",
+"gil": "Gilbertese"
+},
+"idd": "+686",
+"region": "Oceania",
+"subregion": "Micronesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"South Tarawa"
+]
+},
+{
+"cca2": "KN",
+"cca3": "KNA",
+"ccn3": "659",
+"name": "Saint Kitts and Nevis",
+"official": "Federation of Saint Christopher and Nevis",
+"native": {
+"eng": "Saint Kitts and Nevis"
+},
+"altSpellings": [
+"KN",
+"Federation of Saint Christopher and Nevis"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1869",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Basseterre"
+]
+},
+{
+"cca2": "KR",
+"cca3": "KOR",
+"ccn3": "410",
+"name": "South Korea",
+"official": "Republic of Korea",
+"native": {
+"kor": "한국"
+},
+"altSpellings": [
+"KR",
+"Korea, Republic of",
+"Republic of Korea",
+"남한",
+"남조선"
+],
+"currencies": {
+"KRW": "South Korean won"
+},
+"languages": {
+"kor": "Korean"
+},
+"idd": "+82",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Seoul"
+]
+},
+{
+"cca2": "XK",
+"cca3": "UNK",
+"ccn3": "",
+"name": "Kosovo",
+"official": "Republic of Kosovo",
+"native": {
+"sqi": "Kosova",
+"srp": "Косово"
+},
+"altSpellings": [
+"XK",
+"Република Косово"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"sqi": "Albanian",
+"srp": "Serbian"
+},
+"idd": "+383",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": null,
+"unMember": false,
+"status": "user-assigned",
+"capital": [
+"Pristina"
+]
+},
+{
+"cca2": "KW",
+"cca3": "KWT",
+"ccn3": "414",
+"name": "Kuwait",
+"official": "State of Kuwait",
+"native": {
+"ara": "الكويت"
+},
+"altSpellings": [
+"KW",
+"State of Kuwait",
+"Dawlat al-Kuwait"
+],
+"currencies": {
+"KWD": "Kuwaiti dinar"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+965",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kuwait City"
+]
+},
+{
+"cca2": "LA",
+"cca3": "LAO",
+"ccn3": "418",
+"name": "Laos",
+"official": "Lao People's Democratic Republic",
+"native": {
+"lao": "ສປປລາວ"
+},
+"altSpellings": [
+"LA",
+"Lao",
+"Lao People's Democratic Republic",
+"Sathalanalat Paxathipatai Paxaxon Lao"
+],
+"currencies": {
+"LAK": "Lao kip"
+},
+"languages": {
+"lao": "Lao"
+},
+"idd": "+856",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Vientiane"
+]
+},
+{
+"cca2": "LB",
+"cca3": "LBN",
+"ccn3": "422",
+"name": "Lebanon",
+"official": "Lebanese Republic",
+"native": {
+"ara": "لبنان",
+"fra": "Liban"
+},
+"altSpellings": [
+"LB",
+"Lebanese Republic",
+"Al-Jumhūrīyah Al-Libnānīyah"
+],
+"currencies": {
+"LBP": "Lebanese pound"
+},
+"languages": {
+"ara": "Arabic",
+"fra": "French"
+},
+"idd": "+961",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Beirut"
+]
+},
+{
+"cca2": "LR",
+"cca3": "LBR",
+"ccn3": "430",
+"name": "Liberia",
+"official": "Republic of Liberia",
+"native": {
+"eng": "Liberia"
+},
+"altSpellings": [
+"LR",
+"Republic of Liberia"
+],
+"currencies": {
+"LRD": "Liberian dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+231",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Monrovia"
+]
+},
+{
+"cca2": "LY",
+"cca3": "LBY",
+"ccn3": "434",
+"name": "Libya",
+"official": "State of Libya",
+"native": {
+"ara": "ليبيا"
+},
+"altSpellings": [
+"LY",
+"State of Libya",
+"Dawlat Libya"
+],
+"currencies": {
+"LYD": "Libyan dinar"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+218",
+"region": "Africa",
+"subregion": "Northern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tripoli"
+]
+},
+{
+"cca2": "LC",
+"cca3": "LCA",
+"ccn3": "662",
+"name": "Saint Lucia",
+"official": "Saint Lucia",
+"native": {
+"eng": "Saint Lucia"
+},
+"altSpellings": [
+"LC"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1758",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Castries"
+]
+},
+{
+"cca2": "LI",
+"cca3": "LIE",
+"ccn3": "438",
+"name": "Liechtenstein",
+"official": "Principality of Liechtenstein",
+"native": {
+"deu": "Liechtenstein"
+},
+"altSpellings": [
+"LI",
+"Principality of Liechtenstein",
+"Fürstentum Liechtenstein"
+],
+"currencies": {
+"CHF": "Swiss franc"
+},
+"languages": {
+"deu": "German"
+},
+"idd": "+423",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Vaduz"
+]
+},
+{
+"cca2": "LK",
+"cca3": "LKA",
+"ccn3": "144",
+"name": "Sri Lanka",
+"official": "Democratic Socialist Republic of Sri Lanka",
+"native": {
+"sin": "ශ්‍රී ලංකාව",
+"tam": "இலங்கை"
+},
+"altSpellings": [
+"LK",
+"ilaṅkai",
+"Democratic Socialist Republic of Sri Lanka"
+],
+"currencies": {
+"LKR": "Sri Lankan rupee"
+},
+"languages": {
+"sin": "Sinhala",
+"tam": "Tamil"
+},
+"idd": "+94",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Colombo"
+]
+},
+{
+"cca2": "LS",
+"cca3": "LSO",
+"ccn3": "426",
+"name": "Lesotho",
+"official": "Kingdom of Lesotho",
+"native": {
+"eng": "Lesotho",
+"sot": "Lesotho"
+},
+"altSpellings": [
+"LS",
+"Kingdom of Lesotho",
+"Muso oa Lesotho"
+],
+"currencies": {
+"LSL": "Lesotho loti",
+"ZAR": "South African rand"
+},
+"languages": {
+"eng": "English",
+"sot": "Sotho"
+},
+"idd": "+266",
+"region": "Africa",
+"subregion": "Southern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Maseru"
+]
+},
+{
+"cca2": "LT",
+"cca3": "LTU",
+"ccn3": "440",
+"name": "Lithuania",
+"official": "Republic of Lithuania",
+"native": {
+"lit": "Lietuva"
+},
+"altSpellings": [
+"LT",
+"Republic of Lithuania",
+"Lietuvos Respublika"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"lit": "Lithuanian"
+},
+"idd": "+370",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Vilnius"
+]
+},
+{
+"cca2": "LU",
+"cca3": "LUX",
+"ccn3": "442",
+"name": "Luxembourg",
+"official": "Grand Duchy of Luxembourg",
+"native": {
+"deu": "Luxemburg",
+"fra": "Luxembourg",
+"ltz": "Lëtzebuerg"
+},
+"altSpellings": [
+"LU",
+"Grand Duchy of Luxembourg",
+"Grand-Duché de Luxembourg",
+"Großherzogtum Luxemburg",
+"Groussherzogtum Lëtzebuerg"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"deu": "German",
+"fra": "French",
+"ltz": "Luxembourgish"
+},
+"idd": "+352",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Luxembourg"
+]
+},
+{
+"cca2": "LV",
+"cca3": "LVA",
+"ccn3": "428",
+"name": "Latvia",
+"official": "Republic of Latvia",
+"native": {
+"lav": "Latvija"
+},
+"altSpellings": [
+"LV",
+"Republic of Latvia",
+"Latvijas Republika"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"lav": "Latvian"
+},
+"idd": "+371",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Riga"
+]
+},
+{
+"cca2": "MO",
+"cca3": "MAC",
+"ccn3": "446",
+"name": "Macau",
+"official": "Macao Special Administrative Region of the People's Republic of China",
+"native": {
+"por": "Macau",
+"zho": "澳门"
+},
+"altSpellings": [
+"MO",
+"澳门",
+"Macao",
+"Macao Special Administrative Region of the People's Republic of China",
+"中華人民共和國澳門特別行政區",
+"Região Administrativa Especial de Macau da República Popular da China"
+],
+"currencies": {
+"MOP": "Macanese pataca"
+},
+"languages": {
+"por": "Portuguese",
+"zho": "Chinese"
+},
+"idd": "+853",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": []
+},
+{
+"cca2": "MF",
+"cca3": "MAF",
+"ccn3": "663",
+"name": "Saint Martin",
+"official": "Saint Martin",
+"native": {
+"fra": "Saint-Martin"
+},
+"altSpellings": [
+"MF",
+"Collectivity of Saint Martin",
+"Collectivité de Saint-Martin",
+"Saint Martin (French part)"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+590",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Marigot"
+]
+},
+{
+"cca2": "MA",
+"cca3": "MAR",
+"ccn3": "504",
+"name": "Morocco",
+"official": "Kingdom of Morocco",
+"native": {
+"ara": "المغرب",
+"ber": "ⵍⵎⴰⵖⵔⵉⴱ"
+},
+"altSpellings": [
+"MA",
+"Kingdom of Morocco",
+"Al-Mamlakah al-Maġribiyah"
+],
+"currencies": {
+"MAD": "Moroccan dirham"
+},
+"languages": {
+"ara": "Arabic",
+"ber": "Berber"
+},
+"idd": "+212",
+"region": "Africa",
+"subregion": "Northern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Rabat"
+]
+},
+{
+"cca2": "MC",
+"cca3": "MCO",
+"ccn3": "492",
+"name": "Monaco",
+"official": "Principality of Monaco",
+"native": {
+"fra": "Monaco"
+},
+"altSpellings": [
+"MC",
+"Principality of Monaco",
+"Principauté de Monaco"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+377",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Monaco"
+]
+},
+{
+"cca2": "MD",
+"cca3": "MDA",
+"ccn3": "498",
+"name": "Moldova",
+"official": "Republic of Moldova",
+"native": {
+"ron": "Moldova"
+},
+"altSpellings": [
+"MD",
+"Moldova, Republic of",
+"Republic of Moldova",
+"Republica Moldova"
+],
+"currencies": {
+"MDL": "Moldovan leu"
+},
+"languages": {
+"ron": "Moldavian"
+},
+"idd": "+373",
+"region": "Europe",
+"subregion": "Eastern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Chișinău"
+]
+},
+{
+"cca2": "MG",
+"cca3": "MDG",
+"ccn3": "450",
+"name": "Madagascar",
+"official": "Republic of Madagascar",
+"native": {
+"fra": "Madagascar",
+"mlg": "Madagasikara"
+},
+"altSpellings": [
+"MG",
+"Republic of Madagascar",
+"Repoblikan'i Madagasikara",
+"République de Madagascar"
+],
+"currencies": {
+"MGA": "Malagasy ariary"
+},
+"languages": {
+"fra": "French",
+"mlg": "Malagasy"
+},
+"idd": "+261",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Antananarivo"
+]
+},
+{
+"cca2": "MV",
+"cca3": "MDV",
+"ccn3": "462",
+"name": "Maldives",
+"official": "Republic of the Maldives",
+"native": {
+"div": "ދިވެހިރާއްޖޭގެ"
+},
+"altSpellings": [
+"MV",
+"Maldive Islands",
+"Republic of the Maldives",
+"Dhivehi Raajjeyge Jumhooriyya"
+],
+"currencies": {
+"MVR": "Maldivian rufiyaa"
+},
+"languages": {
+"div": "Maldivian"
+},
+"idd": "+960",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Malé"
+]
+},
+{
+"cca2": "MX",
+"cca3": "MEX",
+"ccn3": "484",
+"name": "Mexico",
+"official": "United Mexican States",
+"native": {
+"spa": "México"
+},
+"altSpellings": [
+"MX",
+"Mexicanos",
+"United Mexican States",
+"Estados Unidos Mexicanos"
+],
+"currencies": {
+"MXN": "Mexican peso"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+52",
+"region": "Americas",
+"subregion": "North America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Mexico City"
+]
+},
+{
+"cca2": "MH",
+"cca3": "MHL",
+"ccn3": "584",
+"name": "Marshall Islands",
+"official": "Republic of the Marshall Islands",
+"native": {
+"eng": "Marshall Islands",
+"mah": "M̧ajeļ"
+},
+"altSpellings": [
+"MH",
+"Republic of the Marshall Islands",
+"Aolepān Aorōkin M̧ajeļ"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English",
+"mah": "Marshallese"
+},
+"idd": "+692",
+"region": "Oceania",
+"subregion": "Micronesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Majuro"
+]
+},
+{
+"cca2": "MK",
+"cca3": "MKD",
+"ccn3": "807",
+"name": "North Macedonia",
+"official": "Republic of North Macedonia",
+"native": {
+"mkd": "Македонија"
+},
+"altSpellings": [
+"MK",
+"The former Yugoslav Republic of Macedonia",
+"Republic of North Macedonia",
+"Macedonia, The Former Yugoslav Republic of",
+"Република Северна Македонија",
+"Macedonia"
+],
+"currencies": {
+"MKD": "denar"
+},
+"languages": {
+"mkd": "Macedonian"
+},
+"idd": "+389",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Skopje"
+]
+},
+{
+"cca2": "ML",
+"cca3": "MLI",
+"ccn3": "466",
+"name": "Mali",
+"official": "Republic of Mali",
+"native": {
+"fra": "Mali"
+},
+"altSpellings": [
+"ML",
+"Republic of Mali",
+"République du Mali"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+223",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bamako"
+]
+},
+{
+"cca2": "MT",
+"cca3": "MLT",
+"ccn3": "470",
+"name": "Malta",
+"official": "Republic of Malta",
+"native": {
+"eng": "Malta",
+"mlt": "Malta"
+},
+"altSpellings": [
+"MT",
+"Republic of Malta",
+"Repubblika ta' Malta"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"eng": "English",
+"mlt": "Maltese"
+},
+"idd": "+356",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Valletta"
+]
+},
+{
+"cca2": "MM",
+"cca3": "MMR",
+"ccn3": "104",
+"name": "Myanmar",
+"official": "Republic of the Union of Myanmar",
+"native": {
+"mya": "မြန်မာ"
+},
+"altSpellings": [
+"MM",
+"Burma",
+"Republic of the Union of Myanmar",
+"Pyidaunzu Thanmăda Myăma Nainngandaw"
+],
+"currencies": {
+"MMK": "Burmese kyat"
+},
+"languages": {
+"mya": "Burmese"
+},
+"idd": "+95",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Naypyidaw"
+]
+},
+{
+"cca2": "ME",
+"cca3": "MNE",
+"ccn3": "499",
+"name": "Montenegro",
+"official": "Montenegro",
+"native": {
+"cnr": "Црна Гора"
+},
+"altSpellings": [
+"ME",
+"Crna Gora"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"cnr": "Montenegrin"
+},
+"idd": "+382",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Podgorica"
+]
+},
+{
+"cca2": "MN",
+"cca3": "MNG",
+"ccn3": "496",
+"name": "Mongolia",
+"official": "Mongolia",
+"native": {
+"mon": "Монгол улс"
+},
+"altSpellings": [
+"MN"
+],
+"currencies": {
+"MNT": "Mongolian tögrög"
+},
+"languages": {
+"mon": "Mongolian"
+},
+"idd": "+976",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ulan Bator"
+]
+},
+{
+"cca2": "MP",
+"cca3": "MNP",
+"ccn3": "580",
+"name": "Northern Mariana Islands",
+"official": "Commonwealth of the Northern Mariana Islands",
+"native": {
+"cal": "Northern Mariana Islands",
+"cha": "Na Islas Mariånas",
+"eng": "Northern Mariana Islands"
+},
+"altSpellings": [
+"MP",
+"Commonwealth of the Northern Mariana Islands",
+"Sankattan Siha Na Islas Mariånas"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"cal": "Carolinian",
+"cha": "Chamorro",
+"eng": "English"
+},
+"idd": "+1670",
+"region": "Oceania",
+"subregion": "Micronesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Saipan"
+]
+},
+{
+"cca2": "MZ",
+"cca3": "MOZ",
+"ccn3": "508",
+"name": "Mozambique",
+"official": "Republic of Mozambique",
+"native": {
+"por": "Moçambique"
+},
+"altSpellings": [
+"MZ",
+"Republic of Mozambique",
+"República de Moçambique"
+],
+"currencies": {
+"MZN": "Mozambican metical"
+},
+"languages": {
+"por": "Portuguese"
+},
+"idd": "+258",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Maputo"
+]
+},
+{
+"cca2": "MR",
+"cca3": "MRT",
+"ccn3": "478",
+"name": "Mauritania",
+"official": "Islamic Republic of Mauritania",
+"native": {
+"ara": "موريتانيا"
+},
+"altSpellings": [
+"MR",
+"Islamic Republic of Mauritania",
+"al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah"
+],
+"currencies": {
+"MRU": "Mauritanian ouguiya"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+222",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Nouakchott"
+]
+},
+{
+"cca2": "MS",
+"cca3": "MSR",
+"ccn3": "500",
+"name": "Montserrat",
+"official": "Montserrat",
+"native": {
+"eng": "Montserrat"
+},
+"altSpellings": [
+"MS"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1664",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Plymouth"
+]
+},
+{
+"cca2": "MQ",
+"cca3": "MTQ",
+"ccn3": "474",
+"name": "Martinique",
+"official": "Martinique",
+"native": {
+"fra": "Martinique"
+},
+"altSpellings": [
+"MQ"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+596",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Fort-de-France"
+]
+},
+{
+"cca2": "MU",
+"cca3": "MUS",
+"ccn3": "480",
+"name": "Mauritius",
+"official": "Republic of Mauritius",
+"native": {
+"eng": "Mauritius",
+"fra": "Maurice",
+"mfe": "Moris"
+},
+"altSpellings": [
+"MU",
+"Republic of Mauritius",
+"République de Maurice"
+],
+"currencies": {
+"MUR": "Mauritian rupee"
+},
+"languages": {
+"eng": "English",
+"fra": "French",
+"mfe": "Mauritian Creole"
+},
+"idd": "+230",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Port Louis"
+]
+},
+{
+"cca2": "MW",
+"cca3": "MWI",
+"ccn3": "454",
+"name": "Malawi",
+"official": "Republic of Malawi",
+"native": {
+"eng": "Malawi",
+"nya": "Malaŵi"
+},
+"altSpellings": [
+"MW",
+"Republic of Malawi"
+],
+"currencies": {
+"MWK": "Malawian kwacha"
+},
+"languages": {
+"eng": "English",
+"nya": "Chewa"
+},
+"idd": "+265",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Lilongwe"
+]
+},
+{
+"cca2": "MY",
+"cca3": "MYS",
+"ccn3": "458",
+"name": "Malaysia",
+"official": "Malaysia",
+"native": {
+"eng": "Malaysia",
+"msa": "مليسيا"
+},
+"altSpellings": [
+"MY"
+],
+"currencies": {
+"MYR": "Malaysian ringgit"
+},
+"languages": {
+"eng": "English",
+"msa": "Malay"
+},
+"idd": "+60",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kuala Lumpur"
+]
+},
+{
+"cca2": "YT",
+"cca3": "MYT",
+"ccn3": "175",
+"name": "Mayotte",
+"official": "Department of Mayotte",
+"native": {
+"fra": "Mayotte"
+},
+"altSpellings": [
+"YT",
+"Department of Mayotte",
+"Département de Mayotte"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+262",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Mamoudzou"
+]
+},
+{
+"cca2": "NA",
+"cca3": "NAM",
+"ccn3": "516",
+"name": "Namibia",
+"official": "Republic of Namibia",
+"native": {
+"afr": "Namibië",
+"deu": "Namibia",
+"eng": "Namibia",
+"her": "Namibia",
+"hgm": "Namibia",
+"kwn": "Namibia",
+"loz": "Namibia",
+"ndo": "Namibia",
+"tsn": "Namibia"
+},
+"altSpellings": [
+"NA",
+"Namibië",
+"Republic of Namibia"
+],
+"currencies": {
+"NAD": "Namibian dollar",
+"ZAR": "South African rand"
+},
+"languages": {
+"afr": "Afrikaans",
+"deu": "German",
+"eng": "English",
+"her": "Herero",
+"hgm": "Khoekhoe",
+"kwn": "Kwangali",
+"loz": "Lozi",
+"ndo": "Ndonga",
+"tsn": "Tswana"
+},
+"idd": "+264",
+"region": "Africa",
+"subregion": "Southern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Windhoek"
+]
+},
+{
+"cca2": "NC",
+"cca3": "NCL",
+"ccn3": "540",
+"name": "New Caledonia",
+"official": "New Caledonia",
+"native": {
+"fra": "Nouvelle-Calédonie"
+},
+"altSpellings": [
+"NC"
+],
+"currencies": {
+"XPF": "CFP franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+687",
+"region": "Oceania",
+"subregion": "Melanesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Nouméa"
+]
+},
+{
+"cca2": "NE",
+"cca3": "NER",
+"ccn3": "562",
+"name": "Niger",
+"official": "Republic of Niger",
+"native": {
+"fra": "Niger"
+},
+"altSpellings": [
+"NE",
+"Nijar"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+227",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Niamey"
+]
+},
+{
+"cca2": "NF",
+"cca3": "NFK",
+"ccn3": "574",
+"name": "Norfolk Island",
+"official": "Territory of Norfolk Island",
+"native": {
+"eng": "Norfolk Island",
+"pih": "Norf'k Ailen"
+},
+"altSpellings": [
+"NF",
+"Territory of Norfolk Island",
+"Teratri of Norf'k Ailen"
+],
+"currencies": {
+"AUD": "Australian dollar"
+},
+"languages": {
+"eng": "English",
+"pih": "Norfuk"
+},
+"idd": "+672",
+"region": "Oceania",
+"subregion": "Australia and New Zealand",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Kingston"
+]
+},
+{
+"cca2": "NG",
+"cca3": "NGA",
+"ccn3": "566",
+"name": "Nigeria",
+"official": "Federal Republic of Nigeria",
+"native": {
+"eng": "Nigeria"
+},
+"altSpellings": [
+"NG",
+"Nijeriya",
+"Naíjíríà",
+"Federal Republic of Nigeria"
+],
+"currencies": {
+"NGN": "Nigerian naira"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+234",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Abuja"
+]
+},
+{
+"cca2": "NI",
+"cca3": "NIC",
+"ccn3": "558",
+"name": "Nicaragua",
+"official": "Republic of Nicaragua",
+"native": {
+"spa": "Nicaragua"
+},
+"altSpellings": [
+"NI",
+"Republic of Nicaragua",
+"República de Nicaragua"
+],
+"currencies": {
+"NIO": "Nicaraguan córdoba"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+505",
+"region": "Americas",
+"subregion": "Central America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Managua"
+]
+},
+{
+"cca2": "NU",
+"cca3": "NIU",
+"ccn3": "570",
+"name": "Niue",
+"official": "Niue",
+"native": {
+"eng": "Niue",
+"niu": "Niuē"
+},
+"altSpellings": [
+"NU"
+],
+"currencies": {
+"NZD": "New Zealand dollar"
+},
+"languages": {
+"eng": "English",
+"niu": "Niuean"
+},
+"idd": "+683",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Alofi"
+]
+},
+{
+"cca2": "NL",
+"cca3": "NLD",
+"ccn3": "528",
+"name": "Netherlands",
+"official": "Kingdom of the Netherlands",
+"native": {
+"nld": "Nederland"
+},
+"altSpellings": [
+"NL",
+"Holland",
+"Nederland",
+"The Netherlands"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"nld": "Dutch"
+},
+"idd": "+31",
+"region": "Europe",
+"subregion": "Western Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Amsterdam"
+]
+},
+{
+"cca2": "NO",
+"cca3": "NOR",
+"ccn3": "578",
+"name": "Norway",
+"official": "Kingdom of Norway",
+"native": {
+"nno": "Noreg",
+"nob": "Norge",
+"smi": "Norgga"
+},
+"altSpellings": [
+"NO",
+"Norge",
+"Noreg",
+"Kingdom of Norway",
+"Kongeriket Norge",
+"Kongeriket Noreg"
+],
+"currencies": {
+"NOK": "Norwegian krone"
+},
+"languages": {
+"nno": "Norwegian Nynorsk",
+"nob": "Norwegian Bokmål",
+"smi": "Sami"
+},
+"idd": "+47",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Oslo"
+]
+},
+{
+"cca2": "NP",
+"cca3": "NPL",
+"ccn3": "524",
+"name": "Nepal",
+"official": "Federal Democratic Republic of Nepal",
+"native": {
+"nep": "नेपाल"
+},
+"altSpellings": [
+"NP",
+"Federal Democratic Republic of Nepal",
+"Loktāntrik Ganatantra Nepāl"
+],
+"currencies": {
+"NPR": "Nepalese rupee"
+},
+"languages": {
+"nep": "Nepali"
+},
+"idd": "+977",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kathmandu"
+]
+},
+{
+"cca2": "NR",
+"cca3": "NRU",
+"ccn3": "520",
+"name": "Nauru",
+"official": "Republic of Nauru",
+"native": {
+"eng": "Nauru",
+"nau": "Nauru"
+},
+"altSpellings": [
+"NR",
+"Naoero",
+"Pleasant Island",
+"Republic of Nauru",
+"Ripublik Naoero"
+],
+"currencies": {
+"AUD": "Australian dollar"
+},
+"languages": {
+"eng": "English",
+"nau": "Nauru"
+},
+"idd": "+674",
+"region": "Oceania",
+"subregion": "Micronesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Yaren"
+]
+},
+{
+"cca2": "NZ",
+"cca3": "NZL",
+"ccn3": "554",
+"name": "New Zealand",
+"official": "New Zealand",
+"native": {
+"eng": "New Zealand",
+"mri": "Aotearoa",
+"nzs": "New Zealand"
+},
+"altSpellings": [
+"NZ",
+"Aotearoa"
+],
+"currencies": {
+"NZD": "New Zealand dollar"
+},
+"languages": {
+"eng": "English",
+"mri": "Māori",
+"nzs": "New Zealand Sign Language"
+},
+"idd": "+64",
+"region": "Oceania",
+"subregion": "Australia and New Zealand",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Wellington"
+]
+},
+{
+"cca2": "OM",
+"cca3": "OMN",
+"ccn3": "512",
+"name": "Oman",
+"official": "Sultanate of Oman",
+"native": {
+"ara": "عمان"
+},
+"altSpellings": [
+"OM",
+"Sultanate of Oman",
+"Salṭanat ʻUmān"
+],
+"currencies": {
+"OMR": "Omani rial"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+968",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Muscat"
+]
+},
+{
+"cca2": "PK",
+"cca3": "PAK",
+"ccn3": "586",
+"name": "Pakistan",
+"official": "Islamic Republic of Pakistan",
+"native": {
+"eng": "Pakistan",
+"urd": "پاكستان"
+},
+"altSpellings": [
+"PK",
+"Pākistān",
+"Islamic Republic of Pakistan",
+"Islāmī Jumhūriya'eh Pākistān"
+],
+"currencies": {
+"PKR": "Pakistani rupee"
+},
+"languages": {
+"eng": "English",
+"urd": "Urdu"
+},
+"idd": "+92",
+"region": "Asia",
+"subregion": "Southern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Islamabad"
+]
+},
+{
+"cca2": "PA",
+"cca3": "PAN",
+"ccn3": "591",
+"name": "Panama",
+"official": "Republic of Panama",
+"native": {
+"spa": "Panamá"
+},
+"altSpellings": [
+"PA",
+"Republic of Panama",
+"República de Panamá"
+],
+"currencies": {
+"PAB": "Panamanian balboa",
+"USD": "United States dollar"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+507",
+"region": "Americas",
+"subregion": "Central America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Panama City"
+]
+},
+{
+"cca2": "PN",
+"cca3": "PCN",
+"ccn3": "612",
+"name": "Pitcairn Islands",
+"official": "Pitcairn Group of Islands",
+"native": {
+"eng": "Pitcairn Islands"
+},
+"altSpellings": [
+"PN",
+"Pitcairn",
+"Pitcairn Henderson Ducie and Oeno Islands"
+],
+"currencies": {
+"NZD": "New Zealand dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+64",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Adamstown"
+]
+},
+{
+"cca2": "PE",
+"cca3": "PER",
+"ccn3": "604",
+"name": "Peru",
+"official": "Republic of Peru",
+"native": {
+"aym": "Piruw",
+"que": "Piruw",
+"spa": "Perú"
+},
+"altSpellings": [
+"PE",
+"Republic of Peru",
+"República del Perú"
+],
+"currencies": {
+"PEN": "Peruvian sol"
+},
+"languages": {
+"aym": "Aymara",
+"que": "Quechua",
+"spa": "Spanish"
+},
+"idd": "+51",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Lima"
+]
+},
+{
+"cca2": "PH",
+"cca3": "PHL",
+"ccn3": "608",
+"name": "Philippines",
+"official": "Republic of the Philippines",
+"native": {
+"eng": "Philippines",
+"fil": "Pilipinas"
+},
+"altSpellings": [
+"PH",
+"Republic of the Philippines",
+"Repúblika ng Pilipinas"
+],
+"currencies": {
+"PHP": "Philippine peso"
+},
+"languages": {
+"eng": "English",
+"fil": "Filipino"
+},
+"idd": "+63",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Manila"
+]
+},
+{
+"cca2": "PW",
+"cca3": "PLW",
+"ccn3": "585",
+"name": "Palau",
+"official": "Republic of Palau",
+"native": {
+"eng": "Palau",
+"pau": "Belau"
+},
+"altSpellings": [
+"PW",
+"Republic of Palau",
+"Beluu er a Belau"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English",
+"pau": "Palauan"
+},
+"idd": "+680",
+"region": "Oceania",
+"subregion": "Micronesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ngerulmud"
+]
+},
+{
+"cca2": "PG",
+"cca3": "PNG",
+"ccn3": "598",
+"name": "Papua New Guinea",
+"official": "Independent State of Papua New Guinea",
+"native": {
+"eng": "Papua New Guinea",
+"hmo": "Papua Niu Gini",
+"tpi": "Papua Niugini"
+},
+"altSpellings": [
+"PG",
+"Independent State of Papua New Guinea",
+"Independen Stet bilong Papua Niugini"
+],
+"currencies": {
+"PGK": "Papua New Guinean kina"
+},
+"languages": {
+"eng": "English",
+"hmo": "Hiri Motu",
+"tpi": "Tok Pisin"
+},
+"idd": "+675",
+"region": "Oceania",
+"subregion": "Melanesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Port Moresby"
+]
+},
+{
+"cca2": "PL",
+"cca3": "POL",
+"ccn3": "616",
+"name": "Poland",
+"official": "Republic of Poland",
+"native": {
+"pol": "Polska"
+},
+"altSpellings": [
+"PL",
+"Republic of Poland",
+"Rzeczpospolita Polska"
+],
+"currencies": {
+"PLN": "Polish złoty"
+},
+"languages": {
+"pol": "Polish"
+},
+"idd": "+48",
+"region": "Europe",
+"subregion": "Central Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Warsaw"
+]
+},
+{
+"cca2": "PR",
+"cca3": "PRI",
+"ccn3": "630",
+"name": "Puerto Rico",
+"official": "Commonwealth of Puerto Rico",
+"native": {
+"eng": "Puerto Rico",
+"spa": "Puerto Rico"
+},
+"altSpellings": [
+"PR",
+"Commonwealth of Puerto Rico",
+"Estado Libre Asociado de Puerto Rico"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English",
+"spa": "Spanish"
+},
+"idd": "+1",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"San Juan"
+]
+},
+{
+"cca2": "KP",
+"cca3": "PRK",
+"ccn3": "408",
+"name": "North Korea",
+"official": "Democratic People's Republic of Korea",
+"native": {
+"kor": "조선"
+},
+"altSpellings": [
+"KP",
+"Democratic People's Republic of Korea",
+"DPRK",
+"조선민주주의인민공화국",
+"Chosŏn Minjujuŭi Inmin Konghwaguk",
+"Korea, Democratic People's Republic of",
+"북한",
+"북조선"
+],
+"currencies": {
+"KPW": "North Korean won"
+},
+"languages": {
+"kor": "Korean"
+},
+"idd": "+850",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Pyongyang"
+]
+},
+{
+"cca2": "PT",
+"cca3": "PRT",
+"ccn3": "620",
+"name": "Portugal",
+"official": "Portuguese Republic",
+"native": {
+"por": "Portugal"
+},
+"altSpellings": [
+"PT",
+"Portuguesa",
+"Portuguese Republic",
+"República Portuguesa"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"por": "Portuguese"
+},
+"idd": "+351",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Lisbon"
+]
+},
+{
+"cca2": "PY",
+"cca3": "PRY",
+"ccn3": "600",
+"name": "Paraguay",
+"official": "Republic of Paraguay",
+"native": {
+"grn": "Paraguái",
+"spa": "Paraguay"
+},
+"altSpellings": [
+"PY",
+"Republic of Paraguay",
+"República del Paraguay",
+"Tetã Paraguái"
+],
+"currencies": {
+"PYG": "Paraguayan guaraní"
+},
+"languages": {
+"grn": "Guaraní",
+"spa": "Spanish"
+},
+"idd": "+595",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Asunción"
+]
+},
+{
+"cca2": "PS",
+"cca3": "PSE",
+"ccn3": "275",
+"name": "Palestine",
+"official": "State of Palestine",
+"native": {
+"ara": "فلسطين"
+},
+"altSpellings": [
+"PS",
+"Palestine, State of",
+"State of Palestine",
+"Dawlat Filasṭin"
+],
+"currencies": {
+"EGP": "Egyptian pound",
+"ILS": "Israeli new shekel",
+"JOD": "Jordanian dinar"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+970",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Ramallah"
+]
+},
+{
+"cca2": "PF",
+"cca3": "PYF",
+"ccn3": "258",
+"name": "French Polynesia",
+"official": "French Polynesia",
+"native": {
+"fra": "Polynésie française"
+},
+"altSpellings": [
+"PF",
+"Polynésie française",
+"French Polynesia",
+"Pōrīnetia Farāni"
+],
+"currencies": {
+"XPF": "CFP franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+689",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Papeetē"
+]
+},
+{
+"cca2": "QA",
+"cca3": "QAT",
+"ccn3": "634",
+"name": "Qatar",
+"official": "State of Qatar",
+"native": {
+"ara": "قطر"
+},
+"altSpellings": [
+"QA",
+"State of Qatar",
+"Dawlat Qaṭar"
+],
+"currencies": {
+"QAR": "Qatari riyal"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+974",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Doha"
+]
+},
+{
+"cca2": "RE",
+"cca3": "REU",
+"ccn3": "638",
+"name": "Réunion",
+"official": "Réunion Island",
+"native": {
+"fra": "La Réunion"
+},
+"altSpellings": [
+"RE",
+"Reunion"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+262",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Saint-Denis"
+]
+},
+{
+"cca2": "RO",
+"cca3": "ROU",
+"ccn3": "642",
+"name": "Romania",
+"official": "Romania",
+"native": {
+"ron": "România"
+},
+"altSpellings": [
+"RO",
+"Rumania",
+"Roumania",
+"România"
+],
+"currencies": {
+"RON": "Romanian leu"
+},
+"languages": {
+"ron": "Romanian"
+},
+"idd": "+40",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bucharest"
+]
+},
+{
+"cca2": "RU",
+"cca3": "RUS",
+"ccn3": "643",
+"name": "Russia",
+"official": "Russian Federation",
+"native": {
+"rus": "Россия"
+},
+"altSpellings": [
+"RU",
+"Russian Federation",
+"Российская Федерация"
+],
+"currencies": {
+"RUB": "Russian ruble"
+},
+"languages": {
+"rus": "Russian"
+},
+"idd": "+7",
+"region": "Europe",
+"subregion": "Eastern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Moscow"
+]
+},
+{
+"cca2": "RW",
+"cca3": "RWA",
+"ccn3": "646",
+"name": "Rwanda",
+"official": "Republic of Rwanda",
+"native": {
+"eng": "Rwanda",
+"fra": "Rwanda",
+"kin": "Rwanda"
+},
+"altSpellings": [
+"RW",
+"Republic of Rwanda",
+"Repubulika y'u Rwanda",
+"République du Rwanda"
+],
+"currencies": {
+"RWF": "Rwandan franc"
+},
+"languages": {
+"eng": "English",
+"fra": "French",
+"kin": "Kinyarwanda"
+},
+"idd": "+250",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kigali"
+]
+},
+{
+"cca2": "SA",
+"cca3": "SAU",
+"ccn3": "682",
+"name": "Saudi Arabia",
+"official": "Kingdom of Saudi Arabia",
+"native": {
+"ara": "السعودية"
+},
+"altSpellings": [
+"Saudi",
+"SA",
+"Kingdom of Saudi Arabia",
+"Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah"
+],
+"currencies": {
+"SAR": "Saudi riyal"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+966",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Riyadh"
+]
+},
+{
+"cca2": "SD",
+"cca3": "SDN",
+"ccn3": "729",
+"name": "Sudan",
+"official": "Republic of the Sudan",
+"native": {
+"ara": "السودان",
+"eng": "Sudan"
+},
+"altSpellings": [
+"SD",
+"Republic of the Sudan",
+"Jumhūrīyat as-Sūdān"
+],
+"currencies": {
+"SDG": "Sudanese pound"
+},
+"languages": {
+"ara": "Arabic",
+"eng": "English"
+},
+"idd": "+249",
+"region": "Africa",
+"subregion": "Northern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Khartoum"
+]
+},
+{
+"cca2": "SN",
+"cca3": "SEN",
+"ccn3": "686",
+"name": "Senegal",
+"official": "Republic of Senegal",
+"native": {
+"fra": "Sénégal"
+},
+"altSpellings": [
+"SN",
+"Republic of Senegal",
+"République du Sénégal"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+221",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Dakar"
+]
+},
+{
+"cca2": "SG",
+"cca3": "SGP",
+"ccn3": "702",
+"name": "Singapore",
+"official": "Republic of Singapore",
+"native": {
+"eng": "Singapore",
+"msa": "Singapura",
+"tam": "சிங்கப்பூர்",
+"zho": "新加坡"
+},
+"altSpellings": [
+"SG",
+"Singapura",
+"Republik Singapura",
+"新加坡共和国"
+],
+"currencies": {
+"SGD": "Singapore dollar"
+},
+"languages": {
+"eng": "English",
+"msa": "Malay",
+"tam": "Tamil",
+"zho": "Chinese"
+},
+"idd": "+65",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Singapore"
+]
+},
+{
+"cca2": "GS",
+"cca3": "SGS",
+"ccn3": "239",
+"name": "South Georgia",
+"official": "South Georgia and the South Sandwich Islands",
+"native": {
+"eng": "South Georgia"
+},
+"altSpellings": [
+"GS",
+"South Georgia and the South Sandwich Islands"
+],
+"currencies": {
+"SHP": "Saint Helena pound"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+500",
+"region": "Antarctic",
+"subregion": "",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"King Edward Point"
+]
+},
+{
+"cca2": "SJ",
+"cca3": "SJM",
+"ccn3": "744",
+"name": "Svalbard and Jan Mayen",
+"official": "Svalbard og Jan Mayen",
+"native": {
+"nor": "Svalbard og Jan Mayen"
+},
+"altSpellings": [
+"SJ",
+"Svalbard and Jan Mayen Islands"
+],
+"currencies": {
+"NOK": "krone"
+},
+"languages": {
+"nor": "Norwegian"
+},
+"idd": "+4779",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Longyearbyen"
+]
+},
+{
+"cca2": "SB",
+"cca3": "SLB",
+"ccn3": "090",
+"name": "Solomon Islands",
+"official": "Solomon Islands",
+"native": {
+"eng": "Solomon Islands"
+},
+"altSpellings": [
+"SB"
+],
+"currencies": {
+"SBD": "Solomon Islands dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+677",
+"region": "Oceania",
+"subregion": "Melanesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Honiara"
+]
+},
+{
+"cca2": "SL",
+"cca3": "SLE",
+"ccn3": "694",
+"name": "Sierra Leone",
+"official": "Republic of Sierra Leone",
+"native": {
+"eng": "Sierra Leone"
+},
+"altSpellings": [
+"SL",
+"Republic of Sierra Leone"
+],
+"currencies": {
+"SLE": "Sierra Leonean leone"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+232",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Freetown"
+]
+},
+{
+"cca2": "SV",
+"cca3": "SLV",
+"ccn3": "222",
+"name": "El Salvador",
+"official": "Republic of El Salvador",
+"native": {
+"spa": "El Salvador"
+},
+"altSpellings": [
+"SV",
+"Republic of El Salvador",
+"República de El Salvador"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+503",
+"region": "Americas",
+"subregion": "Central America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"San Salvador"
+]
+},
+{
+"cca2": "SM",
+"cca3": "SMR",
+"ccn3": "674",
+"name": "San Marino",
+"official": "Most Serene Republic of San Marino",
+"native": {
+"ita": "San Marino"
+},
+"altSpellings": [
+"SM",
+"Republic of San Marino",
+"Repubblica di San Marino"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"ita": "Italian"
+},
+"idd": "+378",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"City of San Marino"
+]
+},
+{
+"cca2": "SO",
+"cca3": "SOM",
+"ccn3": "706",
+"name": "Somalia",
+"official": "Federal Republic of Somalia",
+"native": {
+"ara": "الصومال",
+"som": "Soomaaliya"
+},
+"altSpellings": [
+"SO",
+"aṣ-Ṣūmāl",
+"Federal Republic of Somalia",
+"Jamhuuriyadda Federaalka Soomaaliya",
+"Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya"
+],
+"currencies": {
+"SOS": "Somali shilling"
+},
+"languages": {
+"ara": "Arabic",
+"som": "Somali"
+},
+"idd": "+252",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Mogadishu"
+]
+},
+{
+"cca2": "PM",
+"cca3": "SPM",
+"ccn3": "666",
+"name": "Saint Pierre and Miquelon",
+"official": "Saint Pierre and Miquelon",
+"native": {
+"fra": "Saint-Pierre-et-Miquelon"
+},
+"altSpellings": [
+"PM",
+"Collectivité territoriale de Saint-Pierre-et-Miquelon"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+508",
+"region": "Americas",
+"subregion": "North America",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Saint-Pierre"
+]
+},
+{
+"cca2": "RS",
+"cca3": "SRB",
+"ccn3": "688",
+"name": "Serbia",
+"official": "Republic of Serbia",
+"native": {
+"srp": "Србија"
+},
+"altSpellings": [
+"RS",
+"Srbija",
+"Republika Srbija",
+"Србија",
+"Република Србија",
+"Republic of Serbia"
+],
+"currencies": {
+"RSD": "Serbian dinar"
+},
+"languages": {
+"srp": "Serbian"
+},
+"idd": "+381",
+"region": "Europe",
+"subregion": "Southeast Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Belgrade"
+]
+},
+{
+"cca2": "SS",
+"cca3": "SSD",
+"ccn3": "728",
+"name": "South Sudan",
+"official": "Republic of South Sudan",
+"native": {
+"eng": "South Sudan"
+},
+"altSpellings": [
+"SS"
+],
+"currencies": {
+"SSP": "South Sudanese pound"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+211",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Juba"
+]
+},
+{
+"cca2": "ST",
+"cca3": "STP",
+"ccn3": "678",
+"name": "São Tomé and Príncipe",
+"official": "Democratic Republic of São Tomé and Príncipe",
+"native": {
+"por": "São Tomé e Príncipe"
+},
+"altSpellings": [
+"ST",
+"Democratic Republic of São Tomé and Príncipe",
+"Sao Tome and Principe",
+"República Democrática de São Tomé e Príncipe"
+],
+"currencies": {
+"STN": "São Tomé and Príncipe dobra"
+},
+"languages": {
+"por": "Portuguese"
+},
+"idd": "+239",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"São Tomé"
+]
+},
+{
+"cca2": "SR",
+"cca3": "SUR",
+"ccn3": "740",
+"name": "Suriname",
+"official": "Republic of Suriname",
+"native": {
+"nld": "Suriname"
+},
+"altSpellings": [
+"SR",
+"Sarnam",
+"Sranangron",
+"Republic of Suriname",
+"Republiek Suriname"
+],
+"currencies": {
+"SRD": "Surinamese dollar"
+},
+"languages": {
+"nld": "Dutch"
+},
+"idd": "+597",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Paramaribo"
+]
+},
+{
+"cca2": "SK",
+"cca3": "SVK",
+"ccn3": "703",
+"name": "Slovakia",
+"official": "Slovak Republic",
+"native": {
+"slk": "Slovensko"
+},
+"altSpellings": [
+"SK",
+"Slovak Republic",
+"Slovenská republika"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"slk": "Slovak"
+},
+"idd": "+421",
+"region": "Europe",
+"subregion": "Central Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bratislava"
+]
+},
+{
+"cca2": "SI",
+"cca3": "SVN",
+"ccn3": "705",
+"name": "Slovenia",
+"official": "Republic of Slovenia",
+"native": {
+"slv": "Slovenija"
+},
+"altSpellings": [
+"SI",
+"Republic of Slovenia",
+"Republika Slovenija"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"slv": "Slovene"
+},
+"idd": "+386",
+"region": "Europe",
+"subregion": "Central Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ljubljana"
+]
+},
+{
+"cca2": "SE",
+"cca3": "SWE",
+"ccn3": "752",
+"name": "Sweden",
+"official": "Kingdom of Sweden",
+"native": {
+"swe": "Sverige"
+},
+"altSpellings": [
+"SE",
+"Kingdom of Sweden",
+"Konungariket Sverige"
+],
+"currencies": {
+"SEK": "Swedish krona"
+},
+"languages": {
+"swe": "Swedish"
+},
+"idd": "+46",
+"region": "Europe",
+"subregion": "Northern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Stockholm"
+]
+},
+{
+"cca2": "SZ",
+"cca3": "SWZ",
+"ccn3": "748",
+"name": "Eswatini",
+"official": "Kingdom of Eswatini",
+"native": {
+"eng": "Eswatini",
+"ssw": "eSwatini"
+},
+"altSpellings": [
+"SZ",
+"Swaziland",
+"weSwatini",
+"Swatini",
+"Ngwane",
+"Kingdom of Eswatini",
+"Umbuso weSwatini"
+],
+"currencies": {
+"SZL": "Swazi lilangeni",
+"ZAR": "South African rand"
+},
+"languages": {
+"eng": "English",
+"ssw": "Swazi"
+},
+"idd": "+268",
+"region": "Africa",
+"subregion": "Southern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Lobamba"
+]
+},
+{
+"cca2": "SX",
+"cca3": "SXM",
+"ccn3": "534",
+"name": "Sint Maarten",
+"official": "Sint Maarten",
+"native": {
+"eng": "Sint Maarten",
+"fra": "Saint-Martin",
+"nld": "Sint Maarten"
+},
+"altSpellings": [
+"SX",
+"Sint Maarten (Dutch part)"
+],
+"currencies": {
+"XCG": "Caribbean guilder"
+},
+"languages": {
+"eng": "English",
+"fra": "French",
+"nld": "Dutch"
+},
+"idd": "+1721",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Philipsburg"
+]
+},
+{
+"cca2": "SC",
+"cca3": "SYC",
+"ccn3": "690",
+"name": "Seychelles",
+"official": "Republic of Seychelles",
+"native": {
+"crs": "Sesel",
+"eng": "Seychelles",
+"fra": "Seychelles"
+},
+"altSpellings": [
+"SC",
+"Republic of Seychelles",
+"Repiblik Sesel",
+"République des Seychelles"
+],
+"currencies": {
+"SCR": "Seychellois rupee"
+},
+"languages": {
+"crs": "Seychellois Creole",
+"eng": "English",
+"fra": "French"
+},
+"idd": "+248",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Victoria"
+]
+},
+{
+"cca2": "SY",
+"cca3": "SYR",
+"ccn3": "760",
+"name": "Syria",
+"official": "Syrian Arab Republic",
+"native": {
+"ara": "سوريا"
+},
+"altSpellings": [
+"SY",
+"Syrian Arab Republic",
+"Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah"
+],
+"currencies": {
+"SYP": "Syrian pound"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+963",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Damascus"
+]
+},
+{
+"cca2": "TC",
+"cca3": "TCA",
+"ccn3": "796",
+"name": "Turks and Caicos Islands",
+"official": "Turks and Caicos Islands",
+"native": {
+"eng": "Turks and Caicos Islands"
+},
+"altSpellings": [
+"TC"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1649",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Cockburn Town"
+]
+},
+{
+"cca2": "TD",
+"cca3": "TCD",
+"ccn3": "148",
+"name": "Chad",
+"official": "Republic of Chad",
+"native": {
+"ara": "تشاد",
+"fra": "Tchad"
+},
+"altSpellings": [
+"TD",
+"Tchad",
+"Republic of Chad",
+"République du Tchad"
+],
+"currencies": {
+"XAF": "Central African CFA franc"
+},
+"languages": {
+"ara": "Arabic",
+"fra": "French"
+},
+"idd": "+235",
+"region": "Africa",
+"subregion": "Middle Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"N'Djamena"
+]
+},
+{
+"cca2": "TG",
+"cca3": "TGO",
+"ccn3": "768",
+"name": "Togo",
+"official": "Togolese Republic",
+"native": {
+"fra": "Togo"
+},
+"altSpellings": [
+"TG",
+"Togolese",
+"Togolese Republic",
+"République Togolaise"
+],
+"currencies": {
+"XOF": "West African CFA franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+228",
+"region": "Africa",
+"subregion": "Western Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Lomé"
+]
+},
+{
+"cca2": "TH",
+"cca3": "THA",
+"ccn3": "764",
+"name": "Thailand",
+"official": "Kingdom of Thailand",
+"native": {
+"tha": "ประเทศไทย"
+},
+"altSpellings": [
+"TH",
+"Prathet",
+"Thai",
+"Kingdom of Thailand",
+"ราชอาณาจักรไทย",
+"Ratcha Anachak Thai"
+],
+"currencies": {
+"THB": "Thai baht"
+},
+"languages": {
+"tha": "Thai"
+},
+"idd": "+66",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Bangkok"
+]
+},
+{
+"cca2": "TJ",
+"cca3": "TJK",
+"ccn3": "762",
+"name": "Tajikistan",
+"official": "Republic of Tajikistan",
+"native": {
+"rus": "Таджикистан",
+"tgk": "Тоҷикистон"
+},
+"altSpellings": [
+"TJ",
+"Toçikiston",
+"Republic of Tajikistan",
+"Ҷумҳурии Тоҷикистон",
+"Çumhuriyi Toçikiston"
+],
+"currencies": {
+"TJS": "Tajikistani somoni"
+},
+"languages": {
+"rus": "Russian",
+"tgk": "Tajik"
+},
+"idd": "+992",
+"region": "Asia",
+"subregion": "Central Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Dushanbe"
+]
+},
+{
+"cca2": "TK",
+"cca3": "TKL",
+"ccn3": "772",
+"name": "Tokelau",
+"official": "Tokelau",
+"native": {
+"eng": "Tokelau",
+"smo": "Tokelau",
+"tkl": "Tokelau"
+},
+"altSpellings": [
+"TK"
+],
+"currencies": {
+"NZD": "New Zealand dollar"
+},
+"languages": {
+"eng": "English",
+"smo": "Samoan",
+"tkl": "Tokelauan"
+},
+"idd": "+690",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Fakaofo"
+]
+},
+{
+"cca2": "TM",
+"cca3": "TKM",
+"ccn3": "795",
+"name": "Turkmenistan",
+"official": "Turkmenistan",
+"native": {
+"rus": "Туркмения",
+"tuk": "Türkmenistan"
+},
+"altSpellings": [
+"TM"
+],
+"currencies": {
+"TMT": "Turkmenistan manat"
+},
+"languages": {
+"rus": "Russian",
+"tuk": "Turkmen"
+},
+"idd": "+993",
+"region": "Asia",
+"subregion": "Central Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ashgabat"
+]
+},
+{
+"cca2": "TL",
+"cca3": "TLS",
+"ccn3": "626",
+"name": "Timor-Leste",
+"official": "Democratic Republic of Timor-Leste",
+"native": {
+"por": "Timor-Leste",
+"tet": "Timór-Leste"
+},
+"altSpellings": [
+"TL",
+"East Timor",
+"Timor",
+"Democratic Republic of Timor-Leste",
+"República Democrática de Timor-Leste",
+"Repúblika Demokrátika Timór-Leste",
+"Timór Lorosa'e",
+"Timor Lorosae"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"por": "Portuguese",
+"tet": "Tetum"
+},
+"idd": "+670",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Dili"
+]
+},
+{
+"cca2": "TO",
+"cca3": "TON",
+"ccn3": "776",
+"name": "Tonga",
+"official": "Kingdom of Tonga",
+"native": {
+"eng": "Tonga",
+"ton": "Tonga"
+},
+"altSpellings": [
+"TO"
+],
+"currencies": {
+"TOP": "Tongan paʻanga"
+},
+"languages": {
+"eng": "English",
+"ton": "Tongan"
+},
+"idd": "+676",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Nuku'alofa"
+]
+},
+{
+"cca2": "TT",
+"cca3": "TTO",
+"ccn3": "780",
+"name": "Trinidad and Tobago",
+"official": "Republic of Trinidad and Tobago",
+"native": {
+"eng": "Trinidad and Tobago"
+},
+"altSpellings": [
+"TT",
+"Republic of Trinidad and Tobago"
+],
+"currencies": {
+"TTD": "Trinidad and Tobago dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1868",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Port of Spain"
+]
+},
+{
+"cca2": "TN",
+"cca3": "TUN",
+"ccn3": "788",
+"name": "Tunisia",
+"official": "Tunisian Republic",
+"native": {
+"ara": "تونس"
+},
+"altSpellings": [
+"TN",
+"Republic of Tunisia",
+"al-Jumhūriyyah at-Tūnisiyyah"
+],
+"currencies": {
+"TND": "Tunisian dinar"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+216",
+"region": "Africa",
+"subregion": "Northern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tunis"
+]
+},
+{
+"cca2": "TR",
+"cca3": "TUR",
+"ccn3": "792",
+"name": "Türkiye",
+"official": "Republic of Türkiye",
+"native": {
+"tur": "Türkiye"
+},
+"altSpellings": [
+"TR",
+"Turkiye",
+"Republic of Turkey",
+"Türkiye Cumhuriyeti"
+],
+"currencies": {
+"TRY": "Turkish lira"
+},
+"languages": {
+"tur": "Turkish"
+},
+"idd": "+90",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Ankara"
+]
+},
+{
+"cca2": "TV",
+"cca3": "TUV",
+"ccn3": "798",
+"name": "Tuvalu",
+"official": "Tuvalu",
+"native": {
+"eng": "Tuvalu",
+"tvl": "Tuvalu"
+},
+"altSpellings": [
+"TV"
+],
+"currencies": {
+"AUD": "Australian dollar",
+"TVD": "Tuvaluan dollar"
+},
+"languages": {
+"eng": "English",
+"tvl": "Tuvaluan"
+},
+"idd": "+688",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Funafuti"
+]
+},
+{
+"cca2": "TW",
+"cca3": "TWN",
+"ccn3": "158",
+"name": "Taiwan",
+"official": "Republic of China (Taiwan)",
+"native": {
+"zho": "台灣"
+},
+"altSpellings": [
+"TW",
+"Táiwān",
+"Republic of China",
+"中華民國",
+"Zhōnghuá Mínguó",
+"Chinese Taipei"
+],
+"currencies": {
+"TWD": "New Taiwan dollar"
+},
+"languages": {
+"zho": "Chinese"
+},
+"idd": "+886",
+"region": "Asia",
+"subregion": "Eastern Asia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Taipei"
+]
+},
+{
+"cca2": "TZ",
+"cca3": "TZA",
+"ccn3": "834",
+"name": "Tanzania",
+"official": "United Republic of Tanzania",
+"native": {
+"eng": "Tanzania",
+"swa": "Tanzania"
+},
+"altSpellings": [
+"TZ",
+"Tanzania, United Republic of",
+"United Republic of Tanzania",
+"Jamhuri ya Muungano wa Tanzania"
+],
+"currencies": {
+"TZS": "Tanzanian shilling"
+},
+"languages": {
+"eng": "English",
+"swa": "Swahili"
+},
+"idd": "+255",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Dodoma"
+]
+},
+{
+"cca2": "UG",
+"cca3": "UGA",
+"ccn3": "800",
+"name": "Uganda",
+"official": "Republic of Uganda",
+"native": {
+"eng": "Uganda",
+"swa": "Uganda"
+},
+"altSpellings": [
+"UG",
+"Republic of Uganda",
+"Jamhuri ya Uganda"
+],
+"currencies": {
+"UGX": "Ugandan shilling"
+},
+"languages": {
+"eng": "English",
+"swa": "Swahili"
+},
+"idd": "+256",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kampala"
+]
+},
+{
+"cca2": "UA",
+"cca3": "UKR",
+"ccn3": "804",
+"name": "Ukraine",
+"official": "Ukraine",
+"native": {
+"ukr": "Україна"
+},
+"altSpellings": [
+"UA",
+"Ukrayina"
+],
+"currencies": {
+"UAH": "Ukrainian hryvnia"
+},
+"languages": {
+"ukr": "Ukrainian"
+},
+"idd": "+380",
+"region": "Europe",
+"subregion": "Eastern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kyiv"
+]
+},
+{
+"cca2": "UM",
+"cca3": "UMI",
+"ccn3": "581",
+"name": "United States Minor Outlying Islands",
+"official": "United States Minor Outlying Islands",
+"native": {
+"eng": "United States Minor Outlying Islands"
+},
+"altSpellings": [
+"UM"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+268",
+"region": "Americas",
+"subregion": "North America",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": []
+},
+{
+"cca2": "UY",
+"cca3": "URY",
+"ccn3": "858",
+"name": "Uruguay",
+"official": "Oriental Republic of Uruguay",
+"native": {
+"spa": "Uruguay"
+},
+"altSpellings": [
+"UY",
+"Oriental Republic of Uruguay",
+"República Oriental del Uruguay"
+],
+"currencies": {
+"UYU": "Uruguayan peso"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+598",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Montevideo"
+]
+},
+{
+"cca2": "US",
+"cca3": "USA",
+"ccn3": "840",
+"name": "United States",
+"official": "United States of America",
+"native": {
+"eng": "United States"
+},
+"altSpellings": [
+"US",
+"USA",
+"United States of America"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1",
+"region": "Americas",
+"subregion": "North America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Washington D.C."
+]
+},
+{
+"cca2": "UZ",
+"cca3": "UZB",
+"ccn3": "860",
+"name": "Uzbekistan",
+"official": "Republic of Uzbekistan",
+"native": {
+"rus": "Узбекистан",
+"uzb": "O‘zbekiston"
+},
+"altSpellings": [
+"UZ",
+"Republic of Uzbekistan",
+"O‘zbekiston Respublikasi",
+"Ўзбекистон Республикаси"
+],
+"currencies": {
+"UZS": "Uzbekistani soʻm"
+},
+"languages": {
+"rus": "Russian",
+"uzb": "Uzbek"
+},
+"idd": "+998",
+"region": "Asia",
+"subregion": "Central Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Tashkent"
+]
+},
+{
+"cca2": "VA",
+"cca3": "VAT",
+"ccn3": "336",
+"name": "Vatican City",
+"official": "Vatican City State",
+"native": {
+"ita": "Vaticano",
+"lat": "Vaticanæ"
+},
+"altSpellings": [
+"VA",
+"Holy See (Vatican City State)",
+"Vatican City State",
+"Vatican",
+"Stato della Città del Vaticano"
+],
+"currencies": {
+"EUR": "Euro"
+},
+"languages": {
+"ita": "Italian",
+"lat": "Latin"
+},
+"idd": "+3",
+"region": "Europe",
+"subregion": "Southern Europe",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Vatican City"
+]
+},
+{
+"cca2": "VC",
+"cca3": "VCT",
+"ccn3": "670",
+"name": "Saint Vincent and the Grenadines",
+"official": "Saint Vincent and the Grenadines",
+"native": {
+"eng": "Saint Vincent and the Grenadines"
+},
+"altSpellings": [
+"VC"
+],
+"currencies": {
+"XCD": "Eastern Caribbean dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1784",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Kingstown"
+]
+},
+{
+"cca2": "VE",
+"cca3": "VEN",
+"ccn3": "862",
+"name": "Venezuela",
+"official": "Bolivarian Republic of Venezuela",
+"native": {
+"spa": "Venezuela"
+},
+"altSpellings": [
+"VE",
+"Bolivarian Republic of Venezuela",
+"Venezuela, Bolivarian Republic of",
+"República Bolivariana de Venezuela"
+],
+"currencies": {
+"VES": "Venezuelan bolívar soberano"
+},
+"languages": {
+"spa": "Spanish"
+},
+"idd": "+58",
+"region": "Americas",
+"subregion": "South America",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Caracas"
+]
+},
+{
+"cca2": "VG",
+"cca3": "VGB",
+"ccn3": "092",
+"name": "British Virgin Islands",
+"official": "Virgin Islands",
+"native": {
+"eng": "British Virgin Islands"
+},
+"altSpellings": [
+"VG",
+"Virgin Islands, British"
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1284",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Road Town"
+]
+},
+{
+"cca2": "VI",
+"cca3": "VIR",
+"ccn3": "850",
+"name": "United States Virgin Islands",
+"official": "Virgin Islands of the United States",
+"native": {
+"eng": "United States Virgin Islands"
+},
+"altSpellings": [
+"VI",
+"Virgin Islands, U.S."
+],
+"currencies": {
+"USD": "United States dollar"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+1340",
+"region": "Americas",
+"subregion": "Caribbean",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Charlotte Amalie"
+]
+},
+{
+"cca2": "VN",
+"cca3": "VNM",
+"ccn3": "704",
+"name": "Vietnam",
+"official": "Socialist Republic of Vietnam",
+"native": {
+"vie": "Việt Nam"
+},
+"altSpellings": [
+"VN",
+"Socialist Republic of Vietnam",
+"Cộng hòa Xã hội chủ nghĩa Việt Nam",
+"Viet Nam"
+],
+"currencies": {
+"VND": "Vietnamese đồng"
+},
+"languages": {
+"vie": "Vietnamese"
+},
+"idd": "+84",
+"region": "Asia",
+"subregion": "South-Eastern Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Hanoi"
+]
+},
+{
+"cca2": "VU",
+"cca3": "VUT",
+"ccn3": "548",
+"name": "Vanuatu",
+"official": "Republic of Vanuatu",
+"native": {
+"bis": "Vanuatu",
+"eng": "Vanuatu",
+"fra": "Vanuatu"
+},
+"altSpellings": [
+"VU",
+"Republic of Vanuatu",
+"Ripablik blong Vanuatu",
+"République de Vanuatu"
+],
+"currencies": {
+"VUV": "Vanuatu vatu"
+},
+"languages": {
+"bis": "Bislama",
+"eng": "English",
+"fra": "French"
+},
+"idd": "+678",
+"region": "Oceania",
+"subregion": "Melanesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Port Vila"
+]
+},
+{
+"cca2": "WF",
+"cca3": "WLF",
+"ccn3": "876",
+"name": "Wallis and Futuna",
+"official": "Territory of the Wallis and Futuna Islands",
+"native": {
+"fra": "Wallis et Futuna"
+},
+"altSpellings": [
+"WF",
+"Territory of the Wallis and Futuna Islands",
+"Territoire des îles Wallis et Futuna"
+],
+"currencies": {
+"XPF": "CFP franc"
+},
+"languages": {
+"fra": "French"
+},
+"idd": "+681",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": false,
+"unMember": false,
+"status": "officially-assigned",
+"capital": [
+"Mata-Utu"
+]
+},
+{
+"cca2": "WS",
+"cca3": "WSM",
+"ccn3": "882",
+"name": "Samoa",
+"official": "Independent State of Samoa",
+"native": {
+"eng": "Samoa",
+"smo": "Sāmoa"
+},
+"altSpellings": [
+"WS",
+"Independent State of Samoa",
+"Malo Saʻoloto Tutoʻatasi o Sāmoa"
+],
+"currencies": {
+"WST": "Samoan tālā"
+},
+"languages": {
+"eng": "English",
+"smo": "Samoan"
+},
+"idd": "+685",
+"region": "Oceania",
+"subregion": "Polynesia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Apia"
+]
+},
+{
+"cca2": "YE",
+"cca3": "YEM",
+"ccn3": "887",
+"name": "Yemen",
+"official": "Republic of Yemen",
+"native": {
+"ara": "اليمن"
+},
+"altSpellings": [
+"YE",
+"Yemeni Republic",
+"al-Jumhūriyyah al-Yamaniyyah"
+],
+"currencies": {
+"YER": "Yemeni rial"
+},
+"languages": {
+"ara": "Arabic"
+},
+"idd": "+967",
+"region": "Asia",
+"subregion": "Western Asia",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Sana'a"
+]
+},
+{
+"cca2": "ZA",
+"cca3": "ZAF",
+"ccn3": "710",
+"name": "South Africa",
+"official": "Republic of South Africa",
+"native": {
+"afr": "South Africa",
+"eng": "South Africa",
+"nbl": "Sewula Afrika",
+"nso": "Afrika-Borwa",
+"sot": "Afrika Borwa",
+"ssw": "Ningizimu Afrika",
+"tsn": "Aforika Borwa",
+"tso": "Afrika Dzonga",
+"ven": "Afurika Tshipembe",
+"xho": "Mzantsi Afrika",
+"zul": "Ningizimu Afrika"
+},
+"altSpellings": [
+"ZA",
+"RSA",
+"Suid-Afrika",
+"Republic of South Africa"
+],
+"currencies": {
+"ZAR": "South African rand"
+},
+"languages": {
+"afr": "Afrikaans",
+"eng": "English",
+"nbl": "Southern Ndebele",
+"nso": "Northern Sotho",
+"sot": "Southern Sotho",
+"ssw": "Swazi",
+"tsn": "Tswana",
+"tso": "Tsonga",
+"ven": "Venda",
+"xho": "Xhosa",
+"zul": "Zulu"
+},
+"idd": "+27",
+"region": "Africa",
+"subregion": "Southern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Pretoria",
+"Bloemfontein",
+"Cape Town"
+]
+},
+{
+"cca2": "ZM",
+"cca3": "ZMB",
+"ccn3": "894",
+"name": "Zambia",
+"official": "Republic of Zambia",
+"native": {
+"eng": "Zambia"
+},
+"altSpellings": [
+"ZM",
+"Republic of Zambia"
+],
+"currencies": {
+"ZMW": "Zambian kwacha"
+},
+"languages": {
+"eng": "English"
+},
+"idd": "+260",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Lusaka"
+]
+},
+{
+"cca2": "ZW",
+"cca3": "ZWE",
+"ccn3": "716",
+"name": "Zimbabwe",
+"official": "Republic of Zimbabwe",
+"native": {
+"bwg": "Zimbabwe",
+"eng": "Zimbabwe",
+"kck": "Zimbabwe",
+"khi": "Zimbabwe",
+"ndc": "Zimbabwe",
+"nde": "Zimbabwe",
+"nya": "Zimbabwe",
+"sna": "Zimbabwe",
+"sot": "Zimbabwe",
+"toi": "Zimbabwe",
+"tsn": "Zimbabwe",
+"tso": "Zimbabwe",
+"ven": "Zimbabwe",
+"xho": "Zimbabwe",
+"zib": "Zimbabwe"
+},
+"altSpellings": [
+"ZW",
+"Republic of Zimbabwe"
+],
+"currencies": {
+"BWP": "Botswana pula",
+"CNY": "Chinese yuan",
+"EUR": "Euro",
+"GBP": "British pound",
+"INR": "Indian rupee",
+"JPY": "Japanese yen",
+"USD": "United States dollar",
+"ZAR": "South African rand",
+"ZWG": "Zimbabwe Gold"
+},
+"languages": {
+"bwg": "Chibarwe",
+"eng": "English",
+"kck": "Kalanga",
+"khi": "Khoisan",
+"ndc": "Ndau",
+"nde": "Northern Ndebele",
+"nya": "Chewa",
+"sna": "Shona",
+"sot": "Sotho",
+"toi": "Tonga",
+"tsn": "Tswana",
+"tso": "Tsonga",
+"ven": "Venda",
+"xho": "Xhosa",
+"zib": "Zimbabwean Sign Language"
+},
+"idd": "+263",
+"region": "Africa",
+"subregion": "Eastern Africa",
+"independent": true,
+"unMember": true,
+"status": "officially-assigned",
+"capital": [
+"Harare"
+]
+}
+]
