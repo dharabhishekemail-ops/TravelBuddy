@@ -96,6 +96,11 @@ void main() {
     await tester.tap(find.widgetWithText(ListTile, 'Japan'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('coverage-layer')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('emergency-status')),
+      200,
+      scrollable: find.byType(Scrollable),
+    );
     expect(find.text('110'), findsOneWidget);
     expect(find.byKey(const Key('emergency-status')), findsOneWidget);
   });
