@@ -4,6 +4,10 @@ Written 6 December 2026 after Abhishek's constraints: no team, Claude does all t
 capital cost as close to zero as possible.  This replaces the cash figures in section 4 of the feasibility
 study, which assumed commissioned art, field trips and paid reviewers.  It does not change the market verdict.
 
+Amended the same day: Abhishek already holds an Apple Developer account, so iOS ships with Android at launch,
+and the release is global from day one rather than a Japan pilot.  `GLOBAL_COVERAGE.md` describes how.  The
+"Android first" and "Japan only" lines below are struck through where they no longer apply.
+
 ## 1. What the constraint changes
 
 The study said INR 15 to 30 lakh before revenue.  Almost all of that was optional: commissioned avatar art, two
@@ -13,14 +17,14 @@ whose fixed cost is two developer accounts and whose variable cost is paid per t
 | Cost | Amount | When | Avoidable? |
 |---|---|---|---|
 | Google Play developer account | USD 25 one time (about INR 2,100) | Before the first closed test | No, for Android |
-| Apple Developer Program | USD 99 a year (about INR 8,500) | Only when iOS ships | Yes: ship Android first, pay this from the first pass revenue |
-| Android test phone | INR 0 | Your own phone | Yes |
+| Apple Developer Program | USD 99 a year (about INR 8,500) | Already paid; renews yearly | Already in place, so iOS ships at launch |
+| Test phones | INR 0 | Your own Android and iPhone; iOS builds come from CI | Yes |
 | Domain name | INR 0 | Use github.io and workers.dev addresses | Yes |
 | Everything else listed in section 3 | INR 0 fixed | | |
 | AI, maps and speech per paid trip | INR 65 to 150 per trip, variable | After the traveler has paid | Capped by hard quotas so it can never exceed revenue |
 
-Year-one fixed cost: INR 2,100 with Android only, about INR 10,600 with iOS.  The downside of the whole venture
-becomes your time, not your savings.  That changes the decision from "is this worth INR 20 lakh" to "is this
+Year-one fixed cost: about INR 2,100 (the Play fee; the Apple renewal is a cost you already carry).  The
+downside of the whole venture becomes your time, not your savings.  That changes the decision from "is this worth INR 20 lakh" to "is this
 worth six to nine months of evenings", which is a much easier yes.
 
 The one cost that cannot be made zero is the AI usage of paying travelers.  Gemini's free tier is for
@@ -96,8 +100,8 @@ Be honest about the trade-offs so they do not surprise you later.
 * **Live platform and delay data.** Only what Google Routes returns.  No paid timetable API.  The app says
   "scheduled" and points to the operator board, as DAT-02 requires.
 * **Avatar.** Static art with light motion.  No lip-sync rig, no destination-specific character set.
-* **No iOS at launch.** Android first.  Indian travelers are mostly on Android, so this costs less reach than it
-  would elsewhere.  iOS follows when a pass has paid for the Apple fee, or when you decide it is worth INR 8,500.
+* ~~No iOS at launch.~~ Struck: the Apple account exists, so iOS and Android ship together.  iOS builds use the
+  GitHub Actions macOS allowance (about 200 minutes a month) or Codemagic's free tier.
 * **No Japan field test by me.** Fixtures come from recordings and photos you or testers supply.  The first real
   field test is the first paying traveler, which is why the pass is cheap and the pilot is small.
 * **No human bilingual sign-off.** I will translate and review Bengali and Japanese strings and conversation
@@ -119,24 +123,26 @@ Be honest about the trade-offs so they do not surprise you later.
 * Go signal: about thirty pre-order clicks with a contact left, one agency willing to trial, concierge travelers
   who used interpretation or the wallet daily.
 
-### Phase 1, months 2 to 4: the Android core
+### Phase 1, months 2 to 4: the core, both platforms
 
-Flutter project, CI, Worker, and the PILOT features in this order: trip and transit card with Google Routes;
+Flutter project, CI for Android and iOS, Worker, the global registry (`GLOBAL_COVERAGE.md` section 6), and the
+PILOT features in this order: trip and transit card with Google Routes;
 text and voice chat with the guide; interpreter mode; camera translation with freeze and tap; wallet import,
 original preserved, voice retrieval, offline display; scheduled boarding and get-off reminders; medication
 reminders with time-zone preview; offline Japan help card and dialer handoff; provenance labels throughout.
-Each feature ships as a debug APK from Actions for you to test on your phone.
+Each feature ships as a debug APK and a TestFlight build from Actions for you to test on your phones.
 
-### Phase 2, month 5: pay and publish
+### Phase 2, month 5: pay and publish, globally
 
-Pass purchase through Play Billing, usage meter, receipt verification in the Worker, privacy policy and terms,
-store listing, Play closed test with twelve testers for fourteen days, then production.  Agency promo codes
-redeemed in the app.
+Pass purchase through Play Billing and StoreKit 2, usage meter, receipt verification in the Worker, privacy
+policy and terms, listings generated in every supported store locale, age ratings, EU trader decision, Play
+closed test with twelve testers for fourteen days, then production in all approved countries on both stores.
+Agency promo codes redeemed in the app.
 
 ### Phase 3, month 6 onward: earn before you spend
 
-Only when passes are selling: Apple fee and iOS build; premium cloud voice as an add-on; Bengali content; a
-second destination only if travelers ask.  Every spend decision is made from the usage and revenue CSVs the
+Only when passes are selling: premium cloud voice as an add-on; native-speaker review of more languages;
+destinations move from "available" to "reviewed" in the order customers actually travel.  Every spend decision is made from the usage and revenue CSVs the
 Worker exports, the same way AutoBot decisions are made from its ledgers.
 
 ## 6. Guardrails that keep the bill at zero

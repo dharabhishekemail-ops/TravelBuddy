@@ -173,7 +173,11 @@ ecosystem is thinner and would cost you time.
 
 ## 5. The scope that could actually ship
 
-"Japan Pass" MVP, Japan only, English and Bengali travelers, Japanese locals.
+Amended 6 December 2026: Abhishek chose a global release over a Japan pilot.  The feature list below stands; the
+"Japan only, three languages" limit is replaced by the coverage layers of `GLOBAL_COVERAGE.md`, with Japan and
+Bengali-English-Japanese as the first reviewed combination.
+
+"Japan Pass" MVP as first written: Japan only, English and Bengali travelers, Japanese locals.
 
 Must have: text and voice chat with an AI guide; interpreter mode with labelled turns and press-to-speak;
 camera and image translation with freeze and tap; wallet with import, original preserved, voice retrieval and
