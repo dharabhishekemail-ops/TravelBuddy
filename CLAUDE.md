@@ -50,9 +50,17 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   `v*` tags (signed Play internal build and TestFlight build).  After pushing, check the run with
   `gh api repos/dharabhishekemail-ops/TravelBuddy/actions/runs?per_page=3` and fix a red run before anything
   else.  Keep macOS minutes low: the iOS job never runs on pull requests or docs-only pushes.
-* Local checks before pushing app code (Flutter SDK at `/opt/flutter` in a cloud session, install it if
-  missing with the steps in `docs/RELEASE_SETUP.md`): `cd app && dart format lib test && flutter analyze
-  --fatal-infos && flutter test`, then `python3 tools/check_secrets.py` from the root.
+* Local checks before pushing app code (Flutter SDK at `/opt/flutter` in a cloud session; if missing, download
+  the stable Linux tarball from storage.googleapis.com/flutter_infra_release and extract it there): `cd app &&
+  dart format lib test && flutter analyze --fatal-infos && flutter test`, then from the root
+  `python3 tools/check_secrets.py`, `python3 -I tools/registry/validate_registry.py` (after
+  `build_registry.py` if an input changed) and `python3 -I tools/check_traceability.py`.  Gate the commit on
+  each command's exit code, never on grepping its output: on 6-Dec-2026 a `grep -E "passed|failed"` matched
+  the failure line and let a red build reach main.
+* Cloud sessions for this repository run in the personal environment "TravelBuddy and AutoBot", which allows
+  en.wikipedia.org, support.apple.com, developer.apple.com, support.google.com, developers.google.com and
+  ai.google.dev besides package registries; the Default environment allows none of them.  If a host the work
+  needs is refused, propose adding it to that environment rather than working from memory.
 * Version tags are `vMAJOR.MINOR.PATCH`; only Abhishek's yes creates a tag that reaches a store track.
 
 ## Product rules that must hold in code
