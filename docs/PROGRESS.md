@@ -6,8 +6,8 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP | Title | Status | Last note |
 |---|---|---|---|
 | WP-00 | Repository, documents, plans | done (6-Dec-2026) | Study, zero-cost plan, global coverage plan, CLAUDE.md pushed |
-| WP-01 | Flutter scaffold and CI | in progress | Flutter 3.50.2 scaffold for Android and iOS, shell with the eight screens, tests, `ci.yml`, secret scan pushed 6-Dec-2026; waiting for the first CI run and for Abhishek to install the APK artifact |
-| WP-02 | Release pipeline | blocked (Abhishek, secrets in RELEASE_SETUP.md B and C) | Workflows and fastlane match lanes written 6-Dec-2026; upload keystore generated and handed over; first `v0.1.0` tag after secrets are set |
+| WP-01 | Flutter scaffold and CI | in progress | 6-Dec-2026: CI green on main (run 47660200601): analyze, 3 tests, debug APK artifact 75 MB, iOS no-codesign build on macOS in 4 min. Remaining: Abhishek installs the APK on the Android phone and confirms it opens |
+| WP-02 | Release pipeline | blocked (Abhishek, secrets in RELEASE_SETUP.md B and C) | 6-Dec-2026: workflows parse and are tag-only; fastlane match lanes written; upload keystore generated in the session scratch area and handed over in chat (not in git). First `v0.1.0` tag after the secrets are set; the iOS lane is unverified until then |
 | WP-03 | Backend scaffold | todo | Needs Cloudflare account and token (RELEASE_SETUP.md D) |
 | WP-04 | Coverage registry v1 | todo | |
 | WP-05 | Localization pipeline | todo | |
