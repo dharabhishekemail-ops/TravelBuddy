@@ -173,9 +173,10 @@ ecosystem is thinner and would cost you time.
 
 ## 5. The scope that could actually ship
 
-Amended 6 December 2026: Abhishek chose a global release over a Japan pilot.  The feature list below stands; the
-"Japan only, three languages" limit is replaced by the coverage layers of `GLOBAL_COVERAGE.md`, with Japan and
-Bengali-English-Japanese as the first reviewed combination.
+Amended 6 December 2026: Abhishek chose a global release over a Japan pilot and decided that Requirements v1.2
+stays the specification of record in full.  Everything in this section, including the "not in the MVP" list, is
+therefore advice he has considered and not taken; the delivery order is the document's own PILOT, BOTH, SCALE
+tags, worldwide, as `GLOBAL_COVERAGE.md` describes.
 
 "Japan Pass" MVP as first written: Japan only, English and Bengali travelers, Japanese locals.
 

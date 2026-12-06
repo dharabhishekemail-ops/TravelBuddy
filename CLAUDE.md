@@ -26,10 +26,14 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   language: every country, language and capability goes through the coverage registry, and the app labels each
   combination as available, reviewed or verified.  Japan with Bengali, English and Japanese is the first
   reviewed combination because Abhishek can test it himself, not a limit on the product.
-* Every requirement ID (ACC, CON, INT, DAT, TRP, UX, WAL, LOC, SAF, MED, REV, ADV, GLB, PRV, NFR, ART) and use
-  case (UC-01 to UC-69) is from Requirements v1.2.  Name them in commits, issues and tests.  Do not add a
-  requirement that is not in v1.2 or asked for by a paying traveler; the feature scope is the MVP of
-  `docs/FEASIBILITY_STUDY.md` section 5 applied worldwide, as `docs/GLOBAL_COVERAGE.md` section 2 lists it.
+* **The specification of record is Requirements v1.2: all 92 requirements and 69 use cases, worldwide.  Nothing
+  in it is dropped, softened or replaced by a session's opinion.**  Delivery is sequenced by the document's own
+  tags (PILOT, then BOTH, then SCALE) and its four ship-decision steps (section 20).  The feasibility study's
+  suggestions to cut features are advice to Abhishek, not decisions; he has chosen to keep the documents as
+  written, so where a free implementation is thinner than the requirement, build the thinner version now,
+  record the gap in the coverage registry, and keep the requirement open.  Name requirement IDs (ACC, CON,
+  INT, DAT, TRP, UX, WAL, LOC, SAF, MED, REV, ADV, GLB, PRV, NFR, ART) and use cases (UC-01 to UC-69) in
+  commits, issues and tests.  Do not add requirements that are not in v1.2 without Abhishek's yes.
 
 ## Product rules that must hold in code
 
@@ -43,7 +47,10 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   pass (SAF-01, WAL-03, MED-05, REV-03).
 * Medicine data, exact locations and interpreter transcripts never reach analytics, crash reports, logs or any
   partner (MED-04, PRV-02).
-* No adult or flirtation mode, no AI phone calls, no merchant portal, no venue booking in the MVP.
+* Adult-gated personality (CON-03), venue calls (WAL-05), partner bookings (LOC-05), merchant campaigns (ADV)
+  and agency distribution (REV-04) are in scope as the documents specify them, in their tagged order.  Each is
+  built behind a feature flag and a coverage-registry entry, enabled per market only when its acceptance
+  conditions pass.
 * The guide is disclosed as AI (CON-01).
 
 ## Engineering conventions (to be filled in as the stack lands)

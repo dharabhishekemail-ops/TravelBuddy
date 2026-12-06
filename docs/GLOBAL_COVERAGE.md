@@ -3,6 +3,9 @@
 Written 6 December 2026 after Abhishek's decision: a global release with everything supported, not a Japan
 pilot.  iOS and Android ship together (the Apple Developer account exists).  Fixed cost stays near zero.
 
+The specification of record is Requirements v1.2 in full.  This document describes how each requirement is
+delivered worldwide at near-zero cost and in what order; it does not remove any of them.
+
 ## 1. What "global" can honestly mean for a solo product
 
 Requirements v1.2 already says it: "Every country and territory is in the product scope.  Each service is
@@ -34,9 +37,9 @@ claim, and the first bad review for a mistranslated emergency number would be de
 | Transit routing | Google Routes transit where it exists (most large cities worldwide; weak in parts of Africa, Central Asia and rural areas) | Walking and driving everywhere; the app says "no transit data for this area" rather than guessing |
 | Emergency numbers and help cards | Every country from public datasets (112, 911, 999 and national variants, visitor hotlines where published), compiled by Claude from official sources and flagged "compiled from official sources on date, not yet reviewed" until a reviewer signs | Border and uncertain-country prompt as SAF-01 requires |
 | Time zones, currencies, formats | All of them, from the IANA database and CLDR, which Flutter ships | None |
-| Local avatar | One default guide with a few regional appearance options; no per-destination character set | The documents' "destination-local identity" is reduced to a choice of appearance and voice |
-| Local stories and discovery | Model-generated from public knowledge, labelled as such, never from curated local review at launch | Folklore labelled; closed-venue hours labelled unknown unless sourced |
-| Hotels, bookings, merchants, agencies | Link out only.  No partner inventory, no merchant portal | As in the zero-cost plan |
+| Local avatar (CON-01, CON-04) | One default guide with regional appearance and voice options at first release; mouth and expression motion driven by speech in Rive | Per-destination rights-cleared characters are added as the registry marks destinations reviewed; the requirement stays open until then |
+| Local stories and discovery (LOC-02) | Model-generated from public knowledge, labelled as such, at first release | Curated, reviewed material per destination follows with the reviewed layer; folklore labelled; closed-venue hours unknown unless sourced |
+| Hotels, bookings, venue calls, merchants, agencies (LOC-05, WAL-05, ADV, REV-04) | Link out at first release | These are SCALE-tagged in v1.2 and follow in ship-decision step 3 ("add transport and partner depth"), exactly as the document sequences them; nothing is removed |
 
 ## 3. What global adds to the human list
 

@@ -87,6 +87,11 @@ Things we deliberately do not use because they cost money or need a card on file
 managed speech-to-speech APIs for ordinary chat (OpenAI Realtime, Gemini Live) except as a measured experiment,
 commissioned art, paid ads, paid translation review, a custom domain.
 
+None of this removes a requirement.  Requirements v1.2 is the specification of record in full; this plan only
+chooses the cheapest implementation of each requirement and the order (PILOT, BOTH, SCALE) the document itself
+sets.  Where the free implementation falls short of an acceptance condition, the gap is recorded in the coverage
+registry and the requirement stays open.
+
 ## 4. What the free architecture gives up
 
 Be honest about the trade-offs so they do not surprise you later.
@@ -99,7 +104,9 @@ Be honest about the trade-offs so they do not surprise you later.
   networks.  Captions appear first to cover it.
 * **Live platform and delay data.** Only what Google Routes returns.  No paid timetable API.  The app says
   "scheduled" and points to the operator board, as DAT-02 requires.
-* **Avatar.** Static art with light motion.  No lip-sync rig, no destination-specific character set.
+* **Avatar.** Illustrated guide with speech-driven mouth and expression motion in Rive, which meets CON-04's
+  "animate face, lip movement and expressions in sync" in a simple form; a fuller rig and destination-specific
+  characters (CON-01) follow as the coverage registry marks destinations reviewed.
 * ~~No iOS at launch.~~ Struck: the Apple account exists, so iOS and Android ship together.  iOS builds use the
   GitHub Actions macOS allowance (about 200 minutes a month) or Codemagic's free tier.
 * **No Japan field test by me.** Fixtures come from recordings and photos you or testers supply.  The first real
