@@ -1,0 +1,3 @@
+# Values come from environment variables set by the GitHub workflow; nothing is hard-coded here.
+app_identifier(ENV["IOS_BUNDLE_ID"])
+team_id(ENV["APPLE_TEAM_ID"])

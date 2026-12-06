@@ -1,0 +1,100 @@
+# Signed Android release.  Runs on a version tag (v1.2.3) or by hand.
+#
+# Needs these repository secrets (see docs/RELEASE_SETUP.md):
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+# Optional, to push straight to the Play internal testing track:
+#   PLAY_SERVICE_ACCOUNT_JSON
+# Without the keystore secrets the job still produces an unsigned bundle for inspection.
+
+name: Release Android
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: "3.50.2"
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  android-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secret scan
+        working-directory: .
+        run: python3 tools/check_secrets.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Version from tag
+        id: ver
+        shell: bash
+        run: |
+          REF="${GITHUB_REF_NAME}"
+          if [[ "$REF" =~ ^v([0-9]+\.[0-9]+\.[0-9]+) ]]; then NAME="${BASH_REMATCH[1]}"; else NAME="0.0.${GITHUB_RUN_NUMBER}"; fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "number=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Install upload keystore from secrets
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KS" | base64 --decode > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storeFile=upload-keystore.jks
+          storePassword=$KS_PASS
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASS
+          EOF
+
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos
+      - run: flutter test
+
+      - name: Build release app bundle and APK
+        run: |
+          flutter build appbundle --release --build-name ${{ steps.ver.outputs.name }} --build-number ${{ steps.ver.outputs.number }}
+          flutter build apk --release --build-name ${{ steps.ver.outputs.name }} --build-number ${{ steps.ver.outputs.number }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: travelbuddy-android-release-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.number }}
+          path: |
+            app/build/app/outputs/bundle/release/app-release.aab
+            app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload to Google Play internal track
+        if: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' && secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.travelbuddy.travelbuddy
+          releaseFiles: app/build/app/outputs/bundle/release/app-release.aab
+          track: internal
+          status: completed
+
+      - name: Remove keystore from the runner
+        if: always()
+        run: rm -f android/app/upload-keystore.jks android/key.properties

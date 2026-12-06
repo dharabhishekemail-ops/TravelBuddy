@@ -1,0 +1,91 @@
+# CI for the Flutter app.  Runs on every push and pull request that touches the app or the tooling.
+#
+# android job (Linux, cheap):  analyze, test, debug APK as a downloadable artifact for Abhishek's Android phone.
+# ios job (macOS, about ten times the cost per minute): compiles the iOS app without signing to prove it builds.
+#   It runs only on pushes to main, never on pull requests, to stay inside the free macOS allowance.
+#   Signed TestFlight builds for the iPhone come from release-ios.yml.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "tools/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - "tools/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.2"
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  android:
+    name: Analyze, test, debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secret scan (fails on key-shaped strings in tracked files)
+        working-directory: .
+        run: python3 tools/check_secrets.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos
+      - run: flutter test --reporter expanded
+
+      - name: Build debug APK
+        run: flutter build apk --debug --build-number ${{ github.run_number }}
+
+      - name: Upload debug APK (install this on the Android phone)
+        uses: actions/upload-artifact@v4
+        with:
+          name: travelbuddy-debug-apk-${{ github.run_number }}
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14
+          if-no-files-found: error
+
+  ios:
+    name: iOS build (no signing)
+    needs: android
+    if: github.event_name != 'pull_request'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - run: flutter pub get
+      - name: Build iOS without code signing
+        run: flutter build ios --release --no-codesign --build-number ${{ github.run_number }}

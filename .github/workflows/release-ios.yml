@@ -1,0 +1,83 @@
+# Signed iOS release to TestFlight, built entirely on GitHub's macOS runner (Abhishek has no Mac).
+# Signing certificates and profiles are created and stored by fastlane match in a private git repository,
+# using an App Store Connect API key, so no Mac or Keychain is ever needed.
+#
+# Needs these repository secrets (see docs/RELEASE_SETUP.md):
+#   APP_STORE_CONNECT_API_KEY_ID, APP_STORE_CONNECT_API_ISSUER_ID, APP_STORE_CONNECT_API_KEY_CONTENT (base64 of the .p8)
+#   APPLE_TEAM_ID, IOS_BUNDLE_ID
+#   MATCH_GIT_URL, MATCH_GIT_BASIC_AUTHORIZATION (base64 of "github-user:personal-access-token"), MATCH_PASSWORD
+
+name: Release iOS (TestFlight)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: "3.50.2"
+
+jobs:
+  ios-testflight:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secret scan
+        run: python3 tools/check_secrets.py
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: false
+
+      - name: Version from tag
+        id: ver
+        shell: bash
+        run: |
+          REF="${GITHUB_REF_NAME}"
+          if [[ "$REF" =~ ^v([0-9]+\.[0-9]+\.[0-9]+) ]]; then NAME="${BASH_REMATCH[1]}"; else NAME="0.0.${GITHUB_RUN_NUMBER}"; fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "number=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Flutter build (compiles Dart and frameworks, no signing yet)
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build ios --release --no-codesign --build-name ${{ steps.ver.outputs.name }} --build-number ${{ steps.ver.outputs.number }}
+
+      - name: Install fastlane
+        working-directory: app/ios
+        run: bundle install
+
+      - name: Sign with match and upload to TestFlight
+        working-directory: app/ios
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          IOS_BUNDLE_ID: ${{ secrets.IOS_BUNDLE_ID }}
+          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          BUILD_NAME: ${{ steps.ver.outputs.name }}
+          BUILD_NUMBER: ${{ steps.ver.outputs.number }}
+        run: bundle exec fastlane ios beta
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: travelbuddy-ios-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.number }}
+          path: |
+            app/ios/build/*.ipa
+            app/ios/build/*.dSYM.zip
+          retention-days: 30
+          if-no-files-found: ignore

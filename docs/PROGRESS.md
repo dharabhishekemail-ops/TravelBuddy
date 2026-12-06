@@ -1,0 +1,52 @@
+# Progress
+
+Updated at the end of every session and pushed.  One line per work package; the newest note wins.
+Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
+
+| WP | Title | Status | Last note |
+|---|---|---|---|
+| WP-00 | Repository, documents, plans | done (6-Dec-2026) | Study, zero-cost plan, global coverage plan, CLAUDE.md pushed |
+| WP-01 | Flutter scaffold and CI | in progress | Flutter 3.50.2 scaffold for Android and iOS, shell with the eight screens, tests, `ci.yml`, secret scan pushed 6-Dec-2026; waiting for the first CI run and for Abhishek to install the APK artifact |
+| WP-02 | Release pipeline | blocked (Abhishek, secrets in RELEASE_SETUP.md B and C) | Workflows and fastlane match lanes written 6-Dec-2026; upload keystore generated and handed over; first `v0.1.0` tag after secrets are set |
+| WP-03 | Backend scaffold | todo | Needs Cloudflare account and token (RELEASE_SETUP.md D) |
+| WP-04 | Coverage registry v1 | todo | |
+| WP-05 | Localization pipeline | todo | |
+| WP-06 | App shell, navigation, accessibility | todo | |
+| WP-10 | Account and trip | todo | |
+| WP-11 | Conversation | todo | Needs Gemini key in Worker (RELEASE_SETUP.md E) |
+| WP-12 | Avatar | todo | |
+| WP-13 | Interpreter | todo | |
+| WP-14 | Context and provenance | todo | |
+| WP-15 | Trip and navigation | todo | Needs Maps key (RELEASE_SETUP.md E) |
+| WP-16 | Props and reminders | todo | |
+| WP-17 | Wallet | todo | |
+| WP-18 | Artifact translation | todo | |
+| WP-19 | Purchase handoff | todo | |
+| WP-20 | Local knowledge | todo | |
+| WP-21 | Safety | todo | |
+| WP-22 | Medication | todo | |
+| WP-23 | Privacy and accessibility | todo | |
+| WP-24 | Revenue | todo | |
+| WP-25 | Merchant campaigns | todo | |
+| WP-26 | Quality and operations | todo | |
+| WP-27 | Store release 1.0 | todo | |
+| WP-30 | Global modes and cross-border | todo | |
+| WP-31 | Long sessions and premium voice | todo | |
+| WP-32 | Trusted contacts and families | todo | |
+| WP-33 | Partner bookings and venue calls | todo | |
+| WP-34 | Agency distribution | todo | |
+| WP-35 | Destination pack process | todo | |
+| WP-P1 | Landing page | todo | |
+| WP-P2 | Interview script | todo | |
+| WP-P3 | Concierge playbook | todo | |
+
+## Waiting on Abhishek
+
+| Item | Where described | Unblocks |
+|---|---|---|
+| Install the debug APK from the latest CI run on the Android phone and confirm it opens | RELEASE_SETUP.md, "How to get a build onto your phones" | WP-01 done |
+| Bundle identifier decision (default `com.travelbuddy.travelbuddy`) | RELEASE_SETUP.md A | WP-02 |
+| Android secrets (4) from the generated keystore; Play Console app | RELEASE_SETUP.md B | WP-02 Android |
+| App ID, App Store Connect app, API key, Team ID, `travelbuddy-certs` repo, PAT, match passphrase (8 secrets) | RELEASE_SETUP.md C | WP-02 iOS, TestFlight on the iPhone 17 |
+| Cloudflare account and token | RELEASE_SETUP.md D | WP-03 |
+| Google Cloud project, budget, keys | RELEASE_SETUP.md E | WP-11, WP-15 |
