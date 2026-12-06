@@ -19,7 +19,10 @@ PATTERNS = {
     "Slack token": re.compile(r"\bxox[abprs]-[A-Za-z0-9\-]{10,}"),
     "Private key block": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
     "Cloudflare token assignment": re.compile(r"CLOUDFLARE_API_TOKEN\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{30,}"),
-    "Password assignment": re.compile(r"(?i)\b(?:storePassword|keyPassword|password)\s*=\s*\S{6,}"),
+    # A literal password; references such as $VAR, ${{ secrets.X }} and property lookups are not literals.
+    "Password assignment": re.compile(
+        r"(?i)\b(?:storePassword|keyPassword|password)\s*=\s*(?![\$\{\(\[]|keystoreProperties|ENV)[\"']?[A-Za-z0-9!@#%^&*_+\-./]{8,}"
+    ),
 }
 
 FORBIDDEN_FILES = re.compile(
