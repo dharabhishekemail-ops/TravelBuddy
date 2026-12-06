@@ -1,0 +1,25 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Secrets - never commit keys
+.env
+.env.*
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Build output (to be refined once the stack is chosen)
+build/
+dist/
+node_modules/
+.dart_tool/
+.gradle/
+Pods/
