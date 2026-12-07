@@ -1,0 +1,520 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appTitle => 'TravelBuddy';
+
+  @override
+  String get aiDisclosure => '你的向导是 AI 伙伴，而不是真人。';
+
+  @override
+  String get translationNotice => '此语言由 AI 翻译，尚未经过母语人士审校。';
+
+  @override
+  String get navCompanion => '向导';
+
+  @override
+  String get navTrip => '行程';
+
+  @override
+  String get navWallet => '票夹';
+
+  @override
+  String get navHelp => '求助';
+
+  @override
+  String get navMore => '更多';
+
+  @override
+  String get screenWelcome => '欢迎';
+
+  @override
+  String get screenCompanion => '向导';
+
+  @override
+  String get screenTripAndMap => '行程与地图';
+
+  @override
+  String get screenInterpreter => '口译';
+
+  @override
+  String get screenWalletAndScan => '票夹与扫描';
+
+  @override
+  String get screenHelpAndReminders => '求助与提醒';
+
+  @override
+  String get screenPassAndOffers => '通行证与优惠';
+
+  @override
+  String get screenSettings => '设置';
+
+  @override
+  String get purposeCompanion => '对话、口译、扫描或求助。当前行程始终可见。';
+
+  @override
+  String get purposeTrip => '你的行程、路线和下一步该做什么。';
+
+  @override
+  String get purposeInterpreter => '用对方的语言交谈，双方的话都会显示在屏幕上。';
+
+  @override
+  String get purposeWallet => '车票和通行证以原样保存，离线也能使用。';
+
+  @override
+  String get purposeHelp => '无需网络、无需购买通行证也能使用的紧急电话和帮助。';
+
+  @override
+  String get purposePass => '你的旅行通行证、已用额度，以及你愿意查看的优惠。';
+
+  @override
+  String get comingLater => '此功能将在后续测试版中提供。';
+
+  @override
+  String get helpFindNumbers => '任何国家的紧急电话';
+
+  @override
+  String get coverageTitle => 'TravelBuddy 能在哪里帮到你';
+
+  @override
+  String get coverageSubtitle => '所有国家和地区及其覆盖状态';
+
+  @override
+  String get coverageSearchHint => '搜索国家或地区';
+
+  @override
+  String coverageSummary(int countries, int languages, String date) {
+    final intl.NumberFormat countriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countriesString = countriesNumberFormat.format(countries);
+    final intl.NumberFormat languagesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String languagesString = languagesNumberFormat.format(languages);
+
+    return '$countriesString 个国家和地区，$languagesString 种语言。数据日期：$date。';
+  }
+
+  @override
+  String get coverageLoadError => '无法读取覆盖数据。';
+
+  @override
+  String get layerAvailable => '可用，尚未审核';
+
+  @override
+  String get layerReviewed => '已由当地语言使用者审核';
+
+  @override
+  String get layerVerified => '已在真实旅行中验证';
+
+  @override
+  String get chipAvailable => '可用';
+
+  @override
+  String get chipReviewed => '已审核';
+
+  @override
+  String get chipVerified => '已验证';
+
+  @override
+  String get layerAvailableExplain => '应用在这里依靠公开数据和 AI 运行，尚无人针对此地进行核查。';
+
+  @override
+  String get layerReviewedExplain => '一位当地语言使用者已核查紧急、购买和安全相关信息。';
+
+  @override
+  String get layerVerifiedExplain => '已有真实旅行者在这里使用 TravelBuddy，核心流程运行正常。';
+
+  @override
+  String get fieldRegion => '地区';
+
+  @override
+  String get fieldCapital => '首都';
+
+  @override
+  String get fieldCallingCode => '国际区号';
+
+  @override
+  String get fieldCurrency => '货币';
+
+  @override
+  String get fieldLanguages => '官方语言';
+
+  @override
+  String get fieldTimeZones => '时区';
+
+  @override
+  String get emergencyTitle => '紧急电话';
+
+  @override
+  String get emergencyAllServices => '所有紧急服务';
+
+  @override
+  String get emergencyPolice => '警察';
+
+  @override
+  String get emergencyAmbulance => '救护车';
+
+  @override
+  String get emergencyFire => '消防';
+
+  @override
+  String get emergencyNotes => '备注';
+
+  @override
+  String get emergencyUnknown => '此地区的号码未知。请在需要之前向当地人询问或向运营商确认。';
+
+  @override
+  String get emergencyReviewed => '已与官方来源核对。';
+
+  @override
+  String emergencyUnreviewed(String date) {
+    return '于 $date 取自公开来源；尚未经当地语言使用者核查。';
+  }
+
+  @override
+  String emergencyCall(String number) {
+    return '拨打 $number';
+  }
+
+  @override
+  String get availabilityTitle => '可用性';
+
+  @override
+  String get storeApple => 'Apple App Store';
+
+  @override
+  String get storeGoogle => 'Google Play';
+
+  @override
+  String get transitRouting => '公共交通路线';
+
+  @override
+  String get valueUnknown => '未知';
+
+  @override
+  String get valueYes => '是';
+
+  @override
+  String get valueNo => '否';
+
+  @override
+  String get valueNone => '无';
+
+  @override
+  String get valuePartial => '部分';
+
+  @override
+  String get valueLimited => '有限';
+
+  @override
+  String get settingsLanguage => '应用语言';
+
+  @override
+  String get settingsLanguageSystem => '跟随手机';
+
+  @override
+  String get settingsTheme => '外观';
+
+  @override
+  String get themeSystem => '跟随手机';
+
+  @override
+  String get themeLight => '浅色';
+
+  @override
+  String get themeDark => '深色';
+
+  @override
+  String get settingsTextSize => '文字大小';
+
+  @override
+  String textSizeValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get settingsReduceMotion => '减少动态效果';
+
+  @override
+  String get settingsReduceMotionHint => '减少动画，向导的面部保持静止。';
+
+  @override
+  String get settingsAbout => '关于与数据来源';
+
+  @override
+  String aboutVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get aboutData =>
+      '国家数据改编自 mledoze/countries（Open Database License）。紧急电话改编自 Wikipedia（CC BY-SA 4.0）。时区数据来自 IANA Time Zone Database。';
+
+  @override
+  String get aboutLicences => '开源许可';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hant`).
+class AppLocalizationsZhHant extends AppLocalizationsZh {
+  AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get appTitle => 'TravelBuddy';
+
+  @override
+  String get aiDisclosure => '你的嚮導是 AI 夥伴，而不是真人。';
+
+  @override
+  String get translationNotice => '此語言由 AI 翻譯，尚未經過母語人士審校。';
+
+  @override
+  String get navCompanion => '嚮導';
+
+  @override
+  String get navTrip => '行程';
+
+  @override
+  String get navWallet => '票夾';
+
+  @override
+  String get navHelp => '求助';
+
+  @override
+  String get navMore => '更多';
+
+  @override
+  String get screenWelcome => '歡迎';
+
+  @override
+  String get screenCompanion => '嚮導';
+
+  @override
+  String get screenTripAndMap => '行程與地圖';
+
+  @override
+  String get screenInterpreter => '口譯';
+
+  @override
+  String get screenWalletAndScan => '票夾與掃描';
+
+  @override
+  String get screenHelpAndReminders => '求助與提醒';
+
+  @override
+  String get screenPassAndOffers => '通行證與優惠';
+
+  @override
+  String get screenSettings => '設定';
+
+  @override
+  String get purposeCompanion => '對話、口譯、掃描或求助。目前的行程始終可見。';
+
+  @override
+  String get purposeTrip => '你的行程、路線和下一步該做什麼。';
+
+  @override
+  String get purposeInterpreter => '用對方的語言交談，雙方的話都會顯示在螢幕上。';
+
+  @override
+  String get purposeWallet => '車票和通行證以原樣保存，離線也能使用。';
+
+  @override
+  String get purposeHelp => '無需網路、無需購買通行證也能使用的緊急電話和協助。';
+
+  @override
+  String get purposePass => '你的旅行通行證、已用額度，以及你願意查看的優惠。';
+
+  @override
+  String get comingLater => '此功能將在後續測試版中提供。';
+
+  @override
+  String get helpFindNumbers => '任何國家的緊急電話';
+
+  @override
+  String get coverageTitle => 'TravelBuddy 能在哪裡幫到你';
+
+  @override
+  String get coverageSubtitle => '所有國家和地區及其涵蓋狀態';
+
+  @override
+  String get coverageSearchHint => '搜尋國家或地區';
+
+  @override
+  String coverageSummary(int countries, int languages, String date) {
+    final intl.NumberFormat countriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countriesString = countriesNumberFormat.format(countries);
+    final intl.NumberFormat languagesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String languagesString = languagesNumberFormat.format(languages);
+
+    return '$countriesString 個國家和地區，$languagesString 種語言。資料日期：$date。';
+  }
+
+  @override
+  String get coverageLoadError => '無法讀取涵蓋資料。';
+
+  @override
+  String get layerAvailable => '可用，尚未審核';
+
+  @override
+  String get layerReviewed => '已由當地語言使用者審核';
+
+  @override
+  String get layerVerified => '已在真實旅行中驗證';
+
+  @override
+  String get chipAvailable => '可用';
+
+  @override
+  String get chipReviewed => '已審核';
+
+  @override
+  String get chipVerified => '已驗證';
+
+  @override
+  String get layerAvailableExplain => '應用程式在這裡依靠公開資料和 AI 運作，尚無人針對此地進行核查。';
+
+  @override
+  String get layerReviewedExplain => '一位當地語言使用者已核查緊急、購買和安全相關資訊。';
+
+  @override
+  String get layerVerifiedExplain => '已有真實旅客在這裡使用 TravelBuddy，核心流程運作正常。';
+
+  @override
+  String get fieldRegion => '地區';
+
+  @override
+  String get fieldCapital => '首都';
+
+  @override
+  String get fieldCallingCode => '國際區碼';
+
+  @override
+  String get fieldCurrency => '貨幣';
+
+  @override
+  String get fieldLanguages => '官方語言';
+
+  @override
+  String get fieldTimeZones => '時區';
+
+  @override
+  String get emergencyTitle => '緊急電話';
+
+  @override
+  String get emergencyAllServices => '所有緊急服務';
+
+  @override
+  String get emergencyPolice => '警察';
+
+  @override
+  String get emergencyAmbulance => '救護車';
+
+  @override
+  String get emergencyFire => '消防';
+
+  @override
+  String get emergencyNotes => '備註';
+
+  @override
+  String get emergencyUnknown => '此地區的號碼未知。請在需要之前向當地人詢問或向電信業者確認。';
+
+  @override
+  String get emergencyReviewed => '已與官方來源核對。';
+
+  @override
+  String emergencyUnreviewed(String date) {
+    return '於 $date 取自公開來源；尚未經當地語言使用者核查。';
+  }
+
+  @override
+  String emergencyCall(String number) {
+    return '撥打 $number';
+  }
+
+  @override
+  String get availabilityTitle => '可用性';
+
+  @override
+  String get storeApple => 'Apple App Store';
+
+  @override
+  String get storeGoogle => 'Google Play';
+
+  @override
+  String get transitRouting => '大眾運輸路線';
+
+  @override
+  String get valueUnknown => '未知';
+
+  @override
+  String get valueYes => '是';
+
+  @override
+  String get valueNo => '否';
+
+  @override
+  String get valueNone => '無';
+
+  @override
+  String get valuePartial => '部分';
+
+  @override
+  String get valueLimited => '有限';
+
+  @override
+  String get settingsLanguage => '應用程式語言';
+
+  @override
+  String get settingsLanguageSystem => '跟隨手機';
+
+  @override
+  String get settingsTheme => '外觀';
+
+  @override
+  String get themeSystem => '跟隨手機';
+
+  @override
+  String get themeLight => '淺色';
+
+  @override
+  String get themeDark => '深色';
+
+  @override
+  String get settingsTextSize => '文字大小';
+
+  @override
+  String textSizeValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get settingsReduceMotion => '減少動態效果';
+
+  @override
+  String get settingsReduceMotionHint => '減少動畫，嚮導的臉部保持靜止。';
+
+  @override
+  String get settingsAbout => '關於與資料來源';
+
+  @override
+  String aboutVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get aboutData =>
+      '國家資料改編自 mledoze/countries（Open Database License）。緊急電話改編自 Wikipedia（CC BY-SA 4.0）。時區資料來自 IANA Time Zone Database。';
+
+  @override
+  String get aboutLicences => '開放原始碼授權';
+}

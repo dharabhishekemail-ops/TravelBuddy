@@ -1,0 +1,72 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/l10n/app_localizations.dart';
+import 'package:travelbuddy/l10n/ui_locales.g.dart';
+import 'package:travelbuddy/registry/registry.dart';
+import 'package:travelbuddy/settings/app_settings.dart';
+
+/// The bundled registry read straight from disk (the same file the app bundles).
+final Registry diskRegistry = Registry.fromJson(
+  jsonDecode(File('assets/registry/registry.json').readAsStringSync())
+      as Map<String, dynamic>,
+);
+
+/// Points the app's registry loader at the disk copy; asset loading of a
+/// large file uses an isolate, which widget tests do not pump.
+void useDiskRegistry() {
+  Registry.loader = () async => diskRegistry;
+}
+
+/// Fresh settings backed by in-memory preferences.
+Future<AppSettings> freshSettings([Map<String, Object> prefs = const {}]) {
+  SharedPreferences.setMockInitialValues(prefs);
+  return AppSettings.load();
+}
+
+/// Wraps a single screen with the app's localizations.
+Widget localized(Widget child, {Locale locale = const Locale('en')}) {
+  return MaterialApp(
+    locale: locale,
+    supportedLocales: [for (final l in kUiLocales) l.locale],
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    home: child,
+  );
+}
+
+/// Sets a phone-sized test surface: [width] x [height] logical pixels.
+void phoneSurface(
+  WidgetTester tester, {
+  double width = 360,
+  double height = 760,
+}) {
+  tester.view.devicePixelRatio = 3.0;
+  tester.view.physicalSize = Size(width * 3, height * 3);
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+/// Scrolls the widget with [key] into view inside whatever list holds it, then
+/// taps it.  At large text sizes many targets start below the fold, and a
+/// lazily built list may not have created the target yet: then the list on
+/// screen is scrolled (offstage tabs are skipped by default).
+Future<void> scrollAndTap(WidgetTester tester, Key key) async {
+  final target = find.byKey(key, skipOffstage: false);
+  final scrollables = target.evaluate().isEmpty
+      ? find.byType(Scrollable)
+      : find.ancestor(of: target, matching: find.byType(Scrollable));
+  if (scrollables.evaluate().isNotEmpty) {
+    await tester.scrollUntilVisible(
+      find.byKey(key),
+      80,
+      scrollable: scrollables.first,
+    );
+  }
+  expect(find.byKey(key), findsOneWidget, reason: 'no widget with $key');
+  await tester.ensureVisible(find.byKey(key));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(key));
+}

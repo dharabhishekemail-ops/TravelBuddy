@@ -40,7 +40,13 @@ class Registry {
     );
   }
 
-  static Future<Registry> load({AssetBundle? bundle}) async {
+  /// Loads the registry.  Tests replace [loader]; the default reads the
+  /// bundled asset.  WP-03 adds a refresh from the Worker.
+  static Future<Registry> load() => loader();
+
+  static Future<Registry> Function() loader = loadBundled;
+
+  static Future<Registry> loadBundled({AssetBundle? bundle}) async {
     final text = await (bundle ?? rootBundle).loadString(
       'assets/registry/registry.json',
     );
@@ -85,12 +91,6 @@ enum CoverageLayer {
 
   static CoverageLayer parse(String s) =>
       CoverageLayer.values.firstWhere((v) => v.name == s);
-
-  String get label => switch (this) {
-    CoverageLayer.available => 'Available, not yet reviewed',
-    CoverageLayer.reviewed => 'Reviewed by a local speaker',
-    CoverageLayer.verified => 'Verified on a real trip',
-  };
 }
 
 class Country {

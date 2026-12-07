@@ -1,0 +1,159 @@
+{
+  "_about": "Interface locales of the app (GLB-02). English is the source; every other locale is translated by Claude and stays 'machine' until a native speaker signs its review sheet in content/l10n/review/. To add a locale: add an entry here, add app/lib/l10n/app_<tag>.arb with every key, run python3 -I tools/l10n/l10n.py generate, then check.",
+  "source": "en",
+  "identical_ok": [
+    "appTitle",
+    "storeApple",
+    "storeGoogle",
+    "textSizeValue"
+  ],
+  "identical_ok_by_locale": {
+    "de": [
+      "navWallet",
+      "aboutVersion"
+    ],
+    "es": [
+      "fieldCapital",
+      "valueNo"
+    ],
+    "fr": [
+      "emergencyPolice",
+      "emergencyAmbulance",
+      "aboutVersion"
+    ],
+    "it": [
+      "valueNo"
+    ],
+    "pt": [
+      "fieldCapital"
+    ]
+  },
+  "locales": [
+    {
+      "tag": "en",
+      "name": "English",
+      "native": "English",
+      "status": "source",
+      "reviewed": null
+    },
+    {
+      "tag": "ar",
+      "name": "Arabic",
+      "native": "العربية",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "bn",
+      "name": "Bengali",
+      "native": "বাংলা",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "de",
+      "name": "German",
+      "native": "Deutsch",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "es",
+      "name": "Spanish",
+      "native": "Español",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "fr",
+      "name": "French",
+      "native": "Français",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "hi",
+      "name": "Hindi",
+      "native": "हिन्दी",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "id",
+      "name": "Indonesian",
+      "native": "Bahasa Indonesia",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "it",
+      "name": "Italian",
+      "native": "Italiano",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "ja",
+      "name": "Japanese",
+      "native": "日本語",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "ko",
+      "name": "Korean",
+      "native": "한국어",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "pt",
+      "name": "Portuguese (Brazil)",
+      "native": "Português (Brasil)",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "ru",
+      "name": "Russian",
+      "native": "Русский",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "th",
+      "name": "Thai",
+      "native": "ไทย",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "tr",
+      "name": "Turkish",
+      "native": "Türkçe",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "vi",
+      "name": "Vietnamese",
+      "native": "Tiếng Việt",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "zh",
+      "name": "Chinese (Simplified)",
+      "native": "简体中文",
+      "status": "machine",
+      "reviewed": null
+    },
+    {
+      "tag": "zh_Hant",
+      "name": "Chinese (Traditional)",
+      "native": "繁體中文",
+      "status": "machine",
+      "reviewed": null
+    }
+  ]
+}

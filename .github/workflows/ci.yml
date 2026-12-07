@@ -56,6 +56,10 @@ jobs:
         working-directory: .
         run: python3 -I tools/check_traceability.py
 
+      - name: Interface translations complete and consistent (GLB-02)
+        working-directory: .
+        run: python3 -I tools/l10n/l10n.py check
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -69,6 +73,11 @@ jobs:
 
       - run: flutter --version
       - run: flutter pub get
+
+      - name: Generated localization code is up to date
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n
       - run: flutter analyze --fatal-infos
       - run: flutter test --reporter expanded
 

@@ -1,0 +1,7 @@
+# Flutter gen-l10n configuration (WP-05, GLB-02).  Source strings: lib/l10n/app_en.arb.
+# The pipeline in tools/l10n/l10n.py checks translations and the locale manifest.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false

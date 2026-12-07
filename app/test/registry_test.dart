@@ -1,22 +1,12 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/registry/coverage_screen.dart';
 import 'package:travelbuddy/registry/registry.dart';
 
-/// Reads the bundled registry straight from disk so the test does not depend on
-/// the asset bundle wiring; `pubspec.yaml` lists the same file as an asset.
-Registry loadRegistryFromDisk() {
-  final file = File('assets/registry/registry.json');
-  return Registry.fromJson(
-    jsonDecode(file.readAsStringSync()) as Map<String, dynamic>,
-  );
-}
+import 'helpers.dart';
 
 void main() {
-  final reg = loadRegistryFromDisk();
+  final reg = diskRegistry;
 
   test('registry covers every country and territory (GLB-01)', () {
     expect(reg.schemaVersion, 1);
@@ -86,7 +76,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(home: CoverageScreen(registryLoader: () async => reg)),
+      localized(CoverageScreen(registryLoader: () async => reg)),
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('countries and territories'), findsOneWidget);
@@ -109,9 +99,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(
-        home: CoverageCard(country: reg.country('BV')!, registry: reg),
-      ),
+      localized(CoverageCard(country: reg.country('BV')!, registry: reg)),
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('emergency-unknown')), findsOneWidget);

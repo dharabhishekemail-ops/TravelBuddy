@@ -1,0 +1,274 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Bengali Bangla (`bn`).
+class AppLocalizationsBn extends AppLocalizations {
+  AppLocalizationsBn([String locale = 'bn']) : super(locale);
+
+  @override
+  String get appTitle => 'TravelBuddy';
+
+  @override
+  String get aiDisclosure => 'আপনার গাইড একজন এআই সঙ্গী, কোনো মানুষ নয়।';
+
+  @override
+  String get translationNotice =>
+      'এই ভাষাটি এআই দিয়ে অনুবাদ করা হয়েছে এবং এখনো কোনো মাতৃভাষী এটি যাচাই করেননি।';
+
+  @override
+  String get navCompanion => 'সঙ্গী';
+
+  @override
+  String get navTrip => 'ভ্রমণ';
+
+  @override
+  String get navWallet => 'ওয়ালেট';
+
+  @override
+  String get navHelp => 'সাহায্য';
+
+  @override
+  String get navMore => 'আরও';
+
+  @override
+  String get screenWelcome => 'স্বাগতম';
+
+  @override
+  String get screenCompanion => 'সঙ্গী';
+
+  @override
+  String get screenTripAndMap => 'ভ্রমণ ও মানচিত্র';
+
+  @override
+  String get screenInterpreter => 'দোভাষী';
+
+  @override
+  String get screenWalletAndScan => 'ওয়ালেট ও স্ক্যান';
+
+  @override
+  String get screenHelpAndReminders => 'সাহায্য ও রিমাইন্ডার';
+
+  @override
+  String get screenPassAndOffers => 'পাস ও অফার';
+
+  @override
+  String get screenSettings => 'সেটিংস';
+
+  @override
+  String get purposeCompanion =>
+      'কথা বলুন, অনুবাদ করান, স্ক্যান করুন বা সাহায্য চান। আপনার চলতি ভ্রমণ সবসময় চোখের সামনে থাকে।';
+
+  @override
+  String get purposeTrip => 'আপনার ভ্রমণসূচি, পথ এবং পরবর্তী করণীয়।';
+
+  @override
+  String get purposeInterpreter =>
+      'কারও সঙ্গে তার নিজের ভাষায় কথা বলুন, দুই পক্ষের কথাই স্ক্রিনে দেখা যাবে।';
+
+  @override
+  String get purposeWallet =>
+      'টিকিট ও পাস মূল রূপে সংরক্ষিত, অফলাইনেও ব্যবহারযোগ্য।';
+
+  @override
+  String get purposeHelp =>
+      'জরুরি নম্বর ও সাহায্য, যা ইন্টারনেট বা পাস ছাড়াই কাজ করে।';
+
+  @override
+  String get purposePass =>
+      'আপনার ট্রিপ পাস, কতটা ব্যবহার করেছেন, এবং চাইলে অফার।';
+
+  @override
+  String get comingLater => 'এই অংশটি পরবর্তী টেস্ট বিল্ডে আসবে।';
+
+  @override
+  String get helpFindNumbers => 'যেকোনো দেশের জরুরি নম্বর';
+
+  @override
+  String get coverageTitle => 'TravelBuddy কোথায় সাহায্য করতে পারে';
+
+  @override
+  String get coverageSubtitle => 'প্রতিটি দেশ ও অঞ্চল, তার কভারেজের অবস্থাসহ';
+
+  @override
+  String get coverageSearchHint => 'দেশ বা অঞ্চল খুঁজুন';
+
+  @override
+  String coverageSummary(int countries, int languages, String date) {
+    final intl.NumberFormat countriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countriesString = countriesNumberFormat.format(countries);
+    final intl.NumberFormat languagesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String languagesString = languagesNumberFormat.format(languages);
+
+    return '$countriesStringটি দেশ ও অঞ্চল, $languagesStringটি ভাষা। $date তারিখের তথ্য।';
+  }
+
+  @override
+  String get coverageLoadError => 'কভারেজের তথ্য পড়া যায়নি।';
+
+  @override
+  String get layerAvailable => 'উপলব্ধ, এখনো যাচাই হয়নি';
+
+  @override
+  String get layerReviewed => 'স্থানীয় ভাষাভাষী যাচাই করেছেন';
+
+  @override
+  String get layerVerified => 'বাস্তব ভ্রমণে প্রমাণিত';
+
+  @override
+  String get chipAvailable => 'উপলব্ধ';
+
+  @override
+  String get chipReviewed => 'যাচাইকৃত';
+
+  @override
+  String get chipVerified => 'প্রমাণিত';
+
+  @override
+  String get layerAvailableExplain =>
+      'এখানে অ্যাপটি সর্বজনীন তথ্য ও এআই দিয়ে কাজ করে। এই জায়গার জন্য এখনো কেউ এটি যাচাই করেননি।';
+
+  @override
+  String get layerReviewedExplain =>
+      'স্থানীয় ভাষার একজন বক্তা জরুরি, কেনাকাটা ও নিরাপত্তা-সংক্রান্ত তথ্য যাচাই করেছেন।';
+
+  @override
+  String get layerVerifiedExplain =>
+      'একজন প্রকৃত ভ্রমণকারী এখানে TravelBuddy ব্যবহার করেছেন এবং মূল যাত্রাপথ ঠিকভাবে কাজ করেছে।';
+
+  @override
+  String get fieldRegion => 'অঞ্চল';
+
+  @override
+  String get fieldCapital => 'রাজধানী';
+
+  @override
+  String get fieldCallingCode => 'কলিং কোড';
+
+  @override
+  String get fieldCurrency => 'মুদ্রা';
+
+  @override
+  String get fieldLanguages => 'সরকারি ভাষা';
+
+  @override
+  String get fieldTimeZones => 'সময় অঞ্চল';
+
+  @override
+  String get emergencyTitle => 'জরুরি নম্বর';
+
+  @override
+  String get emergencyAllServices => 'সব জরুরি সেবা';
+
+  @override
+  String get emergencyPolice => 'পুলিশ';
+
+  @override
+  String get emergencyAmbulance => 'অ্যাম্বুলেন্স';
+
+  @override
+  String get emergencyFire => 'দমকল';
+
+  @override
+  String get emergencyNotes => 'টীকা';
+
+  @override
+  String get emergencyUnknown =>
+      'এই অঞ্চলের জন্য জানা নেই। প্রয়োজন হওয়ার আগেই স্থানীয়ভাবে জিজ্ঞাসা করুন বা অপারেটরের কাছে জেনে নিন।';
+
+  @override
+  String get emergencyReviewed => 'সরকারি উৎসের সঙ্গে মিলিয়ে দেখা হয়েছে।';
+
+  @override
+  String emergencyUnreviewed(String date) {
+    return '$date তারিখে একটি সর্বজনীন উৎস থেকে নেওয়া; এখনো কোনো স্থানীয় ভাষাভাষী যাচাই করেননি।';
+  }
+
+  @override
+  String emergencyCall(String number) {
+    return '$number নম্বরে কল করুন';
+  }
+
+  @override
+  String get availabilityTitle => 'প্রাপ্যতা';
+
+  @override
+  String get storeApple => 'Apple App Store';
+
+  @override
+  String get storeGoogle => 'Google Play';
+
+  @override
+  String get transitRouting => 'গণপরিবহনের রুট';
+
+  @override
+  String get valueUnknown => 'অজানা';
+
+  @override
+  String get valueYes => 'হ্যাঁ';
+
+  @override
+  String get valueNo => 'না';
+
+  @override
+  String get valueNone => 'নেই';
+
+  @override
+  String get valuePartial => 'আংশিক';
+
+  @override
+  String get valueLimited => 'সীমিত';
+
+  @override
+  String get settingsLanguage => 'অ্যাপের ভাষা';
+
+  @override
+  String get settingsLanguageSystem => 'ফোনের মতোই';
+
+  @override
+  String get settingsTheme => 'চেহারা';
+
+  @override
+  String get themeSystem => 'ফোনের মতোই';
+
+  @override
+  String get themeLight => 'হালকা';
+
+  @override
+  String get themeDark => 'গাঢ়';
+
+  @override
+  String get settingsTextSize => 'লেখার আকার';
+
+  @override
+  String textSizeValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get settingsReduceMotion => 'অ্যানিমেশন কমান';
+
+  @override
+  String get settingsReduceMotionHint =>
+      'কম অ্যানিমেশন। গাইডের মুখ স্থির থাকবে।';
+
+  @override
+  String get settingsAbout => 'অ্যাপ সম্পর্কে ও তথ্যের উৎস';
+
+  @override
+  String aboutVersion(String version) {
+    return 'সংস্করণ $version';
+  }
+
+  @override
+  String get aboutData =>
+      'দেশের তথ্য mledoze/countries (Open Database License) থেকে নেওয়া ও পরিবর্তিত। জরুরি নম্বর Wikipedia (CC BY-SA 4.0) থেকে নেওয়া ও পরিবর্তিত। সময় অঞ্চলের তথ্য IANA Time Zone Database থেকে।';
+
+  @override
+  String get aboutLicences => 'ওপেন-সোর্স লাইসেন্স';
+}

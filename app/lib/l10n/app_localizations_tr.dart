@@ -1,0 +1,276 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'TravelBuddy';
+
+  @override
+  String get aiDisclosure =>
+      'Rehberiniz bir yapay zekâ arkadaşıdır, gerçek bir kişi değildir.';
+
+  @override
+  String get translationNotice =>
+      'Bu dil yapay zekâ tarafından çevrildi ve henüz anadili konuşan biri tarafından gözden geçirilmedi.';
+
+  @override
+  String get navCompanion => 'Rehber';
+
+  @override
+  String get navTrip => 'Seyahat';
+
+  @override
+  String get navWallet => 'Cüzdan';
+
+  @override
+  String get navHelp => 'Yardım';
+
+  @override
+  String get navMore => 'Diğer';
+
+  @override
+  String get screenWelcome => 'Hoş geldiniz';
+
+  @override
+  String get screenCompanion => 'Rehber';
+
+  @override
+  String get screenTripAndMap => 'Seyahat ve harita';
+
+  @override
+  String get screenInterpreter => 'Tercüman';
+
+  @override
+  String get screenWalletAndScan => 'Cüzdan ve tarama';
+
+  @override
+  String get screenHelpAndReminders => 'Yardım ve hatırlatıcılar';
+
+  @override
+  String get screenPassAndOffers => 'Geçiş ve fırsatlar';
+
+  @override
+  String get screenSettings => 'Ayarlar';
+
+  @override
+  String get purposeCompanion =>
+      'Konuşun, tercüme ettirin, tarayın veya yardım isteyin. Etkin seyahatiniz her zaman görünür.';
+
+  @override
+  String get purposeTrip =>
+      'Seyahat planınız, rotalarınız ve bir sonraki adım.';
+
+  @override
+  String get purposeInterpreter =>
+      'Biriyle kendi dilinde konuşun, iki tarafın sözleri de ekranda görünür.';
+
+  @override
+  String get purposeWallet =>
+      'Biletler ve geçişler orijinal hâliyle saklanır, çevrimdışı da hazırdır.';
+
+  @override
+  String get purposeHelp =>
+      'Bağlantı ve geçiş olmadan da çalışan acil numaralar ve yardım.';
+
+  @override
+  String get purposePass =>
+      'Seyahat geçişiniz, ne kadar kullandığınız ve isterseniz fırsatlar.';
+
+  @override
+  String get comingLater => 'Bu bölüm sonraki bir test sürümünde gelecek.';
+
+  @override
+  String get helpFindNumbers => 'Her ülkenin acil numaraları';
+
+  @override
+  String get coverageTitle => 'TravelBuddy nerede yardımcı olabilir';
+
+  @override
+  String get coverageSubtitle => 'Her ülke ve bölge, kapsam durumuyla birlikte';
+
+  @override
+  String get coverageSearchHint => 'Ülke veya bölge arayın';
+
+  @override
+  String coverageSummary(int countries, int languages, String date) {
+    final intl.NumberFormat countriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countriesString = countriesNumberFormat.format(countries);
+    final intl.NumberFormat languagesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String languagesString = languagesNumberFormat.format(languages);
+
+    return '$countriesString ülke ve bölge, $languagesString dil. $date tarihli veriler.';
+  }
+
+  @override
+  String get coverageLoadError => 'Kapsam verileri okunamadı.';
+
+  @override
+  String get layerAvailable => 'Kullanılabilir, henüz incelenmedi';
+
+  @override
+  String get layerReviewed => 'Yerel bir konuşmacı inceledi';
+
+  @override
+  String get layerVerified => 'Gerçek bir seyahatte doğrulandı';
+
+  @override
+  String get chipAvailable => 'Kullanılabilir';
+
+  @override
+  String get chipReviewed => 'İncelendi';
+
+  @override
+  String get chipVerified => 'Doğrulandı';
+
+  @override
+  String get layerAvailableExplain =>
+      'Uygulama burada açık veriler ve yapay zekâ ile çalışıyor. Bu yer için henüz kimse kontrol etmedi.';
+
+  @override
+  String get layerReviewedExplain =>
+      'Yerel dili konuşan biri acil durum, satın alma ve güvenlik bilgilerini kontrol etti.';
+
+  @override
+  String get layerVerifiedExplain =>
+      'Gerçek bir gezgin TravelBuddy\'yi burada kullandı ve temel akış sorunsuz çalıştı.';
+
+  @override
+  String get fieldRegion => 'Bölge';
+
+  @override
+  String get fieldCapital => 'Başkent';
+
+  @override
+  String get fieldCallingCode => 'Telefon kodu';
+
+  @override
+  String get fieldCurrency => 'Para birimi';
+
+  @override
+  String get fieldLanguages => 'Resmî diller';
+
+  @override
+  String get fieldTimeZones => 'Saat dilimleri';
+
+  @override
+  String get emergencyTitle => 'Acil numaralar';
+
+  @override
+  String get emergencyAllServices => 'Tüm hizmetler';
+
+  @override
+  String get emergencyPolice => 'Polis';
+
+  @override
+  String get emergencyAmbulance => 'Ambulans';
+
+  @override
+  String get emergencyFire => 'İtfaiye';
+
+  @override
+  String get emergencyNotes => 'Notlar';
+
+  @override
+  String get emergencyUnknown =>
+      'Bu bölge için bilinmiyor. İhtiyaç duymadan önce yerel olarak sorun veya operatörünüze danışın.';
+
+  @override
+  String get emergencyReviewed => 'Resmî kaynakla karşılaştırıldı.';
+
+  @override
+  String emergencyUnreviewed(String date) {
+    return '$date tarihinde açık bir kaynaktan alındı; henüz yerel bir konuşmacı kontrol etmedi.';
+  }
+
+  @override
+  String emergencyCall(String number) {
+    return '$number numarasını ara';
+  }
+
+  @override
+  String get availabilityTitle => 'Kullanılabilirlik';
+
+  @override
+  String get storeApple => 'Apple App Store';
+
+  @override
+  String get storeGoogle => 'Google Play';
+
+  @override
+  String get transitRouting => 'Toplu taşıma rotaları';
+
+  @override
+  String get valueUnknown => 'bilinmiyor';
+
+  @override
+  String get valueYes => 'evet';
+
+  @override
+  String get valueNo => 'hayır';
+
+  @override
+  String get valueNone => 'yok';
+
+  @override
+  String get valuePartial => 'kısmen';
+
+  @override
+  String get valueLimited => 'sınırlı';
+
+  @override
+  String get settingsLanguage => 'Uygulama dili';
+
+  @override
+  String get settingsLanguageSystem => 'Telefonla aynı';
+
+  @override
+  String get settingsTheme => 'Görünüm';
+
+  @override
+  String get themeSystem => 'Telefonla aynı';
+
+  @override
+  String get themeLight => 'Açık';
+
+  @override
+  String get themeDark => 'Koyu';
+
+  @override
+  String get settingsTextSize => 'Yazı boyutu';
+
+  @override
+  String textSizeValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get settingsReduceMotion => 'Hareketi azalt';
+
+  @override
+  String get settingsReduceMotionHint =>
+      'Daha az animasyon. Rehberin yüzü hareketsiz kalır.';
+
+  @override
+  String get settingsAbout => 'Hakkında ve veri kaynakları';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Sürüm $version';
+  }
+
+  @override
+  String get aboutData =>
+      'Ülke verileri mledoze/countries (Open Database License) kaynağından uyarlanmıştır. Acil numaralar Wikipedia (CC BY-SA 4.0) kaynağından uyarlanmıştır. Saat dilimleri IANA Time Zone Database kaynaklıdır.';
+
+  @override
+  String get aboutLicences => 'Açık kaynak lisansları';
+}

@@ -1,39 +1,125 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:travelbuddy/main.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:travelbuddy/app.dart';
+import 'package:travelbuddy/settings/app_settings.dart';
+
+import 'helpers.dart';
 
 void main() {
-  testWidgets('shell shows the app name and the AI disclosure (CON-01)', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const TravelBuddyApp());
-    expect(find.text(TravelBuddyApp.appName), findsOneWidget);
-    expect(find.text(TravelBuddyApp.aiDisclosure), findsOneWidget);
-  });
+  setUp(useDiskRegistry);
 
-  testWidgets('shell lists the eight screens of Requirements v1.2', (
+  testWidgets('shell shows five tabs and the AI disclosure (CON-01)', (
     tester,
   ) async {
-    await tester.pumpWidget(const TravelBuddyApp());
-    expect(DeskScreen.values.length, 8);
-    for (final screen in DeskScreen.values) {
-      await tester.scrollUntilVisible(
-        find.text(screen.title),
-        100,
-        scrollable: find.byType(Scrollable),
-      );
-      expect(find.text(screen.title), findsOneWidget);
+    phoneSurface(tester);
+    await tester.pumpWidget(TravelBuddyApp(settings: await freshSettings()));
+    await tester.pumpAndSettle();
+    for (final k in ['companion', 'trip', 'wallet', 'help', 'more']) {
+      expect(find.byKey(Key('tab-$k')), findsOneWidget);
     }
+    expect(find.byKey(const Key('ai-disclosure')), findsOneWidget);
+    expect(
+      find.text('Your guide is an AI companion, not a person.'),
+      findsOneWidget,
+    );
   });
 
-  test('every screen names the requirement that first lands on it', () {
-    final pattern = RegExp(r'^[A-Z]{3}-\d{2}$');
-    for (final screen in DeskScreen.values) {
+  testWidgets('help reaches emergency numbers in two taps, no pass (SAF-01)', (
+    tester,
+  ) async {
+    phoneSurface(tester);
+    await tester.pumpWidget(TravelBuddyApp(settings: await freshSettings()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tab-help')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('help-emergency-numbers')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('coverage-search')), 'Japan');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'Japan'));
+    await tester.pumpAndSettle();
+    expect(find.text('110'), findsOneWidget);
+    expect(find.text('Call 110'), findsOneWidget);
+  });
+
+  testWidgets('interface language changes and persists (ACC-02, GLB-02)', (
+    tester,
+  ) async {
+    phoneSurface(tester);
+    final settings = await freshSettings();
+    await tester.pumpWidget(TravelBuddyApp(settings: settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tab-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('more-settings')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('translation-notice')), findsNothing);
+    await tester.tap(find.byKey(const Key('settings-language')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('language-ja')),
+      200,
+      scrollable: find.descendant(
+        of: find.byType(SimpleDialog),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('language-ja')));
+    await tester.pumpAndSettle();
+    expect(find.text('設定'), findsWidgets);
+    expect(find.byKey(const Key('translation-notice')), findsOneWidget);
+    expect(settings.localeTag, 'ja');
+    final reloaded = await AppSettings.load();
+    expect(reloaded.localeTag, 'ja');
+  });
+
+  testWidgets('text size and reduce motion reach the whole app (PRV-04)', (
+    tester,
+  ) async {
+    phoneSurface(tester);
+    final settings = await freshSettings();
+    await settings.setTextScale(1.6);
+    await settings.setReduceMotion(true);
+    await tester.pumpWidget(TravelBuddyApp(settings: settings));
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byKey(const Key('ai-disclosure')));
+    expect(MediaQuery.textScalerOf(context).scale(10), closeTo(16, 0.01));
+    expect(MediaQuery.disableAnimationsOf(context), isTrue);
+  });
+
+  test(
+    'settings ignore an unknown stored language and clamp text size',
+    () async {
+      final s = await freshSettings({
+        'settings.locale': 'xx',
+        'settings.textScale': 9.0,
+      });
+      expect(s.localeTag, isNull);
+      expect(s.textScale, AppSettings.maxTextScale);
+      expect(() => s.setLocaleTag('xx'), throwsArgumentError);
+    },
+  );
+
+  test(
+    'Chinese resolves to traditional characters in Taiwan and Hong Kong',
+    () {
+      const supported = [Locale('en'), Locale('zh')];
       expect(
-        pattern.hasMatch(screen.requirement),
-        isTrue,
-        reason: '${screen.name} has requirement ${screen.requirement}',
+        resolveUiLocale(const Locale('zh', 'TW'), supported).scriptCode,
+        'Hant',
       );
-    }
-  });
+      expect(
+        resolveUiLocale(const Locale('zh', 'HK'), supported).scriptCode,
+        'Hant',
+      );
+      expect(
+        resolveUiLocale(const Locale('zh', 'CN'), supported).scriptCode,
+        isNull,
+      );
+      expect(
+        resolveUiLocale(const Locale('sw'), supported),
+        const Locale('en'),
+      );
+    },
+  );
 }

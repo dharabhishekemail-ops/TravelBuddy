@@ -1,0 +1,267 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Korean (`ko`).
+class AppLocalizationsKo extends AppLocalizations {
+  AppLocalizationsKo([String locale = 'ko']) : super(locale);
+
+  @override
+  String get appTitle => 'TravelBuddy';
+
+  @override
+  String get aiDisclosure => '가이드는 사람이 아니라 AI 동반자입니다.';
+
+  @override
+  String get translationNotice => '이 언어는 AI가 번역했으며 아직 원어민의 검토를 거치지 않았습니다.';
+
+  @override
+  String get navCompanion => '가이드';
+
+  @override
+  String get navTrip => '여행';
+
+  @override
+  String get navWallet => '지갑';
+
+  @override
+  String get navHelp => '도움';
+
+  @override
+  String get navMore => '더보기';
+
+  @override
+  String get screenWelcome => '환영합니다';
+
+  @override
+  String get screenCompanion => '가이드';
+
+  @override
+  String get screenTripAndMap => '여행과 지도';
+
+  @override
+  String get screenInterpreter => '통역';
+
+  @override
+  String get screenWalletAndScan => '지갑과 스캔';
+
+  @override
+  String get screenHelpAndReminders => '도움과 알림';
+
+  @override
+  String get screenPassAndOffers => '패스와 혜택';
+
+  @override
+  String get screenSettings => '설정';
+
+  @override
+  String get purposeCompanion =>
+      '대화하고, 통역하고, 스캔하거나 도움을 요청하세요. 진행 중인 여행이 항상 보입니다.';
+
+  @override
+  String get purposeTrip => '여행 일정, 경로, 그리고 다음에 할 일.';
+
+  @override
+  String get purposeInterpreter => '상대방의 언어로 대화하세요. 양쪽의 말이 모두 화면에 표시됩니다.';
+
+  @override
+  String get purposeWallet => '티켓과 패스를 원본 그대로 보관하고 오프라인에서도 사용할 수 있습니다.';
+
+  @override
+  String get purposeHelp => '인터넷이나 패스 없이도 이용할 수 있는 긴급 번호와 도움.';
+
+  @override
+  String get purposePass => '여행 패스, 사용량, 그리고 원하면 볼 수 있는 혜택.';
+
+  @override
+  String get comingLater => '이 기능은 이후 테스트 빌드에서 제공됩니다.';
+
+  @override
+  String get helpFindNumbers => '모든 국가의 긴급 번호';
+
+  @override
+  String get coverageTitle => 'TravelBuddy를 쓸 수 있는 곳';
+
+  @override
+  String get coverageSubtitle => '모든 국가와 지역, 그리고 지원 상태';
+
+  @override
+  String get coverageSearchHint => '국가 또는 지역 검색';
+
+  @override
+  String coverageSummary(int countries, int languages, String date) {
+    final intl.NumberFormat countriesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countriesString = countriesNumberFormat.format(countries);
+    final intl.NumberFormat languagesNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String languagesString = languagesNumberFormat.format(languages);
+
+    return '국가 및 지역 $countriesString곳, 언어 $languagesString개. $date 기준 데이터.';
+  }
+
+  @override
+  String get coverageLoadError => '지원 범위 데이터를 읽을 수 없습니다.';
+
+  @override
+  String get layerAvailable => '이용 가능, 미검토';
+
+  @override
+  String get layerReviewed => '현지어 사용자가 검토함';
+
+  @override
+  String get layerVerified => '실제 여행에서 확인됨';
+
+  @override
+  String get chipAvailable => '이용 가능';
+
+  @override
+  String get chipReviewed => '검토됨';
+
+  @override
+  String get chipVerified => '확인됨';
+
+  @override
+  String get layerAvailableExplain =>
+      '이곳에서는 공개 데이터와 AI로 작동합니다. 아직 이 장소에 대해 확인한 사람은 없습니다.';
+
+  @override
+  String get layerReviewedExplain => '현지 언어 사용자가 긴급, 구매, 안전 관련 정보를 확인했습니다.';
+
+  @override
+  String get layerVerifiedExplain =>
+      '실제 여행자가 이곳에서 TravelBuddy를 사용했고 핵심 기능이 제대로 작동했습니다.';
+
+  @override
+  String get fieldRegion => '지역';
+
+  @override
+  String get fieldCapital => '수도';
+
+  @override
+  String get fieldCallingCode => '국가 번호';
+
+  @override
+  String get fieldCurrency => '통화';
+
+  @override
+  String get fieldLanguages => '공용어';
+
+  @override
+  String get fieldTimeZones => '시간대';
+
+  @override
+  String get emergencyTitle => '긴급 번호';
+
+  @override
+  String get emergencyAllServices => '모든 긴급 서비스';
+
+  @override
+  String get emergencyPolice => '경찰';
+
+  @override
+  String get emergencyAmbulance => '구급차';
+
+  @override
+  String get emergencyFire => '소방';
+
+  @override
+  String get emergencyNotes => '참고';
+
+  @override
+  String get emergencyUnknown =>
+      '이 지역의 번호는 알려지지 않았습니다. 필요해지기 전에 현지에서 물어보거나 통신사에 확인하세요.';
+
+  @override
+  String get emergencyReviewed => '공식 출처와 대조했습니다.';
+
+  @override
+  String emergencyUnreviewed(String date) {
+    return '$date에 공개 출처에서 가져왔으며 아직 현지어 사용자가 확인하지 않았습니다.';
+  }
+
+  @override
+  String emergencyCall(String number) {
+    return '$number에 전화';
+  }
+
+  @override
+  String get availabilityTitle => '제공 여부';
+
+  @override
+  String get storeApple => 'Apple App Store';
+
+  @override
+  String get storeGoogle => 'Google Play';
+
+  @override
+  String get transitRouting => '대중교통 경로';
+
+  @override
+  String get valueUnknown => '알 수 없음';
+
+  @override
+  String get valueYes => '예';
+
+  @override
+  String get valueNo => '아니요';
+
+  @override
+  String get valueNone => '없음';
+
+  @override
+  String get valuePartial => '일부';
+
+  @override
+  String get valueLimited => '제한적';
+
+  @override
+  String get settingsLanguage => '앱 언어';
+
+  @override
+  String get settingsLanguageSystem => '휴대폰과 동일';
+
+  @override
+  String get settingsTheme => '화면 모드';
+
+  @override
+  String get themeSystem => '휴대폰과 동일';
+
+  @override
+  String get themeLight => '라이트';
+
+  @override
+  String get themeDark => '다크';
+
+  @override
+  String get settingsTextSize => '글자 크기';
+
+  @override
+  String textSizeValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get settingsReduceMotion => '동작 줄이기';
+
+  @override
+  String get settingsReduceMotionHint => '애니메이션이 줄어들고 가이드의 얼굴이 움직이지 않습니다.';
+
+  @override
+  String get settingsAbout => '앱 정보 및 데이터 출처';
+
+  @override
+  String aboutVersion(String version) {
+    return '버전 $version';
+  }
+
+  @override
+  String get aboutData =>
+      '국가 데이터는 mledoze/countries(Open Database License)를 수정하여 사용했습니다. 긴급 번호는 Wikipedia(CC BY-SA 4.0)를 수정하여 사용했습니다. 시간대는 IANA Time Zone Database에서 가져왔습니다.';
+
+  @override
+  String get aboutLicences => '오픈소스 라이선스';
+}

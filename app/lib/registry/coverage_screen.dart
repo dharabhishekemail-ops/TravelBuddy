@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../l10n/app_localizations.dart';
 import 'registry.dart';
 
 /// Lists every destination with its coverage layer and opens a coverage card.
@@ -21,61 +23,64 @@ class _CoverageScreenState extends State<CoverageScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Where TravelBuddy can help')),
+      appBar: AppBar(title: Text(l.coverageTitle)),
       body: FutureBuilder<Registry>(
         future: _registry,
         builder: (context, snap) {
           if (snap.hasError) {
-            return Center(
-              child: Text('Coverage data could not be read: ${snap.error}'),
-            );
+            return Center(child: Text(l.coverageLoadError));
           }
           if (!snap.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
           final reg = snap.data!;
           final results = reg.search(_query);
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: TextField(
-                  key: const Key('coverage-search'),
-                  decoration: const InputDecoration(
-                    prefixIcon: Icon(Icons.search),
-                    hintText: 'Search a country or territory',
-                    border: OutlineInputBorder(),
+          return CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: TextField(
+                    key: const Key('coverage-search'),
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: l.coverageSearchHint,
+                      border: const OutlineInputBorder(),
+                    ),
+                    onChanged: (v) => setState(() => _query = v),
                   ),
-                  onChanged: (v) => setState(() => _query = v),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  '${reg.countries.length} countries and territories, '
-                  '${reg.languages.length} languages. Registry of ${reg.generatedOn}.',
-                  style: Theme.of(context).textTheme.bodySmall,
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    l.coverageSummary(
+                      reg.countries.length,
+                      reg.languages.length,
+                      reg.generatedOn,
+                    ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ),
               ),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: results.length,
-                  itemBuilder: (context, i) {
-                    final c = results[i];
-                    return ListTile(
-                      title: Text(c.name),
-                      subtitle: Text(c.layer.label),
-                      trailing: _LayerChip(c.layer),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) =>
-                              CoverageCard(country: c, registry: reg),
-                        ),
+              SliverList.builder(
+                itemCount: results.length,
+                itemBuilder: (context, i) {
+                  final c = results[i];
+                  return ListTile(
+                    title: Text(c.name),
+                    subtitle: Text(layerLabel(l, c.layer)),
+                    leading: _LayerIcon(c.layer),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => CoverageCard(country: c, registry: reg),
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
             ],
           );
@@ -85,19 +90,32 @@ class _CoverageScreenState extends State<CoverageScreen> {
   }
 }
 
-class _LayerChip extends StatelessWidget {
-  const _LayerChip(this.layer);
+String layerLabel(AppLocalizations l, CoverageLayer layer) => switch (layer) {
+  CoverageLayer.available => l.layerAvailable,
+  CoverageLayer.reviewed => l.layerReviewed,
+  CoverageLayer.verified => l.layerVerified,
+};
+
+String layerExplanation(AppLocalizations l, CoverageLayer layer) =>
+    switch (layer) {
+      CoverageLayer.available => l.layerAvailableExplain,
+      CoverageLayer.reviewed => l.layerReviewedExplain,
+      CoverageLayer.verified => l.layerVerifiedExplain,
+    };
+
+class _LayerIcon extends StatelessWidget {
+  const _LayerIcon(this.layer);
   final CoverageLayer layer;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final (label, color) = switch (layer) {
-      CoverageLayer.available => ('Available', scheme.surfaceContainerHighest),
-      CoverageLayer.reviewed => ('Reviewed', scheme.secondaryContainer),
-      CoverageLayer.verified => ('Verified', scheme.primaryContainer),
+    final (icon, color) = switch (layer) {
+      CoverageLayer.available => (Icons.radio_button_unchecked, scheme.outline),
+      CoverageLayer.reviewed => (Icons.check_circle_outline, scheme.secondary),
+      CoverageLayer.verified => (Icons.verified, scheme.primary),
     };
-    return Chip(label: Text(label), backgroundColor: color);
+    return Icon(icon, color: color);
   }
 }
 
@@ -114,81 +132,128 @@ class CoverageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final c = country;
     final em = c.emergency;
-    String unknown(String? v) => v ?? 'unknown';
-    String yesNo(bool? v) => v == null ? 'unknown' : (v ? 'yes' : 'no');
+    String orUnknown(String? v) => v ?? l.valueUnknown;
+    String yesNo(bool? v) =>
+        v == null ? l.valueUnknown : (v ? l.valueYes : l.valueNo);
+    final transit = switch (c.transitGoogleRoutes) {
+      'yes' => l.valueYes,
+      'no' => l.valueNo,
+      'partial' => l.valuePartial,
+      'limited' => l.valueLimited,
+      _ => l.valueUnknown,
+    };
     final languages = c.languages
         .map((t) => registry.language(t)?.name ?? t)
         .join(', ');
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(c.name)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(c.officialName, style: Theme.of(context).textTheme.titleMedium),
+          Text(c.officialName, style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
-            c.layer.label,
+            layerLabel(l, c.layer),
             key: const Key('coverage-layer'),
-            style: Theme.of(context).textTheme.bodyLarge,
+            style: theme.textTheme.bodyLarge,
           ),
-          Text(
-            registry.layerDefinitions[c.layer.name] ?? '',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          Text(layerExplanation(l, c.layer), style: theme.textTheme.bodySmall),
           const Divider(height: 24),
-          _Row('Region', '${c.subregion}, ${c.region}'),
-          _Row('Capital', c.capital.isEmpty ? 'none' : c.capital.join(', ')),
-          _Row('Calling code', unknown(c.callingCode)),
-          _Row(
-            'Currency',
-            c.currencies.map((x) => '${x.name} (${x.code})').join(', '),
-          ),
-          _Row('Official languages', languages.isEmpty ? 'unknown' : languages),
-          _Row(
-            'Time zones',
-            c.timezones.isEmpty ? 'none' : c.timezones.join(', '),
-          ),
-          const Divider(height: 24),
-          Text(
-            'Emergency numbers',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text(l.emergencyTitle, style: theme.textTheme.titleMedium),
           if (!em.isKnown)
-            const Text(
-              'Unknown for this territory. Ask locally or check the operator before you need it.',
-              key: Key('emergency-unknown'),
-            )
+            Text(l.emergencyUnknown, key: const Key('emergency-unknown'))
           else ...[
-            if (em.general != null) _Row('All services', em.general!),
-            _Row('Police', unknown(em.police)),
-            _Row('Ambulance', unknown(em.ambulance)),
-            _Row('Fire', unknown(em.fire)),
-            if (em.notes != null) _Row('Notes', em.notes!),
+            if (em.general != null)
+              _NumberRow(label: l.emergencyAllServices, number: em.general!),
+            _NumberRow(label: l.emergencyPolice, number: em.police),
+            _NumberRow(label: l.emergencyAmbulance, number: em.ambulance),
+            _NumberRow(label: l.emergencyFire, number: em.fire),
+            if (em.notes != null) _Row(l.emergencyNotes, em.notes!),
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 em.status == 'reviewed'
-                    ? 'Reviewed against the official source.'
-                    : 'Compiled from a public source on ${em.retrieved}; not yet reviewed by a local speaker.',
+                    ? l.emergencyReviewed
+                    : l.emergencyUnreviewed(em.retrieved ?? l.valueUnknown),
                 key: const Key('emergency-status'),
-                style: Theme.of(context).textTheme.bodySmall,
+                style: theme.textTheme.bodySmall,
               ),
             ),
           ],
           const Divider(height: 24),
-          Text('Availability', style: Theme.of(context).textTheme.titleMedium),
-          _Row('Apple App Store', yesNo(c.appleAppStore)),
+          _Row(l.fieldRegion, '${c.subregion}, ${c.region}'),
           _Row(
-            'Google Play (developer registration)',
-            yesNo(c.googlePlayDeveloperRegistration),
+            l.fieldCapital,
+            c.capital.isEmpty ? l.valueNone : c.capital.join(', '),
           ),
-          _Row('Public transit routing', c.transitGoogleRoutes),
+          _Row(l.fieldCallingCode, orUnknown(c.callingCode)),
+          _Row(
+            l.fieldCurrency,
+            c.currencies.isEmpty
+                ? l.valueNone
+                : c.currencies.map((x) => '${x.name} (${x.code})').join(', '),
+          ),
+          _Row(
+            l.fieldLanguages,
+            languages.isEmpty ? l.valueUnknown : languages,
+          ),
+          _Row(
+            l.fieldTimeZones,
+            c.timezones.isEmpty ? l.valueNone : c.timezones.join(', '),
+          ),
+          const Divider(height: 24),
+          Text(l.availabilityTitle, style: theme.textTheme.titleMedium),
+          _Row(l.storeApple, yesNo(c.appleAppStore)),
+          _Row(l.storeGoogle, yesNo(c.googlePlayDeveloperRegistration)),
+          _Row(l.transitRouting, transit),
           if (c.notes != null) ...[
             const Divider(height: 24),
-            Text(c.notes!, style: Theme.of(context).textTheme.bodyMedium),
+            Text(c.notes!, style: theme.textTheme.bodyMedium),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// An emergency number with a button that opens the phone's dialer with the
+/// number filled in.  The traveler still presses call (SAF-01); nothing is
+/// dialled by the app.
+class _NumberRow extends StatelessWidget {
+  const _NumberRow({required this.label, required this.number});
+  final String label;
+  final String? number;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final n = number;
+    if (n == null) return _Row(label, l.valueUnknown);
+    // A cell can hold alternatives such as 112/911: offer the first.
+    final first = n.split('/').first.trim();
+    final dial = first.replaceAll(RegExp(r'[^0-9+#*]'), '');
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 8,
+        children: [
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          Text(n),
+          if (dial.isNotEmpty)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.call, size: 18),
+              label: Text(l.emergencyCall(first)),
+              onPressed: () => launchUrl(Uri(scheme: 'tel', path: dial)),
+            ),
         ],
       ),
     );
@@ -204,18 +269,15 @@ class _Row extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 150,
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(fontWeight: FontWeight.w600),
-            ),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
-          Expanded(child: Text(value)),
+          Text(value),
         ],
       ),
     );
