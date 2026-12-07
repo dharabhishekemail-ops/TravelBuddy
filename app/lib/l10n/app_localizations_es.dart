@@ -273,4 +273,141 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutLicences => 'Licencias de código abierto';
+
+  @override
+  String get welcomeHeadline => 'Tu amigo local, viajes adonde viajes';
+
+  @override
+  String get welcomeStart => 'Empezar un viaje';
+
+  @override
+  String get welcomeLater => 'Echar un vistazo primero';
+
+  @override
+  String get tripEmptyTitle => 'Aún no hay ningún viaje';
+
+  @override
+  String get tripEmptyBody =>
+      'Dile a TravelBuddy adónde vas. No necesita tu ubicación.';
+
+  @override
+  String get tripNew => 'Nuevo viaje';
+
+  @override
+  String get tripEdit => 'Editar viaje';
+
+  @override
+  String get tripDestination => 'Destino';
+
+  @override
+  String get tripDestinationPick => 'Elige un país o territorio';
+
+  @override
+  String get tripPlace => 'Primer lugar donde estarás';
+
+  @override
+  String get tripPlaceHint =>
+      'Una ciudad, zona o dirección, por ejemplo Asakusa';
+
+  @override
+  String get tripDates => 'Fechas del viaje';
+
+  @override
+  String get tripDatesNotSet => 'Fechas sin definir';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start a $end';
+  }
+
+  @override
+  String get tripChooseDates => 'Elegir fechas';
+
+  @override
+  String get tripClearDates => 'Borrar fechas';
+
+  @override
+  String get tripTravelers => 'Quién viaja';
+
+  @override
+  String get tripReplyLanguage => 'El guía te habla en';
+
+  @override
+  String get tripLocalLanguage => 'Interpretar con la gente local en';
+
+  @override
+  String get languageSameAsApp => 'Igual que la app';
+
+  @override
+  String get tripSave => 'Guardar viaje';
+
+  @override
+  String get tripDelete => 'Eliminar viaje';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '¿Eliminar $title? Los viajeros se mantienen guardados.';
+  }
+
+  @override
+  String get actionCancel => 'Cancelar';
+
+  @override
+  String get actionDelete => 'Eliminar';
+
+  @override
+  String get actionSave => 'Guardar';
+
+  @override
+  String get tripActive => 'Viaje activo';
+
+  @override
+  String get tripMakeActive => 'Hacer que este sea el viaje activo';
+
+  @override
+  String get tripOtherTrips => 'Otros viajes';
+
+  @override
+  String get tripNeedsDestination => 'Primero elige un destino.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'Estas fechas coinciden con $title. Comprueba que abriste el viaje correcto.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'No se pudieron leer los viajes guardados y se apartaron en este teléfono. Puedes empezar un viaje nuevo.';
+
+  @override
+  String get travelerAdd => 'Añadir viajero';
+
+  @override
+  String get travelerName => 'Nombre';
+
+  @override
+  String get travelerLabel => 'Etiqueta (opcional)';
+
+  @override
+  String get travelerLabelHint => 'Por ejemplo Mamá, o un apellido';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'Ya hay alguien guardado como $name. Añade una etiqueta para que sus billetes nunca se confundan.';
+  }
+
+  @override
+  String get travelerStepFree => 'Necesita rutas sin escalones';
+
+  @override
+  String get travelerYou => 'Tú';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'Viaje activo: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'No hay viaje activo. Elige o empieza uno en Viaje.';
 }

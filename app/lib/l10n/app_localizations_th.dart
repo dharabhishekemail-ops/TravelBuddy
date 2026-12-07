@@ -272,4 +272,140 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get aboutLicences => 'สัญญาอนุญาตโอเพนซอร์ส';
+
+  @override
+  String get welcomeHeadline => 'เพื่อนท้องถิ่นของคุณ ไม่ว่าจะเดินทางไปที่ไหน';
+
+  @override
+  String get welcomeStart => 'เริ่มทริป';
+
+  @override
+  String get welcomeLater => 'ดูรอบ ๆ ก่อน';
+
+  @override
+  String get tripEmptyTitle => 'ยังไม่มีทริป';
+
+  @override
+  String get tripEmptyBody =>
+      'บอก TravelBuddy ว่าคุณจะไปที่ไหน ไม่จำเป็นต้องใช้ตำแหน่งของคุณ';
+
+  @override
+  String get tripNew => 'ทริปใหม่';
+
+  @override
+  String get tripEdit => 'แก้ไขทริป';
+
+  @override
+  String get tripDestination => 'จุดหมาย';
+
+  @override
+  String get tripDestinationPick => 'เลือกประเทศหรือดินแดน';
+
+  @override
+  String get tripPlace => 'สถานที่แรกที่คุณจะไป';
+
+  @override
+  String get tripPlaceHint => 'เมือง ย่าน หรือที่อยู่ เช่น อาซากุสะ';
+
+  @override
+  String get tripDates => 'วันเดินทาง';
+
+  @override
+  String get tripDatesNotSet => 'ยังไม่ได้กำหนดวัน';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start ถึง $end';
+  }
+
+  @override
+  String get tripChooseDates => 'เลือกวัน';
+
+  @override
+  String get tripClearDates => 'ล้างวัน';
+
+  @override
+  String get tripTravelers => 'ใครเดินทางบ้าง';
+
+  @override
+  String get tripReplyLanguage => 'ไกด์พูดกับคุณเป็นภาษา';
+
+  @override
+  String get tripLocalLanguage => 'แปลกับคนท้องถิ่นเป็นภาษา';
+
+  @override
+  String get languageSameAsApp => 'เหมือนแอป';
+
+  @override
+  String get tripSave => 'บันทึกทริป';
+
+  @override
+  String get tripDelete => 'ลบทริป';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return 'ลบ $title ใช่ไหม ข้อมูลผู้เดินทางยังคงอยู่';
+  }
+
+  @override
+  String get actionCancel => 'ยกเลิก';
+
+  @override
+  String get actionDelete => 'ลบ';
+
+  @override
+  String get actionSave => 'บันทึก';
+
+  @override
+  String get tripActive => 'ทริปปัจจุบัน';
+
+  @override
+  String get tripMakeActive => 'ตั้งเป็นทริปปัจจุบัน';
+
+  @override
+  String get tripOtherTrips => 'ทริปอื่น';
+
+  @override
+  String get tripNeedsDestination => 'เลือกจุดหมายก่อน';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'วันเหล่านี้ซ้อนกับ $title โปรดตรวจว่าเปิดทริปถูกต้อง';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'อ่านทริปที่บันทึกไว้ไม่ได้ จึงแยกเก็บไว้ในโทรศัพท์เครื่องนี้ คุณเริ่มทริปใหม่ได้';
+
+  @override
+  String get travelerAdd => 'เพิ่มผู้เดินทาง';
+
+  @override
+  String get travelerName => 'ชื่อ';
+
+  @override
+  String get travelerLabel => 'ป้ายกำกับ (ไม่บังคับ)';
+
+  @override
+  String get travelerLabelHint => 'เช่น แม่ หรือนามสกุล';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'มีคนชื่อ $name บันทึกไว้แล้ว เพิ่มป้ายกำกับเพื่อไม่ให้ตั๋วสับสนกัน';
+  }
+
+  @override
+  String get travelerStepFree => 'ต้องการเส้นทางที่ไม่มีบันได';
+
+  @override
+  String get travelerYou => 'คุณ';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'ทริปปัจจุบัน: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'ไม่มีทริปปัจจุบัน เลือกหรือเริ่มทริปในแท็บทริป';
 }

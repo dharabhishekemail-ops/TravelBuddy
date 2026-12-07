@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/l10n/ui_locales.g.dart';
 import 'package:travelbuddy/screens/interpreter_screen.dart';
+import 'package:travelbuddy/trips/models.dart';
+import 'package:travelbuddy/trips/trip_book.dart';
 
 import 'helpers.dart';
 
@@ -22,9 +24,18 @@ void main() {
       phoneSurface(tester, width: 320, height: 640);
       tester.platformDispatcher.textScaleFactorTestValue = 1.5;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      final settings = await freshSettings({'settings.locale': ui.tag});
+      final settings = await freshSettings({
+        'settings.locale': ui.tag,
+        TripBook.welcomeKey: false,
+      });
 
-      await tester.pumpWidget(TravelBuddyApp(settings: settings));
+      await tester.pumpWidget(
+        TravelBuddyApp(settings: settings, book: await currentBook()),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'welcome in ${ui.tag}');
+      expect(find.byKey(const Key('welcome-headline')), findsOneWidget);
+      await scrollAndTap(tester, const Key('welcome-later'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'home in ${ui.tag}');
 
@@ -98,6 +109,52 @@ void main() {
         tester.takeException(),
         isNull,
         reason: 'Japan card end in ${ui.tag}',
+      );
+
+      // Trip screens with real content: two overlapping trips and a labelled
+      // companion who needs step-free routes.
+      final book = TripScope.of(tester.element(find.byType(Scaffold).first));
+      final me = await book.ensureSelf();
+      final mum = await book.addTraveler(
+        name: 'Asha',
+        label: 'Mum',
+        stepFree: true,
+      );
+      await book.createTrip(
+        title: 'Asakusa, Japan',
+        destination: 'JP',
+        place: 'Asakusa',
+        start: CalendarDate.parse('2027-04-01'),
+        end: CalendarDate.parse('2027-04-10'),
+        travelerIds: [me.id, mum.id],
+      );
+      final second = await book.createTrip(
+        title: 'Kyoto, Japan',
+        destination: 'JP',
+        start: CalendarDate.parse('2027-04-09'),
+        end: CalendarDate.parse('2027-04-12'),
+      );
+      while (tester
+          .state<NavigatorState>(find.byType(Navigator).first)
+          .canPop()) {
+        await back();
+      }
+      await visit(
+        'trip tab',
+        () => tester.tap(find.byKey(const Key('tab-trip'))),
+      );
+      await visit(
+        'trip editor',
+        () => scrollAndTap(tester, Key('trip-edit-${second.id}')),
+      );
+      await back();
+      await visit(
+        'new trip',
+        () => scrollAndTap(tester, const Key('trip-new')),
+      );
+      await visit(
+        'add traveler',
+        () => scrollAndTap(tester, const Key('traveler-add')),
       );
     });
   }

@@ -593,6 +593,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open-source licences'**
   String get aboutLicences;
+
+  /// Welcome screen headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your local friend wherever you travel'**
+  String get welcomeHeadline;
+
+  /// Welcome screen main button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a trip'**
+  String get welcomeStart;
+
+  /// Welcome screen second button: skip to the app without creating a trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Look around first'**
+  String get welcomeLater;
+
+  /// Trip tab when no trip exists.
+  ///
+  /// In en, this message translates to:
+  /// **'No trip yet'**
+  String get tripEmptyTitle;
+
+  /// Trip tab empty state. ACC-01, ACC-03: location is optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell TravelBuddy where you are going. It does not need your location.'**
+  String get tripEmptyBody;
+
+  /// Button and screen title: create a trip.
+  ///
+  /// In en, this message translates to:
+  /// **'New trip'**
+  String get tripNew;
+
+  /// Button and screen title: change a trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit trip'**
+  String get tripEdit;
+
+  /// Form label: the country or territory of the trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get tripDestination;
+
+  /// Button that opens the destination list.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a country or territory'**
+  String get tripDestinationPick;
+
+  /// Form label: a city, area or address typed by the traveler.
+  ///
+  /// In en, this message translates to:
+  /// **'First place you will be'**
+  String get tripPlace;
+
+  /// Hint in the place field. Asakusa is a district of Tokyo; keep the example.
+  ///
+  /// In en, this message translates to:
+  /// **'A city, area or address, for example Asakusa'**
+  String get tripPlaceHint;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel dates'**
+  String get tripDates;
+
+  /// Shown when the trip has no dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates not set yet'**
+  String get tripDatesNotSet;
+
+  /// A date range, for example 1 Apr 2027 to 10 Apr 2027.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String tripDatesRange(String start, String end);
+
+  /// Button that opens the date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose dates'**
+  String get tripChooseDates;
+
+  /// Button that removes the trip's dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear dates'**
+  String get tripClearDates;
+
+  /// Form label: the people on this trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is travelling'**
+  String get tripTravelers;
+
+  /// Form label: the language the AI guide uses with the traveler (not the app's screens).
+  ///
+  /// In en, this message translates to:
+  /// **'The guide speaks to you in'**
+  String get tripReplyLanguage;
+
+  /// Form label: the language used to speak with local people.
+  ///
+  /// In en, this message translates to:
+  /// **'Interpret with locals in'**
+  String get tripLocalLanguage;
+
+  /// Option: use the app's language.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app'**
+  String get languageSameAsApp;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save trip'**
+  String get tripSave;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete trip'**
+  String get tripDelete;
+
+  /// Confirmation dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}? The travelers stay saved.'**
+  String tripDeleteConfirm(String title);
+
+  /// Dialog button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// Dialog button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// Dialog button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// Label on the trip the app is currently helping with.
+  ///
+  /// In en, this message translates to:
+  /// **'Active trip'**
+  String get tripActive;
+
+  /// Action on another trip in the list. ACC-05: the traveler chooses explicitly.
+  ///
+  /// In en, this message translates to:
+  /// **'Make this the active trip'**
+  String get tripMakeActive;
+
+  /// Section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Other trips'**
+  String get tripOtherTrips;
+
+  /// Validation message when saving without a destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a destination first.'**
+  String get tripNeedsDestination;
+
+  /// Warning when two trips share days. ACC-05.
+  ///
+  /// In en, this message translates to:
+  /// **'These dates overlap with {title}. Check you opened the right trip.'**
+  String tripOverlapWarning(String title);
+
+  /// Shown once if stored data was unreadable. Nothing was deleted or sent anywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved trips could not be read and were set aside on this phone. You can start a new trip.'**
+  String get tripDataRecovered;
+
+  /// Button and dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a traveler'**
+  String get travelerAdd;
+
+  /// Form label: a traveler's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get travelerName;
+
+  /// Form label: a word that tells two people with the same name apart.
+  ///
+  /// In en, this message translates to:
+  /// **'Label (optional)'**
+  String get travelerLabel;
+
+  /// Hint for the label field.
+  ///
+  /// In en, this message translates to:
+  /// **'For example Mum, or a surname'**
+  String get travelerLabelHint;
+
+  /// Validation message. ACC-05.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone called {name} is already saved. Add a label so their tickets are never mixed up.'**
+  String travelerDuplicate(String name);
+
+  /// Switch: routes for this traveler avoid stairs.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs step-free routes'**
+  String get travelerStepFree;
+
+  /// The phone's owner in the list of travelers.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get travelerYou;
+
+  /// Line on the Companion screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Active trip: {title}'**
+  String companionActiveTrip(String title);
+
+  /// Line on the Companion screen when no trip is active.
+  ///
+  /// In en, this message translates to:
+  /// **'No active trip. Choose or start one in Trip.'**
+  String get companionNoTrip;
 }
 
 class _AppLocalizationsDelegate

@@ -271,4 +271,140 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aboutLicences => 'ओपन-सोर्स लाइसेंस';
+
+  @override
+  String get welcomeHeadline => 'आप जहाँ भी जाएँ, आपका स्थानीय दोस्त';
+
+  @override
+  String get welcomeStart => 'यात्रा शुरू करें';
+
+  @override
+  String get welcomeLater => 'पहले थोड़ा देख लें';
+
+  @override
+  String get tripEmptyTitle => 'अभी कोई यात्रा नहीं';
+
+  @override
+  String get tripEmptyBody =>
+      'TravelBuddy को बताएँ कि आप कहाँ जा रहे हैं। आपकी लोकेशन की ज़रूरत नहीं है।';
+
+  @override
+  String get tripNew => 'नई यात्रा';
+
+  @override
+  String get tripEdit => 'यात्रा बदलें';
+
+  @override
+  String get tripDestination => 'गंतव्य';
+
+  @override
+  String get tripDestinationPick => 'देश या क्षेत्र चुनें';
+
+  @override
+  String get tripPlace => 'सबसे पहले आप कहाँ होंगे';
+
+  @override
+  String get tripPlaceHint => 'शहर, इलाका या पता, जैसे Asakusa';
+
+  @override
+  String get tripDates => 'यात्रा की तारीख़ें';
+
+  @override
+  String get tripDatesNotSet => 'तारीख़ें अभी तय नहीं';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start से $end';
+  }
+
+  @override
+  String get tripChooseDates => 'तारीख़ें चुनें';
+
+  @override
+  String get tripClearDates => 'तारीख़ें हटाएँ';
+
+  @override
+  String get tripTravelers => 'कौन-कौन जा रहा है';
+
+  @override
+  String get tripReplyLanguage => 'गाइड आपसे इस भाषा में बात करेगा';
+
+  @override
+  String get tripLocalLanguage => 'स्थानीय लोगों के साथ दुभाषिया इस भाषा में';
+
+  @override
+  String get languageSameAsApp => 'ऐप के अनुसार';
+
+  @override
+  String get tripSave => 'यात्रा सहेजें';
+
+  @override
+  String get tripDelete => 'यात्रा हटाएँ';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '$title हटाएँ? यात्री सहेजे रहेंगे।';
+  }
+
+  @override
+  String get actionCancel => 'रद्द करें';
+
+  @override
+  String get actionDelete => 'हटाएँ';
+
+  @override
+  String get actionSave => 'सहेजें';
+
+  @override
+  String get tripActive => 'मौजूदा यात्रा';
+
+  @override
+  String get tripMakeActive => 'इसे मौजूदा यात्रा बनाएँ';
+
+  @override
+  String get tripOtherTrips => 'अन्य यात्राएँ';
+
+  @override
+  String get tripNeedsDestination => 'पहले गंतव्य चुनें।';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'ये तारीख़ें $title से मेल खाती हैं। जाँच लें कि सही यात्रा खुली है।';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'सहेजी गई यात्राएँ पढ़ी नहीं जा सकीं, इसलिए इसी फ़ोन पर अलग रख दी गई हैं। आप नई यात्रा शुरू कर सकते हैं।';
+
+  @override
+  String get travelerAdd => 'यात्री जोड़ें';
+
+  @override
+  String get travelerName => 'नाम';
+
+  @override
+  String get travelerLabel => 'लेबल (वैकल्पिक)';
+
+  @override
+  String get travelerLabelHint => 'जैसे माँ, या उपनाम';
+
+  @override
+  String travelerDuplicate(String name) {
+    return '$name नाम का कोई पहले से सहेजा है। लेबल जोड़ें ताकि उनके टिकट कभी न मिलें-जुलें।';
+  }
+
+  @override
+  String get travelerStepFree => 'बिना सीढ़ियों वाले रास्ते चाहिए';
+
+  @override
+  String get travelerYou => 'आप';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'मौजूदा यात्रा: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'कोई मौजूदा यात्रा नहीं। यात्रा टैब में चुनें या शुरू करें।';
 }

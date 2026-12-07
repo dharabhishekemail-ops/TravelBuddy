@@ -260,6 +260,139 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutLicences => '开源许可';
+
+  @override
+  String get welcomeHeadline => '无论去哪里，都有你的当地朋友';
+
+  @override
+  String get welcomeStart => '开始旅行';
+
+  @override
+  String get welcomeLater => '先随便看看';
+
+  @override
+  String get tripEmptyTitle => '还没有旅行';
+
+  @override
+  String get tripEmptyBody => '告诉 TravelBuddy 你要去哪里。不需要你的位置信息。';
+
+  @override
+  String get tripNew => '新旅行';
+
+  @override
+  String get tripEdit => '编辑旅行';
+
+  @override
+  String get tripDestination => '目的地';
+
+  @override
+  String get tripDestinationPick => '选择国家或地区';
+
+  @override
+  String get tripPlace => '你的第一站';
+
+  @override
+  String get tripPlaceHint => '城市、区域或地址，例如浅草';
+
+  @override
+  String get tripDates => '旅行日期';
+
+  @override
+  String get tripDatesNotSet => '尚未设定日期';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start 至 $end';
+  }
+
+  @override
+  String get tripChooseDates => '选择日期';
+
+  @override
+  String get tripClearDates => '清除日期';
+
+  @override
+  String get tripTravelers => '同行的人';
+
+  @override
+  String get tripReplyLanguage => '向导和你说的语言';
+
+  @override
+  String get tripLocalLanguage => '与当地人口译的语言';
+
+  @override
+  String get languageSameAsApp => '与应用相同';
+
+  @override
+  String get tripSave => '保存旅行';
+
+  @override
+  String get tripDelete => '删除旅行';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '删除$title？同行人会保留。';
+  }
+
+  @override
+  String get actionCancel => '取消';
+
+  @override
+  String get actionDelete => '删除';
+
+  @override
+  String get actionSave => '保存';
+
+  @override
+  String get tripActive => '当前旅行';
+
+  @override
+  String get tripMakeActive => '设为当前旅行';
+
+  @override
+  String get tripOtherTrips => '其他旅行';
+
+  @override
+  String get tripNeedsDestination => '请先选择目的地。';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return '这些日期与$title重叠。请确认打开的是正确的旅行。';
+  }
+
+  @override
+  String get tripDataRecovered => '已保存的旅行无法读取，已在本机另行保存。你可以开始新的旅行。';
+
+  @override
+  String get travelerAdd => '添加同行人';
+
+  @override
+  String get travelerName => '姓名';
+
+  @override
+  String get travelerLabel => '标签（可选）';
+
+  @override
+  String get travelerLabelHint => '例如：妈妈，或姓氏';
+
+  @override
+  String travelerDuplicate(String name) {
+    return '已有名为 $name 的人。请添加标签，以免车票混淆。';
+  }
+
+  @override
+  String get travelerStepFree => '需要无台阶路线';
+
+  @override
+  String get travelerYou => '你';
+
+  @override
+  String companionActiveTrip(String title) {
+    return '当前旅行：$title';
+  }
+
+  @override
+  String get companionNoTrip => '没有当前旅行。请在「行程」中选择或开始一个。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -517,4 +650,137 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get aboutLicences => '開放原始碼授權';
+
+  @override
+  String get welcomeHeadline => '無論去哪裡，都有你的當地朋友';
+
+  @override
+  String get welcomeStart => '開始旅行';
+
+  @override
+  String get welcomeLater => '先隨意看看';
+
+  @override
+  String get tripEmptyTitle => '還沒有旅行';
+
+  @override
+  String get tripEmptyBody => '告訴 TravelBuddy 你要去哪裡。不需要你的位置資訊。';
+
+  @override
+  String get tripNew => '新旅行';
+
+  @override
+  String get tripEdit => '編輯旅行';
+
+  @override
+  String get tripDestination => '目的地';
+
+  @override
+  String get tripDestinationPick => '選擇國家或地區';
+
+  @override
+  String get tripPlace => '你的第一站';
+
+  @override
+  String get tripPlaceHint => '城市、區域或地址，例如淺草';
+
+  @override
+  String get tripDates => '旅行日期';
+
+  @override
+  String get tripDatesNotSet => '尚未設定日期';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start 至 $end';
+  }
+
+  @override
+  String get tripChooseDates => '選擇日期';
+
+  @override
+  String get tripClearDates => '清除日期';
+
+  @override
+  String get tripTravelers => '同行的人';
+
+  @override
+  String get tripReplyLanguage => '嚮導和你說的語言';
+
+  @override
+  String get tripLocalLanguage => '與當地人口譯的語言';
+
+  @override
+  String get languageSameAsApp => '與應用程式相同';
+
+  @override
+  String get tripSave => '儲存旅行';
+
+  @override
+  String get tripDelete => '刪除旅行';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '刪除$title？同行人會保留。';
+  }
+
+  @override
+  String get actionCancel => '取消';
+
+  @override
+  String get actionDelete => '刪除';
+
+  @override
+  String get actionSave => '儲存';
+
+  @override
+  String get tripActive => '目前旅行';
+
+  @override
+  String get tripMakeActive => '設為目前旅行';
+
+  @override
+  String get tripOtherTrips => '其他旅行';
+
+  @override
+  String get tripNeedsDestination => '請先選擇目的地。';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return '這些日期與$title重疊。請確認開啟的是正確的旅行。';
+  }
+
+  @override
+  String get tripDataRecovered => '已儲存的旅行無法讀取，已在本機另行保存。你可以開始新的旅行。';
+
+  @override
+  String get travelerAdd => '新增同行人';
+
+  @override
+  String get travelerName => '姓名';
+
+  @override
+  String get travelerLabel => '標籤（選填）';
+
+  @override
+  String get travelerLabelHint => '例如：媽媽，或姓氏';
+
+  @override
+  String travelerDuplicate(String name) {
+    return '已有名為 $name 的人。請加上標籤，以免車票混淆。';
+  }
+
+  @override
+  String get travelerStepFree => '需要無階梯路線';
+
+  @override
+  String get travelerYou => '你';
+
+  @override
+  String companionActiveTrip(String title) {
+    return '目前旅行：$title';
+  }
+
+  @override
+  String get companionNoTrip => '沒有目前旅行。請在「行程」中選擇或開始一個。';
 }

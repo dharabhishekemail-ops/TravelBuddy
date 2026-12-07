@@ -8,6 +8,7 @@ import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/l10n/ui_locales.g.dart';
 import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
+import 'package:travelbuddy/trips/trip_book.dart';
 
 /// The bundled registry read straight from disk (the same file the app bundles).
 final Registry diskRegistry = Registry.fromJson(
@@ -21,11 +22,15 @@ void useDiskRegistry() {
   Registry.loader = () async => diskRegistry;
 }
 
-/// Fresh settings backed by in-memory preferences.
+/// Fresh settings backed by in-memory preferences.  The welcome screen counts
+/// as seen unless the test says otherwise.
 Future<AppSettings> freshSettings([Map<String, Object> prefs = const {}]) {
-  SharedPreferences.setMockInitialValues(prefs);
+  SharedPreferences.setMockInitialValues({TripBook.welcomeKey: true, ...prefs});
   return AppSettings.load();
 }
+
+/// The trip book over the same in-memory preferences as [freshSettings].
+Future<TripBook> currentBook() => TripBook.load();
 
 /// Wraps a single screen with the app's localizations.
 Widget localized(Widget child, {Locale locale = const Locale('en')}) {

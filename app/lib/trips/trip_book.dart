@@ -1,0 +1,259 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'models.dart';
+
+/// Raised when a new traveler cannot be told apart from an existing one.
+class DuplicateTravelerException implements Exception {
+  const DuplicateTravelerException(this.existing);
+  final Traveler existing;
+  @override
+  String toString() => 'DuplicateTravelerException(${existing.name})';
+}
+
+/// The traveler's trips and companions, stored on the device (ACC-04, ACC-05).
+///
+/// Everything is written as one JSON document on every change, so a restart
+/// restores exactly the last saved state.  Unreadable stored data is set aside
+/// under [corruptKey], never silently discarded.  WP-23 moves this store to
+/// encrypted storage.
+class TripBook extends ChangeNotifier {
+  TripBook._(this._prefs) {
+    _restore();
+  }
+
+  static Future<TripBook> load() async =>
+      TripBook._(await SharedPreferences.getInstance());
+
+  static const storeKey = 'trips.v1';
+  static const corruptKey = 'trips.v1.corrupt';
+  static const welcomeKey = 'welcome.seen';
+
+  final SharedPreferences _prefs;
+  final Random _random = Random.secure();
+
+  final List<Trip> _trips = [];
+  final List<Traveler> _travelers = [];
+  String? _activeId;
+  bool _recoveredFromCorruption = false;
+
+  List<Trip> get trips => List.unmodifiable(_trips);
+  List<Traveler> get travelers => List.unmodifiable(_travelers);
+  Trip? get active => _activeId == null
+      ? null
+      : _trips.where((t) => t.id == _activeId).firstOrNull;
+
+  /// True once after start-up if stored data could not be read.
+  bool get recoveredFromCorruption => _recoveredFromCorruption;
+
+  bool get welcomeSeen => _prefs.getBool(welcomeKey) ?? false;
+  Future<void> markWelcomeSeen() async {
+    await _prefs.setBool(welcomeKey, true);
+    notifyListeners();
+  }
+
+  Trip? trip(String id) => _trips.where((t) => t.id == id).firstOrNull;
+  Traveler? traveler(String id) =>
+      _travelers.where((t) => t.id == id).firstOrNull;
+  Traveler? get self => _travelers.where((t) => t.isSelf).firstOrNull;
+
+  /// Other trips whose dates share a day with [trip] (ACC-05).
+  List<Trip> overlapping(Trip trip) => _trips
+      .where((t) => t.id != trip.id && t.overlaps(trip))
+      .toList(growable: false);
+
+  String _newId(String prefix) =>
+      '$prefix-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}'
+      '-${_random.nextInt(1 << 32).toRadixString(36)}';
+
+  void _restore() {
+    final raw = _prefs.getString(storeKey);
+    if (raw == null) return;
+    try {
+      final j = jsonDecode(raw) as Map<String, Object?>;
+      _travelers.addAll(
+        ((j['travelers'] as List?) ?? const []).map(
+          (e) => Traveler.fromJson((e as Map).cast<String, Object?>()),
+        ),
+      );
+      _trips.addAll(
+        ((j['trips'] as List?) ?? const []).map(
+          (e) => Trip.fromJson((e as Map).cast<String, Object?>()),
+        ),
+      );
+      final active = j['active'] as String?;
+      _activeId = _trips.any((t) => t.id == active) ? active : null;
+    } catch (_) {
+      _trips.clear();
+      _travelers.clear();
+      _activeId = null;
+      _recoveredFromCorruption = true;
+      _prefs.setString(corruptKey, raw);
+    }
+  }
+
+  Future<void> _save() async {
+    await _prefs.setString(
+      storeKey,
+      jsonEncode({
+        'version': 1,
+        'travelers': [for (final t in _travelers) t.toJson()],
+        'trips': [for (final t in _trips) t.toJson()],
+        'active': _activeId,
+      }),
+    );
+    notifyListeners();
+  }
+
+  /// The phone's owner, created on first use.
+  Future<Traveler> ensureSelf() async {
+    final existing = self;
+    if (existing != null) return existing;
+    final me = Traveler(id: _newId('traveler'), isSelf: true);
+    _travelers.insert(0, me);
+    await _save();
+    return me;
+  }
+
+  static String _norm(String? s) => (s ?? '').trim().toLowerCase();
+
+  /// Adds a companion.  Two travelers with the same name must differ by label,
+  /// so their tickets are never mixed up (ACC-05).
+  Future<Traveler> addTraveler({
+    required String name,
+    String? label,
+    bool stepFree = false,
+  }) async {
+    final n = name.trim();
+    if (n.isEmpty) throw ArgumentError.value(name, 'name', 'empty');
+    final l = (label ?? '').trim();
+    for (final t in _travelers) {
+      if (!t.isSelf &&
+          _norm(t.name) == _norm(n) &&
+          _norm(t.label) == _norm(l)) {
+        throw DuplicateTravelerException(t);
+      }
+    }
+    final traveler = Traveler(
+      id: _newId('traveler'),
+      name: n,
+      label: l.isEmpty ? null : l,
+      stepFree: stepFree,
+    );
+    _travelers.add(traveler);
+    await _save();
+    return traveler;
+  }
+
+  /// A title no other trip uses, so two similar trips stay distinguishable.
+  String uniqueTitle(String wanted, {String? exceptId}) {
+    final base = wanted.trim().isEmpty ? '?' : wanted.trim();
+    final taken = {
+      for (final t in _trips)
+        if (t.id != exceptId) _norm(t.title),
+    };
+    if (!taken.contains(_norm(base))) return base;
+    for (var i = 2; ; i++) {
+      final candidate = '$base ($i)';
+      if (!taken.contains(_norm(candidate))) return candidate;
+    }
+  }
+
+  void _validate(Trip t) {
+    if (t.destination.length != 2) {
+      throw ArgumentError.value(
+        t.destination,
+        'destination',
+        'ISO 3166-1 alpha-2',
+      );
+    }
+    if ((t.start == null) != (t.end == null)) {
+      throw ArgumentError('start and end must both be set or both be empty');
+    }
+    if (t.hasDates && t.end! < t.start!) {
+      throw ArgumentError('the trip cannot end before it starts');
+    }
+    for (final id in t.travelerIds) {
+      if (traveler(id) == null) {
+        throw ArgumentError.value(id, 'travelerIds', 'unknown traveler');
+      }
+    }
+  }
+
+  /// Creates a trip and makes it the active one: the traveler just chose it.
+  Future<Trip> createTrip({
+    required String title,
+    required String destination,
+    String? place,
+    CalendarDate? start,
+    CalendarDate? end,
+    List<String>? travelerIds,
+    String? replyLanguage,
+    String? localLanguage,
+  }) async {
+    final me = await ensureSelf();
+    final trip = Trip(
+      id: _newId('trip'),
+      title: uniqueTitle(title),
+      destination: destination,
+      place: (place ?? '').trim().isEmpty ? null : place!.trim(),
+      start: start,
+      end: end,
+      travelerIds: travelerIds ?? [me.id],
+      replyLanguage: replyLanguage,
+      localLanguage: localLanguage,
+    );
+    _validate(trip);
+    _trips.add(trip);
+    _activeId = trip.id;
+    await _save();
+    return trip;
+  }
+
+  Future<Trip> updateTrip(Trip updated) async {
+    final i = _trips.indexWhere((t) => t.id == updated.id);
+    if (i < 0) throw ArgumentError.value(updated.id, 'id', 'unknown trip');
+    final fixed = updated.title == _trips[i].title
+        ? updated
+        : Trip.fromJson({
+            ...updated.toJson(),
+            'title': uniqueTitle(updated.title, exceptId: updated.id),
+          });
+    _validate(fixed);
+    _trips[i] = fixed;
+    await _save();
+    return fixed;
+  }
+
+  /// Explicit choice of the active trip (ACC-05); never guessed.
+  Future<void> setActive(String? id) async {
+    if (id != null && trip(id) == null) {
+      throw ArgumentError.value(id, 'id', 'unknown trip');
+    }
+    _activeId = id;
+    await _save();
+  }
+
+  /// Deletes a trip.  Travelers stay; if it was active, no trip is active
+  /// until the traveler chooses one.
+  Future<void> deleteTrip(String id) async {
+    _trips.removeWhere((t) => t.id == id);
+    if (_activeId == id) _activeId = null;
+    await _save();
+  }
+}
+
+/// Makes the [TripBook] available below the app root.
+class TripScope extends InheritedNotifier<TripBook> {
+  const TripScope({super.key, required TripBook book, required super.child})
+    : super(notifier: book);
+
+  static TripBook of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<TripScope>();
+    assert(scope != null, 'TripScope not found above this widget');
+    return scope!.notifier!;
+  }
+}

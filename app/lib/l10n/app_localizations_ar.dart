@@ -271,4 +271,140 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutLicences => 'تراخيص المصادر المفتوحة';
+
+  @override
+  String get welcomeHeadline => 'صديقك المحلي أينما سافرت';
+
+  @override
+  String get welcomeStart => 'ابدأ رحلة';
+
+  @override
+  String get welcomeLater => 'استكشف أولًا';
+
+  @override
+  String get tripEmptyTitle => 'لا توجد رحلة بعد';
+
+  @override
+  String get tripEmptyBody =>
+      'أخبر TravelBuddy إلى أين أنت ذاهب. لا يحتاج إلى موقعك.';
+
+  @override
+  String get tripNew => 'رحلة جديدة';
+
+  @override
+  String get tripEdit => 'تعديل الرحلة';
+
+  @override
+  String get tripDestination => 'الوجهة';
+
+  @override
+  String get tripDestinationPick => 'اختر بلدًا أو إقليمًا';
+
+  @override
+  String get tripPlace => 'أول مكان ستكون فيه';
+
+  @override
+  String get tripPlaceHint => 'مدينة أو منطقة أو عنوان، مثل أساكوسا';
+
+  @override
+  String get tripDates => 'تواريخ السفر';
+
+  @override
+  String get tripDatesNotSet => 'لم تُحدَّد التواريخ بعد';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return 'من $start إلى $end';
+  }
+
+  @override
+  String get tripChooseDates => 'اختر التواريخ';
+
+  @override
+  String get tripClearDates => 'امسح التواريخ';
+
+  @override
+  String get tripTravelers => 'من سيسافر';
+
+  @override
+  String get tripReplyLanguage => 'يتحدث إليك المرشد بـ';
+
+  @override
+  String get tripLocalLanguage => 'الترجمة الفورية مع السكان المحليين بـ';
+
+  @override
+  String get languageSameAsApp => 'مثل لغة التطبيق';
+
+  @override
+  String get tripSave => 'احفظ الرحلة';
+
+  @override
+  String get tripDelete => 'احذف الرحلة';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return 'هل تريد حذف $title؟ يبقى المسافرون محفوظين.';
+  }
+
+  @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get actionDelete => 'حذف';
+
+  @override
+  String get actionSave => 'حفظ';
+
+  @override
+  String get tripActive => 'الرحلة الحالية';
+
+  @override
+  String get tripMakeActive => 'اجعلها الرحلة الحالية';
+
+  @override
+  String get tripOtherTrips => 'رحلات أخرى';
+
+  @override
+  String get tripNeedsDestination => 'اختر وجهة أولًا.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'تتداخل هذه التواريخ مع $title. تأكد من أنك فتحت الرحلة الصحيحة.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'تعذّرت قراءة الرحلات المحفوظة فنُقلت جانبًا على هذا الهاتف. يمكنك بدء رحلة جديدة.';
+
+  @override
+  String get travelerAdd => 'أضف مسافرًا';
+
+  @override
+  String get travelerName => 'الاسم';
+
+  @override
+  String get travelerLabel => 'وصف (اختياري)';
+
+  @override
+  String get travelerLabelHint => 'مثل أمي، أو اسم العائلة';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'يوجد شخص محفوظ باسم $name. أضف وصفًا حتى لا تختلط تذاكرهما أبدًا.';
+  }
+
+  @override
+  String get travelerStepFree => 'يحتاج مسارات خالية من الدرج';
+
+  @override
+  String get travelerYou => 'أنت';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'الرحلة الحالية: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'لا توجد رحلة حالية. اختر رحلة أو ابدأ واحدة من تبويب الرحلة.';
 }

@@ -273,4 +273,140 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutLicences => 'Açık kaynak lisansları';
+
+  @override
+  String get welcomeHeadline => 'Nereye giderseniz gidin, yerel arkadaşınız';
+
+  @override
+  String get welcomeStart => 'Seyahat başlat';
+
+  @override
+  String get welcomeLater => 'Önce göz at';
+
+  @override
+  String get tripEmptyTitle => 'Henüz seyahat yok';
+
+  @override
+  String get tripEmptyBody =>
+      'TravelBuddy\'ye nereye gittiğinizi söyleyin. Konumunuza gerek yok.';
+
+  @override
+  String get tripNew => 'Yeni seyahat';
+
+  @override
+  String get tripEdit => 'Seyahati düzenle';
+
+  @override
+  String get tripDestination => 'Varış yeri';
+
+  @override
+  String get tripDestinationPick => 'Ülke veya bölge seçin';
+
+  @override
+  String get tripPlace => 'İlk bulunacağınız yer';
+
+  @override
+  String get tripPlaceHint => 'Şehir, semt veya adres, örneğin Asakusa';
+
+  @override
+  String get tripDates => 'Seyahat tarihleri';
+
+  @override
+  String get tripDatesNotSet => 'Tarihler henüz belirlenmedi';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start - $end';
+  }
+
+  @override
+  String get tripChooseDates => 'Tarih seçin';
+
+  @override
+  String get tripClearDates => 'Tarihleri temizle';
+
+  @override
+  String get tripTravelers => 'Kimler seyahat ediyor';
+
+  @override
+  String get tripReplyLanguage => 'Rehber sizinle şu dilde konuşur';
+
+  @override
+  String get tripLocalLanguage => 'Yerel halkla tercüme dili';
+
+  @override
+  String get languageSameAsApp => 'Uygulamayla aynı';
+
+  @override
+  String get tripSave => 'Seyahati kaydet';
+
+  @override
+  String get tripDelete => 'Seyahati sil';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '$title silinsin mi? Yolcular kayıtlı kalır.';
+  }
+
+  @override
+  String get actionCancel => 'İptal';
+
+  @override
+  String get actionDelete => 'Sil';
+
+  @override
+  String get actionSave => 'Kaydet';
+
+  @override
+  String get tripActive => 'Etkin seyahat';
+
+  @override
+  String get tripMakeActive => 'Bunu etkin seyahat yap';
+
+  @override
+  String get tripOtherTrips => 'Diğer seyahatler';
+
+  @override
+  String get tripNeedsDestination => 'Önce bir varış yeri seçin.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'Bu tarihler $title ile çakışıyor. Doğru seyahati açtığınızdan emin olun.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'Kayıtlı seyahatler okunamadı ve bu telefonda ayrıca saklandı. Yeni bir seyahat başlatabilirsiniz.';
+
+  @override
+  String get travelerAdd => 'Yolcu ekle';
+
+  @override
+  String get travelerName => 'Ad';
+
+  @override
+  String get travelerLabel => 'Etiket (isteğe bağlı)';
+
+  @override
+  String get travelerLabelHint => 'Örneğin Annem veya bir soyadı';
+
+  @override
+  String travelerDuplicate(String name) {
+    return '$name adında biri zaten kayıtlı. Biletleri asla karışmasın diye bir etiket ekleyin.';
+  }
+
+  @override
+  String get travelerStepFree => 'Basamaksız rotalara ihtiyaç duyar';
+
+  @override
+  String get travelerYou => 'Siz';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'Etkin seyahat: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'Etkin seyahat yok. Seyahat sekmesinden seçin veya başlatın.';
 }

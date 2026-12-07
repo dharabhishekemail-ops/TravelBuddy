@@ -273,4 +273,140 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aboutLicences => 'Lisensi sumber terbuka';
+
+  @override
+  String get welcomeHeadline => 'Teman lokal Anda, ke mana pun Anda bepergian';
+
+  @override
+  String get welcomeStart => 'Mulai perjalanan';
+
+  @override
+  String get welcomeLater => 'Lihat-lihat dulu';
+
+  @override
+  String get tripEmptyTitle => 'Belum ada perjalanan';
+
+  @override
+  String get tripEmptyBody =>
+      'Beri tahu TravelBuddy tujuan Anda. Lokasi Anda tidak diperlukan.';
+
+  @override
+  String get tripNew => 'Perjalanan baru';
+
+  @override
+  String get tripEdit => 'Ubah perjalanan';
+
+  @override
+  String get tripDestination => 'Tujuan';
+
+  @override
+  String get tripDestinationPick => 'Pilih negara atau wilayah';
+
+  @override
+  String get tripPlace => 'Tempat pertama yang Anda tuju';
+
+  @override
+  String get tripPlaceHint => 'Kota, kawasan, atau alamat, misalnya Asakusa';
+
+  @override
+  String get tripDates => 'Tanggal perjalanan';
+
+  @override
+  String get tripDatesNotSet => 'Tanggal belum diatur';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start sampai $end';
+  }
+
+  @override
+  String get tripChooseDates => 'Pilih tanggal';
+
+  @override
+  String get tripClearDates => 'Hapus tanggal';
+
+  @override
+  String get tripTravelers => 'Siapa yang bepergian';
+
+  @override
+  String get tripReplyLanguage => 'Pemandu berbicara kepada Anda dalam';
+
+  @override
+  String get tripLocalLanguage => 'Menerjemahkan dengan warga setempat dalam';
+
+  @override
+  String get languageSameAsApp => 'Sama dengan aplikasi';
+
+  @override
+  String get tripSave => 'Simpan perjalanan';
+
+  @override
+  String get tripDelete => 'Hapus perjalanan';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return 'Hapus $title? Data pelancong tetap tersimpan.';
+  }
+
+  @override
+  String get actionCancel => 'Batal';
+
+  @override
+  String get actionDelete => 'Hapus';
+
+  @override
+  String get actionSave => 'Simpan';
+
+  @override
+  String get tripActive => 'Perjalanan aktif';
+
+  @override
+  String get tripMakeActive => 'Jadikan perjalanan aktif';
+
+  @override
+  String get tripOtherTrips => 'Perjalanan lain';
+
+  @override
+  String get tripNeedsDestination => 'Pilih tujuan terlebih dahulu.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'Tanggal ini bertumpang tindih dengan $title. Pastikan Anda membuka perjalanan yang benar.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'Perjalanan tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Anda dapat memulai perjalanan baru.';
+
+  @override
+  String get travelerAdd => 'Tambah pelancong';
+
+  @override
+  String get travelerName => 'Nama';
+
+  @override
+  String get travelerLabel => 'Label (opsional)';
+
+  @override
+  String get travelerLabelHint => 'Misalnya Ibu, atau nama keluarga';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'Sudah ada orang bernama $name. Tambahkan label agar tiket mereka tidak pernah tertukar.';
+  }
+
+  @override
+  String get travelerStepFree => 'Perlu rute tanpa tangga';
+
+  @override
+  String get travelerYou => 'Anda';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'Perjalanan aktif: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'Tidak ada perjalanan aktif. Pilih atau mulai di Perjalanan.';
 }

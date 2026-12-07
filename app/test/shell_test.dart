@@ -12,7 +12,12 @@ void main() {
     tester,
   ) async {
     phoneSurface(tester);
-    await tester.pumpWidget(TravelBuddyApp(settings: await freshSettings()));
+    await tester.pumpWidget(
+      TravelBuddyApp(
+        settings: await freshSettings(),
+        book: await currentBook(),
+      ),
+    );
     await tester.pumpAndSettle();
     for (final k in ['companion', 'trip', 'wallet', 'help', 'more']) {
       expect(find.byKey(Key('tab-$k')), findsOneWidget);
@@ -28,7 +33,12 @@ void main() {
     tester,
   ) async {
     phoneSurface(tester);
-    await tester.pumpWidget(TravelBuddyApp(settings: await freshSettings()));
+    await tester.pumpWidget(
+      TravelBuddyApp(
+        settings: await freshSettings(),
+        book: await currentBook(),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tab-help')));
     await tester.pumpAndSettle();
@@ -47,7 +57,9 @@ void main() {
   ) async {
     phoneSurface(tester);
     final settings = await freshSettings();
-    await tester.pumpWidget(TravelBuddyApp(settings: settings));
+    await tester.pumpWidget(
+      TravelBuddyApp(settings: settings, book: await currentBook()),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tab-more')));
     await tester.pumpAndSettle();
@@ -80,7 +92,9 @@ void main() {
     final settings = await freshSettings();
     await settings.setTextScale(1.6);
     await settings.setReduceMotion(true);
-    await tester.pumpWidget(TravelBuddyApp(settings: settings));
+    await tester.pumpWidget(
+      TravelBuddyApp(settings: settings, book: await currentBook()),
+    );
     await tester.pumpAndSettle();
     final context = tester.element(find.byKey(const Key('ai-disclosure')));
     expect(MediaQuery.textScalerOf(context).scale(10), closeTo(16, 0.01));

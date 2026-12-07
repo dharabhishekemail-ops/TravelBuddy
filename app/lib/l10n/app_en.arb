@@ -1,193 +1,540 @@
 {
   "@@locale": "en",
-
   "appTitle": "TravelBuddy",
-  "@appTitle": {"description": "App name. Keep as is in every language unless the store listing uses a local name."},
-
+  "@appTitle": {
+    "description": "App name. Keep as is in every language unless the store listing uses a local name."
+  },
   "aiDisclosure": "Your guide is an AI companion, not a person.",
-  "@aiDisclosure": {"description": "CON-01: shown wherever the guide is introduced. Must make clear the guide is artificial intelligence."},
-
+  "@aiDisclosure": {
+    "description": "CON-01: shown wherever the guide is introduced. Must make clear the guide is artificial intelligence."
+  },
   "translationNotice": "This language was translated by AI and has not yet been reviewed by a native speaker.",
-  "@translationNotice": {"description": "Shown in Settings for interface languages that no native speaker has reviewed yet."},
-
+  "@translationNotice": {
+    "description": "Shown in Settings for interface languages that no native speaker has reviewed yet."
+  },
   "navCompanion": "Companion",
-  "@navCompanion": {"description": "Bottom navigation tab: the AI guide's home screen. One short word."},
+  "@navCompanion": {
+    "description": "Bottom navigation tab: the AI guide's home screen. One short word."
+  },
   "navTrip": "Trip",
-  "@navTrip": {"description": "Bottom navigation tab: itinerary and map. One short word."},
+  "@navTrip": {
+    "description": "Bottom navigation tab: itinerary and map. One short word."
+  },
   "navWallet": "Wallet",
-  "@navWallet": {"description": "Bottom navigation tab: saved tickets and passes. One short word."},
+  "@navWallet": {
+    "description": "Bottom navigation tab: saved tickets and passes. One short word."
+  },
   "navHelp": "Help",
-  "@navHelp": {"description": "Bottom navigation tab: emergency numbers and help. One short word; must be instantly understood in an emergency."},
+  "@navHelp": {
+    "description": "Bottom navigation tab: emergency numbers and help. One short word; must be instantly understood in an emergency."
+  },
   "navMore": "More",
-  "@navMore": {"description": "Bottom navigation tab: pass, settings and coverage. One short word."},
-
+  "@navMore": {
+    "description": "Bottom navigation tab: pass, settings and coverage. One short word."
+  },
   "screenWelcome": "Welcome",
-  "@screenWelcome": {"description": "Screen title: first-run welcome."},
+  "@screenWelcome": {
+    "description": "Screen title: first-run welcome."
+  },
   "screenCompanion": "Companion",
-  "@screenCompanion": {"description": "Screen title: the AI guide."},
+  "@screenCompanion": {
+    "description": "Screen title: the AI guide."
+  },
   "screenTripAndMap": "Trip and map",
-  "@screenTripAndMap": {"description": "Screen title: itinerary, routes and map."},
+  "@screenTripAndMap": {
+    "description": "Screen title: itinerary, routes and map."
+  },
   "screenInterpreter": "Interpreter",
-  "@screenInterpreter": {"description": "Screen title and button: two-way interpretation with a local person."},
+  "@screenInterpreter": {
+    "description": "Screen title and button: two-way interpretation with a local person."
+  },
   "screenWalletAndScan": "Wallet and scan",
-  "@screenWalletAndScan": {"description": "Screen title: saved tickets, passes and the camera scanner."},
+  "@screenWalletAndScan": {
+    "description": "Screen title: saved tickets, passes and the camera scanner."
+  },
   "screenHelpAndReminders": "Help and reminders",
-  "@screenHelpAndReminders": {"description": "Screen title: emergency help, trip alerts and medicine reminders."},
+  "@screenHelpAndReminders": {
+    "description": "Screen title: emergency help, trip alerts and medicine reminders."
+  },
   "screenPassAndOffers": "Pass and offers",
-  "@screenPassAndOffers": {"description": "Screen title: the paid trip pass, usage and optional sponsored offers."},
+  "@screenPassAndOffers": {
+    "description": "Screen title: the paid trip pass, usage and optional sponsored offers."
+  },
   "screenSettings": "Settings",
-  "@screenSettings": {"description": "Screen title: app settings."},
-
+  "@screenSettings": {
+    "description": "Screen title: app settings."
+  },
   "purposeCompanion": "Talk, interpret, scan or ask for help. Your active trip stays in view.",
-  "@purposeCompanion": {"description": "One-line explanation under the Companion title."},
+  "@purposeCompanion": {
+    "description": "One-line explanation under the Companion title."
+  },
   "purposeTrip": "Your itinerary, routes and the next step to take.",
-  "@purposeTrip": {"description": "One-line explanation under the Trip title."},
+  "@purposeTrip": {
+    "description": "One-line explanation under the Trip title."
+  },
   "purposeInterpreter": "Speak with someone in their language, with both sides shown on screen.",
-  "@purposeInterpreter": {"description": "One-line explanation under the Interpreter title."},
+  "@purposeInterpreter": {
+    "description": "One-line explanation under the Interpreter title."
+  },
   "purposeWallet": "Tickets and passes, kept in their original form and ready offline.",
-  "@purposeWallet": {"description": "One-line explanation under the Wallet title."},
+  "@purposeWallet": {
+    "description": "One-line explanation under the Wallet title."
+  },
   "purposeHelp": "Emergency numbers and help that work without a connection or a pass.",
-  "@purposeHelp": {"description": "One-line explanation under the Help title. SAF-01: help never needs a purchase."},
+  "@purposeHelp": {
+    "description": "One-line explanation under the Help title. SAF-01: help never needs a purchase."
+  },
   "purposePass": "Your trip pass, what you have used, and offers if you choose to see them.",
-  "@purposePass": {"description": "One-line explanation under the Pass and offers title."},
-
+  "@purposePass": {
+    "description": "One-line explanation under the Pass and offers title."
+  },
   "comingLater": "This part arrives in a later test build.",
-  "@comingLater": {"description": "Placeholder on screens whose features are not built yet."},
-
+  "@comingLater": {
+    "description": "Placeholder on screens whose features are not built yet."
+  },
   "helpFindNumbers": "Emergency numbers for any country",
-  "@helpFindNumbers": {"description": "Button on the Help screen that opens the list of countries with their emergency numbers."},
-
+  "@helpFindNumbers": {
+    "description": "Button on the Help screen that opens the list of countries with their emergency numbers."
+  },
   "coverageTitle": "Where TravelBuddy can help",
-  "@coverageTitle": {"description": "Title of the list of every country and territory with its coverage status."},
+  "@coverageTitle": {
+    "description": "Title of the list of every country and territory with its coverage status."
+  },
   "coverageSubtitle": "Every country and territory, with its coverage status",
-  "@coverageSubtitle": {"description": "Subtitle of the entry that opens the coverage list."},
+  "@coverageSubtitle": {
+    "description": "Subtitle of the entry that opens the coverage list."
+  },
   "coverageSearchHint": "Search a country or territory",
-  "@coverageSearchHint": {"description": "Hint text in the search box of the coverage list."},
+  "@coverageSearchHint": {
+    "description": "Hint text in the search box of the coverage list."
+  },
   "coverageSummary": "{countries} countries and territories, {languages} languages. Data of {date}.",
   "@coverageSummary": {
     "description": "Summary line above the coverage list. date is an ISO date such as 2026-12-06.",
     "placeholders": {
-      "countries": {"type": "int", "format": "decimalPattern"},
-      "languages": {"type": "int", "format": "decimalPattern"},
-      "date": {"type": "String"}
+      "countries": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "languages": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "date": {
+        "type": "String"
+      }
     }
   },
   "coverageLoadError": "Coverage data could not be read.",
-  "@coverageLoadError": {"description": "Error when the bundled coverage data cannot be loaded."},
-
+  "@coverageLoadError": {
+    "description": "Error when the bundled coverage data cannot be loaded."
+  },
   "layerAvailable": "Available, not yet reviewed",
-  "@layerAvailable": {"description": "Coverage layer label: works from data and AI, not checked by a person for this place."},
+  "@layerAvailable": {
+    "description": "Coverage layer label: works from data and AI, not checked by a person for this place."
+  },
   "layerReviewed": "Reviewed by a local speaker",
-  "@layerReviewed": {"description": "Coverage layer label: a speaker of the local language checked the safety and purchase text."},
+  "@layerReviewed": {
+    "description": "Coverage layer label: a speaker of the local language checked the safety and purchase text."
+  },
   "layerVerified": "Verified on a real trip",
-  "@layerVerified": {"description": "Coverage layer label: a real traveler used the app there successfully."},
+  "@layerVerified": {
+    "description": "Coverage layer label: a real traveler used the app there successfully."
+  },
   "chipAvailable": "Available",
-  "@chipAvailable": {"description": "Short badge for the available layer. One word if possible."},
+  "@chipAvailable": {
+    "description": "Short badge for the available layer. One word if possible."
+  },
   "chipReviewed": "Reviewed",
-  "@chipReviewed": {"description": "Short badge for the reviewed layer. One word if possible."},
+  "@chipReviewed": {
+    "description": "Short badge for the reviewed layer. One word if possible."
+  },
   "chipVerified": "Verified",
-  "@chipVerified": {"description": "Short badge for the verified layer. One word if possible."},
+  "@chipVerified": {
+    "description": "Short badge for the verified layer. One word if possible."
+  },
   "layerAvailableExplain": "The app works here from public data and AI. Nobody has checked it for this place yet.",
-  "@layerAvailableExplain": {"description": "Explanation of the available layer on a country card."},
+  "@layerAvailableExplain": {
+    "description": "Explanation of the available layer on a country card."
+  },
   "layerReviewedExplain": "A speaker of the local language has checked the emergency, purchase and safety information.",
-  "@layerReviewedExplain": {"description": "Explanation of the reviewed layer on a country card."},
+  "@layerReviewedExplain": {
+    "description": "Explanation of the reviewed layer on a country card."
+  },
   "layerVerifiedExplain": "A real traveler has used TravelBuddy here and the core journey worked.",
-  "@layerVerifiedExplain": {"description": "Explanation of the verified layer on a country card."},
-
+  "@layerVerifiedExplain": {
+    "description": "Explanation of the verified layer on a country card."
+  },
   "fieldRegion": "Region",
-  "@fieldRegion": {"description": "Label on a country card: world region."},
+  "@fieldRegion": {
+    "description": "Label on a country card: world region."
+  },
   "fieldCapital": "Capital",
-  "@fieldCapital": {"description": "Label on a country card: capital city."},
+  "@fieldCapital": {
+    "description": "Label on a country card: capital city."
+  },
   "fieldCallingCode": "Calling code",
-  "@fieldCallingCode": {"description": "Label on a country card: international telephone prefix such as +81."},
+  "@fieldCallingCode": {
+    "description": "Label on a country card: international telephone prefix such as +81."
+  },
   "fieldCurrency": "Currency",
-  "@fieldCurrency": {"description": "Label on a country card."},
+  "@fieldCurrency": {
+    "description": "Label on a country card."
+  },
   "fieldLanguages": "Official languages",
-  "@fieldLanguages": {"description": "Label on a country card."},
+  "@fieldLanguages": {
+    "description": "Label on a country card."
+  },
   "fieldTimeZones": "Time zones",
-  "@fieldTimeZones": {"description": "Label on a country card."},
-
+  "@fieldTimeZones": {
+    "description": "Label on a country card."
+  },
   "emergencyTitle": "Emergency numbers",
-  "@emergencyTitle": {"description": "Section title on a country card."},
+  "@emergencyTitle": {
+    "description": "Section title on a country card."
+  },
   "emergencyAllServices": "All services",
-  "@emergencyAllServices": {"description": "Label for a single number that reaches police, ambulance and fire."},
+  "@emergencyAllServices": {
+    "description": "Label for a single number that reaches police, ambulance and fire."
+  },
   "emergencyPolice": "Police",
-  "@emergencyPolice": {"description": "Emergency service label."},
+  "@emergencyPolice": {
+    "description": "Emergency service label."
+  },
   "emergencyAmbulance": "Ambulance",
-  "@emergencyAmbulance": {"description": "Emergency service label."},
+  "@emergencyAmbulance": {
+    "description": "Emergency service label."
+  },
   "emergencyFire": "Fire",
-  "@emergencyFire": {"description": "Emergency service label: fire brigade."},
+  "@emergencyFire": {
+    "description": "Emergency service label: fire brigade."
+  },
   "emergencyNotes": "Notes",
-  "@emergencyNotes": {"description": "Label for extra information about emergency numbers."},
+  "@emergencyNotes": {
+    "description": "Label for extra information about emergency numbers."
+  },
   "emergencyUnknown": "Unknown for this territory. Ask locally or check with the operator before you need it.",
-  "@emergencyUnknown": {"description": "Shown when no emergency number is known. Must not suggest any number."},
+  "@emergencyUnknown": {
+    "description": "Shown when no emergency number is known. Must not suggest any number."
+  },
   "emergencyReviewed": "Checked against the official source.",
-  "@emergencyReviewed": {"description": "Status line under emergency numbers that a local speaker has verified."},
+  "@emergencyReviewed": {
+    "description": "Status line under emergency numbers that a local speaker has verified."
+  },
   "emergencyUnreviewed": "Taken from a public source on {date}; not yet checked by a local speaker.",
   "@emergencyUnreviewed": {
     "description": "Status line under emergency numbers that nobody has verified yet. date is an ISO date.",
-    "placeholders": {"date": {"type": "String"}}
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "emergencyCall": "Call {number}",
   "@emergencyCall": {
     "description": "Button that opens the phone dialer with the number filled in. The user still presses call.",
-    "placeholders": {"number": {"type": "String"}}
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   },
-
   "availabilityTitle": "Availability",
-  "@availabilityTitle": {"description": "Section title on a country card."},
+  "@availabilityTitle": {
+    "description": "Section title on a country card."
+  },
   "storeApple": "Apple App Store",
-  "@storeApple": {"description": "Store name; keep the brand name."},
+  "@storeApple": {
+    "description": "Store name; keep the brand name."
+  },
   "storeGoogle": "Google Play",
-  "@storeGoogle": {"description": "Store name; keep the brand name."},
+  "@storeGoogle": {
+    "description": "Store name; keep the brand name."
+  },
   "transitRouting": "Public transport routes",
-  "@transitRouting": {"description": "Label: whether public transport routing is available in this country."},
-
+  "@transitRouting": {
+    "description": "Label: whether public transport routing is available in this country."
+  },
   "valueUnknown": "unknown",
-  "@valueUnknown": {"description": "Value shown when a fact is not known. Lower case if the language allows."},
+  "@valueUnknown": {
+    "description": "Value shown when a fact is not known. Lower case if the language allows."
+  },
   "valueYes": "yes",
-  "@valueYes": {"description": "Value: yes."},
+  "@valueYes": {
+    "description": "Value: yes."
+  },
   "valueNo": "no",
-  "@valueNo": {"description": "Value: no."},
+  "@valueNo": {
+    "description": "Value: no."
+  },
   "valueNone": "none",
-  "@valueNone": {"description": "Value: none, for example a territory without a capital."},
+  "@valueNone": {
+    "description": "Value: none, for example a territory without a capital."
+  },
   "valuePartial": "partial",
-  "@valuePartial": {"description": "Value: available in part of the country only."},
+  "@valuePartial": {
+    "description": "Value: available in part of the country only."
+  },
   "valueLimited": "limited",
-  "@valueLimited": {"description": "Value: available with significant limits."},
-
+  "@valueLimited": {
+    "description": "Value: available with significant limits."
+  },
   "settingsLanguage": "App language",
-  "@settingsLanguage": {"description": "Settings: the language of the app's screens (not the language the guide speaks)."},
+  "@settingsLanguage": {
+    "description": "Settings: the language of the app's screens (not the language the guide speaks)."
+  },
   "settingsLanguageSystem": "Same as the phone",
-  "@settingsLanguageSystem": {"description": "Settings option: follow the phone's language."},
+  "@settingsLanguageSystem": {
+    "description": "Settings option: follow the phone's language."
+  },
   "settingsTheme": "Appearance",
-  "@settingsTheme": {"description": "Settings: light or dark colours."},
+  "@settingsTheme": {
+    "description": "Settings: light or dark colours."
+  },
   "themeSystem": "Same as the phone",
-  "@themeSystem": {"description": "Appearance option: follow the phone's setting."},
+  "@themeSystem": {
+    "description": "Appearance option: follow the phone's setting."
+  },
   "themeLight": "Light",
-  "@themeLight": {"description": "Appearance option."},
+  "@themeLight": {
+    "description": "Appearance option."
+  },
   "themeDark": "Dark",
-  "@themeDark": {"description": "Appearance option."},
+  "@themeDark": {
+    "description": "Appearance option."
+  },
   "settingsTextSize": "Text size",
-  "@settingsTextSize": {"description": "Settings: makes all text larger, on top of the phone's own setting."},
+  "@settingsTextSize": {
+    "description": "Settings: makes all text larger, on top of the phone's own setting."
+  },
   "textSizeValue": "{percent}%",
   "@textSizeValue": {
     "description": "Text size as a percentage, for example 130%.",
-    "placeholders": {"percent": {"type": "int"}}
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "settingsReduceMotion": "Reduce motion",
-  "@settingsReduceMotion": {"description": "Settings switch: fewer animations."},
+  "@settingsReduceMotion": {
+    "description": "Settings switch: fewer animations."
+  },
   "settingsReduceMotionHint": "Fewer animations. The guide's face stays still.",
-  "@settingsReduceMotionHint": {"description": "Explanation under the Reduce motion switch."},
+  "@settingsReduceMotionHint": {
+    "description": "Explanation under the Reduce motion switch."
+  },
   "settingsAbout": "About and data sources",
-  "@settingsAbout": {"description": "Settings entry: version, licences and data sources."},
+  "@settingsAbout": {
+    "description": "Settings entry: version, licences and data sources."
+  },
   "aboutVersion": "Version {version}",
   "@aboutVersion": {
     "description": "App version line.",
-    "placeholders": {"version": {"type": "String"}}
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   },
   "aboutData": "Country data adapted from mledoze/countries (Open Database License). Emergency numbers adapted from Wikipedia (CC BY-SA 4.0). Time zones from the IANA Time Zone Database.",
-  "@aboutData": {"description": "Licence attribution for bundled data. Keep the licence names and project names unchanged."},
+  "@aboutData": {
+    "description": "Licence attribution for bundled data. Keep the licence names and project names unchanged."
+  },
   "aboutLicences": "Open-source licences",
-  "@aboutLicences": {"description": "Button that opens the list of open-source software licences."}
+  "@aboutLicences": {
+    "description": "Button that opens the list of open-source software licences."
+  },
+  "welcomeHeadline": "Your local friend wherever you travel",
+  "@welcomeHeadline": {
+    "description": "Welcome screen headline."
+  },
+  "welcomeStart": "Start a trip",
+  "@welcomeStart": {
+    "description": "Welcome screen main button."
+  },
+  "welcomeLater": "Look around first",
+  "@welcomeLater": {
+    "description": "Welcome screen second button: skip to the app without creating a trip."
+  },
+  "tripEmptyTitle": "No trip yet",
+  "@tripEmptyTitle": {
+    "description": "Trip tab when no trip exists."
+  },
+  "tripEmptyBody": "Tell TravelBuddy where you are going. It does not need your location.",
+  "@tripEmptyBody": {
+    "description": "Trip tab empty state. ACC-01, ACC-03: location is optional."
+  },
+  "tripNew": "New trip",
+  "@tripNew": {
+    "description": "Button and screen title: create a trip."
+  },
+  "tripEdit": "Edit trip",
+  "@tripEdit": {
+    "description": "Button and screen title: change a trip."
+  },
+  "tripDestination": "Destination",
+  "@tripDestination": {
+    "description": "Form label: the country or territory of the trip."
+  },
+  "tripDestinationPick": "Choose a country or territory",
+  "@tripDestinationPick": {
+    "description": "Button that opens the destination list."
+  },
+  "tripPlace": "First place you will be",
+  "@tripPlace": {
+    "description": "Form label: a city, area or address typed by the traveler."
+  },
+  "tripPlaceHint": "A city, area or address, for example Asakusa",
+  "@tripPlaceHint": {
+    "description": "Hint in the place field. Asakusa is a district of Tokyo; keep the example."
+  },
+  "tripDates": "Travel dates",
+  "@tripDates": {
+    "description": "Form label."
+  },
+  "tripDatesNotSet": "Dates not set yet",
+  "@tripDatesNotSet": {
+    "description": "Shown when the trip has no dates."
+  },
+  "tripDatesRange": "{start} to {end}",
+  "@tripDatesRange": {
+    "description": "A date range, for example 1 Apr 2027 to 10 Apr 2027.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripChooseDates": "Choose dates",
+  "@tripChooseDates": {
+    "description": "Button that opens the date range picker."
+  },
+  "tripClearDates": "Clear dates",
+  "@tripClearDates": {
+    "description": "Button that removes the trip's dates."
+  },
+  "tripTravelers": "Who is travelling",
+  "@tripTravelers": {
+    "description": "Form label: the people on this trip."
+  },
+  "tripReplyLanguage": "The guide speaks to you in",
+  "@tripReplyLanguage": {
+    "description": "Form label: the language the AI guide uses with the traveler (not the app's screens)."
+  },
+  "tripLocalLanguage": "Interpret with locals in",
+  "@tripLocalLanguage": {
+    "description": "Form label: the language used to speak with local people."
+  },
+  "languageSameAsApp": "Same as the app",
+  "@languageSameAsApp": {
+    "description": "Option: use the app's language."
+  },
+  "tripSave": "Save trip",
+  "@tripSave": {
+    "description": "Button."
+  },
+  "tripDelete": "Delete trip",
+  "@tripDelete": {
+    "description": "Button."
+  },
+  "tripDeleteConfirm": "Delete {title}? The travelers stay saved.",
+  "@tripDeleteConfirm": {
+    "description": "Confirmation dialog text.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "actionCancel": "Cancel",
+  "@actionCancel": {
+    "description": "Dialog button."
+  },
+  "actionDelete": "Delete",
+  "@actionDelete": {
+    "description": "Dialog button."
+  },
+  "actionSave": "Save",
+  "@actionSave": {
+    "description": "Dialog button."
+  },
+  "tripActive": "Active trip",
+  "@tripActive": {
+    "description": "Label on the trip the app is currently helping with."
+  },
+  "tripMakeActive": "Make this the active trip",
+  "@tripMakeActive": {
+    "description": "Action on another trip in the list. ACC-05: the traveler chooses explicitly."
+  },
+  "tripOtherTrips": "Other trips",
+  "@tripOtherTrips": {
+    "description": "Section title."
+  },
+  "tripNeedsDestination": "Choose a destination first.",
+  "@tripNeedsDestination": {
+    "description": "Validation message when saving without a destination."
+  },
+  "tripOverlapWarning": "These dates overlap with {title}. Check you opened the right trip.",
+  "@tripOverlapWarning": {
+    "description": "Warning when two trips share days. ACC-05.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "tripDataRecovered": "Saved trips could not be read and were set aside on this phone. You can start a new trip.",
+  "@tripDataRecovered": {
+    "description": "Shown once if stored data was unreadable. Nothing was deleted or sent anywhere."
+  },
+  "travelerAdd": "Add a traveler",
+  "@travelerAdd": {
+    "description": "Button and dialog title."
+  },
+  "travelerName": "Name",
+  "@travelerName": {
+    "description": "Form label: a traveler's name."
+  },
+  "travelerLabel": "Label (optional)",
+  "@travelerLabel": {
+    "description": "Form label: a word that tells two people with the same name apart."
+  },
+  "travelerLabelHint": "For example Mum, or a surname",
+  "@travelerLabelHint": {
+    "description": "Hint for the label field."
+  },
+  "travelerDuplicate": "Someone called {name} is already saved. Add a label so their tickets are never mixed up.",
+  "@travelerDuplicate": {
+    "description": "Validation message. ACC-05.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "travelerStepFree": "Needs step-free routes",
+  "@travelerStepFree": {
+    "description": "Switch: routes for this traveler avoid stairs."
+  },
+  "travelerYou": "You",
+  "@travelerYou": {
+    "description": "The phone's owner in the list of travelers."
+  },
+  "companionActiveTrip": "Active trip: {title}",
+  "@companionActiveTrip": {
+    "description": "Line on the Companion screen.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "companionNoTrip": "No active trip. Choose or start one in Trip.",
+  "@companionNoTrip": {
+    "description": "Line on the Companion screen when no trip is active."
+  }
 }

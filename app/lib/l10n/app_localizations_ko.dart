@@ -264,4 +264,138 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aboutLicences => '오픈소스 라이선스';
+
+  @override
+  String get welcomeHeadline => '어디로 여행하든 곁에 있는 현지 친구';
+
+  @override
+  String get welcomeStart => '여행 시작하기';
+
+  @override
+  String get welcomeLater => '먼저 둘러보기';
+
+  @override
+  String get tripEmptyTitle => '아직 여행이 없습니다';
+
+  @override
+  String get tripEmptyBody => '어디로 가는지 TravelBuddy에 알려 주세요. 위치 정보는 필요하지 않습니다.';
+
+  @override
+  String get tripNew => '새 여행';
+
+  @override
+  String get tripEdit => '여행 편집';
+
+  @override
+  String get tripDestination => '목적지';
+
+  @override
+  String get tripDestinationPick => '국가 또는 지역 선택';
+
+  @override
+  String get tripPlace => '처음 머무를 곳';
+
+  @override
+  String get tripPlaceHint => '도시, 지역 또는 주소 (예: 아사쿠사)';
+
+  @override
+  String get tripDates => '여행 날짜';
+
+  @override
+  String get tripDatesNotSet => '날짜 미정';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start~$end';
+  }
+
+  @override
+  String get tripChooseDates => '날짜 선택';
+
+  @override
+  String get tripClearDates => '날짜 지우기';
+
+  @override
+  String get tripTravelers => '함께 여행하는 사람';
+
+  @override
+  String get tripReplyLanguage => '가이드가 사용하는 언어';
+
+  @override
+  String get tripLocalLanguage => '현지인과 통역할 언어';
+
+  @override
+  String get languageSameAsApp => '앱과 동일';
+
+  @override
+  String get tripSave => '여행 저장';
+
+  @override
+  String get tripDelete => '여행 삭제';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '$title을(를) 삭제할까요? 여행자 정보는 유지됩니다.';
+  }
+
+  @override
+  String get actionCancel => '취소';
+
+  @override
+  String get actionDelete => '삭제';
+
+  @override
+  String get actionSave => '저장';
+
+  @override
+  String get tripActive => '진행 중인 여행';
+
+  @override
+  String get tripMakeActive => '진행 중인 여행으로 설정';
+
+  @override
+  String get tripOtherTrips => '다른 여행';
+
+  @override
+  String get tripNeedsDestination => '먼저 목적지를 선택하세요.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return '이 날짜는 $title과(와) 겹칩니다. 올바른 여행을 열었는지 확인하세요.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      '저장된 여행을 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 새 여행을 시작할 수 있습니다.';
+
+  @override
+  String get travelerAdd => '여행자 추가';
+
+  @override
+  String get travelerName => '이름';
+
+  @override
+  String get travelerLabel => '라벨 (선택)';
+
+  @override
+  String get travelerLabelHint => '예: 엄마 또는 성';
+
+  @override
+  String travelerDuplicate(String name) {
+    return '$name(이)라는 사람이 이미 저장되어 있습니다. 티켓이 섞이지 않도록 라벨을 추가하세요.';
+  }
+
+  @override
+  String get travelerStepFree => '계단 없는 경로 필요';
+
+  @override
+  String get travelerYou => '나';
+
+  @override
+  String companionActiveTrip(String title) {
+    return '진행 중인 여행: $title';
+  }
+
+  @override
+  String get companionNoTrip => '진행 중인 여행이 없습니다. 여행 탭에서 선택하거나 시작하세요.';
 }

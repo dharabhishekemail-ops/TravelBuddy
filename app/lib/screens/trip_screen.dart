@@ -1,20 +1,164 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
-import '../widgets/purpose_page.dart';
+import '../trips/models.dart';
+import '../trips/traveler_names.dart';
+import '../trips/trip_book.dart';
+import '../trips/trip_editor.dart';
 
-/// Itinerary, routes and the next step (TRP, UX-01).  Trips arrive in WP-10,
-/// routing in WP-15.
+/// The traveler's trips (ACC-01, ACC-04, ACC-05).  Routes and the next step
+/// arrive in WP-15.
 class TripScreen extends StatelessWidget {
   const TripScreen({super.key});
+
+  static void openEditor(BuildContext context, {String? tripId}) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => TripEditorScreen(tripId: tripId)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return PurposePage(
-      icon: Icons.map,
-      purpose: l.purposeTrip,
-      requirements: 'ACC-01, ACC-05, TRP-01..07',
+    final book = TripScope.of(context);
+    final theme = Theme.of(context);
+    final active = book.active;
+    final others = book.trips.where((t) => t.id != active?.id).toList();
+
+    if (book.trips.isEmpty) {
+      return ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          if (book.recoveredFromCorruption) const _RecoveredBanner(),
+          Icon(Icons.luggage, size: 56, color: theme.colorScheme.primary),
+          const SizedBox(height: 12),
+          Text(l.tripEmptyTitle, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(l.tripEmptyBody, key: const Key('trip-empty')),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            key: const Key('trip-new'),
+            icon: const Icon(Icons.add),
+            label: Text(l.tripNew),
+            onPressed: () => openEditor(context),
+          ),
+        ],
+      );
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(12),
+      children: [
+        if (book.recoveredFromCorruption) const _RecoveredBanner(),
+        if (active != null) _TripCard(trip: active, isActive: true),
+        if (others.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
+            child: Text(l.tripOtherTrips, style: theme.textTheme.titleSmall),
+          ),
+          for (final t in others) _TripCard(trip: t, isActive: false),
+        ],
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          key: const Key('trip-new'),
+          icon: const Icon(Icons.add),
+          label: Text(l.tripNew),
+          onPressed: () => openEditor(context),
+        ),
+      ],
+    );
+  }
+}
+
+class _RecoveredBanner extends StatelessWidget {
+  const _RecoveredBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Theme.of(context).colorScheme.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Text(
+          AppLocalizations.of(context).tripDataRecovered,
+          key: const Key('trip-recovered'),
+        ),
+      ),
+    );
+  }
+}
+
+class _TripCard extends StatelessWidget {
+  const _TripCard({required this.trip, required this.isActive});
+  final Trip trip;
+  final bool isActive;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final book = TripScope.of(context);
+    final ml = MaterialLocalizations.of(context);
+    final theme = Theme.of(context);
+    final dates = trip.hasDates
+        ? l.tripDatesRange(
+            ml.formatMediumDate(trip.start!.toUtcDateTime()),
+            ml.formatMediumDate(trip.end!.toUtcDateTime()),
+          )
+        : l.tripDatesNotSet;
+    final people = trip.travelerIds
+        .map(book.traveler)
+        .whereType<Traveler>()
+        .map((t) => travelerName(l, t))
+        .join(', ');
+    final overlaps = book.overlapping(trip);
+    return Card(
+      key: Key('trip-card-${trip.id}'),
+      color: isActive ? theme.colorScheme.primaryContainer : null,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (isActive)
+              Text(
+                l.tripActive,
+                key: const Key('trip-active-label'),
+                style: theme.textTheme.labelLarge,
+              ),
+            Text(trip.title, style: theme.textTheme.titleMedium),
+            Text(dates),
+            if (people.isNotEmpty) Text(people),
+            if (overlaps.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  l.tripOverlapWarning(overlaps.first.title),
+                  key: Key('trip-overlap-${trip.id}'),
+                  style: TextStyle(color: theme.colorScheme.error),
+                ),
+              ),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton.icon(
+                  key: Key('trip-edit-${trip.id}'),
+                  icon: const Icon(Icons.edit_outlined),
+                  label: Text(l.tripEdit),
+                  onPressed: () =>
+                      TripScreen.openEditor(context, tripId: trip.id),
+                ),
+                if (!isActive)
+                  TextButton.icon(
+                    key: Key('trip-activate-${trip.id}'),
+                    icon: const Icon(Icons.check_circle_outline),
+                    label: Text(l.tripMakeActive),
+                    onPressed: () => book.setActive(trip.id),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

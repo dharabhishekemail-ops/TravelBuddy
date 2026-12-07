@@ -274,4 +274,140 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aboutLicences => 'Giấy phép mã nguồn mở';
+
+  @override
+  String get welcomeHeadline => 'Người bạn địa phương của bạn, dù bạn đi đâu';
+
+  @override
+  String get welcomeStart => 'Bắt đầu chuyến đi';
+
+  @override
+  String get welcomeLater => 'Xem qua trước';
+
+  @override
+  String get tripEmptyTitle => 'Chưa có chuyến đi nào';
+
+  @override
+  String get tripEmptyBody =>
+      'Cho TravelBuddy biết bạn sẽ đi đâu. Không cần vị trí của bạn.';
+
+  @override
+  String get tripNew => 'Chuyến đi mới';
+
+  @override
+  String get tripEdit => 'Sửa chuyến đi';
+
+  @override
+  String get tripDestination => 'Điểm đến';
+
+  @override
+  String get tripDestinationPick => 'Chọn quốc gia hoặc vùng lãnh thổ';
+
+  @override
+  String get tripPlace => 'Nơi đầu tiên bạn sẽ đến';
+
+  @override
+  String get tripPlaceHint => 'Thành phố, khu vực hoặc địa chỉ, ví dụ Asakusa';
+
+  @override
+  String get tripDates => 'Ngày đi';
+
+  @override
+  String get tripDatesNotSet => 'Chưa đặt ngày';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start đến $end';
+  }
+
+  @override
+  String get tripChooseDates => 'Chọn ngày';
+
+  @override
+  String get tripClearDates => 'Xóa ngày';
+
+  @override
+  String get tripTravelers => 'Ai đi cùng';
+
+  @override
+  String get tripReplyLanguage => 'Hướng dẫn viên nói với bạn bằng';
+
+  @override
+  String get tripLocalLanguage => 'Phiên dịch với người địa phương bằng';
+
+  @override
+  String get languageSameAsApp => 'Giống ứng dụng';
+
+  @override
+  String get tripSave => 'Lưu chuyến đi';
+
+  @override
+  String get tripDelete => 'Xóa chuyến đi';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return 'Xóa $title? Thông tin người đi vẫn được giữ.';
+  }
+
+  @override
+  String get actionCancel => 'Hủy';
+
+  @override
+  String get actionDelete => 'Xóa';
+
+  @override
+  String get actionSave => 'Lưu';
+
+  @override
+  String get tripActive => 'Chuyến đi hiện tại';
+
+  @override
+  String get tripMakeActive => 'Đặt làm chuyến đi hiện tại';
+
+  @override
+  String get tripOtherTrips => 'Chuyến đi khác';
+
+  @override
+  String get tripNeedsDestination => 'Hãy chọn điểm đến trước.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'Những ngày này trùng với $title. Hãy kiểm tra bạn đã mở đúng chuyến đi.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'Không đọc được các chuyến đi đã lưu nên chúng đã được cất riêng trên điện thoại này. Bạn có thể bắt đầu chuyến đi mới.';
+
+  @override
+  String get travelerAdd => 'Thêm người đi';
+
+  @override
+  String get travelerName => 'Tên';
+
+  @override
+  String get travelerLabel => 'Nhãn (không bắt buộc)';
+
+  @override
+  String get travelerLabelHint => 'Ví dụ Mẹ, hoặc họ';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'Đã có người tên $name. Hãy thêm nhãn để vé của họ không bao giờ bị lẫn.';
+  }
+
+  @override
+  String get travelerStepFree => 'Cần lộ trình không có bậc thang';
+
+  @override
+  String get travelerYou => 'Bạn';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'Chuyến đi hiện tại: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'Chưa có chuyến đi hiện tại. Chọn hoặc bắt đầu trong Chuyến đi.';
 }

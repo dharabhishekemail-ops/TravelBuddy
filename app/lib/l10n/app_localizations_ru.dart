@@ -273,4 +273,140 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aboutLicences => 'Лицензии открытого ПО';
+
+  @override
+  String get welcomeHeadline => 'Ваш местный друг, куда бы вы ни поехали';
+
+  @override
+  String get welcomeStart => 'Начать поездку';
+
+  @override
+  String get welcomeLater => 'Сначала осмотреться';
+
+  @override
+  String get tripEmptyTitle => 'Поездок пока нет';
+
+  @override
+  String get tripEmptyBody =>
+      'Расскажите TravelBuddy, куда вы едете. Геолокация не нужна.';
+
+  @override
+  String get tripNew => 'Новая поездка';
+
+  @override
+  String get tripEdit => 'Изменить поездку';
+
+  @override
+  String get tripDestination => 'Направление';
+
+  @override
+  String get tripDestinationPick => 'Выберите страну или территорию';
+
+  @override
+  String get tripPlace => 'Первое место, где вы будете';
+
+  @override
+  String get tripPlaceHint => 'Город, район или адрес, например Асакуса';
+
+  @override
+  String get tripDates => 'Даты поездки';
+
+  @override
+  String get tripDatesNotSet => 'Даты не заданы';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return 'с $start по $end';
+  }
+
+  @override
+  String get tripChooseDates => 'Выбрать даты';
+
+  @override
+  String get tripClearDates => 'Очистить даты';
+
+  @override
+  String get tripTravelers => 'Кто едет';
+
+  @override
+  String get tripReplyLanguage => 'Гид говорит с вами на';
+
+  @override
+  String get tripLocalLanguage => 'Переводить с местными на';
+
+  @override
+  String get languageSameAsApp => 'Как в приложении';
+
+  @override
+  String get tripSave => 'Сохранить поездку';
+
+  @override
+  String get tripDelete => 'Удалить поездку';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return 'Удалить «$title»? Путешественники останутся сохранёнными.';
+  }
+
+  @override
+  String get actionCancel => 'Отмена';
+
+  @override
+  String get actionDelete => 'Удалить';
+
+  @override
+  String get actionSave => 'Сохранить';
+
+  @override
+  String get tripActive => 'Текущая поездка';
+
+  @override
+  String get tripMakeActive => 'Сделать текущей поездкой';
+
+  @override
+  String get tripOtherTrips => 'Другие поездки';
+
+  @override
+  String get tripNeedsDestination => 'Сначала выберите направление.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'Эти даты пересекаются с «$title». Проверьте, что открыта нужная поездка.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'Сохранённые поездки не удалось прочитать, они отложены на этом телефоне. Можно начать новую поездку.';
+
+  @override
+  String get travelerAdd => 'Добавить путешественника';
+
+  @override
+  String get travelerName => 'Имя';
+
+  @override
+  String get travelerLabel => 'Пометка (необязательно)';
+
+  @override
+  String get travelerLabelHint => 'Например, мама или фамилия';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'Человек с именем $name уже сохранён. Добавьте пометку, чтобы билеты никогда не перепутались.';
+  }
+
+  @override
+  String get travelerStepFree => 'Нужны маршруты без ступенек';
+
+  @override
+  String get travelerYou => 'Вы';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'Текущая поездка: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'Нет текущей поездки. Выберите или начните её во вкладке «Поездка».';
 }

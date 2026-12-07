@@ -261,4 +261,138 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aboutLicences => 'オープンソースライセンス';
+
+  @override
+  String get welcomeHeadline => '旅先でも、あなたの地元の友だち';
+
+  @override
+  String get welcomeStart => '旅を始める';
+
+  @override
+  String get welcomeLater => 'まずは見てみる';
+
+  @override
+  String get tripEmptyTitle => 'まだ旅がありません';
+
+  @override
+  String get tripEmptyBody => '行き先を教えてください。位置情報は必要ありません。';
+
+  @override
+  String get tripNew => '新しい旅';
+
+  @override
+  String get tripEdit => '旅を編集';
+
+  @override
+  String get tripDestination => '行き先';
+
+  @override
+  String get tripDestinationPick => '国または地域を選ぶ';
+
+  @override
+  String get tripPlace => '最初に行く場所';
+
+  @override
+  String get tripPlaceHint => '市区町村、地域、住所など(例:浅草)';
+
+  @override
+  String get tripDates => '旅行日程';
+
+  @override
+  String get tripDatesNotSet => '日程は未設定';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start〜$end';
+  }
+
+  @override
+  String get tripChooseDates => '日程を選ぶ';
+
+  @override
+  String get tripClearDates => '日程を消す';
+
+  @override
+  String get tripTravelers => '旅行する人';
+
+  @override
+  String get tripReplyLanguage => 'ガイドが話す言語';
+
+  @override
+  String get tripLocalLanguage => '現地の人との通訳言語';
+
+  @override
+  String get languageSameAsApp => 'アプリと同じ';
+
+  @override
+  String get tripSave => '旅を保存';
+
+  @override
+  String get tripDelete => '旅を削除';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '$titleを削除しますか?旅行者の情報は残ります。';
+  }
+
+  @override
+  String get actionCancel => 'キャンセル';
+
+  @override
+  String get actionDelete => '削除';
+
+  @override
+  String get actionSave => '保存';
+
+  @override
+  String get tripActive => '進行中の旅';
+
+  @override
+  String get tripMakeActive => 'この旅を進行中にする';
+
+  @override
+  String get tripOtherTrips => 'ほかの旅';
+
+  @override
+  String get tripNeedsDestination => '先に行き先を選んでください。';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'この日程は$titleと重なっています。開いている旅が正しいか確認してください。';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      '保存された旅を読み込めなかったため、この端末内に別途保管しました。新しい旅を始められます。';
+
+  @override
+  String get travelerAdd => '旅行者を追加';
+
+  @override
+  String get travelerName => '名前';
+
+  @override
+  String get travelerLabel => 'ラベル(任意)';
+
+  @override
+  String get travelerLabelHint => '例:母、または名字';
+
+  @override
+  String travelerDuplicate(String name) {
+    return '$nameという人がすでに登録されています。チケットが混ざらないようにラベルを付けてください。';
+  }
+
+  @override
+  String get travelerStepFree => '段差のないルートが必要';
+
+  @override
+  String get travelerYou => 'あなた';
+
+  @override
+  String companionActiveTrip(String title) {
+    return '進行中の旅:$title';
+  }
+
+  @override
+  String get companionNoTrip => '進行中の旅はありません。「旅程」で選ぶか始めてください。';
 }

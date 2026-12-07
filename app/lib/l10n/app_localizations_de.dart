@@ -274,4 +274,141 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutLicences => 'Open-Source-Lizenzen';
+
+  @override
+  String get welcomeHeadline => 'Dein Freund vor Ort, wohin du auch reist';
+
+  @override
+  String get welcomeStart => 'Reise starten';
+
+  @override
+  String get welcomeLater => 'Erst mal umsehen';
+
+  @override
+  String get tripEmptyTitle => 'Noch keine Reise';
+
+  @override
+  String get tripEmptyBody =>
+      'Sag TravelBuddy, wohin du reist. Dein Standort wird nicht benötigt.';
+
+  @override
+  String get tripNew => 'Neue Reise';
+
+  @override
+  String get tripEdit => 'Reise bearbeiten';
+
+  @override
+  String get tripDestination => 'Reiseziel';
+
+  @override
+  String get tripDestinationPick => 'Land oder Gebiet wählen';
+
+  @override
+  String get tripPlace => 'Erster Ort, an dem du bist';
+
+  @override
+  String get tripPlaceHint =>
+      'Stadt, Viertel oder Adresse, zum Beispiel Asakusa';
+
+  @override
+  String get tripDates => 'Reisedaten';
+
+  @override
+  String get tripDatesNotSet => 'Noch keine Daten';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start bis $end';
+  }
+
+  @override
+  String get tripChooseDates => 'Daten wählen';
+
+  @override
+  String get tripClearDates => 'Daten löschen';
+
+  @override
+  String get tripTravelers => 'Wer reist mit';
+
+  @override
+  String get tripReplyLanguage => 'Der Guide spricht mit dir auf';
+
+  @override
+  String get tripLocalLanguage => 'Dolmetschen mit Einheimischen auf';
+
+  @override
+  String get languageSameAsApp => 'Wie die App';
+
+  @override
+  String get tripSave => 'Reise speichern';
+
+  @override
+  String get tripDelete => 'Reise löschen';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '$title löschen? Die Reisenden bleiben gespeichert.';
+  }
+
+  @override
+  String get actionCancel => 'Abbrechen';
+
+  @override
+  String get actionDelete => 'Löschen';
+
+  @override
+  String get actionSave => 'Speichern';
+
+  @override
+  String get tripActive => 'Aktuelle Reise';
+
+  @override
+  String get tripMakeActive => 'Zur aktuellen Reise machen';
+
+  @override
+  String get tripOtherTrips => 'Weitere Reisen';
+
+  @override
+  String get tripNeedsDestination => 'Wähle zuerst ein Reiseziel.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'Diese Daten überschneiden sich mit $title. Prüfe, ob du die richtige Reise geöffnet hast.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'Gespeicherte Reisen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Du kannst eine neue Reise starten.';
+
+  @override
+  String get travelerAdd => 'Reisende Person hinzufügen';
+
+  @override
+  String get travelerName => 'Name';
+
+  @override
+  String get travelerLabel => 'Zusatz (optional)';
+
+  @override
+  String get travelerLabelHint => 'Zum Beispiel Mama oder ein Nachname';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'Jemand namens $name ist schon gespeichert. Füge einen Zusatz hinzu, damit die Tickets nie verwechselt werden.';
+  }
+
+  @override
+  String get travelerStepFree => 'Braucht stufenlose Wege';
+
+  @override
+  String get travelerYou => 'Du';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'Aktuelle Reise: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'Keine aktuelle Reise. Wähle oder starte eine unter Reise.';
 }

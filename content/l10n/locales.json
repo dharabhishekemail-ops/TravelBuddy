@@ -10,7 +10,8 @@
   "identical_ok_by_locale": {
     "de": [
       "navWallet",
-      "aboutVersion"
+      "aboutVersion",
+      "travelerName"
     ],
     "es": [
       "fieldCapital",
@@ -19,7 +20,8 @@
     "fr": [
       "emergencyPolice",
       "emergencyAmbulance",
-      "aboutVersion"
+      "aboutVersion",
+      "tripDestination"
     ],
     "it": [
       "valueNo"

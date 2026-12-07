@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../trips/trip_book.dart';
 import '../widgets/purpose_page.dart';
 import 'interpreter_screen.dart';
 
@@ -11,6 +12,7 @@ class CompanionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final active = TripScope.of(context).active;
     return PurposePage(
       icon: Icons.record_voice_over,
       purpose: l.purposeCompanion,
@@ -21,6 +23,17 @@ class CompanionScreen extends StatelessWidget {
             key: const Key('ai-disclosure'),
             leading: const Icon(Icons.smart_toy_outlined),
             title: Text(l.aiDisclosure),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            key: const Key('companion-trip'),
+            leading: const Icon(Icons.luggage_outlined),
+            title: Text(
+              active == null
+                  ? l.companionNoTrip
+                  : l.companionActiveTrip(active.title),
+            ),
           ),
         ),
         const SizedBox(height: 8),

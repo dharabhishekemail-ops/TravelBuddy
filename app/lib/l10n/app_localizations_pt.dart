@@ -272,4 +272,141 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aboutLicences => 'Licenças de código aberto';
+
+  @override
+  String get welcomeHeadline => 'Seu amigo local, aonde quer que você viaje';
+
+  @override
+  String get welcomeStart => 'Começar uma viagem';
+
+  @override
+  String get welcomeLater => 'Dar uma olhada primeiro';
+
+  @override
+  String get tripEmptyTitle => 'Nenhuma viagem ainda';
+
+  @override
+  String get tripEmptyBody =>
+      'Diga ao TravelBuddy para onde você vai. Ele não precisa da sua localização.';
+
+  @override
+  String get tripNew => 'Nova viagem';
+
+  @override
+  String get tripEdit => 'Editar viagem';
+
+  @override
+  String get tripDestination => 'Destino';
+
+  @override
+  String get tripDestinationPick => 'Escolha um país ou território';
+
+  @override
+  String get tripPlace => 'Primeiro lugar onde você vai estar';
+
+  @override
+  String get tripPlaceHint =>
+      'Uma cidade, bairro ou endereço, por exemplo Asakusa';
+
+  @override
+  String get tripDates => 'Datas da viagem';
+
+  @override
+  String get tripDatesNotSet => 'Datas ainda não definidas';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start a $end';
+  }
+
+  @override
+  String get tripChooseDates => 'Escolher datas';
+
+  @override
+  String get tripClearDates => 'Limpar datas';
+
+  @override
+  String get tripTravelers => 'Quem vai viajar';
+
+  @override
+  String get tripReplyLanguage => 'O guia fala com você em';
+
+  @override
+  String get tripLocalLanguage => 'Interpretar com moradores em';
+
+  @override
+  String get languageSameAsApp => 'Igual ao app';
+
+  @override
+  String get tripSave => 'Salvar viagem';
+
+  @override
+  String get tripDelete => 'Excluir viagem';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return 'Excluir $title? Os viajantes continuam salvos.';
+  }
+
+  @override
+  String get actionCancel => 'Cancelar';
+
+  @override
+  String get actionDelete => 'Excluir';
+
+  @override
+  String get actionSave => 'Salvar';
+
+  @override
+  String get tripActive => 'Viagem atual';
+
+  @override
+  String get tripMakeActive => 'Tornar esta a viagem atual';
+
+  @override
+  String get tripOtherTrips => 'Outras viagens';
+
+  @override
+  String get tripNeedsDestination => 'Escolha um destino primeiro.';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'Estas datas se sobrepõem a $title. Confira se abriu a viagem certa.';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'Não foi possível ler as viagens salvas, então elas foram guardadas à parte neste celular. Você pode começar uma nova viagem.';
+
+  @override
+  String get travelerAdd => 'Adicionar viajante';
+
+  @override
+  String get travelerName => 'Nome';
+
+  @override
+  String get travelerLabel => 'Rótulo (opcional)';
+
+  @override
+  String get travelerLabelHint => 'Por exemplo Mãe, ou um sobrenome';
+
+  @override
+  String travelerDuplicate(String name) {
+    return 'Já existe alguém salvo como $name. Adicione um rótulo para que as passagens nunca se misturem.';
+  }
+
+  @override
+  String get travelerStepFree => 'Precisa de rotas sem degraus';
+
+  @override
+  String get travelerYou => 'Você';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'Viagem atual: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'Nenhuma viagem atual. Escolha ou comece uma em Viagem.';
 }

@@ -271,4 +271,140 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get aboutLicences => 'ওপেন-সোর্স লাইসেন্স';
+
+  @override
+  String get welcomeHeadline => 'যেখানেই ভ্রমণ করুন, আপনার স্থানীয় বন্ধু';
+
+  @override
+  String get welcomeStart => 'ভ্রমণ শুরু করুন';
+
+  @override
+  String get welcomeLater => 'আগে একটু ঘুরে দেখি';
+
+  @override
+  String get tripEmptyTitle => 'এখনো কোনো ভ্রমণ নেই';
+
+  @override
+  String get tripEmptyBody =>
+      'কোথায় যাচ্ছেন TravelBuddy-কে বলুন। আপনার অবস্থান লাগবে না।';
+
+  @override
+  String get tripNew => 'নতুন ভ্রমণ';
+
+  @override
+  String get tripEdit => 'ভ্রমণ সম্পাদনা';
+
+  @override
+  String get tripDestination => 'গন্তব্য';
+
+  @override
+  String get tripDestinationPick => 'দেশ বা অঞ্চল বেছে নিন';
+
+  @override
+  String get tripPlace => 'প্রথম যেখানে থাকবেন';
+
+  @override
+  String get tripPlaceHint => 'শহর, এলাকা বা ঠিকানা, যেমন Asakusa';
+
+  @override
+  String get tripDates => 'ভ্রমণের তারিখ';
+
+  @override
+  String get tripDatesNotSet => 'তারিখ এখনো ঠিক হয়নি';
+
+  @override
+  String tripDatesRange(String start, String end) {
+    return '$start থেকে $end';
+  }
+
+  @override
+  String get tripChooseDates => 'তারিখ বেছে নিন';
+
+  @override
+  String get tripClearDates => 'তারিখ মুছুন';
+
+  @override
+  String get tripTravelers => 'কে কে যাচ্ছেন';
+
+  @override
+  String get tripReplyLanguage => 'গাইড আপনার সঙ্গে কথা বলবে';
+
+  @override
+  String get tripLocalLanguage => 'স্থানীয়দের সঙ্গে দোভাষীর ভাষা';
+
+  @override
+  String get languageSameAsApp => 'অ্যাপের মতোই';
+
+  @override
+  String get tripSave => 'ভ্রমণ সংরক্ষণ করুন';
+
+  @override
+  String get tripDelete => 'ভ্রমণ মুছুন';
+
+  @override
+  String tripDeleteConfirm(String title) {
+    return '$title মুছবেন? ভ্রমণকারীরা সংরক্ষিত থাকবেন।';
+  }
+
+  @override
+  String get actionCancel => 'বাতিল';
+
+  @override
+  String get actionDelete => 'মুছুন';
+
+  @override
+  String get actionSave => 'সংরক্ষণ';
+
+  @override
+  String get tripActive => 'চলতি ভ্রমণ';
+
+  @override
+  String get tripMakeActive => 'এটিকে চলতি ভ্রমণ করুন';
+
+  @override
+  String get tripOtherTrips => 'অন্যান্য ভ্রমণ';
+
+  @override
+  String get tripNeedsDestination => 'আগে একটি গন্তব্য বেছে নিন।';
+
+  @override
+  String tripOverlapWarning(String title) {
+    return 'এই তারিখগুলো $title-এর সঙ্গে মিলে যাচ্ছে। সঠিক ভ্রমণটি খুলেছেন কি না দেখে নিন।';
+  }
+
+  @override
+  String get tripDataRecovered =>
+      'সংরক্ষিত ভ্রমণগুলো পড়া যায়নি, তাই এই ফোনেই আলাদা করে রাখা হয়েছে। আপনি নতুন ভ্রমণ শুরু করতে পারেন।';
+
+  @override
+  String get travelerAdd => 'ভ্রমণকারী যোগ করুন';
+
+  @override
+  String get travelerName => 'নাম';
+
+  @override
+  String get travelerLabel => 'লেবেল (ঐচ্ছিক)';
+
+  @override
+  String get travelerLabelHint => 'যেমন মা, বা পদবি';
+
+  @override
+  String travelerDuplicate(String name) {
+    return '$name নামে একজন আগে থেকেই আছেন। একটি লেবেল দিন যাতে তাঁদের টিকিট কখনো গুলিয়ে না যায়।';
+  }
+
+  @override
+  String get travelerStepFree => 'সিঁড়িবিহীন পথ দরকার';
+
+  @override
+  String get travelerYou => 'আপনি';
+
+  @override
+  String companionActiveTrip(String title) {
+    return 'চলতি ভ্রমণ: $title';
+  }
+
+  @override
+  String get companionNoTrip =>
+      'কোনো চলতি ভ্রমণ নেই। ভ্রমণ ট্যাবে বেছে নিন বা শুরু করুন।';
 }
