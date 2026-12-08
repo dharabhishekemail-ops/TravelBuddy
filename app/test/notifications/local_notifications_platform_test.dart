@@ -1,0 +1,189 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:travelbuddy/medication/medication.dart';
+import 'package:travelbuddy/notifications/reminder_platform.dart';
+
+/// Answers the plugin's Android channel the way the phone would and records
+/// every call, so the adapter is tested over the real plugin code.
+class FakeAndroid {
+  bool enabled = false;
+  bool grantNotifications = true;
+  bool exact = false;
+  bool grantExact = true;
+  List<Map<String, Object?>> pending = [];
+  final List<MethodCall> calls = [];
+
+  Future<Object?> handle(MethodCall call) async {
+    calls.add(call);
+    switch (call.method) {
+      case 'initialize':
+        return true;
+      case 'areNotificationsEnabled':
+        return enabled;
+      case 'requestNotificationsPermission':
+        enabled = grantNotifications;
+        return enabled;
+      case 'canScheduleExactNotifications':
+        return exact;
+      case 'requestExactAlarmsPermission':
+        exact = grantExact;
+        return exact;
+      case 'pendingNotificationRequests':
+        return pending;
+      default:
+        return null;
+    }
+  }
+
+  List<MethodCall> named(String m) =>
+      calls.where((c) => c.method == m).toList();
+}
+
+const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late FakeAndroid phone;
+
+  setUp(() {
+    ensureTimeZones();
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    phone = FakeAndroid();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, phone.handle);
+  });
+
+  tearDown(() {
+    debugDefaultTargetPlatformOverride = null;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
+  });
+
+  ScheduledReminder at(int id, Duration fromNow) => ScheduledReminder(
+    id: id,
+    atUtc: DateTime.now().toUtc().add(fromNow),
+    title: 'Routine reminder',
+    body: 'It is time for your routine.',
+  );
+
+  test(
+    'before asking, a phone without permission reports off and asks nothing',
+    () async {
+      final d = await LocalNotificationsPlatform().delivery();
+      expect(d, ReminderDelivery.off);
+      expect(phone.named('requestNotificationsPermission'), isEmpty);
+    },
+  );
+
+  test(
+    'asking grants notifications, then exact alarms once requested',
+    () async {
+      final p = LocalNotificationsPlatform();
+      expect(
+        await p.delivery(ask: true, askExact: true),
+        ReminderDelivery.onTime,
+      );
+      expect(phone.named('requestNotificationsPermission'), hasLength(1));
+      expect(phone.named('requestExactAlarmsPermission'), hasLength(1));
+    },
+  );
+
+  test('without askExact, exact alarms are not requested and reminders may be late', () async {
+    final p = LocalNotificationsPlatform();
+    expect(await p.delivery(ask: true), ReminderDelivery.mayBeLate);
+    expect(phone.named('requestExactAlarmsPermission'), isEmpty);
+  });
+
+  test('a declined notification prompt reports off', () async {
+    phone.grantNotifications = false;
+    expect(
+      await LocalNotificationsPlatform().delivery(ask: true, askExact: true),
+      ReminderDelivery.off,
+    );
+    expect(phone.named('requestExactAlarmsPermission'), isEmpty);
+  });
+
+  test('replacing cancels only medicine reminders and schedules future ones exactly', () async {
+    phone
+      ..enabled = true
+      ..exact = true
+      ..pending = [
+        {
+          'id': 1,
+          'title': 't',
+          'body': 'b',
+          'payload': '${medicinePayloadPrefix}1',
+        },
+        {'id': 2, 'title': 't', 'body': 'b', 'payload': 'trip:2'},
+      ];
+    final p = LocalNotificationsPlatform();
+    final done = await p.replaceMedicineReminders([
+      at(10, const Duration(hours: 1)),
+      at(11, const Duration(seconds: 1)), // inside the margin: skipped
+      at(12, const Duration(minutes: -5)), // past: skipped
+    ], channelName: 'Medicine reminders');
+    final cancelled = phone
+        .named('cancel')
+        .map((c) => (c.arguments as Map)['id'])
+        .toList();
+    expect(cancelled, [1]);
+    final scheduled = phone.named('zonedSchedule');
+    expect(scheduled, hasLength(1));
+    final args = scheduled.single.arguments as Map;
+    expect(args['id'], 10);
+    expect(args['payload'], '${medicinePayloadPrefix}10');
+    expect(args['title'], 'Routine reminder');
+    expect(args['timeZoneName'], 'UTC');
+    expect('${args['platformSpecifics']}', contains('exactAllowWhileIdle'));
+    expect(done.map((r) => r.id), [10]);
+  });
+
+  test(
+    'when exact alarms are not allowed, reminders use the inexact mode',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = false;
+      await LocalNotificationsPlatform().replaceMedicineReminders([
+        at(20, const Duration(hours: 2)),
+      ], channelName: 'Medicine reminders');
+      final args = phone.named('zonedSchedule').single.arguments as Map;
+      expect('${args['platformSpecifics']}', contains('inexactAllowWhileIdle'));
+    },
+  );
+
+  test('at most 60 reminders are scheduled, the earliest first', () async {
+    phone
+      ..enabled = true
+      ..exact = true;
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+      for (var i = 0; i < 80; i++) at(100 + i, Duration(hours: 80 - i)),
+    ], channelName: 'Medicine reminders');
+    expect(phone.named('zonedSchedule'), hasLength(maxPendingReminders));
+    expect(done, hasLength(maxPendingReminders));
+    expect(done.first.atUtc.isBefore(done.last.atUtc), isTrue);
+  });
+
+  test(
+    'with notifications off, old reminders are cancelled and none scheduled',
+    () async {
+      phone.pending = [
+        {
+          'id': 1,
+          'title': 't',
+          'body': 'b',
+          'payload': '${medicinePayloadPrefix}1',
+        },
+      ];
+      final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+        at(30, const Duration(hours: 1)),
+      ], channelName: 'Medicine reminders');
+      expect(phone.named('cancel'), hasLength(1));
+      expect(phone.named('zonedSchedule'), isEmpty);
+      expect(done, isEmpty);
+    },
+  );
+}

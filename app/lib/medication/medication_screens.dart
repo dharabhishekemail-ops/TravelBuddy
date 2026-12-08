@@ -258,10 +258,16 @@ class _DoseTile extends StatelessWidget {
         _ => l.medPreviewPrevDay(t, preview!.name),
       });
     }
+    // A dose may be marked taken up to an hour early, which also cancels its
+    // phone reminder; snooze and dismiss only once it is due.
+    final soon =
+        status == DoseStatus.upcoming &&
+        o.instant.difference(clock().toUtc()) <= const Duration(minutes: 60);
     final actionable =
         status == DoseStatus.due ||
         status == DoseStatus.snoozed ||
-        status == DoseStatus.missed;
+        status == DoseStatus.missed ||
+        soon;
     return Card(
       key: Key('dose-${o.id}'),
       child: Padding(
@@ -292,7 +298,7 @@ class _DoseTile extends StatelessWidget {
                     ),
                     child: Text(l.medTaken),
                   ),
-                  if (status != DoseStatus.missed)
+                  if (status != DoseStatus.missed && !soon)
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),
                       onPressed: () {
@@ -308,7 +314,7 @@ class _DoseTile extends StatelessWidget {
                       },
                       child: Text(l.medSnooze),
                     ),
-                  if (status != DoseStatus.missed)
+                  if (status != DoseStatus.missed && !soon)
                     TextButton(
                       key: Key('dose-dismiss-${o.id}'),
                       onPressed: () => book.record(
@@ -356,6 +362,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
   final List<LocalTime> _tripTimes = [];
   bool _useTrip = false;
   bool _init = false;
+  bool _busy = false;
   String? _error;
 
   @override
@@ -394,7 +401,19 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     super.dispose();
   }
 
+  /// One save at a time: a second tap while saving does nothing, so a plan
+  /// is never stored twice.
   Future<void> _save() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await _saveOnce();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _saveOnce() async {
     final l = AppLocalizations.of(context);
     final book = MedicationScope.of(context);
     final navigator = Navigator.of(context);
@@ -439,7 +458,12 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
         original: original,
         replacement: replacement,
         replacementActive: _useTrip,
-        startDate: todayIn(original.zone, DateTime.now().toUtc()),
+        // The earlier of the two zones' dates, so no first-day dose of the
+        // active schedule is lost; activeSince keeps out past doses.
+        startDate: startDateFor([
+          original,
+          ?replacement,
+        ], DateTime.now().toUtc()),
       );
     } else {
       plan = existing.edited(
@@ -581,7 +605,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
             key: const Key('med-save'),
             icon: const Icon(Icons.fact_check_outlined),
             label: Text(l.medReview),
-            onPressed: _save,
+            onPressed: _busy ? null : _save,
           ),
         ],
       ),
@@ -653,7 +677,7 @@ class _ScheduleFieldsState extends State<_ScheduleFields> {
                   context: context,
                   initialTime: const TimeOfDay(hour: 8, minute: 0),
                 );
-                if (picked == null) return;
+                if (picked == null || !mounted) return;
                 final t = LocalTime(picked.hour, picked.minute);
                 if (!times.contains(t)) times.add(t);
                 widget.onChanged();
@@ -724,6 +748,7 @@ class MedicationReviewScreen extends StatefulWidget {
 class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
   Future<_PreviewPlace?>? _preview;
   String? _previewTrip;
+  bool _busy = false;
 
   @override
   void didChangeDependencies() {
@@ -855,11 +880,18 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
             key: const Key('med-confirm'),
             icon: const Icon(Icons.notifications_active),
             label: Text(l.medConfirm),
-            onPressed: () async {
-              final navigator = Navigator.of(context);
-              await book.confirm(p.id, widget.clock().toUtc());
-              navigator.pop();
-            },
+            onPressed: _busy
+                ? null
+                : () async {
+                    setState(() => _busy = true);
+                    final navigator = Navigator.of(context);
+                    try {
+                      await book.confirm(p.id, widget.clock().toUtc());
+                    } finally {
+                      if (mounted) setState(() => _busy = false);
+                    }
+                    navigator.pop();
+                  },
           ),
           const SizedBox(height: 8),
           OutlinedButton(

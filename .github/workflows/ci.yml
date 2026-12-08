@@ -78,8 +78,17 @@ jobs:
         run: |
           flutter gen-l10n
           git diff --exit-code -- lib/l10n
+      - name: Code is formatted
+        run: dart format --output=none --set-exit-if-changed lib test
+
       - run: flutter analyze --fatal-infos
-      - run: flutter test --reporter expanded
+
+      - name: Tests with coverage
+        run: flutter test --coverage --reporter expanded --timeout 120s
+
+      - name: Coverage floor (90% overall, 75% per file)
+        working-directory: .
+        run: python3 -I tools/check_coverage.py
 
       - name: Build debug APK
         run: flutter build apk --debug --build-number ${{ github.run_number }}

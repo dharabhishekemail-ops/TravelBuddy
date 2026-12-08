@@ -351,7 +351,10 @@ DoseOccurrence? occurrenceFromId(String id) {
         at.millisecondsSinceEpoch,
         isUtc: true,
       ),
-      movedByClockChange: at.hour != time.hour || at.minute != time.minute,
+      movedByClockChange:
+          at.hour != time.hour ||
+          at.minute != time.minute ||
+          at.day != date.day,
     );
   } catch (_) {
     return null;
@@ -364,6 +367,14 @@ CalendarDate todayIn(String zone, DateTime nowUtc) {
   ensureTimeZones();
   final t = tz.TZDateTime.from(nowUtc.toUtc(), tz.getLocation(zone));
   return CalendarDate(t.year, t.month, t.day);
+}
+
+/// The start date for a new plan: the earliest "today" among its schedules'
+/// zones, so the first doses of whichever schedule is active are never lost.
+/// Doses before the confirmation are excluded by `activeSince`.
+CalendarDate startDateFor(List<DoseSchedule> schedules, DateTime nowUtc) {
+  final days = [for (final sc in schedules) todayIn(sc.zone, nowUtc)]..sort();
+  return days.first;
 }
 
 /// How a dose's moment reads in another zone, for the destination preview

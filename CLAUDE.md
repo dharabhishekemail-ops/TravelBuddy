@@ -52,7 +52,8 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   else.  Keep macOS minutes low: the iOS job never runs on pull requests or docs-only pushes.
 * Local checks before pushing app code (Flutter SDK at `/opt/flutter` in a cloud session; if missing, download
   the stable Linux tarball from storage.googleapis.com/flutter_infra_release and extract it there): `cd app &&
-  dart format lib test && flutter analyze --fatal-infos && flutter test`, then from the root
+  dart format lib test && flutter analyze --fatal-infos && flutter test --coverage --timeout 120s`, then from
+  the root `python3 -I tools/check_coverage.py`,
   `python3 tools/check_secrets.py`, `python3 -I tools/registry/validate_registry.py` (after
   `build_registry.py` if an input changed) and `python3 -I tools/check_traceability.py`.  Gate the commit on
   each command's exit code, never on grepping its output: on 6-Dec-2026 a `grep -E "passed|failed"` matched
@@ -62,6 +63,29 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   ai.google.dev besides package registries; the Default environment allows none of them.  If a host the work
   needs is refused, propose adding it to that environment rather than working from memory.
 * Version tags are `vMAJOR.MINOR.PATCH`; only Abhishek's yes creates a tag that reaches a store track.
+
+## Definition of done (Abhishek's standing instruction, 8-Dec-2026: "always bug-free, no compromise on quality")
+
+Nothing can be promised bug-free; these gates make a defect very unlikely to reach Abhishek and make sure
+he hears about it when one does.  A work package is done only when all of these hold:
+
+1. **Every acceptance condition and worked exercise** of its requirements has a test that would fail if the
+   behaviour broke.
+2. **Independent review**: run the `code-review` skill (effort `high`) on the WP's code before closing it.
+   Fix every `important` finding and every `nit` that is a real defect; add a regression test that reproduces
+   each finding's failure scenario through the same path the app uses (not a shortcut around it).  Re-run the
+   review after the fixes; repeat until a round finds no `important` defect.  Record the rounds and counts in
+   the WP's issue.  (WP-22 on 8-Dec-2026 needed three rounds: 10, 10 and 8 findings, issue #19.)
+3. **Nothing on screen claims more than the code does.**  If a capability is not finished, the wording says
+   so; a button never says "reminders on" before reminders are scheduled.
+4. **Gates green**: `dart format --set-exit-if-changed`, `flutter analyze --fatal-infos`, all tests with a
+   per-test timeout, coverage at or above the floor in `tools/check_coverage.py` (90 % overall, 75 % per
+   file; an exception needs a written reason in that file), the secret scan, registry, traceability and
+   localization checks, and CI green on Android and iOS.
+5. **Every new string in all shipped languages**, and the language sweep tests cover the new screens.
+6. **Report honestly**: a WP is marked done only after the review loop; if a defect is found later, reopen
+   the WP and its issue, say so to Abhishek first, and fix it with a regression test.  Never describe
+   untested behaviour (for example on a real phone) as verified.
 
 ## Product rules that must hold in code
 

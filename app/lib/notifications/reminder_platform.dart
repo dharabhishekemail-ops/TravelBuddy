@@ -1,5 +1,5 @@
-import 'dart:io' show Platform;
-
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -87,7 +87,7 @@ class LocalNotificationsPlatform implements ReminderPlatform {
     bool askExact = false,
   }) async {
     await _init();
-    if (Platform.isAndroid) {
+    if (defaultTargetPlatform == TargetPlatform.android) {
       final android = _plugin
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
@@ -106,7 +106,7 @@ class LocalNotificationsPlatform implements ReminderPlatform {
           ? ReminderDelivery.onTime
           : ReminderDelivery.mayBeLate;
     }
-    if (Platform.isIOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       final ios = _plugin
           .resolvePlatformSpecificImplementation<
             IOSFlutterLocalNotificationsPlugin
@@ -160,16 +160,20 @@ class LocalNotificationsPlatform implements ReminderPlatform {
     final mode = allowed == ReminderDelivery.onTime
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
-    final now = DateTime.now().toUtc();
+    // The plugin refuses a time that is not in the future; a margin keeps a
+    // reminder due this instant from aborting the rest of the set.
+    final earliest = DateTime.now().toUtc().add(const Duration(seconds: 5));
     final upcoming = [
       for (final r in reminders)
-        if (r.atUtc.isAfter(now)) r,
+        if (r.atUtc.isAfter(earliest)) r,
     ]..sort((a, b) => a.atUtc.compareTo(b.atUtc));
     final chosen = upcoming.take(maxPendingReminders).toList();
     for (final r in chosen) {
       await _plugin.zonedSchedule(
         id: r.id,
-        scheduledDate: tz.TZDateTime.from(r.atUtc, tz.UTC),
+        // Scheduled in the zone named "UTC", which both Android and iOS
+        // resolve; the package's tz.UTC is named "Etc/UTC".
+        scheduledDate: tz.TZDateTime.from(r.atUtc, tz.getLocation('UTC')),
         notificationDetails: details,
         androidScheduleMode: mode,
         title: r.title,

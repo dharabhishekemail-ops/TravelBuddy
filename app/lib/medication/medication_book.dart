@@ -162,6 +162,16 @@ class MedicationBook extends ChangeNotifier {
   }
 
   Future<void> _syncNow() async {
+    try {
+      await _syncUnguarded();
+    } catch (_) {
+      // Nothing in a sync may break saving or the in-app list (MED-05).
+      _scheduledUntil = null;
+      _setDelivery(ReminderDelivery.off);
+    }
+  }
+
+  Future<void> _syncUnguarded() async {
     final texts = _texts;
     if (texts == null) return;
     final now = _clock().toUtc();
@@ -205,6 +215,16 @@ class MedicationBook extends ChangeNotifier {
       }
     }
     for (final e in latestSnooze.entries) {
+      // Only for a confirmed plan whose active schedule produced this dose:
+      // a draft or a schedule switched away from reminds nothing (MED-01).
+      final p = plan(e.key.split('@').first);
+      final occ = occurrenceFromId(e.key);
+      if (p == null ||
+          !p.isConfirmed ||
+          occ == null ||
+          occ.zone != p.active.zone) {
+        continue;
+      }
       final recorded = _log.records.where((x) => x.occurrenceId == e.key);
       final closed = recorded.any(
         (x) =>
@@ -249,8 +269,14 @@ class MedicationBook extends ChangeNotifier {
   Future<void> askForDelivery() async {
     try {
       final askExact = !(_prefs.getBool(exactAskedKey) ?? false);
-      _setDelivery(await _platform.delivery(ask: true, askExact: askExact));
-      if (askExact) await _prefs.setBool(exactAskedKey, true);
+      final d = await _platform.delivery(ask: true, askExact: askExact);
+      _setDelivery(d);
+      // Exact alarms can only be asked for once notifications are allowed;
+      // remember the question only when it could really be put.
+      if (askExact &&
+          (d == ReminderDelivery.onTime || d == ReminderDelivery.mayBeLate)) {
+        await _prefs.setBool(exactAskedKey, true);
+      }
     } catch (_) {
       _setDelivery(ReminderDelivery.off);
     }
