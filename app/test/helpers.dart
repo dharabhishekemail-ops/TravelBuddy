@@ -52,6 +52,9 @@ class FakeReminderPlatform implements ReminderPlatform {
   String? channelName;
   int replaceCalls = 0;
 
+  /// The ids the last sync asked to clear from delivered notifications.
+  Set<int> lastClearDelivered = const {};
+
   /// Delays for successive replace calls, to test that syncs never overlap.
   final List<Duration> replaceDelays = [];
 
@@ -71,7 +74,9 @@ class FakeReminderPlatform implements ReminderPlatform {
   Future<List<ScheduledReminder>> replaceMedicineReminders(
     List<ScheduledReminder> reminders, {
     required String channelName,
+    Set<int> clearDelivered = const {},
   }) async {
+    lastClearDelivered = clearDelivered;
     final call = replaceCalls++;
     if (call < replaceDelays.length) {
       await Future<void>.delayed(replaceDelays[call]);

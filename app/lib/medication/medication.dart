@@ -87,24 +87,55 @@ class DoseSchedule {
   );
 }
 
-/// One confirmed schedule and the time it was in force: from its
-/// confirmation until the next switch (null = still in force).
+/// One confirmed schedule, the plan dates confirmed with it, and the time it
+/// was in force: from its confirmation until the next switch (null = still
+/// in force).
 class ScheduleSegment {
-  const ScheduleSegment(this.schedule, this.from, [this.until]);
+  const ScheduleSegment(
+    this.schedule,
+    this.from, {
+    this.until,
+    required this.startDate,
+    this.endDate,
+  });
   final DoseSchedule schedule;
   final DateTime from;
   final DateTime? until;
+  final CalendarDate startDate;
+  final CalendarDate? endDate;
+
+  ScheduleSegment closedAt(DateTime t) => ScheduleSegment(
+    schedule,
+    from,
+    until: t,
+    startDate: startDate,
+    endDate: endDate,
+  );
 
   Map<String, Object?> toJson() => {
     'schedule': schedule.toJson(),
     'from': from.toUtc().toIso8601String(),
     'until': until?.toUtc().toIso8601String(),
+    'startDate': startDate.toString(),
+    'endDate': endDate?.toString(),
   };
 
-  factory ScheduleSegment.fromJson(Map<String, Object?> j) => ScheduleSegment(
+  factory ScheduleSegment.fromJson(
+    Map<String, Object?> j, {
+    required CalendarDate planStart,
+    CalendarDate? planEnd,
+  }) => ScheduleSegment(
     DoseSchedule.fromJson((j['schedule']! as Map).cast()),
     DateTime.parse(j['from']! as String),
-    j['until'] == null ? null : DateTime.parse(j['until']! as String),
+    until: j['until'] == null ? null : DateTime.parse(j['until']! as String),
+    startDate: j['startDate'] == null
+        ? planStart
+        : CalendarDate.parse(j['startDate']! as String),
+    endDate: j['startDate'] == null
+        ? planEnd
+        : (j['endDate'] == null
+              ? null
+              : CalendarDate.parse(j['endDate']! as String)),
   );
 }
 
@@ -201,18 +232,20 @@ class MedicationPlan {
     final unchanged =
         history.isNotEmpty &&
         scheduleKey(active) == scheduleKey(history.last.schedule);
-    final next = unchanged
-        ? history
-        : [
-            for (final seg in history)
-              // Keep a closed segment two days, so its doses stay listed.
-              if (seg.until == null ||
-                  seg.until!.isAfter(now.subtract(const Duration(days: 2))))
-                seg.until == null
-                    ? ScheduleSegment(seg.schedule, seg.from, now)
-                    : seg,
-            ScheduleSegment(active, now),
-          ];
+    final current = ScheduleSegment(
+      active,
+      unchanged ? history.last.from : now,
+      startDate: startDate,
+      endDate: endDate,
+    );
+    final next = [
+      for (final seg in unchanged ? history.take(history.length - 1) : history)
+        // A closed segment is kept two days, so its doses stay listed.
+        if (seg.until == null ||
+            seg.until!.isAfter(now.subtract(const Duration(days: 2))))
+          seg.until == null ? seg.closedAt(now) : seg,
+      current,
+    ];
     return MedicationPlan(
       id: id,
       label: label,
@@ -243,46 +276,73 @@ class MedicationPlan {
   };
 
   factory MedicationPlan.fromJson(Map<String, Object?> j) {
-    final plan = MedicationPlan(
+    DateTime? time(String k) =>
+        j[k] == null ? null : DateTime.parse(j[k]! as String);
+    DoseSchedule? schedule(String k) =>
+        j[k] == null ? null : DoseSchedule.fromJson((j[k]! as Map).cast());
+    final startDate = CalendarDate.parse(j['startDate']! as String);
+    final endDate = j['endDate'] == null
+        ? null
+        : CalendarDate.parse(j['endDate']! as String);
+    final original = DoseSchedule.fromJson((j['original']! as Map).cast());
+    final replacement = schedule('replacement');
+    final replacementActive = (j['replacementActive'] as bool?) ?? false;
+    final confirmedAt = time('confirmedAt');
+    final stored = j['history'] as List?;
+    List<ScheduleSegment> history;
+    if (stored != null) {
+      history = [
+        for (final seg in stored)
+          ScheduleSegment.fromJson(
+            (seg as Map).cast(),
+            planStart: startDate,
+            planEnd: endDate,
+          ),
+      ];
+    } else {
+      // Data saved before histories existed, by any earlier build.
+      final active = (replacementActive && replacement != null)
+          ? replacement
+          : original;
+      final current =
+          schedule('confirmedSchedule') ??
+          (confirmedAt != null ? active : null);
+      final since = time('activeSince') ?? confirmedAt;
+      final previous = schedule('previousSchedule');
+      final previousUntil = time('previousUntil');
+      history = [
+        if (previous != null && previousUntil != null)
+          // The older format did not record when the previous schedule began;
+          // a day before the switch keeps its recent doses listed.
+          ScheduleSegment(
+            previous,
+            previousUntil.subtract(const Duration(days: 1)),
+            until: previousUntil,
+            startDate: startDate,
+            endDate: endDate,
+          ),
+        if (current != null && since != null)
+          ScheduleSegment(
+            current,
+            since,
+            startDate: startDate,
+            endDate: endDate,
+          ),
+      ];
+    }
+    return MedicationPlan(
       id: j['id']! as String,
       label: j['label']! as String,
       instructions: (j['instructions'] as String?) ?? '',
-      original: DoseSchedule.fromJson((j['original']! as Map).cast()),
-      replacement: j['replacement'] == null
-          ? null
-          : DoseSchedule.fromJson((j['replacement']! as Map).cast()),
-      replacementActive: (j['replacementActive'] as bool?) ?? false,
-      startDate: CalendarDate.parse(j['startDate']! as String),
-      endDate: j['endDate'] == null
-          ? null
-          : CalendarDate.parse(j['endDate']! as String),
-      confirmedAt: j['confirmedAt'] == null
-          ? null
-          : DateTime.parse(j['confirmedAt']! as String),
-      history: [
-        for (final seg in (j['history'] as List? ?? const []))
-          ScheduleSegment.fromJson((seg as Map).cast()),
-      ],
+      original: original,
+      replacement: replacement,
+      replacementActive: replacementActive,
+      startDate: startDate,
+      endDate: endDate,
+      confirmedAt: confirmedAt,
+      history: history,
       revision: (j['revision'] as int?) ?? 1,
     );
-    // Data saved before histories existed: a confirmed plan's schedule has
-    // been in force since its confirmation.
-    if (plan.history.isEmpty && plan.confirmedAt != null) {
-      return MedicationPlan(
-        id: plan.id,
-        label: plan.label,
-        instructions: plan.instructions,
-        original: plan.original,
-        replacement: plan.replacement,
-        replacementActive: plan.replacementActive,
-        startDate: plan.startDate,
-        endDate: plan.endDate,
-        confirmedAt: plan.confirmedAt,
-        history: [ScheduleSegment(plan.active, plan.confirmedAt!)],
-        revision: plan.revision,
-      );
-    }
-    return plan;
   }
 }
 
@@ -325,7 +385,14 @@ List<DoseOccurrence> occurrences(
   if (plan.activeSince != null && plan.activeSince!.isAfter(from)) {
     from = plan.activeSince!;
   }
-  return _scheduleOccurrences(plan, plan.active, from, toUtc);
+  return _scheduleOccurrences(
+    plan.id,
+    plan.active,
+    plan.startDate,
+    plan.endDate,
+    from,
+    toUtc,
+  );
 }
 
 /// Doses of [plan] to list in the app in [fromUtc, toUtc): the last confirmed
@@ -343,7 +410,16 @@ List<DoseOccurrence> listedOccurrences(
     final from = seg.from.isAfter(fromUtc) ? seg.from : fromUtc;
     final until = seg.until;
     final to = (until != null && until.isBefore(toUtc)) ? until : toUtc;
-    out.addAll(_scheduleOccurrences(plan, seg.schedule, from, to));
+    out.addAll(
+      _scheduleOccurrences(
+        plan.id,
+        seg.schedule,
+        seg.startDate,
+        seg.endDate,
+        from,
+        to,
+      ),
+    );
   }
   final seen = <String>{};
   return [
@@ -353,8 +429,10 @@ List<DoseOccurrence> listedOccurrences(
 }
 
 List<DoseOccurrence> _scheduleOccurrences(
-  MedicationPlan plan,
+  String planId,
   DoseSchedule schedule,
+  CalendarDate startDate,
+  CalendarDate? endDate,
   DateTime fromUtc,
   DateTime toUtc,
 ) {
@@ -377,8 +455,7 @@ List<DoseOccurrence> _scheduleOccurrences(
   while (!day.isAfter(lastDay)) {
     final date = CalendarDate(day.year, day.month, day.day);
     final inRange =
-        !(date < plan.startDate) &&
-        (plan.endDate == null || !(date > plan.endDate!));
+        !(date < startDate) && (endDate == null || !(date > endDate));
     if (inRange) {
       for (final t in schedule.times) {
         final at = tz.TZDateTime(
@@ -395,8 +472,8 @@ List<DoseOccurrence> _scheduleOccurrences(
         if (!utc.isBefore(fromUtc.toUtc()) && utc.isBefore(toUtc.toUtc())) {
           out.add(
             DoseOccurrence(
-              id: '${plan.id}@${schedule.zone}@$date@$t',
-              planId: plan.id,
+              id: '$planId@${schedule.zone}@$date@$t',
+              planId: planId,
               zone: schedule.zone,
               localDate: date,
               localTime: t,

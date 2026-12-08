@@ -255,14 +255,34 @@ class TripBook extends ChangeNotifier {
   Future<void> deleteTrip(String id) async {
     final title = trip(id)?.title;
     _trips.removeWhere((t) => t.id == id);
-    // PRV-02: erasing covers every stored copy, backups included.
+    // PRV-02: erasing covers every stored copy.  A backup keeps everything
+    // except this trip; one that cannot be read is removed only if it holds
+    // the trip's id or exact title as a stored value.
     for (final k in _prefs.getKeys().toList()) {
       if (!k.startsWith('$corruptKey.')) continue;
       final raw = _prefs.getString(k) ?? '';
-      if (raw.contains(id) ||
-          (title != null && title.isNotEmpty && raw.contains(title))) {
-        await _prefs.remove(k);
+      Map<String, Object?>? j;
+      try {
+        j = (jsonDecode(raw) as Map).cast<String, Object?>();
+      } catch (_) {
+        j = null;
       }
+      if (j == null) {
+        if (raw.contains('"id":"$id"') ||
+            (title != null && raw.contains('"title":${jsonEncode(title)}'))) {
+          await _prefs.remove(k);
+        }
+        continue;
+      }
+      final trips = j['trips'];
+      if (trips is List) {
+        j['trips'] = [
+          for (final t in trips)
+            if (!(t is Map && t['id'] == id)) t,
+        ];
+      }
+      if (j['active'] == id) j['active'] = null;
+      await _prefs.setString(k, jsonEncode(j));
     }
     if (_activeId == id) _activeId = null;
     await _save();

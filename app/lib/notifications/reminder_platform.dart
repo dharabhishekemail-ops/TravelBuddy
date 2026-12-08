@@ -43,12 +43,17 @@ abstract class ReminderPlatform {
   /// traveler who declined is not sent to the settings page again.
   Future<ReminderDelivery> delivery({bool ask = false, bool askExact = false});
 
-  /// Replaces every medicine reminder with [reminders]: scheduling the same
-  /// set twice leaves exactly one of each (MED-03).  Returns the reminders
-  /// actually scheduled (future ones, at most [maxPendingReminders]).
+  /// Makes the pending medicine reminders equal [reminders] (future ones, at
+  /// most [maxPendingReminders]): a pending reminder that is still wanted is
+  /// left untouched, so one about to fire is never cancelled; unwanted ones
+  /// are cancelled; new or changed ones are scheduled.  Doing it twice
+  /// changes nothing (MED-03).  Delivered notifications whose id is in
+  /// [clearDelivered] (doses marked taken or dismissed) are removed from the
+  /// phone.  Returns the reminders pending afterwards.
   Future<List<ScheduledReminder>> replaceMedicineReminders(
     List<ScheduledReminder> reminders, {
     required String channelName,
+    Set<int> clearDelivered = const {},
   });
 }
 
@@ -143,31 +148,58 @@ class LocalNotificationsPlatform implements ReminderPlatform {
   Future<List<ScheduledReminder>> replaceMedicineReminders(
     List<ScheduledReminder> reminders, {
     required String channelName,
+    Set<int> clearDelivered = const {},
   }) async {
     await _init();
     ensureTimeZones();
+    final allowed = await delivery();
+    final on =
+        allowed == ReminderDelivery.onTime ||
+        allowed == ReminderDelivery.mayBeLate;
+
+    // The plugin refuses a time that is not in the future; a reminder due
+    // within the margin stays pending if it already is, and is not added
+    // anew (the dose shows as due in the app).
+    final earliest = DateTime.now().toUtc().add(const Duration(seconds: 5));
+    final wanted = on
+        ? ([
+                for (final r in reminders)
+                  if (r.atUtc.isAfter(earliest)) r,
+              ]..sort((a, b) => a.atUtc.compareTo(b.atUtc)))
+              .take(maxPendingReminders)
+              .toList()
+        : const <ScheduledReminder>[];
+    final wantedPayloads = {for (final r in wanted) payloadFor(r): r};
+
+    final kept = <ScheduledReminder>[];
     for (final p in await _plugin.pendingNotificationRequests()) {
-      if ((p.payload ?? '').startsWith(medicinePayloadPrefix)) {
+      final payload = p.payload ?? '';
+      if (!payload.startsWith(medicinePayloadPrefix)) continue;
+      final match = wantedPayloads.remove(payload);
+      if (match != null) {
+        kept.add(match);
+      } else {
         await _plugin.cancel(id: p.id);
       }
     }
-    final allowed = await delivery();
-    if (allowed == ReminderDelivery.off ||
-        allowed == ReminderDelivery.notAsked) {
-      return const [];
+
+    // Delivered notifications of doses already marked taken or dismissed.
+    if (clearDelivered.isNotEmpty) {
+      try {
+        for (final a in await _plugin.getActiveNotifications()) {
+          final payload = a.payload ?? '';
+          if (a.id != null &&
+              payload.startsWith(medicinePayloadPrefix) &&
+              clearDelivered.contains(a.id)) {
+            await _plugin.cancel(id: a.id!);
+          }
+        }
+      } catch (_) {
+        // Not every phone reports delivered notifications; nothing to clear.
+      }
     }
-    final details = NotificationDetails(
-      android: AndroidNotificationDetails(
-        medicineChannelId,
-        channelName,
-        importance: Importance.high,
-        priority: Priority.high,
-        // MED-04: the text is generic unless the traveler chose names; the
-        // private visibility also hides it on a secure lock screen.
-        visibility: NotificationVisibility.private,
-      ),
-      iOS: const DarwinNotificationDetails(),
-    );
+    if (!on) return const [];
+
     // Android keeps a channel's first name; re-creating it with the same id
     // renames it, so a change of app language reaches the system settings.
     final android = _plugin
@@ -181,40 +213,24 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         importance: Importance.high,
       ),
     );
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        medicineChannelId,
+        channelName,
+        importance: Importance.high,
+        priority: Priority.high,
+        // MED-04: the text is generic unless the traveler chose names; the
+        // private visibility also hides it on a secure lock screen.
+        visibility: NotificationVisibility.private,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
     final mode = allowed == ReminderDelivery.onTime
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
-    // The plugin refuses a time that is not in the future.  A reminder due
-    // within the next few seconds (or the last minute) is shown at once, so
-    // a sync at the moment a dose falls due never swallows its reminder.
-    final now = DateTime.now().toUtc();
-    final earliest = now.add(const Duration(seconds: 5));
-    final shownNow = <ScheduledReminder>[];
-    for (final r in reminders) {
-      if (r.atUtc.isAfter(earliest) ||
-          r.atUtc.isBefore(now.subtract(const Duration(minutes: 1)))) {
-        continue;
-      }
-      try {
-        await _plugin.show(
-          id: r.id,
-          title: r.title,
-          body: r.body,
-          notificationDetails: details,
-          payload: '$medicinePayloadPrefix${r.id}',
-        );
-        shownNow.add(r);
-      } catch (_) {
-        continue;
-      }
-    }
-    final upcoming = [
-      for (final r in reminders)
-        if (r.atUtc.isAfter(earliest)) r,
-    ]..sort((a, b) => a.atUtc.compareTo(b.atUtc));
-    final candidates = upcoming.take(maxPendingReminders).toList();
-    final chosen = <ScheduledReminder>[];
-    for (final r in candidates) {
+    final added = <ScheduledReminder>[];
+    for (final e in wantedPayloads.entries) {
+      final r = e.value;
       // One reminder failing must not leave the others unset: retry an exact
       // reminder as inexact, then skip only that one.
       for (final m in {mode, AndroidScheduleMode.inexactAllowWhileIdle}) {
@@ -228,15 +244,21 @@ class LocalNotificationsPlatform implements ReminderPlatform {
             androidScheduleMode: m,
             title: r.title,
             body: r.body,
-            payload: '$medicinePayloadPrefix${r.id}',
+            payload: e.key,
           );
-          chosen.add(r);
+          added.add(r);
           break;
         } catch (_) {
           continue;
         }
       }
     }
-    return [...shownNow, ...chosen];
+    return [...kept, ...added]..sort((a, b) => a.atUtc.compareTo(b.atUtc));
   }
 }
+
+/// The payload identifies a medicine reminder and fingerprints its time and
+/// text, so an unchanged pending reminder is recognised and left alone.
+String payloadFor(ScheduledReminder r) =>
+    '$medicinePayloadPrefix${r.id}:'
+    '${stableNotificationId('${r.atUtc.millisecondsSinceEpoch}|${r.title}|${r.body}').toRadixString(36)}';

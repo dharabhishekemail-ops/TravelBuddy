@@ -14,6 +14,7 @@ class FakeAndroid {
   bool grantExact = true;
   List<Map<String, Object?>> pending = [];
   List<Map<String, Object?>>? channels;
+  List<Map<String, Object?>> active = [];
 
   /// (id, scheduleMode name) pairs that fail as the phone would refuse them.
   final Set<String> failing = {};
@@ -38,6 +39,8 @@ class FakeAndroid {
         return pending;
       case 'getNotificationChannels':
         return channels;
+      case 'getActiveNotifications':
+        return active;
       case 'zonedSchedule':
         final args = call.arguments as Map;
         final mode = '${(args['platformSpecifics'] as Map)['scheduleMode']}';
@@ -136,7 +139,7 @@ void main() {
     final p = LocalNotificationsPlatform();
     final done = await p.replaceMedicineReminders([
       at(10, const Duration(hours: 1)),
-      at(11, const Duration(seconds: 1)), // due now: shown at once
+      at(11, const Duration(seconds: 1)), // inside the margin: not added
       at(12, const Duration(minutes: -5)), // past: skipped
     ], channelName: 'Medicine reminders');
     final cancelled = phone
@@ -148,13 +151,15 @@ void main() {
     expect(scheduled, hasLength(1));
     final args = scheduled.single.arguments as Map;
     expect(args['id'], 10);
-    expect(args['payload'], '${medicinePayloadPrefix}10');
+    expect(
+      args['payload'] as String,
+      startsWith('${medicinePayloadPrefix}10:'),
+    );
     expect(args['title'], 'Routine reminder');
     expect(args['timeZoneName'], 'UTC');
     expect('${args['platformSpecifics']}', contains('exactAllowWhileIdle'));
-    expect(done.map((r) => r.id), [11, 10]);
-    final shown = phone.named('show');
-    expect(shown.map((c) => (c.arguments as Map)['id']), [11]);
+    expect(done.map((r) => r.id), [10]);
+    expect(phone.named('show'), isEmpty, reason: 'nothing is shown twice');
   });
 
   test(
@@ -265,4 +270,79 @@ void main() {
     expect(args['id'], medicineChannelId);
     expect(args['name'], 'ওষুধের রিমাইন্ডার');
   });
+
+  test('W1 a pending reminder that is still wanted is kept, never cancelled or re-added', () async {
+    phone
+      ..enabled = true
+      ..exact = true;
+    final r = at(50, const Duration(hours: 1));
+    final p = LocalNotificationsPlatform();
+    await p.replaceMedicineReminders([r], channelName: 'Medicine reminders');
+    final first = phone.named('zonedSchedule').single.arguments as Map;
+    phone.pending = [
+      {'id': 50, 'title': r.title, 'body': r.body, 'payload': first['payload']},
+    ];
+    phone.calls.clear();
+    final done = await p.replaceMedicineReminders([
+      r,
+    ], channelName: 'Medicine reminders');
+    expect(phone.named('cancel'), isEmpty);
+    expect(phone.named('zonedSchedule'), isEmpty);
+    expect(done.map((x) => x.id), [50]);
+    // A changed title replaces it.
+    phone.calls.clear();
+    await p.replaceMedicineReminders([
+      ScheduledReminder(
+        id: 50,
+        atUtc: r.atUtc,
+        title: 'Time for Metformin',
+        body: r.body,
+      ),
+    ], channelName: 'Medicine reminders');
+    expect(phone.named('cancel'), hasLength(1));
+    expect(phone.named('zonedSchedule'), hasLength(1));
+  });
+
+  test(
+    'W8 delivered reminders of doses marked taken are cleared; others stay',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true;
+      phone.active = [
+        {
+          'id': 5,
+          'channelId': medicineChannelId,
+          'title': 't',
+          'body': 'b',
+          'payload': '${medicinePayloadPrefix}5:x',
+        },
+        {
+          'id': 6,
+          'channelId': medicineChannelId,
+          'title': 't',
+          'body': 'b',
+          'payload': '${medicinePayloadPrefix}6:y',
+        },
+        {
+          'id': 7,
+          'channelId': 'other',
+          'title': 't',
+          'body': 'b',
+          'payload': 'trip:7',
+        },
+      ];
+
+      await LocalNotificationsPlatform().replaceMedicineReminders(
+        const [],
+        channelName: 'Medicine reminders',
+        clearDelivered: {5, 7},
+      );
+      final cancelled = phone
+          .named('cancel')
+          .map((c) => (c.arguments as Map)['id'])
+          .toList();
+      expect(cancelled, [5]);
+    },
+  );
 }

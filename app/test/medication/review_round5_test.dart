@@ -149,8 +149,9 @@ void main() {
   );
 
   test('V3 deleting a trip removes it from backups too', () async {
+    // An unreadable store that holds the title as a stored value.
     SharedPreferences.setMockInitialValues({
-      TripBook.storeKey: '{broken "Secret trip"',
+      TripBook.storeKey: '{"trips":[{"id":"old","title":"Secret trip"',
     });
     final book = await TripBook.load();
     final t = await book.createTrip(title: 'Secret trip', destination: 'JP');

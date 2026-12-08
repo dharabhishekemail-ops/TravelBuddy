@@ -129,15 +129,15 @@ class MedicationBook extends ChangeNotifier {
       }
     }
     _log = DoseLog(records);
-    if (_recovered) {
-      // The readable part becomes the store, so the same backup is not taken
-      // again on the next start.
-      _prefs.setString(storeKey, _encode());
-    }
     final names = j['showNames'];
     _showNames = names is bool && names;
     if (names != null && names is! bool) _recovered = true;
-    if (_recovered) _keepBackup(raw);
+    if (_recovered) {
+      _keepBackup(raw);
+      // The readable part, with the traveler's settings, becomes the store,
+      // so the same backup is not taken again on the next start.
+      _prefs.setString(storeKey, _encode());
+    }
   }
 
   /// Keeps unreadable data under its own timestamped key; an earlier backup
@@ -208,12 +208,10 @@ class MedicationBook extends ChangeNotifier {
 
     final reminders = <ScheduledReminder>[];
     final used = <int>{};
-    // From a minute back: a dose due this instant is still announced (the
-    // platform shows it at once instead of scheduling it).
     final idToPlan = <int, String>{};
     for (final r in reminderRequests(
       _plans,
-      now.subtract(const Duration(minutes: 1)),
+      now,
       now.add(scheduleHorizon),
       showNames: _showNames,
     )) {
@@ -281,9 +279,23 @@ class MedicationBook extends ChangeNotifier {
       );
     }
     try {
+      // Delivered notifications of doses marked taken or dismissed in the last
+      // two days are cleared from the phone; a still-due one stays.
+      final clear = <int>{};
+      final since = now.subtract(const Duration(days: 2));
+      for (final r in _log.records) {
+        if ((r.action == DoseAction.taken ||
+                r.action == DoseAction.dismissed) &&
+            r.at.isAfter(since)) {
+          clear
+            ..add(stableNotificationId(r.occurrenceId))
+            ..add(stableNotificationId('${r.occurrenceId}#snooze'));
+        }
+      }
       final scheduled = await _platform.replaceMedicineReminders(
         reminders,
         channelName: texts.channelName,
+        clearDelivered: clear,
       );
       _scheduledUntil = scheduled.isEmpty
           ? null
@@ -356,41 +368,42 @@ class MedicationBook extends ChangeNotifier {
   }
 
   /// Removes a deleted plan from every backup of unreadable data (PRV-02:
-  /// erasing covers every stored copy).  A backup that still mentions the
-  /// plan after scrubbing, or cannot be read, is deleted whole.
+  /// erasing covers every stored copy) and keeps everything else in it.  A
+  /// backup that cannot be read is removed only if it holds the plan's id or
+  /// exact label as a stored value.
   Future<void> _scrubBackups(String id, String? label) async {
-    bool mentions(String t) =>
-        t.contains(id) ||
-        (label != null && label.isNotEmpty && t.contains(label));
     for (final k in _prefs.getKeys().toList()) {
       if (!k.startsWith('$corruptKey.')) continue;
       final raw = _prefs.getString(k) ?? '';
-      if (!mentions(raw)) continue;
+      Map<String, Object?>? j;
       try {
-        final j = (jsonDecode(raw) as Map).cast<String, Object?>();
-        final plans = j['plans'];
-        if (plans is List) {
-          j['plans'] = [
-            for (final p in plans)
-              if (!(p is Map && p['id'] == id)) p,
-          ];
-        }
-        final log = j['log'];
-        if (log is List) {
-          j['log'] = [
-            for (final r in log)
-              if (!(r is Map && '${r['occurrence']}'.startsWith('$id@'))) r,
-          ];
-        }
-        final scrubbed = jsonEncode(j);
-        if (mentions(scrubbed)) {
-          await _prefs.remove(k);
-        } else {
-          await _prefs.setString(k, scrubbed);
-        }
+        j = (jsonDecode(raw) as Map).cast<String, Object?>();
       } catch (_) {
-        await _prefs.remove(k);
+        j = null;
       }
+      if (j == null) {
+        final exact =
+            raw.contains('"id":"$id"') ||
+            raw.contains('"occurrence":"$id@') ||
+            (label != null && raw.contains('"label":${jsonEncode(label)}'));
+        if (exact) await _prefs.remove(k);
+        continue;
+      }
+      final plans = j['plans'];
+      if (plans is List) {
+        j['plans'] = [
+          for (final p in plans)
+            if (!(p is Map && p['id'] == id)) p,
+        ];
+      }
+      final log = j['log'];
+      if (log is List) {
+        j['log'] = [
+          for (final r in log)
+            if (!(r is Map && '${r['occurrence']}'.startsWith('$id@'))) r,
+        ];
+      }
+      await _prefs.setString(k, jsonEncode(j));
     }
   }
 
