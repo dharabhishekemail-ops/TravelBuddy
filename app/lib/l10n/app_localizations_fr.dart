@@ -588,4 +588,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'Supprimer $label et son historique ?';
   }
+
+  @override
+  String get notifGenericTitle => 'Rappel de routine';
+
+  @override
+  String get notifGenericBody => 'C’est l’heure de votre routine.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'C’est l’heure de $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Les notifications de TravelBuddy sont désactivées : les rappels n’apparaissent que dans l’app. Vous pouvez les autoriser dans les réglages du téléphone.';
+
+  @override
+  String get medDeliveryLate =>
+      'Ce téléphone peut envoyer les rappels avec quelques minutes de retard. Autorisez les alarmes et rappels pour TravelBuddy dans les réglages du téléphone pour des rappels à l’heure.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Les rappels demanderont l’autorisation d’envoyer des notifications quand vous confirmerez un plan.';
+
+  @override
+  String get medRecovered =>
+      'Certains rappels enregistrés n’ont pas pu être lus et ont été mis de côté sur ce téléphone. Vérifiez votre liste et ajoutez ceux qui manquent.';
+
+  @override
+  String get medNextDoses => 'Prochaines prises après confirmation';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Dernière prise marquée : $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Vous avez marqué une prise le $when. Vérifiez le plan de votre médecin ou pharmacien avant la première prise de cet horaire.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Les rappels du téléphone sont programmés jusqu’au $date. Ouvrir TravelBuddy avant cette date programme les suivants.';
+  }
 }

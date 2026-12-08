@@ -124,7 +124,9 @@ void main() {
       final med = await currentMedication();
       final armed = planAt(med, 'UTC', '08:00');
       await med.savePlan(armed);
-      await med.confirm(armed.id, now);
+      // Confirmed the day before: a plan never creates doses before its
+      // confirmation.
+      await med.confirm(armed.id, now.subtract(const Duration(days: 1)));
       await med.savePlan(planAt(med, 'UTC', '08:05', label: 'Vitamin D'));
       await tester.pumpWidget(
         TravelBuddyApp(

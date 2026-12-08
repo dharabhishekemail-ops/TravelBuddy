@@ -584,4 +584,49 @@ class AppLocalizationsVi extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'Xóa $label và lịch sử?';
   }
+
+  @override
+  String get notifGenericTitle => 'Nhắc thói quen';
+
+  @override
+  String get notifGenericBody => 'Đã đến giờ thói quen của bạn.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'Đến giờ $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Thông báo của TravelBuddy đang tắt nên lời nhắc chỉ hiện trong ứng dụng này. Bạn có thể cho phép trong phần cài đặt điện thoại.';
+
+  @override
+  String get medDeliveryLate =>
+      'Điện thoại này có thể gửi lời nhắc trễ vài phút. Hãy cho phép báo thức và lời nhắc cho TravelBuddy trong cài đặt điện thoại để nhận đúng giờ.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Khi bạn xác nhận kế hoạch, ứng dụng sẽ xin quyền gửi thông báo.';
+
+  @override
+  String get medRecovered =>
+      'Không đọc được một số lời nhắc uống thuốc đã lưu nên chúng đã được cất riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những lời nhắc còn thiếu.';
+
+  @override
+  String get medNextDoses => 'Các liều tiếp theo sau khi xác nhận';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Lần cuối đánh dấu đã uống: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Bạn đã đánh dấu một liều là đã uống lúc $when. Hãy xem lại kế hoạch của bác sĩ hoặc dược sĩ trước khi uống liều đầu tiên của lịch này.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Lời nhắc trên điện thoại được đặt đến $date. Mở TravelBuddy trước ngày đó để đặt các lời nhắc tiếp theo.';
+  }
 }

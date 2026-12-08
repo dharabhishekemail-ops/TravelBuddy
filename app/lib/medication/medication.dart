@@ -98,6 +98,8 @@ class MedicationPlan {
     this.replacement,
     this.replacementActive = false,
     this.confirmedAt,
+    this.activeSince,
+    this.confirmedScheduleKey,
     this.revision = 1,
   });
 
@@ -122,9 +124,21 @@ class MedicationPlan {
 
   /// Null = draft: nothing is reminded until the traveler confirms (MED-01).
   final DateTime? confirmedAt;
+
+  /// When the active schedule was confirmed in its current form (UTC).  No
+  /// dose earlier than this is generated, so confirming or switching to a
+  /// schedule never creates a dose in the past or a second dose for a slot
+  /// the previous schedule already covered (MED-02: no silent changes).
+  final DateTime? activeSince;
+
+  /// The active schedule as it was at the last confirmation.
+  final String? confirmedScheduleKey;
   final int revision;
 
   bool get isConfirmed => confirmedAt != null;
+
+  /// Identifies a schedule's zone and times; equal keys mean the same doses.
+  static String scheduleKey(DoseSchedule s) => '${s.zone}|${s.times.join(',')}';
 
   DoseSchedule get active =>
       (replacementActive && replacement != null) ? replacement! : original;
@@ -148,21 +162,31 @@ class MedicationPlan {
     startDate: startDate ?? this.startDate,
     endDate: endDate == null ? this.endDate : endDate(),
     confirmedAt: null,
+    activeSince: activeSince,
+    confirmedScheduleKey: confirmedScheduleKey,
     revision: revision + 1,
   );
 
-  MedicationPlan confirmed(DateTime nowUtc) => MedicationPlan(
-    id: id,
-    label: label,
-    instructions: instructions,
-    original: original,
-    replacement: replacement,
-    replacementActive: replacementActive,
-    startDate: startDate,
-    endDate: endDate,
-    confirmedAt: nowUtc.toUtc(),
-    revision: revision,
-  );
+  /// The traveler confirmed the read-back.  If the active schedule differs
+  /// from the one confirmed last time, it takes effect from now.
+  MedicationPlan confirmed(DateTime nowUtc) {
+    final key = scheduleKey(active);
+    final unchanged = key == confirmedScheduleKey && activeSince != null;
+    return MedicationPlan(
+      id: id,
+      label: label,
+      instructions: instructions,
+      original: original,
+      replacement: replacement,
+      replacementActive: replacementActive,
+      startDate: startDate,
+      endDate: endDate,
+      confirmedAt: nowUtc.toUtc(),
+      activeSince: unchanged ? activeSince : nowUtc.toUtc(),
+      confirmedScheduleKey: key,
+      revision: revision,
+    );
+  }
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -174,6 +198,8 @@ class MedicationPlan {
     'startDate': startDate.toString(),
     'endDate': endDate?.toString(),
     'confirmedAt': confirmedAt?.toIso8601String(),
+    'activeSince': activeSince?.toIso8601String(),
+    'confirmedScheduleKey': confirmedScheduleKey,
     'revision': revision,
   };
 
@@ -193,6 +219,10 @@ class MedicationPlan {
     confirmedAt: j['confirmedAt'] == null
         ? null
         : DateTime.parse(j['confirmedAt']! as String),
+    activeSince: j['activeSince'] == null
+        ? null
+        : DateTime.parse(j['activeSince']! as String),
+    confirmedScheduleKey: j['confirmedScheduleKey'] as String?,
     revision: (j['revision'] as int?) ?? 1,
   );
 }
@@ -234,6 +264,10 @@ List<DoseOccurrence> occurrences(
   ensureTimeZones();
   final schedule = plan.active;
   final loc = tz.getLocation(schedule.zone);
+  if (plan.activeSince != null && plan.activeSince!.isAfter(fromUtc)) {
+    fromUtc = plan.activeSince!;
+  }
+  if (!fromUtc.isBefore(toUtc)) return const [];
   final first = tz.TZDateTime.from(fromUtc.toUtc(), loc);
   final last = tz.TZDateTime.from(toUtc.toUtc(), loc);
   final out = <DoseOccurrence>[];
@@ -287,6 +321,49 @@ List<DoseOccurrence> occurrences(
   }
   out.sort((a, b) => a.instant.compareTo(b.instant));
   return out;
+}
+
+/// Rebuilds a dose from its id (`plan@zone@YYYY-MM-DD@HH:mm`), so doses
+/// logged under an earlier schedule can still be listed after a switch.
+/// Returns null for an id it cannot read.
+DoseOccurrence? occurrenceFromId(String id) {
+  final parts = id.split('@');
+  if (parts.length != 4) return null;
+  try {
+    ensureTimeZones();
+    final date = CalendarDate.parse(parts[2]);
+    final time = LocalTime.parse(parts[3]);
+    final at = tz.TZDateTime(
+      tz.getLocation(parts[1]),
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
+    return DoseOccurrence(
+      id: id,
+      planId: parts[0],
+      zone: parts[1],
+      localDate: date,
+      localTime: time,
+      instant: DateTime.fromMillisecondsSinceEpoch(
+        at.millisecondsSinceEpoch,
+        isUtc: true,
+      ),
+      movedByClockChange: at.hour != time.hour || at.minute != time.minute,
+    );
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Today's date in [zone] at [nowUtc]: a plan starts on its own zone's date,
+/// not the phone's (the two can differ by a day).
+CalendarDate todayIn(String zone, DateTime nowUtc) {
+  ensureTimeZones();
+  final t = tz.TZDateTime.from(nowUtc.toUtc(), tz.getLocation(zone));
+  return CalendarDate(t.year, t.month, t.day);
 }
 
 /// How a dose's moment reads in another zone, for the destination preview
@@ -410,15 +487,22 @@ List<ReminderRequest> reminderRequests(
   DateTime toUtc, {
   bool showNames = false,
 }) {
-  final seen = <int>{};
-  final out = <ReminderRequest>[];
+  final occs = <String, DoseOccurrence>{};
   for (final p in plans) {
     for (final o in occurrences(p, fromUtc, toUtc)) {
-      final id = stableNotificationId(o.id);
-      if (seen.add(id)) {
-        out.add(ReminderRequest(id, o.id, o.instant, showNames));
-      }
+      occs.putIfAbsent(o.id, () => o);
     }
+  }
+  final ordered = occs.values.toList()..sort((a, b) => a.id.compareTo(b.id));
+  final used = <int>{};
+  final out = <ReminderRequest>[];
+  for (final o in ordered) {
+    // A collision moves to the next free id; no dose is ever dropped.
+    var id = stableNotificationId(o.id);
+    while (!used.add(id)) {
+      id = (id + 1) & 0x7fffffff;
+    }
+    out.add(ReminderRequest(id, o.id, o.instant, showNames));
   }
   out.sort((a, b) => a.at.compareTo(b.at));
   return out;

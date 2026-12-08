@@ -586,4 +586,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '¿Eliminar $label y su historial?';
   }
+
+  @override
+  String get notifGenericTitle => 'Recordatorio de rutina';
+
+  @override
+  String get notifGenericBody => 'Es la hora de tu rutina.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'Hora de $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Las notificaciones de TravelBuddy están desactivadas, así que los recordatorios solo aparecen dentro de la app. Puedes permitirlas en los ajustes del teléfono.';
+
+  @override
+  String get medDeliveryLate =>
+      'Este teléfono puede enviar los recordatorios con unos minutos de retraso. Permite alarmas y recordatorios para TravelBuddy en los ajustes del teléfono para recibirlos a tiempo.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Los recordatorios pedirán permiso para enviar notificaciones cuando confirmes un plan.';
+
+  @override
+  String get medRecovered =>
+      'Algunos recordatorios guardados no se pudieron leer y se apartaron en este teléfono. Revisa tu lista y añade los que falten.';
+
+  @override
+  String get medNextDoses => 'Próximas dosis después de confirmar';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Última vez marcada como tomada: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Marcaste una dosis como tomada: $when. Revisa el plan de tu médico o farmacéutico antes de tomar la primera dosis de este horario.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Los recordatorios del teléfono están programados hasta el $date. Abrir TravelBuddy antes programa los siguientes.';
+  }
 }

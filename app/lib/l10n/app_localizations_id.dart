@@ -583,4 +583,49 @@ class AppLocalizationsId extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'Hapus $label beserta riwayatnya?';
   }
+
+  @override
+  String get notifGenericTitle => 'Pengingat rutinitas';
+
+  @override
+  String get notifGenericBody => 'Sudah waktunya rutinitas Anda.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'Waktunya $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Notifikasi TravelBuddy mati, jadi pengingat hanya muncul di dalam aplikasi ini. Anda dapat mengizinkannya di pengaturan ponsel.';
+
+  @override
+  String get medDeliveryLate =>
+      'Ponsel ini mungkin mengirim pengingat beberapa menit terlambat. Izinkan alarm dan pengingat untuk TravelBuddy di pengaturan ponsel agar tepat waktu.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Pengingat akan meminta izin mengirim notifikasi saat Anda mengonfirmasi rencana.';
+
+  @override
+  String get medRecovered =>
+      'Beberapa pengingat obat yang tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar Anda dan tambahkan yang hilang.';
+
+  @override
+  String get medNextDoses => 'Dosis berikutnya setelah dikonfirmasi';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Terakhir ditandai sudah diminum: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Anda menandai satu dosis sudah diminum pada $when. Periksa rencana dokter atau apoteker Anda sebelum minum dosis pertama jadwal ini.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Pengingat di ponsel diatur sampai $date. Membuka TravelBuddy sebelum itu akan mengatur pengingat berikutnya.';
+  }
 }

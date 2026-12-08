@@ -5,38 +5,76 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../notifications/reminder_platform.dart';
 import 'medication.dart';
+
+/// Notification wording in the traveler's language, set by the app root.
+class ReminderTexts {
+  const ReminderTexts({
+    required this.genericTitle,
+    required this.genericBody,
+    required this.namedTitle,
+    required this.channelName,
+  });
+  final String genericTitle;
+  final String genericBody;
+  final String Function(String label) namedTitle;
+  final String channelName;
+}
 
 /// The traveler's medicine plans and dose log, stored on the phone apart from
 /// trips, analytics and anything a partner could see (MED-04, PRV-02).
-/// Works offline and without a pass (MED-05).  WP-23 moves it to encrypted
-/// storage.
+/// Works offline and without a pass (MED-05).  Every change re-schedules the
+/// phone's reminders for the next [scheduleHorizon].  WP-23 moves the store
+/// to encrypted storage.
 class MedicationBook extends ChangeNotifier {
-  MedicationBook._(this._prefs) {
+  MedicationBook._(this._prefs, this._platform) {
     _restore();
   }
 
-  static Future<MedicationBook> load() async {
+  static Future<MedicationBook> load({ReminderPlatform? platform}) async {
     ensureTimeZones();
-    return MedicationBook._(await SharedPreferences.getInstance());
+    return MedicationBook._(
+      await SharedPreferences.getInstance(),
+      platform ?? LocalNotificationsPlatform(),
+    );
   }
 
   static const storeKey = 'medication.v1';
   static const corruptKey = 'medication.v1.corrupt';
+  static const exactAskedKey = 'medication.exactAsked';
+
+  /// How far ahead phone reminders are set; the app re-sets them whenever it
+  /// starts or comes back to the foreground.  iOS also caps the count.
+  static const scheduleHorizon = Duration(days: 14);
 
   final SharedPreferences _prefs;
+  final ReminderPlatform _platform;
   final Random _random = Random.secure();
   final List<MedicationPlan> _plans = [];
   DoseLog _log = DoseLog();
   bool _showNames = false;
   bool _recovered = false;
+  ReminderTexts? _texts;
+  ReminderDelivery _delivery = ReminderDelivery.notAsked;
+  DateTime Function() _clock = DateTime.now;
+  Future<void> _syncChain = Future<void>.value();
+  DateTime? _scheduledUntil;
 
   List<MedicationPlan> get plans => List.unmodifiable(_plans);
   DoseLog get log => _log;
 
   /// False by default: the lock screen says only that a routine is due.
   bool get showNamesInNotifications => _showNames;
+
+  /// True when stored data, or part of it, could not be read.
   bool get recoveredFromCorruption => _recovered;
+
+  /// What the phone allows for reminders, as last checked (MED-05).
+  ReminderDelivery get delivery => _delivery;
+
+  /// The last phone reminder currently set; null when none is set.
+  DateTime? get scheduledUntil => _scheduledUntil;
 
   MedicationPlan? plan(String id) =>
       _plans.where((p) => p.id == id).firstOrNull;
@@ -48,23 +86,45 @@ class MedicationBook extends ChangeNotifier {
   void _restore() {
     final raw = _prefs.getString(storeKey);
     if (raw == null) return;
+    Map<String, Object?> j;
     try {
-      final j = jsonDecode(raw) as Map<String, Object?>;
-      _plans.addAll([
-        for (final p in (j['plans'] as List? ?? const []))
-          MedicationPlan.fromJson((p as Map).cast()),
-      ]);
-      _log = DoseLog([
-        for (final r in (j['log'] as List? ?? const []))
-          DoseRecord.fromJson((r as Map).cast()),
-      ]);
-      _showNames = (j['showNames'] as bool?) ?? false;
+      j = jsonDecode(raw) as Map<String, Object?>;
     } catch (_) {
-      _plans.clear();
-      _log = DoseLog();
       _recovered = true;
       _prefs.setString(corruptKey, raw);
+      return;
     }
+    // Entries are read one by one: an unreadable plan or record is set aside
+    // and reported, never allowed to take the others with it.  A container of
+    // the wrong type counts as unreadable; start-up never fails (MED-05).
+    List<Object?> listOf(String key) {
+      final v = j[key];
+      if (v == null) return const [];
+      if (v is List) return v;
+      _recovered = true;
+      return const [];
+    }
+
+    for (final p in listOf('plans')) {
+      try {
+        _plans.add(MedicationPlan.fromJson((p as Map).cast()));
+      } catch (_) {
+        _recovered = true;
+      }
+    }
+    final records = <DoseRecord>[];
+    for (final r in listOf('log')) {
+      try {
+        records.add(DoseRecord.fromJson((r as Map).cast()));
+      } catch (_) {
+        _recovered = true;
+      }
+    }
+    _log = DoseLog(records);
+    final names = j['showNames'];
+    _showNames = names is bool && names;
+    if (names != null && names is! bool) _recovered = true;
+    if (_recovered) _prefs.setString(corruptKey, raw);
   }
 
   Future<void> _save() async {
@@ -77,6 +137,128 @@ class MedicationBook extends ChangeNotifier {
         'showNames': _showNames,
       }),
     );
+    notifyListeners();
+    await syncReminders();
+  }
+
+  /// Called by the app root with wording in the current language; schedules
+  /// the reminders again in that language.
+  Future<void> setTexts(
+    ReminderTexts texts, {
+    DateTime Function()? clock,
+  }) async {
+    _texts = texts;
+    if (clock != null) _clock = clock;
+    await syncReminders();
+  }
+
+  /// Re-schedules the phone's reminders from the confirmed plans (MED-03).
+  /// Safe to call any number of times: the set is replaced, not added to.
+  /// Calls run one after another, each from the state at the moment it runs,
+  /// so an older sync can never overwrite a newer one.
+  Future<void> syncReminders() {
+    _syncChain = _syncChain.then((_) => _syncNow(), onError: (_) => _syncNow());
+    return _syncChain;
+  }
+
+  Future<void> _syncNow() async {
+    final texts = _texts;
+    if (texts == null) return;
+    final now = _clock().toUtc();
+    String titleFor(String occurrenceId) => _showNames
+        ? texts.namedTitle(plan(occurrenceId.split('@').first)?.label ?? '')
+        : texts.genericTitle;
+
+    final reminders = <ScheduledReminder>[];
+    final used = <int>{};
+    for (final r in reminderRequests(
+      _plans,
+      now,
+      now.add(scheduleHorizon),
+      showNames: _showNames,
+    )) {
+      // A dose already marked taken or dismissed is not announced again.
+      final recorded = _log.records.where(
+        (x) => x.occurrenceId == r.occurrenceId,
+      );
+      if (recorded.any(
+        (x) => x.action == DoseAction.taken || x.action == DoseAction.dismissed,
+      )) {
+        continue;
+      }
+      used.add(r.notificationId);
+      reminders.add(
+        ScheduledReminder(
+          id: r.notificationId,
+          atUtc: r.at,
+          title: titleFor(r.occurrenceId),
+          body: texts.genericBody,
+        ),
+      );
+    }
+    // A snoozed dose that is still open is announced again when the snooze
+    // ends.
+    final latestSnooze = <String, DoseRecord>{};
+    for (final r in _log.records) {
+      if (r.action == DoseAction.snoozed && r.snoozeUntil != null) {
+        latestSnooze[r.occurrenceId] = r;
+      }
+    }
+    for (final e in latestSnooze.entries) {
+      final recorded = _log.records.where((x) => x.occurrenceId == e.key);
+      final closed = recorded.any(
+        (x) =>
+            x.action == DoseAction.taken ||
+            (x.action == DoseAction.dismissed && x.at.isAfter(e.value.at)),
+      );
+      final at = e.value.snoozeUntil!.toUtc();
+      if (closed || !at.isAfter(now)) continue;
+      var id = stableNotificationId('${e.key}#snooze');
+      while (!used.add(id)) {
+        id = (id + 1) & 0x7fffffff;
+      }
+      reminders.add(
+        ScheduledReminder(
+          id: id,
+          atUtc: at,
+          title: titleFor(e.key),
+          body: texts.genericBody,
+        ),
+      );
+    }
+    try {
+      final scheduled = await _platform.replaceMedicineReminders(
+        reminders,
+        channelName: texts.channelName,
+      );
+      _scheduledUntil = scheduled.isEmpty
+          ? null
+          : scheduled
+                .map((r) => r.atUtc)
+                .reduce((a, b) => a.isAfter(b) ? a : b);
+      _setDelivery(await _platform.delivery());
+      notifyListeners();
+    } catch (_) {
+      // The plugin failing must never break the in-app list (MED-05).
+      _scheduledUntil = null;
+      _setDelivery(ReminderDelivery.off);
+    }
+  }
+
+  /// Asks for notification permission, when the traveler confirms a plan.
+  Future<void> askForDelivery() async {
+    try {
+      final askExact = !(_prefs.getBool(exactAskedKey) ?? false);
+      _setDelivery(await _platform.delivery(ask: true, askExact: askExact));
+      if (askExact) await _prefs.setBool(exactAskedKey, true);
+    } catch (_) {
+      _setDelivery(ReminderDelivery.off);
+    }
+  }
+
+  void _setDelivery(ReminderDelivery d) {
+    if (d == _delivery) return;
+    _delivery = d;
     notifyListeners();
   }
 
@@ -95,6 +277,7 @@ class MedicationBook extends ChangeNotifier {
   Future<void> confirm(String id, DateTime nowUtc) async {
     final p = plan(id);
     if (p == null) throw ArgumentError.value(id, 'id', 'unknown plan');
+    await askForDelivery();
     await savePlan(p.confirmed(nowUtc));
   }
 
@@ -119,15 +302,41 @@ class MedicationBook extends ChangeNotifier {
     await _save();
   }
 
-  /// Confirmed doses due in the next [window], earliest first.
+  /// Confirmed doses from the last 24 hours and the next [window], earliest
+  /// first.  Past doses stay listed so a missed or snoozed dose is never
+  /// hidden (MED-03).
   List<DoseOccurrence> upcoming(
     DateTime nowUtc, {
     Duration window = const Duration(hours: 24),
   }) {
-    final from = nowUtc.subtract(DoseLog.grace);
+    final from = nowUtc.subtract(const Duration(hours: 24));
     final to = nowUtc.add(window);
-    return [for (final p in _plans) ...occurrences(p, from, to)]
-      ..sort((a, b) => a.instant.compareTo(b.instant));
+    final list = [for (final p in _plans) ...occurrences(p, from, to)];
+    // Doses logged under an earlier schedule stay visible after a switch.
+    final known = {for (final o in list) o.id};
+    final planIds = {for (final p in _plans) p.id};
+    for (final r in _log.records) {
+      if (known.contains(r.occurrenceId)) continue;
+      final o = occurrenceFromId(r.occurrenceId);
+      if (o == null || !planIds.contains(o.planId)) continue;
+      if (o.instant.isBefore(from) || !o.instant.isBefore(to)) continue;
+      known.add(o.id);
+      list.add(o);
+    }
+    return list..sort((a, b) => a.instant.compareTo(b.instant));
+  }
+
+  /// The most recent Taken record of [planId], if any.
+  DoseRecord? lastTaken(String planId) {
+    DoseRecord? last;
+    for (final r in _log.records) {
+      if (r.action == DoseAction.taken &&
+          r.occurrenceId.startsWith('$planId@') &&
+          (last == null || r.at.isAfter(last.at))) {
+        last = r;
+      }
+    }
+    return last;
   }
 }
 

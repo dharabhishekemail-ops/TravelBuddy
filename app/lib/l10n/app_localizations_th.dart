@@ -581,4 +581,49 @@ class AppLocalizationsTh extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'ลบ $label และประวัติใช่ไหม';
   }
+
+  @override
+  String get notifGenericTitle => 'การเตือนกิจวัตร';
+
+  @override
+  String get notifGenericBody => 'ถึงเวลากิจวัตรของคุณแล้ว';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'ถึงเวลา $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'การแจ้งเตือนของ TravelBuddy ปิดอยู่ การเตือนจึงแสดงเฉพาะในแอปนี้ คุณอนุญาตได้ในการตั้งค่าโทรศัพท์';
+
+  @override
+  String get medDeliveryLate =>
+      'โทรศัพท์เครื่องนี้อาจส่งการเตือนช้าไปไม่กี่นาที โปรดอนุญาตการปลุกและการเตือนให้ TravelBuddy ในการตั้งค่าโทรศัพท์เพื่อให้ตรงเวลา';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'เมื่อคุณยืนยันแผน แอปจะขออนุญาตส่งการแจ้งเตือน';
+
+  @override
+  String get medRecovered =>
+      'อ่านการเตือนกินยาที่บันทึกไว้บางรายการไม่ได้ จึงแยกเก็บไว้ในโทรศัพท์เครื่องนี้ โปรดตรวจรายการและเพิ่มรายการที่ขาด';
+
+  @override
+  String get medNextDoses => 'มื้อยาถัดไปหลังยืนยัน';
+
+  @override
+  String medLastTaken(String when) {
+    return 'บันทึกว่ากินแล้วครั้งล่าสุด: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'คุณบันทึกว่ากินยาแล้วเมื่อ $when โปรดตรวจแผนของแพทย์หรือเภสัชกรก่อนกินยามื้อแรกของตารางนี้';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'ตั้งการเตือนในโทรศัพท์ไว้ถึง $date เปิด TravelBuddy ก่อนวันนั้นเพื่อตั้งการเตือนชุดถัดไป';
+  }
 }

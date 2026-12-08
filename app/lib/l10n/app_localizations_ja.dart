@@ -563,4 +563,48 @@ class AppLocalizationsJa extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '$labelとその記録を削除しますか?';
   }
+
+  @override
+  String get notifGenericTitle => '習慣のリマインダー';
+
+  @override
+  String get notifGenericBody => 'いつもの習慣の時間です。';
+
+  @override
+  String notifNamedTitle(String label) {
+    return '$labelの時間です';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'TravelBuddyの通知がオフのため、リマインダーはアプリ内にのみ表示されます。端末の設定で許可できます。';
+
+  @override
+  String get medDeliveryLate =>
+      'この端末ではリマインダーが数分遅れることがあります。時間どおりに届くよう、端末の設定でTravelBuddyのアラームとリマインダーを許可してください。';
+
+  @override
+  String get medDeliveryNotAsked => '予定を確定すると、通知の送信許可をお願いします。';
+
+  @override
+  String get medRecovered =>
+      '保存された服薬リマインダーの一部を読み込めなかったため、この端末内に別途保管しました。一覧を確認し、足りないものを追加してください。';
+
+  @override
+  String get medNextDoses => '確定後の次の服用';
+
+  @override
+  String medLastTaken(String when) {
+    return '最後に服用済みにした日時:$when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return '$whenに服用済みとして記録されています。この予定の最初の服用の前に、医師または薬剤師の計画を確認してください。';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return '端末のリマインダーは$dateまで設定されています。それまでにTravelBuddyを開くと、次の分が設定されます。';
+  }
 }

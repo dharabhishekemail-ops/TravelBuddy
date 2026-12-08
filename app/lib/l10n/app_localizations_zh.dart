@@ -561,6 +561,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '删除 $label 及其记录？';
   }
+
+  @override
+  String get notifGenericTitle => '日常提醒';
+
+  @override
+  String get notifGenericBody => '到你的日常事项时间了。';
+
+  @override
+  String notifNamedTitle(String label) {
+    return '该服用 $label 了';
+  }
+
+  @override
+  String get medDeliveryOff => 'TravelBuddy 的通知已关闭，提醒只会在本应用内显示。你可以在手机设置中允许通知。';
+
+  @override
+  String get medDeliveryLate =>
+      '这部手机的提醒可能会晚几分钟。如需准时提醒，请在手机设置中允许 TravelBuddy 使用闹钟和提醒。';
+
+  @override
+  String get medDeliveryNotAsked => '确认计划时，应用会请求发送通知的权限。';
+
+  @override
+  String get medRecovered => '部分已保存的服药提醒无法读取，已在本机另行保存。请检查列表并补充缺少的提醒。';
+
+  @override
+  String get medNextDoses => '确认后的下几次服药';
+
+  @override
+  String medLastTaken(String when) {
+    return '最后标记为已服用：$when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return '你在 $when 已标记服用过一次。服用此时间表的第一剂之前，请核对医生或药剂师的计划。';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return '手机提醒已设置到 $date。在此之前打开 TravelBuddy 即可设置后续提醒。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1117,5 +1159,48 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String medDeleteConfirm(String label) {
     return '刪除 $label 及其紀錄？';
+  }
+
+  @override
+  String get notifGenericTitle => '日常提醒';
+
+  @override
+  String get notifGenericBody => '到你的日常事項時間了。';
+
+  @override
+  String notifNamedTitle(String label) {
+    return '該服用 $label 了';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'TravelBuddy 的通知已關閉，提醒只會在本應用程式內顯示。你可以在手機設定中允許通知。';
+
+  @override
+  String get medDeliveryLate =>
+      '這支手機的提醒可能會晚幾分鐘。如需準時提醒，請在手機設定中允許 TravelBuddy 使用鬧鐘和提醒。';
+
+  @override
+  String get medDeliveryNotAsked => '確認計畫時，應用程式會請求傳送通知的權限。';
+
+  @override
+  String get medRecovered => '部分已儲存的服藥提醒無法讀取，已在本機另行保存。請檢查清單並補上缺少的提醒。';
+
+  @override
+  String get medNextDoses => '確認後的下幾次服藥';
+
+  @override
+  String medLastTaken(String when) {
+    return '最後標記為已服用：$when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return '你在 $when 已標記服用過一次。服用此時間表的第一劑之前，請核對醫師或藥師的計畫。';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return '手機提醒已設定到 $date。在此之前開啟 TravelBuddy 即可設定後續提醒。';
   }
 }

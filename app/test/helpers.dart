@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/l10n/ui_locales.g.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
+import 'package:travelbuddy/notifications/reminder_platform.dart';
 import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
@@ -30,11 +31,70 @@ Future<AppSettings> freshSettings([Map<String, Object> prefs = const {}]) {
   return AppSettings.load();
 }
 
+/// Settings over the preferences already in place.
+Future<AppSettings> currentSettings() => AppSettings.load();
+
 /// The trip book over the same in-memory preferences as [freshSettings].
 Future<TripBook> currentBook() => TripBook.load();
 
-/// The medication book over the same in-memory preferences.
-Future<MedicationBook> currentMedication() => MedicationBook.load();
+/// Stands in for the phone's notification system and records what the app
+/// asked it to schedule.
+class FakeReminderPlatform implements ReminderPlatform {
+  FakeReminderPlatform({this.allowed = ReminderDelivery.onTime});
+
+  /// What the phone allows once asked.
+  ReminderDelivery allowed;
+  bool asked = false;
+
+  /// The askExact flag of every permission request, in order.
+  final List<bool> exactRequests = [];
+  List<ScheduledReminder> scheduled = const [];
+  String? channelName;
+  int replaceCalls = 0;
+
+  /// Delays for successive replace calls, to test that syncs never overlap.
+  final List<Duration> replaceDelays = [];
+
+  @override
+  Future<ReminderDelivery> delivery({
+    bool ask = false,
+    bool askExact = false,
+  }) async {
+    if (ask) {
+      asked = true;
+      exactRequests.add(askExact);
+    }
+    return asked ? allowed : ReminderDelivery.notAsked;
+  }
+
+  @override
+  Future<List<ScheduledReminder>> replaceMedicineReminders(
+    List<ScheduledReminder> reminders, {
+    required String channelName,
+  }) async {
+    final call = replaceCalls++;
+    if (call < replaceDelays.length) {
+      await Future<void>.delayed(replaceDelays[call]);
+    }
+    this.channelName = channelName;
+    final now = DateTime.now().toUtc();
+    final ok = asked && allowed != ReminderDelivery.off;
+    scheduled = ok
+        ? ([
+                for (final r in reminders)
+                  if (r.atUtc.isAfter(now)) r,
+              ]..sort((a, b) => a.atUtc.compareTo(b.atUtc)))
+              .take(maxPendingReminders)
+              .toList()
+        : const [];
+    return scheduled;
+  }
+}
+
+/// The medication book over the same in-memory preferences, with a fake
+/// notification system.
+Future<MedicationBook> currentMedication([FakeReminderPlatform? platform]) =>
+    MedicationBook.load(platform: platform ?? FakeReminderPlatform());
 
 /// Wraps a single screen with the app's localizations.
 Widget localized(Widget child, {Locale locale = const Locale('en')}) {

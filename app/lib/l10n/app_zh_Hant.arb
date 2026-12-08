@@ -169,5 +169,16 @@
   "medShowNamesHint": "關閉時，鎖定畫面只會顯示「到你的日常事項時間了」。",
   "medClockChange": "因時鐘調整而移動",
   "medDelete": "刪除提醒",
-  "medDeleteConfirm": "刪除 {label} 及其紀錄？"
+  "medDeleteConfirm": "刪除 {label} 及其紀錄？",
+  "notifGenericTitle": "日常提醒",
+  "notifGenericBody": "到你的日常事項時間了。",
+  "notifNamedTitle": "該服用 {label} 了",
+  "medDeliveryOff": "TravelBuddy 的通知已關閉，提醒只會在本應用程式內顯示。你可以在手機設定中允許通知。",
+  "medDeliveryLate": "這支手機的提醒可能會晚幾分鐘。如需準時提醒，請在手機設定中允許 TravelBuddy 使用鬧鐘和提醒。",
+  "medDeliveryNotAsked": "確認計畫時，應用程式會請求傳送通知的權限。",
+  "medRecovered": "部分已儲存的服藥提醒無法讀取，已在本機另行保存。請檢查清單並補上缺少的提醒。",
+  "medNextDoses": "確認後的下幾次服藥",
+  "medLastTaken": "最後標記為已服用：{when}",
+  "medSwitchWarning": "你在 {when} 已標記服用過一次。服用此時間表的第一劑之前，請核對醫師或藥師的計畫。",
+  "medScheduledUntil": "手機提醒已設定到 {date}。在此之前開啟 TravelBuddy 即可設定後續提醒。"
 }

@@ -19,7 +19,8 @@ MedicationPlan plan({
     ),
     startDate: CalendarDate.parse(start),
   );
-  return confirmed ? p.confirmed(DateTime.utc(2027, 3, 30)) : p;
+  // Confirmed well before every window these tests read.
+  return confirmed ? p.confirmed(DateTime.utc(2026, 1, 1)) : p;
 }
 
 void main() {

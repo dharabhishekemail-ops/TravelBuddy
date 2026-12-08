@@ -169,5 +169,16 @@
   "medShowNamesHint": "Jika mati, layar kunci hanya menyebutkan bahwa sudah waktunya rutinitas Anda.",
   "medClockChange": "Bergeser karena perubahan jam",
   "medDelete": "Hapus pengingat",
-  "medDeleteConfirm": "Hapus {label} beserta riwayatnya?"
+  "medDeleteConfirm": "Hapus {label} beserta riwayatnya?",
+  "notifGenericTitle": "Pengingat rutinitas",
+  "notifGenericBody": "Sudah waktunya rutinitas Anda.",
+  "notifNamedTitle": "Waktunya {label}",
+  "medDeliveryOff": "Notifikasi TravelBuddy mati, jadi pengingat hanya muncul di dalam aplikasi ini. Anda dapat mengizinkannya di pengaturan ponsel.",
+  "medDeliveryLate": "Ponsel ini mungkin mengirim pengingat beberapa menit terlambat. Izinkan alarm dan pengingat untuk TravelBuddy di pengaturan ponsel agar tepat waktu.",
+  "medDeliveryNotAsked": "Pengingat akan meminta izin mengirim notifikasi saat Anda mengonfirmasi rencana.",
+  "medRecovered": "Beberapa pengingat obat yang tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar Anda dan tambahkan yang hilang.",
+  "medNextDoses": "Dosis berikutnya setelah dikonfirmasi",
+  "medLastTaken": "Terakhir ditandai sudah diminum: {when}",
+  "medSwitchWarning": "Anda menandai satu dosis sudah diminum pada {when}. Periksa rencana dokter atau apoteker Anda sebelum minum dosis pertama jadwal ini.",
+  "medScheduledUntil": "Pengingat di ponsel diatur sampai {date}. Membuka TravelBuddy sebelum itu akan mengatur pengingat berikutnya."
 }

@@ -585,4 +585,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '$label und den Verlauf löschen?';
   }
+
+  @override
+  String get notifGenericTitle => 'Routine-Erinnerung';
+
+  @override
+  String get notifGenericBody => 'Es ist Zeit für deine Routine.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'Zeit für $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Benachrichtigungen von TravelBuddy sind aus, daher erscheinen Erinnerungen nur in der App. Du kannst sie in den Einstellungen des Telefons erlauben.';
+
+  @override
+  String get medDeliveryLate =>
+      'Auf diesem Telefon können Erinnerungen ein paar Minuten zu spät kommen. Erlaube TravelBuddy in den Einstellungen Wecker und Erinnerungen, damit sie pünktlich kommen.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Beim Bestätigen eines Plans wird um die Erlaubnis für Benachrichtigungen gebeten.';
+
+  @override
+  String get medRecovered =>
+      'Einige gespeicherte Erinnerungen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüfe deine Liste und ergänze fehlende.';
+
+  @override
+  String get medNextDoses => 'Nächste Einnahmen nach der Bestätigung';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Zuletzt als genommen markiert: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Du hast eine Einnahme am $when als genommen markiert. Prüfe den Plan von Arzt oder Apotheke, bevor du die erste Dosis dieses Plans nimmst.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Erinnerungen auf dem Telefon sind bis $date eingestellt. Öffnest du TravelBuddy vorher, werden die nächsten eingestellt.';
+  }
 }

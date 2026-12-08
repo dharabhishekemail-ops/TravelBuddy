@@ -169,5 +169,16 @@
   "medShowNamesHint": "关闭时，锁屏只会显示“到你的日常事项时间了”。",
   "medClockChange": "因时钟调整而移动",
   "medDelete": "删除提醒",
-  "medDeleteConfirm": "删除 {label} 及其记录？"
+  "medDeleteConfirm": "删除 {label} 及其记录？",
+  "notifGenericTitle": "日常提醒",
+  "notifGenericBody": "到你的日常事项时间了。",
+  "notifNamedTitle": "该服用 {label} 了",
+  "medDeliveryOff": "TravelBuddy 的通知已关闭，提醒只会在本应用内显示。你可以在手机设置中允许通知。",
+  "medDeliveryLate": "这部手机的提醒可能会晚几分钟。如需准时提醒，请在手机设置中允许 TravelBuddy 使用闹钟和提醒。",
+  "medDeliveryNotAsked": "确认计划时，应用会请求发送通知的权限。",
+  "medRecovered": "部分已保存的服药提醒无法读取，已在本机另行保存。请检查列表并补充缺少的提醒。",
+  "medNextDoses": "确认后的下几次服药",
+  "medLastTaken": "最后标记为已服用：{when}",
+  "medSwitchWarning": "你在 {when} 已标记服用过一次。服用此时间表的第一剂之前，请核对医生或药剂师的计划。",
+  "medScheduledUntil": "手机提醒已设置到 {date}。在此之前打开 TravelBuddy 即可设置后续提醒。"
 }

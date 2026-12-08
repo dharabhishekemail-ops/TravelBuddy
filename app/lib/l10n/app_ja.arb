@@ -169,5 +169,16 @@
   "medShowNamesHint": "オフの場合、ロック画面には「いつもの習慣の時間です」とだけ表示されます。",
   "medClockChange": "時刻の切り替えで移動",
   "medDelete": "リマインダーを削除",
-  "medDeleteConfirm": "{label}とその記録を削除しますか?"
+  "medDeleteConfirm": "{label}とその記録を削除しますか?",
+  "notifGenericTitle": "習慣のリマインダー",
+  "notifGenericBody": "いつもの習慣の時間です。",
+  "notifNamedTitle": "{label}の時間です",
+  "medDeliveryOff": "TravelBuddyの通知がオフのため、リマインダーはアプリ内にのみ表示されます。端末の設定で許可できます。",
+  "medDeliveryLate": "この端末ではリマインダーが数分遅れることがあります。時間どおりに届くよう、端末の設定でTravelBuddyのアラームとリマインダーを許可してください。",
+  "medDeliveryNotAsked": "予定を確定すると、通知の送信許可をお願いします。",
+  "medRecovered": "保存された服薬リマインダーの一部を読み込めなかったため、この端末内に別途保管しました。一覧を確認し、足りないものを追加してください。",
+  "medNextDoses": "確定後の次の服用",
+  "medLastTaken": "最後に服用済みにした日時:{when}",
+  "medSwitchWarning": "{when}に服用済みとして記録されています。この予定の最初の服用の前に、医師または薬剤師の計画を確認してください。",
+  "medScheduledUntil": "端末のリマインダーは{date}まで設定されています。それまでにTravelBuddyを開くと、次の分が設定されます。"
 }

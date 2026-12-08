@@ -580,4 +580,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'هل تريد حذف $label وسجلّه؟';
   }
+
+  @override
+  String get notifGenericTitle => 'تذكير بالروتين';
+
+  @override
+  String get notifGenericBody => 'حان موعد روتينك.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'حان موعد $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'إشعارات TravelBuddy متوقفة، لذا تظهر التذكيرات داخل التطبيق فقط. يمكنك السماح بها من إعدادات الهاتف.';
+
+  @override
+  String get medDeliveryLate =>
+      'قد يصل التذكير على هذا الهاتف متأخرًا بضع دقائق. اسمح لـ TravelBuddy بالمنبهات والتذكيرات من إعدادات الهاتف لتصلك في موعدها.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'سيطلب التطبيق إذن إرسال الإشعارات عندما تؤكّد جدولًا.';
+
+  @override
+  String get medRecovered =>
+      'تعذّرت قراءة بعض تذكيرات الدواء المحفوظة فنُقلت جانبًا على هذا الهاتف. راجع قائمتك وأضف ما ينقص.';
+
+  @override
+  String get medNextDoses => 'الجرعات التالية بعد التأكيد';
+
+  @override
+  String medLastTaken(String when) {
+    return 'آخر تسجيل كجرعة متناولة: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'لقد سجّلت جرعة على أنها متناولة $when. راجع خطة طبيبك أو الصيدلي قبل تناول أول جرعة في هذا الجدول.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'تذكيرات الهاتف مضبوطة حتى $date. افتح TravelBuddy قبل ذلك لضبط التذكيرات التالية.';
+  }
 }

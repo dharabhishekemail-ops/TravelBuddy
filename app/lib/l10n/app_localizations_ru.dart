@@ -583,4 +583,49 @@ class AppLocalizationsRu extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'Удалить «$label» и историю?';
   }
+
+  @override
+  String get notifGenericTitle => 'Напоминание о привычной процедуре';
+
+  @override
+  String get notifGenericBody => 'Пора выполнить привычную процедуру.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'Пора: $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Уведомления TravelBuddy выключены, поэтому напоминания видны только в приложении. Их можно разрешить в настройках телефона.';
+
+  @override
+  String get medDeliveryLate =>
+      'На этом телефоне напоминания могут приходить на несколько минут позже. Разрешите TravelBuddy будильники и напоминания в настройках телефона, чтобы они приходили вовремя.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'При подтверждении плана приложение попросит разрешение на уведомления.';
+
+  @override
+  String get medRecovered =>
+      'Часть сохранённых напоминаний не удалось прочитать, они отложены на этом телефоне. Проверьте список и добавьте недостающие.';
+
+  @override
+  String get medNextDoses => 'Следующие приёмы после подтверждения';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Последний раз отмечено как принятое: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Вы отметили приём $when. Прежде чем принять первую дозу по этому графику, сверьтесь с планом врача или фармацевта.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Напоминания на телефоне настроены до $date. Откройте TravelBuddy раньше, и будут настроены следующие.';
+  }
 }

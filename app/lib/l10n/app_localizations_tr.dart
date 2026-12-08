@@ -583,4 +583,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '$label ve geçmişi silinsin mi?';
   }
+
+  @override
+  String get notifGenericTitle => 'Rutin hatırlatıcısı';
+
+  @override
+  String get notifGenericBody => 'Rutininizin zamanı geldi.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return '$label zamanı';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'TravelBuddy bildirimleri kapalı, bu yüzden hatırlatıcılar yalnızca bu uygulamanın içinde görünür. Telefon ayarlarından izin verebilirsiniz.';
+
+  @override
+  String get medDeliveryLate =>
+      'Bu telefon hatırlatıcıları birkaç dakika geç iletebilir. Zamanında almak için telefon ayarlarından TravelBuddy\'ye alarm ve hatırlatıcı izni verin.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Bir planı onayladığınızda hatırlatıcılar bildirim gönderme izni isteyecek.';
+
+  @override
+  String get medRecovered =>
+      'Kayıtlı ilaç hatırlatıcılarının bazıları okunamadı ve bu telefonda ayrıca saklandı. Listenizi kontrol edip eksik olanları ekleyin.';
+
+  @override
+  String get medNextDoses => 'Onaydan sonraki dozlar';
+
+  @override
+  String medLastTaken(String when) {
+    return 'En son alındı olarak işaretlendi: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return '$when tarihinde bir dozu alındı olarak işaretlediniz. Bu programın ilk dozunu almadan önce doktorunuzun veya eczacınızın planını kontrol edin.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Telefon hatırlatıcıları $date tarihine kadar ayarlı. Bundan önce TravelBuddy\'yi açmak sonrakileri ayarlar.';
+  }
 }

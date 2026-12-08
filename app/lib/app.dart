@@ -59,13 +59,16 @@ class TravelBuddyApp extends StatelessWidget {
                 final mq = MediaQuery.of(context);
                 final scale = (mq.textScaler.scale(1.0) * settings.textScale)
                     .clamp(1.0, 3.0);
-                return MediaQuery(
-                  data: mq.copyWith(
-                    textScaler: TextScaler.linear(scale),
-                    disableAnimations:
-                        mq.disableAnimations || settings.reduceMotion,
+                return _ReminderTextsSync(
+                  medication: medication,
+                  child: MediaQuery(
+                    data: mq.copyWith(
+                      textScaler: TextScaler.linear(scale),
+                      disableAnimations:
+                          mq.disableAnimations || settings.reduceMotion,
+                    ),
+                    child: child!,
                   ),
-                  child: child!,
                 );
               },
               home: home ?? const StartGate(),
@@ -90,4 +93,61 @@ class StartGate extends StatelessWidget {
       initialTab: book.trips.isEmpty ? HomeTab.companion : HomeTab.trip,
     );
   }
+}
+
+/// Gives the medication book its notification wording in the current
+/// language and re-schedules phone reminders when the language changes or
+/// the app returns to the foreground, so the scheduled window keeps moving
+/// forward (MED-03, MED-04).
+class _ReminderTextsSync extends StatefulWidget {
+  const _ReminderTextsSync({required this.medication, required this.child});
+  final MedicationBook medication;
+  final Widget child;
+
+  @override
+  State<_ReminderTextsSync> createState() => _ReminderTextsSyncState();
+}
+
+class _ReminderTextsSyncState extends State<_ReminderTextsSync>
+    with WidgetsBindingObserver {
+  Locale? _locale;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      widget.medication.syncReminders();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context);
+    if (locale == _locale) return;
+    _locale = locale;
+    final l = AppLocalizations.of(context);
+    widget.medication.setTexts(
+      ReminderTexts(
+        genericTitle: l.notifGenericTitle,
+        genericBody: l.notifGenericBody,
+        namedTitle: l.notifNamedTitle,
+        channelName: l.medTitle,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

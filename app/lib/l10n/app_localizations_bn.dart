@@ -581,4 +581,49 @@ class AppLocalizationsBn extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '$label এবং এর ইতিহাস মুছবেন?';
   }
+
+  @override
+  String get notifGenericTitle => 'রুটিনের রিমাইন্ডার';
+
+  @override
+  String get notifGenericBody => 'আপনার রুটিনের সময় হয়েছে।';
+
+  @override
+  String notifNamedTitle(String label) {
+    return '$label-এর সময় হয়েছে';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'TravelBuddy-র নোটিফিকেশন বন্ধ, তাই রিমাইন্ডার শুধু এই অ্যাপের ভেতরেই দেখাবে। ফোনের সেটিংসে আপনি অনুমতি দিতে পারেন।';
+
+  @override
+  String get medDeliveryLate =>
+      'এই ফোনে রিমাইন্ডার কয়েক মিনিট দেরিতে আসতে পারে। ঠিক সময়ে পেতে ফোনের সেটিংসে TravelBuddy-কে অ্যালার্ম ও রিমাইন্ডারের অনুমতি দিন।';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'সময়সূচি নিশ্চিত করলে রিমাইন্ডার নোটিফিকেশন পাঠানোর অনুমতি চাইবে।';
+
+  @override
+  String get medRecovered =>
+      'কিছু সংরক্ষিত ওষুধের রিমাইন্ডার পড়া যায়নি, তাই এই ফোনেই আলাদা করে রাখা হয়েছে। আপনার তালিকা দেখে যা নেই তা যোগ করুন।';
+
+  @override
+  String get medNextDoses => 'নিশ্চিত করার পরের ডোজগুলো';
+
+  @override
+  String medLastTaken(String when) {
+    return 'শেষবার খাওয়া হিসেবে চিহ্নিত: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'আপনি $when-এ একটি ডোজ খাওয়া হিসেবে চিহ্নিত করেছেন। এই সময়সূচির প্রথম ডোজ খাওয়ার আগে আপনার ডাক্তার বা ফার্মাসিস্টের পরিকল্পনা দেখে নিন।';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'ফোনের রিমাইন্ডার $date পর্যন্ত সেট করা আছে। তার আগে TravelBuddy খুললে পরেরগুলো সেট হয়ে যাবে।';
+  }
 }

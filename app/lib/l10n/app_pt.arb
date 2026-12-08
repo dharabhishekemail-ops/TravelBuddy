@@ -169,5 +169,16 @@
   "medShowNamesHint": "Desativado, a tela de bloqueio só diz que é hora da sua rotina.",
   "medClockChange": "Movido por mudança de horário",
   "medDelete": "Excluir lembrete",
-  "medDeleteConfirm": "Excluir {label} e o histórico?"
+  "medDeleteConfirm": "Excluir {label} e o histórico?",
+  "notifGenericTitle": "Lembrete de rotina",
+  "notifGenericBody": "É hora da sua rotina.",
+  "notifNamedTitle": "Hora de {label}",
+  "medDeliveryOff": "As notificações do TravelBuddy estão desativadas, então os lembretes aparecem só dentro do app. Você pode permitir nas configurações do celular.",
+  "medDeliveryLate": "Este celular pode entregar os lembretes com alguns minutos de atraso. Permita alarmes e lembretes para o TravelBuddy nas configurações do celular para recebê-los na hora.",
+  "medDeliveryNotAsked": "Os lembretes vão pedir permissão para enviar notificações quando você confirmar um plano.",
+  "medRecovered": "Alguns lembretes salvos não puderam ser lidos e foram guardados à parte neste celular. Confira sua lista e adicione os que faltarem.",
+  "medNextDoses": "Próximas doses depois de confirmar",
+  "medLastTaken": "Última vez marcada como tomada: {when}",
+  "medSwitchWarning": "Você marcou uma dose como tomada em {when}. Confira o plano do seu médico ou farmacêutico antes de tomar a primeira dose deste horário.",
+  "medScheduledUntil": "Os lembretes do celular estão programados até {date}. Abrir o TravelBuddy antes disso programa os próximos."
 }

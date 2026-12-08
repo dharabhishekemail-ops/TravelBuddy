@@ -169,5 +169,16 @@
   "medShowNamesHint": "Désactivé, l’écran verrouillé indique seulement que c’est l’heure de votre routine.",
   "medClockChange": "Déplacé par un changement d’heure",
   "medDelete": "Supprimer le rappel",
-  "medDeleteConfirm": "Supprimer {label} et son historique ?"
+  "medDeleteConfirm": "Supprimer {label} et son historique ?",
+  "notifGenericTitle": "Rappel de routine",
+  "notifGenericBody": "C’est l’heure de votre routine.",
+  "notifNamedTitle": "C’est l’heure de {label}",
+  "medDeliveryOff": "Les notifications de TravelBuddy sont désactivées : les rappels n’apparaissent que dans l’app. Vous pouvez les autoriser dans les réglages du téléphone.",
+  "medDeliveryLate": "Ce téléphone peut envoyer les rappels avec quelques minutes de retard. Autorisez les alarmes et rappels pour TravelBuddy dans les réglages du téléphone pour des rappels à l’heure.",
+  "medDeliveryNotAsked": "Les rappels demanderont l’autorisation d’envoyer des notifications quand vous confirmerez un plan.",
+  "medRecovered": "Certains rappels enregistrés n’ont pas pu être lus et ont été mis de côté sur ce téléphone. Vérifiez votre liste et ajoutez ceux qui manquent.",
+  "medNextDoses": "Prochaines prises après confirmation",
+  "medLastTaken": "Dernière prise marquée : {when}",
+  "medSwitchWarning": "Vous avez marqué une prise le {when}. Vérifiez le plan de votre médecin ou pharmacien avant la première prise de cet horaire.",
+  "medScheduledUntil": "Les rappels du téléphone sont programmés jusqu’au {date}. Ouvrir TravelBuddy avant cette date programme les suivants."
 }

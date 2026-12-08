@@ -581,4 +581,49 @@ class AppLocalizationsHi extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '$label और उसका इतिहास हटाएँ?';
   }
+
+  @override
+  String get notifGenericTitle => 'दिनचर्या रिमाइंडर';
+
+  @override
+  String get notifGenericBody => 'आपकी दिनचर्या का समय हो गया है।';
+
+  @override
+  String notifNamedTitle(String label) {
+    return '$label का समय';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'TravelBuddy के नोटिफ़िकेशन बंद हैं, इसलिए रिमाइंडर सिर्फ़ इस ऐप के अंदर दिखेंगे। आप फ़ोन की सेटिंग्स में अनुमति दे सकते हैं।';
+
+  @override
+  String get medDeliveryLate =>
+      'इस फ़ोन पर रिमाइंडर कुछ मिनट देर से आ सकते हैं। समय पर पाने के लिए फ़ोन की सेटिंग्स में TravelBuddy को अलार्म और रिमाइंडर की अनुमति दें।';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'समय-क्रम की पुष्टि करने पर रिमाइंडर नोटिफ़िकेशन भेजने की अनुमति माँगेंगे।';
+
+  @override
+  String get medRecovered =>
+      'कुछ सहेजे गए दवा रिमाइंडर पढ़े नहीं जा सके, इसलिए इसी फ़ोन पर अलग रख दिए गए हैं। अपनी सूची जाँचें और जो छूट गए हों उन्हें जोड़ें।';
+
+  @override
+  String get medNextDoses => 'पुष्टि के बाद की अगली ख़ुराकें';
+
+  @override
+  String medLastTaken(String when) {
+    return 'आख़िरी बार ली गई के रूप में दर्ज: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'आपने $when को एक ख़ुराक ली गई के रूप में दर्ज की है। इस समय-क्रम की पहली ख़ुराक लेने से पहले अपने डॉक्टर या फ़ार्मासिस्ट की योजना जाँच लें।';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'फ़ोन रिमाइंडर $date तक सेट हैं। उससे पहले TravelBuddy खोलने पर अगले रिमाइंडर सेट हो जाएँगे।';
+  }
 }

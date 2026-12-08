@@ -1,0 +1,182 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../medication/medication.dart';
+
+/// What the phone allows (MED-05: shown to the traveler, never assumed).
+enum ReminderDelivery {
+  /// Notifications allowed and delivered at the exact time.
+  onTime,
+
+  /// Allowed, but the phone may deliver them a few minutes late.
+  mayBeLate,
+
+  /// The traveler or the phone has turned notifications off.
+  off,
+
+  /// Not asked yet.
+  notAsked,
+}
+
+/// A notification to schedule; the text is already in the traveler's language.
+class ScheduledReminder {
+  const ScheduledReminder({
+    required this.id,
+    required this.atUtc,
+    required this.title,
+    required this.body,
+  });
+  final int id;
+  final DateTime atUtc;
+  final String title;
+  final String body;
+}
+
+/// The phone's notification system.  Tests use a fake; the app uses
+/// [LocalNotificationsPlatform].
+abstract class ReminderPlatform {
+  /// Reads, and when [ask] is true requests, permission (ACC-03: asked just
+  /// in time, when the traveler confirms a reminder).
+  /// [askExact] asks Android for exact alarms; the book asks only once, so a
+  /// traveler who declined is not sent to the settings page again.
+  Future<ReminderDelivery> delivery({bool ask = false, bool askExact = false});
+
+  /// Replaces every medicine reminder with [reminders]: scheduling the same
+  /// set twice leaves exactly one of each (MED-03).  Returns the reminders
+  /// actually scheduled (future ones, at most [maxPendingReminders]).
+  Future<List<ScheduledReminder>> replaceMedicineReminders(
+    List<ScheduledReminder> reminders, {
+    required String channelName,
+  });
+}
+
+/// Medicine reminders carry this payload prefix so other alerts are untouched.
+const medicinePayloadPrefix = 'med:';
+
+/// iOS keeps at most 64 pending notifications per app; stay below it.
+const maxPendingReminders = 60;
+
+class LocalNotificationsPlatform implements ReminderPlatform {
+  LocalNotificationsPlatform();
+
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
+  bool _initialised = false;
+  ReminderDelivery _lastKnown = ReminderDelivery.notAsked;
+
+  Future<void> _init() async {
+    if (_initialised) return;
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
+      ),
+    );
+    _initialised = true;
+  }
+
+  @override
+  Future<ReminderDelivery> delivery({
+    bool ask = false,
+    bool askExact = false,
+  }) async {
+    await _init();
+    if (Platform.isAndroid) {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      if (android == null) return _lastKnown = ReminderDelivery.off;
+      var enabled = await android.areNotificationsEnabled() ?? false;
+      if (!enabled && ask) {
+        enabled = await android.requestNotificationsPermission() ?? false;
+      }
+      if (!enabled) return _lastKnown = ReminderDelivery.off;
+      var exact = await android.canScheduleExactNotifications() ?? false;
+      if (!exact && ask && askExact) {
+        exact = await android.requestExactAlarmsPermission() ?? false;
+      }
+      return _lastKnown = exact
+          ? ReminderDelivery.onTime
+          : ReminderDelivery.mayBeLate;
+    }
+    if (Platform.isIOS) {
+      final ios = _plugin
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >();
+      if (ios == null) return _lastKnown = ReminderDelivery.off;
+      if (ask) {
+        final granted =
+            await ios.requestPermissions(alert: true, sound: true) ?? false;
+        return _lastKnown = granted
+            ? ReminderDelivery.onTime
+            : ReminderDelivery.off;
+      }
+      final status = await ios.checkPermissions();
+      if (status == null) return _lastKnown;
+      return _lastKnown = status.isEnabled
+          ? ReminderDelivery.onTime
+          : ReminderDelivery.off;
+    }
+    return ReminderDelivery.off;
+  }
+
+  @override
+  Future<List<ScheduledReminder>> replaceMedicineReminders(
+    List<ScheduledReminder> reminders, {
+    required String channelName,
+  }) async {
+    await _init();
+    ensureTimeZones();
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if ((p.payload ?? '').startsWith(medicinePayloadPrefix)) {
+        await _plugin.cancel(id: p.id);
+      }
+    }
+    final allowed = await delivery();
+    if (allowed == ReminderDelivery.off ||
+        allowed == ReminderDelivery.notAsked) {
+      return const [];
+    }
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'medicine',
+        channelName,
+        importance: Importance.high,
+        priority: Priority.high,
+        // MED-04: the text is generic unless the traveler chose names; the
+        // private visibility also hides it on a secure lock screen.
+        visibility: NotificationVisibility.private,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+    final mode = allowed == ReminderDelivery.onTime
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+    final now = DateTime.now().toUtc();
+    final upcoming = [
+      for (final r in reminders)
+        if (r.atUtc.isAfter(now)) r,
+    ]..sort((a, b) => a.atUtc.compareTo(b.atUtc));
+    final chosen = upcoming.take(maxPendingReminders).toList();
+    for (final r in chosen) {
+      await _plugin.zonedSchedule(
+        id: r.id,
+        scheduledDate: tz.TZDateTime.from(r.atUtc, tz.UTC),
+        notificationDetails: details,
+        androidScheduleMode: mode,
+        title: r.title,
+        body: r.body,
+        payload: '$medicinePayloadPrefix${r.id}',
+      );
+    }
+    return chosen;
+  }
+}

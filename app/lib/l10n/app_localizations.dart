@@ -1145,6 +1145,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete {label} and its history?'**
   String medDeleteConfirm(String label);
+
+  /// Phone notification title. MED-04: must not mention medicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine reminder'**
+  String get notifGenericTitle;
+
+  /// Phone notification text. MED-04: must not mention medicine.
+  ///
+  /// In en, this message translates to:
+  /// **'It is time for your routine.'**
+  String get notifGenericBody;
+
+  /// Notification title when the traveler chose to show names. label is the medicine name.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for {label}'**
+  String notifNamedTitle(String label);
+
+  /// Shown when the phone blocks notifications. MED-05.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for TravelBuddy, so reminders appear only inside this app. You can allow them in the phone\'s settings.'**
+  String get medDeliveryOff;
+
+  /// Shown on Android when exact alarms are not allowed. MED-05.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone may deliver reminders a few minutes late. Allow alarms and reminders for TravelBuddy in the phone\'s settings for on-time reminders.'**
+  String get medDeliveryLate;
+
+  /// Shown before notification permission has been requested. ACC-03.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders will ask to send notifications when you confirm a plan.'**
+  String get medDeliveryNotAsked;
+
+  /// Shown when stored data was partly unreadable. Nothing was sent anywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved medicine reminders could not be read and were set aside on this phone. Check your list and add any that are missing.'**
+  String get medRecovered;
+
+  /// Section title on the read-back screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Next doses after you confirm'**
+  String get medNextDoses;
+
+  /// Read-back line, for example 'Last marked as taken: 8 Dec, 08:02'.
+  ///
+  /// In en, this message translates to:
+  /// **'Last marked as taken: {when}'**
+  String medLastTaken(String when);
+
+  /// Warning on the read-back when a new schedule's first dose is within a day of the last dose marked taken. Must not tell the traveler whether to take it.
+  ///
+  /// In en, this message translates to:
+  /// **'You marked a dose as taken {when}. Check your doctor\'s or pharmacist\'s plan before you take the first dose of this schedule.'**
+  String medSwitchWarning(String when);
+
+  /// Shown on the medicine list. date is a date such as 22 Dec 2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone reminders are set until {date}. Opening TravelBuddy before then sets the next ones.'**
+  String medScheduledUntil(String date);
 }
 
 class _AppLocalizationsDelegate

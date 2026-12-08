@@ -784,5 +784,69 @@
         "type": "String"
       }
     }
+  },
+  "notifGenericTitle": "Routine reminder",
+  "@notifGenericTitle": {
+    "description": "Phone notification title. MED-04: must not mention medicine."
+  },
+  "notifGenericBody": "It is time for your routine.",
+  "@notifGenericBody": {
+    "description": "Phone notification text. MED-04: must not mention medicine."
+  },
+  "notifNamedTitle": "Time for {label}",
+  "@notifNamedTitle": {
+    "description": "Notification title when the traveler chose to show names. label is the medicine name.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "medDeliveryOff": "Notifications are off for TravelBuddy, so reminders appear only inside this app. You can allow them in the phone's settings.",
+  "@medDeliveryOff": {
+    "description": "Shown when the phone blocks notifications. MED-05."
+  },
+  "medDeliveryLate": "This phone may deliver reminders a few minutes late. Allow alarms and reminders for TravelBuddy in the phone's settings for on-time reminders.",
+  "@medDeliveryLate": {
+    "description": "Shown on Android when exact alarms are not allowed. MED-05."
+  },
+  "medDeliveryNotAsked": "Reminders will ask to send notifications when you confirm a plan.",
+  "@medDeliveryNotAsked": {
+    "description": "Shown before notification permission has been requested. ACC-03."
+  },
+  "medRecovered": "Some saved medicine reminders could not be read and were set aside on this phone. Check your list and add any that are missing.",
+  "@medRecovered": {
+    "description": "Shown when stored data was partly unreadable. Nothing was sent anywhere."
+  },
+  "medNextDoses": "Next doses after you confirm",
+  "@medNextDoses": {
+    "description": "Section title on the read-back screen."
+  },
+  "medLastTaken": "Last marked as taken: {when}",
+  "@medLastTaken": {
+    "description": "Read-back line, for example 'Last marked as taken: 8 Dec, 08:02'.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "medSwitchWarning": "You marked a dose as taken {when}. Check your doctor's or pharmacist's plan before you take the first dose of this schedule.",
+  "@medSwitchWarning": {
+    "description": "Warning on the read-back when a new schedule's first dose is within a day of the last dose marked taken. Must not tell the traveler whether to take it.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "medScheduledUntil": "Phone reminders are set until {date}. Opening TravelBuddy before then sets the next ones.",
+  "@medScheduledUntil": {
+    "description": "Shown on the medicine list. date is a date such as 22 Dec 2026.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -585,4 +585,49 @@ class AppLocalizationsIt extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'Eliminare $label e la sua cronologia?';
   }
+
+  @override
+  String get notifGenericTitle => 'Promemoria della routine';
+
+  @override
+  String get notifGenericBody => 'È l’ora della tua routine.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'È l’ora di $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Le notifiche di TravelBuddy sono disattivate, quindi i promemoria compaiono solo nell’app. Puoi consentirle nelle impostazioni del telefono.';
+
+  @override
+  String get medDeliveryLate =>
+      'Questo telefono può consegnare i promemoria con qualche minuto di ritardo. Consenti sveglie e promemoria a TravelBuddy nelle impostazioni del telefono per riceverli puntuali.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'I promemoria chiederanno il permesso di inviare notifiche quando confermi un piano.';
+
+  @override
+  String get medRecovered =>
+      'Alcuni promemoria salvati non si potevano leggere e sono stati messi da parte su questo telefono. Controlla l’elenco e aggiungi quelli mancanti.';
+
+  @override
+  String get medNextDoses => 'Prossime dosi dopo la conferma';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Ultima volta segnato come preso: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Hai segnato una dose come presa il $when. Controlla il piano del medico o del farmacista prima di prendere la prima dose di questo orario.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'I promemoria del telefono sono impostati fino al $date. Aprendo TravelBuddy prima, vengono impostati i successivi.';
+  }
 }

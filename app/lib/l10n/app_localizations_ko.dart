@@ -566,4 +566,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return '$label과(와) 기록을 삭제할까요?';
   }
+
+  @override
+  String get notifGenericTitle => '일과 알림';
+
+  @override
+  String get notifGenericBody => '일과 시간입니다.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return '$label 복용 시간';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'TravelBuddy 알림이 꺼져 있어 알림은 앱 안에서만 표시됩니다. 휴대폰 설정에서 허용할 수 있습니다.';
+
+  @override
+  String get medDeliveryLate =>
+      '이 휴대폰에서는 알림이 몇 분 늦게 올 수 있습니다. 제시간에 받으려면 휴대폰 설정에서 TravelBuddy의 알람 및 리마인더를 허용하세요.';
+
+  @override
+  String get medDeliveryNotAsked => '일정을 확정하면 알림 전송 권한을 요청합니다.';
+
+  @override
+  String get medRecovered =>
+      '저장된 복약 알림 일부를 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 목록을 확인하고 빠진 알림을 추가하세요.';
+
+  @override
+  String get medNextDoses => '확정 후 다음 복용';
+
+  @override
+  String medLastTaken(String when) {
+    return '마지막으로 복용 표시: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return '$when에 복용함으로 표시했습니다. 이 일정의 첫 복용 전에 의사나 약사의 계획을 확인하세요.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return '휴대폰 알림이 $date까지 설정되어 있습니다. 그 전에 TravelBuddy를 열면 다음 알림이 설정됩니다.';
+  }
 }

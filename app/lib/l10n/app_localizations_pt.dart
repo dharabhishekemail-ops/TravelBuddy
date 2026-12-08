@@ -583,4 +583,49 @@ class AppLocalizationsPt extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'Excluir $label e o histórico?';
   }
+
+  @override
+  String get notifGenericTitle => 'Lembrete de rotina';
+
+  @override
+  String get notifGenericBody => 'É hora da sua rotina.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'Hora de $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'As notificações do TravelBuddy estão desativadas, então os lembretes aparecem só dentro do app. Você pode permitir nas configurações do celular.';
+
+  @override
+  String get medDeliveryLate =>
+      'Este celular pode entregar os lembretes com alguns minutos de atraso. Permita alarmes e lembretes para o TravelBuddy nas configurações do celular para recebê-los na hora.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Os lembretes vão pedir permissão para enviar notificações quando você confirmar um plano.';
+
+  @override
+  String get medRecovered =>
+      'Alguns lembretes salvos não puderam ser lidos e foram guardados à parte neste celular. Confira sua lista e adicione os que faltarem.';
+
+  @override
+  String get medNextDoses => 'Próximas doses depois de confirmar';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Última vez marcada como tomada: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'Você marcou uma dose como tomada em $when. Confira o plano do seu médico ou farmacêutico antes de tomar a primeira dose deste horário.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Os lembretes do celular estão programados até $date. Abrir o TravelBuddy antes disso programa os próximos.';
+  }
 }

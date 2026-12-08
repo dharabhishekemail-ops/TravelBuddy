@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/app_localizations.dart';
+import '../notifications/reminder_platform.dart';
 import '../registry/registry.dart';
-import '../trips/models.dart';
 import '../trips/trip_book.dart';
 import 'medication.dart';
 import 'medication_book.dart';
@@ -44,11 +46,32 @@ class MedicationListScreen extends StatefulWidget {
 
 class _MedicationListScreenState extends State<MedicationListScreen> {
   Future<_PreviewPlace?>? _preview;
+  String? _previewTrip;
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    // Statuses move with time: due, then missed; snoozes end (MED-03).
+    _tick = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _preview ??= _previewPlace(context);
+    final trip = TripScope.of(context).active?.id;
+    if (_preview == null || trip != _previewTrip) {
+      _previewTrip = trip;
+      _preview = _previewPlace(context);
+    }
   }
 
   String _status(AppLocalizations l, DoseStatus s) => switch (s) {
@@ -92,6 +115,44 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   child: Text(l.medNotAdvice, key: const Key('med-not-advice')),
                 ),
               ),
+              if (book.recoveredFromCorruption)
+                Card(
+                  color: theme.colorScheme.errorContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      l.medRecovered,
+                      key: const Key('med-recovered'),
+                    ),
+                  ),
+                ),
+              if (book.plans.any((p) => p.isConfirmed) &&
+                  book.delivery != ReminderDelivery.onTime)
+                Card(
+                  color: theme.colorScheme.tertiaryContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(switch (book.delivery) {
+                      ReminderDelivery.off => l.medDeliveryOff,
+                      ReminderDelivery.mayBeLate => l.medDeliveryLate,
+                      _ => l.medDeliveryNotAsked,
+                    }, key: const Key('med-delivery')),
+                  ),
+                ),
+              if (book.scheduledUntil case final until?)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    l.medScheduledUntil(
+                      MaterialLocalizations.of(context)
+                          .formatMediumDate(until.toLocal()),
+                    ),
+                    key: const Key('med-scheduled-until'),
+                  ),
+                ),
               SwitchListTile(
                 key: const Key('med-show-names'),
                 title: Text(l.medShowNames),
@@ -111,7 +172,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                     status: book.log.status(o, now),
                     statusText: _status(l, book.log.status(o, now)),
                     preview: preview,
-                    now: now,
+                    clock: widget.clock,
                   ),
               ],
               Padding(
@@ -166,7 +227,7 @@ class _DoseTile extends StatelessWidget {
     required this.status,
     required this.statusText,
     required this.preview,
-    required this.now,
+    required this.clock,
   });
 
   final DoseOccurrence occurrence;
@@ -174,7 +235,10 @@ class _DoseTile extends StatelessWidget {
   final DoseStatus status;
   final String statusText;
   final _PreviewPlace? preview;
-  final DateTime now;
+
+  /// Read at the moment of each tap, never cached (a late snooze must not
+  /// be saved already expired).
+  final DateTime Function() clock;
 
   @override
   Widget build(BuildContext context) {
@@ -223,28 +287,32 @@ class _DoseTile extends StatelessWidget {
                 children: [
                   FilledButton(
                     key: Key('dose-taken-${o.id}'),
-                    onPressed: () =>
-                        book.record(DoseRecord(o.id, DoseAction.taken, now)),
+                    onPressed: () => book.record(
+                      DoseRecord(o.id, DoseAction.taken, clock().toUtc()),
+                    ),
                     child: Text(l.medTaken),
                   ),
                   if (status != DoseStatus.missed)
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),
-                      onPressed: () => book.record(
-                        DoseRecord(
-                          o.id,
-                          DoseAction.snoozed,
-                          now,
-                          snoozeUntil: now.add(const Duration(minutes: 10)),
-                        ),
-                      ),
+                      onPressed: () {
+                        final now = clock().toUtc();
+                        book.record(
+                          DoseRecord(
+                            o.id,
+                            DoseAction.snoozed,
+                            now,
+                            snoozeUntil: now.add(const Duration(minutes: 10)),
+                          ),
+                        );
+                      },
                       child: Text(l.medSnooze),
                     ),
                   if (status != DoseStatus.missed)
                     TextButton(
                       key: Key('dose-dismiss-${o.id}'),
                       onPressed: () => book.record(
-                        DoseRecord(o.id, DoseAction.dismissed, now),
+                        DoseRecord(o.id, DoseAction.dismissed, clock().toUtc()),
                       ),
                       child: Text(l.medDismiss),
                     ),
@@ -260,12 +328,20 @@ class _DoseTile extends StatelessWidget {
 /// Edits a plan.  Saving keeps it a draft; reminders start only after the
 /// read-back is confirmed (MED-01).
 class MedicationEditorScreen extends StatefulWidget {
-  const MedicationEditorScreen({super.key, this.planId, this.initialZone});
+  const MedicationEditorScreen({
+    super.key,
+    this.planId,
+    this.initialZone,
+    this.phoneZone = phoneTimeZone,
+  });
 
   final String? planId;
 
   /// For tests; otherwise the phone's zone is read.
   final String? initialZone;
+
+  /// Reads the phone's IANA zone; replaceable in tests.
+  final Future<String> Function() phoneZone;
 
   @override
   State<MedicationEditorScreen> createState() => _MedicationEditorScreenState();
@@ -303,7 +379,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     } else if (widget.initialZone != null) {
       _zone.text = widget.initialZone!;
     } else {
-      phoneTimeZone().then((z) {
+      widget.phoneZone().then((z) {
         if (mounted && _zone.text.isEmpty) setState(() => _zone.text = z);
       });
     }
@@ -340,6 +416,20 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
         ? DoseSchedule(zone: _tripZone.text.trim(), times: _tripTimes)
         : null;
     final existing = widget.planId == null ? null : book.plan(widget.planId!);
+    if (existing != null &&
+        existing.isConfirmed &&
+        existing.label == _label.text.trim() &&
+        existing.instructions == _instructions.text &&
+        MedicationPlan.scheduleKey(existing.original) ==
+            MedicationPlan.scheduleKey(original) &&
+        existing.replacementActive == _useTrip &&
+        (!_useTrip ||
+            MedicationPlan.scheduleKey(existing.replacement!) ==
+                MedicationPlan.scheduleKey(replacement!))) {
+      // Nothing changed: the plan stays confirmed and reminders stay on.
+      navigator.pop();
+      return;
+    }
     final MedicationPlan plan;
     if (existing == null) {
       plan = MedicationPlan(
@@ -349,7 +439,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
         original: original,
         replacement: replacement,
         replacementActive: _useTrip,
-        startDate: CalendarDate.fromDateTime(DateTime.now()),
+        startDate: todayIn(original.zone, DateTime.now().toUtc()),
       );
     } else {
       plan = existing.edited(
@@ -456,6 +546,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
             zone: _zone,
             times: _times,
             onChanged: () => setState(() {}),
+            phoneZone: widget.phoneZone,
           ),
           const SizedBox(height: 8),
           SwitchListTile(
@@ -498,22 +589,42 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
   }
 }
 
-class _ScheduleFields extends StatelessWidget {
+class _ScheduleFields extends StatefulWidget {
   const _ScheduleFields({
     required this.zone,
     required this.times,
     required this.onChanged,
     this.keyPrefix = '',
+    this.phoneZone = phoneTimeZone,
   });
 
   final TextEditingController zone;
   final List<LocalTime> times;
   final VoidCallback onChanged;
   final String keyPrefix;
+  final Future<String> Function() phoneZone;
+
+  @override
+  State<_ScheduleFields> createState() => _ScheduleFieldsState();
+}
+
+class _ScheduleFieldsState extends State<_ScheduleFields> {
+  TextEditingController? _field;
+
+  /// Sets the zone in the stored value and in the visible field, so the two
+  /// can never disagree.
+  void _setZone(String z) {
+    widget.zone.text = z;
+    _field?.text = z;
+    FocusScope.of(context).unfocus();
+    widget.onChanged();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final times = widget.times;
+    final keyPrefix = widget.keyPrefix;
     ensureTimeZones();
     final zones = tz.timeZoneDatabase.locations.keys.toList()..sort();
     return Column(
@@ -530,7 +641,7 @@ class _ScheduleFields extends StatelessWidget {
                 label: Text(_hm(context, t)),
                 onDeleted: () {
                   times.remove(t);
-                  onChanged();
+                  widget.onChanged();
                 },
               ),
             ActionChip(
@@ -545,7 +656,7 @@ class _ScheduleFields extends StatelessWidget {
                 if (picked == null) return;
                 final t = LocalTime(picked.hour, picked.minute);
                 if (!times.contains(t)) times.add(t);
-                onChanged();
+                widget.onChanged();
               },
             ),
           ],
@@ -553,19 +664,17 @@ class _ScheduleFields extends StatelessWidget {
         const SizedBox(height: 12),
         Autocomplete<String>(
           key: Key('${keyPrefix}med-zone'),
-          initialValue: TextEditingValue(text: zone.text),
+          initialValue: TextEditingValue(text: widget.zone.text),
           optionsBuilder: (v) {
             final q = v.text.toLowerCase().replaceAll(' ', '_');
             if (q.isEmpty) return const Iterable<String>.empty();
             return zones.where((z) => z.toLowerCase().contains(q)).take(20);
           },
-          onSelected: (z) {
-            zone.text = z;
-            onChanged();
-          },
+          onSelected: _setZone,
           fieldViewBuilder: (context, controller, focus, onSubmit) {
-            if (controller.text != zone.text && !focus.hasFocus) {
-              controller.text = zone.text;
+            _field = controller;
+            if (controller.text != widget.zone.text && !focus.hasFocus) {
+              controller.text = widget.zone.text;
             }
             return TextField(
               key: Key('${keyPrefix}med-zone-field'),
@@ -575,17 +684,19 @@ class _ScheduleFields extends StatelessWidget {
                 labelText: l.medZone,
                 border: const OutlineInputBorder(),
               ),
-              onChanged: (v) => zone.text = v.trim(),
+              onChanged: (v) => widget.zone.text = v.trim(),
             );
           },
         ),
         if (keyPrefix.isEmpty)
           TextButton.icon(
+            key: const Key('med-phone-zone'),
             icon: const Icon(Icons.phone_android),
             label: Text(l.medUsePhoneZone),
             onPressed: () async {
-              zone.text = await phoneTimeZone();
-              onChanged();
+              final z = await widget.phoneZone();
+              if (!mounted) return;
+              _setZone(z);
             },
           ),
       ],
@@ -596,8 +707,15 @@ class _ScheduleFields extends StatelessWidget {
 /// Reads the plan back exactly as entered; reminders start only on confirm
 /// (MED-01).  Shows the destination-time preview when a trip is active.
 class MedicationReviewScreen extends StatefulWidget {
-  const MedicationReviewScreen({super.key, required this.planId});
+  const MedicationReviewScreen({
+    super.key,
+    required this.planId,
+    this.clock = DateTime.now,
+  });
   final String planId;
+
+  /// Overridable for tests.
+  final DateTime Function() clock;
 
   @override
   State<MedicationReviewScreen> createState() => _MedicationReviewScreenState();
@@ -605,11 +723,16 @@ class MedicationReviewScreen extends StatefulWidget {
 
 class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
   Future<_PreviewPlace?>? _preview;
+  String? _previewTrip;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _preview ??= _previewPlace(context);
+    final trip = TripScope.of(context).active?.id;
+    if (_preview == null || trip != _previewTrip) {
+      _previewTrip = trip;
+      _preview = _previewPlace(context);
+    }
   }
 
   @override
@@ -657,7 +780,7 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
               if (place == null || place.zone == p.active.zone) {
                 return const SizedBox.shrink();
               }
-              final today = DateTime.now().toUtc();
+              final today = widget.clock().toUtc();
               final preview = occurrences(
                 p.confirmed(today),
                 today,
@@ -687,6 +810,46 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
               );
             },
           ),
+          const SizedBox(height: 16),
+          // MED-02: confirming or switching a schedule is never silent; the
+          // traveler sees what comes next and what was last taken.
+          Text(l.medNextDoses, style: theme.textTheme.labelLarge),
+          for (final o in occurrences(
+            p.confirmed(widget.clock().toUtc()),
+            widget.clock().toUtc(),
+            widget.clock().toUtc().add(const Duration(days: 2)),
+          ).take(3))
+            Text(
+              '${MaterialLocalizations.of(context).formatMediumDate(o.localDate.toUtcDateTime())}, '
+              '${_hm(context, o.localTime)} (${o.zone})',
+              key: Key('med-next-${o.id}'),
+            ),
+          if (_switchWarning(book, p, widget.clock().toUtc())
+              case final takenAt?)
+            Card(
+              color: theme.colorScheme.errorContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(
+                  l.medSwitchWarning(
+                    '${MaterialLocalizations.of(context).formatMediumDate(takenAt.toLocal())}, '
+                    '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(takenAt.toLocal()), alwaysUse24HourFormat: true)}',
+                  ),
+                  key: const Key('med-switch-warning'),
+                ),
+              ),
+            ),
+          if (book.lastTaken(p.id) case final last?)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l.medLastTaken(
+                  '${MaterialLocalizations.of(context).formatMediumDate(last.at.toLocal())}, '
+                  '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(last.at.toLocal()), alwaysUse24HourFormat: true)}',
+                ),
+                key: const Key('med-last-taken'),
+              ),
+            ),
           const SizedBox(height: 24),
           FilledButton.icon(
             key: const Key('med-confirm'),
@@ -694,7 +857,7 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
             label: Text(l.medConfirm),
             onPressed: () async {
               final navigator = Navigator.of(context);
-              await book.confirm(p.id, DateTime.now().toUtc());
+              await book.confirm(p.id, widget.clock().toUtc());
               navigator.pop();
             },
           ),
@@ -712,4 +875,30 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
       ),
     );
   }
+}
+
+/// When the first dose of the schedule being confirmed falls within a day of
+/// the last dose marked taken, returns that Taken time so the read-back can
+/// ask the traveler to check their plan (MED-02).  Never advises on dosing.
+DateTime? _switchWarning(
+  MedicationBook book,
+  MedicationPlan p,
+  DateTime nowUtc,
+) {
+  // Only a change of schedule warrants the warning; a daily dose under an
+  // unchanged schedule is always within a day of the last one.
+  if (p.confirmedScheduleKey == null ||
+      MedicationPlan.scheduleKey(p.active) == p.confirmedScheduleKey) {
+    return null;
+  }
+  final last = book.lastTaken(p.id);
+  if (last == null) return null;
+  final next = occurrences(
+    p.confirmed(nowUtc),
+    nowUtc,
+    nowUtc.add(const Duration(days: 2)),
+  );
+  if (next.isEmpty) return null;
+  final gap = next.first.instant.difference(last.at.toUtc());
+  return gap < const Duration(hours: 24) && !gap.isNegative ? last.at : null;
 }

@@ -580,4 +580,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String medDeleteConfirm(String label) {
     return 'Delete $label and its history?';
   }
+
+  @override
+  String get notifGenericTitle => 'Routine reminder';
+
+  @override
+  String get notifGenericBody => 'It is time for your routine.';
+
+  @override
+  String notifNamedTitle(String label) {
+    return 'Time for $label';
+  }
+
+  @override
+  String get medDeliveryOff =>
+      'Notifications are off for TravelBuddy, so reminders appear only inside this app. You can allow them in the phone\'s settings.';
+
+  @override
+  String get medDeliveryLate =>
+      'This phone may deliver reminders a few minutes late. Allow alarms and reminders for TravelBuddy in the phone\'s settings for on-time reminders.';
+
+  @override
+  String get medDeliveryNotAsked =>
+      'Reminders will ask to send notifications when you confirm a plan.';
+
+  @override
+  String get medRecovered =>
+      'Some saved medicine reminders could not be read and were set aside on this phone. Check your list and add any that are missing.';
+
+  @override
+  String get medNextDoses => 'Next doses after you confirm';
+
+  @override
+  String medLastTaken(String when) {
+    return 'Last marked as taken: $when';
+  }
+
+  @override
+  String medSwitchWarning(String when) {
+    return 'You marked a dose as taken $when. Check your doctor\'s or pharmacist\'s plan before you take the first dose of this schedule.';
+  }
+
+  @override
+  String medScheduledUntil(String date) {
+    return 'Phone reminders are set until $date. Opening TravelBuddy before then sets the next ones.';
+  }
 }

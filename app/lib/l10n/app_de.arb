@@ -169,5 +169,16 @@
   "medShowNamesHint": "Aus: Der Sperrbildschirm sagt nur, dass es Zeit für deine Routine ist.",
   "medClockChange": "Durch Zeitumstellung verschoben",
   "medDelete": "Erinnerung löschen",
-  "medDeleteConfirm": "{label} und den Verlauf löschen?"
+  "medDeleteConfirm": "{label} und den Verlauf löschen?",
+  "notifGenericTitle": "Routine-Erinnerung",
+  "notifGenericBody": "Es ist Zeit für deine Routine.",
+  "notifNamedTitle": "Zeit für {label}",
+  "medDeliveryOff": "Benachrichtigungen von TravelBuddy sind aus, daher erscheinen Erinnerungen nur in der App. Du kannst sie in den Einstellungen des Telefons erlauben.",
+  "medDeliveryLate": "Auf diesem Telefon können Erinnerungen ein paar Minuten zu spät kommen. Erlaube TravelBuddy in den Einstellungen Wecker und Erinnerungen, damit sie pünktlich kommen.",
+  "medDeliveryNotAsked": "Beim Bestätigen eines Plans wird um die Erlaubnis für Benachrichtigungen gebeten.",
+  "medRecovered": "Einige gespeicherte Erinnerungen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüfe deine Liste und ergänze fehlende.",
+  "medNextDoses": "Nächste Einnahmen nach der Bestätigung",
+  "medLastTaken": "Zuletzt als genommen markiert: {when}",
+  "medSwitchWarning": "Du hast eine Einnahme am {when} als genommen markiert. Prüfe den Plan von Arzt oder Apotheke, bevor du die erste Dosis dieses Plans nimmst.",
+  "medScheduledUntil": "Erinnerungen auf dem Telefon sind bis {date} eingestellt. Öffnest du TravelBuddy vorher, werden die nächsten eingestellt."
 }

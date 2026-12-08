@@ -169,5 +169,16 @@
   "medShowNamesHint": "Khi tắt, màn hình khóa chỉ báo đã đến giờ thói quen của bạn.",
   "medClockChange": "Bị dời do đổi giờ",
   "medDelete": "Xóa lời nhắc",
-  "medDeleteConfirm": "Xóa {label} và lịch sử?"
+  "medDeleteConfirm": "Xóa {label} và lịch sử?",
+  "notifGenericTitle": "Nhắc thói quen",
+  "notifGenericBody": "Đã đến giờ thói quen của bạn.",
+  "notifNamedTitle": "Đến giờ {label}",
+  "medDeliveryOff": "Thông báo của TravelBuddy đang tắt nên lời nhắc chỉ hiện trong ứng dụng này. Bạn có thể cho phép trong phần cài đặt điện thoại.",
+  "medDeliveryLate": "Điện thoại này có thể gửi lời nhắc trễ vài phút. Hãy cho phép báo thức và lời nhắc cho TravelBuddy trong cài đặt điện thoại để nhận đúng giờ.",
+  "medDeliveryNotAsked": "Khi bạn xác nhận kế hoạch, ứng dụng sẽ xin quyền gửi thông báo.",
+  "medRecovered": "Không đọc được một số lời nhắc uống thuốc đã lưu nên chúng đã được cất riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những lời nhắc còn thiếu.",
+  "medNextDoses": "Các liều tiếp theo sau khi xác nhận",
+  "medLastTaken": "Lần cuối đánh dấu đã uống: {when}",
+  "medSwitchWarning": "Bạn đã đánh dấu một liều là đã uống lúc {when}. Hãy xem lại kế hoạch của bác sĩ hoặc dược sĩ trước khi uống liều đầu tiên của lịch này.",
+  "medScheduledUntil": "Lời nhắc trên điện thoại được đặt đến {date}. Mở TravelBuddy trước ngày đó để đặt các lời nhắc tiếp theo."
 }

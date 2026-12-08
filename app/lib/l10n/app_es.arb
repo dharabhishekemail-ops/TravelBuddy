@@ -169,5 +169,16 @@
   "medShowNamesHint": "Si está desactivado, la pantalla de bloqueo solo dice que es la hora de tu rutina.",
   "medClockChange": "Movida por un cambio de hora",
   "medDelete": "Eliminar recordatorio",
-  "medDeleteConfirm": "¿Eliminar {label} y su historial?"
+  "medDeleteConfirm": "¿Eliminar {label} y su historial?",
+  "notifGenericTitle": "Recordatorio de rutina",
+  "notifGenericBody": "Es la hora de tu rutina.",
+  "notifNamedTitle": "Hora de {label}",
+  "medDeliveryOff": "Las notificaciones de TravelBuddy están desactivadas, así que los recordatorios solo aparecen dentro de la app. Puedes permitirlas en los ajustes del teléfono.",
+  "medDeliveryLate": "Este teléfono puede enviar los recordatorios con unos minutos de retraso. Permite alarmas y recordatorios para TravelBuddy en los ajustes del teléfono para recibirlos a tiempo.",
+  "medDeliveryNotAsked": "Los recordatorios pedirán permiso para enviar notificaciones cuando confirmes un plan.",
+  "medRecovered": "Algunos recordatorios guardados no se pudieron leer y se apartaron en este teléfono. Revisa tu lista y añade los que falten.",
+  "medNextDoses": "Próximas dosis después de confirmar",
+  "medLastTaken": "Última vez marcada como tomada: {when}",
+  "medSwitchWarning": "Marcaste una dosis como tomada: {when}. Revisa el plan de tu médico o farmacéutico antes de tomar la primera dosis de este horario.",
+  "medScheduledUntil": "Los recordatorios del teléfono están programados hasta el {date}. Abrir TravelBuddy antes programa los siguientes."
 }

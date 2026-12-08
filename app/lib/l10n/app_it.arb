@@ -169,5 +169,16 @@
   "medShowNamesHint": "Se disattivato, la schermata di blocco dice solo che è l’ora della tua routine.",
   "medClockChange": "Spostato da un cambio d’ora",
   "medDelete": "Elimina promemoria",
-  "medDeleteConfirm": "Eliminare {label} e la sua cronologia?"
+  "medDeleteConfirm": "Eliminare {label} e la sua cronologia?",
+  "notifGenericTitle": "Promemoria della routine",
+  "notifGenericBody": "È l’ora della tua routine.",
+  "notifNamedTitle": "È l’ora di {label}",
+  "medDeliveryOff": "Le notifiche di TravelBuddy sono disattivate, quindi i promemoria compaiono solo nell’app. Puoi consentirle nelle impostazioni del telefono.",
+  "medDeliveryLate": "Questo telefono può consegnare i promemoria con qualche minuto di ritardo. Consenti sveglie e promemoria a TravelBuddy nelle impostazioni del telefono per riceverli puntuali.",
+  "medDeliveryNotAsked": "I promemoria chiederanno il permesso di inviare notifiche quando confermi un piano.",
+  "medRecovered": "Alcuni promemoria salvati non si potevano leggere e sono stati messi da parte su questo telefono. Controlla l’elenco e aggiungi quelli mancanti.",
+  "medNextDoses": "Prossime dosi dopo la conferma",
+  "medLastTaken": "Ultima volta segnato come preso: {when}",
+  "medSwitchWarning": "Hai segnato una dose come presa il {when}. Controlla il piano del medico o del farmacista prima di prendere la prima dose di questo orario.",
+  "medScheduledUntil": "I promemoria del telefono sono impostati fino al {date}. Aprendo TravelBuddy prima, vengono impostati i successivi."
 }
