@@ -437,4 +437,150 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'Данные в реальном времени недоступны';
+
+  @override
+  String get medTitle => 'Напоминания о лекарствах';
+
+  @override
+  String get medSubtitle =>
+      'Ваш собственный график, вовремя, даже без интернета';
+
+  @override
+  String get medNotAdvice =>
+      'Напоминания следуют графику, который вы вводите. TravelBuddy не даёт медицинских советов. Прежде чем менять график, посоветуйтесь с врачом или фармацевтом.';
+
+  @override
+  String get medAdd => 'Добавить напоминание о лекарстве';
+
+  @override
+  String get medEmpty => 'Напоминаний о лекарствах пока нет.';
+
+  @override
+  String get medLabel => 'Название лекарства, точно как на упаковке';
+
+  @override
+  String get medInstructions => 'Указания врача или фармацевта';
+
+  @override
+  String get medInstructionsHint =>
+      'Сохраняются точно так, как вы их ввели; приложение их не меняет';
+
+  @override
+  String get medTimes => 'Время';
+
+  @override
+  String get medAddTime => 'Добавить время';
+
+  @override
+  String get medZone => 'Часовой пояс этого времени';
+
+  @override
+  String get medZoneInvalid => 'Выберите часовой пояс из списка.';
+
+  @override
+  String get medUsePhoneZone => 'Использовать часовой пояс телефона';
+
+  @override
+  String get medNeedTime => 'Добавьте хотя бы одно время.';
+
+  @override
+  String get medNeedLabel => 'Введите название лекарства.';
+
+  @override
+  String medSimilar(String label) {
+    return 'Похоже на уже сохранённое «$label». Проверьте оба перед подтверждением.';
+  }
+
+  @override
+  String get medReplacement => 'Использовать другой график в поездке';
+
+  @override
+  String get medReplacementHint =>
+      'Только если врач или фармацевт дал вам график для этой поездки.';
+
+  @override
+  String get medReview => 'Проверить и подтвердить';
+
+  @override
+  String get medReviewIntro =>
+      'Внимательно прочитайте. Напоминания начнутся только после подтверждения.';
+
+  @override
+  String get medConfirm => 'Подтвердить и включить напоминания';
+
+  @override
+  String get medChange => 'Изменить';
+
+  @override
+  String get medDraft => 'Не подтверждено: напоминаний нет';
+
+  @override
+  String get medOn => 'Напоминания включены';
+
+  @override
+  String get medTripScheduleActive => 'Используется график поездки';
+
+  @override
+  String get medToday => 'Ближайшие 24 часа';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'Это $time в месте $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'Это $time следующего дня в месте $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'Это $time предыдущего дня в месте $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'Предстоит';
+
+  @override
+  String get medStatusDue => 'Пора принять';
+
+  @override
+  String get medStatusSnoozed => 'Отложено';
+
+  @override
+  String get medStatusTaken => 'Принято';
+
+  @override
+  String get medStatusDismissed => 'Закрыто, не отмечено как принятое';
+
+  @override
+  String get medStatusMissed =>
+      'Пропущено. Прежде чем принять дозу с опозданием, проверьте свой план или спросите специалиста.';
+
+  @override
+  String get medTaken => 'Принял(а)';
+
+  @override
+  String get medSnooze => 'Отложить на 10 мин';
+
+  @override
+  String get medDismiss => 'Закрыть';
+
+  @override
+  String get medShowNames => 'Показывать названия лекарств в уведомлениях';
+
+  @override
+  String get medShowNamesHint =>
+      'Если выключено, на экране блокировки будет только напоминание о вашей привычной процедуре.';
+
+  @override
+  String get medClockChange => 'Сдвинуто из-за перевода часов';
+
+  @override
+  String get medDelete => 'Удалить напоминание';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return 'Удалить «$label» и историю?';
+  }
 }

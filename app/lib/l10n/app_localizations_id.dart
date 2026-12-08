@@ -437,4 +437,150 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'Status langsung tidak tersedia';
+
+  @override
+  String get medTitle => 'Pengingat obat';
+
+  @override
+  String get medSubtitle =>
+      'Jadwal Anda sendiri, diingatkan tepat waktu, bahkan offline';
+
+  @override
+  String get medNotAdvice =>
+      'Pengingat mengikuti jadwal yang Anda masukkan. TravelBuddy tidak memberi saran medis. Tanyakan dokter atau apoteker sebelum mengubah jadwal.';
+
+  @override
+  String get medAdd => 'Tambah pengingat obat';
+
+  @override
+  String get medEmpty => 'Belum ada pengingat obat.';
+
+  @override
+  String get medLabel => 'Nama obat, persis seperti di kemasan';
+
+  @override
+  String get medInstructions => 'Petunjuk dari dokter atau apoteker';
+
+  @override
+  String get medInstructionsHint =>
+      'Disimpan persis seperti yang Anda ketik; aplikasi tidak pernah mengubahnya';
+
+  @override
+  String get medTimes => 'Waktu';
+
+  @override
+  String get medAddTime => 'Tambah waktu';
+
+  @override
+  String get medZone => 'Zona waktu untuk waktu-waktu ini';
+
+  @override
+  String get medZoneInvalid => 'Pilih zona waktu dari daftar.';
+
+  @override
+  String get medUsePhoneZone => 'Gunakan zona waktu ponsel ini';
+
+  @override
+  String get medNeedTime => 'Tambahkan setidaknya satu waktu.';
+
+  @override
+  String get medNeedLabel => 'Masukkan nama obat.';
+
+  @override
+  String medSimilar(String label) {
+    return 'Ini mirip $label yang sudah tersimpan. Periksa keduanya sebelum mengonfirmasi.';
+  }
+
+  @override
+  String get medReplacement => 'Gunakan jadwal lain selama perjalanan';
+
+  @override
+  String get medReplacementHint =>
+      'Hanya jika dokter atau apoteker memberi Anda jadwal untuk perjalanan ini.';
+
+  @override
+  String get medReview => 'Periksa dan konfirmasi';
+
+  @override
+  String get medReviewIntro =>
+      'Baca kembali dengan saksama. Pengingat baru dimulai setelah Anda mengonfirmasi.';
+
+  @override
+  String get medConfirm => 'Konfirmasi dan nyalakan pengingat';
+
+  @override
+  String get medChange => 'Ubah';
+
+  @override
+  String get medDraft => 'Belum dikonfirmasi: tidak ada pengingat';
+
+  @override
+  String get medOn => 'Pengingat aktif';
+
+  @override
+  String get medTripScheduleActive => 'Menggunakan jadwal perjalanan';
+
+  @override
+  String get medToday => '24 jam ke depan';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'Itu pukul $time di $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'Itu pukul $time keesokan harinya di $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'Itu pukul $time sehari sebelumnya di $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'Akan datang';
+
+  @override
+  String get medStatusDue => 'Waktunya sekarang';
+
+  @override
+  String get medStatusSnoozed => 'Ditunda';
+
+  @override
+  String get medStatusTaken => 'Sudah diminum';
+
+  @override
+  String get medStatusDismissed => 'Ditutup, tidak ditandai sudah diminum';
+
+  @override
+  String get medStatusMissed =>
+      'Terlewat. Periksa rencana Anda atau tanyakan tenaga profesional sebelum minum dosis yang terlambat.';
+
+  @override
+  String get medTaken => 'Sudah diminum';
+
+  @override
+  String get medSnooze => 'Tunda 10 menit';
+
+  @override
+  String get medDismiss => 'Tutup';
+
+  @override
+  String get medShowNames => 'Tampilkan nama obat di notifikasi';
+
+  @override
+  String get medShowNamesHint =>
+      'Jika mati, layar kunci hanya menyebutkan bahwa sudah waktunya rutinitas Anda.';
+
+  @override
+  String get medClockChange => 'Bergeser karena perubahan jam';
+
+  @override
+  String get medDelete => 'Hapus pengingat';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return 'Hapus $label beserta riwayatnya?';
+  }
 }

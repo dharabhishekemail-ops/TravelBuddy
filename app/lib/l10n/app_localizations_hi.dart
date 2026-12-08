@@ -435,4 +435,150 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'लाइव स्थिति उपलब्ध नहीं';
+
+  @override
+  String get medTitle => 'दवा रिमाइंडर';
+
+  @override
+  String get medSubtitle =>
+      'आपका अपना समय-क्रम, समय पर याद दिलाया गया, ऑफ़लाइन भी';
+
+  @override
+  String get medNotAdvice =>
+      'रिमाइंडर आपके दर्ज किए गए समय-क्रम के अनुसार चलते हैं। TravelBuddy कोई चिकित्सा सलाह नहीं देता। समय-क्रम बदलने से पहले डॉक्टर या फ़ार्मासिस्ट से पूछें।';
+
+  @override
+  String get medAdd => 'दवा रिमाइंडर जोड़ें';
+
+  @override
+  String get medEmpty => 'अभी कोई दवा रिमाइंडर नहीं।';
+
+  @override
+  String get medLabel => 'दवा का नाम, जैसा पैकेट पर लिखा है';
+
+  @override
+  String get medInstructions => 'डॉक्टर या फ़ार्मासिस्ट के निर्देश';
+
+  @override
+  String get medInstructionsHint =>
+      'जैसा आप लिखेंगे ठीक वैसा ही रखा जाएगा; ऐप इसे कभी नहीं बदलता';
+
+  @override
+  String get medTimes => 'समय';
+
+  @override
+  String get medAddTime => 'समय जोड़ें';
+
+  @override
+  String get medZone => 'इन समयों का समय क्षेत्र';
+
+  @override
+  String get medZoneInvalid => 'सूची से एक समय क्षेत्र चुनें।';
+
+  @override
+  String get medUsePhoneZone => 'इस फ़ोन का समय क्षेत्र इस्तेमाल करें';
+
+  @override
+  String get medNeedTime => 'कम से कम एक समय जोड़ें।';
+
+  @override
+  String get medNeedLabel => 'दवा का नाम लिखें।';
+
+  @override
+  String medSimilar(String label) {
+    return 'यह पहले से सहेजी गई $label जैसी दिखती है। पुष्टि करने से पहले दोनों जाँच लें।';
+  }
+
+  @override
+  String get medReplacement => 'यात्रा के दौरान अलग समय-क्रम इस्तेमाल करें';
+
+  @override
+  String get medReplacementHint =>
+      'सिर्फ़ तब, जब आपके डॉक्टर या फ़ार्मासिस्ट ने इस यात्रा के लिए दिया हो।';
+
+  @override
+  String get medReview => 'जाँचें और पुष्टि करें';
+
+  @override
+  String get medReviewIntro =>
+      'ध्यान से दोबारा पढ़ें। पुष्टि करने के बाद ही रिमाइंडर शुरू होंगे।';
+
+  @override
+  String get medConfirm => 'पुष्टि करें और रिमाइंडर चालू करें';
+
+  @override
+  String get medChange => 'बदलें';
+
+  @override
+  String get medDraft => 'पुष्टि नहीं हुई: कोई रिमाइंडर नहीं';
+
+  @override
+  String get medOn => 'रिमाइंडर चालू';
+
+  @override
+  String get medTripScheduleActive => 'यात्रा का समय-क्रम चल रहा है';
+
+  @override
+  String get medToday => 'अगले 24 घंटे';
+
+  @override
+  String medPreview(String time, String place) {
+    return '$place में तब $time होंगे';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return '$place में तब अगले दिन $time होंगे';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return '$place में तब पिछले दिन $time होंगे';
+  }
+
+  @override
+  String get medStatusUpcoming => 'आने वाली';
+
+  @override
+  String get medStatusDue => 'अभी लेने का समय';
+
+  @override
+  String get medStatusSnoozed => 'स्नूज़ की गई';
+
+  @override
+  String get medStatusTaken => 'ले ली गई';
+
+  @override
+  String get medStatusDismissed => 'बंद की गई, ली गई के रूप में दर्ज नहीं';
+
+  @override
+  String get medStatusMissed =>
+      'छूट गई। देर से लेने से पहले अपना समय-क्रम देखें या किसी विशेषज्ञ से पूछें।';
+
+  @override
+  String get medTaken => 'ले ली';
+
+  @override
+  String get medSnooze => '10 मिनट बाद याद दिलाएँ';
+
+  @override
+  String get medDismiss => 'बंद करें';
+
+  @override
+  String get medShowNames => 'नोटिफ़िकेशन में दवा का नाम दिखाएँ';
+
+  @override
+  String get medShowNamesHint =>
+      'बंद होने पर लॉक स्क्रीन पर सिर्फ़ यह लिखा आएगा कि आपकी दिनचर्या का समय हो गया है।';
+
+  @override
+  String get medClockChange => 'घड़ी का समय बदलने से खिसकाई गई';
+
+  @override
+  String get medDelete => 'रिमाइंडर हटाएँ';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '$label और उसका इतिहास हटाएँ?';
+  }
 }

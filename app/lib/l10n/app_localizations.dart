@@ -887,6 +887,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Live status unavailable'**
   String get factLiveUnavailable;
+
+  /// Screen title and Help entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine reminders'**
+  String get medTitle;
+
+  /// Subtitle of the Help entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own schedule, reminded on time, even offline'**
+  String get medSubtitle;
+
+  /// Shown on the list. MED-01: the app never creates dosing instructions. Keep the meaning exact.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders follow the schedule you enter. TravelBuddy does not give medical advice. Ask a doctor or pharmacist before changing a schedule.'**
+  String get medNotAdvice;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine reminder'**
+  String get medAdd;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicine reminders yet.'**
+  String get medEmpty;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine name, exactly as on the package'**
+  String get medLabel;
+
+  /// Form label.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions from your doctor or pharmacist'**
+  String get medInstructions;
+
+  /// Hint under the instructions field.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept exactly as you type them; the app never changes them'**
+  String get medInstructionsHint;
+
+  /// Form label: the times of day for this medicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get medTimes;
+
+  /// Button that opens a time picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a time'**
+  String get medAddTime;
+
+  /// Form label, for example Asia/Kolkata.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone of these times'**
+  String get medZone;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time zone from the list.'**
+  String get medZoneInvalid;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this phone\'s time zone'**
+  String get medUsePhoneZone;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one time.'**
+  String get medNeedTime;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the medicine name.'**
+  String get medNeedLabel;
+
+  /// Warning when two medicine names are similar. MED-01.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like {label}, which is already saved. Check both before you confirm.'**
+  String medSimilar(String label);
+
+  /// Switch. MED-02: only a schedule supplied by the traveler's doctor or pharmacist.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different schedule during the trip'**
+  String get medReplacement;
+
+  /// Hint under the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if your doctor or pharmacist gave you one for this trip.'**
+  String get medReplacementHint;
+
+  /// Screen title and button: read back before reminders start.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and confirm'**
+  String get medReview;
+
+  /// Text at the top of the read-back screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Read this back carefully. Reminders start only after you confirm.'**
+  String get medReviewIntro;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and turn on reminders'**
+  String get medConfirm;
+
+  /// Button: go back and edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get medChange;
+
+  /// Status of a plan that is saved but not confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed: no reminders'**
+  String get medDraft;
+
+  /// Status of a confirmed plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders on'**
+  String get medOn;
+
+  /// Shown when the replacement schedule is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Using your trip schedule'**
+  String get medTripScheduleActive;
+
+  /// Section title: doses due soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 24 hours'**
+  String get medToday;
+
+  /// Destination-time preview, for example 'That is 11:30 in Japan'.
+  ///
+  /// In en, this message translates to:
+  /// **'That is {time} in {place}'**
+  String medPreview(String time, String place);
+
+  /// Destination-time preview when the date moves forward.
+  ///
+  /// In en, this message translates to:
+  /// **'That is {time} the next day in {place}'**
+  String medPreviewNextDay(String time, String place);
+
+  /// Destination-time preview when the date moves back.
+  ///
+  /// In en, this message translates to:
+  /// **'That is {time} the day before in {place}'**
+  String medPreviewPrevDay(String time, String place);
+
+  /// Dose status.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get medStatusUpcoming;
+
+  /// Dose status.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get medStatusDue;
+
+  /// Dose status.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed'**
+  String get medStatusSnoozed;
+
+  /// Dose status: the traveler marked it taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get medStatusTaken;
+
+  /// Dose status. MED-05: a dismissal is never a taken dose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed, not marked as taken'**
+  String get medStatusDismissed;
+
+  /// Dose status. MED-03: no advice on whether to take it.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed. Check your plan or ask a professional before taking a late dose.'**
+  String get medStatusMissed;
+
+  /// Button: I took this dose.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get medTaken;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze 10 min'**
+  String get medSnooze;
+
+  /// Button: close the reminder without marking it taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get medDismiss;
+
+  /// Switch, off by default. MED-04.
+  ///
+  /// In en, this message translates to:
+  /// **'Show medicine names in notifications'**
+  String get medShowNames;
+
+  /// Explanation under the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, the lock screen only says it is time for your routine.'**
+  String get medShowNamesHint;
+
+  /// Shown when a dose time fell into a daylight-saving gap.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by a clock change'**
+  String get medClockChange;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete reminder'**
+  String get medDelete;
+
+  /// Confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {label} and its history?'**
+  String medDeleteConfirm(String label);
 }
 
 class _AppLocalizationsDelegate

@@ -436,4 +436,149 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'ไม่มีสถานะเรียลไทม์';
+
+  @override
+  String get medTitle => 'การเตือนกินยา';
+
+  @override
+  String get medSubtitle => 'ตามตารางของคุณเอง เตือนตรงเวลา แม้ออฟไลน์';
+
+  @override
+  String get medNotAdvice =>
+      'การเตือนเป็นไปตามตารางที่คุณป้อน TravelBuddy ไม่ให้คำแนะนำทางการแพทย์ โปรดปรึกษาแพทย์หรือเภสัชกรก่อนเปลี่ยนตาราง';
+
+  @override
+  String get medAdd => 'เพิ่มการเตือนกินยา';
+
+  @override
+  String get medEmpty => 'ยังไม่มีการเตือนกินยา';
+
+  @override
+  String get medLabel => 'ชื่อยา ตรงตามที่เขียนบนกล่อง';
+
+  @override
+  String get medInstructions => 'คำแนะนำจากแพทย์หรือเภสัชกร';
+
+  @override
+  String get medInstructionsHint =>
+      'บันทึกตรงตามที่คุณพิมพ์ แอปไม่เปลี่ยนแปลงเลย';
+
+  @override
+  String get medTimes => 'เวลา';
+
+  @override
+  String get medAddTime => 'เพิ่มเวลา';
+
+  @override
+  String get medZone => 'เขตเวลาของเวลาเหล่านี้';
+
+  @override
+  String get medZoneInvalid => 'เลือกเขตเวลาจากรายการ';
+
+  @override
+  String get medUsePhoneZone => 'ใช้เขตเวลาของโทรศัพท์นี้';
+
+  @override
+  String get medNeedTime => 'เพิ่มอย่างน้อยหนึ่งเวลา';
+
+  @override
+  String get medNeedLabel => 'ป้อนชื่อยา';
+
+  @override
+  String medSimilar(String label) {
+    return 'ชื่อนี้คล้ายกับ $label ที่บันทึกไว้แล้ว โปรดตรวจทั้งสองก่อนยืนยัน';
+  }
+
+  @override
+  String get medReplacement => 'ใช้ตารางอื่นระหว่างการเดินทาง';
+
+  @override
+  String get medReplacementHint =>
+      'เฉพาะเมื่อแพทย์หรือเภสัชกรให้ตารางสำหรับการเดินทางครั้งนี้';
+
+  @override
+  String get medReview => 'ตรวจและยืนยัน';
+
+  @override
+  String get medReviewIntro =>
+      'อ่านทวนอย่างละเอียด การเตือนจะเริ่มหลังจากคุณยืนยันเท่านั้น';
+
+  @override
+  String get medConfirm => 'ยืนยันและเปิดการเตือน';
+
+  @override
+  String get medChange => 'แก้ไข';
+
+  @override
+  String get medDraft => 'ยังไม่ยืนยัน: ไม่มีการเตือน';
+
+  @override
+  String get medOn => 'เปิดการเตือนแล้ว';
+
+  @override
+  String get medTripScheduleActive => 'กำลังใช้ตารางการเดินทาง';
+
+  @override
+  String get medToday => '24 ชั่วโมงข้างหน้า';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'คือเวลา $time ที่ $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'คือเวลา $time ของวันถัดไปที่ $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'คือเวลา $time ของวันก่อนหน้าที่ $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'กำลังจะถึง';
+
+  @override
+  String get medStatusDue => 'ถึงเวลาแล้ว';
+
+  @override
+  String get medStatusSnoozed => 'เลื่อนเตือน';
+
+  @override
+  String get medStatusTaken => 'กินแล้ว';
+
+  @override
+  String get medStatusDismissed => 'ปิดแล้ว ไม่ได้บันทึกว่ากินแล้ว';
+
+  @override
+  String get medStatusMissed =>
+      'พลาดไป โปรดตรวจแผนของคุณหรือปรึกษาผู้เชี่ยวชาญก่อนกินยาที่ล่าช้า';
+
+  @override
+  String get medTaken => 'กินแล้ว';
+
+  @override
+  String get medSnooze => 'เตือนอีกใน 10 นาที';
+
+  @override
+  String get medDismiss => 'ปิด';
+
+  @override
+  String get medShowNames => 'แสดงชื่อยาในการแจ้งเตือน';
+
+  @override
+  String get medShowNamesHint =>
+      'เมื่อปิด หน้าจอล็อกจะแสดงเพียงว่าถึงเวลากิจวัตรของคุณ';
+
+  @override
+  String get medClockChange => 'เลื่อนเพราะการปรับเวลา';
+
+  @override
+  String get medDelete => 'ลบการเตือน';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return 'ลบ $label และประวัติใช่ไหม';
+  }
 }

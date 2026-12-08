@@ -435,4 +435,150 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'সরাসরি তথ্য পাওয়া যাচ্ছে না';
+
+  @override
+  String get medTitle => 'ওষুধের রিমাইন্ডার';
+
+  @override
+  String get medSubtitle =>
+      'আপনার নিজের সময়সূচি, ঠিক সময়ে মনে করানো, অফলাইনেও';
+
+  @override
+  String get medNotAdvice =>
+      'আপনি যে সময়সূচি দেবেন রিমাইন্ডার সেটাই মেনে চলে। TravelBuddy কোনো চিকিৎসা পরামর্শ দেয় না। সময়সূচি বদলানোর আগে ডাক্তার বা ফার্মাসিস্টের সঙ্গে কথা বলুন।';
+
+  @override
+  String get medAdd => 'ওষুধের রিমাইন্ডার যোগ করুন';
+
+  @override
+  String get medEmpty => 'এখনো কোনো ওষুধের রিমাইন্ডার নেই।';
+
+  @override
+  String get medLabel => 'ওষুধের নাম, প্যাকেটে যেমন লেখা';
+
+  @override
+  String get medInstructions => 'ডাক্তার বা ফার্মাসিস্টের নির্দেশনা';
+
+  @override
+  String get medInstructionsHint =>
+      'আপনি যেভাবে লিখবেন হুবহু সেভাবেই রাখা হবে; অ্যাপ কখনো বদলায় না';
+
+  @override
+  String get medTimes => 'সময়';
+
+  @override
+  String get medAddTime => 'সময় যোগ করুন';
+
+  @override
+  String get medZone => 'এই সময়গুলোর সময় অঞ্চল';
+
+  @override
+  String get medZoneInvalid => 'তালিকা থেকে একটি সময় অঞ্চল বেছে নিন।';
+
+  @override
+  String get medUsePhoneZone => 'এই ফোনের সময় অঞ্চল ব্যবহার করুন';
+
+  @override
+  String get medNeedTime => 'অন্তত একটি সময় যোগ করুন।';
+
+  @override
+  String get medNeedLabel => 'ওষুধের নাম লিখুন।';
+
+  @override
+  String medSimilar(String label) {
+    return 'এটি আগে সংরক্ষিত $label-এর মতো দেখাচ্ছে। নিশ্চিত করার আগে দুটোই মিলিয়ে দেখুন।';
+  }
+
+  @override
+  String get medReplacement => 'ভ্রমণের সময় আলাদা সময়সূচি ব্যবহার করুন';
+
+  @override
+  String get medReplacementHint =>
+      'শুধু তখনই, যদি আপনার ডাক্তার বা ফার্মাসিস্ট এই ভ্রমণের জন্য একটি দিয়ে থাকেন।';
+
+  @override
+  String get medReview => 'দেখে নিশ্চিত করুন';
+
+  @override
+  String get medReviewIntro =>
+      'মন দিয়ে আবার পড়ুন। আপনি নিশ্চিত করার পরেই রিমাইন্ডার শুরু হবে।';
+
+  @override
+  String get medConfirm => 'নিশ্চিত করে রিমাইন্ডার চালু করুন';
+
+  @override
+  String get medChange => 'বদলান';
+
+  @override
+  String get medDraft => 'নিশ্চিত নয়: কোনো রিমাইন্ডার নেই';
+
+  @override
+  String get medOn => 'রিমাইন্ডার চালু';
+
+  @override
+  String get medTripScheduleActive => 'ভ্রমণের সময়সূচি চলছে';
+
+  @override
+  String get medToday => 'পরের ২৪ ঘণ্টা';
+
+  @override
+  String medPreview(String time, String place) {
+    return '$place-এ তখন $time';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return '$place-এ তখন পরের দিন $time';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return '$place-এ তখন আগের দিন $time';
+  }
+
+  @override
+  String get medStatusUpcoming => 'আসন্ন';
+
+  @override
+  String get medStatusDue => 'এখন খাওয়ার সময়';
+
+  @override
+  String get medStatusSnoozed => 'স্নুজ করা';
+
+  @override
+  String get medStatusTaken => 'খাওয়া হয়েছে';
+
+  @override
+  String get medStatusDismissed => 'বন্ধ করা হয়েছে, খাওয়া হিসেবে চিহ্নিত নয়';
+
+  @override
+  String get medStatusMissed =>
+      'বাদ পড়েছে। দেরিতে খাওয়ার আগে আপনার সময়সূচি দেখুন বা কোনো বিশেষজ্ঞকে জিজ্ঞাসা করুন।';
+
+  @override
+  String get medTaken => 'খেয়েছি';
+
+  @override
+  String get medSnooze => '১০ মিনিট পরে মনে করান';
+
+  @override
+  String get medDismiss => 'বন্ধ করুন';
+
+  @override
+  String get medShowNames => 'নোটিফিকেশনে ওষুধের নাম দেখান';
+
+  @override
+  String get medShowNamesHint =>
+      'বন্ধ থাকলে লক স্ক্রিনে শুধু লেখা থাকবে যে আপনার রুটিনের সময় হয়েছে।';
+
+  @override
+  String get medClockChange => 'ঘড়ির সময় বদলের কারণে সরানো';
+
+  @override
+  String get medDelete => 'রিমাইন্ডার মুছুন';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '$label এবং এর ইতিহাস মুছবেন?';
+  }
 }

@@ -435,4 +435,149 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'Live status unavailable';
+
+  @override
+  String get medTitle => 'Medicine reminders';
+
+  @override
+  String get medSubtitle => 'Your own schedule, reminded on time, even offline';
+
+  @override
+  String get medNotAdvice =>
+      'Reminders follow the schedule you enter. TravelBuddy does not give medical advice. Ask a doctor or pharmacist before changing a schedule.';
+
+  @override
+  String get medAdd => 'Add a medicine reminder';
+
+  @override
+  String get medEmpty => 'No medicine reminders yet.';
+
+  @override
+  String get medLabel => 'Medicine name, exactly as on the package';
+
+  @override
+  String get medInstructions => 'Instructions from your doctor or pharmacist';
+
+  @override
+  String get medInstructionsHint =>
+      'Kept exactly as you type them; the app never changes them';
+
+  @override
+  String get medTimes => 'Times';
+
+  @override
+  String get medAddTime => 'Add a time';
+
+  @override
+  String get medZone => 'Time zone of these times';
+
+  @override
+  String get medZoneInvalid => 'Choose a time zone from the list.';
+
+  @override
+  String get medUsePhoneZone => 'Use this phone\'s time zone';
+
+  @override
+  String get medNeedTime => 'Add at least one time.';
+
+  @override
+  String get medNeedLabel => 'Enter the medicine name.';
+
+  @override
+  String medSimilar(String label) {
+    return 'This looks like $label, which is already saved. Check both before you confirm.';
+  }
+
+  @override
+  String get medReplacement => 'Use a different schedule during the trip';
+
+  @override
+  String get medReplacementHint =>
+      'Only if your doctor or pharmacist gave you one for this trip.';
+
+  @override
+  String get medReview => 'Check and confirm';
+
+  @override
+  String get medReviewIntro =>
+      'Read this back carefully. Reminders start only after you confirm.';
+
+  @override
+  String get medConfirm => 'Confirm and turn on reminders';
+
+  @override
+  String get medChange => 'Change';
+
+  @override
+  String get medDraft => 'Not confirmed: no reminders';
+
+  @override
+  String get medOn => 'Reminders on';
+
+  @override
+  String get medTripScheduleActive => 'Using your trip schedule';
+
+  @override
+  String get medToday => 'Next 24 hours';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'That is $time in $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'That is $time the next day in $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'That is $time the day before in $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'Upcoming';
+
+  @override
+  String get medStatusDue => 'Due now';
+
+  @override
+  String get medStatusSnoozed => 'Snoozed';
+
+  @override
+  String get medStatusTaken => 'Taken';
+
+  @override
+  String get medStatusDismissed => 'Dismissed, not marked as taken';
+
+  @override
+  String get medStatusMissed =>
+      'Missed. Check your plan or ask a professional before taking a late dose.';
+
+  @override
+  String get medTaken => 'Taken';
+
+  @override
+  String get medSnooze => 'Snooze 10 min';
+
+  @override
+  String get medDismiss => 'Dismiss';
+
+  @override
+  String get medShowNames => 'Show medicine names in notifications';
+
+  @override
+  String get medShowNamesHint =>
+      'When off, the lock screen only says it is time for your routine.';
+
+  @override
+  String get medClockChange => 'Moved by a clock change';
+
+  @override
+  String get medDelete => 'Delete reminder';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return 'Delete $label and its history?';
+  }
 }

@@ -438,4 +438,150 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'Không có trạng thái trực tiếp';
+
+  @override
+  String get medTitle => 'Nhắc uống thuốc';
+
+  @override
+  String get medSubtitle =>
+      'Lịch của riêng bạn, nhắc đúng giờ, cả khi ngoại tuyến';
+
+  @override
+  String get medNotAdvice =>
+      'Lời nhắc theo đúng lịch bạn nhập. TravelBuddy không đưa ra lời khuyên y tế. Hãy hỏi bác sĩ hoặc dược sĩ trước khi đổi lịch.';
+
+  @override
+  String get medAdd => 'Thêm lời nhắc uống thuốc';
+
+  @override
+  String get medEmpty => 'Chưa có lời nhắc uống thuốc nào.';
+
+  @override
+  String get medLabel => 'Tên thuốc, đúng như trên bao bì';
+
+  @override
+  String get medInstructions => 'Hướng dẫn của bác sĩ hoặc dược sĩ';
+
+  @override
+  String get medInstructionsHint =>
+      'Được giữ đúng như bạn nhập; ứng dụng không bao giờ thay đổi';
+
+  @override
+  String get medTimes => 'Giờ';
+
+  @override
+  String get medAddTime => 'Thêm giờ';
+
+  @override
+  String get medZone => 'Múi giờ của các giờ này';
+
+  @override
+  String get medZoneInvalid => 'Chọn múi giờ trong danh sách.';
+
+  @override
+  String get medUsePhoneZone => 'Dùng múi giờ của điện thoại này';
+
+  @override
+  String get medNeedTime => 'Thêm ít nhất một giờ.';
+
+  @override
+  String get medNeedLabel => 'Nhập tên thuốc.';
+
+  @override
+  String medSimilar(String label) {
+    return 'Tên này giống $label đã lưu. Hãy kiểm tra cả hai trước khi xác nhận.';
+  }
+
+  @override
+  String get medReplacement => 'Dùng lịch khác trong chuyến đi';
+
+  @override
+  String get medReplacementHint =>
+      'Chỉ khi bác sĩ hoặc dược sĩ đã cho bạn lịch cho chuyến đi này.';
+
+  @override
+  String get medReview => 'Kiểm tra và xác nhận';
+
+  @override
+  String get medReviewIntro =>
+      'Hãy đọc lại cẩn thận. Lời nhắc chỉ bắt đầu sau khi bạn xác nhận.';
+
+  @override
+  String get medConfirm => 'Xác nhận và bật lời nhắc';
+
+  @override
+  String get medChange => 'Thay đổi';
+
+  @override
+  String get medDraft => 'Chưa xác nhận: không có lời nhắc';
+
+  @override
+  String get medOn => 'Lời nhắc đang bật';
+
+  @override
+  String get medTripScheduleActive => 'Đang dùng lịch chuyến đi';
+
+  @override
+  String get medToday => '24 giờ tới';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'Tức là $time tại $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'Tức là $time ngày hôm sau tại $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'Tức là $time ngày hôm trước tại $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'Sắp tới';
+
+  @override
+  String get medStatusDue => 'Đến giờ uống';
+
+  @override
+  String get medStatusSnoozed => 'Đã hoãn';
+
+  @override
+  String get medStatusTaken => 'Đã uống';
+
+  @override
+  String get medStatusDismissed => 'Đã đóng, chưa đánh dấu là đã uống';
+
+  @override
+  String get medStatusMissed =>
+      'Đã lỡ. Hãy xem lại kế hoạch hoặc hỏi chuyên gia trước khi uống liều muộn.';
+
+  @override
+  String get medTaken => 'Đã uống';
+
+  @override
+  String get medSnooze => 'Nhắc lại sau 10 phút';
+
+  @override
+  String get medDismiss => 'Đóng';
+
+  @override
+  String get medShowNames => 'Hiện tên thuốc trong thông báo';
+
+  @override
+  String get medShowNamesHint =>
+      'Khi tắt, màn hình khóa chỉ báo đã đến giờ thói quen của bạn.';
+
+  @override
+  String get medClockChange => 'Bị dời do đổi giờ';
+
+  @override
+  String get medDelete => 'Xóa lời nhắc';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return 'Xóa $label và lịch sử?';
+  }
 }

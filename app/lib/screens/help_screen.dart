@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
 import '../widgets/purpose_page.dart';
 
@@ -24,6 +25,20 @@ class HelpScreen extends StatelessWidget {
           label: Text(l.helpFindNumbers),
           onPressed: () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const CoverageScreen()),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            key: const Key('help-medication'),
+            leading: const Icon(Icons.medication_outlined),
+            title: Text(l.medTitle),
+            subtitle: Text(l.medSubtitle),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const MedicationListScreen(),
+              ),
+            ),
           ),
         ),
       ],

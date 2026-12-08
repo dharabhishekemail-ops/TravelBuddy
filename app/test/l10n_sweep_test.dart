@@ -30,7 +30,11 @@ void main() {
       });
 
       await tester.pumpWidget(
-        TravelBuddyApp(settings: settings, book: await currentBook()),
+        TravelBuddyApp(
+          settings: settings,
+          book: await currentBook(),
+          medication: await currentMedication(),
+        ),
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'welcome in ${ui.tag}');

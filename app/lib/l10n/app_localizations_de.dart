@@ -439,4 +439,150 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'Live-Status nicht verfügbar';
+
+  @override
+  String get medTitle => 'Medikamenten-Erinnerungen';
+
+  @override
+  String get medSubtitle =>
+      'Dein eigener Plan, pünktlich erinnert, auch offline';
+
+  @override
+  String get medNotAdvice =>
+      'Erinnerungen folgen dem Plan, den du eingibst. TravelBuddy gibt keinen medizinischen Rat. Frag eine Ärztin, einen Arzt oder die Apotheke, bevor du einen Plan änderst.';
+
+  @override
+  String get medAdd => 'Medikamenten-Erinnerung hinzufügen';
+
+  @override
+  String get medEmpty => 'Noch keine Medikamenten-Erinnerungen.';
+
+  @override
+  String get medLabel => 'Name des Medikaments, genau wie auf der Packung';
+
+  @override
+  String get medInstructions => 'Anweisungen von Arzt oder Apotheke';
+
+  @override
+  String get medInstructionsHint =>
+      'Wird genau so gespeichert, wie du es eingibst; die App ändert es nie';
+
+  @override
+  String get medTimes => 'Uhrzeiten';
+
+  @override
+  String get medAddTime => 'Uhrzeit hinzufügen';
+
+  @override
+  String get medZone => 'Zeitzone dieser Uhrzeiten';
+
+  @override
+  String get medZoneInvalid => 'Wähle eine Zeitzone aus der Liste.';
+
+  @override
+  String get medUsePhoneZone => 'Zeitzone dieses Telefons verwenden';
+
+  @override
+  String get medNeedTime => 'Füge mindestens eine Uhrzeit hinzu.';
+
+  @override
+  String get medNeedLabel => 'Gib den Namen des Medikaments ein.';
+
+  @override
+  String medSimilar(String label) {
+    return 'Das ähnelt $label, das schon gespeichert ist. Prüfe beides, bevor du bestätigst.';
+  }
+
+  @override
+  String get medReplacement => 'Während der Reise einen anderen Plan verwenden';
+
+  @override
+  String get medReplacementHint =>
+      'Nur wenn Arzt oder Apotheke dir einen für diese Reise gegeben haben.';
+
+  @override
+  String get medReview => 'Prüfen und bestätigen';
+
+  @override
+  String get medReviewIntro =>
+      'Lies das sorgfältig. Erinnerungen beginnen erst nach deiner Bestätigung.';
+
+  @override
+  String get medConfirm => 'Bestätigen und Erinnerungen einschalten';
+
+  @override
+  String get medChange => 'Ändern';
+
+  @override
+  String get medDraft => 'Nicht bestätigt: keine Erinnerungen';
+
+  @override
+  String get medOn => 'Erinnerungen an';
+
+  @override
+  String get medTripScheduleActive => 'Reiseplan wird verwendet';
+
+  @override
+  String get medToday => 'Nächste 24 Stunden';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'Das ist $time in $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'Das ist $time am nächsten Tag in $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'Das ist $time am Vortag in $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'Demnächst';
+
+  @override
+  String get medStatusDue => 'Jetzt fällig';
+
+  @override
+  String get medStatusSnoozed => 'Später erinnern';
+
+  @override
+  String get medStatusTaken => 'Genommen';
+
+  @override
+  String get medStatusDismissed => 'Geschlossen, nicht als genommen markiert';
+
+  @override
+  String get medStatusMissed =>
+      'Verpasst. Prüfe deinen Plan oder frag eine Fachperson, bevor du eine Dosis verspätet nimmst.';
+
+  @override
+  String get medTaken => 'Genommen';
+
+  @override
+  String get medSnooze => 'In 10 Min. erinnern';
+
+  @override
+  String get medDismiss => 'Schließen';
+
+  @override
+  String get medShowNames => 'Medikamentennamen in Benachrichtigungen anzeigen';
+
+  @override
+  String get medShowNamesHint =>
+      'Aus: Der Sperrbildschirm sagt nur, dass es Zeit für deine Routine ist.';
+
+  @override
+  String get medClockChange => 'Durch Zeitumstellung verschoben';
+
+  @override
+  String get medDelete => 'Erinnerung löschen';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '$label und den Verlauf löschen?';
+  }
 }

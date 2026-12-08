@@ -421,6 +421,146 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => '实时状态不可用';
+
+  @override
+  String get medTitle => '服药提醒';
+
+  @override
+  String get medSubtitle => '按你自己的时间表准时提醒，离线也可用';
+
+  @override
+  String get medNotAdvice =>
+      '提醒按你输入的时间表执行。TravelBuddy 不提供医疗建议。更改时间表前请咨询医生或药剂师。';
+
+  @override
+  String get medAdd => '添加服药提醒';
+
+  @override
+  String get medEmpty => '还没有服药提醒。';
+
+  @override
+  String get medLabel => '药品名称，与包装上完全一致';
+
+  @override
+  String get medInstructions => '医生或药剂师的用药说明';
+
+  @override
+  String get medInstructionsHint => '按你输入的原样保存，应用绝不会修改';
+
+  @override
+  String get medTimes => '时间';
+
+  @override
+  String get medAddTime => '添加时间';
+
+  @override
+  String get medZone => '这些时间所在的时区';
+
+  @override
+  String get medZoneInvalid => '请从列表中选择时区。';
+
+  @override
+  String get medUsePhoneZone => '使用本机时区';
+
+  @override
+  String get medNeedTime => '请至少添加一个时间。';
+
+  @override
+  String get medNeedLabel => '请输入药品名称。';
+
+  @override
+  String medSimilar(String label) {
+    return '这与已保存的 $label 相似。确认前请核对两者。';
+  }
+
+  @override
+  String get medReplacement => '旅行期间使用另一个时间表';
+
+  @override
+  String get medReplacementHint => '仅在医生或药剂师为这次旅行给了你一个时间表时使用。';
+
+  @override
+  String get medReview => '核对并确认';
+
+  @override
+  String get medReviewIntro => '请仔细读一遍。确认后才会开始提醒。';
+
+  @override
+  String get medConfirm => '确认并开启提醒';
+
+  @override
+  String get medChange => '修改';
+
+  @override
+  String get medDraft => '未确认：不会提醒';
+
+  @override
+  String get medOn => '提醒已开启';
+
+  @override
+  String get medTripScheduleActive => '正在使用旅行时间表';
+
+  @override
+  String get medToday => '未来 24 小时';
+
+  @override
+  String medPreview(String time, String place) {
+    return '在$place是 $time';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return '在$place是次日 $time';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return '在$place是前一天 $time';
+  }
+
+  @override
+  String get medStatusUpcoming => '即将到来';
+
+  @override
+  String get medStatusDue => '现在该服药';
+
+  @override
+  String get medStatusSnoozed => '已稍后提醒';
+
+  @override
+  String get medStatusTaken => '已服用';
+
+  @override
+  String get medStatusDismissed => '已关闭，未标记为已服用';
+
+  @override
+  String get medStatusMissed => '已错过。服用迟到的剂量前，请核对你的计划或咨询专业人士。';
+
+  @override
+  String get medTaken => '已服用';
+
+  @override
+  String get medSnooze => '10 分钟后提醒';
+
+  @override
+  String get medDismiss => '关闭';
+
+  @override
+  String get medShowNames => '在通知中显示药品名称';
+
+  @override
+  String get medShowNamesHint => '关闭时，锁屏只会显示“到你的日常事项时间了”。';
+
+  @override
+  String get medClockChange => '因时钟调整而移动';
+
+  @override
+  String get medDelete => '删除提醒';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '删除 $label 及其记录？';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -839,4 +979,143 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get factLiveUnavailable => '即時狀態無法取得';
+
+  @override
+  String get medTitle => '服藥提醒';
+
+  @override
+  String get medSubtitle => '依你自己的時間表準時提醒，離線也可用';
+
+  @override
+  String get medNotAdvice => '提醒依你輸入的時間表執行。TravelBuddy 不提供醫療建議。變更時間表前請諮詢醫師或藥師。';
+
+  @override
+  String get medAdd => '新增服藥提醒';
+
+  @override
+  String get medEmpty => '還沒有服藥提醒。';
+
+  @override
+  String get medLabel => '藥品名稱，與包裝上完全一致';
+
+  @override
+  String get medInstructions => '醫師或藥師的用藥指示';
+
+  @override
+  String get medInstructionsHint => '依你輸入的原樣保存，應用程式絕不會修改';
+
+  @override
+  String get medTimes => '時間';
+
+  @override
+  String get medAddTime => '新增時間';
+
+  @override
+  String get medZone => '這些時間所在的時區';
+
+  @override
+  String get medZoneInvalid => '請從清單中選擇時區。';
+
+  @override
+  String get medUsePhoneZone => '使用本機時區';
+
+  @override
+  String get medNeedTime => '請至少新增一個時間。';
+
+  @override
+  String get medNeedLabel => '請輸入藥品名稱。';
+
+  @override
+  String medSimilar(String label) {
+    return '這與已儲存的 $label 相似。確認前請核對兩者。';
+  }
+
+  @override
+  String get medReplacement => '旅行期間使用另一個時間表';
+
+  @override
+  String get medReplacementHint => '僅在醫師或藥師為這次旅行給了你一個時間表時使用。';
+
+  @override
+  String get medReview => '核對並確認';
+
+  @override
+  String get medReviewIntro => '請仔細讀一遍。確認後才會開始提醒。';
+
+  @override
+  String get medConfirm => '確認並開啟提醒';
+
+  @override
+  String get medChange => '修改';
+
+  @override
+  String get medDraft => '未確認：不會提醒';
+
+  @override
+  String get medOn => '提醒已開啟';
+
+  @override
+  String get medTripScheduleActive => '正在使用旅行時間表';
+
+  @override
+  String get medToday => '未來 24 小時';
+
+  @override
+  String medPreview(String time, String place) {
+    return '在$place是 $time';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return '在$place是隔天 $time';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return '在$place是前一天 $time';
+  }
+
+  @override
+  String get medStatusUpcoming => '即將到來';
+
+  @override
+  String get medStatusDue => '現在該服藥';
+
+  @override
+  String get medStatusSnoozed => '已稍後提醒';
+
+  @override
+  String get medStatusTaken => '已服用';
+
+  @override
+  String get medStatusDismissed => '已關閉，未標記為已服用';
+
+  @override
+  String get medStatusMissed => '已錯過。服用遲到的劑量前，請核對你的計畫或諮詢專業人士。';
+
+  @override
+  String get medTaken => '已服用';
+
+  @override
+  String get medSnooze => '10 分鐘後提醒';
+
+  @override
+  String get medDismiss => '關閉';
+
+  @override
+  String get medShowNames => '在通知中顯示藥品名稱';
+
+  @override
+  String get medShowNamesHint => '關閉時，鎖定畫面只會顯示「到你的日常事項時間了」。';
+
+  @override
+  String get medClockChange => '因時鐘調整而移動';
+
+  @override
+  String get medDelete => '刪除提醒';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '刪除 $label 及其紀錄？';
+  }
 }

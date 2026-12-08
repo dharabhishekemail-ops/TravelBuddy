@@ -438,4 +438,152 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'Estado en directo no disponible';
+
+  @override
+  String get medTitle => 'Recordatorios de medicación';
+
+  @override
+  String get medSubtitle =>
+      'Tu propio horario, recordado a tiempo, incluso sin conexión';
+
+  @override
+  String get medNotAdvice =>
+      'Los recordatorios siguen el horario que introduces. TravelBuddy no da consejo médico. Consulta a un médico o farmacéutico antes de cambiar un horario.';
+
+  @override
+  String get medAdd => 'Añadir recordatorio de medicación';
+
+  @override
+  String get medEmpty => 'Aún no hay recordatorios de medicación.';
+
+  @override
+  String get medLabel =>
+      'Nombre del medicamento, tal como aparece en el envase';
+
+  @override
+  String get medInstructions => 'Instrucciones de tu médico o farmacéutico';
+
+  @override
+  String get medInstructionsHint =>
+      'Se guardan tal como las escribes; la app nunca las cambia';
+
+  @override
+  String get medTimes => 'Horas';
+
+  @override
+  String get medAddTime => 'Añadir una hora';
+
+  @override
+  String get medZone => 'Zona horaria de estas horas';
+
+  @override
+  String get medZoneInvalid => 'Elige una zona horaria de la lista.';
+
+  @override
+  String get medUsePhoneZone => 'Usar la zona horaria de este teléfono';
+
+  @override
+  String get medNeedTime => 'Añade al menos una hora.';
+
+  @override
+  String get medNeedLabel => 'Escribe el nombre del medicamento.';
+
+  @override
+  String medSimilar(String label) {
+    return 'Se parece a $label, que ya está guardado. Revisa ambos antes de confirmar.';
+  }
+
+  @override
+  String get medReplacement => 'Usar otro horario durante el viaje';
+
+  @override
+  String get medReplacementHint =>
+      'Solo si tu médico o farmacéutico te dio uno para este viaje.';
+
+  @override
+  String get medReview => 'Revisar y confirmar';
+
+  @override
+  String get medReviewIntro =>
+      'Léelo con atención. Los recordatorios empiezan solo cuando confirmes.';
+
+  @override
+  String get medConfirm => 'Confirmar y activar recordatorios';
+
+  @override
+  String get medChange => 'Cambiar';
+
+  @override
+  String get medDraft => 'Sin confirmar: no hay recordatorios';
+
+  @override
+  String get medOn => 'Recordatorios activados';
+
+  @override
+  String get medTripScheduleActive => 'Usando el horario del viaje';
+
+  @override
+  String get medToday => 'Próximas 24 horas';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'Son las $time en $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'Son las $time del día siguiente en $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'Son las $time del día anterior en $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'Próxima';
+
+  @override
+  String get medStatusDue => 'Toca ahora';
+
+  @override
+  String get medStatusSnoozed => 'Pospuesta';
+
+  @override
+  String get medStatusTaken => 'Tomada';
+
+  @override
+  String get medStatusDismissed => 'Descartada, no marcada como tomada';
+
+  @override
+  String get medStatusMissed =>
+      'Omitida. Revisa tu plan o consulta a un profesional antes de tomar una dosis tarde.';
+
+  @override
+  String get medTaken => 'Tomada';
+
+  @override
+  String get medSnooze => 'Posponer 10 min';
+
+  @override
+  String get medDismiss => 'Descartar';
+
+  @override
+  String get medShowNames =>
+      'Mostrar nombres de medicamentos en las notificaciones';
+
+  @override
+  String get medShowNamesHint =>
+      'Si está desactivado, la pantalla de bloqueo solo dice que es la hora de tu rutina.';
+
+  @override
+  String get medClockChange => 'Movida por un cambio de hora';
+
+  @override
+  String get medDelete => 'Eliminar recordatorio';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '¿Eliminar $label y su historial?';
+  }
 }

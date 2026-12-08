@@ -24,7 +24,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-19 | Purchase handoff | todo | |
 | WP-20 | Local knowledge | todo | |
 | WP-21 | Safety | todo | |
-| WP-22 | Medication | todo | |
+| WP-22 | Medication | done (8-Dec-2026) | `lib/medication/`: Help > Medicine reminders. Label and instructions kept exactly as typed, the app writes no dosing advice; a plan reminds nothing until the traveler confirms a read-back, and any edit needs confirming again; similar names flagged (MED-01). Schedules keep their IANA zone; destination-time preview for the active trip; a replacement trip schedule only when the traveler supplies it, with the active schedule shown (MED-02). Stable dose ids so a repeated DST hour, reboot or duplicate event cannot duplicate a dose; DST gaps moved forward and flagged; Taken, Snooze, Dismiss kept distinct, dismissal never taken, a second Taken ignored; missed doses point to the plan or a professional (MED-03, MED-05). Generic lock-screen wording by default, stored apart from trips; deleting erases history (MED-04, PRV-02). 43 strings in 18 languages. 34 tests incl. X04, X05, X06, X11, DST gap, date line, UC-39 end to end, sweep in all languages. Later: OS notification delivery and permission status (WP-16), encrypted storage (WP-23), caregiver sharing (WP-32) |
 | WP-23 | Privacy and accessibility | todo | |
 | WP-24 | Revenue | todo | |
 | WP-25 | Merchant campaigns | todo | |

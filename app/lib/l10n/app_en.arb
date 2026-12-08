@@ -578,5 +578,211 @@
   "factLiveUnavailable": "Live status unavailable",
   "@factLiveUnavailable": {
     "description": "Shown when a live update has expired. The traveler must not rely on it."
+  },
+  "medTitle": "Medicine reminders",
+  "@medTitle": {
+    "description": "Screen title and Help entry."
+  },
+  "medSubtitle": "Your own schedule, reminded on time, even offline",
+  "@medSubtitle": {
+    "description": "Subtitle of the Help entry."
+  },
+  "medNotAdvice": "Reminders follow the schedule you enter. TravelBuddy does not give medical advice. Ask a doctor or pharmacist before changing a schedule.",
+  "@medNotAdvice": {
+    "description": "Shown on the list. MED-01: the app never creates dosing instructions. Keep the meaning exact."
+  },
+  "medAdd": "Add a medicine reminder",
+  "@medAdd": {
+    "description": "Button."
+  },
+  "medEmpty": "No medicine reminders yet.",
+  "@medEmpty": {
+    "description": "Empty list."
+  },
+  "medLabel": "Medicine name, exactly as on the package",
+  "@medLabel": {
+    "description": "Form label."
+  },
+  "medInstructions": "Instructions from your doctor or pharmacist",
+  "@medInstructions": {
+    "description": "Form label."
+  },
+  "medInstructionsHint": "Kept exactly as you type them; the app never changes them",
+  "@medInstructionsHint": {
+    "description": "Hint under the instructions field."
+  },
+  "medTimes": "Times",
+  "@medTimes": {
+    "description": "Form label: the times of day for this medicine."
+  },
+  "medAddTime": "Add a time",
+  "@medAddTime": {
+    "description": "Button that opens a time picker."
+  },
+  "medZone": "Time zone of these times",
+  "@medZone": {
+    "description": "Form label, for example Asia/Kolkata."
+  },
+  "medZoneInvalid": "Choose a time zone from the list.",
+  "@medZoneInvalid": {
+    "description": "Validation message."
+  },
+  "medUsePhoneZone": "Use this phone's time zone",
+  "@medUsePhoneZone": {
+    "description": "Button."
+  },
+  "medNeedTime": "Add at least one time.",
+  "@medNeedTime": {
+    "description": "Validation message."
+  },
+  "medNeedLabel": "Enter the medicine name.",
+  "@medNeedLabel": {
+    "description": "Validation message."
+  },
+  "medSimilar": "This looks like {label}, which is already saved. Check both before you confirm.",
+  "@medSimilar": {
+    "description": "Warning when two medicine names are similar. MED-01.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "medReplacement": "Use a different schedule during the trip",
+  "@medReplacement": {
+    "description": "Switch. MED-02: only a schedule supplied by the traveler's doctor or pharmacist."
+  },
+  "medReplacementHint": "Only if your doctor or pharmacist gave you one for this trip.",
+  "@medReplacementHint": {
+    "description": "Hint under the switch."
+  },
+  "medReview": "Check and confirm",
+  "@medReview": {
+    "description": "Screen title and button: read back before reminders start."
+  },
+  "medReviewIntro": "Read this back carefully. Reminders start only after you confirm.",
+  "@medReviewIntro": {
+    "description": "Text at the top of the read-back screen."
+  },
+  "medConfirm": "Confirm and turn on reminders",
+  "@medConfirm": {
+    "description": "Button."
+  },
+  "medChange": "Change",
+  "@medChange": {
+    "description": "Button: go back and edit."
+  },
+  "medDraft": "Not confirmed: no reminders",
+  "@medDraft": {
+    "description": "Status of a plan that is saved but not confirmed."
+  },
+  "medOn": "Reminders on",
+  "@medOn": {
+    "description": "Status of a confirmed plan."
+  },
+  "medTripScheduleActive": "Using your trip schedule",
+  "@medTripScheduleActive": {
+    "description": "Shown when the replacement schedule is active."
+  },
+  "medToday": "Next 24 hours",
+  "@medToday": {
+    "description": "Section title: doses due soon."
+  },
+  "medPreview": "That is {time} in {place}",
+  "@medPreview": {
+    "description": "Destination-time preview, for example 'That is 11:30 in Japan'.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "medPreviewNextDay": "That is {time} the next day in {place}",
+  "@medPreviewNextDay": {
+    "description": "Destination-time preview when the date moves forward.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "medPreviewPrevDay": "That is {time} the day before in {place}",
+  "@medPreviewPrevDay": {
+    "description": "Destination-time preview when the date moves back.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "medStatusUpcoming": "Upcoming",
+  "@medStatusUpcoming": {
+    "description": "Dose status."
+  },
+  "medStatusDue": "Due now",
+  "@medStatusDue": {
+    "description": "Dose status."
+  },
+  "medStatusSnoozed": "Snoozed",
+  "@medStatusSnoozed": {
+    "description": "Dose status."
+  },
+  "medStatusTaken": "Taken",
+  "@medStatusTaken": {
+    "description": "Dose status: the traveler marked it taken."
+  },
+  "medStatusDismissed": "Dismissed, not marked as taken",
+  "@medStatusDismissed": {
+    "description": "Dose status. MED-05: a dismissal is never a taken dose."
+  },
+  "medStatusMissed": "Missed. Check your plan or ask a professional before taking a late dose.",
+  "@medStatusMissed": {
+    "description": "Dose status. MED-03: no advice on whether to take it."
+  },
+  "medTaken": "Taken",
+  "@medTaken": {
+    "description": "Button: I took this dose."
+  },
+  "medSnooze": "Snooze 10 min",
+  "@medSnooze": {
+    "description": "Button."
+  },
+  "medDismiss": "Dismiss",
+  "@medDismiss": {
+    "description": "Button: close the reminder without marking it taken."
+  },
+  "medShowNames": "Show medicine names in notifications",
+  "@medShowNames": {
+    "description": "Switch, off by default. MED-04."
+  },
+  "medShowNamesHint": "When off, the lock screen only says it is time for your routine.",
+  "@medShowNamesHint": {
+    "description": "Explanation under the switch."
+  },
+  "medClockChange": "Moved by a clock change",
+  "@medClockChange": {
+    "description": "Shown when a dose time fell into a daylight-saving gap."
+  },
+  "medDelete": "Delete reminder",
+  "@medDelete": {
+    "description": "Button."
+  },
+  "medDeleteConfirm": "Delete {label} and its history?",
+  "@medDeleteConfirm": {
+    "description": "Confirmation dialog.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   }
 }

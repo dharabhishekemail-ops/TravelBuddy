@@ -435,4 +435,149 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'الحالة المباشرة غير متاحة';
+
+  @override
+  String get medTitle => 'تذكيرات الدواء';
+
+  @override
+  String get medSubtitle => 'جدولك أنت، بتذكير في الوقت المحدد، حتى دون اتصال';
+
+  @override
+  String get medNotAdvice =>
+      'تتبع التذكيرات الجدول الذي تدخله. لا يقدّم TravelBuddy نصائح طبية. استشر طبيبًا أو صيدليًا قبل تغيير أي جدول.';
+
+  @override
+  String get medAdd => 'أضف تذكير دواء';
+
+  @override
+  String get medEmpty => 'لا توجد تذكيرات دواء بعد.';
+
+  @override
+  String get medLabel => 'اسم الدواء كما هو مكتوب على العبوة تمامًا';
+
+  @override
+  String get medInstructions => 'تعليمات طبيبك أو الصيدلي';
+
+  @override
+  String get medInstructionsHint =>
+      'تُحفظ كما تكتبها تمامًا، ولا يغيّرها التطبيق أبدًا';
+
+  @override
+  String get medTimes => 'الأوقات';
+
+  @override
+  String get medAddTime => 'أضف وقتًا';
+
+  @override
+  String get medZone => 'المنطقة الزمنية لهذه الأوقات';
+
+  @override
+  String get medZoneInvalid => 'اختر منطقة زمنية من القائمة.';
+
+  @override
+  String get medUsePhoneZone => 'استخدم المنطقة الزمنية لهذا الهاتف';
+
+  @override
+  String get medNeedTime => 'أضف وقتًا واحدًا على الأقل.';
+
+  @override
+  String get medNeedLabel => 'أدخل اسم الدواء.';
+
+  @override
+  String medSimilar(String label) {
+    return 'يشبه هذا $label المحفوظ مسبقًا. تحقّق من الاثنين قبل التأكيد.';
+  }
+
+  @override
+  String get medReplacement => 'استخدم جدولًا مختلفًا أثناء الرحلة';
+
+  @override
+  String get medReplacementHint =>
+      'فقط إذا أعطاك طبيبك أو الصيدلي جدولًا لهذه الرحلة.';
+
+  @override
+  String get medReview => 'راجع وأكّد';
+
+  @override
+  String get medReviewIntro =>
+      'اقرأ هذا بعناية. تبدأ التذكيرات فقط بعد أن تؤكّد.';
+
+  @override
+  String get medConfirm => 'أكّد وشغّل التذكيرات';
+
+  @override
+  String get medChange => 'تغيير';
+
+  @override
+  String get medDraft => 'غير مؤكَّد: لا تذكيرات';
+
+  @override
+  String get medOn => 'التذكيرات مفعّلة';
+
+  @override
+  String get medTripScheduleActive => 'يُستخدم جدول الرحلة';
+
+  @override
+  String get medToday => 'الساعات الـ 24 القادمة';
+
+  @override
+  String medPreview(String time, String place) {
+    return 'أي $time في $place';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return 'أي $time في اليوم التالي في $place';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return 'أي $time في اليوم السابق في $place';
+  }
+
+  @override
+  String get medStatusUpcoming => 'قادم';
+
+  @override
+  String get medStatusDue => 'حان وقت الجرعة';
+
+  @override
+  String get medStatusSnoozed => 'مؤجَّل';
+
+  @override
+  String get medStatusTaken => 'تم تناولها';
+
+  @override
+  String get medStatusDismissed => 'أُغلِق، ولم يُسجَّل كجرعة متناولة';
+
+  @override
+  String get medStatusMissed =>
+      'فاتت. راجع خطتك أو اسأل مختصًا قبل تناول جرعة متأخرة.';
+
+  @override
+  String get medTaken => 'تناولتها';
+
+  @override
+  String get medSnooze => 'ذكّرني بعد 10 دقائق';
+
+  @override
+  String get medDismiss => 'إغلاق';
+
+  @override
+  String get medShowNames => 'أظهر أسماء الأدوية في الإشعارات';
+
+  @override
+  String get medShowNamesHint =>
+      'عند الإيقاف، تقول شاشة القفل فقط إن موعد روتينك قد حان.';
+
+  @override
+  String get medClockChange => 'نُقل بسبب تغيير الساعة';
+
+  @override
+  String get medDelete => 'احذف التذكير';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return 'هل تريد حذف $label وسجلّه؟';
+  }
 }

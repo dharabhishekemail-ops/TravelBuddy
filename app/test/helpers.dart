@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/l10n/ui_locales.g.dart';
+import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
@@ -31,6 +32,9 @@ Future<AppSettings> freshSettings([Map<String, Object> prefs = const {}]) {
 
 /// The trip book over the same in-memory preferences as [freshSettings].
 Future<TripBook> currentBook() => TripBook.load();
+
+/// The medication book over the same in-memory preferences.
+Future<MedicationBook> currentMedication() => MedicationBook.load();
 
 /// Wraps a single screen with the app's localizations.
 Widget localized(Widget child, {Locale locale = const Locale('en')}) {

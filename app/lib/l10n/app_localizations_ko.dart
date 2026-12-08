@@ -426,4 +426,144 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => '실시간 정보를 사용할 수 없음';
+
+  @override
+  String get medTitle => '복약 알림';
+
+  @override
+  String get medSubtitle => '나만의 일정대로 제때 알림, 오프라인에서도';
+
+  @override
+  String get medNotAdvice =>
+      '알림은 입력한 일정을 따릅니다. TravelBuddy는 의학적 조언을 하지 않습니다. 일정을 바꾸기 전에 의사나 약사와 상의하세요.';
+
+  @override
+  String get medAdd => '복약 알림 추가';
+
+  @override
+  String get medEmpty => '아직 복약 알림이 없습니다.';
+
+  @override
+  String get medLabel => '약 이름 (포장에 적힌 그대로)';
+
+  @override
+  String get medInstructions => '의사나 약사의 지시';
+
+  @override
+  String get medInstructionsHint => '입력한 그대로 보관되며 앱이 바꾸지 않습니다';
+
+  @override
+  String get medTimes => '시간';
+
+  @override
+  String get medAddTime => '시간 추가';
+
+  @override
+  String get medZone => '이 시간들의 시간대';
+
+  @override
+  String get medZoneInvalid => '목록에서 시간대를 선택하세요.';
+
+  @override
+  String get medUsePhoneZone => '이 휴대폰의 시간대 사용';
+
+  @override
+  String get medNeedTime => '시간을 하나 이상 추가하세요.';
+
+  @override
+  String get medNeedLabel => '약 이름을 입력하세요.';
+
+  @override
+  String medSimilar(String label) {
+    return '이미 저장된 $label과(와) 비슷합니다. 확정하기 전에 둘 다 확인하세요.';
+  }
+
+  @override
+  String get medReplacement => '여행 중 다른 일정 사용';
+
+  @override
+  String get medReplacementHint => '의사나 약사가 이번 여행용 일정을 준 경우에만 사용하세요.';
+
+  @override
+  String get medReview => '확인 후 확정';
+
+  @override
+  String get medReviewIntro => '주의해서 다시 읽어 보세요. 확정한 후에만 알림이 시작됩니다.';
+
+  @override
+  String get medConfirm => '확정하고 알림 켜기';
+
+  @override
+  String get medChange => '변경';
+
+  @override
+  String get medDraft => '확정 안 됨: 알림 없음';
+
+  @override
+  String get medOn => '알림 켜짐';
+
+  @override
+  String get medTripScheduleActive => '여행 일정 사용 중';
+
+  @override
+  String get medToday => '앞으로 24시간';
+
+  @override
+  String medPreview(String time, String place) {
+    return '$place에서는 $time입니다';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return '$place에서는 다음 날 $time입니다';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return '$place에서는 전날 $time입니다';
+  }
+
+  @override
+  String get medStatusUpcoming => '예정';
+
+  @override
+  String get medStatusDue => '지금 복용';
+
+  @override
+  String get medStatusSnoozed => '다시 알림 대기';
+
+  @override
+  String get medStatusTaken => '복용함';
+
+  @override
+  String get medStatusDismissed => '닫음, 복용으로 표시하지 않음';
+
+  @override
+  String get medStatusMissed => '놓쳤습니다. 늦게 복용하기 전에 일정을 확인하거나 전문가에게 문의하세요.';
+
+  @override
+  String get medTaken => '복용함';
+
+  @override
+  String get medSnooze => '10분 후 다시 알림';
+
+  @override
+  String get medDismiss => '닫기';
+
+  @override
+  String get medShowNames => '알림에 약 이름 표시';
+
+  @override
+  String get medShowNamesHint => '끄면 잠금 화면에는 일과 시간이라는 안내만 표시됩니다.';
+
+  @override
+  String get medClockChange => '시간 변경으로 이동됨';
+
+  @override
+  String get medDelete => '알림 삭제';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '$label과(와) 기록을 삭제할까요?';
+  }
 }

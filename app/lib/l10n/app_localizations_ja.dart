@@ -423,4 +423,144 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'リアルタイム情報は利用できません';
+
+  @override
+  String get medTitle => '服薬リマインダー';
+
+  @override
+  String get medSubtitle => 'ご自身の予定どおりに、オフラインでもお知らせ';
+
+  @override
+  String get medNotAdvice =>
+      'リマインダーは入力された予定に従います。TravelBuddyは医療上の助言を行いません。予定を変える前に医師または薬剤師に相談してください。';
+
+  @override
+  String get medAdd => '服薬リマインダーを追加';
+
+  @override
+  String get medEmpty => '服薬リマインダーはまだありません。';
+
+  @override
+  String get medLabel => '薬の名前(パッケージの表記どおり)';
+
+  @override
+  String get medInstructions => '医師または薬剤師からの指示';
+
+  @override
+  String get medInstructionsHint => '入力したとおりに保存され、アプリが変更することはありません';
+
+  @override
+  String get medTimes => '時刻';
+
+  @override
+  String get medAddTime => '時刻を追加';
+
+  @override
+  String get medZone => 'これらの時刻のタイムゾーン';
+
+  @override
+  String get medZoneInvalid => '一覧からタイムゾーンを選んでください。';
+
+  @override
+  String get medUsePhoneZone => 'この端末のタイムゾーンを使う';
+
+  @override
+  String get medNeedTime => '時刻を1つ以上追加してください。';
+
+  @override
+  String get medNeedLabel => '薬の名前を入力してください。';
+
+  @override
+  String medSimilar(String label) {
+    return 'すでに保存されている$labelと似ています。確定する前に両方を確認してください。';
+  }
+
+  @override
+  String get medReplacement => '旅行中は別の予定を使う';
+
+  @override
+  String get medReplacementHint => '医師または薬剤師からこの旅行用の予定をもらっている場合のみ。';
+
+  @override
+  String get medReview => '確認して確定';
+
+  @override
+  String get medReviewIntro => 'よく読み返してください。リマインダーは確定後に始まります。';
+
+  @override
+  String get medConfirm => '確定してリマインダーをオンにする';
+
+  @override
+  String get medChange => '変更';
+
+  @override
+  String get medDraft => '未確定:リマインダーなし';
+
+  @override
+  String get medOn => 'リマインダーオン';
+
+  @override
+  String get medTripScheduleActive => '旅行用の予定を使用中';
+
+  @override
+  String get medToday => '今後24時間';
+
+  @override
+  String medPreview(String time, String place) {
+    return '$placeでは$timeです';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return '$placeでは翌日の$timeです';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return '$placeでは前日の$timeです';
+  }
+
+  @override
+  String get medStatusUpcoming => '予定';
+
+  @override
+  String get medStatusDue => '服用時刻です';
+
+  @override
+  String get medStatusSnoozed => 'スヌーズ中';
+
+  @override
+  String get medStatusTaken => '服用済み';
+
+  @override
+  String get medStatusDismissed => '閉じました(服用済みにはしていません)';
+
+  @override
+  String get medStatusMissed => '服用しそびれました。遅れて飲む前に、予定を確認するか専門家に相談してください。';
+
+  @override
+  String get medTaken => '服用済み';
+
+  @override
+  String get medSnooze => '10分後に再通知';
+
+  @override
+  String get medDismiss => '閉じる';
+
+  @override
+  String get medShowNames => '通知に薬の名前を表示する';
+
+  @override
+  String get medShowNamesHint => 'オフの場合、ロック画面には「いつもの習慣の時間です」とだけ表示されます。';
+
+  @override
+  String get medClockChange => '時刻の切り替えで移動';
+
+  @override
+  String get medDelete => 'リマインダーを削除';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '$labelとその記録を削除しますか?';
+  }
 }

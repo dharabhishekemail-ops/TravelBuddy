@@ -437,4 +437,150 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get factLiveUnavailable => 'Canlı durum kullanılamıyor';
+
+  @override
+  String get medTitle => 'İlaç hatırlatıcıları';
+
+  @override
+  String get medSubtitle =>
+      'Kendi programınız, zamanında hatırlatılır, çevrimdışı da';
+
+  @override
+  String get medNotAdvice =>
+      'Hatırlatıcılar girdiğiniz programı izler. TravelBuddy tıbbi tavsiye vermez. Bir programı değiştirmeden önce doktorunuza veya eczacınıza danışın.';
+
+  @override
+  String get medAdd => 'İlaç hatırlatıcısı ekle';
+
+  @override
+  String get medEmpty => 'Henüz ilaç hatırlatıcısı yok.';
+
+  @override
+  String get medLabel => 'İlacın adı, kutudaki gibi';
+
+  @override
+  String get medInstructions => 'Doktorunuzun veya eczacınızın talimatları';
+
+  @override
+  String get medInstructionsHint =>
+      'Yazdığınız gibi saklanır; uygulama asla değiştirmez';
+
+  @override
+  String get medTimes => 'Saatler';
+
+  @override
+  String get medAddTime => 'Saat ekle';
+
+  @override
+  String get medZone => 'Bu saatlerin saat dilimi';
+
+  @override
+  String get medZoneInvalid => 'Listeden bir saat dilimi seçin.';
+
+  @override
+  String get medUsePhoneZone => 'Bu telefonun saat dilimini kullan';
+
+  @override
+  String get medNeedTime => 'En az bir saat ekleyin.';
+
+  @override
+  String get medNeedLabel => 'İlacın adını girin.';
+
+  @override
+  String medSimilar(String label) {
+    return 'Bu, zaten kayıtlı olan $label ile benzer görünüyor. Onaylamadan önce ikisini de kontrol edin.';
+  }
+
+  @override
+  String get medReplacement => 'Seyahat sırasında farklı bir program kullan';
+
+  @override
+  String get medReplacementHint =>
+      'Yalnızca doktorunuz veya eczacınız bu seyahat için bir program verdiyse.';
+
+  @override
+  String get medReview => 'Kontrol et ve onayla';
+
+  @override
+  String get medReviewIntro =>
+      'Dikkatle tekrar okuyun. Hatırlatıcılar yalnızca onayladıktan sonra başlar.';
+
+  @override
+  String get medConfirm => 'Onayla ve hatırlatıcıları aç';
+
+  @override
+  String get medChange => 'Değiştir';
+
+  @override
+  String get medDraft => 'Onaylanmadı: hatırlatıcı yok';
+
+  @override
+  String get medOn => 'Hatırlatıcılar açık';
+
+  @override
+  String get medTripScheduleActive => 'Seyahat programı kullanılıyor';
+
+  @override
+  String get medToday => 'Sonraki 24 saat';
+
+  @override
+  String medPreview(String time, String place) {
+    return '$place saatiyle $time';
+  }
+
+  @override
+  String medPreviewNextDay(String time, String place) {
+    return '$place saatiyle ertesi gün $time';
+  }
+
+  @override
+  String medPreviewPrevDay(String time, String place) {
+    return '$place saatiyle önceki gün $time';
+  }
+
+  @override
+  String get medStatusUpcoming => 'Yaklaşan';
+
+  @override
+  String get medStatusDue => 'Şimdi zamanı';
+
+  @override
+  String get medStatusSnoozed => 'Ertelendi';
+
+  @override
+  String get medStatusTaken => 'Alındı';
+
+  @override
+  String get medStatusDismissed => 'Kapatıldı, alındı olarak işaretlenmedi';
+
+  @override
+  String get medStatusMissed =>
+      'Kaçırıldı. Geç bir doz almadan önce planınızı kontrol edin veya bir uzmana danışın.';
+
+  @override
+  String get medTaken => 'Aldım';
+
+  @override
+  String get medSnooze => '10 dk ertele';
+
+  @override
+  String get medDismiss => 'Kapat';
+
+  @override
+  String get medShowNames => 'Bildirimlerde ilaç adlarını göster';
+
+  @override
+  String get medShowNamesHint =>
+      'Kapalıyken kilit ekranı yalnızca rutininizin zamanı geldiğini söyler.';
+
+  @override
+  String get medClockChange => 'Saat değişikliği nedeniyle kaydırıldı';
+
+  @override
+  String get medDelete => 'Hatırlatıcıyı sil';
+
+  @override
+  String medDeleteConfirm(String label) {
+    return '$label ve geçmişi silinsin mi?';
+  }
 }

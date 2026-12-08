@@ -16,6 +16,7 @@ void main() {
       TravelBuddyApp(
         settings: await freshSettings(),
         book: await currentBook(),
+        medication: await currentMedication(),
       ),
     );
     await tester.pumpAndSettle();
@@ -37,6 +38,7 @@ void main() {
       TravelBuddyApp(
         settings: await freshSettings(),
         book: await currentBook(),
+        medication: await currentMedication(),
       ),
     );
     await tester.pumpAndSettle();
@@ -58,7 +60,11 @@ void main() {
     phoneSurface(tester);
     final settings = await freshSettings();
     await tester.pumpWidget(
-      TravelBuddyApp(settings: settings, book: await currentBook()),
+      TravelBuddyApp(
+        settings: settings,
+        book: await currentBook(),
+        medication: await currentMedication(),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tab-more')));
@@ -93,7 +99,11 @@ void main() {
     await settings.setTextScale(1.6);
     await settings.setReduceMotion(true);
     await tester.pumpWidget(
-      TravelBuddyApp(settings: settings, book: await currentBook()),
+      TravelBuddyApp(
+        settings: settings,
+        book: await currentBook(),
+        medication: await currentMedication(),
+      ),
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byKey(const Key('ai-disclosure')));

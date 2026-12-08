@@ -16,7 +16,13 @@ void main() {
       phoneSurface(tester);
       final settings = await freshSettings({TripBook.welcomeKey: false});
       final book = await currentBook();
-      await tester.pumpWidget(TravelBuddyApp(settings: settings, book: book));
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: settings,
+          book: book,
+          medication: await currentMedication(),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.byType(WelcomeScreen), findsOneWidget);
 
@@ -59,7 +65,13 @@ void main() {
     final settings = await freshSettings();
     final book = await currentBook();
     await book.createTrip(title: 'Kyoto, Japan', destination: 'JP');
-    await tester.pumpWidget(TravelBuddyApp(settings: settings, book: book));
+    await tester.pumpWidget(
+      TravelBuddyApp(
+        settings: settings,
+        book: book,
+        medication: await currentMedication(),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tab-companion')));
     await tester.pumpAndSettle();
@@ -85,7 +97,13 @@ void main() {
         start: CalendarDate.parse('2027-04-08'),
         end: CalendarDate.parse('2027-04-12'),
       );
-      await tester.pumpWidget(TravelBuddyApp(settings: settings, book: book));
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: settings,
+          book: book,
+          medication: await currentMedication(),
+        ),
+      );
       await tester.pumpAndSettle();
 
       // Overlapping trips are flagged; the newest is active.
@@ -121,7 +139,13 @@ void main() {
     final settings = await freshSettings();
     final book = await currentBook();
     final t = await book.createTrip(title: 'Iceland', destination: 'IS');
-    await tester.pumpWidget(TravelBuddyApp(settings: settings, book: book));
+    await tester.pumpWidget(
+      TravelBuddyApp(
+        settings: settings,
+        book: book,
+        medication: await currentMedication(),
+      ),
+    );
     await tester.pumpAndSettle();
     await scrollAndTap(tester, Key('trip-edit-${t.id}'));
     await tester.pumpAndSettle();
