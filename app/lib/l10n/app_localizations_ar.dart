@@ -518,7 +518,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get medTripScheduleActive => 'يُستخدم جدول الرحلة';
 
   @override
-  String get medToday => 'الساعات الـ 24 القادمة';
+  String get medToday => 'الساعات الـ 24 الماضية والقادمة';
 
   @override
   String medPreview(String time, String place) {
@@ -625,4 +625,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'تذكيرات الهاتف مضبوطة حتى $date. افتح TravelBuddy قبل ذلك لضبط التذكيرات التالية.';
   }
+
+  @override
+  String get medConfirmedInAppOnly => 'مؤكَّد: تظهر التذكيرات داخل التطبيق فقط';
 }

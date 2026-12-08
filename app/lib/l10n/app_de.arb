@@ -152,7 +152,7 @@
   "medDraft": "Nicht bestätigt: keine Erinnerungen",
   "medOn": "Erinnerungen an",
   "medTripScheduleActive": "Reiseplan wird verwendet",
-  "medToday": "Nächste 24 Stunden",
+  "medToday": "Letzte und nächste 24 Stunden",
   "medPreview": "Das ist {time} in {place}",
   "medPreviewNextDay": "Das ist {time} am nächsten Tag in {place}",
   "medPreviewPrevDay": "Das ist {time} am Vortag in {place}",
@@ -180,5 +180,6 @@
   "medNextDoses": "Nächste Einnahmen nach der Bestätigung",
   "medLastTaken": "Zuletzt als genommen markiert: {when}",
   "medSwitchWarning": "Du hast eine Einnahme am {when} als genommen markiert. Prüfe den Plan von Arzt oder Apotheke, bevor du die erste Dosis dieses Plans nimmst.",
-  "medScheduledUntil": "Erinnerungen auf dem Telefon sind bis {date} eingestellt. Öffnest du TravelBuddy vorher, werden die nächsten eingestellt."
+  "medScheduledUntil": "Erinnerungen auf dem Telefon sind bis {date} eingestellt. Öffnest du TravelBuddy vorher, werden die nächsten eingestellt.",
+  "medConfirmedInAppOnly": "Bestätigt: Erinnerungen erscheinen nur in der App"
 }

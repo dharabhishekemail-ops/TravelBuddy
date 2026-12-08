@@ -152,7 +152,7 @@
   "medDraft": "Non confermato: nessun promemoria",
   "medOn": "Promemoria attivi",
   "medTripScheduleActive": "Si usa l’orario di viaggio",
-  "medToday": "Prossime 24 ore",
+  "medToday": "Ultime e prossime 24 ore",
   "medPreview": "Cioè le {time} a {place}",
   "medPreviewNextDay": "Cioè le {time} del giorno dopo a {place}",
   "medPreviewPrevDay": "Cioè le {time} del giorno prima a {place}",
@@ -180,5 +180,6 @@
   "medNextDoses": "Prossime dosi dopo la conferma",
   "medLastTaken": "Ultima volta segnato come preso: {when}",
   "medSwitchWarning": "Hai segnato una dose come presa il {when}. Controlla il piano del medico o del farmacista prima di prendere la prima dose di questo orario.",
-  "medScheduledUntil": "I promemoria del telefono sono impostati fino al {date}. Aprendo TravelBuddy prima, vengono impostati i successivi."
+  "medScheduledUntil": "I promemoria del telefono sono impostati fino al {date}. Aprendo TravelBuddy prima, vengono impostati i successivi.",
+  "medConfirmedInAppOnly": "Confermato: i promemoria compaiono solo nell’app"
 }

@@ -238,7 +238,12 @@ void main() {
       expect(med.log.records, hasLength(1));
       expect(med.recoveredFromCorruption, isTrue);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString(MedicationBook.corruptKey), isNotNull);
+      expect(
+        prefs.getKeys().where(
+          (k) => k.startsWith('${MedicationBook.corruptKey}.'),
+        ),
+        hasLength(1),
+      );
       await pumpApp(
         tester,
         med,

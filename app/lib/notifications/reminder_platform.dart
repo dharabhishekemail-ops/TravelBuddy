@@ -52,6 +52,9 @@ abstract class ReminderPlatform {
   });
 }
 
+/// Android notification channel of medicine reminders.
+const medicineChannelId = 'medicine';
+
 /// Medicine reminders carry this payload prefix so other alerts are untouched.
 const medicinePayloadPrefix = 'med:';
 
@@ -98,6 +101,14 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         enabled = await android.requestNotificationsPermission() ?? false;
       }
       if (!enabled) return _lastKnown = ReminderDelivery.off;
+      // The traveler can silence just the medicine channel in Android's
+      // settings; then nothing reaches them, whatever else is allowed.
+      final channels = await android.getNotificationChannels() ?? const [];
+      if (channels.any(
+        (c) => c.id == medicineChannelId && c.importance == Importance.none,
+      )) {
+        return _lastKnown = ReminderDelivery.off;
+      }
       var exact = await android.canScheduleExactNotifications() ?? false;
       if (!exact && ask && askExact) {
         exact = await android.requestExactAlarmsPermission() ?? false;
@@ -147,7 +158,7 @@ class LocalNotificationsPlatform implements ReminderPlatform {
     }
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
-        'medicine',
+        medicineChannelId,
         channelName,
         importance: Importance.high,
         priority: Priority.high,
@@ -167,19 +178,30 @@ class LocalNotificationsPlatform implements ReminderPlatform {
       for (final r in reminders)
         if (r.atUtc.isAfter(earliest)) r,
     ]..sort((a, b) => a.atUtc.compareTo(b.atUtc));
-    final chosen = upcoming.take(maxPendingReminders).toList();
-    for (final r in chosen) {
-      await _plugin.zonedSchedule(
-        id: r.id,
-        // Scheduled in the zone named "UTC", which both Android and iOS
-        // resolve; the package's tz.UTC is named "Etc/UTC".
-        scheduledDate: tz.TZDateTime.from(r.atUtc, tz.getLocation('UTC')),
-        notificationDetails: details,
-        androidScheduleMode: mode,
-        title: r.title,
-        body: r.body,
-        payload: '$medicinePayloadPrefix${r.id}',
-      );
+    final candidates = upcoming.take(maxPendingReminders).toList();
+    final chosen = <ScheduledReminder>[];
+    for (final r in candidates) {
+      // One reminder failing must not leave the others unset: retry an exact
+      // reminder as inexact, then skip only that one.
+      for (final m in {mode, AndroidScheduleMode.inexactAllowWhileIdle}) {
+        try {
+          await _plugin.zonedSchedule(
+            id: r.id,
+            // Scheduled in the zone named "UTC", which both Android and iOS
+            // resolve; the package's tz.UTC is named "Etc/UTC".
+            scheduledDate: tz.TZDateTime.from(r.atUtc, tz.getLocation('UTC')),
+            notificationDetails: details,
+            androidScheduleMode: m,
+            title: r.title,
+            body: r.body,
+            payload: '$medicinePayloadPrefix${r.id}',
+          );
+          chosen.add(r);
+          break;
+        } catch (_) {
+          continue;
+        }
+      }
     }
     return chosen;
   }

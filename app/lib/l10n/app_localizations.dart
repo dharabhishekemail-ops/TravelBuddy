@@ -1038,10 +1038,10 @@ abstract class AppLocalizations {
   /// **'Using your trip schedule'**
   String get medTripScheduleActive;
 
-  /// Section title: doses due soon.
+  /// Section title: doses from the last 24 hours (missed, snoozed, taken) and the next 24 hours.
   ///
   /// In en, this message translates to:
-  /// **'Next 24 hours'**
+  /// **'Last and next 24 hours'**
   String get medToday;
 
   /// Destination-time preview, for example 'That is 11:30 in Japan'.
@@ -1211,6 +1211,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone reminders are set until {date}. Opening TravelBuddy before then sets the next ones.'**
   String medScheduledUntil(String date);
+
+  /// Plan status when the phone has no reminders set (notifications off or not yet scheduled). Must not claim reminders are on.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed: reminders show only inside the app'**
+  String get medConfirmedInAppOnly;
 }
 
 class _AppLocalizationsDelegate

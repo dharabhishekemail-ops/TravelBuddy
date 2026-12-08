@@ -152,7 +152,7 @@
   "medDraft": "Non confirmé : aucun rappel",
   "medOn": "Rappels activés",
   "medTripScheduleActive": "Horaire du voyage utilisé",
-  "medToday": "24 prochaines heures",
+  "medToday": "24 dernières et 24 prochaines heures",
   "medPreview": "Soit {time} à {place}",
   "medPreviewNextDay": "Soit {time} le lendemain à {place}",
   "medPreviewPrevDay": "Soit {time} la veille à {place}",
@@ -180,5 +180,6 @@
   "medNextDoses": "Prochaines prises après confirmation",
   "medLastTaken": "Dernière prise marquée : {when}",
   "medSwitchWarning": "Vous avez marqué une prise le {when}. Vérifiez le plan de votre médecin ou pharmacien avant la première prise de cet horaire.",
-  "medScheduledUntil": "Les rappels du téléphone sont programmés jusqu’au {date}. Ouvrir TravelBuddy avant cette date programme les suivants."
+  "medScheduledUntil": "Les rappels du téléphone sont programmés jusqu’au {date}. Ouvrir TravelBuddy avant cette date programme les suivants.",
+  "medConfirmedInAppOnly": "Confirmé : les rappels n’apparaissent que dans l’app"
 }

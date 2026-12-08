@@ -152,7 +152,7 @@
   "medDraft": "Belum dikonfirmasi: tidak ada pengingat",
   "medOn": "Pengingat aktif",
   "medTripScheduleActive": "Menggunakan jadwal perjalanan",
-  "medToday": "24 jam ke depan",
+  "medToday": "24 jam terakhir dan berikutnya",
   "medPreview": "Itu pukul {time} di {place}",
   "medPreviewNextDay": "Itu pukul {time} keesokan harinya di {place}",
   "medPreviewPrevDay": "Itu pukul {time} sehari sebelumnya di {place}",
@@ -180,5 +180,6 @@
   "medNextDoses": "Dosis berikutnya setelah dikonfirmasi",
   "medLastTaken": "Terakhir ditandai sudah diminum: {when}",
   "medSwitchWarning": "Anda menandai satu dosis sudah diminum pada {when}. Periksa rencana dokter atau apoteker Anda sebelum minum dosis pertama jadwal ini.",
-  "medScheduledUntil": "Pengingat di ponsel diatur sampai {date}. Membuka TravelBuddy sebelum itu akan mengatur pengingat berikutnya."
+  "medScheduledUntil": "Pengingat di ponsel diatur sampai {date}. Membuka TravelBuddy sebelum itu akan mengatur pengingat berikutnya.",
+  "medConfirmedInAppOnly": "Dikonfirmasi: pengingat hanya muncul di dalam aplikasi"
 }

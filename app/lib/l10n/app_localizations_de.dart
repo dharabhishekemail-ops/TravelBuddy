@@ -523,7 +523,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get medTripScheduleActive => 'Reiseplan wird verwendet';
 
   @override
-  String get medToday => 'Nächste 24 Stunden';
+  String get medToday => 'Letzte und nächste 24 Stunden';
 
   @override
   String medPreview(String time, String place) {
@@ -630,4 +630,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'Erinnerungen auf dem Telefon sind bis $date eingestellt. Öffnest du TravelBuddy vorher, werden die nächsten eingestellt.';
   }
+
+  @override
+  String get medConfirmedInAppOnly =>
+      'Bestätigt: Erinnerungen erscheinen nur in der App';
 }

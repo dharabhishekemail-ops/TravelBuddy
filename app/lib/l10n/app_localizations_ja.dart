@@ -503,7 +503,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get medTripScheduleActive => '旅行用の予定を使用中';
 
   @override
-  String get medToday => '今後24時間';
+  String get medToday => '前後24時間';
 
   @override
   String medPreview(String time, String place) {
@@ -607,4 +607,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String medScheduledUntil(String date) {
     return '端末のリマインダーは$dateまで設定されています。それまでにTravelBuddyを開くと、次の分が設定されます。';
   }
+
+  @override
+  String get medConfirmedInAppOnly => '確定済み:リマインダーはアプリ内にのみ表示';
 }

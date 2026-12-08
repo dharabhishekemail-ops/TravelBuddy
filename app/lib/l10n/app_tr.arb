@@ -152,7 +152,7 @@
   "medDraft": "Onaylanmadı: hatırlatıcı yok",
   "medOn": "Hatırlatıcılar açık",
   "medTripScheduleActive": "Seyahat programı kullanılıyor",
-  "medToday": "Sonraki 24 saat",
+  "medToday": "Son ve sonraki 24 saat",
   "medPreview": "{place} saatiyle {time}",
   "medPreviewNextDay": "{place} saatiyle ertesi gün {time}",
   "medPreviewPrevDay": "{place} saatiyle önceki gün {time}",
@@ -180,5 +180,6 @@
   "medNextDoses": "Onaydan sonraki dozlar",
   "medLastTaken": "En son alındı olarak işaretlendi: {when}",
   "medSwitchWarning": "{when} tarihinde bir dozu alındı olarak işaretlediniz. Bu programın ilk dozunu almadan önce doktorunuzun veya eczacınızın planını kontrol edin.",
-  "medScheduledUntil": "Telefon hatırlatıcıları {date} tarihine kadar ayarlı. Bundan önce TravelBuddy'yi açmak sonrakileri ayarlar."
+  "medScheduledUntil": "Telefon hatırlatıcıları {date} tarihine kadar ayarlı. Bundan önce TravelBuddy'yi açmak sonrakileri ayarlar.",
+  "medConfirmedInAppOnly": "Onaylandı: hatırlatıcılar yalnızca uygulamanın içinde görünür"
 }

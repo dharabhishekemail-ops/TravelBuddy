@@ -174,7 +174,11 @@ void main() {
       expect(book.trips, isEmpty);
       expect(book.recoveredFromCorruption, isTrue);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString(TripBook.corruptKey), '{not json');
+      final backups = prefs.getKeys().where(
+        (k) => k.startsWith('${TripBook.corruptKey}.'),
+      );
+      expect(backups, hasLength(1));
+      expect(prefs.getString(backups.single), '{not json');
     });
   });
 }

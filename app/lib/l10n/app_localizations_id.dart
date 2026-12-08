@@ -521,7 +521,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get medTripScheduleActive => 'Menggunakan jadwal perjalanan';
 
   @override
-  String get medToday => '24 jam ke depan';
+  String get medToday => '24 jam terakhir dan berikutnya';
 
   @override
   String medPreview(String time, String place) {
@@ -628,4 +628,8 @@ class AppLocalizationsId extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'Pengingat di ponsel diatur sampai $date. Membuka TravelBuddy sebelum itu akan mengatur pengingat berikutnya.';
   }
+
+  @override
+  String get medConfirmedInAppOnly =>
+      'Dikonfirmasi: pengingat hanya muncul di dalam aplikasi';
 }

@@ -91,7 +91,11 @@ class TripBook extends ChangeNotifier {
       _travelers.clear();
       _activeId = null;
       _recoveredFromCorruption = true;
-      _prefs.setString(corruptKey, raw);
+      // Each backup has its own key; an earlier one is never overwritten.
+      _prefs.setString(
+        '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
+        raw,
+      );
     }
   }
 

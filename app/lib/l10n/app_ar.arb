@@ -152,7 +152,7 @@
   "medDraft": "غير مؤكَّد: لا تذكيرات",
   "medOn": "التذكيرات مفعّلة",
   "medTripScheduleActive": "يُستخدم جدول الرحلة",
-  "medToday": "الساعات الـ 24 القادمة",
+  "medToday": "الساعات الـ 24 الماضية والقادمة",
   "medPreview": "أي {time} في {place}",
   "medPreviewNextDay": "أي {time} في اليوم التالي في {place}",
   "medPreviewPrevDay": "أي {time} في اليوم السابق في {place}",
@@ -180,5 +180,6 @@
   "medNextDoses": "الجرعات التالية بعد التأكيد",
   "medLastTaken": "آخر تسجيل كجرعة متناولة: {when}",
   "medSwitchWarning": "لقد سجّلت جرعة على أنها متناولة {when}. راجع خطة طبيبك أو الصيدلي قبل تناول أول جرعة في هذا الجدول.",
-  "medScheduledUntil": "تذكيرات الهاتف مضبوطة حتى {date}. افتح TravelBuddy قبل ذلك لضبط التذكيرات التالية."
+  "medScheduledUntil": "تذكيرات الهاتف مضبوطة حتى {date}. افتح TravelBuddy قبل ذلك لضبط التذكيرات التالية.",
+  "medConfirmedInAppOnly": "مؤكَّد: تظهر التذكيرات داخل التطبيق فقط"
 }

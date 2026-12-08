@@ -522,7 +522,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get medTripScheduleActive => 'Đang dùng lịch chuyến đi';
 
   @override
-  String get medToday => '24 giờ tới';
+  String get medToday => '24 giờ qua và 24 giờ tới';
 
   @override
   String medPreview(String time, String place) {
@@ -629,4 +629,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'Lời nhắc trên điện thoại được đặt đến $date. Mở TravelBuddy trước ngày đó để đặt các lời nhắc tiếp theo.';
   }
+
+  @override
+  String get medConfirmedInAppOnly =>
+      'Đã xác nhận: lời nhắc chỉ hiện trong ứng dụng';
 }

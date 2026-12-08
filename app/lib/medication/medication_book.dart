@@ -91,7 +91,7 @@ class MedicationBook extends ChangeNotifier {
       j = jsonDecode(raw) as Map<String, Object?>;
     } catch (_) {
       _recovered = true;
-      _prefs.setString(corruptKey, raw);
+      _keepBackup(raw);
       return;
     }
     // Entries are read one by one: an unreadable plan or record is set aside
@@ -124,7 +124,16 @@ class MedicationBook extends ChangeNotifier {
     final names = j['showNames'];
     _showNames = names is bool && names;
     if (names != null && names is! bool) _recovered = true;
-    if (_recovered) _prefs.setString(corruptKey, raw);
+    if (_recovered) _keepBackup(raw);
+  }
+
+  /// Keeps unreadable data under its own timestamped key; an earlier backup
+  /// is never overwritten.
+  void _keepBackup(String raw) {
+    _prefs.setString(
+      '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
+      raw,
+    );
   }
 
   Future<void> _save() async {
@@ -219,12 +228,14 @@ class MedicationBook extends ChangeNotifier {
       // a draft or a schedule switched away from reminds nothing (MED-01).
       final p = plan(e.key.split('@').first);
       final occ = occurrenceFromId(e.key);
-      if (p == null ||
-          !p.isConfirmed ||
-          occ == null ||
-          occ.zone != p.active.zone) {
-        continue;
-      }
+      if (p == null || occ == null) continue;
+      // Only a dose the confirmed active schedule would remind right now.
+      final current = occurrences(
+        p,
+        occ.instant.subtract(const Duration(minutes: 1)),
+        occ.instant.add(const Duration(minutes: 1)),
+      );
+      if (!current.any((o) => o.id == e.key)) continue;
       final recorded = _log.records.where((x) => x.occurrenceId == e.key);
       final closed = recorded.any(
         (x) =>
@@ -337,7 +348,7 @@ class MedicationBook extends ChangeNotifier {
   }) {
     final from = nowUtc.subtract(const Duration(hours: 24));
     final to = nowUtc.add(window);
-    final list = [for (final p in _plans) ...occurrences(p, from, to)];
+    final list = [for (final p in _plans) ...listedOccurrences(p, from, to)];
     // Doses logged under an earlier schedule stay visible after a switch.
     final known = {for (final o in list) o.id};
     final planIds = {for (final p in _plans) p.id};

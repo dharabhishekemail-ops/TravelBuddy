@@ -519,7 +519,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get medTripScheduleActive => 'กำลังใช้ตารางการเดินทาง';
 
   @override
-  String get medToday => '24 ชั่วโมงข้างหน้า';
+  String get medToday => '24 ชั่วโมงที่ผ่านมาและข้างหน้า';
 
   @override
   String medPreview(String time, String place) {
@@ -626,4 +626,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'ตั้งการเตือนในโทรศัพท์ไว้ถึง $date เปิด TravelBuddy ก่อนวันนั้นเพื่อตั้งการเตือนชุดถัดไป';
   }
+
+  @override
+  String get medConfirmedInAppOnly => 'ยืนยันแล้ว: การเตือนจะแสดงในแอปเท่านั้น';
 }

@@ -99,7 +99,9 @@ class MedicationPlan {
     this.replacementActive = false,
     this.confirmedAt,
     this.activeSince,
-    this.confirmedScheduleKey,
+    this.confirmedSchedule,
+    this.previousSchedule,
+    this.previousUntil,
     this.revision = 1,
   });
 
@@ -131,9 +133,19 @@ class MedicationPlan {
   /// the previous schedule already covered (MED-02: no silent changes).
   final DateTime? activeSince;
 
-  /// The active schedule as it was at the last confirmation.
-  final String? confirmedScheduleKey;
+  /// The active schedule as it was at the last confirmation.  It stays
+  /// listed while the plan is being edited, so a due dose never disappears
+  /// from the list (MED-03); reminders need a fresh confirmation (MED-01).
+  final DoseSchedule? confirmedSchedule;
+
+  /// The schedule confirmed before the last switch, and when it ended, so
+  /// its recent doses stay listed after a switch.
+  final DoseSchedule? previousSchedule;
+  final DateTime? previousUntil;
   final int revision;
+
+  String? get confirmedScheduleKey =>
+      confirmedSchedule == null ? null : scheduleKey(confirmedSchedule!);
 
   bool get isConfirmed => confirmedAt != null;
 
@@ -163,15 +175,20 @@ class MedicationPlan {
     endDate: endDate == null ? this.endDate : endDate(),
     confirmedAt: null,
     activeSince: activeSince,
-    confirmedScheduleKey: confirmedScheduleKey,
+    confirmedSchedule: confirmedSchedule,
+    previousSchedule: previousSchedule,
+    previousUntil: previousUntil,
     revision: revision + 1,
   );
 
   /// The traveler confirmed the read-back.  If the active schedule differs
   /// from the one confirmed last time, it takes effect from now.
   MedicationPlan confirmed(DateTime nowUtc) {
-    final key = scheduleKey(active);
-    final unchanged = key == confirmedScheduleKey && activeSince != null;
+    final now = nowUtc.toUtc();
+    final unchanged =
+        confirmedSchedule != null &&
+        activeSince != null &&
+        scheduleKey(active) == scheduleKey(confirmedSchedule!);
     return MedicationPlan(
       id: id,
       label: label,
@@ -181,9 +198,13 @@ class MedicationPlan {
       replacementActive: replacementActive,
       startDate: startDate,
       endDate: endDate,
-      confirmedAt: nowUtc.toUtc(),
-      activeSince: unchanged ? activeSince : nowUtc.toUtc(),
-      confirmedScheduleKey: key,
+      confirmedAt: now,
+      activeSince: unchanged ? activeSince : now,
+      confirmedSchedule: active,
+      previousSchedule: unchanged ? previousSchedule : confirmedSchedule,
+      previousUntil: unchanged
+          ? previousUntil
+          : (confirmedSchedule == null ? null : now),
       revision: revision,
     );
   }
@@ -199,7 +220,9 @@ class MedicationPlan {
     'endDate': endDate?.toString(),
     'confirmedAt': confirmedAt?.toIso8601String(),
     'activeSince': activeSince?.toIso8601String(),
-    'confirmedScheduleKey': confirmedScheduleKey,
+    'confirmedSchedule': confirmedSchedule?.toJson(),
+    'previousSchedule': previousSchedule?.toJson(),
+    'previousUntil': previousUntil?.toIso8601String(),
     'revision': revision,
   };
 
@@ -222,9 +245,16 @@ class MedicationPlan {
     activeSince: j['activeSince'] == null
         ? null
         : DateTime.parse(j['activeSince']! as String),
-    confirmedScheduleKey: j['confirmedScheduleKey'] as String?,
+    confirmedSchedule: _scheduleOrNull(j['confirmedSchedule']),
+    previousSchedule: _scheduleOrNull(j['previousSchedule']),
+    previousUntil: j['previousUntil'] == null
+        ? null
+        : DateTime.parse(j['previousUntil']! as String),
     revision: (j['revision'] as int?) ?? 1,
   );
+
+  static DoseSchedule? _scheduleOrNull(Object? j) =>
+      j == null ? null : DoseSchedule.fromJson((j as Map).cast());
 }
 
 /// One planned dose.  Its id comes from the plan, the schedule's zone and the
@@ -254,20 +284,61 @@ class DoseOccurrence {
   final bool movedByClockChange;
 }
 
-/// Doses of [plan] due in [fromUtc, toUtc).  Drafts have none.
+/// Doses of [plan] due in [fromUtc, toUtc) that may be reminded: only a
+/// confirmed plan, only its active schedule, only from [MedicationPlan.activeSince].
 List<DoseOccurrence> occurrences(
   MedicationPlan plan,
   DateTime fromUtc,
   DateTime toUtc,
 ) {
   if (!plan.isConfirmed) return const [];
-  ensureTimeZones();
-  final schedule = plan.active;
-  final loc = tz.getLocation(schedule.zone);
-  if (plan.activeSince != null && plan.activeSince!.isAfter(fromUtc)) {
-    fromUtc = plan.activeSince!;
+  var from = fromUtc;
+  if (plan.activeSince != null && plan.activeSince!.isAfter(from)) {
+    from = plan.activeSince!;
   }
+  return _scheduleOccurrences(plan, plan.active, from, toUtc);
+}
+
+/// Doses of [plan] to list in the app in [fromUtc, toUtc): the last confirmed
+/// schedule from its start (even while the plan is being edited), plus the
+/// previous schedule until it was switched away from (MED-03: a due or
+/// missed dose is never hidden).
+List<DoseOccurrence> listedOccurrences(
+  MedicationPlan plan,
+  DateTime fromUtc,
+  DateTime toUtc,
+) {
+  final out = <DoseOccurrence>[];
+  final current = plan.confirmedSchedule;
+  if (current != null && plan.activeSince != null) {
+    final from = plan.activeSince!.isAfter(fromUtc)
+        ? plan.activeSince!
+        : fromUtc;
+    out.addAll(_scheduleOccurrences(plan, current, from, toUtc));
+  }
+  final previous = plan.previousSchedule;
+  if (previous != null && plan.previousUntil != null) {
+    final to = plan.previousUntil!.isBefore(toUtc)
+        ? plan.previousUntil!
+        : toUtc;
+    out.addAll(_scheduleOccurrences(plan, previous, fromUtc, to));
+  }
+  final seen = <String>{};
+  return [
+    for (final o in out..sort((a, b) => a.instant.compareTo(b.instant)))
+      if (seen.add(o.id)) o,
+  ];
+}
+
+List<DoseOccurrence> _scheduleOccurrences(
+  MedicationPlan plan,
+  DoseSchedule schedule,
+  DateTime fromUtc,
+  DateTime toUtc,
+) {
   if (!fromUtc.isBefore(toUtc)) return const [];
+  ensureTimeZones();
+  final loc = tz.getLocation(schedule.zone);
   final first = tz.TZDateTime.from(fromUtc.toUtc(), loc);
   final last = tz.TZDateTime.from(toUtc.toUtc(), loc);
   final out = <DoseOccurrence>[];

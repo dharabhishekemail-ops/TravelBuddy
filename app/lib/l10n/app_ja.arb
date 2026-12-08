@@ -152,7 +152,7 @@
   "medDraft": "未確定:リマインダーなし",
   "medOn": "リマインダーオン",
   "medTripScheduleActive": "旅行用の予定を使用中",
-  "medToday": "今後24時間",
+  "medToday": "前後24時間",
   "medPreview": "{place}では{time}です",
   "medPreviewNextDay": "{place}では翌日の{time}です",
   "medPreviewPrevDay": "{place}では前日の{time}です",
@@ -180,5 +180,6 @@
   "medNextDoses": "確定後の次の服用",
   "medLastTaken": "最後に服用済みにした日時:{when}",
   "medSwitchWarning": "{when}に服用済みとして記録されています。この予定の最初の服用の前に、医師または薬剤師の計画を確認してください。",
-  "medScheduledUntil": "端末のリマインダーは{date}まで設定されています。それまでにTravelBuddyを開くと、次の分が設定されます。"
+  "medScheduledUntil": "端末のリマインダーは{date}まで設定されています。それまでにTravelBuddyを開くと、次の分が設定されます。",
+  "medConfirmedInAppOnly": "確定済み:リマインダーはアプリ内にのみ表示"
 }

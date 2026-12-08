@@ -152,7 +152,7 @@
   "medDraft": "未確認：不會提醒",
   "medOn": "提醒已開啟",
   "medTripScheduleActive": "正在使用旅行時間表",
-  "medToday": "未來 24 小時",
+  "medToday": "前後 24 小時",
   "medPreview": "在{place}是 {time}",
   "medPreviewNextDay": "在{place}是隔天 {time}",
   "medPreviewPrevDay": "在{place}是前一天 {time}",
@@ -180,5 +180,6 @@
   "medNextDoses": "確認後的下幾次服藥",
   "medLastTaken": "最後標記為已服用：{when}",
   "medSwitchWarning": "你在 {when} 已標記服用過一次。服用此時間表的第一劑之前，請核對醫師或藥師的計畫。",
-  "medScheduledUntil": "手機提醒已設定到 {date}。在此之前開啟 TravelBuddy 即可設定後續提醒。"
+  "medScheduledUntil": "手機提醒已設定到 {date}。在此之前開啟 TravelBuddy 即可設定後續提醒。",
+  "medConfirmedInAppOnly": "已確認：提醒只在應用程式內顯示"
 }

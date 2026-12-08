@@ -152,7 +152,7 @@
   "medDraft": "Chưa xác nhận: không có lời nhắc",
   "medOn": "Lời nhắc đang bật",
   "medTripScheduleActive": "Đang dùng lịch chuyến đi",
-  "medToday": "24 giờ tới",
+  "medToday": "24 giờ qua và 24 giờ tới",
   "medPreview": "Tức là {time} tại {place}",
   "medPreviewNextDay": "Tức là {time} ngày hôm sau tại {place}",
   "medPreviewPrevDay": "Tức là {time} ngày hôm trước tại {place}",
@@ -180,5 +180,6 @@
   "medNextDoses": "Các liều tiếp theo sau khi xác nhận",
   "medLastTaken": "Lần cuối đánh dấu đã uống: {when}",
   "medSwitchWarning": "Bạn đã đánh dấu một liều là đã uống lúc {when}. Hãy xem lại kế hoạch của bác sĩ hoặc dược sĩ trước khi uống liều đầu tiên của lịch này.",
-  "medScheduledUntil": "Lời nhắc trên điện thoại được đặt đến {date}. Mở TravelBuddy trước ngày đó để đặt các lời nhắc tiếp theo."
+  "medScheduledUntil": "Lời nhắc trên điện thoại được đặt đến {date}. Mở TravelBuddy trước ngày đó để đặt các lời nhắc tiếp theo.",
+  "medConfirmedInAppOnly": "Đã xác nhận: lời nhắc chỉ hiện trong ứng dụng"
 }

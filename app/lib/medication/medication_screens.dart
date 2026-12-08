@@ -106,6 +106,11 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
         builder: (context, snap) {
           final preview = snap.data;
           final doses = book.upcoming(now);
+          // "Reminders on" only when the phone really has them set.
+          final remindersSet =
+              book.scheduledUntil != null &&
+              (book.delivery == ReminderDelivery.onTime ||
+                  book.delivery == ReminderDelivery.mayBeLate);
           return ListView(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
             children: [
@@ -192,14 +197,18 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                     subtitle: Text(
                       [
                         '${p.active.times.map((t) => _hm(context, t)).join(', ')} (${p.active.zone})',
-                        p.isConfirmed ? l.medOn : l.medDraft,
+                        !p.isConfirmed
+                            ? l.medDraft
+                            : remindersSet
+                            ? l.medOn
+                            : l.medConfirmedInAppOnly,
                         if (p.replacementActive && p.replacement != null)
                           l.medTripScheduleActive,
                       ].join('\n'),
                     ),
                     isThreeLine: true,
                     trailing: Icon(
-                      p.isConfirmed
+                      p.isConfirmed && remindersSet
                           ? Icons.notifications_active
                           : Icons.notifications_off,
                     ),
@@ -263,11 +272,13 @@ class _DoseTile extends StatelessWidget {
     final soon =
         status == DoseStatus.upcoming &&
         o.instant.difference(clock().toUtc()) <= const Duration(minutes: 60);
+    // A dismissed dose can still be marked taken if the traveler took it.
+    final takenOnly = soon || status == DoseStatus.dismissed;
     final actionable =
         status == DoseStatus.due ||
         status == DoseStatus.snoozed ||
         status == DoseStatus.missed ||
-        soon;
+        takenOnly;
     return Card(
       key: Key('dose-${o.id}'),
       child: Padding(
@@ -298,7 +309,7 @@ class _DoseTile extends StatelessWidget {
                     ),
                     child: Text(l.medTaken),
                   ),
-                  if (status != DoseStatus.missed && !soon)
+                  if (status != DoseStatus.missed && !takenOnly)
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),
                       onPressed: () {
@@ -314,7 +325,7 @@ class _DoseTile extends StatelessWidget {
                       },
                       child: Text(l.medSnooze),
                     ),
-                  if (status != DoseStatus.missed && !soon)
+                  if (status != DoseStatus.missed && !takenOnly)
                     TextButton(
                       key: Key('dose-dismiss-${o.id}'),
                       onPressed: () => book.record(
@@ -466,7 +477,14 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
         ], DateTime.now().toUtc()),
       );
     } else {
+      final fresh = startDateFor([
+        original,
+        ?replacement,
+      ], DateTime.now().toUtc());
       plan = existing.edited(
+        // Never later than before: a newly added western zone keeps today's
+        // doses; activeSince keeps out doses in the past.
+        startDate: fresh < existing.startDate ? fresh : existing.startDate,
         label: _label.text.trim(),
         instructions: _instructions.text,
         original: original,

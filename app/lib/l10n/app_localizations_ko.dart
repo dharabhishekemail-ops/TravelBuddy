@@ -506,7 +506,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get medTripScheduleActive => '여행 일정 사용 중';
 
   @override
-  String get medToday => '앞으로 24시간';
+  String get medToday => '지난 24시간과 앞으로 24시간';
 
   @override
   String medPreview(String time, String place) {
@@ -610,4 +610,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String medScheduledUntil(String date) {
     return '휴대폰 알림이 $date까지 설정되어 있습니다. 그 전에 TravelBuddy를 열면 다음 알림이 설정됩니다.';
   }
+
+  @override
+  String get medConfirmedInAppOnly => '확정됨: 알림은 앱 안에서만 표시됩니다';
 }

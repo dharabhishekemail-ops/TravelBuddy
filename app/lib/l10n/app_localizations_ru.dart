@@ -521,7 +521,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get medTripScheduleActive => 'Используется график поездки';
 
   @override
-  String get medToday => 'Ближайшие 24 часа';
+  String get medToday => 'Последние и ближайшие 24 часа';
 
   @override
   String medPreview(String time, String place) {
@@ -628,4 +628,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'Напоминания на телефоне настроены до $date. Откройте TravelBuddy раньше, и будут настроены следующие.';
   }
+
+  @override
+  String get medConfirmedInAppOnly =>
+      'Подтверждено: напоминания видны только в приложении';
 }

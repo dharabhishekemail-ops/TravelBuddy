@@ -501,7 +501,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get medTripScheduleActive => '正在使用旅行时间表';
 
   @override
-  String get medToday => '未来 24 小时';
+  String get medToday => '前后 24 小时';
 
   @override
   String medPreview(String time, String place) {
@@ -603,6 +603,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String medScheduledUntil(String date) {
     return '手机提醒已设置到 $date。在此之前打开 TravelBuddy 即可设置后续提醒。';
   }
+
+  @override
+  String get medConfirmedInAppOnly => '已确认：提醒只在应用内显示';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1100,7 +1103,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get medTripScheduleActive => '正在使用旅行時間表';
 
   @override
-  String get medToday => '未來 24 小時';
+  String get medToday => '前後 24 小時';
 
   @override
   String medPreview(String time, String place) {
@@ -1203,4 +1206,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String medScheduledUntil(String date) {
     return '手機提醒已設定到 $date。在此之前開啟 TravelBuddy 即可設定後續提醒。';
   }
+
+  @override
+  String get medConfirmedInAppOnly => '已確認：提醒只在應用程式內顯示';
 }

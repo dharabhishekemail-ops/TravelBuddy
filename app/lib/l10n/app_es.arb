@@ -152,7 +152,7 @@
   "medDraft": "Sin confirmar: no hay recordatorios",
   "medOn": "Recordatorios activados",
   "medTripScheduleActive": "Usando el horario del viaje",
-  "medToday": "Próximas 24 horas",
+  "medToday": "Últimas y próximas 24 horas",
   "medPreview": "Son las {time} en {place}",
   "medPreviewNextDay": "Son las {time} del día siguiente en {place}",
   "medPreviewPrevDay": "Son las {time} del día anterior en {place}",
@@ -180,5 +180,6 @@
   "medNextDoses": "Próximas dosis después de confirmar",
   "medLastTaken": "Última vez marcada como tomada: {when}",
   "medSwitchWarning": "Marcaste una dosis como tomada: {when}. Revisa el plan de tu médico o farmacéutico antes de tomar la primera dosis de este horario.",
-  "medScheduledUntil": "Los recordatorios del teléfono están programados hasta el {date}. Abrir TravelBuddy antes programa los siguientes."
+  "medScheduledUntil": "Los recordatorios del teléfono están programados hasta el {date}. Abrir TravelBuddy antes programa los siguientes.",
+  "medConfirmedInAppOnly": "Confirmado: los recordatorios solo aparecen dentro de la app"
 }

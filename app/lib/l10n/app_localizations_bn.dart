@@ -519,7 +519,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get medTripScheduleActive => 'ভ্রমণের সময়সূচি চলছে';
 
   @override
-  String get medToday => 'পরের ২৪ ঘণ্টা';
+  String get medToday => 'আগের ও পরের ২৪ ঘণ্টা';
 
   @override
   String medPreview(String time, String place) {
@@ -626,4 +626,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'ফোনের রিমাইন্ডার $date পর্যন্ত সেট করা আছে। তার আগে TravelBuddy খুললে পরেরগুলো সেট হয়ে যাবে।';
   }
+
+  @override
+  String get medConfirmedInAppOnly =>
+      'নিশ্চিত: রিমাইন্ডার শুধু অ্যাপের ভেতরে দেখাবে';
 }

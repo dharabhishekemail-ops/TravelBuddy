@@ -13,6 +13,10 @@ class FakeAndroid {
   bool exact = false;
   bool grantExact = true;
   List<Map<String, Object?>> pending = [];
+  List<Map<String, Object?>>? channels;
+
+  /// (id, scheduleMode name) pairs that fail as the phone would refuse them.
+  final Set<String> failing = {};
   final List<MethodCall> calls = [];
 
   Future<Object?> handle(MethodCall call) async {
@@ -32,6 +36,16 @@ class FakeAndroid {
         return exact;
       case 'pendingNotificationRequests':
         return pending;
+      case 'getNotificationChannels':
+        return channels;
+      case 'zonedSchedule':
+        final args = call.arguments as Map;
+        final mode = '${(args['platformSpecifics'] as Map)['scheduleMode']}';
+        if (failing.contains('${args['id']}:$mode') ||
+            failing.contains('${args['id']}:*')) {
+          throw PlatformException(code: 'refused');
+        }
+        return null;
       default:
         return null;
     }
@@ -186,4 +200,53 @@ void main() {
       expect(done, isEmpty);
     },
   );
+
+  test('U5 a silenced medicine channel counts as off', () async {
+    phone
+      ..enabled = true
+      ..exact = true
+      ..channels = [
+        {
+          'id': medicineChannelId,
+          'name': 'Medicine reminders',
+          'description': null,
+          'groupId': null,
+          'showBadge': true,
+          'importance': 0,
+          'bypassDnd': false,
+          'playSound': true,
+          'enableLights': false,
+          'enableVibration': true,
+          'vibrationPattern': null,
+          'ledColor': 0,
+          'audioAttributesUsage': 5,
+        },
+      ];
+    expect(await LocalNotificationsPlatform().delivery(), ReminderDelivery.off);
+  });
+
+  test('U6 one refused reminder is retried inexact or skipped; the rest are set', () async {
+    phone
+      ..enabled = true
+      ..exact = true
+      ..failing.addAll({'1:exactAllowWhileIdle', '2:*'});
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+      at(1, const Duration(hours: 1)),
+      at(2, const Duration(hours: 2)),
+      at(3, const Duration(hours: 3)),
+    ], channelName: 'Medicine reminders');
+    expect(done.map((r) => r.id), [1, 3]);
+    final modes = [
+      for (final c in phone.named('zonedSchedule'))
+        '${(c.arguments as Map)['id']}:${((c.arguments as Map)['platformSpecifics'] as Map)['scheduleMode']}',
+    ];
+    expect(
+      modes,
+      containsAllInOrder([
+        '1:exactAllowWhileIdle',
+        '1:inexactAllowWhileIdle',
+        '3:exactAllowWhileIdle',
+      ]),
+    );
+  });
 }

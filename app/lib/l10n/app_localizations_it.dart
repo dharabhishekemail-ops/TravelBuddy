@@ -523,7 +523,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get medTripScheduleActive => 'Si usa l’orario di viaggio';
 
   @override
-  String get medToday => 'Prossime 24 ore';
+  String get medToday => 'Ultime e prossime 24 ore';
 
   @override
   String medPreview(String time, String place) {
@@ -630,4 +630,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String medScheduledUntil(String date) {
     return 'I promemoria del telefono sono impostati fino al $date. Aprendo TravelBuddy prima, vengono impostati i successivi.';
   }
+
+  @override
+  String get medConfirmedInAppOnly =>
+      'Confermato: i promemoria compaiono solo nell’app';
 }
