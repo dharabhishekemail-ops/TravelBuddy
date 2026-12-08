@@ -1,0 +1,467 @@
+/// Medication routines (MED-01..05): personal scheduling assistance only.
+///
+/// The app stores the traveler's own words and times and never writes dosing
+/// advice.  A schedule keeps its original IANA zone; travel changes only how
+/// it is displayed, unless the traveler supplies and confirms a replacement.
+library;
+
+import 'package:timezone/data/latest_all.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
+
+import '../trips/models.dart';
+
+bool _tzReady = false;
+
+/// Loads the IANA time-zone database once.
+void ensureTimeZones() {
+  if (_tzReady) return;
+  tzdata.initializeTimeZones();
+  _tzReady = true;
+}
+
+bool isKnownZone(String name) {
+  ensureTimeZones();
+  try {
+    tz.getLocation(name);
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// A clock time without a date or zone.
+class LocalTime implements Comparable<LocalTime> {
+  const LocalTime(this.hour, this.minute)
+    : assert(hour >= 0 && hour < 24),
+      assert(minute >= 0 && minute < 60);
+
+  factory LocalTime.parse(String s) {
+    final m = RegExp(r'^([01]\d|2[0-3]):([0-5]\d)$').firstMatch(s);
+    if (m == null) throw FormatException('not HH:mm', s);
+    return LocalTime(int.parse(m[1]!), int.parse(m[2]!));
+  }
+
+  final int hour;
+  final int minute;
+
+  @override
+  String toString() =>
+      '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+
+  @override
+  int compareTo(LocalTime o) => (hour * 60 + minute) - (o.hour * 60 + o.minute);
+
+  @override
+  bool operator ==(Object other) =>
+      other is LocalTime && other.hour == hour && other.minute == minute;
+
+  @override
+  int get hashCode => Object.hash(hour, minute);
+}
+
+/// Times of day in one IANA zone.
+class DoseSchedule {
+  DoseSchedule({required this.zone, required List<LocalTime> times})
+    : times = ([
+        ...{...times},
+      ]..sort()) {
+    if (!isKnownZone(zone)) {
+      throw ArgumentError.value(zone, 'zone', 'not an IANA zone');
+    }
+    if (this.times.isEmpty) throw ArgumentError('at least one time is needed');
+  }
+
+  final String zone;
+  final List<LocalTime> times;
+
+  Map<String, Object?> toJson() => {
+    'zone': zone,
+    'times': [for (final t in times) t.toString()],
+  };
+
+  factory DoseSchedule.fromJson(Map<String, Object?> j) => DoseSchedule(
+    zone: j['zone']! as String,
+    times: [
+      for (final t in (j['times']! as List)) LocalTime.parse(t as String),
+    ],
+  );
+}
+
+class MedicationPlan {
+  const MedicationPlan({
+    required this.id,
+    required this.label,
+    required this.instructions,
+    required this.original,
+    required this.startDate,
+    this.endDate,
+    this.replacement,
+    this.replacementActive = false,
+    this.confirmedAt,
+    this.revision = 1,
+  });
+
+  final String id;
+
+  /// Exactly as the traveler typed it from the package (MED-01).
+  final String label;
+
+  /// The traveler's or clinician's instructions, verbatim; never generated.
+  final String instructions;
+
+  /// The schedule in its original zone, as confirmed at home.
+  final DoseSchedule original;
+
+  /// A schedule the traveler supplied for the trip, if any (MED-02).
+  final DoseSchedule? replacement;
+  final bool replacementActive;
+
+  /// Calendar days in the active schedule's zone.
+  final CalendarDate startDate;
+  final CalendarDate? endDate;
+
+  /// Null = draft: nothing is reminded until the traveler confirms (MED-01).
+  final DateTime? confirmedAt;
+  final int revision;
+
+  bool get isConfirmed => confirmedAt != null;
+
+  DoseSchedule get active =>
+      (replacementActive && replacement != null) ? replacement! : original;
+
+  /// Any change to what or when clears the confirmation (MED-01).
+  MedicationPlan edited({
+    String? label,
+    String? instructions,
+    DoseSchedule? original,
+    DoseSchedule? Function()? replacement,
+    bool? replacementActive,
+    CalendarDate? startDate,
+    CalendarDate? Function()? endDate,
+  }) => MedicationPlan(
+    id: id,
+    label: label ?? this.label,
+    instructions: instructions ?? this.instructions,
+    original: original ?? this.original,
+    replacement: replacement == null ? this.replacement : replacement(),
+    replacementActive: replacementActive ?? this.replacementActive,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate == null ? this.endDate : endDate(),
+    confirmedAt: null,
+    revision: revision + 1,
+  );
+
+  MedicationPlan confirmed(DateTime nowUtc) => MedicationPlan(
+    id: id,
+    label: label,
+    instructions: instructions,
+    original: original,
+    replacement: replacement,
+    replacementActive: replacementActive,
+    startDate: startDate,
+    endDate: endDate,
+    confirmedAt: nowUtc.toUtc(),
+    revision: revision,
+  );
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'label': label,
+    'instructions': instructions,
+    'original': original.toJson(),
+    'replacement': replacement?.toJson(),
+    'replacementActive': replacementActive,
+    'startDate': startDate.toString(),
+    'endDate': endDate?.toString(),
+    'confirmedAt': confirmedAt?.toIso8601String(),
+    'revision': revision,
+  };
+
+  factory MedicationPlan.fromJson(Map<String, Object?> j) => MedicationPlan(
+    id: j['id']! as String,
+    label: j['label']! as String,
+    instructions: (j['instructions'] as String?) ?? '',
+    original: DoseSchedule.fromJson((j['original']! as Map).cast()),
+    replacement: j['replacement'] == null
+        ? null
+        : DoseSchedule.fromJson((j['replacement']! as Map).cast()),
+    replacementActive: (j['replacementActive'] as bool?) ?? false,
+    startDate: CalendarDate.parse(j['startDate']! as String),
+    endDate: j['endDate'] == null
+        ? null
+        : CalendarDate.parse(j['endDate']! as String),
+    confirmedAt: j['confirmedAt'] == null
+        ? null
+        : DateTime.parse(j['confirmedAt']! as String),
+    revision: (j['revision'] as int?) ?? 1,
+  );
+}
+
+/// One planned dose.  Its id comes from the plan, the schedule's zone and the
+/// local day and time, so a repeated DST hour, a reboot or a duplicate clock
+/// event can never create a second one (MED-03, X05).
+class DoseOccurrence {
+  const DoseOccurrence({
+    required this.id,
+    required this.planId,
+    required this.zone,
+    required this.localDate,
+    required this.localTime,
+    required this.instant,
+    required this.movedByClockChange,
+  });
+
+  final String id;
+  final String planId;
+  final String zone;
+  final CalendarDate localDate;
+  final LocalTime localTime;
+
+  /// The moment it falls due, in UTC.
+  final DateTime instant;
+
+  /// The local time did not exist (DST gap) and was moved forward.
+  final bool movedByClockChange;
+}
+
+/// Doses of [plan] due in [fromUtc, toUtc).  Drafts have none.
+List<DoseOccurrence> occurrences(
+  MedicationPlan plan,
+  DateTime fromUtc,
+  DateTime toUtc,
+) {
+  if (!plan.isConfirmed) return const [];
+  ensureTimeZones();
+  final schedule = plan.active;
+  final loc = tz.getLocation(schedule.zone);
+  final first = tz.TZDateTime.from(fromUtc.toUtc(), loc);
+  final last = tz.TZDateTime.from(toUtc.toUtc(), loc);
+  final out = <DoseOccurrence>[];
+  var day = DateTime.utc(
+    first.year,
+    first.month,
+    first.day,
+  ).subtract(const Duration(days: 1));
+  final lastDay = DateTime.utc(
+    last.year,
+    last.month,
+    last.day,
+  ).add(const Duration(days: 1));
+  while (!day.isAfter(lastDay)) {
+    final date = CalendarDate(day.year, day.month, day.day);
+    final inRange =
+        !(date < plan.startDate) &&
+        (plan.endDate == null || !(date > plan.endDate!));
+    if (inRange) {
+      for (final t in schedule.times) {
+        final at = tz.TZDateTime(
+          loc,
+          date.year,
+          date.month,
+          date.day,
+          t.hour,
+          t.minute,
+        );
+        final moved =
+            at.hour != t.hour || at.minute != t.minute || at.day != date.day;
+        final utc = at.toUtc();
+        if (!utc.isBefore(fromUtc.toUtc()) && utc.isBefore(toUtc.toUtc())) {
+          out.add(
+            DoseOccurrence(
+              id: '${plan.id}@${schedule.zone}@$date@$t',
+              planId: plan.id,
+              zone: schedule.zone,
+              localDate: date,
+              localTime: t,
+              instant: DateTime.fromMillisecondsSinceEpoch(
+                utc.millisecondsSinceEpoch,
+                isUtc: true,
+              ),
+              movedByClockChange: moved,
+            ),
+          );
+        }
+      }
+    }
+    day = day.add(const Duration(days: 1));
+  }
+  out.sort((a, b) => a.instant.compareTo(b.instant));
+  return out;
+}
+
+/// How a dose's moment reads in another zone, for the destination preview
+/// (MED-02, X04).
+class ZonedView {
+  const ZonedView(this.date, this.time, this.dayShift);
+  final CalendarDate date;
+  final LocalTime time;
+
+  /// Days later (+) or earlier (-) than the schedule's own date.
+  final int dayShift;
+}
+
+ZonedView viewIn(DoseOccurrence o, String zone) {
+  ensureTimeZones();
+  final t = tz.TZDateTime.from(o.instant, tz.getLocation(zone));
+  final date = CalendarDate(t.year, t.month, t.day);
+  final shift = date
+      .toUtcDateTime()
+      .difference(o.localDate.toUtcDateTime())
+      .inDays;
+  return ZonedView(date, LocalTime(t.hour, t.minute), shift);
+}
+
+enum DoseAction { taken, snoozed, dismissed }
+
+class DoseRecord {
+  const DoseRecord(this.occurrenceId, this.action, this.at, {this.snoozeUntil});
+  final String occurrenceId;
+  final DoseAction action;
+  final DateTime at;
+  final DateTime? snoozeUntil;
+
+  Map<String, Object?> toJson() => {
+    'occurrence': occurrenceId,
+    'action': action.name,
+    'at': at.toUtc().toIso8601String(),
+    'snoozeUntil': snoozeUntil?.toUtc().toIso8601String(),
+  };
+
+  factory DoseRecord.fromJson(Map<String, Object?> j) => DoseRecord(
+    j['occurrence']! as String,
+    DoseAction.values.byName(j['action']! as String),
+    DateTime.parse(j['at']! as String),
+    snoozeUntil: j['snoozeUntil'] == null
+        ? null
+        : DateTime.parse(j['snoozeUntil']! as String),
+  );
+}
+
+enum DoseStatus { upcoming, due, snoozed, taken, dismissed, missed }
+
+/// What the traveler recorded (MED-03).  Taken is recorded once; dismissal is
+/// never taken; nothing is inferred from a dismissed notification (MED-05).
+class DoseLog {
+  DoseLog([List<DoseRecord>? records]) : _records = [...?records];
+
+  static const grace = Duration(hours: 1);
+  final List<DoseRecord> _records;
+
+  List<DoseRecord> get records => List.unmodifiable(_records);
+
+  /// Returns false when the record changes nothing (a second Taken tap).
+  bool record(DoseRecord r) {
+    final forThis = _records.where((x) => x.occurrenceId == r.occurrenceId);
+    if (forThis.any((x) => x.action == DoseAction.taken)) return false;
+    _records.add(r);
+    return true;
+  }
+
+  DoseStatus status(DoseOccurrence o, DateTime nowUtc) {
+    final forThis = _records.where((x) => x.occurrenceId == o.id).toList();
+    if (forThis.any((x) => x.action == DoseAction.taken)) {
+      return DoseStatus.taken;
+    }
+    if (forThis.isNotEmpty) {
+      final latest = forThis.last;
+      if (latest.action == DoseAction.dismissed) return DoseStatus.dismissed;
+      if (latest.action == DoseAction.snoozed &&
+          latest.snoozeUntil != null &&
+          nowUtc.isBefore(latest.snoozeUntil!)) {
+        return DoseStatus.snoozed;
+      }
+    }
+    if (nowUtc.isBefore(o.instant)) return DoseStatus.upcoming;
+    if (nowUtc.isBefore(o.instant.add(grace))) return DoseStatus.due;
+    return DoseStatus.missed;
+  }
+}
+
+/// A notification the platform should deliver.  The id is stable for the
+/// dose, so scheduling the same set twice replaces rather than duplicates.
+class ReminderRequest {
+  const ReminderRequest(
+    this.notificationId,
+    this.occurrenceId,
+    this.at,
+    this.showName,
+  );
+  final int notificationId;
+  final String occurrenceId;
+  final DateTime at;
+
+  /// False = generic lock-screen wording, the default (MED-04, X11).
+  final bool showName;
+}
+
+/// FNV-1a, 31 bits: stable across runs and platforms.
+int stableNotificationId(String s) {
+  var h = 0x811c9dc5;
+  for (final c in s.codeUnits) {
+    h ^= c;
+    h = (h * 0x01000193) & 0xffffffff;
+  }
+  return h & 0x7fffffff;
+}
+
+List<ReminderRequest> reminderRequests(
+  Iterable<MedicationPlan> plans,
+  DateTime fromUtc,
+  DateTime toUtc, {
+  bool showNames = false,
+}) {
+  final seen = <int>{};
+  final out = <ReminderRequest>[];
+  for (final p in plans) {
+    for (final o in occurrences(p, fromUtc, toUtc)) {
+      final id = stableNotificationId(o.id);
+      if (seen.add(id)) {
+        out.add(ReminderRequest(id, o.id, o.instant, showNames));
+      }
+    }
+  }
+  out.sort((a, b) => a.at.compareTo(b.at));
+  return out;
+}
+
+/// Labels that could be confused with [label] (MED-01: similar names need
+/// review).  Compares letters and digits only, case-insensitively.
+List<MedicationPlan> similarLabels(
+  String label,
+  Iterable<MedicationPlan> plans, {
+  String? exceptId,
+}) {
+  String norm(String s) =>
+      s.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{N}]', unicode: true), '');
+  final a = norm(label);
+  if (a.isEmpty) return const [];
+  return [
+    for (final p in plans)
+      if (p.id != exceptId && _close(a, norm(p.label))) p,
+  ];
+}
+
+bool _close(String a, String b) {
+  if (a == b) return true;
+  if (a.length >= 4 && b.length >= 4 && (a.contains(b) || b.contains(a))) {
+    return true;
+  }
+  return _levenshtein(a, b) <= (a.length < 6 ? 1 : 2);
+}
+
+int _levenshtein(String a, String b) {
+  var prev = List<int>.generate(b.length + 1, (i) => i);
+  for (var i = 1; i <= a.length; i++) {
+    final cur = List<int>.filled(b.length + 1, 0)..[0] = i;
+    for (var j = 1; j <= b.length; j++) {
+      final cost = a.codeUnitAt(i - 1) == b.codeUnitAt(j - 1) ? 0 : 1;
+      cur[j] = [
+        prev[j] + 1,
+        cur[j - 1] + 1,
+        prev[j - 1] + cost,
+      ].reduce((x, y) => x < y ? x : y);
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
