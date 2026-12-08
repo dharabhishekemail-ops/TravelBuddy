@@ -118,5 +118,13 @@
   "travelerStepFree": "Perlu rute tanpa tangga",
   "travelerYou": "Anda",
   "companionActiveTrip": "Perjalanan aktif: {title}",
-  "companionNoTrip": "Tidak ada perjalanan aktif. Pilih atau mulai di Perjalanan."
+  "companionNoTrip": "Tidak ada perjalanan aktif. Pilih atau mulai di Perjalanan.",
+  "factLive": "Langsung",
+  "factScheduled": "Terjadwal",
+  "factCached": "Terakhir diketahui",
+  "factEstimated": "Perkiraan",
+  "factUnknown": "Tidak diketahui",
+  "factCheckedAt": "dicek {time}",
+  "factSource": "Sumber: {name}",
+  "factLiveUnavailable": "Status langsung tidak tersedia"
 }

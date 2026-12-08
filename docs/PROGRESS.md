@@ -16,7 +16,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-11 | Conversation | todo | Needs Gemini key in Worker (RELEASE_SETUP.md E) |
 | WP-12 | Avatar | todo | |
 | WP-13 | Interpreter | todo | |
-| WP-14 | Context and provenance | todo | |
+| WP-14 | Context and provenance | done (8-Dec-2026) | `lib/core/`: every fact is a `Sourced` value with status (live, scheduled, cached, estimated, unknown), source and times; an expired live value is never shown as live (DAT-02); source hierarchy per fact category, model guesses never answer rail or emergency facts (DAT-03, NFR-02); fields a provider does not supply stay unknown with the reason (DAT-06); typed actions behind a gate: content text causes zero actions, model proposals of consequential actions need a single-use, short-lived confirmation for that exact action, checkout only to approved https sellers (DAT-04, UC-15, UC-31); fact cache with bounded retries and offline last-known values (DAT-05); same-name places resolve by ticket code or one clarification (DAT-01); urgency arbiter puts safety and itinerary first and drops offers and stories that do not fit the time, need opt-in, reach a minor or clash with a safety event (DAT-07, ADV-02, LOC-03); status label widget in 18 languages. 23 tests incl. worked exercises X01, X03, X22, X23. Wiring into real feeds and the conversation follows in WP-11 and WP-15 |
 | WP-15 | Trip and navigation | todo | Needs Maps key (RELEASE_SETUP.md E) |
 | WP-16 | Props and reminders | todo | |
 | WP-17 | Wallet | todo | |

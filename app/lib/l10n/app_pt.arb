@@ -118,5 +118,13 @@
   "travelerStepFree": "Precisa de rotas sem degraus",
   "travelerYou": "Você",
   "companionActiveTrip": "Viagem atual: {title}",
-  "companionNoTrip": "Nenhuma viagem atual. Escolha ou comece uma em Viagem."
+  "companionNoTrip": "Nenhuma viagem atual. Escolha ou comece uma em Viagem.",
+  "factLive": "Ao vivo",
+  "factScheduled": "Programado",
+  "factCached": "Último dado",
+  "factEstimated": "Estimativa",
+  "factUnknown": "Desconhecido",
+  "factCheckedAt": "verificado às {time}",
+  "factSource": "Fonte: {name}",
+  "factLiveUnavailable": "Status ao vivo indisponível"
 }

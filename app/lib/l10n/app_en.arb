@@ -536,5 +536,47 @@
   "companionNoTrip": "No active trip. Choose or start one in Trip.",
   "@companionNoTrip": {
     "description": "Line on the Companion screen when no trip is active."
+  },
+  "factLive": "Live",
+  "@factLive": {
+    "description": "Status badge: from a real-time feed, still valid."
+  },
+  "factScheduled": "Scheduled",
+  "@factScheduled": {
+    "description": "Status badge: from a published timetable, not real time."
+  },
+  "factCached": "Last known",
+  "@factCached": {
+    "description": "Status badge: the last value received; it may have changed since."
+  },
+  "factEstimated": "Estimate",
+  "@factEstimated": {
+    "description": "Status badge: a prediction, such as a queue or walking time."
+  },
+  "factUnknown": "Unknown",
+  "@factUnknown": {
+    "description": "Status badge: the app does not know this."
+  },
+  "factCheckedAt": "checked {time}",
+  "@factCheckedAt": {
+    "description": "When the value was received, for example 'checked 10:42'.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "factSource": "Source: {name}",
+  "@factSource": {
+    "description": "Who provided the value, for example 'Source: JR Central'.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "factLiveUnavailable": "Live status unavailable",
+  "@factLiveUnavailable": {
+    "description": "Shown when a live update has expired. The traveler must not rely on it."
   }
 }

@@ -118,5 +118,13 @@
   "travelerStepFree": "段差のないルートが必要",
   "travelerYou": "あなた",
   "companionActiveTrip": "進行中の旅:{title}",
-  "companionNoTrip": "進行中の旅はありません。「旅程」で選ぶか始めてください。"
+  "companionNoTrip": "進行中の旅はありません。「旅程」で選ぶか始めてください。",
+  "factLive": "リアルタイム",
+  "factScheduled": "時刻表",
+  "factCached": "最終取得",
+  "factEstimated": "推定",
+  "factUnknown": "不明",
+  "factCheckedAt": "{time}に確認",
+  "factSource": "出典:{name}",
+  "factLiveUnavailable": "リアルタイム情報は利用できません"
 }

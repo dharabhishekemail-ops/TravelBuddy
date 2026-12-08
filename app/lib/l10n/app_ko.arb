@@ -118,5 +118,13 @@
   "travelerStepFree": "계단 없는 경로 필요",
   "travelerYou": "나",
   "companionActiveTrip": "진행 중인 여행: {title}",
-  "companionNoTrip": "진행 중인 여행이 없습니다. 여행 탭에서 선택하거나 시작하세요."
+  "companionNoTrip": "진행 중인 여행이 없습니다. 여행 탭에서 선택하거나 시작하세요.",
+  "factLive": "실시간",
+  "factScheduled": "시간표",
+  "factCached": "마지막 확인값",
+  "factEstimated": "추정",
+  "factUnknown": "알 수 없음",
+  "factCheckedAt": "{time} 확인",
+  "factSource": "출처: {name}",
+  "factLiveUnavailable": "실시간 정보를 사용할 수 없음"
 }

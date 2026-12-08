@@ -407,4 +407,32 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'कोई मौजूदा यात्रा नहीं। यात्रा टैब में चुनें या शुरू करें।';
+
+  @override
+  String get factLive => 'लाइव';
+
+  @override
+  String get factScheduled => 'समय-सारणी के अनुसार';
+
+  @override
+  String get factCached => 'आख़िरी जानकारी';
+
+  @override
+  String get factEstimated => 'अनुमान';
+
+  @override
+  String get factUnknown => 'अज्ञात';
+
+  @override
+  String factCheckedAt(String time) {
+    return '$time पर जाँचा';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'स्रोत: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'लाइव स्थिति उपलब्ध नहीं';
 }

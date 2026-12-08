@@ -409,4 +409,32 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'Etkin seyahat yok. Seyahat sekmesinden seçin veya başlatın.';
+
+  @override
+  String get factLive => 'Canlı';
+
+  @override
+  String get factScheduled => 'Tarifeye göre';
+
+  @override
+  String get factCached => 'Son bilinen';
+
+  @override
+  String get factEstimated => 'Tahmin';
+
+  @override
+  String get factUnknown => 'Bilinmiyor';
+
+  @override
+  String factCheckedAt(String time) {
+    return '$time kontrol edildi';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'Kaynak: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'Canlı durum kullanılamıyor';
 }

@@ -395,4 +395,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get companionNoTrip => '進行中の旅はありません。「旅程」で選ぶか始めてください。';
+
+  @override
+  String get factLive => 'リアルタイム';
+
+  @override
+  String get factScheduled => '時刻表';
+
+  @override
+  String get factCached => '最終取得';
+
+  @override
+  String get factEstimated => '推定';
+
+  @override
+  String get factUnknown => '不明';
+
+  @override
+  String factCheckedAt(String time) {
+    return '$timeに確認';
+  }
+
+  @override
+  String factSource(String name) {
+    return '出典:$name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'リアルタイム情報は利用できません';
 }

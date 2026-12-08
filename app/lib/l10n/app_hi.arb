@@ -118,5 +118,13 @@
   "travelerStepFree": "बिना सीढ़ियों वाले रास्ते चाहिए",
   "travelerYou": "आप",
   "companionActiveTrip": "मौजूदा यात्रा: {title}",
-  "companionNoTrip": "कोई मौजूदा यात्रा नहीं। यात्रा टैब में चुनें या शुरू करें।"
+  "companionNoTrip": "कोई मौजूदा यात्रा नहीं। यात्रा टैब में चुनें या शुरू करें।",
+  "factLive": "लाइव",
+  "factScheduled": "समय-सारणी के अनुसार",
+  "factCached": "आख़िरी जानकारी",
+  "factEstimated": "अनुमान",
+  "factUnknown": "अज्ञात",
+  "factCheckedAt": "{time} पर जाँचा",
+  "factSource": "स्रोत: {name}",
+  "factLiveUnavailable": "लाइव स्थिति उपलब्ध नहीं"
 }

@@ -409,4 +409,32 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'Tidak ada perjalanan aktif. Pilih atau mulai di Perjalanan.';
+
+  @override
+  String get factLive => 'Langsung';
+
+  @override
+  String get factScheduled => 'Terjadwal';
+
+  @override
+  String get factCached => 'Terakhir diketahui';
+
+  @override
+  String get factEstimated => 'Perkiraan';
+
+  @override
+  String get factUnknown => 'Tidak diketahui';
+
+  @override
+  String factCheckedAt(String time) {
+    return 'dicek $time';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'Sumber: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'Status langsung tidak tersedia';
 }

@@ -118,5 +118,13 @@
   "travelerStepFree": "Braucht stufenlose Wege",
   "travelerYou": "Du",
   "companionActiveTrip": "Aktuelle Reise: {title}",
-  "companionNoTrip": "Keine aktuelle Reise. Wähle oder starte eine unter Reise."
+  "companionNoTrip": "Keine aktuelle Reise. Wähle oder starte eine unter Reise.",
+  "factLive": "Live",
+  "factScheduled": "Laut Fahrplan",
+  "factCached": "Zuletzt bekannt",
+  "factEstimated": "Schätzung",
+  "factUnknown": "Unbekannt",
+  "factCheckedAt": "geprüft um {time}",
+  "factSource": "Quelle: {name}",
+  "factLiveUnavailable": "Live-Status nicht verfügbar"
 }

@@ -118,5 +118,13 @@
   "travelerStepFree": "需要無階梯路線",
   "travelerYou": "你",
   "companionActiveTrip": "目前旅行：{title}",
-  "companionNoTrip": "沒有目前旅行。請在「行程」中選擇或開始一個。"
+  "companionNoTrip": "沒有目前旅行。請在「行程」中選擇或開始一個。",
+  "factLive": "即時",
+  "factScheduled": "時刻表",
+  "factCached": "最後已知",
+  "factEstimated": "估計",
+  "factUnknown": "未知",
+  "factCheckedAt": "{time} 查詢",
+  "factSource": "來源：{name}",
+  "factLiveUnavailable": "即時狀態無法取得"
 }

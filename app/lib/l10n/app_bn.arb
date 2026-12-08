@@ -118,5 +118,13 @@
   "travelerStepFree": "সিঁড়িবিহীন পথ দরকার",
   "travelerYou": "আপনি",
   "companionActiveTrip": "চলতি ভ্রমণ: {title}",
-  "companionNoTrip": "কোনো চলতি ভ্রমণ নেই। ভ্রমণ ট্যাবে বেছে নিন বা শুরু করুন।"
+  "companionNoTrip": "কোনো চলতি ভ্রমণ নেই। ভ্রমণ ট্যাবে বেছে নিন বা শুরু করুন।",
+  "factLive": "সরাসরি",
+  "factScheduled": "সময়সূচি অনুযায়ী",
+  "factCached": "সর্বশেষ জানা",
+  "factEstimated": "আনুমানিক",
+  "factUnknown": "অজানা",
+  "factCheckedAt": "{time}-এ দেখা",
+  "factSource": "উৎস: {name}",
+  "factLiveUnavailable": "সরাসরি তথ্য পাওয়া যাচ্ছে না"
 }

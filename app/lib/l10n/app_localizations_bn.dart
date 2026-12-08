@@ -407,4 +407,32 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'কোনো চলতি ভ্রমণ নেই। ভ্রমণ ট্যাবে বেছে নিন বা শুরু করুন।';
+
+  @override
+  String get factLive => 'সরাসরি';
+
+  @override
+  String get factScheduled => 'সময়সূচি অনুযায়ী';
+
+  @override
+  String get factCached => 'সর্বশেষ জানা';
+
+  @override
+  String get factEstimated => 'আনুমানিক';
+
+  @override
+  String get factUnknown => 'অজানা';
+
+  @override
+  String factCheckedAt(String time) {
+    return '$time-এ দেখা';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'উৎস: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'সরাসরি তথ্য পাওয়া যাচ্ছে না';
 }

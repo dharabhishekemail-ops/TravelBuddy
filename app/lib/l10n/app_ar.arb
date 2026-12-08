@@ -118,5 +118,13 @@
   "travelerStepFree": "يحتاج مسارات خالية من الدرج",
   "travelerYou": "أنت",
   "companionActiveTrip": "الرحلة الحالية: {title}",
-  "companionNoTrip": "لا توجد رحلة حالية. اختر رحلة أو ابدأ واحدة من تبويب الرحلة."
+  "companionNoTrip": "لا توجد رحلة حالية. اختر رحلة أو ابدأ واحدة من تبويب الرحلة.",
+  "factLive": "مباشر",
+  "factScheduled": "حسب الجدول",
+  "factCached": "آخر قيمة معروفة",
+  "factEstimated": "تقدير",
+  "factUnknown": "غير معروف",
+  "factCheckedAt": "تم التحقق {time}",
+  "factSource": "المصدر: {name}",
+  "factLiveUnavailable": "الحالة المباشرة غير متاحة"
 }

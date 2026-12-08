@@ -410,4 +410,32 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'Chưa có chuyến đi hiện tại. Chọn hoặc bắt đầu trong Chuyến đi.';
+
+  @override
+  String get factLive => 'Trực tiếp';
+
+  @override
+  String get factScheduled => 'Theo lịch';
+
+  @override
+  String get factCached => 'Thông tin gần nhất';
+
+  @override
+  String get factEstimated => 'Ước tính';
+
+  @override
+  String get factUnknown => 'Không rõ';
+
+  @override
+  String factCheckedAt(String time) {
+    return 'kiểm tra lúc $time';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'Nguồn: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'Không có trạng thái trực tiếp';
 }

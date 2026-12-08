@@ -839,6 +839,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No active trip. Choose or start one in Trip.'**
   String get companionNoTrip;
+
+  /// Status badge: from a real-time feed, still valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get factLive;
+
+  /// Status badge: from a published timetable, not real time.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get factScheduled;
+
+  /// Status badge: the last value received; it may have changed since.
+  ///
+  /// In en, this message translates to:
+  /// **'Last known'**
+  String get factCached;
+
+  /// Status badge: a prediction, such as a queue or walking time.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get factEstimated;
+
+  /// Status badge: the app does not know this.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get factUnknown;
+
+  /// When the value was received, for example 'checked 10:42'.
+  ///
+  /// In en, this message translates to:
+  /// **'checked {time}'**
+  String factCheckedAt(String time);
+
+  /// Who provided the value, for example 'Source: JR Central'.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {name}'**
+  String factSource(String name);
+
+  /// Shown when a live update has expired. The traveler must not rely on it.
+  ///
+  /// In en, this message translates to:
+  /// **'Live status unavailable'**
+  String get factLiveUnavailable;
 }
 
 class _AppLocalizationsDelegate

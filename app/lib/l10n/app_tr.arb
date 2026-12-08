@@ -118,5 +118,13 @@
   "travelerStepFree": "Basamaksız rotalara ihtiyaç duyar",
   "travelerYou": "Siz",
   "companionActiveTrip": "Etkin seyahat: {title}",
-  "companionNoTrip": "Etkin seyahat yok. Seyahat sekmesinden seçin veya başlatın."
+  "companionNoTrip": "Etkin seyahat yok. Seyahat sekmesinden seçin veya başlatın.",
+  "factLive": "Canlı",
+  "factScheduled": "Tarifeye göre",
+  "factCached": "Son bilinen",
+  "factEstimated": "Tahmin",
+  "factUnknown": "Bilinmiyor",
+  "factCheckedAt": "{time} kontrol edildi",
+  "factSource": "Kaynak: {name}",
+  "factLiveUnavailable": "Canlı durum kullanılamıyor"
 }

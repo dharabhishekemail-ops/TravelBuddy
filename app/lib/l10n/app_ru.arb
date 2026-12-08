@@ -118,5 +118,13 @@
   "travelerStepFree": "Нужны маршруты без ступенек",
   "travelerYou": "Вы",
   "companionActiveTrip": "Текущая поездка: {title}",
-  "companionNoTrip": "Нет текущей поездки. Выберите или начните её во вкладке «Поездка»."
+  "companionNoTrip": "Нет текущей поездки. Выберите или начните её во вкладке «Поездка».",
+  "factLive": "В реальном времени",
+  "factScheduled": "По расписанию",
+  "factCached": "Последнее известное",
+  "factEstimated": "Оценка",
+  "factUnknown": "Неизвестно",
+  "factCheckedAt": "проверено в {time}",
+  "factSource": "Источник: {name}",
+  "factLiveUnavailable": "Данные в реальном времени недоступны"
 }

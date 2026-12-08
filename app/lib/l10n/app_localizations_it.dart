@@ -411,4 +411,32 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'Nessun viaggio in corso. Scegline o iniziane uno in Viaggio.';
+
+  @override
+  String get factLive => 'In tempo reale';
+
+  @override
+  String get factScheduled => 'Da orario';
+
+  @override
+  String get factCached => 'Ultimo dato';
+
+  @override
+  String get factEstimated => 'Stima';
+
+  @override
+  String get factUnknown => 'Sconosciuto';
+
+  @override
+  String factCheckedAt(String time) {
+    return 'verificato alle $time';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'Fonte: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'Stato in tempo reale non disponibile';
 }

@@ -118,5 +118,13 @@
   "travelerStepFree": "Cần lộ trình không có bậc thang",
   "travelerYou": "Bạn",
   "companionActiveTrip": "Chuyến đi hiện tại: {title}",
-  "companionNoTrip": "Chưa có chuyến đi hiện tại. Chọn hoặc bắt đầu trong Chuyến đi."
+  "companionNoTrip": "Chưa có chuyến đi hiện tại. Chọn hoặc bắt đầu trong Chuyến đi.",
+  "factLive": "Trực tiếp",
+  "factScheduled": "Theo lịch",
+  "factCached": "Thông tin gần nhất",
+  "factEstimated": "Ước tính",
+  "factUnknown": "Không rõ",
+  "factCheckedAt": "kiểm tra lúc {time}",
+  "factSource": "Nguồn: {name}",
+  "factLiveUnavailable": "Không có trạng thái trực tiếp"
 }

@@ -118,5 +118,13 @@
   "travelerStepFree": "Ha bisogno di percorsi senza gradini",
   "travelerYou": "Tu",
   "companionActiveTrip": "Viaggio in corso: {title}",
-  "companionNoTrip": "Nessun viaggio in corso. Scegline o iniziane uno in Viaggio."
+  "companionNoTrip": "Nessun viaggio in corso. Scegline o iniziane uno in Viaggio.",
+  "factLive": "In tempo reale",
+  "factScheduled": "Da orario",
+  "factCached": "Ultimo dato",
+  "factEstimated": "Stima",
+  "factUnknown": "Sconosciuto",
+  "factCheckedAt": "verificato alle {time}",
+  "factSource": "Fonte: {name}",
+  "factLiveUnavailable": "Stato in tempo reale non disponibile"
 }

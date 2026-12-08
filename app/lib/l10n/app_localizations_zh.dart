@@ -393,6 +393,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get companionNoTrip => '没有当前旅行。请在「行程」中选择或开始一个。';
+
+  @override
+  String get factLive => '实时';
+
+  @override
+  String get factScheduled => '时刻表';
+
+  @override
+  String get factCached => '最后已知';
+
+  @override
+  String get factEstimated => '估计';
+
+  @override
+  String get factUnknown => '未知';
+
+  @override
+  String factCheckedAt(String time) {
+    return '$time 查询';
+  }
+
+  @override
+  String factSource(String name) {
+    return '来源：$name';
+  }
+
+  @override
+  String get factLiveUnavailable => '实时状态不可用';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -783,4 +811,32 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get companionNoTrip => '沒有目前旅行。請在「行程」中選擇或開始一個。';
+
+  @override
+  String get factLive => '即時';
+
+  @override
+  String get factScheduled => '時刻表';
+
+  @override
+  String get factCached => '最後已知';
+
+  @override
+  String get factEstimated => '估計';
+
+  @override
+  String get factUnknown => '未知';
+
+  @override
+  String factCheckedAt(String time) {
+    return '$time 查詢';
+  }
+
+  @override
+  String factSource(String name) {
+    return '來源：$name';
+  }
+
+  @override
+  String get factLiveUnavailable => '即時狀態無法取得';
 }

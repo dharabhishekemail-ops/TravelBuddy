@@ -409,4 +409,32 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'Nenhuma viagem atual. Escolha ou comece uma em Viagem.';
+
+  @override
+  String get factLive => 'Ao vivo';
+
+  @override
+  String get factScheduled => 'Programado';
+
+  @override
+  String get factCached => 'Último dado';
+
+  @override
+  String get factEstimated => 'Estimativa';
+
+  @override
+  String get factUnknown => 'Desconhecido';
+
+  @override
+  String factCheckedAt(String time) {
+    return 'verificado às $time';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'Fonte: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'Status ao vivo indisponível';
 }

@@ -398,4 +398,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get companionNoTrip => '진행 중인 여행이 없습니다. 여행 탭에서 선택하거나 시작하세요.';
+
+  @override
+  String get factLive => '실시간';
+
+  @override
+  String get factScheduled => '시간표';
+
+  @override
+  String get factCached => '마지막 확인값';
+
+  @override
+  String get factEstimated => '추정';
+
+  @override
+  String get factUnknown => '알 수 없음';
+
+  @override
+  String factCheckedAt(String time) {
+    return '$time 확인';
+  }
+
+  @override
+  String factSource(String name) {
+    return '출처: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => '실시간 정보를 사용할 수 없음';
 }

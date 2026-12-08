@@ -408,4 +408,32 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'ไม่มีทริปปัจจุบัน เลือกหรือเริ่มทริปในแท็บทริป';
+
+  @override
+  String get factLive => 'เรียลไทม์';
+
+  @override
+  String get factScheduled => 'ตามตาราง';
+
+  @override
+  String get factCached => 'ค่าล่าสุดที่ทราบ';
+
+  @override
+  String get factEstimated => 'ประมาณการ';
+
+  @override
+  String get factUnknown => 'ไม่ทราบ';
+
+  @override
+  String factCheckedAt(String time) {
+    return 'ตรวจเมื่อ $time';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'แหล่งที่มา: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'ไม่มีสถานะเรียลไทม์';
 }

@@ -118,5 +118,13 @@
   "travelerStepFree": "需要无台阶路线",
   "travelerYou": "你",
   "companionActiveTrip": "当前旅行：{title}",
-  "companionNoTrip": "没有当前旅行。请在「行程」中选择或开始一个。"
+  "companionNoTrip": "没有当前旅行。请在「行程」中选择或开始一个。",
+  "factLive": "实时",
+  "factScheduled": "时刻表",
+  "factCached": "最后已知",
+  "factEstimated": "估计",
+  "factUnknown": "未知",
+  "factCheckedAt": "{time} 查询",
+  "factSource": "来源：{name}",
+  "factLiveUnavailable": "实时状态不可用"
 }

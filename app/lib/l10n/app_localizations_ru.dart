@@ -409,4 +409,32 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'Нет текущей поездки. Выберите или начните её во вкладке «Поездка».';
+
+  @override
+  String get factLive => 'В реальном времени';
+
+  @override
+  String get factScheduled => 'По расписанию';
+
+  @override
+  String get factCached => 'Последнее известное';
+
+  @override
+  String get factEstimated => 'Оценка';
+
+  @override
+  String get factUnknown => 'Неизвестно';
+
+  @override
+  String factCheckedAt(String time) {
+    return 'проверено в $time';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'Источник: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'Данные в реальном времени недоступны';
 }

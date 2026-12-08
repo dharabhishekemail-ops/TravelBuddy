@@ -118,5 +118,13 @@
   "travelerStepFree": "ต้องการเส้นทางที่ไม่มีบันได",
   "travelerYou": "คุณ",
   "companionActiveTrip": "ทริปปัจจุบัน: {title}",
-  "companionNoTrip": "ไม่มีทริปปัจจุบัน เลือกหรือเริ่มทริปในแท็บทริป"
+  "companionNoTrip": "ไม่มีทริปปัจจุบัน เลือกหรือเริ่มทริปในแท็บทริป",
+  "factLive": "เรียลไทม์",
+  "factScheduled": "ตามตาราง",
+  "factCached": "ค่าล่าสุดที่ทราบ",
+  "factEstimated": "ประมาณการ",
+  "factUnknown": "ไม่ทราบ",
+  "factCheckedAt": "ตรวจเมื่อ {time}",
+  "factSource": "แหล่งที่มา: {name}",
+  "factLiveUnavailable": "ไม่มีสถานะเรียลไทม์"
 }

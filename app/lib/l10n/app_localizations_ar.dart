@@ -407,4 +407,32 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get companionNoTrip =>
       'لا توجد رحلة حالية. اختر رحلة أو ابدأ واحدة من تبويب الرحلة.';
+
+  @override
+  String get factLive => 'مباشر';
+
+  @override
+  String get factScheduled => 'حسب الجدول';
+
+  @override
+  String get factCached => 'آخر قيمة معروفة';
+
+  @override
+  String get factEstimated => 'تقدير';
+
+  @override
+  String get factUnknown => 'غير معروف';
+
+  @override
+  String factCheckedAt(String time) {
+    return 'تم التحقق $time';
+  }
+
+  @override
+  String factSource(String name) {
+    return 'المصدر: $name';
+  }
+
+  @override
+  String get factLiveUnavailable => 'الحالة المباشرة غير متاحة';
 }
