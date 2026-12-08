@@ -87,6 +87,27 @@ class DoseSchedule {
   );
 }
 
+/// One confirmed schedule and the time it was in force: from its
+/// confirmation until the next switch (null = still in force).
+class ScheduleSegment {
+  const ScheduleSegment(this.schedule, this.from, [this.until]);
+  final DoseSchedule schedule;
+  final DateTime from;
+  final DateTime? until;
+
+  Map<String, Object?> toJson() => {
+    'schedule': schedule.toJson(),
+    'from': from.toUtc().toIso8601String(),
+    'until': until?.toUtc().toIso8601String(),
+  };
+
+  factory ScheduleSegment.fromJson(Map<String, Object?> j) => ScheduleSegment(
+    DoseSchedule.fromJson((j['schedule']! as Map).cast()),
+    DateTime.parse(j['from']! as String),
+    j['until'] == null ? null : DateTime.parse(j['until']! as String),
+  );
+}
+
 class MedicationPlan {
   const MedicationPlan({
     required this.id,
@@ -98,10 +119,7 @@ class MedicationPlan {
     this.replacement,
     this.replacementActive = false,
     this.confirmedAt,
-    this.activeSince,
-    this.confirmedSchedule,
-    this.previousSchedule,
-    this.previousUntil,
+    this.history = const [],
     this.revision = 1,
   });
 
@@ -127,22 +145,20 @@ class MedicationPlan {
   /// Null = draft: nothing is reminded until the traveler confirms (MED-01).
   final DateTime? confirmedAt;
 
-  /// When the active schedule was confirmed in its current form (UTC).  No
-  /// dose earlier than this is generated, so confirming or switching to a
-  /// schedule never creates a dose in the past or a second dose for a slot
-  /// the previous schedule already covered (MED-02: no silent changes).
-  final DateTime? activeSince;
-
-  /// The active schedule as it was at the last confirmation.  It stays
-  /// listed while the plan is being edited, so a due dose never disappears
-  /// from the list (MED-03); reminders need a fresh confirmation (MED-01).
-  final DoseSchedule? confirmedSchedule;
-
-  /// The schedule confirmed before the last switch, and when it ended, so
-  /// its recent doses stay listed after a switch.
-  final DoseSchedule? previousSchedule;
-  final DateTime? previousUntil;
+  /// Confirmed schedules, oldest first; the last one is in force.  Kept for
+  /// two days after a switch so recent doses stay listed (MED-03).
+  final List<ScheduleSegment> history;
   final int revision;
+
+  /// When the schedule in force was confirmed in its current form (UTC).  No
+  /// dose earlier than this is reminded, so confirming or switching never
+  /// creates a dose in the past (MED-02: no silent changes).
+  DateTime? get activeSince => history.isEmpty ? null : history.last.from;
+
+  /// The schedule as last confirmed.  Its doses stay listed while the plan
+  /// is being edited; reminders need a fresh confirmation (MED-01).
+  DoseSchedule? get confirmedSchedule =>
+      history.isEmpty ? null : history.last.schedule;
 
   String? get confirmedScheduleKey =>
       confirmedSchedule == null ? null : scheduleKey(confirmedSchedule!);
@@ -174,10 +190,7 @@ class MedicationPlan {
     startDate: startDate ?? this.startDate,
     endDate: endDate == null ? this.endDate : endDate(),
     confirmedAt: null,
-    activeSince: activeSince,
-    confirmedSchedule: confirmedSchedule,
-    previousSchedule: previousSchedule,
-    previousUntil: previousUntil,
+    history: history,
     revision: revision + 1,
   );
 
@@ -186,9 +199,20 @@ class MedicationPlan {
   MedicationPlan confirmed(DateTime nowUtc) {
     final now = nowUtc.toUtc();
     final unchanged =
-        confirmedSchedule != null &&
-        activeSince != null &&
-        scheduleKey(active) == scheduleKey(confirmedSchedule!);
+        history.isNotEmpty &&
+        scheduleKey(active) == scheduleKey(history.last.schedule);
+    final next = unchanged
+        ? history
+        : [
+            for (final seg in history)
+              // Keep a closed segment two days, so its doses stay listed.
+              if (seg.until == null ||
+                  seg.until!.isAfter(now.subtract(const Duration(days: 2))))
+                seg.until == null
+                    ? ScheduleSegment(seg.schedule, seg.from, now)
+                    : seg,
+            ScheduleSegment(active, now),
+          ];
     return MedicationPlan(
       id: id,
       label: label,
@@ -199,12 +223,7 @@ class MedicationPlan {
       startDate: startDate,
       endDate: endDate,
       confirmedAt: now,
-      activeSince: unchanged ? activeSince : now,
-      confirmedSchedule: active,
-      previousSchedule: unchanged ? previousSchedule : confirmedSchedule,
-      previousUntil: unchanged
-          ? previousUntil
-          : (confirmedSchedule == null ? null : now),
+      history: next,
       revision: revision,
     );
   }
@@ -219,42 +238,52 @@ class MedicationPlan {
     'startDate': startDate.toString(),
     'endDate': endDate?.toString(),
     'confirmedAt': confirmedAt?.toIso8601String(),
-    'activeSince': activeSince?.toIso8601String(),
-    'confirmedSchedule': confirmedSchedule?.toJson(),
-    'previousSchedule': previousSchedule?.toJson(),
-    'previousUntil': previousUntil?.toIso8601String(),
+    'history': [for (final seg in history) seg.toJson()],
     'revision': revision,
   };
 
-  factory MedicationPlan.fromJson(Map<String, Object?> j) => MedicationPlan(
-    id: j['id']! as String,
-    label: j['label']! as String,
-    instructions: (j['instructions'] as String?) ?? '',
-    original: DoseSchedule.fromJson((j['original']! as Map).cast()),
-    replacement: j['replacement'] == null
-        ? null
-        : DoseSchedule.fromJson((j['replacement']! as Map).cast()),
-    replacementActive: (j['replacementActive'] as bool?) ?? false,
-    startDate: CalendarDate.parse(j['startDate']! as String),
-    endDate: j['endDate'] == null
-        ? null
-        : CalendarDate.parse(j['endDate']! as String),
-    confirmedAt: j['confirmedAt'] == null
-        ? null
-        : DateTime.parse(j['confirmedAt']! as String),
-    activeSince: j['activeSince'] == null
-        ? null
-        : DateTime.parse(j['activeSince']! as String),
-    confirmedSchedule: _scheduleOrNull(j['confirmedSchedule']),
-    previousSchedule: _scheduleOrNull(j['previousSchedule']),
-    previousUntil: j['previousUntil'] == null
-        ? null
-        : DateTime.parse(j['previousUntil']! as String),
-    revision: (j['revision'] as int?) ?? 1,
-  );
-
-  static DoseSchedule? _scheduleOrNull(Object? j) =>
-      j == null ? null : DoseSchedule.fromJson((j as Map).cast());
+  factory MedicationPlan.fromJson(Map<String, Object?> j) {
+    final plan = MedicationPlan(
+      id: j['id']! as String,
+      label: j['label']! as String,
+      instructions: (j['instructions'] as String?) ?? '',
+      original: DoseSchedule.fromJson((j['original']! as Map).cast()),
+      replacement: j['replacement'] == null
+          ? null
+          : DoseSchedule.fromJson((j['replacement']! as Map).cast()),
+      replacementActive: (j['replacementActive'] as bool?) ?? false,
+      startDate: CalendarDate.parse(j['startDate']! as String),
+      endDate: j['endDate'] == null
+          ? null
+          : CalendarDate.parse(j['endDate']! as String),
+      confirmedAt: j['confirmedAt'] == null
+          ? null
+          : DateTime.parse(j['confirmedAt']! as String),
+      history: [
+        for (final seg in (j['history'] as List? ?? const []))
+          ScheduleSegment.fromJson((seg as Map).cast()),
+      ],
+      revision: (j['revision'] as int?) ?? 1,
+    );
+    // Data saved before histories existed: a confirmed plan's schedule has
+    // been in force since its confirmation.
+    if (plan.history.isEmpty && plan.confirmedAt != null) {
+      return MedicationPlan(
+        id: plan.id,
+        label: plan.label,
+        instructions: plan.instructions,
+        original: plan.original,
+        replacement: plan.replacement,
+        replacementActive: plan.replacementActive,
+        startDate: plan.startDate,
+        endDate: plan.endDate,
+        confirmedAt: plan.confirmedAt,
+        history: [ScheduleSegment(plan.active, plan.confirmedAt!)],
+        revision: plan.revision,
+      );
+    }
+    return plan;
+  }
 }
 
 /// One planned dose.  Its id comes from the plan, the schedule's zone and the
@@ -309,19 +338,12 @@ List<DoseOccurrence> listedOccurrences(
   DateTime toUtc,
 ) {
   final out = <DoseOccurrence>[];
-  final current = plan.confirmedSchedule;
-  if (current != null && plan.activeSince != null) {
-    final from = plan.activeSince!.isAfter(fromUtc)
-        ? plan.activeSince!
-        : fromUtc;
-    out.addAll(_scheduleOccurrences(plan, current, from, toUtc));
-  }
-  final previous = plan.previousSchedule;
-  if (previous != null && plan.previousUntil != null) {
-    final to = plan.previousUntil!.isBefore(toUtc)
-        ? plan.previousUntil!
-        : toUtc;
-    out.addAll(_scheduleOccurrences(plan, previous, fromUtc, to));
+  for (final seg in plan.history) {
+    // Each schedule's doses only while it was in force.
+    final from = seg.from.isAfter(fromUtc) ? seg.from : fromUtc;
+    final until = seg.until;
+    final to = (until != null && until.isBefore(toUtc)) ? until : toUtc;
+    out.addAll(_scheduleOccurrences(plan, seg.schedule, from, to));
   }
   final seen = <String>{};
   return [
@@ -521,17 +543,27 @@ class DoseLog {
     if (forThis.any((x) => x.action == DoseAction.taken)) {
       return DoseStatus.taken;
     }
-    if (forThis.isNotEmpty) {
-      final latest = forThis.last;
-      if (latest.action == DoseAction.dismissed) return DoseStatus.dismissed;
-      if (latest.action == DoseAction.snoozed &&
-          latest.snoozeUntil != null &&
-          nowUtc.isBefore(latest.snoozeUntil!)) {
-        return DoseStatus.snoozed;
+    if (forThis.isNotEmpty && forThis.last.action == DoseAction.dismissed) {
+      return DoseStatus.dismissed;
+    }
+    // A snooze moves the end of the due window with it, so a snooze's
+    // reminder never arrives for a dose already shown as missed.
+    var dueUntil = o.instant;
+    for (final r in forThis) {
+      if (r.action == DoseAction.snoozed &&
+          r.snoozeUntil != null &&
+          r.snoozeUntil!.isAfter(dueUntil)) {
+        dueUntil = r.snoozeUntil!;
       }
     }
+    if (forThis.isNotEmpty &&
+        forThis.last.action == DoseAction.snoozed &&
+        forThis.last.snoozeUntil != null &&
+        nowUtc.isBefore(forThis.last.snoozeUntil!)) {
+      return DoseStatus.snoozed;
+    }
     if (nowUtc.isBefore(o.instant)) return DoseStatus.upcoming;
-    if (nowUtc.isBefore(o.instant.add(grace))) return DoseStatus.due;
+    if (nowUtc.isBefore(dueUntil.add(grace))) return DoseStatus.due;
     return DoseStatus.missed;
   }
 }

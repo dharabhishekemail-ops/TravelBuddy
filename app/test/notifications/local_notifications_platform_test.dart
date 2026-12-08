@@ -136,7 +136,7 @@ void main() {
     final p = LocalNotificationsPlatform();
     final done = await p.replaceMedicineReminders([
       at(10, const Duration(hours: 1)),
-      at(11, const Duration(seconds: 1)), // inside the margin: skipped
+      at(11, const Duration(seconds: 1)), // due now: shown at once
       at(12, const Duration(minutes: -5)), // past: skipped
     ], channelName: 'Medicine reminders');
     final cancelled = phone
@@ -152,7 +152,9 @@ void main() {
     expect(args['title'], 'Routine reminder');
     expect(args['timeZoneName'], 'UTC');
     expect('${args['platformSpecifics']}', contains('exactAllowWhileIdle'));
-    expect(done.map((r) => r.id), [10]);
+    expect(done.map((r) => r.id), [11, 10]);
+    final shown = phone.named('show');
+    expect(shown.map((c) => (c.arguments as Map)['id']), [11]);
   });
 
   test(
@@ -248,5 +250,19 @@ void main() {
         '3:exactAllowWhileIdle',
       ]),
     );
+  });
+
+  test('V8 the medicine channel is (re)created with the name in the current language', () async {
+    phone
+      ..enabled = true
+      ..exact = true;
+    await LocalNotificationsPlatform().replaceMedicineReminders([
+      at(40, const Duration(hours: 1)),
+    ], channelName: 'ওষুধের রিমাইন্ডার');
+    final created = phone.named('createNotificationChannel');
+    expect(created, isNotEmpty);
+    final args = created.last.arguments as Map;
+    expect(args['id'], medicineChannelId);
+    expect(args['name'], 'ওষুধের রিমাইন্ডার');
   });
 }

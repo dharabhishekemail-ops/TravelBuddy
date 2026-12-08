@@ -18,7 +18,8 @@ class DuplicateTravelerException implements Exception {
 ///
 /// Everything is written as one JSON document on every change, so a restart
 /// restores exactly the last saved state.  Unreadable stored data is set aside
-/// under [corruptKey], never silently discarded.  WP-23 moves this store to
+/// under keys starting with `[corruptKey].` (one per distinct backup), never
+/// silently discarded; deleting a trip also removes it from those backups.  WP-23 moves this store to
 /// encrypted storage.
 class TripBook extends ChangeNotifier {
   TripBook._(this._prefs) {
@@ -91,11 +92,19 @@ class TripBook extends ChangeNotifier {
       _travelers.clear();
       _activeId = null;
       _recoveredFromCorruption = true;
-      // Each backup has its own key; an earlier one is never overwritten.
-      _prefs.setString(
-        '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
-        raw,
+      // Each backup has its own key and is taken once; an earlier one is never
+      // overwritten.  The store is then emptied, so the same data is not
+      // backed up again on every start.
+      final exists = _prefs.getKeys().any(
+        (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
       );
+      if (!exists) {
+        _prefs.setString(
+          '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
+          raw,
+        );
+      }
+      _prefs.remove(storeKey);
     }
   }
 
@@ -244,7 +253,17 @@ class TripBook extends ChangeNotifier {
   /// Deletes a trip.  Travelers stay; if it was active, no trip is active
   /// until the traveler chooses one.
   Future<void> deleteTrip(String id) async {
+    final title = trip(id)?.title;
     _trips.removeWhere((t) => t.id == id);
+    // PRV-02: erasing covers every stored copy, backups included.
+    for (final k in _prefs.getKeys().toList()) {
+      if (!k.startsWith('$corruptKey.')) continue;
+      final raw = _prefs.getString(k) ?? '';
+      if (raw.contains(id) ||
+          (title != null && title.isNotEmpty && raw.contains(title))) {
+        await _prefs.remove(k);
+      }
+    }
     if (_activeId == id) _activeId = null;
     await _save();
   }

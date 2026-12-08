@@ -106,11 +106,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
         builder: (context, snap) {
           final preview = snap.data;
           final doses = book.upcoming(now);
-          // "Reminders on" only when the phone really has them set.
-          final remindersSet =
-              book.scheduledUntil != null &&
-              (book.delivery == ReminderDelivery.onTime ||
-                  book.delivery == ReminderDelivery.mayBeLate);
+
           return ListView(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
             children: [
@@ -199,7 +195,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                         '${p.active.times.map((t) => _hm(context, t)).join(', ')} (${p.active.zone})',
                         !p.isConfirmed
                             ? l.medDraft
-                            : remindersSet
+                            : book.hasPhoneReminders(p.id)
                             ? l.medOn
                             : l.medConfirmedInAppOnly,
                         if (p.replacementActive && p.replacement != null)
@@ -208,7 +204,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                     ),
                     isThreeLine: true,
                     trailing: Icon(
-                      p.isConfirmed && remindersSet
+                      p.isConfirmed && book.hasPhoneReminders(p.id)
                           ? Icons.notifications_active
                           : Icons.notifications_off,
                     ),

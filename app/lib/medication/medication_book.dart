@@ -60,6 +60,7 @@ class MedicationBook extends ChangeNotifier {
   DateTime Function() _clock = DateTime.now;
   Future<void> _syncChain = Future<void>.value();
   DateTime? _scheduledUntil;
+  Set<String> _scheduledPlans = const {};
 
   List<MedicationPlan> get plans => List.unmodifiable(_plans);
   DoseLog get log => _log;
@@ -75,6 +76,13 @@ class MedicationBook extends ChangeNotifier {
 
   /// The last phone reminder currently set; null when none is set.
   DateTime? get scheduledUntil => _scheduledUntil;
+
+  /// True when at least one phone reminder of [planId] is currently set and
+  /// the phone allows notifications; the screen says "reminders on" only then.
+  bool hasPhoneReminders(String planId) =>
+      _scheduledPlans.contains(planId) &&
+      (_delivery == ReminderDelivery.onTime ||
+          _delivery == ReminderDelivery.mayBeLate);
 
   MedicationPlan? plan(String id) =>
       _plans.where((p) => p.id == id).firstOrNull;
@@ -121,6 +129,11 @@ class MedicationBook extends ChangeNotifier {
       }
     }
     _log = DoseLog(records);
+    if (_recovered) {
+      // The readable part becomes the store, so the same backup is not taken
+      // again on the next start.
+      _prefs.setString(storeKey, _encode());
+    }
     final names = j['showNames'];
     _showNames = names is bool && names;
     if (names != null && names is! bool) _recovered = true;
@@ -130,22 +143,26 @@ class MedicationBook extends ChangeNotifier {
   /// Keeps unreadable data under its own timestamped key; an earlier backup
   /// is never overwritten.
   void _keepBackup(String raw) {
-    _prefs.setString(
-      '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
-      raw,
+    final exists = _prefs.getKeys().any(
+      (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
     );
+    if (!exists) {
+      _prefs.setString(
+        '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
+        raw,
+      );
+    }
   }
 
+  String _encode() => jsonEncode({
+    'version': 1,
+    'plans': [for (final p in _plans) p.toJson()],
+    'log': [for (final r in _log.records) r.toJson()],
+    'showNames': _showNames,
+  });
+
   Future<void> _save() async {
-    await _prefs.setString(
-      storeKey,
-      jsonEncode({
-        'version': 1,
-        'plans': [for (final p in _plans) p.toJson()],
-        'log': [for (final r in _log.records) r.toJson()],
-        'showNames': _showNames,
-      }),
-    );
+    await _prefs.setString(storeKey, _encode());
     notifyListeners();
     await syncReminders();
   }
@@ -176,6 +193,7 @@ class MedicationBook extends ChangeNotifier {
     } catch (_) {
       // Nothing in a sync may break saving or the in-app list (MED-05).
       _scheduledUntil = null;
+      _scheduledPlans = const {};
       _setDelivery(ReminderDelivery.off);
     }
   }
@@ -190,9 +208,12 @@ class MedicationBook extends ChangeNotifier {
 
     final reminders = <ScheduledReminder>[];
     final used = <int>{};
+    // From a minute back: a dose due this instant is still announced (the
+    // platform shows it at once instead of scheduling it).
+    final idToPlan = <int, String>{};
     for (final r in reminderRequests(
       _plans,
-      now,
+      now.subtract(const Duration(minutes: 1)),
       now.add(scheduleHorizon),
       showNames: _showNames,
     )) {
@@ -206,6 +227,7 @@ class MedicationBook extends ChangeNotifier {
         continue;
       }
       used.add(r.notificationId);
+      idToPlan[r.notificationId] = r.occurrenceId.split('@').first;
       reminders.add(
         ScheduledReminder(
           id: r.notificationId,
@@ -248,6 +270,7 @@ class MedicationBook extends ChangeNotifier {
       while (!used.add(id)) {
         id = (id + 1) & 0x7fffffff;
       }
+      idToPlan[id] = p.id;
       reminders.add(
         ScheduledReminder(
           id: id,
@@ -267,11 +290,13 @@ class MedicationBook extends ChangeNotifier {
           : scheduled
                 .map((r) => r.atUtc)
                 .reduce((a, b) => a.isAfter(b) ? a : b);
+      _scheduledPlans = {for (final r in scheduled) ?idToPlan[r.id]};
       _setDelivery(await _platform.delivery());
       notifyListeners();
     } catch (_) {
       // The plugin failing must never break the in-app list (MED-05).
       _scheduledUntil = null;
+      _scheduledPlans = const {};
       _setDelivery(ReminderDelivery.off);
     }
   }
@@ -320,12 +345,53 @@ class MedicationBook extends ChangeNotifier {
 
   /// Deletes a plan and its history (PRV-02: erase saved information).
   Future<void> deletePlan(String id) async {
+    final label = plan(id)?.label;
     _plans.removeWhere((p) => p.id == id);
+    await _scrubBackups(id, label);
     _log = DoseLog([
       for (final r in _log.records)
         if (!r.occurrenceId.startsWith('$id@')) r,
     ]);
     await _save();
+  }
+
+  /// Removes a deleted plan from every backup of unreadable data (PRV-02:
+  /// erasing covers every stored copy).  A backup that still mentions the
+  /// plan after scrubbing, or cannot be read, is deleted whole.
+  Future<void> _scrubBackups(String id, String? label) async {
+    bool mentions(String t) =>
+        t.contains(id) ||
+        (label != null && label.isNotEmpty && t.contains(label));
+    for (final k in _prefs.getKeys().toList()) {
+      if (!k.startsWith('$corruptKey.')) continue;
+      final raw = _prefs.getString(k) ?? '';
+      if (!mentions(raw)) continue;
+      try {
+        final j = (jsonDecode(raw) as Map).cast<String, Object?>();
+        final plans = j['plans'];
+        if (plans is List) {
+          j['plans'] = [
+            for (final p in plans)
+              if (!(p is Map && p['id'] == id)) p,
+          ];
+        }
+        final log = j['log'];
+        if (log is List) {
+          j['log'] = [
+            for (final r in log)
+              if (!(r is Map && '${r['occurrence']}'.startsWith('$id@'))) r,
+          ];
+        }
+        final scrubbed = jsonEncode(j);
+        if (mentions(scrubbed)) {
+          await _prefs.remove(k);
+        } else {
+          await _prefs.setString(k, scrubbed);
+        }
+      } catch (_) {
+        await _prefs.remove(k);
+      }
+    }
   }
 
   Future<bool> record(DoseRecord r) async {

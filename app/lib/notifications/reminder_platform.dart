@@ -168,12 +168,46 @@ class LocalNotificationsPlatform implements ReminderPlatform {
       ),
       iOS: const DarwinNotificationDetails(),
     );
+    // Android keeps a channel's first name; re-creating it with the same id
+    // renames it, so a change of app language reaches the system settings.
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    await android?.createNotificationChannel(
+      AndroidNotificationChannel(
+        medicineChannelId,
+        channelName,
+        importance: Importance.high,
+      ),
+    );
     final mode = allowed == ReminderDelivery.onTime
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
-    // The plugin refuses a time that is not in the future; a margin keeps a
-    // reminder due this instant from aborting the rest of the set.
-    final earliest = DateTime.now().toUtc().add(const Duration(seconds: 5));
+    // The plugin refuses a time that is not in the future.  A reminder due
+    // within the next few seconds (or the last minute) is shown at once, so
+    // a sync at the moment a dose falls due never swallows its reminder.
+    final now = DateTime.now().toUtc();
+    final earliest = now.add(const Duration(seconds: 5));
+    final shownNow = <ScheduledReminder>[];
+    for (final r in reminders) {
+      if (r.atUtc.isAfter(earliest) ||
+          r.atUtc.isBefore(now.subtract(const Duration(minutes: 1)))) {
+        continue;
+      }
+      try {
+        await _plugin.show(
+          id: r.id,
+          title: r.title,
+          body: r.body,
+          notificationDetails: details,
+          payload: '$medicinePayloadPrefix${r.id}',
+        );
+        shownNow.add(r);
+      } catch (_) {
+        continue;
+      }
+    }
     final upcoming = [
       for (final r in reminders)
         if (r.atUtc.isAfter(earliest)) r,
@@ -203,6 +237,6 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         }
       }
     }
-    return chosen;
+    return [...shownNow, ...chosen];
   }
 }
