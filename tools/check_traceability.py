@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Check that every requirement of Requirements v1.2 is named by at least one work package.
+"""Check that every requirement of Requirements v1.3 is named by at least one work package.
 
-The 92 requirement IDs are listed below exactly as the document numbers them.  The check reads
+v1.3 is v1.2 (92 requirements) plus the addendum approved on 8-Dec-2026
+(docs/requirements/TravelBuddy_Requirements_v1_3_Addendum.md, 17 requirements).  The IDs are listed below
+exactly as the documents number them.  The check reads
 docs/WORK_PACKAGES.md and expands ranges such as ACC-01..05 and lists such as WAL-01, WAL-02.
 Exit 1 if any requirement is unmapped or any mapped ID is not a v1.2 requirement.
 """
@@ -18,8 +20,10 @@ GROUPS = {
     "ACC": 5, "CON": 6, "INT": 5, "DAT": 7, "TRP": 7, "UX": 6, "WAL": 7, "LOC": 5,
     "SAF": 5, "MED": 5, "REV": 5, "ADV": 7, "GLB": 6, "PRV": 5, "NFR": 5, "ART": 6,
 }
+ADDENDUM = {"HUM": 2, "UXQ": 1, "SOL": 4, "WSF": 3, "KID": 3, "GRP": 4}
+GROUPS = {**GROUPS, **ADDENDUM}
 ALL = {f"{g}-{i:02d}" for g, n in GROUPS.items() for i in range(1, n + 1)}
-assert len(ALL) == 92
+assert len(ALL) == 109
 
 
 def mapped_ids(text: str) -> set[str]:
@@ -45,9 +49,9 @@ def main() -> int:
         if missing:
             print(f"Requirements with no work package ({len(missing)}): {', '.join(missing)}")
         if bogus:
-            print(f"IDs that are not v1.2 requirements: {', '.join(bogus)}")
+            print(f"IDs that are not v1.3 requirements: {', '.join(bogus)}")
         return 1
-    print(f"Traceability OK: all 92 requirements of v1.2 are mapped to work packages.")
+    print("Traceability OK: all 109 requirements of v1.3 (v1.2 and its addendum) are mapped to work packages.")
     return 0
 
 

@@ -30,12 +30,17 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-25 | Merchant campaigns | todo | |
 | WP-26 | Quality and operations | todo | |
 | WP-27 | Store release 1.0 | todo | |
+| WP-28 | Human-like guide and contextual camera help (v1.3) | todo | Added 8-Dec-2026 from the v1.3 addendum Abhishek approved |
+| WP-29 | UX quality bar (v1.3) | todo | Added 8-Dec-2026; applies to every screen, existing ones included |
+| WP-36 | Solo and women's safety (v1.3) | todo | Added 8-Dec-2026 |
+| WP-37 | Children's safety (v1.3) | todo | Added 8-Dec-2026 |
 | WP-30 | Global modes and cross-border | todo | |
 | WP-31 | Long sessions and premium voice | todo | |
 | WP-32 | Trusted contacts and families | todo | |
 | WP-33 | Partner bookings and venue calls | todo | |
 | WP-34 | Agency distribution | todo | |
 | WP-35 | Destination pack process | todo | |
+| WP-38 | Group travel (v1.3) | todo | Added 8-Dec-2026 |
 | WP-P1 | Landing page | todo | |
 | WP-P2 | Interview script | todo | |
 | WP-P3 | Concierge playbook | todo | |
@@ -57,3 +62,5 @@ Play Console account early enough for its 14-day closed test before the planned 
 | App ID, App Store Connect app, API key, Team ID, `travelbuddy-certs` repo, PAT, match passphrase (8 secrets) | RELEASE_SETUP.md C | WP-02 iOS, TestFlight on the iPhone 17 |
 | Cloudflare account and token | RELEASE_SETUP.md D | WP-03 |
 | Google Cloud project, budget, keys | RELEASE_SETUP.md E | WP-11, WP-15 |
+| Later: rate 30 guide exchanges in Bengali and Japanese for natural, friendly tone (about 30 minutes) | WP-28 when it starts | HUM-01 acceptance |
+| Later: how a check-in alert reaches a contact without the app (free push or e-mail first; SMS would cost money) | v1.3 addendum SOL-01 | WP-36 |

@@ -26,14 +26,18 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   language: every country, language and capability goes through the coverage registry, and the app labels each
   combination as available, reviewed or verified.  Japan with Bengali, English and Japanese is the first
   reviewed combination because Abhishek can test it himself, not a limit on the product.
-* **The specification of record is Requirements v1.2: all 92 requirements and 69 use cases, worldwide.  Nothing
-  in it is dropped, softened or replaced by a session's opinion.**  Delivery is sequenced by the document's own
+* **The specification of record is Requirements v1.2 (all 92 requirements and 69 use cases, worldwide) plus
+  the v1.3 addendum Abhishek approved on 8-Dec-2026 (`docs/requirements/TravelBuddy_Requirements_v1_3_Addendum.md`:
+  17 requirements HUM, UXQ, SOL, WSF, KID, GRP and UC-70 to UC-81).  Nothing in either is dropped, softened or
+  replaced by a session's opinion.**  The addendum's intent is paramount: the guide must feel human-like
+  (organic, friendly, confident) and help with real context (what the camera sees, where the traveler is, the
+  trip), and the UX must be top-notch.  Delivery is sequenced by the document's own
   tags (PILOT, then BOTH, then SCALE) and its four ship-decision steps (section 20).  The feasibility study's
   suggestions to cut features are advice to Abhishek, not decisions; he has chosen to keep the documents as
   written, so where a free implementation is thinner than the requirement, build the thinner version now,
   record the gap in the coverage registry, and keep the requirement open.  Name requirement IDs (ACC, CON,
-  INT, DAT, TRP, UX, WAL, LOC, SAF, MED, REV, ADV, GLB, PRV, NFR, ART) and use cases (UC-01 to UC-69) in
-  commits, issues and tests.  Do not add requirements that are not in v1.2 without Abhishek's yes.
+  INT, DAT, TRP, UX, WAL, LOC, SAF, MED, REV, ADV, GLB, PRV, NFR, ART, HUM, UXQ, SOL, WSF, KID, GRP) and use cases (UC-01 to UC-81) in
+  commits, issues and tests.  Do not add requirements that are not in v1.3 without Abhishek's yes.
 
 ## Git and progress discipline (Abhishek tracks the project through the repository, nothing else)
 
