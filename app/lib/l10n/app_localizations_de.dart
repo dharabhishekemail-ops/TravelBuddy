@@ -378,7 +378,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Gespeicherte Reisen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Du kannst eine neue Reise starten.';
+      'Einige gespeicherte Reisen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüfen Sie Ihre Reisen und fügen Sie fehlende hinzu.';
 
   @override
   String get travelerAdd => 'Reisende Person hinzufügen';
@@ -634,4 +634,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Bestätigt: Erinnerungen erscheinen nur in der App';
+
+  @override
+  String get setAsideDelete => 'Beiseitegelegte Kopie löschen';
+
+  @override
+  String get medSaveFailed =>
+      'Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.';
 }

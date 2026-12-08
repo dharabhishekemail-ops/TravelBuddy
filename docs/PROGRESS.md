@@ -24,7 +24,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-19 | Purchase handoff | todo | |
 | WP-20 | Local knowledge | todo | |
 | WP-21 | Safety | todo | |
-| WP-22 | Medication | in progress (reopened 8-Dec-2026) | Independent review found 6 important and 4 minor defects after it was marked done, the worst being that no phone notification is scheduled although the screen says reminders are on. Being fixed with a regression test per defect; see issue #19 |
+| WP-22 | Medication | in progress (reopened 8-Dec-2026) | Independent review loop running: rounds 1-8 found 10, 10, 8, 9, 9, 8, 7 and 6 defects (round 8: 2 important, 2 pre-existing, 2 minor), all fixed with regression tests (187 tests, coverage 93.7 %). Round 9 resumes next session; WP-22 is marked done only when a round finds no important defect. See issue #19 |
 | WP-23 | Privacy and accessibility | todo | |
 | WP-24 | Revenue | todo | |
 | WP-25 | Merchant campaigns | todo | |

@@ -109,7 +109,7 @@
   "tripOtherTrips": "Perjalanan lain",
   "tripNeedsDestination": "Pilih tujuan terlebih dahulu.",
   "tripOverlapWarning": "Tanggal ini bertumpang tindih dengan {title}. Pastikan Anda membuka perjalanan yang benar.",
-  "tripDataRecovered": "Perjalanan tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Anda dapat memulai perjalanan baru.",
+  "tripDataRecovered": "Beberapa perjalanan tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa perjalanan Anda dan tambahkan yang hilang.",
   "travelerAdd": "Tambah pelancong",
   "travelerName": "Nama",
   "travelerLabel": "Label (opsional)",
@@ -181,5 +181,7 @@
   "medLastTaken": "Terakhir ditandai sudah diminum: {when}",
   "medSwitchWarning": "Anda menandai satu dosis sudah diminum pada {when}. Periksa rencana dokter atau apoteker Anda sebelum minum dosis pertama jadwal ini.",
   "medScheduledUntil": "Pengingat di ponsel diatur sampai {date}. Membuka TravelBuddy sebelum itu akan mengatur pengingat berikutnya.",
-  "medConfirmedInAppOnly": "Dikonfirmasi: pengingat hanya muncul di dalam aplikasi"
+  "medConfirmedInAppOnly": "Dikonfirmasi: pengingat hanya muncul di dalam aplikasi",
+  "setAsideDelete": "Hapus salinan yang disisihkan",
+  "medSaveFailed": "Tidak dapat menyimpan. Silakan coba lagi."
 }

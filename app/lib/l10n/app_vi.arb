@@ -109,7 +109,7 @@
   "tripOtherTrips": "Chuyến đi khác",
   "tripNeedsDestination": "Hãy chọn điểm đến trước.",
   "tripOverlapWarning": "Những ngày này trùng với {title}. Hãy kiểm tra bạn đã mở đúng chuyến đi.",
-  "tripDataRecovered": "Không đọc được các chuyến đi đã lưu nên chúng đã được cất riêng trên điện thoại này. Bạn có thể bắt đầu chuyến đi mới.",
+  "tripDataRecovered": "Không thể đọc một số chuyến đi đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra các chuyến đi và thêm những chuyến còn thiếu.",
   "travelerAdd": "Thêm người đi",
   "travelerName": "Tên",
   "travelerLabel": "Nhãn (không bắt buộc)",
@@ -181,5 +181,7 @@
   "medLastTaken": "Lần cuối đánh dấu đã uống: {when}",
   "medSwitchWarning": "Bạn đã đánh dấu một liều là đã uống lúc {when}. Hãy xem lại kế hoạch của bác sĩ hoặc dược sĩ trước khi uống liều đầu tiên của lịch này.",
   "medScheduledUntil": "Lời nhắc trên điện thoại được đặt đến {date}. Mở TravelBuddy trước ngày đó để đặt các lời nhắc tiếp theo.",
-  "medConfirmedInAppOnly": "Đã xác nhận: lời nhắc chỉ hiện trong ứng dụng"
+  "medConfirmedInAppOnly": "Đã xác nhận: lời nhắc chỉ hiện trong ứng dụng",
+  "setAsideDelete": "Xóa bản sao để riêng",
+  "medSaveFailed": "Không thể lưu. Vui lòng thử lại."
 }

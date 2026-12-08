@@ -109,7 +109,7 @@
   "tripOtherTrips": "다른 여행",
   "tripNeedsDestination": "먼저 목적지를 선택하세요.",
   "tripOverlapWarning": "이 날짜는 {title}과(와) 겹칩니다. 올바른 여행을 열었는지 확인하세요.",
-  "tripDataRecovered": "저장된 여행을 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 새 여행을 시작할 수 있습니다.",
+  "tripDataRecovered": "저장된 일부 여행을 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 여행 목록을 확인하고 빠진 여행을 추가하세요.",
   "travelerAdd": "여행자 추가",
   "travelerName": "이름",
   "travelerLabel": "라벨 (선택)",
@@ -181,5 +181,7 @@
   "medLastTaken": "마지막으로 복용 표시: {when}",
   "medSwitchWarning": "{when}에 복용함으로 표시했습니다. 이 일정의 첫 복용 전에 의사나 약사의 계획을 확인하세요.",
   "medScheduledUntil": "휴대폰 알림이 {date}까지 설정되어 있습니다. 그 전에 TravelBuddy를 열면 다음 알림이 설정됩니다.",
-  "medConfirmedInAppOnly": "확정됨: 알림은 앱 안에서만 표시됩니다"
+  "medConfirmedInAppOnly": "확정됨: 알림은 앱 안에서만 표시됩니다",
+  "setAsideDelete": "따로 보관한 사본 삭제",
+  "medSaveFailed": "저장하지 못했습니다. 다시 시도하세요."
 }

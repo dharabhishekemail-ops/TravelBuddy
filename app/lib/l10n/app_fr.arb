@@ -109,7 +109,7 @@
   "tripOtherTrips": "Autres voyages",
   "tripNeedsDestination": "Choisissez d’abord une destination.",
   "tripOverlapWarning": "Ces dates chevauchent {title}. Vérifiez que vous avez ouvert le bon voyage.",
-  "tripDataRecovered": "Les voyages enregistrés n’ont pas pu être lus et ont été mis de côté sur ce téléphone. Vous pouvez commencer un nouveau voyage.",
+  "tripDataRecovered": "Certains voyages enregistrés n'ont pas pu être lus et ont été mis de côté sur ce téléphone. Vérifiez vos voyages et ajoutez ceux qui manquent.",
   "travelerAdd": "Ajouter un voyageur",
   "travelerName": "Nom",
   "travelerLabel": "Libellé (facultatif)",
@@ -181,5 +181,7 @@
   "medLastTaken": "Dernière prise marquée : {when}",
   "medSwitchWarning": "Vous avez marqué une prise le {when}. Vérifiez le plan de votre médecin ou pharmacien avant la première prise de cet horaire.",
   "medScheduledUntil": "Les rappels du téléphone sont programmés jusqu’au {date}. Ouvrir TravelBuddy avant cette date programme les suivants.",
-  "medConfirmedInAppOnly": "Confirmé : les rappels n’apparaissent que dans l’app"
+  "medConfirmedInAppOnly": "Confirmé : les rappels n’apparaissent que dans l’app",
+  "setAsideDelete": "Supprimer la copie mise de côté",
+  "medSaveFailed": "Impossible d'enregistrer. Veuillez réessayer."
 }

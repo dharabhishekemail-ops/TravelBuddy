@@ -374,7 +374,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'সংরক্ষিত ভ্রমণগুলো পড়া যায়নি, তাই এই ফোনেই আলাদা করে রাখা হয়েছে। আপনি নতুন ভ্রমণ শুরু করতে পারেন।';
+      'কিছু সংরক্ষিত ট্রিপ পড়া যায়নি এবং এই ফোনে আলাদা করে রাখা হয়েছে। আপনার ট্রিপগুলো দেখুন এবং যেগুলো নেই সেগুলো আবার যোগ করুন।';
 
   @override
   String get travelerAdd => 'ভ্রমণকারী যোগ করুন';
@@ -630,4 +630,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'নিশ্চিত: রিমাইন্ডার শুধু অ্যাপের ভেতরে দেখাবে';
+
+  @override
+  String get setAsideDelete => 'আলাদা করে রাখা কপি মুছুন';
+
+  @override
+  String get medSaveFailed => 'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
 }

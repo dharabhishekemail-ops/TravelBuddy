@@ -109,7 +109,7 @@
   "tripOtherTrips": "Diğer seyahatler",
   "tripNeedsDestination": "Önce bir varış yeri seçin.",
   "tripOverlapWarning": "Bu tarihler {title} ile çakışıyor. Doğru seyahati açtığınızdan emin olun.",
-  "tripDataRecovered": "Kayıtlı seyahatler okunamadı ve bu telefonda ayrıca saklandı. Yeni bir seyahat başlatabilirsiniz.",
+  "tripDataRecovered": "Kaydedilmiş bazı seyahatler okunamadı ve bu telefonda ayrı tutuldu. Seyahatlerinizi kontrol edin ve eksik olanları ekleyin.",
   "travelerAdd": "Yolcu ekle",
   "travelerName": "Ad",
   "travelerLabel": "Etiket (isteğe bağlı)",
@@ -181,5 +181,7 @@
   "medLastTaken": "En son alındı olarak işaretlendi: {when}",
   "medSwitchWarning": "{when} tarihinde bir dozu alındı olarak işaretlediniz. Bu programın ilk dozunu almadan önce doktorunuzun veya eczacınızın planını kontrol edin.",
   "medScheduledUntil": "Telefon hatırlatıcıları {date} tarihine kadar ayarlı. Bundan önce TravelBuddy'yi açmak sonrakileri ayarlar.",
-  "medConfirmedInAppOnly": "Onaylandı: hatırlatıcılar yalnızca uygulamanın içinde görünür"
+  "medConfirmedInAppOnly": "Onaylandı: hatırlatıcılar yalnızca uygulamanın içinde görünür",
+  "setAsideDelete": "Ayrı tutulan kopyayı sil",
+  "medSaveFailed": "Kaydedilemedi. Lütfen tekrar deneyin."
 }

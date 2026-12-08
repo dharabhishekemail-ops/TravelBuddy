@@ -52,8 +52,8 @@ class FakeReminderPlatform implements ReminderPlatform {
   String? channelName;
   int replaceCalls = 0;
 
-  /// The dose keys the last sync asked to clear from delivered notifications.
-  Set<String> lastClearDelivered = const {};
+  /// What the last sync would clear from delivered notifications.
+  bool Function(String key, bool named)? lastClearDelivered;
 
   /// Every reminder the last sync asked for, past-due ones included.
   List<ScheduledReminder> lastRequested = const [];
@@ -77,7 +77,7 @@ class FakeReminderPlatform implements ReminderPlatform {
   Future<List<ScheduledReminder>> replaceMedicineReminders(
     List<ScheduledReminder> reminders, {
     required String channelName,
-    Set<String> clearDelivered = const {},
+    bool Function(String key, bool named)? clearDelivered,
   }) async {
     lastClearDelivered = clearDelivered;
     lastRequested = reminders;

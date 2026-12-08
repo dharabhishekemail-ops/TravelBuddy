@@ -376,7 +376,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Сохранённые поездки не удалось прочитать, они отложены на этом телефоне. Можно начать новую поездку.';
+      'Некоторые сохранённые поездки не удалось прочитать, и они отложены на этом телефоне. Проверьте свои поездки и добавьте недостающие.';
 
   @override
   String get travelerAdd => 'Добавить путешественника';
@@ -632,4 +632,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Подтверждено: напоминания видны только в приложении';
+
+  @override
+  String get setAsideDelete => 'Удалить отложенную копию';
+
+  @override
+  String get medSaveFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
 }

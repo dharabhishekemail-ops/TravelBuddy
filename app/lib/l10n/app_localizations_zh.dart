@@ -361,7 +361,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get tripDataRecovered => '已保存的旅行无法读取，已在本机另行保存。你可以开始新的旅行。';
+  String get tripDataRecovered => '部分已保存的行程无法读取，已在本手机上单独保存。请检查你的行程并补充缺少的行程。';
 
   @override
   String get travelerAdd => '添加同行人';
@@ -606,6 +606,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get medConfirmedInAppOnly => '已确认：提醒只在应用内显示';
+
+  @override
+  String get setAsideDelete => '删除单独保存的副本';
+
+  @override
+  String get medSaveFailed => '无法保存，请重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -964,7 +970,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get tripDataRecovered => '已儲存的旅行無法讀取，已在本機另行保存。你可以開始新的旅行。';
+  String get tripDataRecovered => '部分已儲存的行程無法讀取，已在本手機上另外保存。請檢查你的行程並補上缺少的行程。';
 
   @override
   String get travelerAdd => '新增同行人';
@@ -1209,4 +1215,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get medConfirmedInAppOnly => '已確認：提醒只在應用程式內顯示';
+
+  @override
+  String get setAsideDelete => '刪除另外保存的副本';
+
+  @override
+  String get medSaveFailed => '無法儲存，請再試一次。';
 }

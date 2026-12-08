@@ -378,7 +378,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'I viaggi salvati non si potevano leggere e sono stati messi da parte su questo telefono. Puoi iniziare un nuovo viaggio.';
+      'Alcuni viaggi salvati non sono stati letti e sono stati messi da parte su questo telefono. Controlla i tuoi viaggi e aggiungi quelli mancanti.';
 
   @override
   String get travelerAdd => 'Aggiungi un viaggiatore';
@@ -634,4 +634,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Confermato: i promemoria compaiono solo nell’app';
+
+  @override
+  String get setAsideDelete => 'Elimina la copia messa da parte';
+
+  @override
+  String get medSaveFailed => 'Impossibile salvare. Riprova.';
 }

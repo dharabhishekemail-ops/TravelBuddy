@@ -376,7 +376,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Kayıtlı seyahatler okunamadı ve bu telefonda ayrıca saklandı. Yeni bir seyahat başlatabilirsiniz.';
+      'Kaydedilmiş bazı seyahatler okunamadı ve bu telefonda ayrı tutuldu. Seyahatlerinizi kontrol edin ve eksik olanları ekleyin.';
 
   @override
   String get travelerAdd => 'Yolcu ekle';
@@ -632,4 +632,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Onaylandı: hatırlatıcılar yalnızca uygulamanın içinde görünür';
+
+  @override
+  String get setAsideDelete => 'Ayrı tutulan kopyayı sil';
+
+  @override
+  String get medSaveFailed => 'Kaydedilemedi. Lütfen tekrar deneyin.';
 }

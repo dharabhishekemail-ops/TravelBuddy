@@ -116,14 +116,22 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                   child: Text(l.medNotAdvice, key: const Key('med-not-advice')),
                 ),
               ),
-              if (book.recoveredFromCorruption)
+              if (book.recoveredFromCorruption || book.hasSetAside)
                 Card(
                   color: theme.colorScheme.errorContainer,
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: Text(
-                      l.medRecovered,
-                      key: const Key('med-recovered'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l.medRecovered, key: const Key('med-recovered')),
+                        if (book.hasSetAside)
+                          TextButton(
+                            key: const Key('med-discard-set-aside'),
+                            onPressed: book.discardSetAside,
+                            child: Text(l.setAsideDelete),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -488,7 +496,12 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
         replacementActive: _useTrip,
       );
     }
-    await book.savePlan(plan);
+    try {
+      await book.savePlan(plan);
+    } catch (_) {
+      if (mounted) setState(() => _error = l.medSaveFailed);
+      return;
+    }
     navigator.pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => MedicationReviewScreen(planId: plan.id),
@@ -519,7 +532,12 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
       ),
     );
     if (ok != true) return;
-    await book.deletePlan(p.id);
+    try {
+      await book.deletePlan(p.id);
+    } catch (_) {
+      if (mounted) setState(() => _error = l.medSaveFailed);
+      return;
+    }
     navigator.pop();
   }
 
@@ -898,13 +916,23 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
                 ? null
                 : () async {
                     setState(() => _busy = true);
-                    final navigator = Navigator.of(context);
+                    final messenger = ScaffoldMessenger.of(context);
+                    final failed = l.medSaveFailed;
+                    var saved = false;
                     try {
                       await book.confirm(p.id, widget.clock().toUtc());
+                      saved = true;
+                    } catch (_) {
+                      messenger.showSnackBar(SnackBar(content: Text(failed)));
                     } finally {
                       if (mounted) setState(() => _busy = false);
                     }
-                    navigator.pop();
+                    // Only this screen is closed, and only while it is shown.
+                    if (saved &&
+                        mounted &&
+                        (ModalRoute.of(this.context)?.isCurrent ?? false)) {
+                      Navigator.of(this.context).pop();
+                    }
                   },
           ),
           const SizedBox(height: 8),

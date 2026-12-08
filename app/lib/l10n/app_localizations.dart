@@ -780,10 +780,10 @@ abstract class AppLocalizations {
   /// **'These dates overlap with {title}. Check you opened the right trip.'**
   String tripOverlapWarning(String title);
 
-  /// Shown once if stored data was unreadable. Nothing was deleted or sent anywhere.
+  /// Shown when stored trip data was partly or wholly unreadable. Nothing was deleted or sent anywhere.
   ///
   /// In en, this message translates to:
-  /// **'Saved trips could not be read and were set aside on this phone. You can start a new trip.'**
+  /// **'Some saved trips could not be read and were set aside on this phone. Check your trips and add any that are missing.'**
   String get tripDataRecovered;
 
   /// Button and dialog title.
@@ -1217,6 +1217,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirmed: reminders show only inside the app'**
   String get medConfirmedInAppOnly;
+
+  /// Button on a notice about unreadable saved data: permanently deletes the copy that was set aside on this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the set-aside copy'**
+  String get setAsideDelete;
+
+  /// Shown when confirming a medicine reminder could not be saved on the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Please try again.'**
+  String get medSaveFailed;
 }
 
 class _AppLocalizationsDelegate

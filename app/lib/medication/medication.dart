@@ -712,7 +712,8 @@ List<MedicationPlan> similarLabels(
   if (a.isEmpty) return const [];
   return [
     for (final p in plans)
-      if (p.id != exceptId && _close(a, norm(p.label))) p,
+      if (p.id != exceptId)
+        if (norm(p.label) case final b when b.isNotEmpty && _close(a, b)) p,
   ];
 }
 

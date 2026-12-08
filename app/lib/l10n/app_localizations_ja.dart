@@ -363,7 +363,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      '保存された旅を読み込めなかったため、この端末内に別途保管しました。新しい旅を始められます。';
+      '保存された旅行の一部を読み込めなかったため、このスマートフォンに別途保管しました。旅行を確認し、足りないものを追加してください。';
 
   @override
   String get travelerAdd => '旅行者を追加';
@@ -610,4 +610,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get medConfirmedInAppOnly => '確定済み:リマインダーはアプリ内にのみ表示';
+
+  @override
+  String get setAsideDelete => '別途保管したコピーを削除';
+
+  @override
+  String get medSaveFailed => '保存できませんでした。もう一度お試しください。';
 }

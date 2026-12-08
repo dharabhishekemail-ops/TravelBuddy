@@ -375,7 +375,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Saved trips could not be read and were set aside on this phone. You can start a new trip.';
+      'Some saved trips could not be read and were set aside on this phone. Check your trips and add any that are missing.';
 
   @override
   String get travelerAdd => 'Add a traveler';
@@ -629,4 +629,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Confirmed: reminders show only inside the app';
+
+  @override
+  String get setAsideDelete => 'Delete the set-aside copy';
+
+  @override
+  String get medSaveFailed => 'Could not save. Please try again.';
 }

@@ -71,6 +71,19 @@ class MedicationBook extends ChangeNotifier {
   /// True when stored data, or part of it, could not be read.
   bool get recoveredFromCorruption => _recovered;
 
+  /// True while a copy of unreadable data is kept on the phone.
+  bool get hasSetAside =>
+      _prefs.getKeys().any((k) => k.startsWith('$corruptKey.'));
+
+  /// Erases every copy of unreadable data (PRV-02).
+  Future<void> discardSetAside() async {
+    for (final k in _prefs.getKeys().toList()) {
+      if (k.startsWith('$corruptKey.')) await _prefs.remove(k);
+    }
+    _recovered = false;
+    notifyListeners();
+  }
+
   /// What the phone allows for reminders, as last checked (MED-05).
   ReminderDelivery get delivery => _delivery;
 
@@ -100,6 +113,9 @@ class MedicationBook extends ChangeNotifier {
     } catch (_) {
       _recovered = true;
       _keepBackup(raw);
+      // Emptied, so the next start does not report it again; the copy stays
+      // until the traveler deletes it.
+      _prefs.remove(storeKey);
       return;
     }
     // Entries are read one by one: an unreadable plan or record is set aside
@@ -128,7 +144,15 @@ class MedicationBook extends ChangeNotifier {
         _recovered = true;
       }
     }
-    _log = DoseLog(records);
+    // Records of a plan that could not be read stay only in the backup, so
+    // they can be erased with it (PRV-02).
+    final planIds = {for (final p in _plans) p.id};
+    final kept = [
+      for (final r in records)
+        if (planIds.contains(r.occurrenceId.split('@').first)) r,
+    ];
+    if (kept.length != records.length) _recovered = true;
+    _log = DoseLog(kept);
     final names = j['showNames'];
     _showNames = names is bool && names;
     if (names != null && names is! bool) _recovered = true;
@@ -237,6 +261,7 @@ class MedicationBook extends ChangeNotifier {
           atUtc: r.at,
           title: titleFor(r.occurrenceId),
           body: texts.genericBody,
+          named: _showNames,
         ),
       );
     }
@@ -281,23 +306,31 @@ class MedicationBook extends ChangeNotifier {
           atUtc: at,
           title: titleFor(e.key),
           body: texts.genericBody,
+          named: _showNames,
         ),
       );
     }
     try {
-      // Delivered notifications of doses marked taken or dismissed in the last
-      // two days are cleared from the phone; a still-due one stays.
-      final clear = <String>{};
-      final since = now.subtract(const Duration(days: 2));
-      for (final r in _log.records) {
-        if ((r.action == DoseAction.taken ||
-                r.action == DoseAction.dismissed) &&
-            r.at.isAfter(since)) {
-          clear
-            ..add(r.occurrenceId)
-            ..add('${r.occurrenceId}#snooze');
-        }
+      // Delivered notifications are cleared from the phone when their dose
+      // was marked taken or dismissed, their plan was deleted (PRV-02), or
+      // they name the medicine and names are now off (MED-04).  A still-due
+      // one stays.
+      final closed = {
+        for (final r in _log.records)
+          if (r.action == DoseAction.taken || r.action == DoseAction.dismissed)
+            r.occurrenceId,
+      };
+      final planIds = {for (final p in _plans) p.id};
+      final showNames = _showNames;
+      bool clear(String key, bool named) {
+        final occ = key.endsWith('#snooze')
+            ? key.substring(0, key.length - '#snooze'.length)
+            : key;
+        return !planIds.contains(occ.split('@').first) ||
+            (named && !showNames) ||
+            closed.contains(occ);
       }
+
       final scheduled = await _platform.replaceMedicineReminders(
         reminders,
         channelName: texts.channelName,
@@ -343,14 +376,26 @@ class MedicationBook extends ChangeNotifier {
   }
 
   /// Adds or replaces a plan.  Saving never confirms it.
+  /// If the phone cannot store it, nothing changes and the error is passed
+  /// on: no plan is shown as saved, or reminded, that was not stored.
   Future<void> savePlan(MedicationPlan plan) async {
+    final before = List.of(_plans);
     final i = _plans.indexWhere((p) => p.id == plan.id);
     if (i < 0) {
       _plans.add(plan);
     } else {
       _plans[i] = plan;
     }
-    await _save();
+    try {
+      await _prefs.setString(storeKey, _encode());
+    } catch (_) {
+      _plans
+        ..clear()
+        ..addAll(before);
+      rethrow;
+    }
+    notifyListeners();
+    await syncReminders();
   }
 
   /// The traveler confirmed the read-back (MED-01).

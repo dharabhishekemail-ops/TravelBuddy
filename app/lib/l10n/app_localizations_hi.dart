@@ -374,7 +374,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'सहेजी गई यात्राएँ पढ़ी नहीं जा सकीं, इसलिए इसी फ़ोन पर अलग रख दी गई हैं। आप नई यात्रा शुरू कर सकते हैं।';
+      'कुछ सहेजी गई यात्राएँ पढ़ी नहीं जा सकीं और इस फ़ोन पर अलग रख दी गई हैं। अपनी यात्राएँ देखें और जो छूट गई हों उन्हें जोड़ें।';
 
   @override
   String get travelerAdd => 'यात्री जोड़ें';
@@ -630,4 +630,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'पुष्टि हो गई: रिमाइंडर सिर्फ़ ऐप के अंदर दिखेंगे';
+
+  @override
+  String get setAsideDelete => 'अलग रखी गई कॉपी हटाएँ';
+
+  @override
+  String get medSaveFailed => 'सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।';
 }

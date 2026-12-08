@@ -375,7 +375,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'อ่านทริปที่บันทึกไว้ไม่ได้ จึงแยกเก็บไว้ในโทรศัพท์เครื่องนี้ คุณเริ่มทริปใหม่ได้';
+      'ไม่สามารถอ่านทริปที่บันทึกไว้บางรายการได้ และได้แยกเก็บไว้ในโทรศัพท์เครื่องนี้ ตรวจสอบทริปของคุณและเพิ่มทริปที่ขาดหายไป';
 
   @override
   String get travelerAdd => 'เพิ่มผู้เดินทาง';
@@ -629,4 +629,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get medConfirmedInAppOnly => 'ยืนยันแล้ว: การเตือนจะแสดงในแอปเท่านั้น';
+
+  @override
+  String get setAsideDelete => 'ลบสำเนาที่แยกเก็บไว้';
+
+  @override
+  String get medSaveFailed => 'บันทึกไม่ได้ โปรดลองอีกครั้ง';
 }

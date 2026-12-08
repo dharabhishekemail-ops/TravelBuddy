@@ -380,7 +380,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Les voyages enregistrés n’ont pas pu être lus et ont été mis de côté sur ce téléphone. Vous pouvez commencer un nouveau voyage.';
+      'Certains voyages enregistrés n\'ont pas pu être lus et ont été mis de côté sur ce téléphone. Vérifiez vos voyages et ajoutez ceux qui manquent.';
 
   @override
   String get travelerAdd => 'Ajouter un voyageur';
@@ -637,4 +637,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Confirmé : les rappels n’apparaissent que dans l’app';
+
+  @override
+  String get setAsideDelete => 'Supprimer la copie mise de côté';
+
+  @override
+  String get medSaveFailed => 'Impossible d\'enregistrer. Veuillez réessayer.';
 }

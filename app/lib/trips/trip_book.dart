@@ -73,51 +73,89 @@ class TripBook extends ChangeNotifier {
   void _restore() {
     final raw = _prefs.getString(storeKey);
     if (raw == null) return;
+    Map<String, Object?> j;
     try {
-      final j = jsonDecode(raw) as Map<String, Object?>;
-      _travelers.addAll(
-        ((j['travelers'] as List?) ?? const []).map(
-          (e) => Traveler.fromJson((e as Map).cast<String, Object?>()),
-        ),
-      );
-      _trips.addAll(
-        ((j['trips'] as List?) ?? const []).map(
-          (e) => Trip.fromJson((e as Map).cast<String, Object?>()),
-        ),
-      );
-      final active = j['active'] as String?;
-      _activeId = _trips.any((t) => t.id == active) ? active : null;
+      j = (jsonDecode(raw) as Map).cast<String, Object?>();
     } catch (_) {
-      _trips.clear();
-      _travelers.clear();
-      _activeId = null;
       _recoveredFromCorruption = true;
-      // Each backup has its own key and is taken once; an earlier one is never
-      // overwritten.  The store is then emptied, so the same data is not
-      // backed up again on every start.
-      final exists = _prefs.getKeys().any(
-        (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
-      );
-      if (!exists) {
-        _prefs.setString(
-          '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
-          raw,
-        );
-      }
+      _keepBackup(raw);
+      // Emptied, so the same data is not backed up again on every start.
       _prefs.remove(storeKey);
+      return;
+    }
+    // Entries are read one by one: an unreadable trip or traveler is set
+    // aside and reported, never allowed to take the others with it.
+    List<Object?> listOf(String key) {
+      final v = j[key];
+      if (v == null) return const [];
+      if (v is List) return v;
+      _recoveredFromCorruption = true;
+      return const [];
+    }
+
+    for (final e in listOf('travelers')) {
+      try {
+        _travelers.add(Traveler.fromJson((e as Map).cast<String, Object?>()));
+      } catch (_) {
+        _recoveredFromCorruption = true;
+      }
+    }
+    for (final e in listOf('trips')) {
+      try {
+        _trips.add(Trip.fromJson((e as Map).cast<String, Object?>()));
+      } catch (_) {
+        _recoveredFromCorruption = true;
+      }
+    }
+    final active = j['active'];
+    if (active != null && active is! String) _recoveredFromCorruption = true;
+    _activeId = active is String && _trips.any((t) => t.id == active)
+        ? active
+        : null;
+    if (_recoveredFromCorruption) {
+      _keepBackup(raw);
+      // The readable part becomes the store, so the same backup is not
+      // taken again on the next start.
+      _prefs.setString(storeKey, _encode());
     }
   }
 
-  Future<void> _save() async {
-    await _prefs.setString(
-      storeKey,
-      jsonEncode({
-        'version': 1,
-        'travelers': [for (final t in _travelers) t.toJson()],
-        'trips': [for (final t in _trips) t.toJson()],
-        'active': _activeId,
-      }),
+  /// Each backup has its own key and is taken once; an earlier one is never
+  /// overwritten.
+  void _keepBackup(String raw) {
+    final exists = _prefs.getKeys().any(
+      (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
     );
+    if (!exists) {
+      _prefs.setString(
+        '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
+        raw,
+      );
+    }
+  }
+
+  String _encode() => jsonEncode({
+    'version': 1,
+    'travelers': [for (final t in _travelers) t.toJson()],
+    'trips': [for (final t in _trips) t.toJson()],
+    'active': _activeId,
+  });
+
+  Future<void> _save() async {
+    await _prefs.setString(storeKey, _encode());
+    notifyListeners();
+  }
+
+  /// True while a copy of unreadable data is kept on the phone.
+  bool get hasSetAside =>
+      _prefs.getKeys().any((k) => k.startsWith('$corruptKey.'));
+
+  /// Erases every copy of unreadable data (PRV-02).
+  Future<void> discardSetAside() async {
+    for (final k in _prefs.getKeys().toList()) {
+      if (k.startsWith('$corruptKey.')) await _prefs.remove(k);
+    }
+    _recoveredFromCorruption = false;
     notifyListeners();
   }
 

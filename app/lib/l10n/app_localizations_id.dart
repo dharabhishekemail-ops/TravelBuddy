@@ -376,7 +376,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Perjalanan tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Anda dapat memulai perjalanan baru.';
+      'Beberapa perjalanan tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa perjalanan Anda dan tambahkan yang hilang.';
 
   @override
   String get travelerAdd => 'Tambah pelancong';
@@ -632,4 +632,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Dikonfirmasi: pengingat hanya muncul di dalam aplikasi';
+
+  @override
+  String get setAsideDelete => 'Hapus salinan yang disisihkan';
+
+  @override
+  String get medSaveFailed => 'Tidak dapat menyimpan. Silakan coba lagi.';
 }

@@ -109,7 +109,7 @@
   "tripOtherTrips": "ほかの旅",
   "tripNeedsDestination": "先に行き先を選んでください。",
   "tripOverlapWarning": "この日程は{title}と重なっています。開いている旅が正しいか確認してください。",
-  "tripDataRecovered": "保存された旅を読み込めなかったため、この端末内に別途保管しました。新しい旅を始められます。",
+  "tripDataRecovered": "保存された旅行の一部を読み込めなかったため、このスマートフォンに別途保管しました。旅行を確認し、足りないものを追加してください。",
   "travelerAdd": "旅行者を追加",
   "travelerName": "名前",
   "travelerLabel": "ラベル(任意)",
@@ -181,5 +181,7 @@
   "medLastTaken": "最後に服用済みにした日時:{when}",
   "medSwitchWarning": "{when}に服用済みとして記録されています。この予定の最初の服用の前に、医師または薬剤師の計画を確認してください。",
   "medScheduledUntil": "端末のリマインダーは{date}まで設定されています。それまでにTravelBuddyを開くと、次の分が設定されます。",
-  "medConfirmedInAppOnly": "確定済み:リマインダーはアプリ内にのみ表示"
+  "medConfirmedInAppOnly": "確定済み:リマインダーはアプリ内にのみ表示",
+  "setAsideDelete": "別途保管したコピーを削除",
+  "medSaveFailed": "保存できませんでした。もう一度お試しください。"
 }

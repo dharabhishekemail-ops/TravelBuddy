@@ -374,7 +374,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'تعذّرت قراءة الرحلات المحفوظة فنُقلت جانبًا على هذا الهاتف. يمكنك بدء رحلة جديدة.';
+      'تعذّرت قراءة بعض الرحلات المحفوظة وتم الاحتفاظ بها جانبًا على هذا الهاتف. تحقّق من رحلاتك وأضف أي رحلة ناقصة.';
 
   @override
   String get travelerAdd => 'أضف مسافرًا';
@@ -628,4 +628,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get medConfirmedInAppOnly => 'مؤكَّد: تظهر التذكيرات داخل التطبيق فقط';
+
+  @override
+  String get setAsideDelete => 'حذف النسخة المحفوظة جانبًا';
+
+  @override
+  String get medSaveFailed => 'تعذّر الحفظ. يُرجى المحاولة مرة أخرى.';
 }

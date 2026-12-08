@@ -29,7 +29,8 @@ class TripScreen extends StatelessWidget {
       return ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          if (book.recoveredFromCorruption) const _RecoveredBanner(),
+          if (book.recoveredFromCorruption || book.hasSetAside)
+            const _RecoveredBanner(),
           Icon(Icons.luggage, size: 56, color: theme.colorScheme.primary),
           const SizedBox(height: 12),
           Text(l.tripEmptyTitle, style: theme.textTheme.titleLarge),
@@ -49,7 +50,8 @@ class TripScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
-        if (book.recoveredFromCorruption) const _RecoveredBanner(),
+        if (book.recoveredFromCorruption || book.hasSetAside)
+          const _RecoveredBanner(),
         if (active != null) _TripCard(trip: active, isActive: true),
         if (others.isNotEmpty) ...[
           Padding(
@@ -75,13 +77,23 @@ class _RecoveredBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final book = TripScope.of(context);
     return Card(
       color: Theme.of(context).colorScheme.errorContainer,
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Text(
-          AppLocalizations.of(context).tripDataRecovered,
-          key: const Key('trip-recovered'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.tripDataRecovered, key: const Key('trip-recovered')),
+            if (book.hasSetAside)
+              TextButton(
+                key: const Key('trip-discard-set-aside'),
+                onPressed: book.discardSetAside,
+                child: Text(l.setAsideDelete),
+              ),
+          ],
         ),
       ),
     );

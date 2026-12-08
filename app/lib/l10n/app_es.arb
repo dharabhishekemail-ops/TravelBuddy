@@ -109,7 +109,7 @@
   "tripOtherTrips": "Otros viajes",
   "tripNeedsDestination": "Primero elige un destino.",
   "tripOverlapWarning": "Estas fechas coinciden con {title}. Comprueba que abriste el viaje correcto.",
-  "tripDataRecovered": "No se pudieron leer los viajes guardados y se apartaron en este teléfono. Puedes empezar un viaje nuevo.",
+  "tripDataRecovered": "Algunos viajes guardados no se pudieron leer y se apartaron en este teléfono. Revisa tus viajes y añade los que falten.",
   "travelerAdd": "Añadir viajero",
   "travelerName": "Nombre",
   "travelerLabel": "Etiqueta (opcional)",
@@ -181,5 +181,7 @@
   "medLastTaken": "Última vez marcada como tomada: {when}",
   "medSwitchWarning": "Marcaste una dosis como tomada: {when}. Revisa el plan de tu médico o farmacéutico antes de tomar la primera dosis de este horario.",
   "medScheduledUntil": "Los recordatorios del teléfono están programados hasta el {date}. Abrir TravelBuddy antes programa los siguientes.",
-  "medConfirmedInAppOnly": "Confirmado: los recordatorios solo aparecen dentro de la app"
+  "medConfirmedInAppOnly": "Confirmado: los recordatorios solo aparecen dentro de la app",
+  "setAsideDelete": "Eliminar la copia apartada",
+  "medSaveFailed": "No se pudo guardar. Inténtalo de nuevo."
 }

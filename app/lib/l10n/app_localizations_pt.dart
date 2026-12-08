@@ -376,7 +376,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Não foi possível ler as viagens salvas, então elas foram guardadas à parte neste celular. Você pode começar uma nova viagem.';
+      'Algumas viagens salvas não puderam ser lidas e foram separadas neste telefone. Verifique suas viagens e adicione as que faltarem.';
 
   @override
   String get travelerAdd => 'Adicionar viajante';
@@ -632,4 +632,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Confirmado: os lembretes aparecem só dentro do app';
+
+  @override
+  String get setAsideDelete => 'Excluir a cópia separada';
+
+  @override
+  String get medSaveFailed => 'Não foi possível salvar. Tente novamente.';
 }

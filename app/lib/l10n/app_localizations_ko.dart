@@ -366,7 +366,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      '저장된 여행을 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 새 여행을 시작할 수 있습니다.';
+      '저장된 일부 여행을 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 여행 목록을 확인하고 빠진 여행을 추가하세요.';
 
   @override
   String get travelerAdd => '여행자 추가';
@@ -613,4 +613,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get medConfirmedInAppOnly => '확정됨: 알림은 앱 안에서만 표시됩니다';
+
+  @override
+  String get setAsideDelete => '따로 보관한 사본 삭제';
+
+  @override
+  String get medSaveFailed => '저장하지 못했습니다. 다시 시도하세요.';
 }

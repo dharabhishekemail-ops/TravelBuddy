@@ -377,7 +377,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Không đọc được các chuyến đi đã lưu nên chúng đã được cất riêng trên điện thoại này. Bạn có thể bắt đầu chuyến đi mới.';
+      'Không thể đọc một số chuyến đi đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra các chuyến đi và thêm những chuyến còn thiếu.';
 
   @override
   String get travelerAdd => 'Thêm người đi';
@@ -633,4 +633,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Đã xác nhận: lời nhắc chỉ hiện trong ứng dụng';
+
+  @override
+  String get setAsideDelete => 'Xóa bản sao để riêng';
+
+  @override
+  String get medSaveFailed => 'Không thể lưu. Vui lòng thử lại.';
 }

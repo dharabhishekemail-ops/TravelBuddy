@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -28,6 +30,7 @@ class ScheduledReminder {
     required this.atUtc,
     required this.title,
     required this.body,
+    this.named = false,
   });
   final int id;
 
@@ -35,6 +38,10 @@ class ScheduledReminder {
   /// snooze follow-up.  Carried in the payload, so a delivered notification
   /// is found by its dose whatever notification id it was given.
   final String key;
+
+  /// True when the title names the medicine; carried in the payload, so a
+  /// delivered named notification can be cleared when names are turned off.
+  final bool named;
   final DateTime atUtc;
   final String title;
   final String body;
@@ -56,12 +63,16 @@ abstract class ReminderPlatform {
   /// change come back, and a change of alarm mode applies.  A pending reminder
   /// is cancelled only when no wanted reminder has its id and key, so one that
   /// is about to fire, or an inexact one running late, is never cancelled.
-  /// Delivered notifications whose key is in [clearDelivered] (doses marked
-  /// taken or dismissed) are removed.  Returns the reminders set afterwards.
+  /// Every other pending medicine reminder is cancelled, so at most
+  /// [maxPendingReminders] stay pending and none keeps an old title.
+  /// Delivered medicine notifications for which [clearDelivered] answers
+  /// true, given their key and whether they name the medicine, are removed
+  /// (doses marked taken or dismissed, deleted plans, names turned off).
+  /// Returns the reminders set afterwards.
   Future<List<ScheduledReminder>> replaceMedicineReminders(
     List<ScheduledReminder> reminders, {
     required String channelName,
-    Set<String> clearDelivered = const {},
+    bool Function(String key, bool named)? clearDelivered,
   });
 }
 
@@ -156,7 +167,7 @@ class LocalNotificationsPlatform implements ReminderPlatform {
   Future<List<ScheduledReminder>> replaceMedicineReminders(
     List<ScheduledReminder> reminders, {
     required String channelName,
-    Set<String> clearDelivered = const {},
+    bool Function(String key, bool named)? clearDelivered,
   }) async {
     await _init();
     ensureTimeZones();
@@ -164,26 +175,48 @@ class LocalNotificationsPlatform implements ReminderPlatform {
     final on =
         allowed == ReminderDelivery.onTime ||
         allowed == ReminderDelivery.mayBeLate;
-    final wanted = on
-        ? {for (final r in reminders) r.id: payloadFor(r)}
-        : const <int, String>{};
-
-    final pendingIds = <int>{};
-    for (final p in await _plugin.pendingNotificationRequests()) {
-      if (!(p.payload ?? '').startsWith(medicinePayloadPrefix)) continue;
-      if (wanted[p.id] == p.payload) {
-        pendingIds.add(p.id);
-      } else {
-        await _plugin.cancel(id: p.id);
-      }
+    // The plugin refuses a time that is not in the future.  A due or nearly
+    // due reminder that is still pending stays as it is (counted as set);
+    // one that is not pending is not added (the app shows the dose as due).
+    final earliest = DateTime.now().toUtc().add(const Duration(seconds: 5));
+    final pending = [
+      for (final p in await _plugin.pendingNotificationRequests())
+        if ((p.payload ?? '').startsWith(medicinePayloadPrefix)) p,
+    ];
+    final pendingPayload = {for (final p in pending) p.id: p.payload};
+    final dueKept = on
+        ? [
+            for (final r in reminders)
+              if (!r.atUtc.isAfter(earliest) &&
+                  pendingPayload[r.id] == payloadFor(r))
+                r,
+          ]
+        : <ScheduledReminder>[];
+    final future = on
+        ? ([
+                for (final r in reminders)
+                  if (r.atUtc.isAfter(earliest)) r,
+              ]..sort((a, b) => a.atUtc.compareTo(b.atUtc)))
+              .take(math.max(0, maxPendingReminders - dueKept.length))
+              .toList()
+        : <ScheduledReminder>[];
+    // Everything else pending is cancelled: a reminder past the cap or with
+    // an old title never stays behind.
+    final wanted = {
+      for (final r in [...dueKept, ...future]) r.id: payloadFor(r),
+    };
+    for (final p in pending) {
+      if (wanted[p.id] != p.payload) await _plugin.cancel(id: p.id);
     }
 
     // Delivered notifications of doses already marked taken or dismissed.
-    if (clearDelivered.isNotEmpty) {
+    if (clearDelivered != null) {
       try {
         for (final a in await _plugin.getActiveNotifications()) {
           final key = keyOfPayload(a.payload);
-          if (a.id != null && key != null && clearDelivered.contains(key)) {
+          if (a.id != null &&
+              key != null &&
+              clearDelivered(key, isNamedPayload(a.payload))) {
             await _plugin.cancel(id: a.id!);
           }
         }
@@ -222,19 +255,8 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         ? AndroidScheduleMode.exactAllowWhileIdle
         : AndroidScheduleMode.inexactAllowWhileIdle;
 
-    // The plugin refuses a time that is not in the future.  A due or nearly
-    // due reminder that is still pending stays as it is (counted as set);
-    // one that is not pending is not added (the app shows the dose as due).
-    final earliest = DateTime.now().toUtc().add(const Duration(seconds: 5));
-    final set = <ScheduledReminder>[
-      for (final r in reminders)
-        if (!r.atUtc.isAfter(earliest) && pendingIds.contains(r.id)) r,
-    ];
-    final future = [
-      for (final r in reminders)
-        if (r.atUtc.isAfter(earliest)) r,
-    ]..sort((a, b) => a.atUtc.compareTo(b.atUtc));
-    for (final r in future.take(maxPendingReminders)) {
+    final set = [...dueKept];
+    for (final r in future) {
       // One reminder failing must not leave the others unset: retry an exact
       // reminder as inexact, then skip only that one.
       for (final m in {mode, AndroidScheduleMode.inexactAllowWhileIdle}) {
@@ -263,10 +285,22 @@ class LocalNotificationsPlatform implements ReminderPlatform {
 
 /// The payload marks a notification as a medicine reminder, so other alerts
 /// of the app are never touched, and names the dose it is for.
-String payloadFor(ScheduledReminder r) => '$medicinePayloadPrefix${r.key}';
+String payloadFor(ScheduledReminder r) =>
+    '$medicinePayloadPrefix${r.key}${r.named ? _namedSuffix : ''}';
+
+const _namedSuffix = ';named';
 
 /// The dose key of a medicine reminder's payload, or null for any other.
-String? keyOfPayload(String? payload) =>
-    payload != null && payload.startsWith(medicinePayloadPrefix)
-    ? payload.substring(medicinePayloadPrefix.length)
-    : null;
+String? keyOfPayload(String? payload) {
+  if (payload == null || !payload.startsWith(medicinePayloadPrefix)) {
+    return null;
+  }
+  final rest = payload.substring(medicinePayloadPrefix.length);
+  return rest.endsWith(_namedSuffix)
+      ? rest.substring(0, rest.length - _namedSuffix.length)
+      : rest;
+}
+
+/// True when a medicine reminder's payload says its title names the medicine.
+bool isNamedPayload(String? payload) =>
+    keyOfPayload(payload) != null && payload!.endsWith(_namedSuffix);

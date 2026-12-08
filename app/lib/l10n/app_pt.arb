@@ -109,7 +109,7 @@
   "tripOtherTrips": "Outras viagens",
   "tripNeedsDestination": "Escolha um destino primeiro.",
   "tripOverlapWarning": "Estas datas se sobrepõem a {title}. Confira se abriu a viagem certa.",
-  "tripDataRecovered": "Não foi possível ler as viagens salvas, então elas foram guardadas à parte neste celular. Você pode começar uma nova viagem.",
+  "tripDataRecovered": "Algumas viagens salvas não puderam ser lidas e foram separadas neste telefone. Verifique suas viagens e adicione as que faltarem.",
   "travelerAdd": "Adicionar viajante",
   "travelerName": "Nome",
   "travelerLabel": "Rótulo (opcional)",
@@ -181,5 +181,7 @@
   "medLastTaken": "Última vez marcada como tomada: {when}",
   "medSwitchWarning": "Você marcou uma dose como tomada em {when}. Confira o plano do seu médico ou farmacêutico antes de tomar a primeira dose deste horário.",
   "medScheduledUntil": "Os lembretes do celular estão programados até {date}. Abrir o TravelBuddy antes disso programa os próximos.",
-  "medConfirmedInAppOnly": "Confirmado: os lembretes aparecem só dentro do app"
+  "medConfirmedInAppOnly": "Confirmado: os lembretes aparecem só dentro do app",
+  "setAsideDelete": "Excluir a cópia separada",
+  "medSaveFailed": "Não foi possível salvar. Tente novamente."
 }

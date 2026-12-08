@@ -392,6 +392,107 @@ void main() {
     },
   );
 
+  test('Y1 a reminder pushed past the cap is cancelled, never left with an old title', () async {
+    phone
+      ..enabled = true
+      ..exact = true;
+    final all = [
+      for (var i = 0; i < 80; i++) at(200 + i, Duration(hours: 1 + i)),
+    ];
+    // The last twenty were pending from an earlier sync.
+    phone.pending = [for (final r in all.skip(60)) pendingOf(r)];
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders(
+      all,
+      channelName: 'Medicine reminders',
+    );
+    final cancelled = phone
+        .named('cancel')
+        .map((c) => (c.arguments as Map)['id'])
+        .toSet();
+    expect(cancelled, {for (final r in all.skip(60)) r.id});
+    expect(done, hasLength(maxPendingReminders));
+    expect(phone.named('zonedSchedule'), hasLength(maxPendingReminders));
+  });
+
+  test('Y1 due reminders kept pending count toward the cap', () async {
+    phone
+      ..enabled = true
+      ..exact = true;
+    final due = [
+      for (var i = 0; i < 3; i++) at(300 + i, const Duration(minutes: -5)),
+    ];
+    phone.pending = [for (final r in due) pendingOf(r)];
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+      ...due,
+      for (var i = 0; i < 70; i++) at(400 + i, Duration(hours: 1 + i)),
+    ], channelName: 'Medicine reminders');
+    expect(done, hasLength(maxPendingReminders));
+    expect(phone.named('zonedSchedule'), hasLength(maxPendingReminders - 3));
+    expect(phone.named('cancel'), isEmpty);
+  });
+
+  test('Y2 a due reminder still naming the medicine is cancelled when names are off', () async {
+    phone
+      ..enabled = true
+      ..exact = true;
+    final plain = at(70, const Duration(seconds: 2));
+    final named = ScheduledReminder(
+      id: plain.id,
+      key: plain.key,
+      atUtc: plain.atUtc,
+      title: 'Time for Warfarin',
+      body: plain.body,
+      named: true,
+    );
+    expect(payloadFor(named), isNot(payloadFor(plain)));
+    expect(keyOfPayload(payloadFor(named)), plain.key);
+    expect(isNamedPayload(payloadFor(named)), isTrue);
+    expect(isNamedPayload(payloadFor(plain)), isFalse);
+    expect(isNamedPayload('trip:1;named'), isFalse);
+    phone.pending = [pendingOf(named)];
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+      plain,
+    ], channelName: 'Medicine reminders');
+    expect(phone.named('cancel'), hasLength(1));
+    expect(done, isEmpty);
+  });
+
+  test(
+    'Y2 delivered notifications are cleared by what the book decides',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true
+        ..active = [
+          {
+            'id': 8,
+            'channelId': medicineChannelId,
+            'title': 'Time for Warfarin',
+            'body': 'b',
+            'payload': '${medicinePayloadPrefix}w@1;named',
+          },
+          {
+            'id': 9,
+            'channelId': medicineChannelId,
+            'title': 'Routine reminder',
+            'body': 'b',
+            'payload': '${medicinePayloadPrefix}w@2',
+          },
+        ];
+      final seen = <String>[];
+      await LocalNotificationsPlatform().replaceMedicineReminders(
+        const [],
+        channelName: 'Medicine reminders',
+        clearDelivered: (key, named) {
+          seen.add('$key:$named');
+          return named;
+        },
+      );
+      expect(seen, ['w@1:true', 'w@2:false']);
+      expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [8]);
+    },
+  );
+
   test(
     'W8 delivered reminders of doses marked taken are cleared; others stay',
     () async {
@@ -426,7 +527,7 @@ void main() {
         const [],
         channelName: 'Medicine reminders',
         // X5: matched by the dose, whatever id the notification was given.
-        clearDelivered: {'a@1', 'trip:7'},
+        clearDelivered: (key, named) => key == 'a@1' || key == 'trip:7',
       );
       final cancelled = phone
           .named('cancel')

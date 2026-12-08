@@ -109,7 +109,7 @@
   "tripOtherTrips": "其他旅行",
   "tripNeedsDestination": "請先選擇目的地。",
   "tripOverlapWarning": "這些日期與{title}重疊。請確認開啟的是正確的旅行。",
-  "tripDataRecovered": "已儲存的旅行無法讀取，已在本機另行保存。你可以開始新的旅行。",
+  "tripDataRecovered": "部分已儲存的行程無法讀取，已在本手機上另外保存。請檢查你的行程並補上缺少的行程。",
   "travelerAdd": "新增同行人",
   "travelerName": "姓名",
   "travelerLabel": "標籤（選填）",
@@ -181,5 +181,7 @@
   "medLastTaken": "最後標記為已服用：{when}",
   "medSwitchWarning": "你在 {when} 已標記服用過一次。服用此時間表的第一劑之前，請核對醫師或藥師的計畫。",
   "medScheduledUntil": "手機提醒已設定到 {date}。在此之前開啟 TravelBuddy 即可設定後續提醒。",
-  "medConfirmedInAppOnly": "已確認：提醒只在應用程式內顯示"
+  "medConfirmedInAppOnly": "已確認：提醒只在應用程式內顯示",
+  "setAsideDelete": "刪除另外保存的副本",
+  "medSaveFailed": "無法儲存，請再試一次。"
 }

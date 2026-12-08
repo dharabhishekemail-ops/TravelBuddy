@@ -109,7 +109,7 @@
   "tripOtherTrips": "Weitere Reisen",
   "tripNeedsDestination": "Wähle zuerst ein Reiseziel.",
   "tripOverlapWarning": "Diese Daten überschneiden sich mit {title}. Prüfe, ob du die richtige Reise geöffnet hast.",
-  "tripDataRecovered": "Gespeicherte Reisen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Du kannst eine neue Reise starten.",
+  "tripDataRecovered": "Einige gespeicherte Reisen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüfen Sie Ihre Reisen und fügen Sie fehlende hinzu.",
   "travelerAdd": "Reisende Person hinzufügen",
   "travelerName": "Name",
   "travelerLabel": "Zusatz (optional)",
@@ -181,5 +181,7 @@
   "medLastTaken": "Zuletzt als genommen markiert: {when}",
   "medSwitchWarning": "Du hast eine Einnahme am {when} als genommen markiert. Prüfe den Plan von Arzt oder Apotheke, bevor du die erste Dosis dieses Plans nimmst.",
   "medScheduledUntil": "Erinnerungen auf dem Telefon sind bis {date} eingestellt. Öffnest du TravelBuddy vorher, werden die nächsten eingestellt.",
-  "medConfirmedInAppOnly": "Bestätigt: Erinnerungen erscheinen nur in der App"
+  "medConfirmedInAppOnly": "Bestätigt: Erinnerungen erscheinen nur in der App",
+  "setAsideDelete": "Beiseitegelegte Kopie löschen",
+  "medSaveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
 }

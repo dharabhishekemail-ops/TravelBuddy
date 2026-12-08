@@ -377,7 +377,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'No se pudieron leer los viajes guardados y se apartaron en este teléfono. Puedes empezar un viaje nuevo.';
+      'Algunos viajes guardados no se pudieron leer y se apartaron en este teléfono. Revisa tus viajes y añade los que falten.';
 
   @override
   String get travelerAdd => 'Añadir viajero';
@@ -635,4 +635,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get medConfirmedInAppOnly =>
       'Confirmado: los recordatorios solo aparecen dentro de la app';
+
+  @override
+  String get setAsideDelete => 'Eliminar la copia apartada';
+
+  @override
+  String get medSaveFailed => 'No se pudo guardar. Inténtalo de nuevo.';
 }
