@@ -253,11 +253,11 @@ class TripBook extends ChangeNotifier {
   /// Deletes a trip.  Travelers stay; if it was active, no trip is active
   /// until the traveler chooses one.
   Future<void> deleteTrip(String id) async {
-    final title = trip(id)?.title;
     _trips.removeWhere((t) => t.id == id);
     // PRV-02: erasing covers every stored copy.  A backup keeps everything
-    // except this trip; one that cannot be read is removed only if it holds
-    // the trip's id or exact title as a stored value.
+    // except this trip; one that cannot be read, or that still holds the
+    // trip after filtering, is removed if it holds the trip's id.  Titles are
+    // not matched: another trip may carry the same title.
     for (final k in _prefs.getKeys().toList()) {
       if (!k.startsWith('$corruptKey.')) continue;
       final raw = _prefs.getString(k) ?? '';
@@ -268,10 +268,7 @@ class TripBook extends ChangeNotifier {
         j = null;
       }
       if (j == null) {
-        if (raw.contains('"id":"$id"') ||
-            (title != null && raw.contains('"title":${jsonEncode(title)}'))) {
-          await _prefs.remove(k);
-        }
+        if (raw.contains('"id":"$id"')) await _prefs.remove(k);
         continue;
       }
       final trips = j['trips'];
@@ -282,7 +279,12 @@ class TripBook extends ChangeNotifier {
         ];
       }
       if (j['active'] == id) j['active'] = null;
-      await _prefs.setString(k, jsonEncode(j));
+      final kept = jsonEncode(j);
+      if (kept.contains('"id":"$id"')) {
+        await _prefs.remove(k);
+      } else {
+        await _prefs.setString(k, kept);
+      }
     }
     if (_activeId == id) _activeId = null;
     await _save();

@@ -209,9 +209,13 @@ class MedicationBook extends ChangeNotifier {
     final reminders = <ScheduledReminder>[];
     final used = <int>{};
     final idToPlan = <int, String>{};
+    // From an hour back: a dose still in its due window keeps its pending
+    // reminder (an inexact one may be running late); the phone adds none for
+    // a time already past.
+    final from = now.subtract(DoseLog.grace);
     for (final r in reminderRequests(
       _plans,
-      now,
+      from,
       now.add(scheduleHorizon),
       showNames: _showNames,
     )) {
@@ -229,6 +233,7 @@ class MedicationBook extends ChangeNotifier {
       reminders.add(
         ScheduledReminder(
           id: r.notificationId,
+          key: r.occurrenceId,
           atUtc: r.at,
           title: titleFor(r.occurrenceId),
           body: texts.genericBody,
@@ -263,7 +268,7 @@ class MedicationBook extends ChangeNotifier {
             (x.action == DoseAction.dismissed && x.at.isAfter(e.value.at)),
       );
       final at = e.value.snoozeUntil!.toUtc();
-      if (closed || !at.isAfter(now)) continue;
+      if (closed || !at.isAfter(from)) continue;
       var id = stableNotificationId('${e.key}#snooze');
       while (!used.add(id)) {
         id = (id + 1) & 0x7fffffff;
@@ -272,6 +277,7 @@ class MedicationBook extends ChangeNotifier {
       reminders.add(
         ScheduledReminder(
           id: id,
+          key: '${e.key}#snooze',
           atUtc: at,
           title: titleFor(e.key),
           body: texts.genericBody,
@@ -281,15 +287,15 @@ class MedicationBook extends ChangeNotifier {
     try {
       // Delivered notifications of doses marked taken or dismissed in the last
       // two days are cleared from the phone; a still-due one stays.
-      final clear = <int>{};
+      final clear = <String>{};
       final since = now.subtract(const Duration(days: 2));
       for (final r in _log.records) {
         if ((r.action == DoseAction.taken ||
                 r.action == DoseAction.dismissed) &&
             r.at.isAfter(since)) {
           clear
-            ..add(stableNotificationId(r.occurrenceId))
-            ..add(stableNotificationId('${r.occurrenceId}#snooze'));
+            ..add(r.occurrenceId)
+            ..add('${r.occurrenceId}#snooze');
         }
       }
       final scheduled = await _platform.replaceMedicineReminders(
@@ -357,9 +363,8 @@ class MedicationBook extends ChangeNotifier {
 
   /// Deletes a plan and its history (PRV-02: erase saved information).
   Future<void> deletePlan(String id) async {
-    final label = plan(id)?.label;
     _plans.removeWhere((p) => p.id == id);
-    await _scrubBackups(id, label);
+    await _scrubBackups(id);
     _log = DoseLog([
       for (final r in _log.records)
         if (!r.occurrenceId.startsWith('$id@')) r,
@@ -371,7 +376,11 @@ class MedicationBook extends ChangeNotifier {
   /// erasing covers every stored copy) and keeps everything else in it.  A
   /// backup that cannot be read is removed only if it holds the plan's id or
   /// exact label as a stored value.
-  Future<void> _scrubBackups(String id, String? label) async {
+  Future<void> _scrubBackups(String id) async {
+    // A plan's id is unique; its label may be shared with another plan, so
+    // only the id and the dose ids built from it identify the plan's data.
+    bool mentions(String text) =>
+        text.contains('"id":"$id"') || text.contains('"occurrence":"$id@');
     for (final k in _prefs.getKeys().toList()) {
       if (!k.startsWith('$corruptKey.')) continue;
       final raw = _prefs.getString(k) ?? '';
@@ -382,11 +391,7 @@ class MedicationBook extends ChangeNotifier {
         j = null;
       }
       if (j == null) {
-        final exact =
-            raw.contains('"id":"$id"') ||
-            raw.contains('"occurrence":"$id@') ||
-            (label != null && raw.contains('"label":${jsonEncode(label)}'));
-        if (exact) await _prefs.remove(k);
+        if (mentions(raw)) await _prefs.remove(k);
         continue;
       }
       final plans = j['plans'];
@@ -403,7 +408,14 @@ class MedicationBook extends ChangeNotifier {
             if (!(r is Map && '${r['occurrence']}'.startsWith('$id@'))) r,
         ];
       }
-      await _prefs.setString(k, jsonEncode(j));
+      final kept = jsonEncode(j);
+      // A backup whose shape was not understood and still holds the plan is
+      // removed whole (MED-04).
+      if (mentions(kept)) {
+        await _prefs.remove(k);
+      } else {
+        await _prefs.setString(k, kept);
+      }
     }
   }
 

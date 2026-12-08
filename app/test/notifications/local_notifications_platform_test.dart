@@ -81,6 +81,7 @@ void main() {
 
   ScheduledReminder at(int id, Duration fromNow) => ScheduledReminder(
     id: id,
+    key: 'p@$id',
     atUtc: DateTime.now().toUtc().add(fromNow),
     title: 'Routine reminder',
     body: 'It is time for your routine.',
@@ -151,10 +152,7 @@ void main() {
     expect(scheduled, hasLength(1));
     final args = scheduled.single.arguments as Map;
     expect(args['id'], 10);
-    expect(
-      args['payload'] as String,
-      startsWith('${medicinePayloadPrefix}10:'),
-    );
+    expect(args['payload'], '${medicinePayloadPrefix}p@10');
     expect(args['title'], 'Routine reminder');
     expect(args['timeZoneName'], 'UTC');
     expect('${args['platformSpecifics']}', contains('exactAllowWhileIdle'));
@@ -271,37 +269,128 @@ void main() {
     expect(args['name'], 'ওষুধের রিমাইন্ডার');
   });
 
-  test('W1 a pending reminder that is still wanted is kept, never cancelled or re-added', () async {
+  Map<String, Object?> pendingOf(ScheduledReminder r) => {
+    'id': r.id,
+    'title': r.title,
+    'body': r.body,
+    'payload': payloadFor(r),
+  };
+
+  test(
+    'W1 a pending reminder that is still wanted is kept, never cancelled',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true;
+      final r = at(50, const Duration(hours: 1));
+      phone.pending = [pendingOf(r)];
+      final p = LocalNotificationsPlatform();
+      final done = await p.replaceMedicineReminders([
+        r,
+      ], channelName: 'Medicine reminders');
+      expect(phone.named('cancel'), isEmpty);
+      // Registered again under the same id, which replaces it in place.
+      expect(phone.named('zonedSchedule'), hasLength(1));
+      expect(done.map((x) => x.id), [50]);
+      // A changed title is set by the same re-registration, not a cancel.
+      phone.calls.clear();
+      await p.replaceMedicineReminders([
+        ScheduledReminder(
+          id: 50,
+          key: r.key,
+          atUtc: r.atUtc,
+          title: 'Time for Metformin',
+          body: r.body,
+        ),
+      ], channelName: 'Medicine reminders');
+      expect(phone.named('cancel'), isEmpty);
+      final args = phone.named('zonedSchedule').single.arguments as Map;
+      expect(args['title'], 'Time for Metformin');
+    },
+  );
+
+  test(
+    'X1 a pending reminder due within seconds is kept and counted',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true;
+      final r = at(60, const Duration(seconds: 2));
+      phone.pending = [pendingOf(r)];
+      final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+        r,
+      ], channelName: 'Medicine reminders');
+      expect(phone.named('cancel'), isEmpty);
+      expect(phone.named('zonedSchedule'), isEmpty);
+      expect(done.map((x) => x.id), [60]);
+    },
+  );
+
+  test('X2 a late inexact reminder still pending is not cancelled', () async {
     phone
       ..enabled = true
-      ..exact = true;
-    final r = at(50, const Duration(hours: 1));
-    final p = LocalNotificationsPlatform();
-    await p.replaceMedicineReminders([r], channelName: 'Medicine reminders');
-    final first = phone.named('zonedSchedule').single.arguments as Map;
-    phone.pending = [
-      {'id': 50, 'title': r.title, 'body': r.body, 'payload': first['payload']},
-    ];
-    phone.calls.clear();
-    final done = await p.replaceMedicineReminders([
+      ..exact = false;
+    final r = at(61, const Duration(minutes: -10));
+    phone.pending = [pendingOf(r)];
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
       r,
     ], channelName: 'Medicine reminders');
     expect(phone.named('cancel'), isEmpty);
-    expect(phone.named('zonedSchedule'), isEmpty);
-    expect(done.map((x) => x.id), [50]);
-    // A changed title replaces it.
-    phone.calls.clear();
-    await p.replaceMedicineReminders([
-      ScheduledReminder(
-        id: 50,
-        atUtc: r.atUtc,
-        title: 'Time for Metformin',
-        body: r.body,
-      ),
-    ], channelName: 'Medicine reminders');
-    expect(phone.named('cancel'), hasLength(1));
-    expect(phone.named('zonedSchedule'), hasLength(1));
+    expect(done.map((x) => x.id), [61]);
   });
+
+  test(
+    'X1 a pending reminder under a reused id for another dose is cancelled',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true;
+      final r = at(62, const Duration(seconds: 2));
+      phone.pending = [
+        {...pendingOf(r), 'payload': '${medicinePayloadPrefix}other@62'},
+      ];
+      final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+        r,
+      ], channelName: 'Medicine reminders');
+      expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [
+        62,
+      ]);
+      expect(done, isEmpty);
+    },
+  );
+
+  test('X3 a future reminder the plugin lists as pending is set again (alarms lost to a force-stop come back)', () async {
+    phone
+      ..enabled = true
+      ..exact = true;
+    final r = at(63, const Duration(hours: 3));
+    phone.pending = [pendingOf(r)];
+    await LocalNotificationsPlatform().replaceMedicineReminders([
+      r,
+    ], channelName: 'Medicine reminders');
+    final args = phone.named('zonedSchedule').single.arguments as Map;
+    expect(args['id'], 63);
+  });
+
+  test(
+    'X4 when exact alarms become allowed, pending reminders switch to exact',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = false;
+      final r = at(64, const Duration(hours: 3));
+      final p = LocalNotificationsPlatform();
+      await p.replaceMedicineReminders([r], channelName: 'Medicine reminders');
+      phone
+        ..pending = [pendingOf(r)]
+        ..exact = true;
+      phone.calls.clear();
+      await p.replaceMedicineReminders([r], channelName: 'Medicine reminders');
+      final args = phone.named('zonedSchedule').single.arguments as Map;
+      expect('${args['platformSpecifics']}', contains('exactAllowWhileIdle'));
+      expect('${args['platformSpecifics']}', isNot(contains('inexact')));
+    },
+  );
 
   test(
     'W8 delivered reminders of doses marked taken are cleared; others stay',
@@ -315,14 +404,14 @@ void main() {
           'channelId': medicineChannelId,
           'title': 't',
           'body': 'b',
-          'payload': '${medicinePayloadPrefix}5:x',
+          'payload': '${medicinePayloadPrefix}a@1',
         },
         {
           'id': 6,
           'channelId': medicineChannelId,
           'title': 't',
           'body': 'b',
-          'payload': '${medicinePayloadPrefix}6:y',
+          'payload': '${medicinePayloadPrefix}a@2',
         },
         {
           'id': 7,
@@ -336,7 +425,8 @@ void main() {
       await LocalNotificationsPlatform().replaceMedicineReminders(
         const [],
         channelName: 'Medicine reminders',
-        clearDelivered: {5, 7},
+        // X5: matched by the dose, whatever id the notification was given.
+        clearDelivered: {'a@1', 'trip:7'},
       );
       final cancelled = phone
           .named('cancel')

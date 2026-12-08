@@ -149,18 +149,19 @@ void main() {
   );
 
   test('V3 deleting a trip removes it from backups too', () async {
-    // An unreadable store that holds the title as a stored value.
+    // An unreadable store that holds the trip's id as a stored value.  (It
+    // used to match the title too; round 7 found that removes another
+    // trip's backup, see X7.)
     SharedPreferences.setMockInitialValues({
       TripBook.storeKey: '{"trips":[{"id":"old","title":"Secret trip"',
     });
     final book = await TripBook.load();
-    final t = await book.createTrip(title: 'Secret trip', destination: 'JP');
     final prefs = await SharedPreferences.getInstance();
     expect(
       prefs.getKeys().where((k) => k.startsWith('${TripBook.corruptKey}.')),
       hasLength(1),
     );
-    await book.deleteTrip(t.id);
+    await book.deleteTrip('old');
     expect(
       prefs.getKeys().where((k) => k.startsWith('${TripBook.corruptKey}.')),
       isEmpty,

@@ -209,6 +209,6 @@ void main() {
     await med.confirm(p.id, DateTime.utc(2026, 1, 1));
     final occ = '${p.id}@UTC@${todayIn('UTC', DateTime.now().toUtc())}@08:00';
     await med.record(DoseRecord(occ, DoseAction.taken, DateTime.now().toUtc()));
-    expect(fake.lastClearDelivered, contains(stableNotificationId(occ)));
+    expect(fake.lastClearDelivered, containsAll([occ, '$occ#snooze']));
   });
 }
