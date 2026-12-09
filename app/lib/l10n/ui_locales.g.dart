@@ -8,7 +8,13 @@ enum UiLocaleStatus { source, machine, reviewed }
 
 /// An interface language the app ships, with its review status.
 class UiLocale {
-  const UiLocale(this.tag, this.name, this.nativeName, this.status, this.locale);
+  const UiLocale(
+    this.tag,
+    this.name,
+    this.nativeName,
+    this.status,
+    this.locale,
+  );
 
   /// Tag as used in the ARB file name, for example `zh_Hant`.
   final String tag;
@@ -33,15 +39,45 @@ const List<UiLocale> kUiLocales = <UiLocale>[
   UiLocale('es', 'Spanish', 'Español', UiLocaleStatus.machine, Locale('es')),
   UiLocale('fr', 'French', 'Français', UiLocaleStatus.machine, Locale('fr')),
   UiLocale('hi', 'Hindi', 'हिन्दी', UiLocaleStatus.machine, Locale('hi')),
-  UiLocale('id', 'Indonesian', 'Bahasa Indonesia', UiLocaleStatus.machine, Locale('id')),
+  UiLocale(
+    'id',
+    'Indonesian',
+    'Bahasa Indonesia',
+    UiLocaleStatus.machine,
+    Locale('id'),
+  ),
   UiLocale('it', 'Italian', 'Italiano', UiLocaleStatus.machine, Locale('it')),
   UiLocale('ja', 'Japanese', '日本語', UiLocaleStatus.machine, Locale('ja')),
   UiLocale('ko', 'Korean', '한국어', UiLocaleStatus.machine, Locale('ko')),
-  UiLocale('pt', 'Portuguese (Brazil)', 'Português (Brasil)', UiLocaleStatus.machine, Locale('pt')),
+  UiLocale(
+    'pt',
+    'Portuguese (Brazil)',
+    'Português (Brasil)',
+    UiLocaleStatus.machine,
+    Locale('pt'),
+  ),
   UiLocale('ru', 'Russian', 'Русский', UiLocaleStatus.machine, Locale('ru')),
   UiLocale('th', 'Thai', 'ไทย', UiLocaleStatus.machine, Locale('th')),
   UiLocale('tr', 'Turkish', 'Türkçe', UiLocaleStatus.machine, Locale('tr')),
-  UiLocale('vi', 'Vietnamese', 'Tiếng Việt', UiLocaleStatus.machine, Locale('vi')),
-  UiLocale('zh', 'Chinese (Simplified)', '简体中文', UiLocaleStatus.machine, Locale('zh')),
-  UiLocale('zh_Hant', 'Chinese (Traditional)', '繁體中文', UiLocaleStatus.machine, Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')),
+  UiLocale(
+    'vi',
+    'Vietnamese',
+    'Tiếng Việt',
+    UiLocaleStatus.machine,
+    Locale('vi'),
+  ),
+  UiLocale(
+    'zh',
+    'Chinese (Simplified)',
+    '简体中文',
+    UiLocaleStatus.machine,
+    Locale('zh'),
+  ),
+  UiLocale(
+    'zh_Hant',
+    'Chinese (Traditional)',
+    '繁體中文',
+    UiLocaleStatus.machine,
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+  ),
 ];

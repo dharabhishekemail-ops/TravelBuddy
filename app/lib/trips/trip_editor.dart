@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/ui_locales.g.dart';
 import '../registry/registry.dart';
@@ -72,6 +73,19 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     }
     final book = TripScope.of(context);
     final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).saveFailed;
+    try {
+      await _store(book, reg);
+    } on StorageRefused {
+      // The book kept its previous state; the editor stays open to retry.
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+      return;
+    }
+    navigator.pop();
+  }
+
+  Future<void> _store(TripBook book, Registry reg) async {
     if (_travelerIds.isEmpty) _travelerIds.add((await book.ensureSelf()).id);
     final local =
         _localLanguage ?? reg.country(_destination!)?.languages.firstOrNull;
@@ -102,7 +116,6 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
         ),
       );
     }
-    navigator.pop();
   }
 
   Future<void> _pickDates() async {
@@ -155,8 +168,14 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
         ],
       ),
     );
-    if (ok != true) return;
-    await book.deleteTrip(trip.id);
+    if (ok != true || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await book.deleteTrip(trip.id);
+    } on StorageRefused {
+      messenger.showSnackBar(SnackBar(content: Text(l.saveFailed)));
+      return;
+    }
     navigator.pop();
   }
 
@@ -378,6 +397,8 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
       navigator.pop(t);
     } on DuplicateTravelerException {
       setState(() => _error = l.travelerDuplicate(_name.text.trim()));
+    } on StorageRefused {
+      if (mounted) setState(() => _error = l.saveFailed);
     }
   }
 

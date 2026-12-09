@@ -319,12 +319,13 @@ class _DoseTile extends StatelessWidget {
                     ),
                     child: Text(l.medTaken),
                   ),
-                  // Snooze only where it rings again: the phone has this
-                  // plan's reminders set, and the dose is not of a draft or
-                  // of a schedule switched away from.
+                  // Snooze only where it rings again: the phone delivers
+                  // reminders, and the dose is not of a draft or of a
+                  // schedule switched away from.
                   if (status != DoseStatus.missed &&
                       !takenOnly &&
-                      book.hasPhoneReminders(plan.id) &&
+                      (book.delivery == ReminderDelivery.onTime ||
+                          book.delivery == ReminderDelivery.mayBeLate) &&
                       book.canRemindAgain(o.id))
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),

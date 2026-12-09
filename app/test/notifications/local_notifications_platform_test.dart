@@ -541,6 +541,51 @@ void main() {
   });
 
   test(
+    'B8 one refused cancel does not stop clearing the other delivered ones',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true
+        ..failCancel = true
+        ..active = [
+          for (final id in [11, 12])
+            {
+              'id': id,
+              'channelId': medicineChannelId,
+              'title': 't',
+              'body': 'b',
+              'payload': '${medicinePayloadPrefix}gone@$id',
+            },
+        ];
+      await LocalNotificationsPlatform().replaceMedicineReminders(
+        const [],
+        channelName: 'Medicine reminders',
+        clearDelivered: (key, named) => true,
+      );
+      expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [
+        11,
+        12,
+      ]);
+    },
+  );
+
+  test('B9 an old alarm with other wording is not counted as set', () async {
+    phone
+      ..enabled = true
+      ..exact = true
+      ..failing.add('93:*');
+    final r = at(93, const Duration(hours: 2));
+    phone.pending = [
+      {...pendingOf(r), 'title': 'Erinnerung'},
+    ];
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+      r,
+    ], channelName: 'Medicine reminders');
+    expect(done, isEmpty);
+    expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [93]);
+  });
+
+  test(
     'W8 delivered reminders of doses marked taken are cleared; others stay',
     () async {
       phone

@@ -82,7 +82,12 @@ class MedicationBook extends ChangeNotifier {
   /// Every copy is tried; if the phone refuses one, the rest still go and
   /// the error is passed on, and the notice stays.
   Future<void> discardSetAside() async {
-    _pendingBackup = null;
+    if (_pendingBackup != null) {
+      // The unreadable original is still the store: replace it with the
+      // readable part first, so no copy is left behind.
+      await _changes.run(() => storeString(_prefs, storeKey, _encode()));
+      _pendingBackup = null;
+    }
     Object? failure;
     for (final k in _prefs.getKeys().toList()) {
       if (!k.startsWith('$corruptKey.')) continue;
@@ -436,7 +441,12 @@ class MedicationBook extends ChangeNotifier {
       // remember the question only when it could really be put.
       if (askExact &&
           (d == ReminderDelivery.onTime || d == ReminderDelivery.mayBeLate)) {
-        await _prefs.setBool(exactAskedKey, true);
+        try {
+          await storeBool(_prefs, exactAskedKey, true);
+        } on StorageRefused {
+          // Not remembered: the question may be put once more.  Delivery is
+          // what the phone said, not "off".
+        }
       }
     } catch (_) {
       _setDelivery(ReminderDelivery.off);
@@ -462,11 +472,16 @@ class MedicationBook extends ChangeNotifier {
   });
 
   /// The traveler confirmed the read-back (MED-01).
+  /// The plan is read inside the queued change, after the permission
+  /// question, so an edit or a delete made meanwhile is never overwritten.
   Future<void> confirm(String id, DateTime nowUtc) async {
-    final p = plan(id);
-    if (p == null) throw ArgumentError.value(id, 'id', 'unknown plan');
+    if (plan(id) == null) throw ArgumentError.value(id, 'id', 'unknown plan');
     await askForDelivery();
-    await savePlan(p.confirmed(nowUtc));
+    await _change(() {
+      final i = _plans.indexWhere((p) => p.id == id);
+      if (i < 0) throw ArgumentError.value(id, 'id', 'unknown plan');
+      _plans[i] = _plans[i].confirmed(nowUtc);
+    });
   }
 
   /// Deletes a plan and its history (PRV-02: erase saved information).

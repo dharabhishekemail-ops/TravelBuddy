@@ -24,7 +24,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-19 | Purchase handoff | todo | |
 | WP-20 | Local knowledge | todo | |
 | WP-21 | Safety | todo | |
-| WP-22 | Medication | in progress (reopened 8-Dec-2026) | Independent review loop running: rounds 1-8 found 10, 10, 8, 9, 9, 8, 7 and 6 defects (round 8: 2 important, 2 pre-existing, 2 minor), all fixed with regression tests (187 tests, coverage 93.7 %). Round 9 resumes next session; WP-22 is marked done only when a round finds no important defect. See issue #19 |
+| WP-22 | Medication | in progress (reopened 8-Dec-2026) | Independent review loop: rounds 1-11 found 10, 10, 8, 9, 9, 8, 7, 6, 6, 9 and 9 defects, all fixed with regression tests (214 tests, coverage 94.3 %). Important findings per round, rounds 7-11: 6, 2, 4, 5, 3 - the later ones are mostly about the phone refusing a storage write, now handled once for both books (one checked queue with exact undo, 9-Dec-2026). Round 12 next session; WP-22 is marked done only when a round finds no important defect. See issue #19 |
 | WP-23 | Privacy and accessibility | todo | |
 | WP-24 | Revenue | todo | |
 | WP-25 | Merchant campaigns | todo | |

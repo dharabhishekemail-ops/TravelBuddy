@@ -174,14 +174,25 @@ class LocalNotificationsPlatform implements ReminderPlatform {
     final allowed = await delivery();
     if (allowed == ReminderDelivery.notAsked) {
       // The phone did not answer (iOS can return no status on a cold start):
-      // what is pending is left as it is, never cancelled on a guess.
-      final pending = {
-        for (final p in await _plugin.pendingNotificationRequests())
-          p.id: p.payload,
-      };
+      // a reminder still wanted is never cancelled on a guess, nothing new is
+      // added, but reminders no longer wanted (a deleted plan, names turned
+      // off) are cancelled and delivered ones cleared as usual.
+      final wanted = {for (final r in reminders) r.id: payloadFor(r)};
+      final kept = <int>{};
+      for (final p in await _plugin.pendingNotificationRequests()) {
+        if (!(p.payload ?? '').startsWith(medicinePayloadPrefix)) continue;
+        if (wanted[p.id] == p.payload) {
+          kept.add(p.id);
+          continue;
+        }
+        try {
+          await _plugin.cancel(id: p.id);
+        } catch (_) {}
+      }
+      await _clearDelivered(clearDelivered);
       return [
         for (final r in reminders)
-          if (pending[r.id] == payloadFor(r)) r,
+          if (kept.contains(r.id)) r,
       ];
     }
     final on =
@@ -196,6 +207,9 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         if ((p.payload ?? '').startsWith(medicinePayloadPrefix)) p,
     ];
     final pendingPayload = {for (final p in pending) p.id: p.payload};
+    final pendingText = {
+      for (final p in pending) p.id: '${p.title}\n${p.body}',
+    };
     final dueKept = on
         ? [
             for (final r in reminders)
@@ -225,21 +239,7 @@ class LocalNotificationsPlatform implements ReminderPlatform {
       } catch (_) {}
     }
 
-    // Delivered notifications of doses already marked taken or dismissed.
-    if (clearDelivered != null) {
-      try {
-        for (final a in await _plugin.getActiveNotifications()) {
-          final key = keyOfPayload(a.payload);
-          if (a.id != null &&
-              key != null &&
-              clearDelivered(key, isNamedPayload(a.payload))) {
-            await _plugin.cancel(id: a.id!);
-          }
-        }
-      } catch (_) {
-        // Not every phone reports delivered notifications; nothing to clear.
-      }
-    }
+    await _clearDelivered(clearDelivered);
     if (!on) return const [];
 
     // Android keeps a channel's first name; re-creating it with the same id
@@ -295,9 +295,11 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         }
       }
       if (set.contains(r)) continue;
-      if (pendingPayload[r.id] == payloadFor(r)) {
-        // The same reminder is already pending (for example one that became
-        // due while this sync ran): it still rings, so it counts as set.
+      if (pendingPayload[r.id] == payloadFor(r) &&
+          pendingText[r.id] == '${r.title}\n${r.body}') {
+        // The same reminder, same wording, is already pending (for example
+        // one that became due while this sync ran): it still rings as wanted,
+        // so it counts as set.
         set.add(r);
       } else {
         // An older alarm under this id must not ring while the app reports
@@ -308,6 +310,32 @@ class LocalNotificationsPlatform implements ReminderPlatform {
       }
     }
     return set..sort((a, b) => a.atUtc.compareTo(b.atUtc));
+  }
+
+  /// Clears delivered medicine notifications [clearDelivered] answers true
+  /// for; one refused cancel does not stop the others.
+  Future<void> _clearDelivered(
+    bool Function(String key, bool named)? clearDelivered,
+  ) async {
+    if (clearDelivered == null) return;
+    final List<ActiveNotification> active;
+    try {
+      active = await _plugin.getActiveNotifications();
+    } catch (_) {
+      // Not every phone reports delivered notifications; nothing to clear.
+      return;
+    }
+    for (final a in active) {
+      final key = keyOfPayload(a.payload);
+      if (a.id == null ||
+          key == null ||
+          !clearDelivered(key, isNamedPayload(a.payload))) {
+        continue;
+      }
+      try {
+        await _plugin.cancel(id: a.id!);
+      } catch (_) {}
+    }
   }
 }
 

@@ -25,6 +25,17 @@ Future<void> storeString(
   if (!ok) await _refused(prefs, key);
 }
 
+/// Stores [value] under [key]; a refusal is thrown as an error.
+Future<void> storeBool(SharedPreferences prefs, String key, bool value) async {
+  bool ok;
+  try {
+    ok = await prefs.setBool(key, value);
+  } catch (_) {
+    ok = false;
+  }
+  if (!ok) await _refused(prefs, key);
+}
+
 /// Removes [key]; a refusal is thrown as an error.
 Future<void> removeStored(SharedPreferences prefs, String key) async {
   bool ok;

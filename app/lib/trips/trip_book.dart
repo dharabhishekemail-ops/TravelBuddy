@@ -55,8 +55,15 @@ class TripBook extends ChangeNotifier {
   bool get recoveredFromCorruption => _recoveredFromCorruption;
 
   bool get welcomeSeen => _prefs.getBool(welcomeKey) ?? false;
+
+  /// Best effort: if the phone refuses, the welcome shows again at the next
+  /// start, which is harmless.
   Future<void> markWelcomeSeen() async {
-    await _prefs.setBool(welcomeKey, true);
+    try {
+      await storeBool(_prefs, welcomeKey, true);
+    } on StorageRefused {
+      // Already re-read from the phone; seen for this run only.
+    }
     notifyListeners();
   }
 
@@ -232,7 +239,12 @@ class TripBook extends ChangeNotifier {
   /// Every copy is tried; if the phone refuses one, the rest still go and
   /// the error is passed on, and the notice stays.
   Future<void> discardSetAside() async {
-    _pendingBackup = null;
+    if (_pendingBackup != null) {
+      // The unreadable original is still the store: replace it with the
+      // readable part first, so no copy is left behind.
+      await _changes.run(() => storeString(_prefs, storeKey, _encode()));
+      _pendingBackup = null;
+    }
     Object? failure;
     for (final k in _prefs.getKeys().toList()) {
       if (!k.startsWith('$corruptKey.')) continue;
