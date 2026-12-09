@@ -63,4 +63,4 @@ Play Console account early enough for its 14-day closed test before the planned 
 | Cloudflare account and token | RELEASE_SETUP.md D | WP-03 |
 | Google Cloud project, budget, keys | RELEASE_SETUP.md E | WP-11, WP-15 |
 | Later: rate 30 guide exchanges in Bengali and Japanese for natural, friendly tone (about 30 minutes) | WP-28 when it starts | HUM-01 acceptance |
-| Later: how a check-in alert reaches a contact without the app (free push or e-mail first; SMS would cost money) | v1.3 addendum SOL-01 | WP-36 |
+| Later, when WP-36 starts: approve the SMS provider and a monthly spending cap (figures will be given then). Channels already decided on 9-Dec-2026: in-app push if the contact has the app, e-mail and SMS if configured | v1.3 addendum SOL-01 | SMS in WP-36 |

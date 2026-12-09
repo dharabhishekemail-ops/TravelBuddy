@@ -98,8 +98,11 @@ traveler is reminded and can extend or cancel the check-in.
 * An answered or cancelled one sends nothing.
 * A phone that is offline is reported as "no contact since …", distinct from a missed check-in (SAF-04).
 * Sharing ends when the check-in ends.
-* How the alert reaches a contact who does not have the app (push, e-mail or SMS) is a cost decision of
-  Abhishek's; the free channel ships first.
+* Delivery channels (Abhishek's decision, 9-Dec-2026): an in-app push when the contact has TravelBuddy, plus
+  e-mail and SMS when the traveler has entered them for that contact.  The alert goes out on every configured
+  channel, and the check-in screen shows which channels are configured and whether each one was sent.  SMS
+  costs money per message, so its provider and a monthly spending cap are confirmed with Abhishek, with
+  figures, before it is switched on.  Until then SMS is shown as "not available yet", never as sent.
 
 **SOL-02 PILOT - Arrival briefing.** Extends LOC-04 and DAT-02.
 On arrival in a new city or country, a short briefing:
