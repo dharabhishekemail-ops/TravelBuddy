@@ -857,8 +857,8 @@
   "@setAsideDelete": {
     "description": "Button on a notice about unreadable saved data: permanently deletes the copy that was set aside on this phone."
   },
-  "medSaveFailed": "Could not save. Please try again.",
-  "@medSaveFailed": {
-    "description": "Shown when confirming a medicine reminder could not be saved on the phone."
+  "saveFailed": "Could not save. Please try again.",
+  "@saveFailed": {
+    "description": "Shown when a change could not be saved on the phone; the previous state is kept."
   }
 }

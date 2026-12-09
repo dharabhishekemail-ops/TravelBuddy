@@ -183,5 +183,5 @@
   "medScheduledUntil": "Os lembretes do celular estão programados até {date}. Abrir o TravelBuddy antes disso programa os próximos.",
   "medConfirmedInAppOnly": "Confirmado: os lembretes aparecem só dentro do app",
   "setAsideDelete": "Excluir a cópia separada",
-  "medSaveFailed": "Não foi possível salvar. Tente novamente."
+  "saveFailed": "Não foi possível salvar. Tente novamente."
 }

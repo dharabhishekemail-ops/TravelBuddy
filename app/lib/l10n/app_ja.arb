@@ -183,5 +183,5 @@
   "medScheduledUntil": "端末のリマインダーは{date}まで設定されています。それまでにTravelBuddyを開くと、次の分が設定されます。",
   "medConfirmedInAppOnly": "確定済み:リマインダーはアプリ内にのみ表示",
   "setAsideDelete": "別途保管したコピーを削除",
-  "medSaveFailed": "保存できませんでした。もう一度お試しください。"
+  "saveFailed": "保存できませんでした。もう一度お試しください。"
 }

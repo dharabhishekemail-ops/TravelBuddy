@@ -183,5 +183,5 @@
   "medScheduledUntil": "I promemoria del telefono sono impostati fino al {date}. Aprendo TravelBuddy prima, vengono impostati i successivi.",
   "medConfirmedInAppOnly": "Confermato: i promemoria compaiono solo nell’app",
   "setAsideDelete": "Elimina la copia messa da parte",
-  "medSaveFailed": "Impossibile salvare. Riprova."
+  "saveFailed": "Impossibile salvare. Riprova."
 }

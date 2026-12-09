@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../l10n/app_localizations.dart';
+import '../widgets/run_safely.dart';
 import '../notifications/reminder_platform.dart';
 import '../registry/registry.dart';
 import '../trips/trip_book.dart';
@@ -31,21 +32,6 @@ Future<_PreviewPlace?> _previewPlace(BuildContext context) async {
   final c = reg.country(trip.destination);
   if (c == null || c.timezones.length != 1) return null;
   return _PreviewPlace(c.timezones.single, c.name);
-}
-
-/// Runs a change of the medicine book.  If the phone cannot store it, the
-/// book has already put the previous state back; this says so.
-Future<void> _safely(
-  BuildContext context,
-  Future<Object?> Function() change,
-) async {
-  final messenger = ScaffoldMessenger.of(context);
-  final failed = AppLocalizations.of(context).medSaveFailed;
-  try {
-    await change();
-  } catch (_) {
-    messenger.showSnackBar(SnackBar(content: Text(failed)));
-  }
 }
 
 /// The list of plans and the doses of the next 24 hours (MED-02, MED-03).
@@ -143,7 +129,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                         if (book.hasSetAside)
                           TextButton(
                             key: const Key('med-discard-set-aside'),
-                            onPressed: book.discardSetAside,
+                            onPressed: () =>
+                                runSafely(context, book.discardSetAside),
                             child: Text(l.setAsideDelete),
                           ),
                       ],
@@ -182,7 +169,8 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 title: Text(l.medShowNames),
                 subtitle: Text(l.medShowNamesHint),
                 value: book.showNamesInNotifications,
-                onChanged: (v) => _safely(context, () => book.setShowNames(v)),
+                onChanged: (v) =>
+                    runSafely(context, () => book.setShowNames(v)),
               ),
               if (doses.isNotEmpty) ...[
                 Padding(
@@ -323,7 +311,7 @@ class _DoseTile extends StatelessWidget {
                 children: [
                   FilledButton(
                     key: Key('dose-taken-${o.id}'),
-                    onPressed: () => _safely(
+                    onPressed: () => runSafely(
                       context,
                       () => book.record(
                         DoseRecord(o.id, DoseAction.taken, clock().toUtc()),
@@ -331,16 +319,18 @@ class _DoseTile extends StatelessWidget {
                     ),
                     child: Text(l.medTaken),
                   ),
-                  // Snooze only where it rings again: not on a dose of a draft
-                  // or of a schedule switched away from.
+                  // Snooze only where it rings again: the phone has this
+                  // plan's reminders set, and the dose is not of a draft or
+                  // of a schedule switched away from.
                   if (status != DoseStatus.missed &&
                       !takenOnly &&
+                      book.hasPhoneReminders(plan.id) &&
                       book.canRemindAgain(o.id))
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),
                       onPressed: () {
                         final now = clock().toUtc();
-                        _safely(
+                        runSafely(
                           context,
                           () => book.record(
                             DoseRecord(
@@ -357,7 +347,7 @@ class _DoseTile extends StatelessWidget {
                   if (status != DoseStatus.missed && !takenOnly)
                     TextButton(
                       key: Key('dose-dismiss-${o.id}'),
-                      onPressed: () => _safely(
+                      onPressed: () => runSafely(
                         context,
                         () => book.record(
                           DoseRecord(
@@ -531,7 +521,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     try {
       await book.savePlan(plan);
     } catch (_) {
-      if (mounted) setState(() => _error = l.medSaveFailed);
+      if (mounted) setState(() => _error = l.saveFailed);
       return;
     }
     navigator.pushReplacement(
@@ -567,7 +557,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     try {
       await book.deletePlan(p.id);
     } catch (_) {
-      if (mounted) setState(() => _error = l.medSaveFailed);
+      if (mounted) setState(() => _error = l.saveFailed);
       return;
     }
     navigator.pop();
@@ -949,7 +939,7 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
                 : () async {
                     setState(() => _busy = true);
                     final messenger = ScaffoldMessenger.of(context);
-                    final failed = l.medSaveFailed;
+                    final failed = l.saveFailed;
                     var saved = false;
                     try {
                       await book.confirm(p.id, widget.clock().toUtc());

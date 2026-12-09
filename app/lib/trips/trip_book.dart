@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/stored_changes.dart';
 import 'models.dart';
 
 /// Raised when a new traveler cannot be told apart from an existing one.
@@ -145,20 +146,28 @@ class TripBook extends ChangeNotifier {
   /// the copy exists.  If the phone refuses a write, the store is left as it
   /// was and the next start tries again; nothing is lost.
   Future<void> _persistRecovery() async {
-    final raw = _pendingBackup;
-    if (raw == null) return;
-    _pendingBackup = null;
+    if (_pendingBackup == null) return;
     try {
-      await _keepBackup(raw);
+      await _ensureBackup();
       final store = _pendingStore;
       if (store == null) {
-        await _prefs.remove(storeKey);
+        await removeStored(_prefs, storeKey);
       } else {
-        await _prefs.setString(storeKey, store);
+        await storeString(_prefs, storeKey, store);
       }
     } catch (_) {
-      // Start-up never fails on storage (ACC-04).
+      // Start-up never fails on storage (ACC-04).  Until the copy exists,
+      // every change first tries again to write it (_ensureBackup).
     }
+  }
+
+  /// Writes the pending copy of unreadable data; throws if the phone refuses,
+  /// so nothing overwrites the store before the copy exists.
+  Future<void> _ensureBackup() async {
+    final raw = _pendingBackup;
+    if (raw == null) return;
+    await _keepBackup(raw);
+    _pendingBackup = null;
   }
 
   /// Each backup has its own key and is taken once; an earlier one is never
@@ -168,7 +177,8 @@ class TripBook extends ChangeNotifier {
       (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
     );
     if (!exists) {
-      await _prefs.setString(
+      await storeString(
+        _prefs,
         '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
         raw,
       );
@@ -182,31 +192,73 @@ class TripBook extends ChangeNotifier {
     'active': _activeId,
   });
 
-  Future<void> _save() async {
-    await _prefs.setString(storeKey, _encode());
-    notifyListeners();
-  }
+  final ChangeQueue _changes = ChangeQueue();
+
+  /// Applies [apply] to the state in memory and stores the result, one change
+  /// at a time.  If the phone refuses the write, the state before the change
+  /// comes back and the error is passed on, so nothing is shown or erased
+  /// that was not stored.  [stored] runs once the store holds the change.
+  Future<T> _change<T>(T Function() apply, {Future<void> Function()? stored}) =>
+      _changes.run(() async {
+        await _ensureBackup();
+        final trips = List.of(_trips);
+        final travelers = List.of(_travelers);
+        final activeId = _activeId;
+        final T result;
+        try {
+          result = apply();
+          await storeString(_prefs, storeKey, _encode());
+        } catch (_) {
+          _trips
+            ..clear()
+            ..addAll(trips);
+          _travelers
+            ..clear()
+            ..addAll(travelers);
+          _activeId = activeId;
+          notifyListeners();
+          rethrow;
+        }
+        notifyListeners();
+        if (stored != null) await stored();
+        return result;
+      });
 
   /// True while a copy of unreadable data is kept on the phone.
   bool get hasSetAside =>
       _prefs.getKeys().any((k) => k.startsWith('$corruptKey.'));
 
   /// Erases every copy of unreadable data (PRV-02).
+  /// Every copy is tried; if the phone refuses one, the rest still go and
+  /// the error is passed on, and the notice stays.
   Future<void> discardSetAside() async {
+    _pendingBackup = null;
+    Object? failure;
     for (final k in _prefs.getKeys().toList()) {
-      if (k.startsWith('$corruptKey.')) await _prefs.remove(k);
+      if (!k.startsWith('$corruptKey.')) continue;
+      try {
+        await removeStored(_prefs, k);
+      } catch (e) {
+        failure = e;
+      }
+    }
+    if (failure != null) {
+      notifyListeners();
+      throw failure;
     }
     _recoveredFromCorruption = false;
     notifyListeners();
   }
 
   /// The phone's owner, created on first use.
-  Future<Traveler> ensureSelf() async {
+  Future<Traveler> ensureSelf() async => self ?? await _change(_selfInMemory);
+
+  /// The owner, added to memory if missing; stored by the calling change.
+  Traveler _selfInMemory() {
     final existing = self;
     if (existing != null) return existing;
     final me = Traveler(id: _newId('traveler'), isSelf: true);
     _travelers.insert(0, me);
-    await _save();
     return me;
   }
 
@@ -218,7 +270,7 @@ class TripBook extends ChangeNotifier {
     required String name,
     String? label,
     bool stepFree = false,
-  }) async {
+  }) => _change(() {
     final n = name.trim();
     if (n.isEmpty) throw ArgumentError.value(name, 'name', 'empty');
     final l = (label ?? '').trim();
@@ -236,9 +288,8 @@ class TripBook extends ChangeNotifier {
       stepFree: stepFree,
     );
     _travelers.add(traveler);
-    await _save();
     return traveler;
-  }
+  });
 
   /// A title no other trip uses, so two similar trips stay distinguishable.
   String uniqueTitle(String wanted, {String? exceptId}) {
@@ -285,8 +336,8 @@ class TripBook extends ChangeNotifier {
     List<String>? travelerIds,
     String? replyLanguage,
     String? localLanguage,
-  }) async {
-    final me = await ensureSelf();
+  }) => _change(() {
+    final me = _selfInMemory();
     final trip = Trip(
       id: _newId('trip'),
       title: uniqueTitle(title),
@@ -301,11 +352,10 @@ class TripBook extends ChangeNotifier {
     _validate(trip);
     _trips.add(trip);
     _activeId = trip.id;
-    await _save();
     return trip;
-  }
+  });
 
-  Future<Trip> updateTrip(Trip updated) async {
+  Future<Trip> updateTrip(Trip updated) => _change(() {
     final i = _trips.indexWhere((t) => t.id == updated.id);
     if (i < 0) throw ArgumentError.value(updated.id, 'id', 'unknown trip');
     final fixed = updated.title == _trips[i].title
@@ -316,27 +366,39 @@ class TripBook extends ChangeNotifier {
           });
     _validate(fixed);
     _trips[i] = fixed;
-    await _save();
     return fixed;
-  }
+  });
 
   /// Explicit choice of the active trip (ACC-05); never guessed.
-  Future<void> setActive(String? id) async {
+  Future<void> setActive(String? id) => _change(() {
     if (id != null && trip(id) == null) {
       throw ArgumentError.value(id, 'id', 'unknown trip');
     }
     _activeId = id;
-    await _save();
-  }
+  });
 
   /// Deletes a trip.  Travelers stay; if it was active, no trip is active
   /// until the traveler chooses one.
-  Future<void> deleteTrip(String id) async {
-    _trips.removeWhere((t) => t.id == id);
-    // PRV-02: erasing covers every stored copy.  A backup keeps everything
-    // except this trip; one that cannot be read, or that still holds the
-    // trip after filtering, is removed if it holds the trip's id.  Titles are
-    // not matched: another trip may carry the same title.
+  Future<void> deleteTrip(String id) => _change(
+    () {
+      _trips.removeWhere((t) => t.id == id);
+      if (_activeId == id) _activeId = null;
+    },
+    // Backups are scrubbed only once the store no longer holds the trip.  A
+    // backup the phone fails to rewrite stays listed as set aside, where the
+    // traveler can delete it.
+    stored: () async {
+      try {
+        await _scrubBackups(id);
+      } catch (_) {}
+    },
+  );
+
+  /// PRV-02: erasing covers every stored copy.  A backup keeps everything
+  /// except this trip; one that cannot be read, or that still holds the trip
+  /// after filtering, is removed if it holds the trip's id.  Titles are not
+  /// matched: another trip may carry the same title.
+  Future<void> _scrubBackups(String id) async {
     for (final k in _prefs.getKeys().toList()) {
       if (!k.startsWith('$corruptKey.')) continue;
       final raw = _prefs.getString(k) ?? '';
@@ -347,7 +409,7 @@ class TripBook extends ChangeNotifier {
         j = null;
       }
       if (j == null) {
-        if (raw.contains('"id":"$id"')) await _prefs.remove(k);
+        if (raw.contains('"id":"$id"')) await removeStored(_prefs, k);
         continue;
       }
       final trips = j['trips'];
@@ -360,13 +422,11 @@ class TripBook extends ChangeNotifier {
       if (j['active'] == id) j['active'] = null;
       final kept = jsonEncode(j);
       if (kept.contains('"id":"$id"')) {
-        await _prefs.remove(k);
+        await removeStored(_prefs, k);
       } else {
-        await _prefs.setString(k, kept);
+        await storeString(_prefs, k, kept);
       }
     }
-    if (_activeId == id) _activeId = null;
-    await _save();
   }
 }
 

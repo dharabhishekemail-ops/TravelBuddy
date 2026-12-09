@@ -635,5 +635,5 @@ class AppLocalizationsHi extends AppLocalizations {
   String get setAsideDelete => 'अलग रखी गई कॉपी हटाएँ';
 
   @override
-  String get medSaveFailed => 'सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।';
+  String get saveFailed => 'सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।';
 }

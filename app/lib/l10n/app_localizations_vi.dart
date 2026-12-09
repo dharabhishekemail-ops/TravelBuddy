@@ -638,5 +638,5 @@ class AppLocalizationsVi extends AppLocalizations {
   String get setAsideDelete => 'Xóa bản sao để riêng';
 
   @override
-  String get medSaveFailed => 'Không thể lưu. Vui lòng thử lại.';
+  String get saveFailed => 'Không thể lưu. Vui lòng thử lại.';
 }

@@ -634,5 +634,5 @@ class AppLocalizationsTh extends AppLocalizations {
   String get setAsideDelete => 'ลบสำเนาที่แยกเก็บไว้';
 
   @override
-  String get medSaveFailed => 'บันทึกไม่ได้ โปรดลองอีกครั้ง';
+  String get saveFailed => 'บันทึกไม่ได้ โปรดลองอีกครั้ง';
 }

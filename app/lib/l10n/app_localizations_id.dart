@@ -637,5 +637,5 @@ class AppLocalizationsId extends AppLocalizations {
   String get setAsideDelete => 'Hapus salinan yang disisihkan';
 
   @override
-  String get medSaveFailed => 'Tidak dapat menyimpan. Silakan coba lagi.';
+  String get saveFailed => 'Tidak dapat menyimpan. Silakan coba lagi.';
 }

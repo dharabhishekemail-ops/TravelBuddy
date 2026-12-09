@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:travelbuddy/app.dart';
+import 'package:travelbuddy/core/stored_changes.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
@@ -21,7 +22,7 @@ import '../helpers.dart';
 /// A phone whose storage refuses every write from now on.  Reads come from
 /// the values already loaded.
 class FailingStore extends InMemorySharedPreferencesStore {
-  FailingStore() : super.empty();
+  FailingStore(super.data) : super.withData();
 
   @override
   Future<bool> setValue(String valueType, String key, Object value) =>
@@ -35,7 +36,9 @@ class FailingStore extends InMemorySharedPreferencesStore {
 Future<void> failWrites() async {
   await SharedPreferences.getInstance();
   final store = SharedPreferencesStorePlatform.instance;
-  SharedPreferencesStorePlatform.instance = FailingStore();
+  SharedPreferencesStorePlatform.instance = FailingStore(
+    Map.of(await store.getAll()),
+  );
   addTearDown(() => SharedPreferencesStorePlatform.instance = store);
 }
 
@@ -133,7 +136,7 @@ void main() {
         }),
       );
       await failWrites();
-      await expectLater(med.deletePlan(p.id), throwsStateError);
+      await expectLater(med.deletePlan(p.id), throwsA(isA<StorageRefused>()));
       expect(med.plan(p.id), isNotNull);
       expect(med.log.records.map((r) => r.occurrenceId), [occ]);
       expect(prefs.getString('${MedicationBook.corruptKey}.x'), contains(p.id));
@@ -153,10 +156,10 @@ void main() {
         med.record(
           DoseRecord(occ, DoseAction.taken, DateTime.utc(2027, 3, 1, 8)),
         ),
-        throwsStateError,
+        throwsA(isA<StorageRefused>()),
       );
       expect(med.log.records, isEmpty);
-      await expectLater(med.setShowNames(true), throwsStateError);
+      await expectLater(med.setShowNames(true), throwsA(isA<StorageRefused>()));
       expect(med.showNamesInNotifications, isFalse);
     },
   );

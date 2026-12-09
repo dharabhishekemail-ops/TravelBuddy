@@ -183,5 +183,5 @@
   "medScheduledUntil": "手机提醒已设置到 {date}。在此之前打开 TravelBuddy 即可设置后续提醒。",
   "medConfirmedInAppOnly": "已确认：提醒只在应用内显示",
   "setAsideDelete": "删除单独保存的副本",
-  "medSaveFailed": "无法保存，请重试。"
+  "saveFailed": "无法保存，请重试。"
 }

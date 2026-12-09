@@ -642,5 +642,5 @@ class AppLocalizationsFr extends AppLocalizations {
   String get setAsideDelete => 'Supprimer la copie mise de côté';
 
   @override
-  String get medSaveFailed => 'Impossible d\'enregistrer. Veuillez réessayer.';
+  String get saveFailed => 'Impossible d\'enregistrer. Veuillez réessayer.';
 }

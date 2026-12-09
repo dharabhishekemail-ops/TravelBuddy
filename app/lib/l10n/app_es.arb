@@ -183,5 +183,5 @@
   "medScheduledUntil": "Los recordatorios del teléfono están programados hasta el {date}. Abrir TravelBuddy antes programa los siguientes.",
   "medConfirmedInAppOnly": "Confirmado: los recordatorios solo aparecen dentro de la app",
   "setAsideDelete": "Eliminar la copia apartada",
-  "medSaveFailed": "No se pudo guardar. Inténtalo de nuevo."
+  "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
 }

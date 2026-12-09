@@ -615,5 +615,5 @@ class AppLocalizationsJa extends AppLocalizations {
   String get setAsideDelete => '別途保管したコピーを削除';
 
   @override
-  String get medSaveFailed => '保存できませんでした。もう一度お試しください。';
+  String get saveFailed => '保存できませんでした。もう一度お試しください。';
 }

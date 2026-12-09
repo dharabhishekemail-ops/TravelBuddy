@@ -640,5 +640,5 @@ class AppLocalizationsEs extends AppLocalizations {
   String get setAsideDelete => 'Eliminar la copia apartada';
 
   @override
-  String get medSaveFailed => 'No se pudo guardar. Inténtalo de nuevo.';
+  String get saveFailed => 'No se pudo guardar. Inténtalo de nuevo.';
 }

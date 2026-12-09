@@ -183,5 +183,5 @@
   "medScheduledUntil": "Lời nhắc trên điện thoại được đặt đến {date}. Mở TravelBuddy trước ngày đó để đặt các lời nhắc tiếp theo.",
   "medConfirmedInAppOnly": "Đã xác nhận: lời nhắc chỉ hiện trong ứng dụng",
   "setAsideDelete": "Xóa bản sao để riêng",
-  "medSaveFailed": "Không thể lưu. Vui lòng thử lại."
+  "saveFailed": "Không thể lưu. Vui lòng thử lại."
 }

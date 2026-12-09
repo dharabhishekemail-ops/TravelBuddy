@@ -145,7 +145,22 @@ void main() {
     await med.savePlan(p);
     await med.confirm(p.id, DateTime.utc(2027, 4, 1));
     var t = DateTime.utc(2027, 4, 2, 7, 50);
+    // The book and the screen share one clock, as in the app.
+    await med.setTexts(
+      const ReminderTexts(
+        genericTitle: 'Routine reminder',
+        genericBody: 'It is time for your routine.',
+        namedTitle: _namedTitle,
+        channelName: 'Medicine reminders',
+      ),
+      clock: () => t,
+    );
     await pumpApp(tester, med, MedicationListScreen(clock: () => t));
+    await tester.scrollUntilVisible(
+      find.text('Upcoming'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Upcoming'), findsWidgets);
     expect(find.text('Due now'), findsNothing);
     t = DateTime.utc(2027, 4, 2, 8, 20);
@@ -458,3 +473,5 @@ void main() {
     expect(field.controller!.text, 'Europe/London');
   });
 }
+
+String _namedTitle(String label) => 'Time for $label';

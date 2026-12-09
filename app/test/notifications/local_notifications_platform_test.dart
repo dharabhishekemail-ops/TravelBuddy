@@ -16,6 +16,9 @@ class FakeAndroid {
   List<Map<String, Object?>>? channels;
   List<Map<String, Object?>> active = [];
 
+  /// Every cancel fails, as a misbehaving plugin would.
+  bool failCancel = false;
+
   /// (id, scheduleMode name) pairs that fail as the phone would refuse them.
   final Set<String> failing = {};
   final List<MethodCall> calls = [];
@@ -41,6 +44,9 @@ class FakeAndroid {
         return channels;
       case 'getActiveNotifications':
         return active;
+      case 'cancel':
+        if (failCancel) throw PlatformException(code: 'refused');
+        return null;
       case 'zonedSchedule':
         final args = call.arguments as Map;
         final mode = '${(args['platformSpecifics'] as Map)['scheduleMode']}';
@@ -493,24 +499,46 @@ void main() {
     },
   );
 
-  test(
-    'Z5 a reminder that cannot be set again has its old alarm cancelled',
-    () async {
-      phone
-        ..enabled = true
-        ..exact = true
-        ..failing.add('90:*');
-      final r = at(90, const Duration(hours: 2));
-      phone.pending = [pendingOf(r)];
-      final done = await LocalNotificationsPlatform().replaceMedicineReminders([
-        r,
-      ], channelName: 'Medicine reminders');
-      expect(done, isEmpty);
-      expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [
-        90,
-      ]);
-    },
-  );
+  test('Z5 a reminder that cannot be set again: an older alarm is cancelled, the same one is kept', () async {
+    phone
+      ..enabled = true
+      ..exact = true
+      ..failing.addAll({'90:*', '91:*'});
+    final changed = at(90, const Duration(hours: 2));
+    final same = at(91, const Duration(hours: 3));
+    phone.pending = [
+      {...pendingOf(changed), 'payload': '${medicinePayloadPrefix}p@old'},
+      pendingOf(same),
+    ];
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+      changed,
+      same,
+    ], channelName: 'Medicine reminders');
+    expect(done.map((r) => r.id), [91]);
+    expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [
+      90,
+      90,
+    ]);
+  });
+
+  test('Z8 one refused cancel does not stop the sync', () async {
+    phone
+      ..enabled = true
+      ..exact = true
+      ..failCancel = true
+      ..pending = [
+        {
+          'id': 1,
+          'title': 't',
+          'body': 'b',
+          'payload': '${medicinePayloadPrefix}gone',
+        },
+      ];
+    final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+      at(92, const Duration(hours: 1)),
+    ], channelName: 'Medicine reminders');
+    expect(done.map((r) => r.id), [92]);
+  });
 
   test(
     'W8 delivered reminders of doses marked taken are cleared; others stay',

@@ -618,5 +618,5 @@ class AppLocalizationsKo extends AppLocalizations {
   String get setAsideDelete => '따로 보관한 사본 삭제';
 
   @override
-  String get medSaveFailed => '저장하지 못했습니다. 다시 시도하세요.';
+  String get saveFailed => '저장하지 못했습니다. 다시 시도하세요.';
 }

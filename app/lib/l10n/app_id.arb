@@ -183,5 +183,5 @@
   "medScheduledUntil": "Pengingat di ponsel diatur sampai {date}. Membuka TravelBuddy sebelum itu akan mengatur pengingat berikutnya.",
   "medConfirmedInAppOnly": "Dikonfirmasi: pengingat hanya muncul di dalam aplikasi",
   "setAsideDelete": "Hapus salinan yang disisihkan",
-  "medSaveFailed": "Tidak dapat menyimpan. Silakan coba lagi."
+  "saveFailed": "Tidak dapat menyimpan. Silakan coba lagi."
 }

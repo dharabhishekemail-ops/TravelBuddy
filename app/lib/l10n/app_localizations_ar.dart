@@ -633,5 +633,5 @@ class AppLocalizationsAr extends AppLocalizations {
   String get setAsideDelete => 'حذف النسخة المحفوظة جانبًا';
 
   @override
-  String get medSaveFailed => 'تعذّر الحفظ. يُرجى المحاولة مرة أخرى.';
+  String get saveFailed => 'تعذّر الحفظ. يُرجى المحاولة مرة أخرى.';
 }

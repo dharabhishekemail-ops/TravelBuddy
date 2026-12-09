@@ -172,6 +172,18 @@ class LocalNotificationsPlatform implements ReminderPlatform {
     await _init();
     ensureTimeZones();
     final allowed = await delivery();
+    if (allowed == ReminderDelivery.notAsked) {
+      // The phone did not answer (iOS can return no status on a cold start):
+      // what is pending is left as it is, never cancelled on a guess.
+      final pending = {
+        for (final p in await _plugin.pendingNotificationRequests())
+          p.id: p.payload,
+      };
+      return [
+        for (final r in reminders)
+          if (pending[r.id] == payloadFor(r)) r,
+      ];
+    }
     final on =
         allowed == ReminderDelivery.onTime ||
         allowed == ReminderDelivery.mayBeLate;
@@ -206,7 +218,11 @@ class LocalNotificationsPlatform implements ReminderPlatform {
       for (final r in [...dueKept, ...future]) r.id: payloadFor(r),
     };
     for (final p in pending) {
-      if (wanted[p.id] != p.payload) await _plugin.cancel(id: p.id);
+      if (wanted[p.id] == p.payload) continue;
+      // One refused cancel must not stop the others or the scheduling.
+      try {
+        await _plugin.cancel(id: p.id);
+      } catch (_) {}
     }
 
     // Delivered notifications of doses already marked taken or dismissed.
@@ -278,9 +294,14 @@ class LocalNotificationsPlatform implements ReminderPlatform {
           continue;
         }
       }
-      // Not set: an older alarm under this id must not ring while the app
-      // reports the reminder as off.
-      if (!set.contains(r)) {
+      if (set.contains(r)) continue;
+      if (pendingPayload[r.id] == payloadFor(r)) {
+        // The same reminder is already pending (for example one that became
+        // due while this sync ran): it still rings, so it counts as set.
+        set.add(r);
+      } else {
+        // An older alarm under this id must not ring while the app reports
+        // the reminder as off.
         try {
           await _plugin.cancel(id: r.id);
         } catch (_) {}

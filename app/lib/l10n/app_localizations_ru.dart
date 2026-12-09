@@ -637,5 +637,5 @@ class AppLocalizationsRu extends AppLocalizations {
   String get setAsideDelete => 'Удалить отложенную копию';
 
   @override
-  String get medSaveFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
+  String get saveFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
 }

@@ -183,5 +183,5 @@
   "medScheduledUntil": "Erinnerungen auf dem Telefon sind bis {date} eingestellt. Öffnest du TravelBuddy vorher, werden die nächsten eingestellt.",
   "medConfirmedInAppOnly": "Bestätigt: Erinnerungen erscheinen nur in der App",
   "setAsideDelete": "Beiseitegelegte Kopie löschen",
-  "medSaveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
+  "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
 }

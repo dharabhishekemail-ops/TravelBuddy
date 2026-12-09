@@ -182,4 +182,4 @@ medSwitchWarning,Warning on the read-back when a new schedule's first dose is wi
 medScheduledUntil,Shown on the medicine list. date is a date such as 22 Dec 2026.,Phone reminders are set until {date}. Opening TravelBuddy before then sets the next ones.,फ़ोन रिमाइंडर {date} तक सेट हैं। उससे पहले TravelBuddy खोलने पर अगले रिमाइंडर सेट हो जाएँगे।,,
 medConfirmedInAppOnly,Plan status when the phone has no reminders set (notifications off or not yet scheduled). Must not claim reminders are on.,Confirmed: reminders show only inside the app,पुष्टि हो गई: रिमाइंडर सिर्फ़ ऐप के अंदर दिखेंगे,,
 setAsideDelete,Button on a notice about unreadable saved data: permanently deletes the copy that was set aside on this phone.,Delete the set-aside copy,अलग रखी गई कॉपी हटाएँ,,
-medSaveFailed,Shown when confirming a medicine reminder could not be saved on the phone.,Could not save. Please try again.,सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।,,
+saveFailed,Shown when a change could not be saved on the phone; the previous state is kept.,Could not save. Please try again.,सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।,,

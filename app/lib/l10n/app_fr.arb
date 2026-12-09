@@ -183,5 +183,5 @@
   "medScheduledUntil": "Les rappels du téléphone sont programmés jusqu’au {date}. Ouvrir TravelBuddy avant cette date programme les suivants.",
   "medConfirmedInAppOnly": "Confirmé : les rappels n’apparaissent que dans l’app",
   "setAsideDelete": "Supprimer la copie mise de côté",
-  "medSaveFailed": "Impossible d'enregistrer. Veuillez réessayer."
+  "saveFailed": "Impossible d'enregistrer. Veuillez réessayer."
 }

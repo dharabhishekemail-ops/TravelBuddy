@@ -637,5 +637,5 @@ class AppLocalizationsPt extends AppLocalizations {
   String get setAsideDelete => 'Excluir a cópia separada';
 
   @override
-  String get medSaveFailed => 'Não foi possível salvar. Tente novamente.';
+  String get saveFailed => 'Não foi possível salvar. Tente novamente.';
 }

@@ -1224,11 +1224,11 @@ abstract class AppLocalizations {
   /// **'Delete the set-aside copy'**
   String get setAsideDelete;
 
-  /// Shown when confirming a medicine reminder could not be saved on the phone.
+  /// Shown when a change could not be saved on the phone; the previous state is kept.
   ///
   /// In en, this message translates to:
   /// **'Could not save. Please try again.'**
-  String get medSaveFailed;
+  String get saveFailed;
 }
 
 class _AppLocalizationsDelegate

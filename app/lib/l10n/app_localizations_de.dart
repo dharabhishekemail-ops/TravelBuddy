@@ -639,6 +639,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get setAsideDelete => 'Beiseitegelegte Kopie löschen';
 
   @override
-  String get medSaveFailed =>
+  String get saveFailed =>
       'Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.';
 }

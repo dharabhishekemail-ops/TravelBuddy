@@ -635,5 +635,5 @@ class AppLocalizationsBn extends AppLocalizations {
   String get setAsideDelete => 'আলাদা করে রাখা কপি মুছুন';
 
   @override
-  String get medSaveFailed => 'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
+  String get saveFailed => 'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
 }

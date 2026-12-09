@@ -183,5 +183,5 @@
   "medScheduledUntil": "휴대폰 알림이 {date}까지 설정되어 있습니다. 그 전에 TravelBuddy를 열면 다음 알림이 설정됩니다.",
   "medConfirmedInAppOnly": "확정됨: 알림은 앱 안에서만 표시됩니다",
   "setAsideDelete": "따로 보관한 사본 삭제",
-  "medSaveFailed": "저장하지 못했습니다. 다시 시도하세요."
+  "saveFailed": "저장하지 못했습니다. 다시 시도하세요."
 }

@@ -637,5 +637,5 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setAsideDelete => 'Ayrı tutulan kopyayı sil';
 
   @override
-  String get medSaveFailed => 'Kaydedilemedi. Lütfen tekrar deneyin.';
+  String get saveFailed => 'Kaydedilemedi. Lütfen tekrar deneyin.';
 }

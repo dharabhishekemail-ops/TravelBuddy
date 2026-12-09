@@ -611,7 +611,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get setAsideDelete => '删除单独保存的副本';
 
   @override
-  String get medSaveFailed => '无法保存，请重试。';
+  String get saveFailed => '无法保存，请重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1220,5 +1220,5 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get setAsideDelete => '刪除另外保存的副本';
 
   @override
-  String get medSaveFailed => '無法儲存，請再試一次。';
+  String get saveFailed => '無法儲存，請再試一次。';
 }

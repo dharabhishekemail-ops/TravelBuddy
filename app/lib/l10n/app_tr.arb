@@ -183,5 +183,5 @@
   "medScheduledUntil": "Telefon hatırlatıcıları {date} tarihine kadar ayarlı. Bundan önce TravelBuddy'yi açmak sonrakileri ayarlar.",
   "medConfirmedInAppOnly": "Onaylandı: hatırlatıcılar yalnızca uygulamanın içinde görünür",
   "setAsideDelete": "Ayrı tutulan kopyayı sil",
-  "medSaveFailed": "Kaydedilemedi. Lütfen tekrar deneyin."
+  "saveFailed": "Kaydedilemedi. Lütfen tekrar deneyin."
 }

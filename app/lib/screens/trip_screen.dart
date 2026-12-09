@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../widgets/run_safely.dart';
 import '../trips/models.dart';
 import '../trips/traveler_names.dart';
 import '../trips/trip_book.dart';
@@ -90,7 +91,7 @@ class _RecoveredBanner extends StatelessWidget {
             if (book.hasSetAside)
               TextButton(
                 key: const Key('trip-discard-set-aside'),
-                onPressed: book.discardSetAside,
+                onPressed: () => runSafely(context, book.discardSetAside),
                 child: Text(l.setAsideDelete),
               ),
           ],
@@ -164,7 +165,8 @@ class _TripCard extends StatelessWidget {
                     key: Key('trip-activate-${trip.id}'),
                     icon: const Icon(Icons.check_circle_outline),
                     label: Text(l.tripMakeActive),
-                    onPressed: () => book.setActive(trip.id),
+                    onPressed: () =>
+                        runSafely(context, () => book.setActive(trip.id)),
                   ),
               ],
             ),
