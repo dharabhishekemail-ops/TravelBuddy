@@ -33,6 +33,21 @@ Future<_PreviewPlace?> _previewPlace(BuildContext context) async {
   return _PreviewPlace(c.timezones.single, c.name);
 }
 
+/// Runs a change of the medicine book.  If the phone cannot store it, the
+/// book has already put the previous state back; this says so.
+Future<void> _safely(
+  BuildContext context,
+  Future<Object?> Function() change,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final failed = AppLocalizations.of(context).medSaveFailed;
+  try {
+    await change();
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(failed)));
+  }
+}
+
 /// The list of plans and the doses of the next 24 hours (MED-02, MED-03).
 class MedicationListScreen extends StatefulWidget {
   const MedicationListScreen({super.key, this.clock = DateTime.now});
@@ -167,7 +182,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 title: Text(l.medShowNames),
                 subtitle: Text(l.medShowNamesHint),
                 value: book.showNamesInNotifications,
-                onChanged: book.setShowNames,
+                onChanged: (v) => _safely(context, () => book.setShowNames(v)),
               ),
               if (doses.isNotEmpty) ...[
                 Padding(
@@ -308,22 +323,32 @@ class _DoseTile extends StatelessWidget {
                 children: [
                   FilledButton(
                     key: Key('dose-taken-${o.id}'),
-                    onPressed: () => book.record(
-                      DoseRecord(o.id, DoseAction.taken, clock().toUtc()),
+                    onPressed: () => _safely(
+                      context,
+                      () => book.record(
+                        DoseRecord(o.id, DoseAction.taken, clock().toUtc()),
+                      ),
                     ),
                     child: Text(l.medTaken),
                   ),
-                  if (status != DoseStatus.missed && !takenOnly)
+                  // Snooze only where it rings again: not on a dose of a draft
+                  // or of a schedule switched away from.
+                  if (status != DoseStatus.missed &&
+                      !takenOnly &&
+                      book.canRemindAgain(o.id))
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),
                       onPressed: () {
                         final now = clock().toUtc();
-                        book.record(
-                          DoseRecord(
-                            o.id,
-                            DoseAction.snoozed,
-                            now,
-                            snoozeUntil: now.add(const Duration(minutes: 10)),
+                        _safely(
+                          context,
+                          () => book.record(
+                            DoseRecord(
+                              o.id,
+                              DoseAction.snoozed,
+                              now,
+                              snoozeUntil: now.add(const Duration(minutes: 10)),
+                            ),
                           ),
                         );
                       },
@@ -332,8 +357,15 @@ class _DoseTile extends StatelessWidget {
                   if (status != DoseStatus.missed && !takenOnly)
                     TextButton(
                       key: Key('dose-dismiss-${o.id}'),
-                      onPressed: () => book.record(
-                        DoseRecord(o.id, DoseAction.dismissed, clock().toUtc()),
+                      onPressed: () => _safely(
+                        context,
+                        () => book.record(
+                          DoseRecord(
+                            o.id,
+                            DoseAction.dismissed,
+                            clock().toUtc(),
+                          ),
+                        ),
                       ),
                       child: Text(l.medDismiss),
                     ),

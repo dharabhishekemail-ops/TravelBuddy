@@ -278,6 +278,13 @@ class LocalNotificationsPlatform implements ReminderPlatform {
           continue;
         }
       }
+      // Not set: an older alarm under this id must not ring while the app
+      // reports the reminder as off.
+      if (!set.contains(r)) {
+        try {
+          await _plugin.cancel(id: r.id);
+        } catch (_) {}
+      }
     }
     return set..sort((a, b) => a.atUtc.compareTo(b.atUtc));
   }

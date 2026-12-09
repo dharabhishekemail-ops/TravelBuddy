@@ -192,7 +192,10 @@ class Trip {
         ? null
         : CalendarDate.parse(j['start']! as String),
     end: j['end'] == null ? null : CalendarDate.parse(j['end']! as String),
-    travelerIds: ((j['travelerIds'] as List?) ?? const []).cast<String>(),
+    // Read now, so a bad element fails here and not on a later save.
+    travelerIds: [
+      for (final x in (j['travelerIds'] as List?) ?? const []) x as String,
+    ],
     replyLanguage: j['replyLanguage'] as String?,
     localLanguage: j['localLanguage'] as String?,
     revision: (j['revision'] as int?) ?? 1,

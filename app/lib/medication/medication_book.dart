@@ -34,10 +34,12 @@ class MedicationBook extends ChangeNotifier {
 
   static Future<MedicationBook> load({ReminderPlatform? platform}) async {
     ensureTimeZones();
-    return MedicationBook._(
+    final book = MedicationBook._(
       await SharedPreferences.getInstance(),
       platform ?? LocalNotificationsPlatform(),
     );
+    await book._persistRecovery();
+    return book;
   }
 
   static const storeKey = 'medication.v1';
@@ -112,10 +114,10 @@ class MedicationBook extends ChangeNotifier {
       j = jsonDecode(raw) as Map<String, Object?>;
     } catch (_) {
       _recovered = true;
-      _keepBackup(raw);
       // Emptied, so the next start does not report it again; the copy stays
       // until the traveler deletes it.
-      _prefs.remove(storeKey);
+      _pendingBackup = raw;
+      _pendingStore = null;
       return;
     }
     // Entries are read one by one: an unreadable plan or record is set aside
@@ -157,21 +159,45 @@ class MedicationBook extends ChangeNotifier {
     _showNames = names is bool && names;
     if (names != null && names is! bool) _recovered = true;
     if (_recovered) {
-      _keepBackup(raw);
       // The readable part, with the traveler's settings, becomes the store,
       // so the same backup is not taken again on the next start.
-      _prefs.setString(storeKey, _encode());
+      _pendingBackup = raw;
+      _pendingStore = _encode();
+    }
+  }
+
+  /// Recovery writes found at start-up, done by [_persistRecovery].
+  String? _pendingBackup;
+  String? _pendingStore;
+
+  /// Writes the copy of unreadable data first, and changes the store only once
+  /// the copy exists.  If the phone refuses a write, the store is left as it
+  /// was and the next start tries again; nothing is lost.
+  Future<void> _persistRecovery() async {
+    final raw = _pendingBackup;
+    if (raw == null) return;
+    _pendingBackup = null;
+    try {
+      await _keepBackup(raw);
+      final store = _pendingStore;
+      if (store == null) {
+        await _prefs.remove(storeKey);
+      } else {
+        await _prefs.setString(storeKey, store);
+      }
+    } catch (_) {
+      // Start-up never fails on storage (MED-05, ACC-04).
     }
   }
 
   /// Keeps unreadable data under its own timestamped key; an earlier backup
   /// is never overwritten.
-  void _keepBackup(String raw) {
+  Future<void> _keepBackup(String raw) async {
     final exists = _prefs.getKeys().any(
       (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
     );
     if (!exists) {
-      _prefs.setString(
+      await _prefs.setString(
         '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
         raw,
       );
@@ -185,8 +211,26 @@ class MedicationBook extends ChangeNotifier {
     'showNames': _showNames,
   });
 
-  Future<void> _save() async {
-    await _prefs.setString(storeKey, _encode());
+  ({List<MedicationPlan> plans, List<DoseRecord> log, bool names})
+  _snapshot() => (plans: List.of(_plans), log: _log.records, names: _showNames);
+
+  /// Stores the current state.  If the phone refuses the write, the state
+  /// before the change ([before]) comes back and the error is passed on, so
+  /// nothing is shown, reminded or erased that was not stored.
+  Future<void> _save(
+    ({List<MedicationPlan> plans, List<DoseRecord> log, bool names}) before,
+  ) async {
+    try {
+      await _prefs.setString(storeKey, _encode());
+    } catch (_) {
+      _plans
+        ..clear()
+        ..addAll(before.plans);
+      _log = DoseLog(before.log);
+      _showNames = before.names;
+      notifyListeners();
+      rethrow;
+    }
     notifyListeners();
     await syncReminders();
   }
@@ -277,15 +321,7 @@ class MedicationBook extends ChangeNotifier {
       // Only for a confirmed plan whose active schedule produced this dose:
       // a draft or a schedule switched away from reminds nothing (MED-01).
       final p = plan(e.key.split('@').first);
-      final occ = occurrenceFromId(e.key);
-      if (p == null || occ == null) continue;
-      // Only a dose the confirmed active schedule would remind right now.
-      final current = occurrences(
-        p,
-        occ.instant.subtract(const Duration(minutes: 1)),
-        occ.instant.add(const Duration(minutes: 1)),
-      );
-      if (!current.any((o) => o.id == e.key)) continue;
+      if (p == null || !canRemindAgain(e.key)) continue;
       final recorded = _log.records.where((x) => x.occurrenceId == e.key);
       final closed = recorded.any(
         (x) =>
@@ -379,23 +415,14 @@ class MedicationBook extends ChangeNotifier {
   /// If the phone cannot store it, nothing changes and the error is passed
   /// on: no plan is shown as saved, or reminded, that was not stored.
   Future<void> savePlan(MedicationPlan plan) async {
-    final before = List.of(_plans);
+    final before = _snapshot();
     final i = _plans.indexWhere((p) => p.id == plan.id);
     if (i < 0) {
       _plans.add(plan);
     } else {
       _plans[i] = plan;
     }
-    try {
-      await _prefs.setString(storeKey, _encode());
-    } catch (_) {
-      _plans
-        ..clear()
-        ..addAll(before);
-      rethrow;
-    }
-    notifyListeners();
-    await syncReminders();
+    await _save(before);
   }
 
   /// The traveler confirmed the read-back (MED-01).
@@ -407,14 +434,22 @@ class MedicationBook extends ChangeNotifier {
   }
 
   /// Deletes a plan and its history (PRV-02: erase saved information).
+  /// If the phone cannot store the change, nothing is deleted and the error
+  /// is passed on.
   Future<void> deletePlan(String id) async {
+    final before = _snapshot();
     _plans.removeWhere((p) => p.id == id);
-    await _scrubBackups(id);
     _log = DoseLog([
       for (final r in _log.records)
         if (!r.occurrenceId.startsWith('$id@')) r,
     ]);
-    await _save();
+    await _save(before);
+    // Backups are scrubbed only once the store no longer holds the plan.  A
+    // backup the phone fails to rewrite stays listed as set aside, where the
+    // traveler can delete it.
+    try {
+      await _scrubBackups(id);
+    } catch (_) {}
   }
 
   /// Removes a deleted plan from every backup of unreadable data (PRV-02:
@@ -465,14 +500,30 @@ class MedicationBook extends ChangeNotifier {
   }
 
   Future<bool> record(DoseRecord r) async {
+    final before = _snapshot();
     final changed = _log.record(r);
-    if (changed) await _save();
+    if (changed) await _save(before);
     return changed;
   }
 
   Future<void> setShowNames(bool value) async {
+    final before = _snapshot();
     _showNames = value;
-    await _save();
+    await _save(before);
+  }
+
+  /// True when a snooze of [occurrenceId] would ring on the phone: its plan
+  /// is confirmed and its active schedule still produces this dose.  A draft
+  /// or a schedule switched away from reminds nothing (MED-01).
+  bool canRemindAgain(String occurrenceId) {
+    final p = plan(occurrenceId.split('@').first);
+    final occ = occurrenceFromId(occurrenceId);
+    if (p == null || occ == null) return false;
+    return occurrences(
+      p,
+      occ.instant.subtract(const Duration(minutes: 1)),
+      occ.instant.add(const Duration(minutes: 1)),
+    ).any((o) => o.id == occurrenceId);
   }
 
   /// Confirmed doses from the last 24 hours and the next [window], earliest

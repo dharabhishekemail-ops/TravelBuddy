@@ -26,8 +26,11 @@ class TripBook extends ChangeNotifier {
     _restore();
   }
 
-  static Future<TripBook> load() async =>
-      TripBook._(await SharedPreferences.getInstance());
+  static Future<TripBook> load() async {
+    final book = TripBook._(await SharedPreferences.getInstance());
+    await book._persistRecovery();
+    return book;
+  }
 
   static const storeKey = 'trips.v1';
   static const corruptKey = 'trips.v1.corrupt';
@@ -78,9 +81,9 @@ class TripBook extends ChangeNotifier {
       j = (jsonDecode(raw) as Map).cast<String, Object?>();
     } catch (_) {
       _recoveredFromCorruption = true;
-      _keepBackup(raw);
       // Emptied, so the same data is not backed up again on every start.
-      _prefs.remove(storeKey);
+      _pendingBackup = raw;
+      _pendingStore = null;
       return;
     }
     // Entries are read one by one: an unreadable trip or traveler is set
@@ -107,27 +110,65 @@ class TripBook extends ChangeNotifier {
         _recoveredFromCorruption = true;
       }
     }
+    // A trip keeps only travelers that could be read; otherwise it could
+    // never be saved again.
+    final known = {for (final t in _travelers) t.id};
+    for (var i = 0; i < _trips.length; i++) {
+      final ids = _trips[i].travelerIds;
+      final kept = [
+        for (final id in ids)
+          if (known.contains(id)) id,
+      ];
+      if (kept.length != ids.length) {
+        _recoveredFromCorruption = true;
+        _trips[i] = _trips[i].copyWith(travelerIds: kept);
+      }
+    }
     final active = j['active'];
     if (active != null && active is! String) _recoveredFromCorruption = true;
     _activeId = active is String && _trips.any((t) => t.id == active)
         ? active
         : null;
     if (_recoveredFromCorruption) {
-      _keepBackup(raw);
       // The readable part becomes the store, so the same backup is not
       // taken again on the next start.
-      _prefs.setString(storeKey, _encode());
+      _pendingBackup = raw;
+      _pendingStore = _encode();
+    }
+  }
+
+  /// Recovery writes found at start-up, done by [_persistRecovery].
+  String? _pendingBackup;
+  String? _pendingStore;
+
+  /// Writes the copy of unreadable data first, and changes the store only once
+  /// the copy exists.  If the phone refuses a write, the store is left as it
+  /// was and the next start tries again; nothing is lost.
+  Future<void> _persistRecovery() async {
+    final raw = _pendingBackup;
+    if (raw == null) return;
+    _pendingBackup = null;
+    try {
+      await _keepBackup(raw);
+      final store = _pendingStore;
+      if (store == null) {
+        await _prefs.remove(storeKey);
+      } else {
+        await _prefs.setString(storeKey, store);
+      }
+    } catch (_) {
+      // Start-up never fails on storage (ACC-04).
     }
   }
 
   /// Each backup has its own key and is taken once; an earlier one is never
   /// overwritten.
-  void _keepBackup(String raw) {
+  Future<void> _keepBackup(String raw) async {
     final exists = _prefs.getKeys().any(
       (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
     );
     if (!exists) {
-      _prefs.setString(
+      await _prefs.setString(
         '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
         raw,
       );

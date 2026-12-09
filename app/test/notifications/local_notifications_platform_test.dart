@@ -494,6 +494,25 @@ void main() {
   );
 
   test(
+    'Z5 a reminder that cannot be set again has its old alarm cancelled',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true
+        ..failing.add('90:*');
+      final r = at(90, const Duration(hours: 2));
+      phone.pending = [pendingOf(r)];
+      final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+        r,
+      ], channelName: 'Medicine reminders');
+      expect(done, isEmpty);
+      expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [
+        90,
+      ]);
+    },
+  );
+
+  test(
     'W8 delivered reminders of doses marked taken are cleared; others stay',
     () async {
       phone
