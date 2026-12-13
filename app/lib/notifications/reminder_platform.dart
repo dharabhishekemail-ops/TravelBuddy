@@ -199,7 +199,8 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         allowed == ReminderDelivery.onTime ||
         allowed == ReminderDelivery.mayBeLate;
     // The plugin refuses a time that is not in the future.  A due or nearly
-    // due reminder that is still pending stays as it is (counted as set);
+    // due reminder that is still pending stays as it is (counted as set, even
+    // with older wording: it cannot be set again, and a dose needs an alarm);
     // one that is not pending is not added (the app shows the dose as due).
     final earliest = DateTime.now().toUtc().add(const Duration(seconds: 5));
     final pending = [
@@ -207,15 +208,11 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         if ((p.payload ?? '').startsWith(medicinePayloadPrefix)) p,
     ];
     final pendingPayload = {for (final p in pending) p.id: p.payload};
-    final pendingText = {
-      for (final p in pending) p.id: '${p.title}\n${p.body}',
-    };
     final dueKept = on
         ? [
             for (final r in reminders)
               if (!r.atUtc.isAfter(earliest) &&
-                  pendingPayload[r.id] == payloadFor(r) &&
-                  pendingText[r.id] == '${r.title}\n${r.body}')
+                  pendingPayload[r.id] == payloadFor(r))
                 r,
           ]
         : <ScheduledReminder>[];
@@ -296,11 +293,11 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         }
       }
       if (set.contains(r)) continue;
-      if (pendingPayload[r.id] == payloadFor(r) &&
-          pendingText[r.id] == '${r.title}\n${r.body}') {
-        // The same reminder, same wording, is already pending (for example
-        // one that became due while this sync ran): it still rings as wanted,
-        // so it counts as set.
+      if (pendingPayload[r.id] == payloadFor(r)) {
+        // The same reminder is already pending (for example one that became
+        // due while this sync ran).  It is kept even if its wording is older
+        // (a language change): for a medicine dose an alarm with old wording
+        // is far better than none, and it counts as set.
         set.add(r);
       } else {
         // An older alarm under this id must not ring while the app reports

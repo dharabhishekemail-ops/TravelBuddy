@@ -569,41 +569,24 @@ void main() {
     },
   );
 
-  test('B9 an old alarm with other wording is not counted as set', () async {
+  test('D1 an alarm with older wording is kept rather than leave a dose without one', () async {
     phone
       ..enabled = true
       ..exact = true
       ..failing.add('93:*');
-    final r = at(93, const Duration(hours: 2));
+    final due = at(94, const Duration(seconds: 2));
+    final future = at(93, const Duration(hours: 2));
     phone.pending = [
-      {...pendingOf(r), 'title': 'Erinnerung'},
+      {...pendingOf(due), 'title': 'Erinnerung'},
+      {...pendingOf(future), 'title': 'Erinnerung'},
     ];
     final done = await LocalNotificationsPlatform().replaceMedicineReminders([
-      r,
+      due,
+      future,
     ], channelName: 'Medicine reminders');
-    expect(done, isEmpty);
-    expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [93]);
+    expect(done.map((r) => r.id), [94, 93]);
+    expect(phone.named('cancel'), isEmpty);
   });
-
-  test(
-    'C6 a due reminder pending with other wording is not counted as set',
-    () async {
-      phone
-        ..enabled = true
-        ..exact = true;
-      final r = at(94, const Duration(seconds: 2));
-      phone.pending = [
-        {...pendingOf(r), 'title': 'Erinnerung'},
-      ];
-      final done = await LocalNotificationsPlatform().replaceMedicineReminders([
-        r,
-      ], channelName: 'Medicine reminders');
-      expect(done, isEmpty);
-      expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [
-        94,
-      ]);
-    },
-  );
 
   test(
     'W8 delivered reminders of doses marked taken are cleared; others stay',
