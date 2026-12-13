@@ -635,4 +635,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get saveFailed => 'Could not save. Please try again.';
+
+  @override
+  String get childCardLost => 'I am lost. Please help me.';
+
+  @override
+  String childCardName(String name) {
+    return 'My name is $name.';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'Age: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'Allergies and medical notes: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'Please call my parent: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'We are staying at: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'Child cards';
+
+  @override
+  String get childCardsSubtitle =>
+      'A card in the local language for a lost child. Works offline.';
+
+  @override
+  String get childCardAdd => 'Add a child';
+
+  @override
+  String get childCardEditTitle => 'Child card';
+
+  @override
+  String get childCardFieldName => 'Child\'s name';
+
+  @override
+  String get childCardFieldAge => 'Age (optional)';
+
+  @override
+  String get childCardFieldNotes => 'Allergies and medical notes (optional)';
+
+  @override
+  String get childCardFieldPhone => 'Parent\'s phone number';
+
+  @override
+  String get childCardFieldStay => 'Where you are staying (optional)';
+
+  @override
+  String get childCardPhotoTake => 'Take a photo';
+
+  @override
+  String get childCardPhotoChoose => 'Choose a photo';
+
+  @override
+  String get childCardPhotoRemove => 'Remove photo';
+
+  @override
+  String get childCardShare => 'Share or print';
+
+  @override
+  String get childCardNoTrip =>
+      'Choose an active trip to show this card in the local language too.';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'The card is not available in $language yet, so it is shown in English.';
+  }
+
+  @override
+  String get childCardNeedName => 'Enter the child\'s name.';
+
+  @override
+  String get childCardNeedPhone => 'Enter a phone number to call.';
+
+  @override
+  String get childCardAgeInvalid => 'Enter an age from 0 to 17.';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return 'Delete the card for $name? Its photo is deleted too.';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'Kept only on this phone. It is sent nowhere unless you share it.';
+
+  @override
+  String get childCardEmpty => 'No child cards yet.';
+
+  @override
+  String get childCardEdit => 'Edit card';
+
+  @override
+  String get childCardRecovered =>
+      'Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.';
 }

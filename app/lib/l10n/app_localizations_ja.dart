@@ -616,4 +616,106 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get saveFailed => '保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get childCardLost => '迷子になりました。助けてください。';
+
+  @override
+  String childCardName(String name) {
+    return 'わたしの名前は$nameです。';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return '年齢：$age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'アレルギー・医療メモ：$notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return '親に電話してください：$phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return '滞在先：$stay';
+  }
+
+  @override
+  String get childCardsTitle => '子ども用カード';
+
+  @override
+  String get childCardsSubtitle => '迷子になった子どものための現地語のカード。オフラインで使えます。';
+
+  @override
+  String get childCardAdd => '子どもを追加';
+
+  @override
+  String get childCardEditTitle => '子ども用カード';
+
+  @override
+  String get childCardFieldName => '子どもの名前';
+
+  @override
+  String get childCardFieldAge => '年齢（任意）';
+
+  @override
+  String get childCardFieldNotes => 'アレルギー・医療メモ（任意）';
+
+  @override
+  String get childCardFieldPhone => '保護者の電話番号';
+
+  @override
+  String get childCardFieldStay => '滞在先（任意）';
+
+  @override
+  String get childCardPhotoTake => '写真を撮る';
+
+  @override
+  String get childCardPhotoChoose => '写真を選ぶ';
+
+  @override
+  String get childCardPhotoRemove => '写真を削除';
+
+  @override
+  String get childCardShare => '共有または印刷';
+
+  @override
+  String get childCardNoTrip => '現地語でも表示するには、旅行を選んでアクティブにしてください。';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'このカードはまだ$languageに対応していないため、英語で表示しています。';
+  }
+
+  @override
+  String get childCardNeedName => '子どもの名前を入力してください。';
+
+  @override
+  String get childCardNeedPhone => '連絡先の電話番号を入力してください。';
+
+  @override
+  String get childCardAgeInvalid => '0〜17の年齢を入力してください。';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return '$nameのカードを削除しますか？写真も削除されます。';
+  }
+
+  @override
+  String get childCardPrivacy => 'この端末にのみ保存されます。共有しない限り、どこにも送信されません。';
+
+  @override
+  String get childCardEmpty => '子ども用カードはまだありません。';
+
+  @override
+  String get childCardEdit => 'カードを編集';
+
+  @override
+  String get childCardRecovered =>
+      '保存された子ども用カードの一部を読み込めなかったため、この端末に別途保管しました。一覧を確認し、足りないものを追加してください。';
 }

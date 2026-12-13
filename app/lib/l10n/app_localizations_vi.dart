@@ -639,4 +639,109 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get saveFailed => 'Không thể lưu. Vui lòng thử lại.';
+
+  @override
+  String get childCardLost => 'Cháu bị lạc. Xin hãy giúp cháu.';
+
+  @override
+  String childCardName(String name) {
+    return 'Cháu tên là $name.';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'Tuổi: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'Dị ứng và ghi chú y tế: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'Xin hãy gọi cho bố mẹ cháu: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'Chúng cháu đang ở: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'Thẻ trẻ em';
+
+  @override
+  String get childCardsSubtitle =>
+      'Thẻ bằng ngôn ngữ địa phương cho trẻ bị lạc. Dùng được khi không có mạng.';
+
+  @override
+  String get childCardAdd => 'Thêm trẻ';
+
+  @override
+  String get childCardEditTitle => 'Thẻ trẻ em';
+
+  @override
+  String get childCardFieldName => 'Tên của trẻ';
+
+  @override
+  String get childCardFieldAge => 'Tuổi (không bắt buộc)';
+
+  @override
+  String get childCardFieldNotes => 'Dị ứng và ghi chú y tế (không bắt buộc)';
+
+  @override
+  String get childCardFieldPhone => 'Số điện thoại của bố mẹ';
+
+  @override
+  String get childCardFieldStay => 'Nơi bạn đang ở (không bắt buộc)';
+
+  @override
+  String get childCardPhotoTake => 'Chụp ảnh';
+
+  @override
+  String get childCardPhotoChoose => 'Chọn ảnh';
+
+  @override
+  String get childCardPhotoRemove => 'Xóa ảnh';
+
+  @override
+  String get childCardShare => 'Chia sẻ hoặc in';
+
+  @override
+  String get childCardNoTrip =>
+      'Hãy chọn một chuyến đi đang dùng để hiện thẻ này cả bằng ngôn ngữ địa phương.';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'Thẻ chưa có bằng tiếng $language, nên được hiện bằng tiếng Anh.';
+  }
+
+  @override
+  String get childCardNeedName => 'Nhập tên của trẻ.';
+
+  @override
+  String get childCardNeedPhone => 'Nhập số điện thoại để gọi.';
+
+  @override
+  String get childCardAgeInvalid => 'Nhập tuổi từ 0 đến 17.';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return 'Xóa thẻ của $name? Ảnh cũng sẽ bị xóa.';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'Chỉ lưu trên điện thoại này. Không gửi đi đâu trừ khi bạn chia sẻ.';
+
+  @override
+  String get childCardEmpty => 'Chưa có thẻ trẻ em nào.';
+
+  @override
+  String get childCardEdit => 'Sửa thẻ';
+
+  @override
+  String get childCardRecovered =>
+      'Không thể đọc một số thẻ trẻ em đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những thẻ còn thiếu.';
 }

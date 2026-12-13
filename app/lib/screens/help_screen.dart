@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../kids/child_card_book.dart';
+import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
@@ -17,7 +19,7 @@ class HelpScreen extends StatelessWidget {
     return PurposePage(
       icon: Icons.health_and_safety,
       purpose: l.purposeHelp,
-      requirements: 'SAF-01..05, MED-01..05, UX-03',
+      requirements: 'SAF-01..05, MED-01..05, KID-01, UX-03',
       children: [
         FilledButton.tonalIcon(
           key: const Key('help-emergency-numbers'),
@@ -41,6 +43,20 @@ class HelpScreen extends StatelessWidget {
             ),
           ),
         ),
+        if (ChildCardScope.maybeOf(context) != null)
+          Card(
+            child: ListTile(
+              key: const Key('help-child-cards'),
+              leading: const Icon(Icons.child_care),
+              title: Text(l.childCardsTitle),
+              subtitle: Text(l.childCardsSubtitle),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ChildCardListScreen(),
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

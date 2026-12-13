@@ -634,4 +634,109 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get saveFailed => 'تعذّر الحفظ. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get childCardLost => 'أنا تائه. من فضلك ساعدني.';
+
+  @override
+  String childCardName(String name) {
+    return 'اسمي $name.';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'العمر: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'الحساسية والملاحظات الطبية: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'من فضلك اتصل بوالديّ: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'نحن نقيم في: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'بطاقات الأطفال';
+
+  @override
+  String get childCardsSubtitle =>
+      'بطاقة باللغة المحلية لطفل تائه. تعمل دون اتصال.';
+
+  @override
+  String get childCardAdd => 'إضافة طفل';
+
+  @override
+  String get childCardEditTitle => 'بطاقة الطفل';
+
+  @override
+  String get childCardFieldName => 'اسم الطفل';
+
+  @override
+  String get childCardFieldAge => 'العمر (اختياري)';
+
+  @override
+  String get childCardFieldNotes => 'الحساسية والملاحظات الطبية (اختياري)';
+
+  @override
+  String get childCardFieldPhone => 'رقم هاتف الوالد';
+
+  @override
+  String get childCardFieldStay => 'مكان إقامتكم (اختياري)';
+
+  @override
+  String get childCardPhotoTake => 'التقاط صورة';
+
+  @override
+  String get childCardPhotoChoose => 'اختيار صورة';
+
+  @override
+  String get childCardPhotoRemove => 'إزالة الصورة';
+
+  @override
+  String get childCardShare => 'مشاركة أو طباعة';
+
+  @override
+  String get childCardNoTrip =>
+      'اختر رحلة نشطة لعرض هذه البطاقة باللغة المحلية أيضًا.';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'البطاقة غير متاحة بلغة $language بعد، لذا تُعرض بالإنجليزية.';
+  }
+
+  @override
+  String get childCardNeedName => 'أدخل اسم الطفل.';
+
+  @override
+  String get childCardNeedPhone => 'أدخل رقم هاتف للاتصال.';
+
+  @override
+  String get childCardAgeInvalid => 'أدخل عمرًا من 0 إلى 17.';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return 'حذف بطاقة $name؟ ستُحذف صورتها أيضًا.';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'محفوظة على هذا الهاتف فقط. لا تُرسل إلى أي مكان إلا إذا شاركتها.';
+
+  @override
+  String get childCardEmpty => 'لا توجد بطاقات أطفال بعد.';
+
+  @override
+  String get childCardEdit => 'تعديل البطاقة';
+
+  @override
+  String get childCardRecovered =>
+      'تعذّرت قراءة بعض بطاقات الأطفال المحفوظة وتم الاحتفاظ بها جانبًا على هذا الهاتف. راجع القائمة وأضف أي بطاقة ناقصة.';
 }

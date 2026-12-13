@@ -1,0 +1,637 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart' show Bidi;
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../core/stored_changes.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/ui_locales.g.dart';
+import '../registry/registry.dart';
+import '../trips/trip_book.dart';
+import '../widgets/run_safely.dart';
+import 'child_card_book.dart';
+
+/// Picks a photo and returns its path, or null when the traveler cancels.
+typedef PhotoPicker = Future<String?> Function(ImageSource source);
+
+Future<String?> pickWithImagePicker(ImageSource source) async {
+  final file = await ImagePicker().pickImage(
+    source: source,
+    maxWidth: 1200,
+    imageQuality: 85,
+  );
+  return file?.path;
+}
+
+/// Shares a picture of the card; the share sheet also offers printing.
+typedef CardSharer = Future<void> Function(String imagePath);
+
+Future<void> shareWithSheet(String imagePath) async {
+  await SharePlus.instance.share(ShareParams(files: [XFile(imagePath)]));
+}
+
+/// The app language that matches a BCP 47 tag from the registry, if any.
+UiLocale? cardLocaleFor(String? tag) {
+  if (tag == null || tag.isEmpty) return null;
+  final norm = tag.replaceAll('_', '-');
+  for (final l in kUiLocales) {
+    if (l.locale.toLanguageTag() == norm) return l;
+  }
+  final language = norm.split('-').first;
+  final script = norm.contains('-Hant') ? 'Hant' : null;
+  for (final l in kUiLocales) {
+    if (l.locale.languageCode == language && l.locale.scriptCode == script) {
+      return l;
+    }
+  }
+  return null;
+}
+
+/// The child cards (KID-01), from the Help tab.
+class ChildCardListScreen extends StatelessWidget {
+  const ChildCardListScreen({
+    super.key,
+    this.picker = pickWithImagePicker,
+    this.sharer = shareWithSheet,
+    this.tempDir = getTemporaryDirectory,
+  });
+
+  final PhotoPicker picker;
+  final CardSharer sharer;
+  final Future<Directory> Function() tempDir;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final book = ChildCardScope.of(context);
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(l.childCardsTitle)),
+      floatingActionButton: FloatingActionButton.extended(
+        key: const Key('child-add'),
+        icon: const Icon(Icons.add),
+        label: Text(l.childCardAdd),
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ChildCardEditorScreen(picker: picker),
+          ),
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(l.childCardsSubtitle),
+            ),
+          ),
+          if (book.recoveredFromCorruption || book.hasSetAside)
+            Card(
+              color: theme.colorScheme.errorContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.childCardRecovered,
+                      key: const Key('child-recovered'),
+                    ),
+                    if (book.hasSetAside)
+                      TextButton(
+                        key: const Key('child-discard-set-aside'),
+                        onPressed: () =>
+                            runSafely(context, book.discardSetAside),
+                        child: Text(l.setAsideDelete),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          if (book.cards.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(l.childCardEmpty, key: const Key('child-empty')),
+            ),
+          for (final c in book.cards)
+            Card(
+              child: ListTile(
+                key: Key('child-${c.id}'),
+                leading: _Photo(path: c.photo, size: 48),
+                title: Text(c.name),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ChildCardView(
+                      cardId: c.id,
+                      picker: picker,
+                      sharer: sharer,
+                      tempDir: tempDir,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Photo extends StatelessWidget {
+  const _Photo({required this.path, required this.size});
+  final String? path;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = path;
+    final placeholder = SizedBox.square(
+      dimension: size,
+      child: Icon(Icons.child_care, size: size * 0.6),
+    );
+    if (p == null) return placeholder;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: Image.file(
+        File(p),
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        // A photo removed outside the app shows the placeholder.
+        errorBuilder: (_, _, _) => placeholder,
+      ),
+    );
+  }
+}
+
+/// The card as it is shown to a stranger: the local language first, then
+/// English.
+class ChildCardView extends StatefulWidget {
+  const ChildCardView({
+    super.key,
+    required this.cardId,
+    this.picker = pickWithImagePicker,
+    this.sharer = shareWithSheet,
+    this.tempDir = getTemporaryDirectory,
+  });
+
+  final String cardId;
+  final PhotoPicker picker;
+  final CardSharer sharer;
+
+  /// Where the shared picture is written for a moment.
+  final Future<Directory> Function() tempDir;
+
+  @override
+  State<ChildCardView> createState() => _ChildCardViewState();
+}
+
+class _ChildCardViewState extends State<ChildCardView> {
+  final _face = GlobalKey();
+  late final Future<Registry> _registry = Registry.load();
+  bool _sharing = false;
+
+  /// Renders the card to a picture in the app's temporary files, shares it,
+  /// then deletes the picture: no copy stays behind (PRV-02).
+  Future<void> _share() async {
+    if (_sharing) return;
+    setState(() => _sharing = true);
+    File? file;
+    try {
+      final boundary =
+          _face.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final image = await boundary.toImage(pixelRatio: 3);
+      final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+      final dir = await widget.tempDir();
+      file = File('${dir.path}/child-card-${widget.cardId}.png');
+      await file.writeAsBytes(bytes!.buffer.asUint8List());
+      await widget.sharer(file.path);
+    } finally {
+      try {
+        if (file != null && await file.exists()) await file.delete();
+      } catch (_) {}
+      if (mounted) setState(() => _sharing = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final card = ChildCardScope.of(context).card(widget.cardId);
+    if (card == null) return const SizedBox.shrink();
+    final trip = TripScope.of(context).active;
+    final localTag = trip?.localLanguage;
+    final local = cardLocaleFor(localTag);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(card.name),
+        actions: [
+          IconButton(
+            key: const Key('child-edit'),
+            tooltip: l.childCardEdit,
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => ChildCardEditorScreen(
+                  cardId: card.id,
+                  picker: widget.picker,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          if (trip == null)
+            Text(l.childCardNoTrip, key: const Key('child-no-trip'))
+          else if (local == null && localTag != null)
+            FutureBuilder<Registry>(
+              future: _registry,
+              builder: (context, snap) => Text(
+                l.childCardNoLocal(
+                  snap.data?.language(localTag)?.name ?? localTag,
+                ),
+                key: const Key('child-no-local'),
+              ),
+            ),
+          const SizedBox(height: 8),
+          RepaintBoundary(
+            key: _face,
+            child: ChildCardFace(card: card, local: local),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            key: const Key('child-share'),
+            icon: const Icon(Icons.ios_share),
+            label: Text(l.childCardShare),
+            onPressed: _sharing ? null : _share,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The printable face of the card.  The local block uses the local
+/// language's own wording and direction; English always follows.
+class ChildCardFace extends StatelessWidget {
+  const ChildCardFace({super.key, required this.card, required this.local});
+
+  final ChildCard card;
+  final UiLocale? local;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final english = lookupAppLocalizations(const Locale('en'));
+    final loc = local;
+    return Material(
+      color: theme.colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: theme.colorScheme.error, width: 3),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (card.photo != null)
+              Center(child: _Photo(path: card.photo, size: 160)),
+            if (loc != null && loc.locale.languageCode != 'en') ...[
+              _Block(
+                key: const Key('child-face-local'),
+                card: card,
+                l: lookupAppLocalizations(loc.locale),
+                rtl: Bidi.isRtlLanguage(loc.locale.languageCode),
+              ),
+              const Divider(height: 24),
+            ],
+            _Block(
+              key: const Key('child-face-en'),
+              card: card,
+              l: english,
+              rtl: false,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Block extends StatelessWidget {
+  const _Block({
+    super.key,
+    required this.card,
+    required this.l,
+    required this.rtl,
+  });
+
+  final ChildCard card;
+  final AppLocalizations l;
+  final bool rtl;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Directionality(
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 8),
+          Text(l.childCardLost, style: t.headlineSmall),
+          const SizedBox(height: 8),
+          Text(l.childCardName(card.name), style: t.titleLarge),
+          if (card.age != null) Text(l.childCardAge('${card.age}')),
+          if (card.notes.trim().isNotEmpty)
+            Text(l.childCardNotes(card.notes.trim())),
+          Text(
+            l.childCardCall(card.parentPhone),
+            style: t.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          if (card.stay.trim().isNotEmpty)
+            Text(l.childCardStay(card.stay.trim())),
+        ],
+      ),
+    );
+  }
+}
+
+/// Creates or edits a child card.
+class ChildCardEditorScreen extends StatefulWidget {
+  const ChildCardEditorScreen({
+    super.key,
+    this.cardId,
+    this.picker = pickWithImagePicker,
+  });
+
+  final String? cardId;
+  final PhotoPicker picker;
+
+  @override
+  State<ChildCardEditorScreen> createState() => _ChildCardEditorScreenState();
+}
+
+class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
+  final _name = TextEditingController();
+  final _age = TextEditingController();
+  final _notes = TextEditingController();
+  final _phone = TextEditingController();
+  final _stay = TextEditingController();
+  late String _id;
+  String? _photo;
+
+  /// Photos picked in this editor that no saved card may use yet.
+  final Set<String> _picked = {};
+  String? _error;
+  bool _busy = false;
+  bool _saved = false;
+  bool _loaded = false;
+
+  /// Kept from set-up: dispose may not look up the widget tree.
+  ChildCardBook? _book;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loaded) return;
+    _loaded = true;
+    final book = _book = ChildCardScope.of(context);
+    final existing = widget.cardId == null ? null : book.card(widget.cardId!);
+    _id = existing?.id ?? book.newId();
+    if (existing != null) {
+      _name.text = existing.name;
+      _age.text = existing.age?.toString() ?? '';
+      _notes.text = existing.notes;
+      _phone.text = existing.parentPhone;
+      _stay.text = existing.stay;
+      _photo = existing.photo;
+    }
+  }
+
+  @override
+  void dispose() {
+    // Photos picked but not saved are deleted, so nothing is left behind.
+    if (!_saved) {
+      for (final p in _picked) {
+        _book?.discardPhoto(p);
+      }
+    }
+    for (final c in [_name, _age, _notes, _phone, _stay]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _pick(ImageSource source) async {
+    final book = ChildCardScope.of(context);
+    final path = await widget.picker(source);
+    if (path == null || !mounted) return;
+    final kept = await book.keepPhoto(path, _id);
+    _picked.add(kept);
+    if (mounted) setState(() => _photo = kept);
+  }
+
+  Future<void> _save() async {
+    if (_busy) return;
+    final l = AppLocalizations.of(context);
+    final book = ChildCardScope.of(context);
+    final navigator = Navigator.of(context);
+    final ageText = _age.text.trim();
+    final age = ageText.isEmpty ? null : int.tryParse(ageText);
+    String? error;
+    if (_name.text.trim().isEmpty) {
+      error = l.childCardNeedName;
+    } else if (_phone.text.trim().isEmpty) {
+      error = l.childCardNeedPhone;
+    } else if (ageText.isNotEmpty && (age == null || age < 0 || age > 17)) {
+      error = l.childCardAgeInvalid;
+    }
+    if (error != null) {
+      setState(() => _error = error);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await book.save(
+        ChildCard(
+          id: _id,
+          name: _name.text.trim(),
+          age: age,
+          notes: _notes.text.trim(),
+          parentPhone: _phone.text.trim(),
+          stay: _stay.text.trim(),
+          photo: _photo,
+        ),
+      );
+    } on StorageRefused {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = l.saveFailed;
+        });
+      }
+      return;
+    }
+    _saved = true;
+    // Photos picked here but replaced before saving are not needed.
+    for (final p in _picked) {
+      if (p != _photo) await book.discardPhoto(p);
+    }
+    navigator.pop();
+  }
+
+  Future<void> _delete() async {
+    final l = AppLocalizations.of(context);
+    final book = ChildCardScope.of(context);
+    final navigator = Navigator.of(context);
+    final card = book.card(_id);
+    if (card == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l.childCardDeleteConfirm(card.name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l.actionCancel),
+          ),
+          FilledButton(
+            key: const Key('child-confirm-delete'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l.actionDelete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    try {
+      await book.delete(_id);
+    } on StorageRefused {
+      if (mounted) setState(() => _error = l.saveFailed);
+      return;
+    }
+    // The card view below shows nothing for a deleted card; close both.
+    navigator
+      ..pop()
+      ..pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final book = ChildCardScope.of(context);
+    final exists = book.card(_id) != null;
+    InputDecoration field(String label) =>
+        InputDecoration(labelText: label, border: const OutlineInputBorder());
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l.childCardEditTitle),
+        actions: [
+          if (exists)
+            IconButton(
+              key: const Key('child-delete'),
+              tooltip: l.actionDelete,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: _delete,
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(l.childCardPrivacy, key: const Key('child-privacy')),
+          const SizedBox(height: 12),
+          Center(child: _Photo(path: _photo, size: 120)),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                key: const Key('child-photo-take'),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: Text(l.childCardPhotoTake),
+                onPressed: () => _pick(ImageSource.camera),
+              ),
+              TextButton.icon(
+                key: const Key('child-photo-choose'),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: Text(l.childCardPhotoChoose),
+                onPressed: () => _pick(ImageSource.gallery),
+              ),
+              if (_photo != null)
+                TextButton.icon(
+                  key: const Key('child-photo-remove'),
+                  icon: const Icon(Icons.hide_image_outlined),
+                  label: Text(l.childCardPhotoRemove),
+                  onPressed: () => setState(() => _photo = null),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-name'),
+            controller: _name,
+            decoration: field(l.childCardFieldName),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-age'),
+            controller: _age,
+            keyboardType: TextInputType.number,
+            decoration: field(l.childCardFieldAge),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-notes'),
+            controller: _notes,
+            maxLines: 3,
+            decoration: field(l.childCardFieldNotes),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-phone'),
+            controller: _phone,
+            keyboardType: TextInputType.phone,
+            decoration: field(l.childCardFieldPhone),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-stay'),
+            controller: _stay,
+            decoration: field(l.childCardFieldStay),
+          ),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                _error!,
+                key: const Key('child-error'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          const SizedBox(height: 24),
+          FilledButton(
+            key: const Key('child-save'),
+            onPressed: _busy ? null : _save,
+            child: Text(l.actionSave),
+          ),
+        ],
+      ),
+    );
+  }
+}

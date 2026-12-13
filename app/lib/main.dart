@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'kids/child_card_book.dart';
 import 'medication/medication_book.dart';
 import 'settings/app_settings.dart';
 import 'trips/trip_book.dart';
@@ -10,7 +11,13 @@ Future<void> main() async {
   final settings = await AppSettings.load();
   final book = await TripBook.load();
   final medication = await MedicationBook.load();
+  final childCards = await ChildCardBook.load();
   runApp(
-    TravelBuddyApp(settings: settings, book: book, medication: medication),
+    TravelBuddyApp(
+      settings: settings,
+      book: book,
+      medication: medication,
+      childCards: childCards,
+    ),
   );
 }

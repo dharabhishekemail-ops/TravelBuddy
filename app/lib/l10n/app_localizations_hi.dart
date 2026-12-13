@@ -636,4 +636,110 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get saveFailed => 'सहेजा नहीं जा सका। कृपया फिर से कोशिश करें।';
+
+  @override
+  String get childCardLost => 'मैं खो गया हूँ। कृपया मेरी मदद करें।';
+
+  @override
+  String childCardName(String name) {
+    return 'मेरा नाम $name है।';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'उम्र: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'एलर्जी और चिकित्सा संबंधी जानकारी: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'कृपया मेरे माता-पिता को फ़ोन करें: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'हम यहाँ ठहरे हैं: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'बच्चों के कार्ड';
+
+  @override
+  String get childCardsSubtitle =>
+      'खोए हुए बच्चे के लिए स्थानीय भाषा में एक कार्ड। ऑफ़लाइन काम करता है।';
+
+  @override
+  String get childCardAdd => 'बच्चा जोड़ें';
+
+  @override
+  String get childCardEditTitle => 'बच्चे का कार्ड';
+
+  @override
+  String get childCardFieldName => 'बच्चे का नाम';
+
+  @override
+  String get childCardFieldAge => 'उम्र (वैकल्पिक)';
+
+  @override
+  String get childCardFieldNotes =>
+      'एलर्जी और चिकित्सा संबंधी जानकारी (वैकल्पिक)';
+
+  @override
+  String get childCardFieldPhone => 'माता-पिता का फ़ोन नंबर';
+
+  @override
+  String get childCardFieldStay => 'आप कहाँ ठहरे हैं (वैकल्पिक)';
+
+  @override
+  String get childCardPhotoTake => 'फ़ोटो लें';
+
+  @override
+  String get childCardPhotoChoose => 'फ़ोटो चुनें';
+
+  @override
+  String get childCardPhotoRemove => 'फ़ोटो हटाएँ';
+
+  @override
+  String get childCardShare => 'शेयर या प्रिंट करें';
+
+  @override
+  String get childCardNoTrip =>
+      'यह कार्ड स्थानीय भाषा में भी दिखाने के लिए एक सक्रिय यात्रा चुनें।';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'यह कार्ड अभी $language में उपलब्ध नहीं है, इसलिए अंग्रेज़ी में दिखाया जा रहा है।';
+  }
+
+  @override
+  String get childCardNeedName => 'बच्चे का नाम लिखें।';
+
+  @override
+  String get childCardNeedPhone => 'कॉल करने के लिए फ़ोन नंबर लिखें।';
+
+  @override
+  String get childCardAgeInvalid => '0 से 17 के बीच उम्र लिखें।';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return '$name का कार्ड हटाएँ? उसकी फ़ोटो भी हट जाएगी।';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'सिर्फ़ इसी फ़ोन पर रखा जाता है। जब तक आप शेयर न करें, कहीं नहीं भेजा जाता।';
+
+  @override
+  String get childCardEmpty => 'अभी कोई बच्चों का कार्ड नहीं है।';
+
+  @override
+  String get childCardEdit => 'कार्ड बदलें';
+
+  @override
+  String get childCardRecovered =>
+      'कुछ सहेजे गए बच्चों के कार्ड पढ़े नहीं जा सके और इस फ़ोन पर अलग रख दिए गए हैं। सूची देखें और जो छूट गए हों उन्हें जोड़ें।';
 }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'kids/child_card_book.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/ui_locales.g.dart';
 import 'medication/medication_book.dart';
@@ -15,6 +16,7 @@ class TravelBuddyApp extends StatelessWidget {
     required this.settings,
     required this.book,
     required this.medication,
+    this.childCards,
     this.home,
   });
 
@@ -22,10 +24,19 @@ class TravelBuddyApp extends StatelessWidget {
   final TripBook book;
   final MedicationBook medication;
 
+  /// The child cards (KID-01).  Always given by the app; tests that do not
+  /// open the cards may leave it out.
+  final ChildCardBook? childCards;
+
   /// Overridable for tests; defaults to the tabbed shell.
   final Widget? home;
 
   static const Color seed = Color(0xFF1E5AA8);
+
+  Widget _withChildCards(Widget child) {
+    final cards = childCards;
+    return cards == null ? child : ChildCardScope(book: cards, child: child);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,43 +46,45 @@ class TravelBuddyApp extends StatelessWidget {
         book: book,
         child: MedicationScope(
           book: medication,
-          child: ListenableBuilder(
-            listenable: settings,
-            builder: (context, _) => MaterialApp(
-              onGenerateTitle: (context) =>
-                  AppLocalizations.of(context).appTitle,
-              debugShowCheckedModeBanner: false,
-              locale: settings.locale,
-              supportedLocales: [for (final l in kUiLocales) l.locale],
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              localeResolutionCallback: (device, supported) =>
-                  resolveUiLocale(device, supported),
-              themeMode: settings.themeMode,
-              theme: ThemeData(colorSchemeSeed: seed, useMaterial3: true),
-              darkTheme: ThemeData(
-                colorSchemeSeed: seed,
-                brightness: Brightness.dark,
-                useMaterial3: true,
-              ),
-              builder: (context, child) {
-                // PRV-04: the app's text size multiplies the phone's; reduce motion
-                // is added to the phone's setting, never removed.
-                final mq = MediaQuery.of(context);
-                final scale = (mq.textScaler.scale(1.0) * settings.textScale)
-                    .clamp(1.0, 3.0);
-                return _ReminderTextsSync(
-                  medication: medication,
-                  child: MediaQuery(
-                    data: mq.copyWith(
-                      textScaler: TextScaler.linear(scale),
-                      disableAnimations:
-                          mq.disableAnimations || settings.reduceMotion,
+          child: _withChildCards(
+            ListenableBuilder(
+              listenable: settings,
+              builder: (context, _) => MaterialApp(
+                onGenerateTitle: (context) =>
+                    AppLocalizations.of(context).appTitle,
+                debugShowCheckedModeBanner: false,
+                locale: settings.locale,
+                supportedLocales: [for (final l in kUiLocales) l.locale],
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                localeResolutionCallback: (device, supported) =>
+                    resolveUiLocale(device, supported),
+                themeMode: settings.themeMode,
+                theme: ThemeData(colorSchemeSeed: seed, useMaterial3: true),
+                darkTheme: ThemeData(
+                  colorSchemeSeed: seed,
+                  brightness: Brightness.dark,
+                  useMaterial3: true,
+                ),
+                builder: (context, child) {
+                  // PRV-04: the app's text size multiplies the phone's; reduce motion
+                  // is added to the phone's setting, never removed.
+                  final mq = MediaQuery.of(context);
+                  final scale = (mq.textScaler.scale(1.0) * settings.textScale)
+                      .clamp(1.0, 3.0);
+                  return _ReminderTextsSync(
+                    medication: medication,
+                    child: MediaQuery(
+                      data: mq.copyWith(
+                        textScaler: TextScaler.linear(scale),
+                        disableAnimations:
+                            mq.disableAnimations || settings.reduceMotion,
+                      ),
+                      child: child!,
                     ),
-                    child: child!,
-                  ),
-                );
-              },
-              home: home ?? const StartGate(),
+                  );
+                },
+                home: home ?? const StartGate(),
+              ),
             ),
           ),
         ),

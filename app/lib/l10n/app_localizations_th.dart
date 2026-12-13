@@ -635,4 +635,109 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get saveFailed => 'บันทึกไม่ได้ โปรดลองอีกครั้ง';
+
+  @override
+  String get childCardLost => 'หนูหลงทาง ช่วยหนูด้วย';
+
+  @override
+  String childCardName(String name) {
+    return 'หนูชื่อ $name';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'อายุ: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'อาการแพ้และข้อมูลทางการแพทย์: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'กรุณาโทรหาพ่อแม่ของหนู: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'เราพักที่: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'บัตรเด็ก';
+
+  @override
+  String get childCardsSubtitle =>
+      'บัตรภาษาท้องถิ่นสำหรับเด็กหลงทาง ใช้ได้แบบออฟไลน์';
+
+  @override
+  String get childCardAdd => 'เพิ่มเด็ก';
+
+  @override
+  String get childCardEditTitle => 'บัตรเด็ก';
+
+  @override
+  String get childCardFieldName => 'ชื่อเด็ก';
+
+  @override
+  String get childCardFieldAge => 'อายุ (ไม่บังคับ)';
+
+  @override
+  String get childCardFieldNotes => 'อาการแพ้และข้อมูลทางการแพทย์ (ไม่บังคับ)';
+
+  @override
+  String get childCardFieldPhone => 'เบอร์โทรศัพท์ผู้ปกครอง';
+
+  @override
+  String get childCardFieldStay => 'ที่พักของคุณ (ไม่บังคับ)';
+
+  @override
+  String get childCardPhotoTake => 'ถ่ายรูป';
+
+  @override
+  String get childCardPhotoChoose => 'เลือกรูป';
+
+  @override
+  String get childCardPhotoRemove => 'ลบรูป';
+
+  @override
+  String get childCardShare => 'แชร์หรือพิมพ์';
+
+  @override
+  String get childCardNoTrip =>
+      'เลือกทริปที่ใช้งานอยู่เพื่อแสดงบัตรนี้เป็นภาษาท้องถิ่นด้วย';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'บัตรนี้ยังไม่มีภาษา$language จึงแสดงเป็นภาษาอังกฤษ';
+  }
+
+  @override
+  String get childCardNeedName => 'ใส่ชื่อเด็ก';
+
+  @override
+  String get childCardNeedPhone => 'ใส่เบอร์โทรศัพท์ที่โทรหาได้';
+
+  @override
+  String get childCardAgeInvalid => 'ใส่อายุตั้งแต่ 0 ถึง 17 ปี';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return 'ลบบัตรของ $name ใช่ไหม รูปจะถูกลบด้วย';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น จะไม่ถูกส่งไปที่ใดเว้นแต่คุณจะแชร์';
+
+  @override
+  String get childCardEmpty => 'ยังไม่มีบัตรเด็ก';
+
+  @override
+  String get childCardEdit => 'แก้ไขบัตร';
+
+  @override
+  String get childCardRecovered =>
+      'ไม่สามารถอ่านบัตรเด็กที่บันทึกไว้บางใบได้ และได้แยกเก็บไว้ในโทรศัพท์เครื่องนี้ ตรวจสอบรายการและเพิ่มบัตรที่ขาดหายไป';
 }

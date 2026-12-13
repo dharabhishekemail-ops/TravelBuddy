@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>To take a photo for a child card, which stays on this phone.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>To choose a photo for a child card, which stays on this phone.</string>
 </dict>
 </plist>

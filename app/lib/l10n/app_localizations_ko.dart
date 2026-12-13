@@ -619,4 +619,106 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get saveFailed => '저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get childCardLost => '길을 잃었어요. 도와주세요.';
+
+  @override
+  String childCardName(String name) {
+    return '제 이름은 $name이에요.';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return '나이: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return '알레르기 및 의료 메모: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return '부모님께 전화해 주세요: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return '저희 숙소: $stay';
+  }
+
+  @override
+  String get childCardsTitle => '어린이 카드';
+
+  @override
+  String get childCardsSubtitle => '길 잃은 아이를 위한 현지 언어 카드입니다. 오프라인에서도 작동합니다.';
+
+  @override
+  String get childCardAdd => '아이 추가';
+
+  @override
+  String get childCardEditTitle => '어린이 카드';
+
+  @override
+  String get childCardFieldName => '아이 이름';
+
+  @override
+  String get childCardFieldAge => '나이(선택)';
+
+  @override
+  String get childCardFieldNotes => '알레르기 및 의료 메모(선택)';
+
+  @override
+  String get childCardFieldPhone => '보호자 전화번호';
+
+  @override
+  String get childCardFieldStay => '숙소(선택)';
+
+  @override
+  String get childCardPhotoTake => '사진 찍기';
+
+  @override
+  String get childCardPhotoChoose => '사진 선택';
+
+  @override
+  String get childCardPhotoRemove => '사진 삭제';
+
+  @override
+  String get childCardShare => '공유 또는 인쇄';
+
+  @override
+  String get childCardNoTrip => '이 카드를 현지 언어로도 보려면 활성 여행을 선택하세요.';
+
+  @override
+  String childCardNoLocal(String language) {
+    return '이 카드는 아직 $language로 제공되지 않아 영어로 표시됩니다.';
+  }
+
+  @override
+  String get childCardNeedName => '아이 이름을 입력하세요.';
+
+  @override
+  String get childCardNeedPhone => '연락할 전화번호를 입력하세요.';
+
+  @override
+  String get childCardAgeInvalid => '0~17 사이의 나이를 입력하세요.';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return '$name의 카드를 삭제할까요? 사진도 함께 삭제됩니다.';
+  }
+
+  @override
+  String get childCardPrivacy => '이 휴대폰에만 보관됩니다. 직접 공유하지 않는 한 어디에도 전송되지 않습니다.';
+
+  @override
+  String get childCardEmpty => '아직 어린이 카드가 없습니다.';
+
+  @override
+  String get childCardEdit => '카드 편집';
+
+  @override
+  String get childCardRecovered =>
+      '저장된 일부 어린이 카드를 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 목록을 확인하고 빠진 카드를 추가하세요.';
 }

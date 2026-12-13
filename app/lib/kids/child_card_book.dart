@@ -1,0 +1,368 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/stored_changes.dart';
+
+/// A card for a lost child (KID-01): shown on the phone, shared or printed,
+/// in the destination's language and in English.  Works offline and without
+/// a pass.  The child's details stay on this phone, apart from trips and
+/// anything a partner or analytics could see (PRV-02, SAF-05).
+class ChildCard {
+  const ChildCard({
+    required this.id,
+    required this.name,
+    this.age,
+    this.notes = '',
+    required this.parentPhone,
+    this.stay = '',
+    this.photo,
+  });
+
+  final String id;
+  final String name;
+  final int? age;
+
+  /// Allergies and medical notes.
+  final String notes;
+  final String parentPhone;
+
+  /// Where the family is staying.
+  final String stay;
+
+  /// Path of the photo kept in the app's own files, if any.
+  final String? photo;
+
+  ChildCard copyWith({
+    String? name,
+    int? Function()? age,
+    String? notes,
+    String? parentPhone,
+    String? stay,
+    String? Function()? photo,
+  }) => ChildCard(
+    id: id,
+    name: name ?? this.name,
+    age: age == null ? this.age : age(),
+    notes: notes ?? this.notes,
+    parentPhone: parentPhone ?? this.parentPhone,
+    stay: stay ?? this.stay,
+    photo: photo == null ? this.photo : photo(),
+  );
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'age': age,
+    'notes': notes,
+    'parentPhone': parentPhone,
+    'stay': stay,
+    'photo': photo,
+  };
+
+  /// Every field is checked here, so a bad entry is set aside at start.
+  factory ChildCard.fromJson(Map<String, Object?> j) {
+    final name = j['name']! as String;
+    final phone = j['parentPhone']! as String;
+    if (name.trim().isEmpty || phone.trim().isEmpty) {
+      throw const FormatException('name and phone are required');
+    }
+    final age = j['age'] as int?;
+    if (age != null && (age < 0 || age > 17)) {
+      throw const FormatException('age out of range');
+    }
+    return ChildCard(
+      id: j['id']! as String,
+      name: name,
+      age: age,
+      notes: (j['notes'] as String?) ?? '',
+      parentPhone: phone,
+      stay: (j['stay'] as String?) ?? '',
+      photo: j['photo'] as String?,
+    );
+  }
+}
+
+/// Where child photos are kept.  The app uses [FilePhotoStore]; tests use an
+/// in-memory stand-in.
+abstract class PhotoStore {
+  /// Copies the picked photo at [sourcePath] into the app's own files and
+  /// returns the kept copy's path.
+  Future<String> keep(String sourcePath, String cardId);
+
+  /// Deletes a kept photo; a missing file is not an error.
+  Future<void> remove(String path);
+}
+
+class FilePhotoStore implements PhotoStore {
+  @override
+  Future<String> keep(String sourcePath, String cardId) async {
+    final dir = Directory(
+      '${(await getApplicationSupportDirectory()).path}/child_cards',
+    );
+    await dir.create(recursive: true);
+    final stamp = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
+    final target = '${dir.path}/$cardId-$stamp.jpg';
+    await File(sourcePath).copy(target);
+    return target;
+  }
+
+  @override
+  Future<void> remove(String path) async {
+    final f = File(path);
+    if (await f.exists()) await f.delete();
+  }
+}
+
+/// The child cards on this phone.
+class ChildCardBook extends ChangeNotifier {
+  ChildCardBook._(this._prefs, this._photos) {
+    _restore();
+  }
+
+  static Future<ChildCardBook> load({PhotoStore? photos}) async {
+    final book = ChildCardBook._(
+      await SharedPreferences.getInstance(),
+      photos ?? FilePhotoStore(),
+    );
+    await book._persistRecovery();
+    return book;
+  }
+
+  static const storeKey = 'kids.v1';
+  static const corruptKey = 'kids.v1.corrupt';
+
+  final SharedPreferences _prefs;
+  final PhotoStore _photos;
+  final Random _random = Random.secure();
+  final List<ChildCard> _cards = [];
+  final ChangeQueue _changes = ChangeQueue();
+  bool _recovered = false;
+  String? _pendingBackup;
+  String? _pendingStore;
+
+  List<ChildCard> get cards => List.unmodifiable(_cards);
+  ChildCard? card(String id) => _cards.where((c) => c.id == id).firstOrNull;
+
+  /// True when stored cards, or part of them, could not be read.
+  bool get recoveredFromCorruption => _recovered;
+
+  /// True while a copy of unreadable data is kept on the phone.
+  bool get hasSetAside =>
+      _prefs.getKeys().any((k) => k.startsWith('$corruptKey.'));
+
+  String newId() =>
+      'child-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}'
+      '-${_random.nextInt(1 << 32).toRadixString(36)}';
+
+  void _restore() {
+    final raw = _prefs.getString(storeKey);
+    if (raw == null) return;
+    Map<String, Object?> j;
+    try {
+      j = (jsonDecode(raw) as Map).cast<String, Object?>();
+    } catch (_) {
+      _recovered = true;
+      _pendingBackup = raw;
+      _pendingStore = null;
+      return;
+    }
+    final list = j['cards'];
+    if (list != null && list is! List) _recovered = true;
+    for (final e in list is List ? list : const []) {
+      try {
+        _cards.add(ChildCard.fromJson((e as Map).cast<String, Object?>()));
+      } catch (_) {
+        _recovered = true;
+      }
+    }
+    if (_recovered) {
+      _pendingBackup = raw;
+      _pendingStore = _encode();
+    }
+  }
+
+  Future<void> _persistRecovery() async {
+    if (_pendingBackup == null) return;
+    try {
+      await _ensureBackup();
+      final store = _pendingStore;
+      if (store == null) {
+        await removeStored(_prefs, storeKey);
+      } else {
+        await storeString(_prefs, storeKey, store);
+      }
+    } catch (_) {
+      // Start-up never fails on storage.  Until the copy exists, every change
+      // first tries again to write it.
+    }
+  }
+
+  Future<void> _ensureBackup() async {
+    final raw = _pendingBackup;
+    if (raw == null) return;
+    final exists = _prefs.getKeys().any(
+      (k) => k.startsWith('$corruptKey.') && _prefs.getString(k) == raw,
+    );
+    if (!exists) {
+      await storeString(
+        _prefs,
+        '$corruptKey.${DateTime.now().toUtc().toIso8601String()}',
+        raw,
+      );
+    }
+    _pendingBackup = null;
+  }
+
+  String _encode() => jsonEncode({
+    'version': 1,
+    'cards': [for (final c in _cards) c.toJson()],
+  });
+
+  /// One change at a time; a refused write puts the cards back as they were
+  /// and passes the error on.  [stored] runs once the store holds the change.
+  Future<T> _change<T>(T Function() apply, {Future<void> Function()? stored}) =>
+      _changes.run(() async {
+        await _ensureBackup();
+        final before = List.of(_cards);
+        final T result;
+        try {
+          result = apply();
+          await storeString(_prefs, storeKey, _encode());
+        } catch (_) {
+          _cards
+            ..clear()
+            ..addAll(before);
+          notifyListeners();
+          rethrow;
+        }
+        notifyListeners();
+        if (stored != null) await stored();
+        return result;
+      });
+
+  /// Keeps a picked photo for [cardId]; the copy is only used once a card
+  /// that names it is saved.  Call [discardPhoto] for one that is not used.
+  Future<String> keepPhoto(String sourcePath, String cardId) =>
+      _photos.keep(sourcePath, cardId);
+
+  /// Deletes a kept photo that no saved card uses.
+  Future<void> discardPhoto(String path) async {
+    if (_cards.any((c) => c.photo == path)) return;
+    try {
+      await _photos.remove(path);
+    } catch (_) {}
+  }
+
+  /// Adds or replaces a card.  A photo the card no longer uses is deleted
+  /// once the change is stored.
+  Future<void> save(ChildCard card) {
+    if (card.name.trim().isEmpty || card.parentPhone.trim().isEmpty) {
+      throw ArgumentError('name and phone are required');
+    }
+    final old = this.card(card.id)?.photo;
+    return _change(
+      () {
+        final i = _cards.indexWhere((c) => c.id == card.id);
+        if (i < 0) {
+          _cards.add(card);
+        } else {
+          _cards[i] = card;
+        }
+      },
+      stored: () async {
+        if (old != null && old != card.photo) await discardPhoto(old);
+      },
+    );
+  }
+
+  /// Deletes a card, its photo and its copies in backups (PRV-02).
+  Future<void> delete(String id) {
+    final photo = card(id)?.photo;
+    return _change(
+      () => _cards.removeWhere((c) => c.id == id),
+      stored: () async {
+        if (photo != null) await discardPhoto(photo);
+        try {
+          await _scrubBackups(id);
+        } catch (_) {}
+      },
+    );
+  }
+
+  Future<void> _scrubBackups(String id) async {
+    for (final k in _prefs.getKeys().toList()) {
+      if (!k.startsWith('$corruptKey.')) continue;
+      final raw = _prefs.getString(k) ?? '';
+      Map<String, Object?>? j;
+      try {
+        j = (jsonDecode(raw) as Map).cast<String, Object?>();
+      } catch (_) {
+        j = null;
+      }
+      if (j == null) {
+        if (raw.contains('"id":"$id"')) await removeStored(_prefs, k);
+        continue;
+      }
+      final list = j['cards'];
+      if (list is List) {
+        j['cards'] = [
+          for (final c in list)
+            if (!(c is Map && c['id'] == id)) c,
+        ];
+      }
+      final kept = jsonEncode(j);
+      if (kept.contains('"id":"$id"')) {
+        await removeStored(_prefs, k);
+      } else {
+        await storeString(_prefs, k, kept);
+      }
+    }
+  }
+
+  /// Erases every copy of unreadable data (PRV-02).
+  Future<void> discardSetAside() => _changes.run(() async {
+    if (_pendingBackup != null) {
+      await storeString(_prefs, storeKey, _encode());
+      _pendingBackup = null;
+    }
+    Object? failure;
+    for (final k in _prefs.getKeys().toList()) {
+      if (!k.startsWith('$corruptKey.')) continue;
+      try {
+        await removeStored(_prefs, k);
+      } catch (e) {
+        failure = e;
+      }
+    }
+    if (failure != null) {
+      notifyListeners();
+      throw failure;
+    }
+    _recovered = false;
+    notifyListeners();
+  });
+}
+
+/// Makes the [ChildCardBook] available below the app root.
+class ChildCardScope extends InheritedNotifier<ChildCardBook> {
+  const ChildCardScope({
+    super.key,
+    required ChildCardBook book,
+    required super.child,
+  }) : super(notifier: book);
+
+  /// Null when the app was built without child cards (some tests).
+  static ChildCardBook? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ChildCardScope>()?.notifier;
+
+  static ChildCardBook of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<ChildCardScope>();
+    assert(scope != null, 'ChildCardScope not found above this widget');
+    return scope!.notifier!;
+  }
+}

@@ -641,4 +641,111 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get saveFailed =>
       'Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get childCardLost => 'Ich habe mich verlaufen. Bitte hilf mir.';
+
+  @override
+  String childCardName(String name) {
+    return 'Ich heiße $name.';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'Alter: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'Allergien und medizinische Hinweise: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'Bitte ruf meine Eltern an: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'Wir wohnen in: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'Kinderkarten';
+
+  @override
+  String get childCardsSubtitle =>
+      'Eine Karte in der Landessprache für ein verlorenes Kind. Funktioniert offline.';
+
+  @override
+  String get childCardAdd => 'Kind hinzufügen';
+
+  @override
+  String get childCardEditTitle => 'Kinderkarte';
+
+  @override
+  String get childCardFieldName => 'Name des Kindes';
+
+  @override
+  String get childCardFieldAge => 'Alter (optional)';
+
+  @override
+  String get childCardFieldNotes =>
+      'Allergien und medizinische Hinweise (optional)';
+
+  @override
+  String get childCardFieldPhone => 'Telefonnummer eines Elternteils';
+
+  @override
+  String get childCardFieldStay => 'Wo Sie wohnen (optional)';
+
+  @override
+  String get childCardPhotoTake => 'Foto aufnehmen';
+
+  @override
+  String get childCardPhotoChoose => 'Foto auswählen';
+
+  @override
+  String get childCardPhotoRemove => 'Foto entfernen';
+
+  @override
+  String get childCardShare => 'Teilen oder drucken';
+
+  @override
+  String get childCardNoTrip =>
+      'Wählen Sie eine aktive Reise, damit die Karte auch in der Landessprache erscheint.';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'Die Karte ist noch nicht auf $language verfügbar und wird daher auf Englisch angezeigt.';
+  }
+
+  @override
+  String get childCardNeedName => 'Geben Sie den Namen des Kindes ein.';
+
+  @override
+  String get childCardNeedPhone =>
+      'Geben Sie eine Telefonnummer zum Anrufen ein.';
+
+  @override
+  String get childCardAgeInvalid => 'Geben Sie ein Alter von 0 bis 17 ein.';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return 'Karte für $name löschen? Das Foto wird ebenfalls gelöscht.';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'Nur auf diesem Telefon gespeichert. Sie wird nirgendwohin gesendet, außer Sie teilen sie.';
+
+  @override
+  String get childCardEmpty => 'Noch keine Kinderkarten.';
+
+  @override
+  String get childCardEdit => 'Karte bearbeiten';
+
+  @override
+  String get childCardRecovered =>
+      'Einige gespeicherte Kinderkarten konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüfen Sie die Liste und fügen Sie fehlende hinzu.';
 }

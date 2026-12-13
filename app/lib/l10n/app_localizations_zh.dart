@@ -612,6 +612,107 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get saveFailed => '无法保存，请重试。';
+
+  @override
+  String get childCardLost => '我走丢了，请帮帮我。';
+
+  @override
+  String childCardName(String name) {
+    return '我叫$name。';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return '年龄：$age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return '过敏和医疗备注：$notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return '请打电话给我的父母：$phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return '我们住在：$stay';
+  }
+
+  @override
+  String get childCardsTitle => '儿童卡片';
+
+  @override
+  String get childCardsSubtitle => '为走失儿童准备的当地语言卡片，可离线使用。';
+
+  @override
+  String get childCardAdd => '添加儿童';
+
+  @override
+  String get childCardEditTitle => '儿童卡片';
+
+  @override
+  String get childCardFieldName => '孩子的名字';
+
+  @override
+  String get childCardFieldAge => '年龄（选填）';
+
+  @override
+  String get childCardFieldNotes => '过敏和医疗备注（选填）';
+
+  @override
+  String get childCardFieldPhone => '家长电话号码';
+
+  @override
+  String get childCardFieldStay => '住宿地点（选填）';
+
+  @override
+  String get childCardPhotoTake => '拍照';
+
+  @override
+  String get childCardPhotoChoose => '选择照片';
+
+  @override
+  String get childCardPhotoRemove => '移除照片';
+
+  @override
+  String get childCardShare => '分享或打印';
+
+  @override
+  String get childCardNoTrip => '请选择一个当前行程，卡片也会用当地语言显示。';
+
+  @override
+  String childCardNoLocal(String language) {
+    return '卡片暂不支持$language，因此以英语显示。';
+  }
+
+  @override
+  String get childCardNeedName => '请输入孩子的名字。';
+
+  @override
+  String get childCardNeedPhone => '请输入可拨打的电话号码。';
+
+  @override
+  String get childCardAgeInvalid => '请输入 0 到 17 之间的年龄。';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return '删除$name的卡片？照片也会一并删除。';
+  }
+
+  @override
+  String get childCardPrivacy => '只保存在这部手机上。除非你分享，否则不会发送到任何地方。';
+
+  @override
+  String get childCardEmpty => '还没有儿童卡片。';
+
+  @override
+  String get childCardEdit => '编辑卡片';
+
+  @override
+  String get childCardRecovered => '部分已保存的儿童卡片无法读取，已在本手机上单独保存。请检查列表并补充缺少的卡片。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1221,4 +1322,105 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get saveFailed => '無法儲存，請再試一次。';
+
+  @override
+  String get childCardLost => '我走失了，請幫幫我。';
+
+  @override
+  String childCardName(String name) {
+    return '我叫$name。';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return '年齡：$age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return '過敏和醫療備註：$notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return '請打電話給我的父母：$phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return '我們住在：$stay';
+  }
+
+  @override
+  String get childCardsTitle => '兒童卡片';
+
+  @override
+  String get childCardsSubtitle => '為走失兒童準備的當地語言卡片，可離線使用。';
+
+  @override
+  String get childCardAdd => '新增兒童';
+
+  @override
+  String get childCardEditTitle => '兒童卡片';
+
+  @override
+  String get childCardFieldName => '孩子的名字';
+
+  @override
+  String get childCardFieldAge => '年齡（選填）';
+
+  @override
+  String get childCardFieldNotes => '過敏和醫療備註（選填）';
+
+  @override
+  String get childCardFieldPhone => '家長電話號碼';
+
+  @override
+  String get childCardFieldStay => '住宿地點（選填）';
+
+  @override
+  String get childCardPhotoTake => '拍照';
+
+  @override
+  String get childCardPhotoChoose => '選擇照片';
+
+  @override
+  String get childCardPhotoRemove => '移除照片';
+
+  @override
+  String get childCardShare => '分享或列印';
+
+  @override
+  String get childCardNoTrip => '請選擇一個目前的行程，卡片也會以當地語言顯示。';
+
+  @override
+  String childCardNoLocal(String language) {
+    return '卡片尚未支援$language，因此以英文顯示。';
+  }
+
+  @override
+  String get childCardNeedName => '請輸入孩子的名字。';
+
+  @override
+  String get childCardNeedPhone => '請輸入可撥打的電話號碼。';
+
+  @override
+  String get childCardAgeInvalid => '請輸入 0 到 17 之間的年齡。';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return '刪除$name的卡片？照片也會一併刪除。';
+  }
+
+  @override
+  String get childCardPrivacy => '只儲存在這支手機上。除非你分享，否則不會傳送到任何地方。';
+
+  @override
+  String get childCardEmpty => '還沒有兒童卡片。';
+
+  @override
+  String get childCardEdit => '編輯卡片';
+
+  @override
+  String get childCardRecovered => '部分已儲存的兒童卡片無法讀取，已在本手機上另外保存。請檢查列表並補上缺少的卡片。';
 }

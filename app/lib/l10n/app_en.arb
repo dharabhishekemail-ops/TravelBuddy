@@ -860,5 +860,156 @@
   "saveFailed": "Could not save. Please try again.",
   "@saveFailed": {
     "description": "Shown when a change could not be saved on the phone; the previous state is kept."
+  },
+  "childCardLost": "I am lost. Please help me.",
+  "@childCardLost": {
+    "description": "Child card, first line, shown to a stranger in the local language."
+  },
+  "childCardName": "My name is {name}.",
+  "@childCardName": {
+    "description": "Child card line with the child's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardAge": "Age: {age}",
+  "@childCardAge": {
+    "description": "Child card line with the child's age in years.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardNotes": "Allergies and medical notes: {notes}",
+  "@childCardNotes": {
+    "description": "Child card line.",
+    "placeholders": {
+      "notes": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardCall": "Please call my parent: {phone}",
+  "@childCardCall": {
+    "description": "Child card line with the parent's phone number.",
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardStay": "We are staying at: {stay}",
+  "@childCardStay": {
+    "description": "Child card line with the hotel or address.",
+    "placeholders": {
+      "stay": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardsTitle": "Child cards",
+  "@childCardsTitle": {
+    "description": "Title of the child card list (KID-01)."
+  },
+  "childCardsSubtitle": "A card in the local language for a lost child. Works offline.",
+  "@childCardsSubtitle": {
+    "description": "Subtitle of the child card entry on the Help tab."
+  },
+  "childCardAdd": "Add a child",
+  "@childCardAdd": {
+    "description": "Button that creates a child card."
+  },
+  "childCardEditTitle": "Child card",
+  "@childCardEditTitle": {
+    "description": "Title of the child card editor."
+  },
+  "childCardFieldName": "Child's name",
+  "@childCardFieldName": {
+    "description": "Field label."
+  },
+  "childCardFieldAge": "Age (optional)",
+  "@childCardFieldAge": {
+    "description": "Field label."
+  },
+  "childCardFieldNotes": "Allergies and medical notes (optional)",
+  "@childCardFieldNotes": {
+    "description": "Field label."
+  },
+  "childCardFieldPhone": "Parent's phone number",
+  "@childCardFieldPhone": {
+    "description": "Field label."
+  },
+  "childCardFieldStay": "Where you are staying (optional)",
+  "@childCardFieldStay": {
+    "description": "Field label."
+  },
+  "childCardPhotoTake": "Take a photo",
+  "@childCardPhotoTake": {
+    "description": "Button."
+  },
+  "childCardPhotoChoose": "Choose a photo",
+  "@childCardPhotoChoose": {
+    "description": "Button."
+  },
+  "childCardPhotoRemove": "Remove photo",
+  "@childCardPhotoRemove": {
+    "description": "Button."
+  },
+  "childCardShare": "Share or print",
+  "@childCardShare": {
+    "description": "Button that shares the card as a picture; the share sheet offers printing."
+  },
+  "childCardNoTrip": "Choose an active trip to show this card in the local language too.",
+  "@childCardNoTrip": {
+    "description": "Shown when no trip is active."
+  },
+  "childCardNoLocal": "The card is not available in {language} yet, so it is shown in English.",
+  "@childCardNoLocal": {
+    "description": "Shown when the destination's language is not one the app has.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardNeedName": "Enter the child's name.",
+  "@childCardNeedName": {
+    "description": "Validation error."
+  },
+  "childCardNeedPhone": "Enter a phone number to call.",
+  "@childCardNeedPhone": {
+    "description": "Validation error."
+  },
+  "childCardAgeInvalid": "Enter an age from 0 to 17.",
+  "@childCardAgeInvalid": {
+    "description": "Validation error."
+  },
+  "childCardDeleteConfirm": "Delete the card for {name}? Its photo is deleted too.",
+  "@childCardDeleteConfirm": {
+    "description": "Delete confirmation.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardPrivacy": "Kept only on this phone. It is sent nowhere unless you share it.",
+  "@childCardPrivacy": {
+    "description": "Privacy note on the card editor."
+  },
+  "childCardEmpty": "No child cards yet.",
+  "@childCardEmpty": {
+    "description": "Empty list."
+  },
+  "childCardEdit": "Edit card",
+  "@childCardEdit": {
+    "description": "Button."
+  },
+  "childCardRecovered": "Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.",
+  "@childCardRecovered": {
+    "description": "Shown when stored child cards were partly unreadable. Nothing was sent anywhere."
   }
 }

@@ -638,4 +638,109 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get saveFailed => 'Kaydedilemedi. Lütfen tekrar deneyin.';
+
+  @override
+  String get childCardLost => 'Kayboldum. Lütfen bana yardım edin.';
+
+  @override
+  String childCardName(String name) {
+    return 'Benim adım $name.';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'Yaş: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'Alerjiler ve tıbbi notlar: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'Lütfen ailemi arayın: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'Kaldığımız yer: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'Çocuk kartları';
+
+  @override
+  String get childCardsSubtitle =>
+      'Kaybolan bir çocuk için yerel dilde bir kart. Çevrimdışı çalışır.';
+
+  @override
+  String get childCardAdd => 'Çocuk ekle';
+
+  @override
+  String get childCardEditTitle => 'Çocuk kartı';
+
+  @override
+  String get childCardFieldName => 'Çocuğun adı';
+
+  @override
+  String get childCardFieldAge => 'Yaş (isteğe bağlı)';
+
+  @override
+  String get childCardFieldNotes => 'Alerjiler ve tıbbi notlar (isteğe bağlı)';
+
+  @override
+  String get childCardFieldPhone => 'Ebeveyn telefon numarası';
+
+  @override
+  String get childCardFieldStay => 'Kaldığınız yer (isteğe bağlı)';
+
+  @override
+  String get childCardPhotoTake => 'Fotoğraf çek';
+
+  @override
+  String get childCardPhotoChoose => 'Fotoğraf seç';
+
+  @override
+  String get childCardPhotoRemove => 'Fotoğrafı kaldır';
+
+  @override
+  String get childCardShare => 'Paylaş veya yazdır';
+
+  @override
+  String get childCardNoTrip =>
+      'Bu kartı yerel dilde de göstermek için etkin bir seyahat seçin.';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'Kart henüz $language dilinde yok, bu yüzden İngilizce gösteriliyor.';
+  }
+
+  @override
+  String get childCardNeedName => 'Çocuğun adını girin.';
+
+  @override
+  String get childCardNeedPhone => 'Aranacak bir telefon numarası girin.';
+
+  @override
+  String get childCardAgeInvalid => '0 ile 17 arasında bir yaş girin.';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return '$name için kart silinsin mi? Fotoğrafı da silinir.';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'Yalnızca bu telefonda saklanır. Siz paylaşmadıkça hiçbir yere gönderilmez.';
+
+  @override
+  String get childCardEmpty => 'Henüz çocuk kartı yok.';
+
+  @override
+  String get childCardEdit => 'Kartı düzenle';
+
+  @override
+  String get childCardRecovered =>
+      'Kaydedilmiş bazı çocuk kartları okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edin ve eksik olanları ekleyin.';
 }

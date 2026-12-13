@@ -638,4 +638,110 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get saveFailed => 'Tidak dapat menyimpan. Silakan coba lagi.';
+
+  @override
+  String get childCardLost => 'Saya tersesat. Tolong bantu saya.';
+
+  @override
+  String childCardName(String name) {
+    return 'Nama saya $name.';
+  }
+
+  @override
+  String childCardAge(String age) {
+    return 'Usia: $age';
+  }
+
+  @override
+  String childCardNotes(String notes) {
+    return 'Alergi dan catatan medis: $notes';
+  }
+
+  @override
+  String childCardCall(String phone) {
+    return 'Tolong telepon orang tua saya: $phone';
+  }
+
+  @override
+  String childCardStay(String stay) {
+    return 'Kami menginap di: $stay';
+  }
+
+  @override
+  String get childCardsTitle => 'Kartu anak';
+
+  @override
+  String get childCardsSubtitle =>
+      'Kartu dalam bahasa setempat untuk anak yang tersesat. Berfungsi offline.';
+
+  @override
+  String get childCardAdd => 'Tambah anak';
+
+  @override
+  String get childCardEditTitle => 'Kartu anak';
+
+  @override
+  String get childCardFieldName => 'Nama anak';
+
+  @override
+  String get childCardFieldAge => 'Usia (opsional)';
+
+  @override
+  String get childCardFieldNotes => 'Alergi dan catatan medis (opsional)';
+
+  @override
+  String get childCardFieldPhone => 'Nomor telepon orang tua';
+
+  @override
+  String get childCardFieldStay => 'Tempat Anda menginap (opsional)';
+
+  @override
+  String get childCardPhotoTake => 'Ambil foto';
+
+  @override
+  String get childCardPhotoChoose => 'Pilih foto';
+
+  @override
+  String get childCardPhotoRemove => 'Hapus foto';
+
+  @override
+  String get childCardShare => 'Bagikan atau cetak';
+
+  @override
+  String get childCardNoTrip =>
+      'Pilih perjalanan aktif agar kartu ini juga tampil dalam bahasa setempat.';
+
+  @override
+  String childCardNoLocal(String language) {
+    return 'Kartu belum tersedia dalam $language, jadi ditampilkan dalam bahasa Inggris.';
+  }
+
+  @override
+  String get childCardNeedName => 'Masukkan nama anak.';
+
+  @override
+  String get childCardNeedPhone =>
+      'Masukkan nomor telepon yang bisa dihubungi.';
+
+  @override
+  String get childCardAgeInvalid => 'Masukkan usia dari 0 sampai 17.';
+
+  @override
+  String childCardDeleteConfirm(String name) {
+    return 'Hapus kartu untuk $name? Fotonya juga akan dihapus.';
+  }
+
+  @override
+  String get childCardPrivacy =>
+      'Hanya disimpan di ponsel ini. Tidak dikirim ke mana pun kecuali Anda membagikannya.';
+
+  @override
+  String get childCardEmpty => 'Belum ada kartu anak.';
+
+  @override
+  String get childCardEdit => 'Edit kartu';
+
+  @override
+  String get childCardRecovered =>
+      'Beberapa kartu anak tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar dan tambahkan yang hilang.';
 }

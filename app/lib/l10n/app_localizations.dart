@@ -1229,6 +1229,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not save. Please try again.'**
   String get saveFailed;
+
+  /// Child card, first line, shown to a stranger in the local language.
+  ///
+  /// In en, this message translates to:
+  /// **'I am lost. Please help me.'**
+  String get childCardLost;
+
+  /// Child card line with the child's name.
+  ///
+  /// In en, this message translates to:
+  /// **'My name is {name}.'**
+  String childCardName(String name);
+
+  /// Child card line with the child's age in years.
+  ///
+  /// In en, this message translates to:
+  /// **'Age: {age}'**
+  String childCardAge(String age);
+
+  /// Child card line.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies and medical notes: {notes}'**
+  String childCardNotes(String notes);
+
+  /// Child card line with the parent's phone number.
+  ///
+  /// In en, this message translates to:
+  /// **'Please call my parent: {phone}'**
+  String childCardCall(String phone);
+
+  /// Child card line with the hotel or address.
+  ///
+  /// In en, this message translates to:
+  /// **'We are staying at: {stay}'**
+  String childCardStay(String stay);
+
+  /// Title of the child card list (KID-01).
+  ///
+  /// In en, this message translates to:
+  /// **'Child cards'**
+  String get childCardsTitle;
+
+  /// Subtitle of the child card entry on the Help tab.
+  ///
+  /// In en, this message translates to:
+  /// **'A card in the local language for a lost child. Works offline.'**
+  String get childCardsSubtitle;
+
+  /// Button that creates a child card.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a child'**
+  String get childCardAdd;
+
+  /// Title of the child card editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Child card'**
+  String get childCardEditTitle;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Child\'s name'**
+  String get childCardFieldName;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Age (optional)'**
+  String get childCardFieldAge;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies and medical notes (optional)'**
+  String get childCardFieldNotes;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent\'s phone number'**
+  String get childCardFieldPhone;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are staying (optional)'**
+  String get childCardFieldStay;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get childCardPhotoTake;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get childCardPhotoChoose;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get childCardPhotoRemove;
+
+  /// Button that shares the card as a picture; the share sheet offers printing.
+  ///
+  /// In en, this message translates to:
+  /// **'Share or print'**
+  String get childCardShare;
+
+  /// Shown when no trip is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an active trip to show this card in the local language too.'**
+  String get childCardNoTrip;
+
+  /// Shown when the destination's language is not one the app has.
+  ///
+  /// In en, this message translates to:
+  /// **'The card is not available in {language} yet, so it is shown in English.'**
+  String childCardNoLocal(String language);
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the child\'s name.'**
+  String get childCardNeedName;
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a phone number to call.'**
+  String get childCardNeedPhone;
+
+  /// Validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an age from 0 to 17.'**
+  String get childCardAgeInvalid;
+
+  /// Delete confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the card for {name}? Its photo is deleted too.'**
+  String childCardDeleteConfirm(String name);
+
+  /// Privacy note on the card editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept only on this phone. It is sent nowhere unless you share it.'**
+  String get childCardPrivacy;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No child cards yet.'**
+  String get childCardEmpty;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit card'**
+  String get childCardEdit;
+
+  /// Shown when stored child cards were partly unreadable. Nothing was sent anywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.'**
+  String get childCardRecovered;
 }
 
 class _AppLocalizationsDelegate
