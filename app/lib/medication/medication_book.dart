@@ -81,11 +81,13 @@ class MedicationBook extends ChangeNotifier {
   /// Erases every copy of unreadable data (PRV-02).
   /// Every copy is tried; if the phone refuses one, the rest still go and
   /// the error is passed on, and the notice stays.
-  Future<void> discardSetAside() async {
+  Future<void> discardSetAside() => _changes.run(() async {
+    // One job in the change queue: a deletion's backup scrub can never
+    // write a copy back after it was removed here.
     if (_pendingBackup != null) {
       // The unreadable original is still the store: replace it with the
       // readable part first, so no copy is left behind.
-      await _changes.run(() => storeString(_prefs, storeKey, _encode()));
+      await storeString(_prefs, storeKey, _encode());
       _pendingBackup = null;
     }
     Object? failure;
@@ -103,7 +105,7 @@ class MedicationBook extends ChangeNotifier {
     }
     _recovered = false;
     notifyListeners();
-  }
+  });
 
   /// What the phone allows for reminders, as last checked (MED-05).
   ReminderDelivery get delivery => _delivery;

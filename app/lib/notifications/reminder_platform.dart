@@ -214,7 +214,8 @@ class LocalNotificationsPlatform implements ReminderPlatform {
         ? [
             for (final r in reminders)
               if (!r.atUtc.isAfter(earliest) &&
-                  pendingPayload[r.id] == payloadFor(r))
+                  pendingPayload[r.id] == payloadFor(r) &&
+                  pendingText[r.id] == '${r.title}\n${r.body}')
                 r,
           ]
         : <ScheduledReminder>[];

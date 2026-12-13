@@ -54,15 +54,18 @@ class TripBook extends ChangeNotifier {
   /// True once after start-up if stored data could not be read.
   bool get recoveredFromCorruption => _recoveredFromCorruption;
 
-  bool get welcomeSeen => _prefs.getBool(welcomeKey) ?? false;
+  bool _welcomeSeenNow = false;
+  bool get welcomeSeen =>
+      _welcomeSeenNow || (_prefs.getBool(welcomeKey) ?? false);
 
   /// Best effort: if the phone refuses, the welcome shows again at the next
   /// start, which is harmless.
   Future<void> markWelcomeSeen() async {
+    _welcomeSeenNow = true;
     try {
       await storeBool(_prefs, welcomeKey, true);
     } on StorageRefused {
-      // Already re-read from the phone; seen for this run only.
+      // Seen for this run only (_welcomeSeenNow).
     }
     notifyListeners();
   }
@@ -132,6 +135,17 @@ class TripBook extends ChangeNotifier {
         _trips[i] = _trips[i].copyWith(travelerIds: kept);
       }
     }
+    // A trip that breaks the book's own rules could never be saved again;
+    // it is set aside with the unreadable ones.
+    _trips.removeWhere((t) {
+      try {
+        _validate(t);
+        return false;
+      } catch (_) {
+        _recoveredFromCorruption = true;
+        return true;
+      }
+    });
     final active = j['active'];
     if (active != null && active is! String) _recoveredFromCorruption = true;
     _activeId = active is String && _trips.any((t) => t.id == active)
@@ -238,11 +252,13 @@ class TripBook extends ChangeNotifier {
   /// Erases every copy of unreadable data (PRV-02).
   /// Every copy is tried; if the phone refuses one, the rest still go and
   /// the error is passed on, and the notice stays.
-  Future<void> discardSetAside() async {
+  Future<void> discardSetAside() => _changes.run(() async {
+    // One job in the change queue: a deletion's backup scrub can never
+    // write a copy back after it was removed here.
     if (_pendingBackup != null) {
       // The unreadable original is still the store: replace it with the
       // readable part first, so no copy is left behind.
-      await _changes.run(() => storeString(_prefs, storeKey, _encode()));
+      await storeString(_prefs, storeKey, _encode());
       _pendingBackup = null;
     }
     Object? failure;
@@ -260,7 +276,7 @@ class TripBook extends ChangeNotifier {
     }
     _recoveredFromCorruption = false;
     notifyListeners();
-  }
+  });
 
   /// The phone's owner, created on first use.
   Future<Traveler> ensureSelf() async => self ?? await _change(_selfInMemory);

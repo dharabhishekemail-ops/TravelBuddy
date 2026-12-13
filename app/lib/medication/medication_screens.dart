@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
 import '../notifications/reminder_platform.dart';
@@ -521,7 +522,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     }
     try {
       await book.savePlan(plan);
-    } catch (_) {
+    } on StorageRefused {
       if (mounted) setState(() => _error = l.saveFailed);
       return;
     }
@@ -557,7 +558,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     if (ok != true) return;
     try {
       await book.deletePlan(p.id);
-    } catch (_) {
+    } on StorageRefused {
       if (mounted) setState(() => _error = l.saveFailed);
       return;
     }
@@ -941,17 +942,22 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
                     setState(() => _busy = true);
                     final messenger = ScaffoldMessenger.of(context);
                     final failed = l.saveFailed;
-                    var saved = false;
+                    var close = false;
                     try {
                       await book.confirm(p.id, widget.clock().toUtc());
-                      saved = true;
-                    } catch (_) {
+                      close = true;
+                    } on StorageRefused {
                       messenger.showSnackBar(SnackBar(content: Text(failed)));
+                    } on ArgumentError {
+                      // The plan was deleted meanwhile: nothing is left to
+                      // confirm, so this screen closes.
+                      close = book.plan(p.id) == null;
+                      if (!close) rethrow;
                     } finally {
                       if (mounted) setState(() => _busy = false);
                     }
                     // Only this screen is closed, and only while it is shown.
-                    if (saved &&
+                    if (close &&
                         mounted &&
                         (ModalRoute.of(this.context)?.isCurrent ?? false)) {
                       Navigator.of(this.context).pop();

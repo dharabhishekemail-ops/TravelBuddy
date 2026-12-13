@@ -586,6 +586,26 @@ void main() {
   });
 
   test(
+    'C6 a due reminder pending with other wording is not counted as set',
+    () async {
+      phone
+        ..enabled = true
+        ..exact = true;
+      final r = at(94, const Duration(seconds: 2));
+      phone.pending = [
+        {...pendingOf(r), 'title': 'Erinnerung'},
+      ];
+      final done = await LocalNotificationsPlatform().replaceMedicineReminders([
+        r,
+      ], channelName: 'Medicine reminders');
+      expect(done, isEmpty);
+      expect(phone.named('cancel').map((c) => (c.arguments as Map)['id']), [
+        94,
+      ]);
+    },
+  );
+
+  test(
     'W8 delivered reminders of doses marked taken are cleared; others stay',
     () async {
       phone
