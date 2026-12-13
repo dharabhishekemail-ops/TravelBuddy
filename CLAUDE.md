@@ -61,7 +61,9 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   `python3 tools/check_secrets.py`, `python3 -I tools/registry/validate_registry.py` (after
   `build_registry.py` if an input changed) and `python3 -I tools/check_traceability.py`.  Gate the commit on
   each command's exit code, never on grepping its output: on 6-Dec-2026 a `grep -E "passed|failed"` matched
-  the failure line and let a red build reach main.
+  the failure line and let a red build reach main.  On 13-Dec-2026 `check_coverage.py | tail -1` in an
+  `&&` chain did the same: a pipe returns the last command's status.  Run gate chains under
+  `set -o pipefail`, or without pipes.
 * Cloud sessions for this repository run in the personal environment "TravelBuddy and AutoBot", which allows
   en.wikipedia.org, support.apple.com, developer.apple.com, support.google.com, developers.google.com and
   ai.google.dev besides package registries; the Default environment allows none of them.  If a host the work
