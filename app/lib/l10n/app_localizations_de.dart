@@ -752,4 +752,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get childCardShareFailed =>
       'Die Karte konnte nicht geteilt werden. Bitte versuchen Sie es erneut.';
+
+  @override
+  String get childCardNoLocalKnown =>
+      'Für dieses Reiseziel ist keine Landessprache bekannt, daher wird die Karte auf Englisch angezeigt.';
 }

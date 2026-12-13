@@ -213,3 +213,4 @@ childCardEmpty,Empty list.,No child cards yet.,لا توجد بطاقات أطف
 childCardEdit,Button.,Edit card,تعديل البطاقة,,
 childCardRecovered,Shown when stored child cards were partly unreadable. Nothing was sent anywhere.,Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.,تعذّرت قراءة بعض بطاقات الأطفال المحفوظة وتم الاحتفاظ بها جانبًا على هذا الهاتف. راجع القائمة وأضف أي بطاقة ناقصة.,,
 childCardShareFailed,Shown when making or sharing the card picture failed.,The card could not be shared. Please try again.,تعذّرت مشاركة البطاقة. يُرجى المحاولة مرة أخرى.,,
+childCardNoLocalKnown,Shown on the child card when the destination has no language in the coverage registry.,"No local language is known for this destination, so the card is shown in English.",لا توجد لغة محلية معروفة لهذه الوجهة، لذا تُعرض البطاقة بالإنجليزية.,,

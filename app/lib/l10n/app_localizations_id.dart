@@ -748,4 +748,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get childCardShareFailed =>
       'Kartu tidak dapat dibagikan. Silakan coba lagi.';
+
+  @override
+  String get childCardNoLocalKnown =>
+      'Tidak ada bahasa setempat yang diketahui untuk tujuan ini, jadi kartu ditampilkan dalam bahasa Inggris.';
 }

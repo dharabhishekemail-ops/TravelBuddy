@@ -722,4 +722,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get childCardShareFailed => 'カードを共有できませんでした。もう一度お試しください。';
+
+  @override
+  String get childCardNoLocalKnown => 'この目的地の現地語が不明なため、カードは英語で表示しています。';
 }

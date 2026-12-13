@@ -213,5 +213,6 @@
   "childCardEmpty": "子ども用カードはまだありません。",
   "childCardEdit": "カードを編集",
   "childCardRecovered": "保存された子ども用カードの一部を読み込めなかったため、この端末に別途保管しました。一覧を確認し、足りないものを追加してください。",
-  "childCardShareFailed": "カードを共有できませんでした。もう一度お試しください。"
+  "childCardShareFailed": "カードを共有できませんでした。もう一度お試しください。",
+  "childCardNoLocalKnown": "この目的地の現地語が不明なため、カードは英語で表示しています。"
 }

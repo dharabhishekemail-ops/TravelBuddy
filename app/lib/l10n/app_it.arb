@@ -213,5 +213,6 @@
   "childCardEmpty": "Nessuna scheda bambino.",
   "childCardEdit": "Modifica scheda",
   "childCardRecovered": "Alcune schede bambino salvate non sono state lette e sono state messe da parte su questo telefono. Controlla l'elenco e aggiungi quelle mancanti.",
-  "childCardShareFailed": "Impossibile condividere la scheda. Riprova."
+  "childCardShareFailed": "Impossibile condividere la scheda. Riprova.",
+  "childCardNoLocalKnown": "Non è nota una lingua locale per questa destinazione, quindi la scheda è mostrata in inglese."
 }

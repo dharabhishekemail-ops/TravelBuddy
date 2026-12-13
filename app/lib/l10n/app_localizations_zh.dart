@@ -717,6 +717,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get childCardShareFailed => '无法分享卡片，请重试。';
+
+  @override
+  String get childCardNoLocalKnown => '该目的地没有已知的当地语言，因此卡片以英语显示。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1431,4 +1434,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get childCardShareFailed => '無法分享卡片，請再試一次。';
+
+  @override
+  String get childCardNoLocalKnown => '此目的地沒有已知的當地語言，因此卡片以英文顯示。';
 }

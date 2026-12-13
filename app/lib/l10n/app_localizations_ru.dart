@@ -748,4 +748,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get childCardShareFailed =>
       'Не удалось поделиться карточкой. Попробуйте ещё раз.';
+
+  @override
+  String get childCardNoLocalKnown =>
+      'Для этого места не известен местный язык, поэтому карточка показана на английском.';
 }

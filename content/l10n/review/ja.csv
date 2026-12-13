@@ -213,3 +213,4 @@ childCardEmpty,Empty list.,No child cards yet.,子ども用カードはまだあ
 childCardEdit,Button.,Edit card,カードを編集,,
 childCardRecovered,Shown when stored child cards were partly unreadable. Nothing was sent anywhere.,Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.,保存された子ども用カードの一部を読み込めなかったため、この端末に別途保管しました。一覧を確認し、足りないものを追加してください。,,
 childCardShareFailed,Shown when making or sharing the card picture failed.,The card could not be shared. Please try again.,カードを共有できませんでした。もう一度お試しください。,,
+childCardNoLocalKnown,Shown on the child card when the destination has no language in the coverage registry.,"No local language is known for this destination, so the card is shown in English.",この目的地の現地語が不明なため、カードは英語で表示しています。,,

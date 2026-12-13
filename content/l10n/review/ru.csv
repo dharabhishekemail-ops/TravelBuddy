@@ -213,3 +213,4 @@ childCardEmpty,Empty list.,No child cards yet.,Детских карточек �
 childCardEdit,Button.,Edit card,Изменить карточку,,
 childCardRecovered,Shown when stored child cards were partly unreadable. Nothing was sent anywhere.,Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.,"Некоторые сохранённые детские карточки не удалось прочитать, и они отложены на этом телефоне. Проверьте список и добавьте недостающие.",,
 childCardShareFailed,Shown when making or sharing the card picture failed.,The card could not be shared. Please try again.,Не удалось поделиться карточкой. Попробуйте ещё раз.,,
+childCardNoLocalKnown,Shown on the child card when the destination has no language in the coverage registry.,"No local language is known for this destination, so the card is shown in English.","Для этого места не известен местный язык, поэтому карточка показана на английском.",,

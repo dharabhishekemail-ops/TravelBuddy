@@ -751,4 +751,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get childCardShareFailed =>
       'No se pudo compartir la tarjeta. Inténtalo de nuevo.';
+
+  @override
+  String get childCardNoLocalKnown =>
+      'No se conoce un idioma local para este destino, así que la tarjeta se muestra en inglés.';
 }

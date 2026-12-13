@@ -213,5 +213,6 @@
   "childCardEmpty": "Belum ada kartu anak.",
   "childCardEdit": "Edit kartu",
   "childCardRecovered": "Beberapa kartu anak tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar dan tambahkan yang hilang.",
-  "childCardShareFailed": "Kartu tidak dapat dibagikan. Silakan coba lagi."
+  "childCardShareFailed": "Kartu tidak dapat dibagikan. Silakan coba lagi.",
+  "childCardNoLocalKnown": "Tidak ada bahasa setempat yang diketahui untuk tujuan ini, jadi kartu ditampilkan dalam bahasa Inggris."
 }

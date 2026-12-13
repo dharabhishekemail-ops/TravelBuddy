@@ -1409,6 +1409,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The card could not be shared. Please try again.'**
   String get childCardShareFailed;
+
+  /// Shown on the child card when the destination has no language in the coverage registry.
+  ///
+  /// In en, this message translates to:
+  /// **'No local language is known for this destination, so the card is shown in English.'**
+  String get childCardNoLocalKnown;
 }
 
 class _AppLocalizationsDelegate

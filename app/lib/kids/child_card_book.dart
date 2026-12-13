@@ -96,6 +96,10 @@ abstract class PhotoStore {
 
   /// Deletes a kept photo; a missing file is not an error.
   Future<void> remove(String path);
+
+  /// Deletes kept photos that are not in [inUse] (left by a deletion that
+  /// failed, or by an editor closed abruptly).
+  Future<void> sweep(Set<String> inUse);
 }
 
 class FilePhotoStore implements PhotoStore {
@@ -116,6 +120,17 @@ class FilePhotoStore implements PhotoStore {
     final f = File(path);
     if (await f.exists()) await f.delete();
   }
+
+  @override
+  Future<void> sweep(Set<String> inUse) async {
+    final dir = Directory(
+      '${(await getApplicationSupportDirectory()).path}/child_cards',
+    );
+    if (!await dir.exists()) return;
+    await for (final f in dir.list()) {
+      if (f is File && !inUse.contains(f.path)) await f.delete();
+    }
+  }
 }
 
 /// The child cards on this phone.
@@ -130,6 +145,13 @@ class ChildCardBook extends ChangeNotifier {
       photos ?? FilePhotoStore(),
     );
     await book._persistRecovery();
+    // Photos no card uses are deleted (PRV-02); best effort, never blocks.
+    try {
+      await book._photos.sweep({
+        for (final c in book._cards)
+          if (c.photo != null) c.photo!,
+      });
+    } catch (_) {}
     return book;
   }
 

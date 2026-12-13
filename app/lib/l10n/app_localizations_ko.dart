@@ -725,4 +725,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get childCardShareFailed => '카드를 공유하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get childCardNoLocalKnown => '이 목적지의 현지 언어를 알 수 없어 카드가 영어로 표시됩니다.';
 }

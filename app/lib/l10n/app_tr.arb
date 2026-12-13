@@ -213,5 +213,6 @@
   "childCardEmpty": "Henüz çocuk kartı yok.",
   "childCardEdit": "Kartı düzenle",
   "childCardRecovered": "Kaydedilmiş bazı çocuk kartları okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edin ve eksik olanları ekleyin.",
-  "childCardShareFailed": "Kart paylaşılamadı. Lütfen tekrar deneyin."
+  "childCardShareFailed": "Kart paylaşılamadı. Lütfen tekrar deneyin.",
+  "childCardNoLocalKnown": "Bu yer için bilinen bir yerel dil yok, bu yüzden kart İngilizce gösteriliyor."
 }

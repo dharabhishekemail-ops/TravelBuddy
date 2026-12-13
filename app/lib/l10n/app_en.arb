@@ -1015,5 +1015,9 @@
   "childCardShareFailed": "The card could not be shared. Please try again.",
   "@childCardShareFailed": {
     "description": "Shown when making or sharing the card picture failed."
+  },
+  "childCardNoLocalKnown": "No local language is known for this destination, so the card is shown in English.",
+  "@childCardNoLocalKnown": {
+    "description": "Shown on the child card when the destination has no language in the coverage registry."
   }
 }

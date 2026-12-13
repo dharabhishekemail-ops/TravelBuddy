@@ -213,5 +213,6 @@
   "childCardEmpty": "Nenhum cartão infantil ainda.",
   "childCardEdit": "Editar cartão",
   "childCardRecovered": "Alguns cartões infantis salvos não puderam ser lidos e foram separados neste telefone. Verifique a lista e adicione os que faltarem.",
-  "childCardShareFailed": "Não foi possível compartilhar o cartão. Tente novamente."
+  "childCardShareFailed": "Não foi possível compartilhar o cartão. Tente novamente.",
+  "childCardNoLocalKnown": "Não há um idioma local conhecido para este destino, por isso o cartão aparece em inglês."
 }

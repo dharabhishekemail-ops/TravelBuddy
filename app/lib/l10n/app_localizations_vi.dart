@@ -747,4 +747,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get childCardShareFailed => 'Không thể chia sẻ thẻ. Vui lòng thử lại.';
+
+  @override
+  String get childCardNoLocalKnown =>
+      'Không rõ ngôn ngữ địa phương của điểm đến này, nên thẻ được hiện bằng tiếng Anh.';
 }

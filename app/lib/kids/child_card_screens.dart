@@ -38,15 +38,25 @@ Future<void> shareWithSheet(String imagePath) async {
 
 /// Deletes pictures of child cards left from sharing.  On Android the share
 /// plugin copies a shared file into `<temporary files>/share_plus` and clears
-/// that folder only at the next share, so the copy is removed here when a
-/// card is opened or deleted (PRV-02).
-Future<void> clearSharedCopies(Future<Directory> Function() tempDir) async {
+/// that folder only at the next share (PRV-02).  A deleted card's pictures
+/// ([cardId]) go at once; others only when older than [olderThan], so a
+/// picture another app is still reading is left alone.
+Future<void> clearSharedCopies(
+  Future<Directory> Function() tempDir, {
+  String? cardId,
+  Duration olderThan = const Duration(minutes: 10),
+}) async {
   try {
     final root = await tempDir();
+    final cutoff = DateTime.now().subtract(olderThan);
     for (final dir in [root, Directory('${root.path}/share_plus')]) {
       if (!await dir.exists()) continue;
       await for (final f in dir.list()) {
-        if (f is File && f.uri.pathSegments.last.startsWith('child-card-')) {
+        if (f is! File) continue;
+        final name = f.uri.pathSegments.last;
+        if (!name.startsWith('child-card-')) continue;
+        final mine = cardId != null && name.startsWith('child-card-$cardId');
+        if (mine || (await f.lastModified()).isBefore(cutoff)) {
           await f.delete();
         }
       }
@@ -269,7 +279,15 @@ class _ChildCardViewState extends State<ChildCardView> {
             (trip == null
                 ? null
                 : snap.data?.country(trip.destination)?.languages.firstOrNull);
-        return _scaffold(context, l, card, trip != null, localTag, snap.data);
+        return _scaffold(
+          context,
+          l,
+          card,
+          trip != null,
+          localTag,
+          snap.data,
+          loaded: snap.connectionState == ConnectionState.done,
+        );
       },
     );
   }
@@ -280,8 +298,9 @@ class _ChildCardViewState extends State<ChildCardView> {
     ChildCard card,
     bool hasTrip,
     String? localTag,
-    Registry? registry,
-  ) {
+    Registry? registry, {
+    required bool loaded,
+  }) {
     final local = cardLocaleFor(localTag);
     return Scaffold(
       appBar: AppBar(
@@ -314,7 +333,9 @@ class _ChildCardViewState extends State<ChildCardView> {
                 registry?.language(localTag)?.name ?? localTag,
               ),
               key: const Key('child-no-local'),
-            ),
+            )
+          else if (localTag == null && loaded)
+            Text(l.childCardNoLocalKnown, key: const Key('child-no-local')),
           const SizedBox(height: 8),
           RepaintBoundary(
             key: _face,
@@ -590,7 +611,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     navigator
       ..pop()
       ..pop();
-    unawaited(clearSharedCopies(widget.tempDir));
+    unawaited(clearSharedCopies(widget.tempDir, cardId: _id));
   }
 
   @override

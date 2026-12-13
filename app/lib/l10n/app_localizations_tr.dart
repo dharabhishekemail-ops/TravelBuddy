@@ -747,4 +747,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get childCardShareFailed =>
       'Kart paylaşılamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get childCardNoLocalKnown =>
+      'Bu yer için bilinen bir yerel dil yok, bu yüzden kart İngilizce gösteriliyor.';
 }

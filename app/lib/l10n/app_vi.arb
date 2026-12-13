@@ -213,5 +213,6 @@
   "childCardEmpty": "Chưa có thẻ trẻ em nào.",
   "childCardEdit": "Sửa thẻ",
   "childCardRecovered": "Không thể đọc một số thẻ trẻ em đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những thẻ còn thiếu.",
-  "childCardShareFailed": "Không thể chia sẻ thẻ. Vui lòng thử lại."
+  "childCardShareFailed": "Không thể chia sẻ thẻ. Vui lòng thử lại.",
+  "childCardNoLocalKnown": "Không rõ ngôn ngữ địa phương của điểm đến này, nên thẻ được hiện bằng tiếng Anh."
 }

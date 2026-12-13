@@ -213,5 +213,6 @@
   "childCardEmpty": "还没有儿童卡片。",
   "childCardEdit": "编辑卡片",
   "childCardRecovered": "部分已保存的儿童卡片无法读取，已在本手机上单独保存。请检查列表并补充缺少的卡片。",
-  "childCardShareFailed": "无法分享卡片，请重试。"
+  "childCardShareFailed": "无法分享卡片，请重试。",
+  "childCardNoLocalKnown": "该目的地没有已知的当地语言，因此卡片以英语显示。"
 }

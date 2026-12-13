@@ -33,7 +33,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-28 | Human-like guide and contextual camera help (v1.3) | todo | Added 8-Dec-2026 from the v1.3 addendum Abhishek approved |
 | WP-29 | UX quality bar (v1.3) | todo | Added 8-Dec-2026; applies to every screen, existing ones included |
 | WP-36 | Solo and women's safety (v1.3) | todo | Added 8-Dec-2026 |
-| WP-37 | Children's safety (v1.3) | in progress (13-Dec-2026) | KID-01 child card built: separate store on the phone, photo kept in the app's own files, card in the trip's local language and English, shared as a picture that is deleted afterwards, set-aside recovery, deletion removes photo and backup copies; tests in all 18 languages. Review loop next. Gap: the iOS camera and photo permission texts are English only (localizing them needs InfoPlist.strings files in the Xcode project). KID-02 meeting points and KID-03 family services not started |
+| WP-37 | Children's safety (v1.3) | in progress: KID-01 done in code (13-Dec-2026) | KID-01 child card: separate store on the phone, photo in the app's own files, card in the trip's local language (or the destination's) and English, shared as a picture with copies cleaned up, set-aside recovery, deletion removes photo and backup copies; iOS permission texts in 18 languages. Review loop: 2 rounds (6 findings, 3 minor); every finding has a regression test. Not verified on a real phone (camera, share sheet, printing). KID-02 meeting points and KID-03 family services not started |
 | WP-30 | Global modes and cross-border | todo | |
 | WP-31 | Long sessions and premium voice | todo | |
 | WP-32 | Trusted contacts and families | todo | |

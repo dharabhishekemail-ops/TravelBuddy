@@ -213,3 +213,4 @@ childCardEmpty,Empty list.,No child cards yet.,ยังไม่มีบัต
 childCardEdit,Button.,Edit card,แก้ไขบัตร,,
 childCardRecovered,Shown when stored child cards were partly unreadable. Nothing was sent anywhere.,Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.,ไม่สามารถอ่านบัตรเด็กที่บันทึกไว้บางใบได้ และได้แยกเก็บไว้ในโทรศัพท์เครื่องนี้ ตรวจสอบรายการและเพิ่มบัตรที่ขาดหายไป,,
 childCardShareFailed,Shown when making or sharing the card picture failed.,The card could not be shared. Please try again.,แชร์บัตรไม่ได้ โปรดลองอีกครั้ง,,
+childCardNoLocalKnown,Shown on the child card when the destination has no language in the coverage registry.,"No local language is known for this destination, so the card is shown in English.",ไม่ทราบภาษาท้องถิ่นของจุดหมายนี้ จึงแสดงบัตรเป็นภาษาอังกฤษ,,

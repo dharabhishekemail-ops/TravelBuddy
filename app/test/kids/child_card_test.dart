@@ -33,6 +33,11 @@ class FakePhotos implements PhotoStore {
 
   @override
   Future<void> remove(String path) async => removed.add(path);
+
+  Set<String>? sweptKeeping;
+
+  @override
+  Future<void> sweep(Set<String> inUse) async => sweptKeeping = inUse;
 }
 
 class RefusingStore extends InMemorySharedPreferencesStore {
@@ -437,7 +442,7 @@ void main() {
           ..writeAsStringSync('x');
         final other = File('${dir.path}/share_plus/ticket.png')
           ..writeAsStringSync('x');
-        await clearSharedCopies(() async => dir);
+        await clearSharedCopies(() async => dir, cardId: 'x');
         expect(copy.existsSync(), isFalse);
         expect(own.existsSync(), isFalse);
         expect(other.existsSync(), isTrue);
@@ -576,6 +581,60 @@ void main() {
           reason: folder,
         );
       }
+    });
+  });
+
+  group('review round 2', () {
+    test(
+      'G1 cleanup on open spares a fresh picture; deleting a card does not',
+      () async {
+        final dir = Directory.systemTemp.createTempSync('cards');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final fresh = File('${dir.path}/child-card-a.png')
+          ..writeAsStringSync('x');
+        final old = File('${dir.path}/child-card-b.png')
+          ..writeAsStringSync('x');
+        old.setLastModifiedSync(
+          DateTime.now().subtract(const Duration(hours: 1)),
+        );
+        await clearSharedCopies(() async => dir);
+        expect(fresh.existsSync(), isTrue);
+        expect(old.existsSync(), isFalse);
+        await clearSharedCopies(() async => dir, cardId: 'a');
+        expect(fresh.existsSync(), isFalse);
+      },
+    );
+
+    testWidgets('G2 a destination with no known language says so', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      final id = cards.newId();
+      await cards.save(ana(id));
+      final trips = await currentBook();
+      await trips.createTrip(title: 'Antarctica', destination: 'AQ');
+      await showApp(
+        tester,
+        cards: cards,
+        trips: trips,
+        home: ChildCardView(cardId: id),
+      );
+      expect(
+        find.text(
+          'No local language is known for this destination, so the card is shown in English.',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    test('G3 photos no card uses are swept at start', () async {
+      SharedPreferences.setMockInitialValues({});
+      final first = await ChildCardBook.load(photos: FakePhotos());
+      await first.save(ana(first.newId(), photo: 'kept/a.jpg'));
+      final photos = FakePhotos();
+      await ChildCardBook.load(photos: photos);
+      expect(photos.sweptKeeping, {'kept/a.jpg'});
     });
   });
 

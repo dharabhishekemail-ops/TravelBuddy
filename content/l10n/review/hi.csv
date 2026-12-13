@@ -213,3 +213,4 @@ childCardEmpty,Empty list.,No child cards yet.,अभी कोई बच्च�
 childCardEdit,Button.,Edit card,कार्ड बदलें,,
 childCardRecovered,Shown when stored child cards were partly unreadable. Nothing was sent anywhere.,Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.,कुछ सहेजे गए बच्चों के कार्ड पढ़े नहीं जा सके और इस फ़ोन पर अलग रख दिए गए हैं। सूची देखें और जो छूट गए हों उन्हें जोड़ें।,,
 childCardShareFailed,Shown when making or sharing the card picture failed.,The card could not be shared. Please try again.,कार्ड शेयर नहीं हो सका। कृपया फिर से कोशिश करें।,,
+childCardNoLocalKnown,Shown on the child card when the destination has no language in the coverage registry.,"No local language is known for this destination, so the card is shown in English.","इस गंतव्य की कोई स्थानीय भाषा ज्ञात नहीं है, इसलिए कार्ड अंग्रेज़ी में दिखाया जा रहा है।",,

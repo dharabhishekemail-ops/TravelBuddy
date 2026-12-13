@@ -743,4 +743,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get childCardShareFailed =>
       'تعذّرت مشاركة البطاقة. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get childCardNoLocalKnown =>
+      'لا توجد لغة محلية معروفة لهذه الوجهة، لذا تُعرض البطاقة بالإنجليزية.';
 }
