@@ -320,13 +320,14 @@ class _DoseTile extends StatelessWidget {
                     ),
                     child: Text(l.medTaken),
                   ),
-                  // Snooze only where it rings again: the phone delivers
-                  // reminders, and the dose is not of a draft or of a
-                  // schedule switched away from.
+                  // Snooze only where it rings again: the phone has not
+                  // turned reminders off, and the dose is not of a draft or
+                  // of a schedule switched away from.  A confirmed plan was
+                  // asked for permission, so "not asked" here means the phone
+                  // gave no answer (iOS cold start), not a refusal.
                   if (status != DoseStatus.missed &&
                       !takenOnly &&
-                      (book.delivery == ReminderDelivery.onTime ||
-                          book.delivery == ReminderDelivery.mayBeLate) &&
+                      book.delivery != ReminderDelivery.off &&
                       book.canRemindAgain(o.id))
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),

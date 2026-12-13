@@ -24,7 +24,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-19 | Purchase handoff | todo | |
 | WP-20 | Local knowledge | todo | |
 | WP-21 | Safety | todo | |
-| WP-22 | Medication | in progress (reopened 8-Dec-2026) | Independent review loop: rounds 1-11 found 10, 10, 8, 9, 9, 8, 7, 6, 6, 9 and 9 defects, all fixed with regression tests (214 tests, coverage 94.3 %). Important findings per round, rounds 7-11: 6, 2, 4, 5, 3 - the later ones are mostly about the phone refusing a storage write, now handled once for both books (one checked queue with exact undo, 9-Dec-2026). Round 12 next session; WP-22 is marked done only when a round finds no important defect. See issue #19 |
+| WP-22 | Medication | done in code (13-Dec-2026); phone check pending | Independent review loop closed: rounds 1-14 found 10, 10, 8, 9, 9, 8, 7, 6, 6, 9, 9, 6, 1 and 3 defects; round 14 found no important defect. Every finding has a regression test (229 tests, coverage 94.3 %). Rounds 12-14 ran in this session's own context (the review tool stopped running separately), so they are less independent than rounds 1-11. Not verified on a real phone: that a reminder rings on time on the Android phone and the iPhone 17, survives a restart, and that Snooze rings again (see Waiting on Abhishek). Issue #19 |
 | WP-23 | Privacy and accessibility | todo | |
 | WP-24 | Revenue | todo | |
 | WP-25 | Merchant campaigns | todo | |
@@ -63,4 +63,5 @@ Play Console account early enough for its 14-day closed test before the planned 
 | Cloudflare account and token | RELEASE_SETUP.md D | WP-03 |
 | Google Cloud project, budget, keys | RELEASE_SETUP.md E | WP-11, WP-15 |
 | Later: rate 30 guide exchanges in Bengali and Japanese for natural, friendly tone (about 30 minutes) | WP-28 when it starts | HUM-01 acceptance |
+| Phone check of medicine reminders (about 15 minutes, after installing the latest APK, and on the iPhone once TestFlight works): add a plan for 3 minutes from now, confirm it, lock the phone; check it rings, tap Snooze, check it rings again 10 minutes later; restart the phone and check the next one still comes | WP-22 | WP-22 verified on real phones |
 | Later, when WP-36 starts: approve the SMS provider and a monthly spending cap (figures will be given then). Channels already decided on 9-Dec-2026: in-app push if the contact has the app, e-mail and SMS if configured | v1.3 addendum SOL-01 | SMS in WP-36 |

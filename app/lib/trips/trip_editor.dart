@@ -66,11 +66,25 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     return place.isEmpty ? country : '$place, $country';
   }
 
+  /// One save at a time: a second tap while saving does nothing, so a trip
+  /// is never created twice and no second screen is closed.
+  bool _busy = false;
+
   Future<void> _save(Registry reg) async {
+    if (_busy) return;
     if (_destination == null) {
       setState(() => _showDestinationError = true);
       return;
     }
+    setState(() => _busy = true);
+    try {
+      await _saveOnce(reg);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _saveOnce(Registry reg) async {
     final book = TripScope.of(context);
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -355,7 +369,7 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                 key: const Key('trip-save'),
                 icon: const Icon(Icons.check),
                 label: Text(l.tripSave),
-                onPressed: () => _save(reg),
+                onPressed: _busy ? null : () => _save(reg),
               ),
             ],
           );
@@ -386,20 +400,29 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
     super.dispose();
   }
 
+  bool _busy = false;
+
+  /// One add at a time: a second tap while adding does nothing, so the
+  /// dialog is closed once and never the editor below it.
   Future<void> _submit() async {
+    if (_busy || _name.text.trim().isEmpty) return;
     final l = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
-    if (_name.text.trim().isEmpty) return;
+    setState(() => _busy = true);
     try {
       final t = await TripScope.of(
         context,
       ).addTraveler(name: _name.text, label: _label.text, stepFree: _stepFree);
       navigator.pop(t);
+      return;
     } on DuplicateTravelerException {
-      setState(() => _error = l.travelerDuplicate(_name.text.trim()));
+      if (mounted) {
+        setState(() => _error = l.travelerDuplicate(_name.text.trim()));
+      }
     } on StorageRefused {
       if (mounted) setState(() => _error = l.saveFailed);
     }
+    if (mounted) setState(() => _busy = false);
   }
 
   @override
@@ -447,7 +470,7 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
         ),
         FilledButton(
           key: const Key('traveler-save'),
-          onPressed: _submit,
+          onPressed: _busy ? null : _submit,
           child: Text(l.actionSave),
         ),
       ],
