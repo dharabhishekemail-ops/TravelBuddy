@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -33,6 +34,26 @@ typedef CardSharer = Future<void> Function(String imagePath);
 
 Future<void> shareWithSheet(String imagePath) async {
   await SharePlus.instance.share(ShareParams(files: [XFile(imagePath)]));
+}
+
+/// Deletes pictures of child cards left from sharing.  On Android the share
+/// plugin copies a shared file into `<temporary files>/share_plus` and clears
+/// that folder only at the next share, so the copy is removed here when a
+/// card is opened or deleted (PRV-02).
+Future<void> clearSharedCopies(Future<Directory> Function() tempDir) async {
+  try {
+    final root = await tempDir();
+    for (final dir in [root, Directory('${root.path}/share_plus')]) {
+      if (!await dir.exists()) continue;
+      await for (final f in dir.list()) {
+        if (f is File && f.uri.pathSegments.last.startsWith('child-card-')) {
+          await f.delete();
+        }
+      }
+    }
+  } catch (_) {
+    // Best effort: a copy that cannot be listed is removed by the next share.
+  }
 }
 
 /// The app language that matches a BCP 47 tag from the registry, if any.
@@ -198,10 +219,19 @@ class _ChildCardViewState extends State<ChildCardView> {
   late final Future<Registry> _registry = Registry.load();
   bool _sharing = false;
 
+  @override
+  void initState() {
+    super.initState();
+    clearSharedCopies(widget.tempDir);
+  }
+
   /// Renders the card to a picture in the app's temporary files, shares it,
-  /// then deletes the picture: no copy stays behind (PRV-02).
+  /// then deletes the picture.  A copy the share plugin keeps is removed by
+  /// [clearSharedCopies] (PRV-02).
   Future<void> _share() async {
     if (_sharing) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).childCardShareFailed;
     setState(() => _sharing = true);
     File? file;
     try {
@@ -213,6 +243,8 @@ class _ChildCardViewState extends State<ChildCardView> {
       file = File('${dir.path}/child-card-${widget.cardId}.png');
       await file.writeAsBytes(bytes!.buffer.asUint8List());
       await widget.sharer(file.path);
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
     } finally {
       try {
         if (file != null && await file.exists()) await file.delete();
@@ -227,7 +259,29 @@ class _ChildCardViewState extends State<ChildCardView> {
     final card = ChildCardScope.of(context).card(widget.cardId);
     if (card == null) return const SizedBox.shrink();
     final trip = TripScope.of(context).active;
-    final localTag = trip?.localLanguage;
+    return FutureBuilder<Registry>(
+      future: _registry,
+      builder: (context, snap) {
+        // A trip saved without a local language uses its destination's first
+        // language, as the trip editor does.
+        final localTag =
+            trip?.localLanguage ??
+            (trip == null
+                ? null
+                : snap.data?.country(trip.destination)?.languages.firstOrNull);
+        return _scaffold(context, l, card, trip != null, localTag, snap.data);
+      },
+    );
+  }
+
+  Widget _scaffold(
+    BuildContext context,
+    AppLocalizations l,
+    ChildCard card,
+    bool hasTrip,
+    String? localTag,
+    Registry? registry,
+  ) {
     final local = cardLocaleFor(localTag);
     return Scaffold(
       appBar: AppBar(
@@ -242,6 +296,7 @@ class _ChildCardViewState extends State<ChildCardView> {
                 builder: (_) => ChildCardEditorScreen(
                   cardId: card.id,
                   picker: widget.picker,
+                  tempDir: widget.tempDir,
                 ),
               ),
             ),
@@ -251,17 +306,14 @@ class _ChildCardViewState extends State<ChildCardView> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          if (trip == null)
+          if (!hasTrip)
             Text(l.childCardNoTrip, key: const Key('child-no-trip'))
           else if (local == null && localTag != null)
-            FutureBuilder<Registry>(
-              future: _registry,
-              builder: (context, snap) => Text(
-                l.childCardNoLocal(
-                  snap.data?.language(localTag)?.name ?? localTag,
-                ),
-                key: const Key('child-no-local'),
+            Text(
+              l.childCardNoLocal(
+                registry?.language(localTag)?.name ?? localTag,
               ),
+              key: const Key('child-no-local'),
             ),
           const SizedBox(height: 8),
           RepaintBoundary(
@@ -374,10 +426,12 @@ class ChildCardEditorScreen extends StatefulWidget {
     super.key,
     this.cardId,
     this.picker = pickWithImagePicker,
+    this.tempDir = getTemporaryDirectory,
   });
 
   final String? cardId;
   final PhotoPicker picker;
+  final Future<Directory> Function() tempDir;
 
   @override
   State<ChildCardEditorScreen> createState() => _ChildCardEditorScreenState();
@@ -436,11 +490,17 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
 
   Future<void> _pick(ImageSource source) async {
     final book = ChildCardScope.of(context);
-    final path = await widget.picker(source);
-    if (path == null || !mounted) return;
-    final kept = await book.keepPhoto(path, _id);
-    _picked.add(kept);
-    if (mounted) setState(() => _photo = kept);
+    final failed = AppLocalizations.of(context).saveFailed;
+    try {
+      final path = await widget.picker(source);
+      if (path == null || !mounted) return;
+      final kept = await book.keepPhoto(path, _id);
+      _picked.add(kept);
+      if (mounted) setState(() => _photo = kept);
+    } catch (_) {
+      // The picker or the copy failed (for example a photo not downloaded).
+      if (mounted) setState(() => _error = failed);
+    }
   }
 
   Future<void> _save() async {
@@ -525,10 +585,12 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       if (mounted) setState(() => _error = l.saveFailed);
       return;
     }
-    // The card view below shows nothing for a deleted card; close both.
+    // The card view below shows nothing for a deleted card; close both,
+    // then remove any picture of it left from sharing.
     navigator
       ..pop()
       ..pop();
+    unawaited(clearSharedCopies(widget.tempDir));
   }
 
   @override

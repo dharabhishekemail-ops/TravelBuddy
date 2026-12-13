@@ -1383,7 +1383,7 @@ abstract class AppLocalizations {
   /// Privacy note on the card editor.
   ///
   /// In en, this message translates to:
-  /// **'Kept only on this phone. It is sent nowhere unless you share it.'**
+  /// **'Stored on this phone. TravelBuddy sends it nowhere unless you share it, but your phone\'s own backup may include it.'**
   String get childCardPrivacy;
 
   /// Empty list.
@@ -1403,6 +1403,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.'**
   String get childCardRecovered;
+
+  /// Shown when making or sharing the card picture failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The card could not be shared. Please try again.'**
+  String get childCardShareFailed;
 }
 
 class _AppLocalizationsDelegate

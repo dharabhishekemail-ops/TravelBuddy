@@ -209,8 +209,9 @@
   "childCardNeedPhone": "Aranacak bir telefon numarası girin.",
   "childCardAgeInvalid": "0 ile 17 arasında bir yaş girin.",
   "childCardDeleteConfirm": "{name} için kart silinsin mi? Fotoğrafı da silinir.",
-  "childCardPrivacy": "Yalnızca bu telefonda saklanır. Siz paylaşmadıkça hiçbir yere gönderilmez.",
+  "childCardPrivacy": "Bu telefonda saklanır. Siz paylaşmadıkça TravelBuddy onu hiçbir yere göndermez, ancak telefonunuzun kendi yedeği onu içerebilir.",
   "childCardEmpty": "Henüz çocuk kartı yok.",
   "childCardEdit": "Kartı düzenle",
-  "childCardRecovered": "Kaydedilmiş bazı çocuk kartları okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edin ve eksik olanları ekleyin."
+  "childCardRecovered": "Kaydedilmiş bazı çocuk kartları okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edin ve eksik olanları ekleyin.",
+  "childCardShareFailed": "Kart paylaşılamadı. Lütfen tekrar deneyin."
 }

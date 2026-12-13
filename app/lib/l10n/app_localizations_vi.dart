@@ -733,7 +733,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Chỉ lưu trên điện thoại này. Không gửi đi đâu trừ khi bạn chia sẻ.';
+      'Được lưu trên điện thoại này. TravelBuddy không gửi đi đâu trừ khi bạn chia sẻ, nhưng bản sao lưu của điện thoại có thể bao gồm nó.';
 
   @override
   String get childCardEmpty => 'Chưa có thẻ trẻ em nào.';
@@ -744,4 +744,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'Không thể đọc một số thẻ trẻ em đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những thẻ còn thiếu.';
+
+  @override
+  String get childCardShareFailed => 'Không thể chia sẻ thẻ. Vui lòng thử lại.';
 }

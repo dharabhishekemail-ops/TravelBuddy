@@ -731,7 +731,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'শুধু এই ফোনে রাখা থাকে। আপনি শেয়ার না করলে কোথাও পাঠানো হয় না।';
+      'এই ফোনে রাখা থাকে। আপনি শেয়ার না করলে TravelBuddy এটি কোথাও পাঠায় না, তবে আপনার ফোনের নিজস্ব ব্যাকআপে এটি থাকতে পারে।';
 
   @override
   String get childCardEmpty => 'এখনও কোনো শিশু কার্ড নেই।';
@@ -742,4 +742,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'কিছু সংরক্ষিত শিশু কার্ড পড়া যায়নি এবং এই ফোনে আলাদা করে রাখা হয়েছে। তালিকা দেখুন এবং যেগুলো নেই সেগুলো আবার যোগ করুন।';
+
+  @override
+  String get childCardShareFailed =>
+      'কার্ডটি শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
 }

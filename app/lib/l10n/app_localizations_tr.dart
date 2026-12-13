@@ -732,7 +732,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Yalnızca bu telefonda saklanır. Siz paylaşmadıkça hiçbir yere gönderilmez.';
+      'Bu telefonda saklanır. Siz paylaşmadıkça TravelBuddy onu hiçbir yere göndermez, ancak telefonunuzun kendi yedeği onu içerebilir.';
 
   @override
   String get childCardEmpty => 'Henüz çocuk kartı yok.';
@@ -743,4 +743,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'Kaydedilmiş bazı çocuk kartları okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edin ve eksik olanları ekleyin.';
+
+  @override
+  String get childCardShareFailed =>
+      'Kart paylaşılamadı. Lütfen tekrar deneyin.';
 }

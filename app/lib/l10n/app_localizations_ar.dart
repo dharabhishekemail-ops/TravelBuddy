@@ -728,7 +728,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'محفوظة على هذا الهاتف فقط. لا تُرسل إلى أي مكان إلا إذا شاركتها.';
+      'محفوظة على هذا الهاتف. لا يرسلها TravelBuddy إلى أي مكان إلا إذا شاركتها، لكن النسخ الاحتياطي لهاتفك قد يتضمنها.';
 
   @override
   String get childCardEmpty => 'لا توجد بطاقات أطفال بعد.';
@@ -739,4 +739,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'تعذّرت قراءة بعض بطاقات الأطفال المحفوظة وتم الاحتفاظ بها جانبًا على هذا الهاتف. راجع القائمة وأضف أي بطاقة ناقصة.';
+
+  @override
+  String get childCardShareFailed =>
+      'تعذّرت مشاركة البطاقة. يُرجى المحاولة مرة أخرى.';
 }

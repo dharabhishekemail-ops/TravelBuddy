@@ -996,7 +996,7 @@
       }
     }
   },
-  "childCardPrivacy": "Kept only on this phone. It is sent nowhere unless you share it.",
+  "childCardPrivacy": "Stored on this phone. TravelBuddy sends it nowhere unless you share it, but your phone's own backup may include it.",
   "@childCardPrivacy": {
     "description": "Privacy note on the card editor."
   },
@@ -1011,5 +1011,9 @@
   "childCardRecovered": "Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.",
   "@childCardRecovered": {
     "description": "Shown when stored child cards were partly unreadable. Nothing was sent anywhere."
+  },
+  "childCardShareFailed": "The card could not be shared. Please try again.",
+  "@childCardShareFailed": {
+    "description": "Shown when making or sharing the card picture failed."
   }
 }

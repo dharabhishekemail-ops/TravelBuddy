@@ -209,8 +209,9 @@
   "childCardNeedPhone": "Inserisci un numero di telefono da chiamare.",
   "childCardAgeInvalid": "Inserisci un'età da 0 a 17.",
   "childCardDeleteConfirm": "Eliminare la scheda di {name}? Anche la foto verrà eliminata.",
-  "childCardPrivacy": "Conservata solo su questo telefono. Non viene inviata da nessuna parte, a meno che tu non la condivida.",
+  "childCardPrivacy": "Salvata su questo telefono. TravelBuddy non la invia da nessuna parte se non la condividi, ma il backup del telefono potrebbe includerla.",
   "childCardEmpty": "Nessuna scheda bambino.",
   "childCardEdit": "Modifica scheda",
-  "childCardRecovered": "Alcune schede bambino salvate non sono state lette e sono state messe da parte su questo telefono. Controlla l'elenco e aggiungi quelle mancanti."
+  "childCardRecovered": "Alcune schede bambino salvate non sono state lette e sono state messe da parte su questo telefono. Controlla l'elenco e aggiungi quelle mancanti.",
+  "childCardShareFailed": "Impossibile condividere la scheda. Riprova."
 }

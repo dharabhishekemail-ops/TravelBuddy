@@ -264,9 +264,12 @@ class ChildCardBook extends ChangeNotifier {
     if (card.name.trim().isEmpty || card.parentPhone.trim().isEmpty) {
       throw ArgumentError('name and phone are required');
     }
-    final old = this.card(card.id)?.photo;
+    String? old;
     return _change(
       () {
+        // Read inside the queued change, so overlapping saves each see the
+        // photo the one before them stored.
+        old = this.card(card.id)?.photo;
         final i = _cards.indexWhere((c) => c.id == card.id);
         if (i < 0) {
           _cards.add(card);
@@ -275,18 +278,25 @@ class ChildCardBook extends ChangeNotifier {
         }
       },
       stored: () async {
-        if (old != null && old != card.photo) await discardPhoto(old);
+        final previous = old;
+        if (previous != null && previous != card.photo) {
+          await discardPhoto(previous);
+        }
       },
     );
   }
 
   /// Deletes a card, its photo and its copies in backups (PRV-02).
   Future<void> delete(String id) {
-    final photo = card(id)?.photo;
+    String? photo;
     return _change(
-      () => _cards.removeWhere((c) => c.id == id),
+      () {
+        photo = card(id)?.photo;
+        _cards.removeWhere((c) => c.id == id);
+      },
       stored: () async {
-        if (photo != null) await discardPhoto(photo);
+        final p = photo;
+        if (p != null) await discardPhoto(p);
         try {
           await _scrubBackups(id);
         } catch (_) {}

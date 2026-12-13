@@ -209,8 +209,9 @@
   "childCardNeedPhone": "Masukkan nomor telepon yang bisa dihubungi.",
   "childCardAgeInvalid": "Masukkan usia dari 0 sampai 17.",
   "childCardDeleteConfirm": "Hapus kartu untuk {name}? Fotonya juga akan dihapus.",
-  "childCardPrivacy": "Hanya disimpan di ponsel ini. Tidak dikirim ke mana pun kecuali Anda membagikannya.",
+  "childCardPrivacy": "Disimpan di ponsel ini. TravelBuddy tidak mengirimnya ke mana pun kecuali Anda membagikannya, tetapi cadangan ponsel Anda mungkin menyertakannya.",
   "childCardEmpty": "Belum ada kartu anak.",
   "childCardEdit": "Edit kartu",
-  "childCardRecovered": "Beberapa kartu anak tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar dan tambahkan yang hilang."
+  "childCardRecovered": "Beberapa kartu anak tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar dan tambahkan yang hilang.",
+  "childCardShareFailed": "Kartu tidak dapat dibagikan. Silakan coba lagi."
 }

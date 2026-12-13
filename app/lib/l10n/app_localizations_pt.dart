@@ -732,7 +732,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Guardado só neste telefone. Não é enviado a lugar nenhum, a menos que você o compartilhe.';
+      'Guardado neste telefone. O TravelBuddy não o envia a lugar nenhum, a menos que você o compartilhe, mas o backup do próprio telefone pode incluí-lo.';
 
   @override
   String get childCardEmpty => 'Nenhum cartão infantil ainda.';
@@ -743,4 +743,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'Alguns cartões infantis salvos não puderam ser lidos e foram separados neste telefone. Verifique a lista e adicione os que faltarem.';
+
+  @override
+  String get childCardShareFailed =>
+      'Não foi possível compartilhar o cartão. Tente novamente.';
 }

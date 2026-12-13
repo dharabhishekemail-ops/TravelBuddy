@@ -703,7 +703,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get childCardPrivacy => '只保存在这部手机上。除非你分享，否则不会发送到任何地方。';
+  String get childCardPrivacy =>
+      '保存在这部手机上。除非你分享，TravelBuddy 不会发送到任何地方，但手机自身的备份可能会包含它。';
 
   @override
   String get childCardEmpty => '还没有儿童卡片。';
@@ -713,6 +714,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get childCardRecovered => '部分已保存的儿童卡片无法读取，已在本手机上单独保存。请检查列表并补充缺少的卡片。';
+
+  @override
+  String get childCardShareFailed => '无法分享卡片，请重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1413,7 +1417,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get childCardPrivacy => '只儲存在這支手機上。除非你分享，否則不會傳送到任何地方。';
+  String get childCardPrivacy =>
+      '儲存在這支手機上。除非你分享，TravelBuddy 不會傳送到任何地方，但手機本身的備份可能會包含它。';
 
   @override
   String get childCardEmpty => '還沒有兒童卡片。';
@@ -1423,4 +1428,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get childCardRecovered => '部分已儲存的兒童卡片無法讀取，已在本手機上另外保存。請檢查列表並補上缺少的卡片。';
+
+  @override
+  String get childCardShareFailed => '無法分享卡片，請再試一次。';
 }

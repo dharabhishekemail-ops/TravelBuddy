@@ -409,6 +409,176 @@ void main() {
     });
   });
 
+  group('review round 1', () {
+    testWidgets(
+      'F1 the privacy note does not promise more than the phone does',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({'welcome.seen': true});
+        final cards = await ChildCardBook.load(photos: FakePhotos());
+        await showApp(
+          tester,
+          cards: cards,
+          home: const ChildCardEditorScreen(),
+        );
+        expect(find.textContaining('backup may include it'), findsOneWidget);
+        expect(find.textContaining('only on this phone'), findsNothing);
+      },
+    );
+
+    test(
+      'F2 pictures left from sharing are deleted; other files stay',
+      () async {
+        final dir = Directory.systemTemp.createTempSync('cards');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        Directory('${dir.path}/share_plus').createSync();
+        final copy = File('${dir.path}/share_plus/child-card-x.png')
+          ..writeAsStringSync('x');
+        final own = File('${dir.path}/child-card-x.png')
+          ..writeAsStringSync('x');
+        final other = File('${dir.path}/share_plus/ticket.png')
+          ..writeAsStringSync('x');
+        await clearSharedCopies(() async => dir);
+        expect(copy.existsSync(), isFalse);
+        expect(own.existsSync(), isFalse);
+        expect(other.existsSync(), isTrue);
+        // A folder that cannot be found is not an error.
+        await clearSharedCopies(
+          () async => throw const FileSystemException('x'),
+        );
+      },
+    );
+
+    testWidgets('F2 opening and deleting a card both clear shared pictures', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      final id = cards.newId();
+      await cards.save(ana(id));
+      var asked = 0;
+      Future<Directory> spy() async {
+        asked++;
+        throw const FileSystemException('not in tests');
+      }
+
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardView(cardId: id, tempDir: spy),
+      );
+      expect(asked, 1, reason: 'on open');
+      await tester.tap(find.byKey(const Key('child-edit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-delete')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-confirm-delete')));
+      await tester.pumpAndSettle();
+      expect(cards.cards, isEmpty);
+      expect(asked, 2, reason: 'on delete');
+    });
+
+    testWidgets(
+      'F3 a trip without a stored local language uses its destination\'s',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({'welcome.seen': true});
+        final cards = await ChildCardBook.load(photos: FakePhotos());
+        final id = cards.newId();
+        await cards.save(ana(id));
+        final trips = await currentBook();
+        await trips.createTrip(title: 'Kyoto', destination: 'JP');
+        expect(trips.active!.localLanguage, isNull);
+        await showApp(
+          tester,
+          cards: cards,
+          trips: trips,
+          home: ChildCardView(cardId: id),
+        );
+        expect(find.byKey(const Key('child-face-local')), findsOneWidget);
+        expect(find.text('迷子になりました。助けてください。'), findsOneWidget);
+      },
+    );
+
+    test('F4 overlapping saves leave no unused photo behind', () async {
+      SharedPreferences.setMockInitialValues({});
+      final photos = FakePhotos();
+      final book = await ChildCardBook.load(photos: photos);
+      final id = book.newId();
+      await book.save(ana(id, photo: 'kept/a.jpg'));
+      await Future.wait([
+        book.save(ana(id, photo: 'kept/b.jpg')),
+        book.save(ana(id, photo: 'kept/c.jpg')),
+      ]);
+      expect(photos.removed, ['kept/a.jpg', 'kept/b.jpg']);
+      expect(book.card(id)!.photo, 'kept/c.jpg');
+    });
+
+    testWidgets(
+      'F5 a photo that cannot be copied, or a failed share, is reported',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({'welcome.seen': true});
+        final cards = await ChildCardBook.load(photos: FakePhotos());
+        await showApp(
+          tester,
+          cards: cards,
+          home: ChildCardEditorScreen(
+            picker: (ImageSource s) async =>
+                throw const FileSystemException('gone'),
+          ),
+        );
+        await tester.tap(find.byKey(const Key('child-photo-choose')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('child-error')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        final id = cards.newId();
+        await cards.save(ana(id));
+        await showApp(
+          tester,
+          cards: cards,
+          home: ChildCardView(
+            cardId: id,
+            tempDir: () async => throw const FileSystemException('no temp'),
+          ),
+        );
+        await tester.runAsync(() async {
+          await tester.tap(find.byKey(const Key('child-share')));
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        });
+        await tester.pumpAndSettle();
+        expect(
+          find.text('The card could not be shared. Please try again.'),
+          findsOneWidget,
+        );
+      },
+    );
+
+    test('F6 the iOS permission texts exist in every shipped language', () {
+      final project = File('ios/Runner.xcodeproj/project.pbxproj')
+          .readAsStringSync();
+      for (final ui in kUiLocales) {
+        final folder = switch (ui.tag) {
+          'zh' => 'zh-Hans',
+          'zh_Hant' => 'zh-Hant',
+          final t => t,
+        };
+        final f = File('ios/Runner/$folder.lproj/InfoPlist.strings');
+        expect(f.existsSync(), isTrue, reason: folder);
+        final text = f.readAsStringSync();
+        expect(text, contains('"NSCameraUsageDescription"'), reason: folder);
+        expect(
+          text,
+          contains('"NSPhotoLibraryUsageDescription"'),
+          reason: folder,
+        );
+        expect(
+          project,
+          contains('path = $folder.lproj/InfoPlist.strings;'),
+          reason: folder,
+        );
+      }
+    });
+  });
+
   // GLB-02: the card and its screens in every shipped language, on a narrow
   // phone with large text, with the card's local block in that language.
   for (final ui in kUiLocales) {

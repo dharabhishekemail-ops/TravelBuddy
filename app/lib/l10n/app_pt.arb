@@ -209,8 +209,9 @@
   "childCardNeedPhone": "Informe um telefone para ligar.",
   "childCardAgeInvalid": "Informe uma idade de 0 a 17.",
   "childCardDeleteConfirm": "Excluir o cartão de {name}? A foto também será excluída.",
-  "childCardPrivacy": "Guardado só neste telefone. Não é enviado a lugar nenhum, a menos que você o compartilhe.",
+  "childCardPrivacy": "Guardado neste telefone. O TravelBuddy não o envia a lugar nenhum, a menos que você o compartilhe, mas o backup do próprio telefone pode incluí-lo.",
   "childCardEmpty": "Nenhum cartão infantil ainda.",
   "childCardEdit": "Editar cartão",
-  "childCardRecovered": "Alguns cartões infantis salvos não puderam ser lidos e foram separados neste telefone. Verifique a lista e adicione os que faltarem."
+  "childCardRecovered": "Alguns cartões infantis salvos não puderam ser lidos e foram separados neste telefone. Verifique a lista e adicione os que faltarem.",
+  "childCardShareFailed": "Não foi possível compartilhar o cartão. Tente novamente."
 }

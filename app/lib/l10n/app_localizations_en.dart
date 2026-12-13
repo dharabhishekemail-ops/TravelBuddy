@@ -729,7 +729,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Kept only on this phone. It is sent nowhere unless you share it.';
+      'Stored on this phone. TravelBuddy sends it nowhere unless you share it, but your phone\'s own backup may include it.';
 
   @override
   String get childCardEmpty => 'No child cards yet.';
@@ -740,4 +740,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'Some saved child cards could not be read and were set aside on this phone. Check the list and add any that are missing.';
+
+  @override
+  String get childCardShareFailed =>
+      'The card could not be shared. Please try again.';
 }

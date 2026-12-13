@@ -736,7 +736,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Solo se guarda en este teléfono. No se envía a ningún sitio salvo que la compartas.';
+      'Se guarda en este teléfono. TravelBuddy no la envía a ningún sitio salvo que la compartas, pero la copia de seguridad del teléfono puede incluirla.';
 
   @override
   String get childCardEmpty => 'Aún no hay tarjetas infantiles.';
@@ -747,4 +747,8 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'Algunas tarjetas infantiles guardadas no se pudieron leer y se apartaron en este teléfono. Revisa la lista y añade las que falten.';
+
+  @override
+  String get childCardShareFailed =>
+      'No se pudo compartir la tarjeta. Inténtalo de nuevo.';
 }

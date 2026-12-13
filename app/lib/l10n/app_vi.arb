@@ -209,8 +209,9 @@
   "childCardNeedPhone": "Nhập số điện thoại để gọi.",
   "childCardAgeInvalid": "Nhập tuổi từ 0 đến 17.",
   "childCardDeleteConfirm": "Xóa thẻ của {name}? Ảnh cũng sẽ bị xóa.",
-  "childCardPrivacy": "Chỉ lưu trên điện thoại này. Không gửi đi đâu trừ khi bạn chia sẻ.",
+  "childCardPrivacy": "Được lưu trên điện thoại này. TravelBuddy không gửi đi đâu trừ khi bạn chia sẻ, nhưng bản sao lưu của điện thoại có thể bao gồm nó.",
   "childCardEmpty": "Chưa có thẻ trẻ em nào.",
   "childCardEdit": "Sửa thẻ",
-  "childCardRecovered": "Không thể đọc một số thẻ trẻ em đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những thẻ còn thiếu."
+  "childCardRecovered": "Không thể đọc một số thẻ trẻ em đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những thẻ còn thiếu.",
+  "childCardShareFailed": "Không thể chia sẻ thẻ. Vui lòng thử lại."
 }

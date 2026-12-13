@@ -733,7 +733,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Hanya disimpan di ponsel ini. Tidak dikirim ke mana pun kecuali Anda membagikannya.';
+      'Disimpan di ponsel ini. TravelBuddy tidak mengirimnya ke mana pun kecuali Anda membagikannya, tetapi cadangan ponsel Anda mungkin menyertakannya.';
 
   @override
   String get childCardEmpty => 'Belum ada kartu anak.';
@@ -744,4 +744,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'Beberapa kartu anak tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar dan tambahkan yang hilang.';
+
+  @override
+  String get childCardShareFailed =>
+      'Kartu tidak dapat dibagikan. Silakan coba lagi.';
 }

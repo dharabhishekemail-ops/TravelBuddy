@@ -710,7 +710,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get childCardPrivacy => '이 휴대폰에만 보관됩니다. 직접 공유하지 않는 한 어디에도 전송되지 않습니다.';
+  String get childCardPrivacy =>
+      '이 휴대폰에 저장됩니다. 직접 공유하지 않는 한 TravelBuddy는 어디에도 보내지 않지만, 휴대폰 자체 백업에는 포함될 수 있습니다.';
 
   @override
   String get childCardEmpty => '아직 어린이 카드가 없습니다.';
@@ -721,4 +722,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get childCardRecovered =>
       '저장된 일부 어린이 카드를 읽을 수 없어 이 휴대폰에 따로 보관했습니다. 목록을 확인하고 빠진 카드를 추가하세요.';
+
+  @override
+  String get childCardShareFailed => '카드를 공유하지 못했습니다. 다시 시도하세요.';
 }

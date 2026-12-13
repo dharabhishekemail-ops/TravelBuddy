@@ -733,7 +733,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Хранится только на этом телефоне. Никуда не отправляется, пока вы сами ею не поделитесь.';
+      'Хранится на этом телефоне. TravelBuddy никуда её не отправляет, пока вы сами ею не поделитесь, но резервная копия телефона может её включать.';
 
   @override
   String get childCardEmpty => 'Детских карточек пока нет.';
@@ -744,4 +744,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get childCardRecovered =>
       'Некоторые сохранённые детские карточки не удалось прочитать, и они отложены на этом телефоне. Проверьте список и добавьте недостающие.';
+
+  @override
+  String get childCardShareFailed =>
+      'Не удалось поделиться карточкой. Попробуйте ещё раз.';
 }
