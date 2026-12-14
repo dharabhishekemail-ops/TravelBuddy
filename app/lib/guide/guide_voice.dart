@@ -146,6 +146,10 @@ class TtsGuideVoice implements GuideVoice {
     _done = onDone;
     _onWord = onWord;
     _listen();
+    // Old words stop at once, while these are set up.
+    final stopping = replacing
+        ? _tts.stop().then<void>((_) {}, onError: (Object _) {})
+        : null;
     var handedOver = false;
     try {
       if (!_audioSet) {
@@ -160,7 +164,7 @@ class TtsGuideVoice implements GuideVoice {
       if (generation != _generation) return;
       await _tts.setSpeechRate(0.5);
       if (generation != _generation) return;
-      // Stopping old words and waiting for their end share one time limit,
+      // The stop and the old words' end share one time limit from here,
       // counted on a clock that a change of the phone's time does not move.
       final clock = Stopwatch()..start();
       Duration left() {
@@ -168,12 +172,8 @@ class TtsGuideVoice implements GuideVoice {
         return d.isNegative ? Duration.zero : d;
       }
 
-      if (replacing) {
-        try {
-          await _tts.stop().timeout(left(), onTimeout: () {});
-        } catch (_) {
-          // Already silent.
-        }
+      if (stopping != null) {
+        await stopping.timeout(left(), onTimeout: () {});
         if (generation != _generation) return;
       }
       final settling = _settling;

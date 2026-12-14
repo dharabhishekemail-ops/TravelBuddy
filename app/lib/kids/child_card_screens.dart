@@ -671,7 +671,9 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
         ],
       ),
     );
-    if (ok != true || !mounted) return;
+    // A photo copied in meanwhile is settled first; Delete is offered again
+    // once it is.
+    if (ok != true || !mounted || _copying || _storing) return;
     setState(() => _storing = true);
     try {
       await book.delete(_id);

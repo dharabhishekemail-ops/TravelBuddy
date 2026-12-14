@@ -1152,6 +1152,37 @@ void main() {
       expect(find.byType(ChildCardEditorScreen), findsNothing);
     });
 
+    testWidgets('S3 a delete confirmed during a photo copy waits', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final photos = SlowKeepPhotos();
+      final picking = Completer<String?>();
+      final cards = await ChildCardBook.load(photos: photos);
+      final id = cards.newId();
+      await cards.save(ana(id));
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardEditorScreen(
+          cardId: id,
+          picker: (ImageSource s) => picking.future,
+        ),
+      );
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('child-delete')));
+      await tester.pumpAndSettle();
+      picking.complete('/tmp/p.jpg');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('child-confirm-delete')));
+      await tester.pumpAndSettle();
+      expect(cards.card(id), isNotNull);
+      photos.gate.complete();
+      await tester.pumpAndSettle();
+      expect(cards.card(id), isNotNull);
+    });
+
     testWidgets('L5 leaving while the card saves keeps its photo', (
       tester,
     ) async {

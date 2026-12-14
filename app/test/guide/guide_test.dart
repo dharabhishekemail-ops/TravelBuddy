@@ -1270,6 +1270,53 @@ void main() {
       expect(second, 1);
     });
 
+    test('S1 old words stop at once, even if newer words overtake', () async {
+      final voice = TtsGuideVoice(
+        settleTimeout: const Duration(milliseconds: 50),
+      );
+      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await engine('speak.onStart');
+      languageGate = Completer<void>();
+      final b = voice.speak('Two', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        calls.map((c) => c.method),
+        contains('stop'),
+        reason: 'stopped before set-up',
+      );
+      var third = 0;
+      final c = voice.speak(
+        'Three',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => third++,
+      );
+      await engine('speak.onCancel');
+      languageGate!.complete();
+      await Future.wait([b, c]);
+      expect(calls.where((x) => x.method == 'speak'), hasLength(2));
+      expect(third, 0);
+      await engine('speak.onComplete');
+      expect(third, 1);
+    });
+
+    test('S2 old words stop even when set-up of new ones fails', () async {
+      const channel = MethodChannel('flutter_tts');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call);
+            if (call.method == 'setLanguage' && call.arguments == 'xx') {
+              throw PlatformException(code: 'no voice');
+            }
+            return 1;
+          });
+      final voice = TtsGuideVoice();
+      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await engine('speak.onStart');
+      await voice.speak('Two', 'xx', onWord: (_, _) {}, onDone: () {});
+      expect(calls.map((c) => c.method), contains('stop'));
+    });
+
     testWidgets('L7 Today offers the guide to screen readers once', (
       tester,
     ) async {
