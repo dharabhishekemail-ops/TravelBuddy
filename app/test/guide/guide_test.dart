@@ -1063,6 +1063,10 @@ void main() {
         onDone: () => second++,
       );
       expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+      // A late end of the old words would come before these start.
+      await engine('speak.onCancel');
+      expect(second, 0);
+      await engine('speak.onStart');
       await engine('speak.onComplete');
       expect(second, 1);
     });
@@ -1141,6 +1145,10 @@ void main() {
           onDone: () => second++,
         );
         expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+        // A late end of the old words would come before these start.
+        await engine('speak.onCancel');
+        expect(second, 0);
+        await engine('speak.onStart');
         await engine('speak.onComplete');
         expect(second, 1);
       },
@@ -1266,6 +1274,7 @@ void main() {
       await speaking;
       expect(calls.where((c) => c.method == 'speak'), hasLength(2));
       expect(second, 0);
+      await engine('speak.onStart');
       await engine('speak.onComplete');
       expect(second, 1);
     });

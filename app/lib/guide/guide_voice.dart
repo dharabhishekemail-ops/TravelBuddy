@@ -53,6 +53,12 @@ class TtsGuideVoice implements GuideVoice {
   /// that arrives while they are spoken is theirs.
   Completer<void>? _settling;
 
+  /// Endings still owed by stopped words that did not report their end in
+  /// time: if they come late, they are not taken for the current words'.
+  /// The current words' start clears it (the engine ends one before it
+  /// starts the next).
+  int _late = 0;
+
   void _finish() {
     final done = _done;
     _done = null;
@@ -76,6 +82,8 @@ class TtsGuideVoice implements GuideVoice {
   void _ended({required bool cancelled}) {
     if (_settling != null) {
       _settled();
+    } else if (_late > 0) {
+      _late--;
     } else if (_sent) {
       _sent = false;
       _finish();
@@ -100,8 +108,11 @@ class TtsGuideVoice implements GuideVoice {
     if (_listening) return;
     _listening = true;
     _tts
+      ..setStartHandler(() {
+        if (_sent) _late = 0;
+      })
       ..setProgressHandler((_, start, end, _) {
-        if (_sent) _onWord?.call(start, end);
+        if (_sent && _late == 0) _onWord?.call(start, end);
       })
       ..setCompletionHandler(() => _ended(cancelled: false))
       ..setCancelHandler(() => _ended(cancelled: true))
@@ -179,8 +190,12 @@ class TtsGuideVoice implements GuideVoice {
       final settling = _settling;
       if (settling != null) {
         await settling.future.timeout(left(), onTimeout: () {});
-        // No end came in time: stop waiting for it.
-        if (identical(_settling, settling)) _settled();
+        // No end came in time: stop waiting for it, but do not take it for
+        // these words' end if it comes later.
+        if (identical(_settling, settling)) {
+          _settled();
+          _late++;
+        }
         if (generation != _generation) return;
       }
       _sent = true;
@@ -210,7 +225,7 @@ class TtsGuideVoice implements GuideVoice {
     _done = null;
     _onWord = null;
     try {
-      await _tts.stop();
+      await _tts.stop().timeout(settleTimeout, onTimeout: () {});
     } catch (_) {
       // Already silent, or the engine is gone.
     } finally {

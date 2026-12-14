@@ -511,6 +511,9 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   /// A picked photo is being copied in: Save and Delete wait.
   bool _copying = false;
 
+  /// Completes when the photo being copied in is settled.
+  Future<void>? _copied;
+
   /// A save is running: it settles the picked photos itself when it ends.
   bool _saving = false;
   bool _saved = false;
@@ -565,7 +568,16 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       // Save and Delete wait for the copy, so a card is never saved with
       // the photo before it.
       setState(() => _copying = true);
-      final kept = await book.keepPhoto(path, _id);
+      final copied = Completer<void>();
+      _copied = copied.future;
+      final String kept;
+      try {
+        kept = await book.keepPhoto(path, _id);
+      } finally {
+        // Settled (below) before a delete waiting for it goes on.
+        scheduleMicrotask(copied.complete);
+        _copied = null;
+      }
       if (!mounted || _storing || _saved) {
         // Closed, or stored without it, while the photo was being copied:
         // nothing will save it.
@@ -671,9 +683,13 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
         ],
       ),
     );
-    // A photo copied in meanwhile is settled first; Delete is offered again
-    // once it is.
-    if (ok != true || !mounted || _copying || _storing) return;
+    if (ok != true || !mounted || _storing) return;
+    // A photo being copied in meanwhile is settled first.
+    final copied = _copied;
+    if (copied != null) {
+      await copied;
+      if (!mounted || _storing) return;
+    }
     setState(() => _storing = true);
     try {
       await book.delete(_id);

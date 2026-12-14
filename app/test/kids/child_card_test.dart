@@ -1152,7 +1152,7 @@ void main() {
       expect(find.byType(ChildCardEditorScreen), findsNothing);
     });
 
-    testWidgets('S3 a delete confirmed during a photo copy waits', (
+    testWidgets('S3 a delete confirmed during a photo copy waits for it', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({'welcome.seen': true});
@@ -1161,14 +1161,18 @@ void main() {
       final cards = await ChildCardBook.load(photos: photos);
       final id = cards.newId();
       await cards.save(ana(id));
-      await showApp(
-        tester,
-        cards: cards,
-        home: ChildCardEditorScreen(
-          cardId: id,
-          picker: (ImageSource s) => picking.future,
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      Navigator.of(tester.element(find.byType(ChildCardListScreen))).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardView(
+            cardId: id,
+            picker: (ImageSource s) => picking.future,
+          ),
         ),
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-edit')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('child-photo-take')));
       await tester.pump();
       await tester.tap(find.byKey(const Key('child-delete')));
@@ -1177,10 +1181,12 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const Key('child-confirm-delete')));
       await tester.pumpAndSettle();
-      expect(cards.card(id), isNotNull);
+      expect(cards.card(id), isNotNull, reason: 'the copy is still running');
       photos.gate.complete();
       await tester.pumpAndSettle();
-      expect(cards.card(id), isNotNull);
+      expect(cards.card(id), isNull, reason: 'deleted once it is settled');
+      expect(photos.removed, photos.kept, reason: 'with the photo copied in');
+      expect(find.byType(ChildCardListScreen), findsOneWidget);
     });
 
     testWidgets('L5 leaving while the card saves keeps its photo', (
