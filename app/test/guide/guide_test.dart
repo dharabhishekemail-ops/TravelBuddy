@@ -421,7 +421,8 @@ void main() {
           ..writeAsStringSync('x')
           ..setLastModifiedSync(before.add(const Duration(seconds: 5)));
         final store = FilePhotoStore(root: () async => root);
-        await store.sweep((p) => p == used.path, before);
+        // Cards hold file names; the sweep asks by name.
+        await store.sweep((name) => name == 'used.jpg', before);
         expect(orphan.existsSync(), isFalse);
         expect(used.existsSync(), isTrue);
         expect(
@@ -432,9 +433,11 @@ void main() {
         // keep() copies into the same folder.
         final src = File('${root.path}/picked.jpg')..writeAsStringSync('y');
         final kept = await store.keep(src.path, 'card');
-        expect(File(kept).existsSync(), isTrue);
+        expect(kept, isNot(contains('/')), reason: 'a name, not a path');
+        final file = File(store.fileFor(kept)!);
+        expect(file.existsSync(), isTrue);
         await store.remove(kept);
-        expect(File(kept).existsSync(), isFalse);
+        expect(file.existsSync(), isFalse);
         await store.remove(kept);
       },
     );
@@ -572,7 +575,12 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.bySemanticsLabel('Meet your guide'), findsOneWidget);
+      expect(find.bySemanticsLabel('Meet your guide'), findsWidgets);
+      expect(
+        find.bySemanticsLabel(RegExp('Meet your guide.*Meet your guide')),
+        findsNothing,
+        reason: 'never read twice',
+      );
       expect(find.bySemanticsLabel(RegExp('Talk')), findsNothing);
       semantics.dispose();
     });
@@ -664,9 +672,12 @@ void main() {
           ..writeAsStringSync('x')
           ..setLastModifiedSync(DateTime(2020));
         final before = DateTime.now().subtract(const Duration(seconds: 1));
-        final kept = await FilePhotoStore(root: () async => root)
-            .keep(src.path, 'c');
-        expect(File(kept).lastModifiedSync().isAfter(before), isTrue);
+        final store = FilePhotoStore(root: () async => root);
+        final kept = await store.keep(src.path, 'c');
+        expect(
+          File(store.fileFor(kept)!).lastModifiedSync().isAfter(before),
+          isTrue,
+        );
       },
     );
 
@@ -677,9 +688,9 @@ void main() {
         speechTagsFor(
           const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
         ),
-        ['zh-Hant', 'zh-TW', 'zh-HK'],
+        ['zh-TW', 'zh-HK', 'zh-Hant'],
       );
-      expect(speechTagsFor(const Locale('zh')), ['zh', 'zh-CN', 'zh-Hans']);
+      expect(speechTagsFor(const Locale('zh')), ['zh-CN', 'zh-Hans', 'zh']);
       expect(speechTagsFor(const Locale('ja')), ['ja']);
       final voice = FakeVoice(languages: {'zh-TW', 'en-US'});
       await showGuide(
@@ -805,6 +816,84 @@ void main() {
         ]);
       },
     );
+  });
+
+  group('review round 3', () {
+    test('K1 a stop that finishes late never ends newer words', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('flutter_tts');
+      final stopping = Completer<void>();
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'stop') await stopping.future;
+        return 1;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      final voice = TtsGuideVoice();
+      var first = 0;
+      var second = 0;
+      await voice.speak(
+        'One',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => first++,
+      );
+      final stop = voice.stop();
+      await voice.speak(
+        'Two',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => second++,
+      );
+      stopping.complete();
+      await stop;
+      expect(first, 1);
+      expect(second, 0, reason: 'the late stop belonged to the first words');
+    });
+
+    testWidgets('K4 Simplified Chinese prefers the zh-CN voice', (
+      tester,
+    ) async {
+      final voice = FakeVoice(languages: {'zh', 'zh-CN', 'zh-HK'});
+      await showGuide(tester, voice, locale: const Locale('zh'));
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(voice.tag, 'zh-CN');
+      voice.done!();
+      await tester.pump();
+    });
+
+    testWidgets('K5 K6 Today says it opens the guide; a double tap opens one', (
+      tester,
+    ) async {
+      phoneSurface(tester);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: await freshSettings(),
+          book: await currentBook(),
+          medication: await currentMedication(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('today-hear')),
+          matching: find.text('Meet your guide'),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const Key('tab-guide')));
+      await tester.tap(find.byKey(const Key('tab-guide')), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.byType(GuideScreen), findsOneWidget);
+      Navigator.of(tester.element(find.byType(GuideScreen))).pop();
+      await tester.pumpAndSettle();
+      // Closed: it opens again.
+      await scrollAndTap(tester, const Key('today-hear'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GuideScreen), findsOneWidget);
+    });
   });
 }
 

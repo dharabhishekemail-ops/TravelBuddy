@@ -8,14 +8,31 @@ import 'guide_face.dart';
 import 'guide_voice.dart';
 import 'visemes.dart';
 
+bool _guideShowing = false;
+
+/// Opens the guide preview once: a second tap while it opens, or while it is
+/// shown, does nothing.
+Future<void> openGuide(BuildContext context) async {
+  if (_guideShowing) return;
+  _guideShowing = true;
+  try {
+    await Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const GuideScreen()));
+  } finally {
+    _guideShowing = false;
+  }
+}
+
 /// Speech-engine language tags to try for the app's [locale], best first.
 /// Phones name Chinese voices by region (zh-TW, zh-HK, zh-CN), not by script.
 List<String> speechTagsFor(Locale locale) {
   final tag = locale.toLanguageTag();
   if (locale.languageCode == 'zh') {
+    // Region voices first: a bare "zh" can match any Chinese voice,
+    // Cantonese included.
     return locale.scriptCode == 'Hant'
-        ? [tag, 'zh-TW', 'zh-HK']
-        : [tag, 'zh-CN', 'zh-Hans'];
+        ? ['zh-TW', 'zh-HK', tag]
+        : ['zh-CN', 'zh-Hans', tag];
   }
   return [tag];
 }

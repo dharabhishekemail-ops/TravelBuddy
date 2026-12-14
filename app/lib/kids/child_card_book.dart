@@ -35,7 +35,7 @@ class ChildCard {
   /// Where the family is staying.
   final String stay;
 
-  /// Path of the photo kept in the app's own files, if any.
+  /// File name of the photo kept in the app's own files, if any.
   final String? photo;
 
   ChildCard copyWith({
@@ -83,61 +83,92 @@ class ChildCard {
       notes: (j['notes'] as String?) ?? '',
       parentPhone: phone,
       stay: (j['stay'] as String?) ?? '',
-      photo: j['photo'] as String?,
+      // Cards saved before 14-Dec-2026 held a full path: keep the name.
+      photo: switch (j['photo']) {
+        final String p => photoName(p),
+        _ => null,
+      },
     );
   }
 }
 
 /// Where child photos are kept.  The app uses [FilePhotoStore]; tests use an
-/// in-memory stand-in.
+/// in-memory stand-in.  A card stores only the photo's file name: iOS can move
+/// the app's folder on an update, so a full path would point nowhere.
 abstract class PhotoStore {
+  /// Finds the folder; until it is known, [fileFor] answers null.
+  Future<void> init();
+
   /// Copies the picked photo at [sourcePath] into the app's own files and
-  /// returns the kept copy's path.
+  /// returns the kept copy's file name.
   Future<String> keep(String sourcePath, String cardId);
 
-  /// Deletes a kept photo; a missing file is not an error.
-  Future<void> remove(String path);
+  /// The full path of the kept photo [name] now, or null before [init].
+  String? fileFor(String name);
 
-  /// Deletes kept photos written before [before] for which [inUse] answers
-  /// false (left by a deletion that failed, or an editor closed abruptly).
-  /// A photo kept since then is never touched, and [inUse] is asked at the
-  /// moment of deleting, so a card saved meanwhile keeps its photo.
-  Future<void> sweep(bool Function(String path) inUse, DateTime before);
+  /// Deletes a kept photo; a missing file is not an error.
+  Future<void> remove(String name);
+
+  /// Deletes kept photos written before [before] for which [inUse] (asked
+  /// with the file name) answers false: left by a deletion that failed, or an
+  /// editor closed abruptly.  A photo kept since then is never touched, and
+  /// [inUse] is asked at the moment of deleting.
+  Future<void> sweep(bool Function(String name) inUse, DateTime before);
 }
+
+/// The last part of a path, which is what a card stores.
+String photoName(String pathOrName) => pathOrName.split('/').last;
 
 class FilePhotoStore implements PhotoStore {
   FilePhotoStore({Future<Directory> Function()? root})
     : _root = root ?? getApplicationSupportDirectory;
 
   final Future<Directory> Function() _root;
+  String? _dir;
 
-  @override
-  Future<String> keep(String sourcePath, String cardId) async {
+  Future<Directory> _folder() async {
     final dir = Directory('${(await _root()).path}/child_cards');
-    await dir.create(recursive: true);
-    final stamp = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
-    final target = '${dir.path}/$cardId-$stamp.jpg';
-    final copy = await File(sourcePath).copy(target);
-    // A copy can keep the picked photo's old date (iOS); the sweep judges
-    // age by this date, so the copy is stamped as new.
-    await copy.setLastModified(DateTime.now());
-    return target;
+    _dir = dir.path;
+    return dir;
   }
 
   @override
-  Future<void> remove(String path) async {
-    final f = File(path);
+  Future<void> init() async => _folder();
+
+  @override
+  String? fileFor(String name) {
+    final dir = _dir;
+    return dir == null ? null : '$dir/${photoName(name)}';
+  }
+
+  @override
+  Future<String> keep(String sourcePath, String cardId) async {
+    final dir = await _folder();
+    await dir.create(recursive: true);
+    final stamp = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
+    final name = '$cardId-$stamp.jpg';
+    final copy = await File(sourcePath).copy('${dir.path}/$name');
+    // A copy can keep the picked photo's old date (iOS); the sweep judges
+    // age by this date, so the copy is stamped as new.
+    await copy.setLastModified(DateTime.now());
+    return name;
+  }
+
+  @override
+  Future<void> remove(String name) async {
+    final dir = await _folder();
+    final f = File('${dir.path}/${photoName(name)}');
     if (await f.exists()) await f.delete();
   }
 
   @override
-  Future<void> sweep(bool Function(String path) inUse, DateTime before) async {
-    final dir = Directory('${(await _root()).path}/child_cards');
+  Future<void> sweep(bool Function(String name) inUse, DateTime before) async {
+    final dir = await _folder();
     if (!await dir.exists()) return;
     await for (final f in dir.list()) {
       if (f is! File) continue;
       if ((await f.lastModified()).isAfter(before)) continue;
-      if (!inUse(f.path)) await f.delete();
+      if (!inUse(photoName(f.path))) await f.delete();
     }
   }
 }
@@ -154,14 +185,18 @@ class ChildCardBook extends ChangeNotifier {
       photos ?? FilePhotoStore(),
     );
     await book._persistRecovery();
-    // Photos no card uses are deleted (PRV-02); in the background, so a slow
-    // or unanswered file lookup never holds up the app's start.
+    final started = DateTime.now();
+    // In the background, so a slow or unanswered file lookup never holds up
+    // the app's start: find the photo folder (cards show their photos once
+    // it is known), then delete photos no card uses (PRV-02).  A photo of a
+    // card in a change not yet stored counts as in use.
     unawaited(
       book._photos
-          .sweep(
-            (path) => book._cards.any((c) => c.photo == path),
-            DateTime.now(),
-          )
+          .init()
+          .then((_) {
+            book.notifyListeners();
+            return book._photos.sweep(book._photoInUse, started);
+          })
           .catchError((Object _) {}),
     );
     return book;
@@ -175,6 +210,18 @@ class ChildCardBook extends ChangeNotifier {
   final Random _random = Random.secure();
   final List<ChildCard> _cards = [];
   final ChangeQueue _changes = ChangeQueue();
+
+  /// Photos of the cards as they were when the current change began: until
+  /// it is stored (or undone) they stay in use.
+  Set<String> _pinned = const {};
+
+  bool _photoInUse(String name) =>
+      _pinned.contains(name) ||
+      _cards.any((c) => c.photo != null && photoName(c.photo!) == name);
+
+  /// The full path to show [card]'s photo, or null.
+  String? photoFile(String? name) =>
+      name == null ? null : _photos.fileFor(name);
   bool _recovered = false;
   String? _pendingBackup;
   String? _pendingStore;
@@ -263,6 +310,10 @@ class ChildCardBook extends ChangeNotifier {
       _changes.run(() async {
         await _ensureBackup();
         final before = List.of(_cards);
+        _pinned = {
+          for (final c in before)
+            if (c.photo != null) photoName(c.photo!),
+        };
         final T result;
         try {
           result = apply();
@@ -273,6 +324,8 @@ class ChildCardBook extends ChangeNotifier {
             ..addAll(before);
           notifyListeners();
           rethrow;
+        } finally {
+          _pinned = const {};
         }
         notifyListeners();
         if (stored != null) await stored();
@@ -285,10 +338,10 @@ class ChildCardBook extends ChangeNotifier {
       _photos.keep(sourcePath, cardId);
 
   /// Deletes a kept photo that no saved card uses.
-  Future<void> discardPhoto(String path) async {
-    if (_cards.any((c) => c.photo == path)) return;
+  Future<void> discardPhoto(String name) async {
+    if (_photoInUse(photoName(name))) return;
     try {
-      await _photos.remove(path);
+      await _photos.remove(name);
     } catch (_) {}
   }
 

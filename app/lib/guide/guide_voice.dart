@@ -99,9 +99,10 @@ class TtsGuideVoice implements GuideVoice {
       // The engine answers 1 when it accepted the words; anything else means
       // nothing will be said and no handler will fire.
       final accepted = await _tts.speak(text);
-      if (accepted != 1) _finish();
+      if (accepted != 1 && generation == _generation) _finish();
     } catch (_) {
-      _finish();
+      // Only these words end: newer ones started meanwhile keep going.
+      if (generation == _generation) _finish();
     }
   }
 
@@ -109,12 +110,16 @@ class TtsGuideVoice implements GuideVoice {
   @override
   Future<void> stop() async {
     _generation++;
+    // The words being stopped are the ones done now; a speak started while
+    // the engine is stopping has its own ending.
+    final done = _done;
+    _done = null;
     try {
       await _tts.stop();
     } catch (_) {
       // Already silent, or the engine is gone.
     } finally {
-      _finish();
+      done?.call();
     }
   }
 }

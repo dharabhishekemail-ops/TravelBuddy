@@ -22,9 +22,7 @@ class CompanionScreen extends StatelessWidget {
   /// Switches the shell to the Trips tab.
   final VoidCallback onOpenTrips;
 
-  void _openGuide(BuildContext context) =>
-      Navigator.of(context)
-          .push(MaterialPageRoute<void>(builder: (_) => const GuideScreen()));
+  void _openGuide(BuildContext context) => openGuide(context);
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +81,7 @@ class CompanionScreen extends StatelessWidget {
       children: [
         Semantics(
           button: true,
-          label: l.guideHear,
+          label: l.navTalk,
           child: GestureDetector(
             key: const Key('today-guide'),
             onTap: () => _openGuide(context),
@@ -150,8 +148,8 @@ class CompanionScreen extends StatelessWidget {
         const SizedBox(height: 10),
         OutlinedButton.icon(
           key: const Key('today-hear'),
-          icon: const Icon(Icons.volume_up_outlined),
-          label: Text(l.guideHear),
+          icon: const Icon(Icons.record_voice_over_outlined),
+          label: Text(l.navTalk),
           onPressed: () => _openGuide(context),
         ),
         const SizedBox(height: 18),

@@ -2,6 +2,7 @@
 /// sharing without leaving a copy, and every shipped language.
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -33,6 +34,12 @@ class FakePhotos implements PhotoStore {
 
   @override
   Future<void> remove(String path) async => removed.add(path);
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  String? fileFor(String name) => name;
 
   bool Function(String path)? sweptInUse;
   DateTime? sweptBefore;
@@ -638,10 +645,66 @@ void main() {
       await first.save(ana(first.newId(), photo: 'kept/a.jpg'));
       final photos = FakePhotos();
       await ChildCardBook.load(photos: photos);
-      expect(photos.sweptInUse!('kept/a.jpg'), isTrue);
-      expect(photos.sweptInUse!('kept/other.jpg'), isFalse);
+      await pumpEventQueue(); // the sweep starts once the folder is known
+      // Stored as a name; the sweep asks by name.
+      expect(photos.sweptInUse!('a.jpg'), isTrue);
+      expect(photos.sweptInUse!('other.jpg'), isFalse);
       expect(photos.sweptBefore, isNotNull);
     });
+  });
+
+  group('review round 3', () {
+    test(
+      'K2 a photo stays in use while its card\'s change is being stored',
+      () async {
+        final store = SlowStore({});
+        SharedPreferences.setMockInitialValues({});
+        SharedPreferencesStorePlatform.instance = store;
+        final photos = FakePhotos();
+        final book = await ChildCardBook.load(photos: photos);
+        final id = book.newId();
+        await book.save(ana(id, photo: 'a.jpg'));
+        store.hold = Completer<void>();
+        final deleting = book.delete(id);
+        await Future<void>.delayed(Duration.zero);
+        expect(book.card(id), isNull, reason: 'the change is applied');
+        expect(photos.sweptInUse!('a.jpg'), isTrue, reason: 'but not stored');
+        store.hold!.complete();
+        await deleting;
+        expect(photos.sweptInUse!('a.jpg'), isFalse);
+        expect(photos.removed, ['a.jpg']);
+      },
+    );
+
+    test(
+      'K3 a card saved with an old full path finds its photo after an update',
+      () async {
+        final root = Directory.systemTemp.createTempSync('newcontainer');
+        addTearDown(() => root.deleteSync(recursive: true));
+        final dir = Directory('${root.path}/child_cards')..createSync();
+        File('${dir.path}/ana-1.jpg')
+          ..writeAsStringSync('x')
+          ..setLastModifiedSync(DateTime(2026));
+        SharedPreferences.setMockInitialValues({
+          ChildCardBook.storeKey: jsonEncode({
+            'cards': [
+              {
+                ...ana('c').toJson(),
+                'photo': '/var/mobile/Containers/Data/Application/OLD/Library/child_cards/ana-1.jpg',
+              },
+            ],
+          }),
+        });
+        final store = FilePhotoStore(root: () async => root);
+        final book = await ChildCardBook.load(photos: store);
+        expect(book.card('c')!.photo, 'ana-1.jpg');
+        await store.init();
+        expect(book.photoFile('ana-1.jpg'), '${dir.path}/ana-1.jpg');
+        // The sweep keeps it: it is in use by name.
+        await store.sweep((n) => n == 'ana-1.jpg', DateTime.now());
+        expect(File('${dir.path}/ana-1.jpg').existsSync(), isTrue);
+      },
+    );
   });
 
   // GLB-02: the card and its screens in every shipped language, on a narrow
@@ -683,5 +746,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'editor');
     });
+  }
+}
+
+/// A store whose writes wait while [hold] is set and not completed.
+class SlowStore extends InMemorySharedPreferencesStore {
+  SlowStore(super.data) : super.withData();
+  Completer<void>? hold;
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    final h = hold;
+    if (h != null) await h.future;
+    return super.setValue(valueType, key, value);
   }
 }

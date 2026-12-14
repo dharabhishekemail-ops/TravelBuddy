@@ -75,9 +75,7 @@ class _HomeShellState extends State<HomeShell> {
         child: _TabBar(
           current: _tab,
           onSelect: _go,
-          onTalk: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => const GuideScreen())),
+          onTalk: () => openGuide(context),
         ),
       ),
     );

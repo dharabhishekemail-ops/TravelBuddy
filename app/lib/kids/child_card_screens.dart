@@ -155,7 +155,7 @@ class ChildCardListScreen extends StatelessWidget {
             Card(
               child: ListTile(
                 key: Key('child-${c.id}'),
-                leading: _Photo(path: c.photo, size: 48),
+                leading: _Photo(path: book.photoFile(c.photo), size: 48),
                 title: Text(c.name),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
@@ -380,7 +380,12 @@ class ChildCardFace extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (card.photo != null)
-              Center(child: _Photo(path: card.photo, size: 160)),
+              Center(
+                child: _Photo(
+                  path: ChildCardScope.maybeOf(context)?.photoFile(card.photo),
+                  size: 160,
+                ),
+              ),
             if (loc != null && loc.locale.languageCode != 'en') ...[
               _Block(
                 key: const Key('child-face-local'),
@@ -640,7 +645,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
         children: [
           Text(l.childCardPrivacy, key: const Key('child-privacy')),
           const SizedBox(height: 12),
-          Center(child: _Photo(path: _photo, size: 120)),
+          Center(child: _Photo(path: book.photoFile(_photo), size: 120)),
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 8,
