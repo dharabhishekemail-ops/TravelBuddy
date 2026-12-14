@@ -560,14 +560,16 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     setState(() => _picking = true);
     try {
       final path = await widget.picker(source);
-      if (path == null || !mounted) return;
+      // Closed, or the card is being stored meanwhile: too late for a photo.
+      if (path == null || !mounted || _storing || _saved) return;
       // Save and Delete wait for the copy, so a card is never saved with
       // the photo before it.
       setState(() => _copying = true);
       final kept = await book.keepPhoto(path, _id);
-      if (!mounted) {
-        // Closed while the photo was being copied: nothing will save it.
-        await book.discardPhoto(kept);
+      if (!mounted || _storing || _saved) {
+        // Closed, or stored without it, while the photo was being copied:
+        // nothing will save it.
+        unawaited(book.discardPhoto(kept));
         return;
       }
       _picked.add(kept);

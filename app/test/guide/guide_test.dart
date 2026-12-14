@@ -1232,6 +1232,44 @@ void main() {
       expect(clock.elapsedMilliseconds, lessThan(260));
     });
 
+    test('R1 slow set-up does not use up the wait for the old words', () async {
+      const channel = MethodChannel('flutter_tts');
+      var slowLanguage = false;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call);
+            if (call.method == 'setLanguage' && slowLanguage) {
+              await Future<void>.delayed(const Duration(milliseconds: 150));
+            }
+            return 1;
+          });
+      final voice = TtsGuideVoice(
+        settleTimeout: const Duration(milliseconds: 100),
+      );
+      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await engine('speak.onStart');
+      slowLanguage = true;
+      var second = 0;
+      final speaking = voice.speak(
+        'Two',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => second++,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 170));
+      expect(
+        calls.where((c) => c.method == 'speak'),
+        hasLength(1),
+        reason: 'still waiting for the old words to end',
+      );
+      await engine('speak.onCancel');
+      await speaking;
+      expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+      expect(second, 0);
+      await engine('speak.onComplete');
+      expect(second, 1);
+    });
+
     testWidgets('L7 Today offers the guide to screen readers once', (
       tester,
     ) async {

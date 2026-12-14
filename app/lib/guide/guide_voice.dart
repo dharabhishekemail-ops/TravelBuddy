@@ -146,23 +146,8 @@ class TtsGuideVoice implements GuideVoice {
     _done = onDone;
     _onWord = onWord;
     _listen();
-    // One deadline for stopping old words and waiting for their end.
-    final deadline = DateTime.now().add(settleTimeout);
-    Duration left() {
-      final d = deadline.difference(DateTime.now());
-      return d.isNegative ? Duration.zero : d;
-    }
-
     var handedOver = false;
     try {
-      if (replacing) {
-        try {
-          await _tts.stop().timeout(left(), onTimeout: () {});
-        } catch (_) {
-          // Already silent.
-        }
-        if (generation != _generation) return;
-      }
       if (!_audioSet) {
         // iOS: play through the ring/silent switch like a spoken answer, and
         // lower other audio meanwhile.  Does nothing on Android.
@@ -175,6 +160,22 @@ class TtsGuideVoice implements GuideVoice {
       if (generation != _generation) return;
       await _tts.setSpeechRate(0.5);
       if (generation != _generation) return;
+      // Stopping old words and waiting for their end share one time limit,
+      // counted on a clock that a change of the phone's time does not move.
+      final clock = Stopwatch()..start();
+      Duration left() {
+        final d = settleTimeout - clock.elapsed;
+        return d.isNegative ? Duration.zero : d;
+      }
+
+      if (replacing) {
+        try {
+          await _tts.stop().timeout(left(), onTimeout: () {});
+        } catch (_) {
+          // Already silent.
+        }
+        if (generation != _generation) return;
+      }
       final settling = _settling;
       if (settling != null) {
         await settling.future.timeout(left(), onTimeout: () {});
