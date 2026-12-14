@@ -5,6 +5,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+import 'package:travelbuddy/trips/trip_editor.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
@@ -550,4 +553,173 @@ void main() {
       expect(registry.recent.first.name, 'settings.reduceMotion');
     });
   });
+
+  group('review round 1', () {
+    test(
+      'A1 Lina changing one detail of a child card keeps the rest',
+      () async {
+        final w = await World.make();
+        final made = await w.tap('childCard.save', {
+          'name': 'Ana',
+          'age': 6,
+          'parentPhone': '+44 1',
+          'notes': 'Peanut allergy',
+          'stay': 'Hotel Sakura',
+          'photo': 'ana.jpg',
+        });
+        final id = made.facts['id']! as String;
+        await w.tap('childCard.save', {'cardId': id, 'parentPhone': '+44 2'});
+        final c = w.cards.card(id)!;
+        expect(c.parentPhone, '+44 2');
+        expect(c.name, 'Ana');
+        expect(c.notes, 'Peanut allergy');
+        expect(c.stay, 'Hotel Sakura');
+        expect(c.photo, 'ana.jpg');
+        expect(c.age, 6);
+        await w.tap('childCard.save', {'cardId': id, 'age': null});
+        expect(w.cards.card(id)!.age, isNull, reason: 'null clears the age');
+        expect(
+          await w.lina('childCard.save', {'name': 'Ben'}),
+          isA<ActionNeedsTap>(),
+        );
+        expect(
+          () => w.tap('childCard.save', {'name': 'Ben'}),
+          throwsArgumentError,
+          reason: 'a new card needs a phone',
+        );
+        expect(
+          () => w.tap('childCard.save', {'cardId': 'gone', 'notes': 'x'}),
+          throwsArgumentError,
+          reason: 'no such card to change',
+        );
+      },
+    );
+
+    testWidgets('A2 deleting a trip that is already gone closes the editor', (
+      tester,
+    ) async {
+      phoneSurface(tester);
+      final settings = await freshSettings();
+      final book = await currentBook();
+      final t = await book.createTrip(title: 'Rome', destination: 'IT');
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: settings,
+          book: book,
+          medication: await currentMedication(),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => TripEditorScreen(tripId: t.id),
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await scrollAndTap(tester, const Key('trip-delete'));
+      await tester.pumpAndSettle();
+      await book.deleteTrip(t.id);
+      await tester.tap(find.byKey(const Key('confirm-delete')));
+      await tester.pumpAndSettle();
+      expect(find.byType(TripEditorScreen), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('A3 a refused welcome flag does not fail a created trip', () async {
+      SharedPreferences.setMockInitialValues({});
+      final store = WelcomeRefusingStore();
+      SharedPreferencesStorePlatform.instance = store;
+      final settings = await AppSettings.load();
+      final w = World(
+        await currentBook(),
+        await currentMedication(),
+        settings,
+        await ChildCardBook.load(photos: NamePhotos()),
+      );
+      final r = done(
+        await w.lina('trip.create', {'title': 'Kyoto', 'destination': 'JP'}),
+      );
+      expect(r.canUndo, isTrue);
+      expect(w.trips.trips, hasLength(1));
+    });
+
+    test('A4 Undo never overwrites a later edit', () async {
+      final w = await World.make();
+      final made = done(
+        await w.lina('trip.create', {'title': 'Kyoto', 'destination': 'JP'}),
+      );
+      final id = w.trips.active!.id;
+      final up = done(
+        await w.lina('trip.update', {'tripId': id, 'place': 'Gion'}),
+      );
+      await w.trips.updateTrip(w.trips.trip(id)!.copyWith(title: 'Kyoto 2'));
+      expect(await w.registry.undo(up), isFalse);
+      expect(await w.registry.undo(made), isFalse);
+      expect(w.trips.trip(id)!.title, 'Kyoto 2');
+      expect(up.canUndo, isTrue, reason: 'nothing was undone');
+
+      final other = await w.trips.createTrip(title: 'Rome', destination: 'IT');
+      final act = done(await w.lina('trip.setActive', {'tripId': id}));
+      await w.trips.setActive(other.id);
+      expect(await w.registry.undo(act), isFalse);
+      expect(w.trips.active!.id, other.id);
+    });
+
+    test('A5 a dragged slider is one entry and keeps Lina\'s Undo', () async {
+      final w = await World.make();
+      final made = done(
+        await w.lina('trip.create', {'title': 'Kyoto', 'destination': 'JP'}),
+      );
+      for (var i = 0; i < 40; i++) {
+        await w.tap('settings.textSize', {'scale': 1 + i / 100});
+      }
+      expect(w.registry.recent, hasLength(2));
+      expect(w.registry.recent.last, same(made));
+      expect(await w.registry.undo(made), isTrue);
+    });
+
+    test('A6 a child\'s details are never kept in the history', () async {
+      final w = await World.make();
+      await w.tap('childCard.save', {
+        'name': 'Ana',
+        'parentPhone': '+44 7700 900123',
+        'notes': 'Peanut allergy',
+      });
+      final args = w.registry.recent.first.args;
+      expect(args['name'], '…');
+      expect(args['parentPhone'], '…');
+      expect(args['notes'], '…');
+      expect(args.toString(), isNot(contains('7700')));
+      await w.tap('trip.addTraveler', {'name': 'Priya'});
+      expect(w.registry.recent.first.args['name'], '…');
+    });
+
+    test('A7 a trip cannot be renamed to nothing', () async {
+      final w = await World.make();
+      final t = await w.trips.createTrip(title: 'Rome', destination: 'IT');
+      expect(
+        await w.lina('trip.update', {'tripId': t.id, 'title': '  '}),
+        isA<ActionInvalid>(),
+      );
+      expect(w.trips.trip(t.id)!.title, 'Rome');
+    });
+  });
+}
+
+/// A phone that refuses to store the welcome flag.
+class WelcomeRefusingStore extends InMemorySharedPreferencesStore {
+  WelcomeRefusingStore() : super.empty();
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) =>
+      key.endsWith(TripBook.welcomeKey)
+      ? Future.value(false)
+      : super.setValue(valueType, key, value);
 }

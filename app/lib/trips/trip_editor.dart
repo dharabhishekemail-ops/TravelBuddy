@@ -190,6 +190,8 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       await actions.perform('trip.delete', {'tripId': trip.id});
+    } on ArgumentError {
+      // Already gone (deleted elsewhere meanwhile): nothing left to delete.
     } on StorageRefused {
       messenger.showSnackBar(SnackBar(content: Text(l.saveFailed)));
       return;

@@ -41,6 +41,7 @@ class ParamSpec {
     this.required = false,
     this.nullable = false,
     this.choices = const [],
+    this.sensitive = false,
   });
 
   final String name;
@@ -51,6 +52,10 @@ class ParamSpec {
   /// An explicit null clears the value (for example a trip's dates).
   final bool nullable;
   final List<String> choices;
+
+  /// Personal details (a child's name, a phone number): used to run the
+  /// action, never kept in the action history.
+  final bool sensitive;
 
   static final _date = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
@@ -197,8 +202,10 @@ class ActionResult {
   final Map<String, Object?> facts;
   final Presentation? show;
 
-  /// Reverses a *change*; null when there is nothing to reverse.
-  final Future<void> Function()? undo;
+  /// Reverses a *change*; null when there is nothing to reverse.  Answers
+  /// false, changing nothing, when the item has changed since: Undo never
+  /// overwrites a later edit.
+  final Future<bool> Function()? undo;
 }
 
 /// The inputs of one run, checked against the spec.
@@ -379,7 +386,7 @@ class ActionRegistry extends ChangeNotifier {
   Future<bool> undo(ActionRecord record) async {
     final undo = record.result.undo;
     if (undo == null || record.undone) return false;
-    await undo();
+    if (!await undo()) return false;
     record.undone = true;
     notifyListeners();
     return true;
@@ -396,11 +403,25 @@ class ActionRegistry extends ChangeNotifier {
     final result = await action.run(ActionArgs(args, at));
     final record = ActionRecord(
       name: action.spec.name,
-      args: args,
+      args: {
+        for (final p in action.spec.params)
+          if (args.containsKey(p.name))
+            p.name: p.sensitive ? '…' : args[p.name],
+      },
       origin: origin,
       at: at,
       result: result,
     );
+    // Repeats with nothing to undo (a slider being dragged) are one entry,
+    // so they never push an Undo out of the history.
+    final last = _recent.lastOrNull;
+    if (last != null &&
+        last.name == record.name &&
+        last.origin == origin &&
+        last.result.undo == null &&
+        result.undo == null) {
+      _recent.removeLast();
+    }
     _recent.add(record);
     if (_recent.length > keep) _recent.removeAt(0);
     notifyListeners();

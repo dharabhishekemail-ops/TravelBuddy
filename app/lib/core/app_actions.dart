@@ -3,6 +3,8 @@
 /// will call them through [ActionRegistry.invoke].
 library;
 
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../kids/child_card_book.dart';
@@ -98,6 +100,10 @@ const _tripFields = [
 
 CalendarDate? _date(String? s) => s == null ? null : CalendarDate.parse(s);
 
+/// The trip is still exactly as an action left it.
+bool _same(Trip? now, Trip then) =>
+    now != null && jsonEncode(now.toJson()) == jsonEncode(then.toJson());
+
 Map<String, Object?> _tripFacts(Trip t, Trip? active) => {
   'id': t.id,
   'title': t.title,
@@ -149,16 +155,21 @@ List<AppAction> tripActions(TripBook book) => [
         replyLanguage: a.get<String>('replyLanguage'),
         localLanguage: a.get<String>('localLanguage'),
       );
-      // A trip exists: the welcome screen is done with (ACC-01).
-      await book.markWelcomeSeen();
+      // A trip exists: the welcome screen is done with (ACC-01).  The trip
+      // already hides it, so a refused write here does not fail the action.
+      try {
+        await book.markWelcomeSeen();
+      } catch (_) {}
       return ActionResult(
         facts: _tripFacts(trip, book.active),
         show: Presentation(AppScreen.trip, id: trip.id),
         undo: () async {
+          if (!_same(book.trip(trip.id), trip)) return false;
           await book.deleteTrip(trip.id);
           if (before != null && book.trip(before) != null) {
             await book.setActive(before);
           }
+          return true;
         },
       );
     },
@@ -174,6 +185,10 @@ List<AppAction> tripActions(TripBook book) => [
     (a) async {
       final old = book.trip(a.need<String>('tripId'));
       if (old == null) throw ArgumentError.value(a.get('tripId'), 'tripId');
+      final title = a.get<String>('title');
+      if (title != null && title.trim().isEmpty) {
+        throw ArgumentError.value(title, 'title', 'a trip needs a name');
+      }
       String? Function()? keepOr(String k) =>
           a.has(k) ? () => a.get<String>(k) : null;
       final updated = await book.updateTrip(
@@ -192,7 +207,9 @@ List<AppAction> tripActions(TripBook book) => [
         facts: _tripFacts(updated, book.active),
         show: Presentation(AppScreen.trip, id: updated.id),
         undo: () async {
-          if (book.trip(old.id) != null) await book.updateTrip(old);
+          if (!_same(book.trip(old.id), updated)) return false;
+          await book.updateTrip(old);
+          return true;
         },
       );
     },
@@ -211,9 +228,13 @@ List<AppAction> tripActions(TripBook book) => [
       return ActionResult(
         facts: _tripFacts(book.trip(id)!, book.active),
         show: const Presentation(AppScreen.today),
-        undo: () => book.setActive(
-          before != null && book.trip(before) != null ? before : null,
-        ),
+        undo: () async {
+          if (book.active?.id != id) return false;
+          await book.setActive(
+            before != null && book.trip(before) != null ? before : null,
+          );
+          return true;
+        },
       );
     },
   ),
@@ -225,8 +246,19 @@ List<AppAction> tripActions(TripBook book) => [
           'as "Mum", and whether they need step-free routes).',
       risk: ActionRisk.commit,
       params: [
-        ParamSpec('name', ParamKind.text, 'Their name.', required: true),
-        ParamSpec('label', ParamKind.text, 'A label to tell them apart.'),
+        ParamSpec(
+          'name',
+          ParamKind.text,
+          'Their name.',
+          required: true,
+          sensitive: true,
+        ),
+        ParamSpec(
+          'label',
+          ParamKind.text,
+          'A label to tell them apart.',
+          sensitive: true,
+        ),
         ParamSpec('stepFree', ParamKind.flag, 'Needs step-free routes.'),
       ],
     ),
@@ -567,44 +599,77 @@ List<AppAction> childCardActions(ChildCardBook book) => [
     const ActionSpec(
       name: 'childCard.save',
       description:
-          'Saves a child card (new if cardId is not given): name and '
-          'parent phone required.',
+          'Saves a child card.  Without cardId a new card is made and name '
+          'and parentPhone are required; with cardId only the given fields '
+          'change (null clears age).',
       risk: ActionRisk.commit,
       params: [
         ParamSpec('cardId', ParamKind.text, 'The card to change, if any.'),
-        ParamSpec('name', ParamKind.text, 'The child\'s name.', required: true),
+        ParamSpec(
+          'name',
+          ParamKind.text,
+          'The child\'s name.',
+          sensitive: true,
+        ),
         ParamSpec('age', ParamKind.number, 'Age, 0-17.', nullable: true),
-        ParamSpec('notes', ParamKind.text, 'Allergies and medical notes.'),
+        ParamSpec(
+          'notes',
+          ParamKind.text,
+          'Allergies and medical notes.',
+          sensitive: true,
+        ),
         ParamSpec(
           'parentPhone',
           ParamKind.text,
           'A parent\'s phone number.',
-          required: true,
+          sensitive: true,
         ),
-        ParamSpec('stay', ParamKind.text, 'Where the family is staying.'),
+        ParamSpec(
+          'stay',
+          ParamKind.text,
+          'Where the family is staying.',
+          sensitive: true,
+        ),
         ParamSpec(
           'photo',
           ParamKind.text,
           'A kept photo\'s name (screens only).',
           nullable: true,
+          sensitive: true,
         ),
       ],
     ),
     (a) async {
-      final id = a.get<String>('cardId') ?? book.newId();
+      final given = a.get<String>('cardId');
+      final old = given == null ? null : book.card(given);
+      if (given != null && old == null && a.has('cardId')) {
+        // The screens name the card they are making; a request to change a
+        // card that is not there is a mistake.
+        if (!a.has('name') || !a.has('parentPhone')) {
+          throw ArgumentError.value(given, 'cardId', 'no such card');
+        }
+      }
+      final id = given ?? book.newId();
       final age = a.get<double>('age');
       if (age != null && (age != age.roundToDouble() || age < 0 || age > 17)) {
         throw ArgumentError.value(age, 'age', '0-17');
       }
+      String text(String k, String? was) =>
+          a.has(k) ? (a.get<String>(k) ?? '') : (was ?? '');
+      final name = text('name', old?.name);
+      final phone = text('parentPhone', old?.parentPhone);
+      if (name.trim().isEmpty || phone.trim().isEmpty) {
+        throw ArgumentError.value(name, 'name', 'name and phone are required');
+      }
       await book.save(
         ChildCard(
           id: id,
-          name: a.need<String>('name'),
-          age: age?.toInt(),
-          notes: a.get<String>('notes') ?? '',
-          parentPhone: a.need<String>('parentPhone'),
-          stay: a.get<String>('stay') ?? '',
-          photo: a.get<String>('photo'),
+          name: name,
+          age: a.has('age') ? age?.toInt() : old?.age,
+          notes: text('notes', old?.notes),
+          parentPhone: phone,
+          stay: text('stay', old?.stay),
+          photo: a.has('photo') ? a.get<String>('photo') : old?.photo,
         ),
       );
       return ActionResult(

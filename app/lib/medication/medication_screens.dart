@@ -563,6 +563,8 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     if (ok != true) return;
     try {
       await actions.perform('medicine.delete', {'planId': p.id});
+    } on ArgumentError {
+      // Already gone (deleted elsewhere meanwhile): nothing left to delete.
     } on StorageRefused {
       if (mounted) setState(() => _error = l.saveFailed);
       return;
