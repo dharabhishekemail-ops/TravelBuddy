@@ -759,7 +759,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navTrips => 'Seyahatler';
 
   @override
-  String get navTalk => 'Rehberinle tanış';
+  String navTalk(String name) {
+    return '$name ile tanış';
+  }
 
   @override
   String get aiGuideLabel => 'Yapay zekâ rehberi';
@@ -774,11 +776,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get todaySeeTrip => 'Seyahatimi gör';
 
   @override
-  String get guideTitle => 'Rehberin';
-
-  @override
-  String get guideGreeting =>
-      'Merhaba! Ben yapay zekâ rehberinim. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.';
+  String guideGreeting(String name) {
+    return 'Merhaba! Ben $name, yapay zekâ rehberin. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.';
+  }
 
   @override
   String get guideHear => 'Rehberini dinle';

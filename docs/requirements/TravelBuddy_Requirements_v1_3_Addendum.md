@@ -2,7 +2,8 @@
 
 **Status:** approved by Abhishek Dhar on 8-Dec-2026 ("fold it in PRD and Requirements to be implemented").
 **Relation to v1.2:** v1.2 (`TravelBuddy_Product_Requirements_v1_2.pdf`, 92 requirements, UC-01 to UC-69) stays
-the specification of record, unchanged.  This addendum adds 17 requirements and use cases UC-70 to UC-81.
+the specification of record, unchanged.  This addendum adds 19 requirements and use cases UC-70 to UC-83 (HUM-03,
+HUM-04, UC-82 and UC-83 added on 14-Dec-2026 at Abhishek's request, below).
 Together they are v1.3.  Where an item extends a v1.2 requirement, that requirement's acceptance conditions still
 hold in full.  The tags and the four ship-decision steps work as in v1.2: PILOT, then BOTH, then SCALE.
 
@@ -64,6 +65,49 @@ confirmed before it is stated (INT-03, ART-04): a platform, a fare or an exit nu
 * A scene that does not contain the asked-for thing never gets an invented location.
 * Every fact in the answer carries its source status.
 * The frame is not stored unless the traveler saves it (ART-06).
+
+**HUM-03 PILOT - Everything by conversation, and the screen agrees.** Extends CON-02, UX-01 and the v1.2 promise
+"one conversation controls maps, tickets and guidance".  Added 14-Dec-2026 (Abhishek: "whatever can be done via GUI
+can be done over natural language spoken in any language conversing with her"; "we don't want GUI to say something
+else and she is doing something else").
+
+* Every action a screen offers can also be asked of the guide, by voice or typing, in any language the app supports
+  for conversation; the guide answers in the traveler's language.
+* Screen and guide use one set of actions: a request to the guide runs the same action as the button, with the
+  same checks, so their results cannot differ.
+* What the guide says is what the screen shows.  When she answers ("find me the nearest ticket office"), the screen
+  opens the same map, route, ticket or card, and the step she is speaking is the step highlighted.  When she changes
+  something (a trip item, a reminder), the change appears at once, marked as made by the guide, with Undo.
+* Consequential actions (paying, booking, sending a message, sharing location, calling) are prepared by the guide
+  and need the traveler's tap on screen (SAF-01, PRV-01); she never says something was done before it was.
+* Where she cannot do something yet, she says so and shows where to do it on screen.
+* Context she may use, each only as consented: the active trip, the place (LOC-01), what the camera shows
+  (HUM-02), the time and the conversation so far.
+
+*Accept when:*
+
+* An automated check finds an action for every control on every screen, and a recorded request for each action in
+  English, Bengali and Japanese that runs it.
+* For a set of recorded spoken requests, the screen state after the guide's answer equals the state after doing the
+  same by touch, and her spoken words match what the screen shows.
+* A consequential action asked by voice is never completed without a tap.
+
+**HUM-04 PILOT - A personal guide.** Extends CON-01, CON-03 and CON-05.  Added 14-Dec-2026 (Abhishek: "make her
+personal").
+
+* The guide has a name (Lina, written in the script of the app language) and, with consent, calls the traveler by
+  the name they choose.
+* The traveler can change her name, tone (CON-03) and voice, independent of the app language.
+* She remembers what the traveler allows (for example an allergy, a travel preference, an emergency contact),
+  only on the phone, and shows that memory as a list that can be edited or erased at once (PRV-01, PRV-02).
+* She greets and suggests from the traveler's day (the next train, a due reminder), briefly (HUM-01).
+* She is always shown and introduced as an AI guide, never as a person (CON-01).
+
+*Accept when:*
+
+* A traveler sets their name and a remembered fact, sees both used in the next exchange, then erases them and
+  they are no longer used or stored.
+* Her name, tone and voice can be changed without changing the app language, and the changes survive a restart.
 
 ## UXQ - Experience quality
 
@@ -269,8 +313,10 @@ taking into account time, distance and members' needs.
 | UC-79 | KID-03 | A family finds a lift route and a baby-changing room at a station |
 | UC-80 | GRP-01, GRP-02 | Four friends share a trip, change a booking and settle costs in two currencies |
 | UC-81 | GRP-03, GRP-04 | A group splits up in a market, regroups and votes on dinner |
+| UC-82 | HUM-03 | A traveler asks in Bengali for the nearest ticket office; the map and the highlighted step follow Lina's words, then she adds a museum to tomorrow and the trip screen shows it with Undo |
+| UC-83 | HUM-04 | A traveler tells Lina their name and nut allergy, she uses both, then the traveler erases them |
 
 ## Work packages
 
-HUM-01 and HUM-02 go to WP-28, UXQ-01 to WP-29, SOL and WSF to WP-36, KID to WP-37 and GRP to WP-38 (see
-`docs/WORK_PACKAGES.md`).  `tools/check_traceability.py` counts all 109 requirements of v1.3.
+HUM-01 to HUM-04 go to WP-28, UXQ-01 to WP-29, SOL and WSF to WP-36, KID to WP-37 and GRP to WP-38 (see
+`docs/WORK_PACKAGES.md`).  `tools/check_traceability.py` counts all 111 requirements of v1.3.

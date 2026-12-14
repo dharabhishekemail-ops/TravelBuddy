@@ -13,10 +13,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/guide/guide_face.dart';
+import 'package:travelbuddy/guide/guide_name.dart';
 import 'package:travelbuddy/guide/guide_screen.dart';
 import 'package:travelbuddy/guide/guide_voice.dart';
 import 'package:travelbuddy/guide/visemes.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
+import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/kids/child_card_screens.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
 import 'package:travelbuddy/screens/interpreter_screen.dart';
@@ -216,6 +218,25 @@ void main() {
     });
   });
 
+  group('Lina', () {
+    test('her name is written in the script of the app language', () {
+      expect(guideName(const Locale('en')), 'Lina');
+      expect(guideName(const Locale('de')), 'Lina');
+      expect(guideName(const Locale('ja')), 'リナ');
+      expect(guideName(const Locale('ko')), '리나');
+      expect(guideName(const Locale('bn')), 'লিনা');
+      expect(
+        guideName(
+          const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+        ),
+        '莉娜',
+      );
+      final ja = lookupAppLocalizations(const Locale('ja'));
+      expect(ja.guideGreeting(guideName(const Locale('ja'))), contains('リナ'));
+      expect(ja.navTalk('リナ'), contains('リナ'));
+    });
+  });
+
   group('guide pictures', () {
     testWidgets('Today loads two pictures; the guide screen loads all', (
       tester,
@@ -285,10 +306,10 @@ void main() {
       final clock = FakeClock();
       await showGuide(tester, voice, clock: clock.call);
       const greeting =
-          "Hello! I'm your AI guide. I'll help you find your way, talk with people and stay safe on your trip.";
+          "Hello! I'm Lina, your AI guide. I'll help you find your way, talk with people and stay safe on your trip.";
       expect(find.text(greeting), findsOneWidget);
       expect(find.byKey(const Key('guide-note')), findsOneWidget);
-      expect(find.text('AI guide'), findsOneWidget);
+      expect(find.text('Lina · AI guide'), findsOneWidget);
       expect(mouthOf(tester), Viseme.rest);
 
       await tester.tap(find.byKey(const Key('guide-hear')));
@@ -680,9 +701,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.bySemanticsLabel('Meet your guide'), findsWidgets);
+      expect(find.bySemanticsLabel('Meet Lina'), findsWidgets);
       expect(
-        find.bySemanticsLabel(RegExp('Meet your guide.*Meet your guide')),
+        find.bySemanticsLabel(RegExp('Meet Lina.*Meet Lina')),
         findsNothing,
         reason: 'never read twice',
       );
@@ -994,7 +1015,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('today-hear')),
-          matching: find.text('Meet your guide'),
+          matching: find.text('Meet Lina'),
         ),
         findsOneWidget,
       );
@@ -1531,13 +1552,13 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const Key('today-guide')),
-          matching: find.bySemanticsLabel('Meet your guide'),
+          matching: find.bySemanticsLabel('Meet Lina'),
         ),
         findsNothing,
       );
-      expect(find.bySemanticsLabel('AI guide'), findsWidgets);
+      expect(find.bySemanticsLabel('Lina, AI guide'), findsWidgets);
       expect(
-        find.bySemanticsLabel(RegExp('Meet your guide')),
+        find.bySemanticsLabel(RegExp('Meet Lina')),
         findsNWidgets(2),
         reason: 'the Today button and the tab bar',
       );

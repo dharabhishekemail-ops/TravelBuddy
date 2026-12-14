@@ -1,0 +1,53 @@
+# Lina: everything by conversation, and the screen agrees (HUM-03, HUM-04)
+
+Design note, 14-Dec-2026.  Screens: design canvas, page "Lina · talk to do anything"
+(https://claude.ai/artifact/DH6Smr6RZAXrcVtMVAh7dq).
+
+## The rule
+
+**What Lina says is what the screen shows.**  There is one set of actions in the app.  A button and a request to
+Lina run the same action, with the same checks, so they cannot disagree.
+
+```
+ touch ──► Action ◄── Lina (speech / text, any language)
+             │
+             ├─ runs on the app's own state (trips, wallet, reminders, child cards, settings)
+             ├─ the screen shows the result (the same screen a tap would open), marked "by Lina", with Undo
+             └─ Lina says the result, from the action's result - never from her own guess
+```
+
+## The parts
+
+1. **Action registry** (`lib/actions/`).  Each thing a screen can do is declared once: a name
+   (`trip.addItem`), its typed parameters, a description the language model reads, a risk level, and the function
+   that runs it.  The screens call these functions instead of doing the work inline.  A test walks every screen and
+   fails if a control does something that is not a registered action (HUM-03 acceptance 1).
+2. **Risk levels.**  *Look* (show a ticket, open a map) runs at once.  *Change* (add a trip item, set a reminder)
+   runs at once and shows Undo.  *Commit* (pay, book, send, share location, call) is prepared and shown; only the
+   traveler's tap runs it.  Lina is told the level and words her answer to match ("I've prepared it, tap Send").
+3. **Presenter.**  Every action result names what to show: a screen and the item or step to highlight.  The app
+   opens it beside the conversation (UX-01: the useful prop).  For a route, Lina speaks one step at a time and the
+   presenter highlights that step; the words and the highlight come from the same step list.
+4. **Conversation engine** (WP-11).  A multilingual model with function calling receives: the traveler's words
+   (speech recognised on the phone where the language allows, else in the service), the list of actions with their
+   descriptions, and the consented context (trip, place, time, the current screen, a camera frame when the traveler
+   asks with the camera open).  It answers with action calls and words.  The app runs the calls through the
+   registry, then lets Lina speak the result.  She answers in the traveler's language; the screen stays in the app
+   language.
+5. **Memory** (HUM-04).  Facts the traveler allows Lina to keep (name, allergy, preferences, emergency contact) are
+   stored on the phone only, listed on "Lina and you", editable and erasable at once.  Nothing is sent except what a
+   single request needs.
+6. **Honesty.**  An action that does not exist yet is not invented: Lina says she cannot do it yet and the presenter
+   shows where it is on screen.  She never reports something done before the action returned success.
+
+## What can be built now, and what waits
+
+| Step | Needs | Status |
+|---|---|---|
+| Name in the app, greeting, labels in 18 languages | nothing | done 14-Dec-2026 ("Meet Lina": she cannot hold a conversation yet, so the button does not promise one) |
+| Action registry for the existing screens (trips, reminders, child cards, settings, help) and the parity test | nothing | next |
+| Presenter (open and highlight from an action result) | registry | next |
+| "Lina and you" screen: her name, your name, tone, memory list | nothing | next |
+| Conversation engine, speech recognition, any language | the model key and budget (WP-11, Abhishek's cost decision) | waiting |
+| Camera context in conversation | WP-11 and HUM-02 | waiting |
+| Routes and maps (the ticket office example) | a maps and transit source (WP-20, cost decision) | waiting |

@@ -755,7 +755,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navTrips => 'الرحلات';
 
   @override
-  String get navTalk => 'تعرّف على مرشدك';
+  String navTalk(String name) {
+    return 'تعرّف على $name';
+  }
 
   @override
   String get aiGuideLabel => 'مرشد بالذكاء الاصطناعي';
@@ -770,11 +772,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get todaySeeTrip => 'عرض رحلتي';
 
   @override
-  String get guideTitle => 'مرشدك';
-
-  @override
-  String get guideGreeting =>
-      'مرحبًا! أنا مرشدك بالذكاء الاصطناعي. سأساعدك في معرفة طريقك والتحدث مع الناس والبقاء آمنًا في رحلتك.';
+  String guideGreeting(String name) {
+    return 'مرحبًا! أنا $name، مرشدتك بالذكاء الاصطناعي. سأساعدك في معرفة طريقك والتحدث مع الناس والبقاء آمنًا في رحلتك.';
+  }
 
   @override
   String get guideHear => 'استمع إلى مرشدك';

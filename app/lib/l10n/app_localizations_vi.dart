@@ -759,7 +759,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get navTrips => 'Chuyến đi';
 
   @override
-  String get navTalk => 'Gặp hướng dẫn viên';
+  String navTalk(String name) {
+    return 'Gặp $name';
+  }
 
   @override
   String get aiGuideLabel => 'Hướng dẫn viên AI';
@@ -774,11 +776,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get todaySeeTrip => 'Xem chuyến đi';
 
   @override
-  String get guideTitle => 'Hướng dẫn viên của bạn';
-
-  @override
-  String get guideGreeting =>
-      'Xin chào! Tôi là hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.';
+  String guideGreeting(String name) {
+    return 'Xin chào! Tôi là $name, hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.';
+  }
 
   @override
   String get guideHear => 'Nghe hướng dẫn viên';

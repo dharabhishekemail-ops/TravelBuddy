@@ -1028,9 +1028,15 @@
   "@navTrips": {
     "description": "Tab label."
   },
-  "navTalk": "Meet your guide",
+  "navTalk": "Meet {name}",
   "@navTalk": {
-    "description": "Accessibility label and tooltip of the round button in the middle of the tab bar; opens the guide preview. Conversation is not built yet, so it must not promise talking."
+    "description": "The round talk button and the Today button that open the guide.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
   },
   "aiGuideLabel": "AI guide",
   "@aiGuideLabel": {
@@ -1048,13 +1054,15 @@
   "@todaySeeTrip": {
     "description": "Main button on Today when a trip is active."
   },
-  "guideTitle": "Your guide",
-  "@guideTitle": {
-    "description": "Title of the guide preview screen."
-  },
-  "guideGreeting": "Hello! I'm your AI guide. I'll help you find your way, talk with people and stay safe on your trip.",
+  "guideGreeting": "Hello! I'm {name}, your AI guide. I'll help you find your way, talk with people and stay safe on your trip.",
   "@guideGreeting": {
-    "description": "Spoken aloud by the guide in this language and shown as a caption. Keep it short and warm."
+    "description": "The guide's greeting, spoken and shown as the caption. Name: the guide's name in this language's script.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
   },
   "guideHear": "Hear your guide",
   "@guideHear": {

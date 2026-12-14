@@ -1428,11 +1428,11 @@ abstract class AppLocalizations {
   /// **'Trips'**
   String get navTrips;
 
-  /// Accessibility label and tooltip of the round button in the middle of the tab bar; opens the guide preview. Conversation is not built yet, so it must not promise talking.
+  /// The round talk button and the Today button that open the guide.
   ///
   /// In en, this message translates to:
-  /// **'Meet your guide'**
-  String get navTalk;
+  /// **'Meet {name}'**
+  String navTalk(String name);
 
   /// Label on the guide's face; the guide is always disclosed as AI (CON-01).
   ///
@@ -1458,17 +1458,11 @@ abstract class AppLocalizations {
   /// **'See my trip'**
   String get todaySeeTrip;
 
-  /// Title of the guide preview screen.
+  /// The guide's greeting, spoken and shown as the caption. Name: the guide's name in this language's script.
   ///
   /// In en, this message translates to:
-  /// **'Your guide'**
-  String get guideTitle;
-
-  /// Spoken aloud by the guide in this language and shown as a caption. Keep it short and warm.
-  ///
-  /// In en, this message translates to:
-  /// **'Hello! I\'m your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.'**
-  String get guideGreeting;
+  /// **'Hello! I\'m {name}, your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.'**
+  String guideGreeting(String name);
 
   /// Button that makes the guide speak.
   ///

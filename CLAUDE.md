@@ -28,7 +28,8 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   reviewed combination because Abhishek can test it himself, not a limit on the product.
 * **The specification of record is Requirements v1.2 (all 92 requirements and 69 use cases, worldwide) plus
   the v1.3 addendum Abhishek approved on 8-Dec-2026 (`docs/requirements/TravelBuddy_Requirements_v1_3_Addendum.md`:
-  17 requirements HUM, UXQ, SOL, WSF, KID, GRP and UC-70 to UC-81).  Nothing in either is dropped, softened or
+  17 requirements HUM, UXQ, SOL, WSF, KID, GRP and UC-70 to UC-81; HUM-03 "everything by conversation, and the
+  screen agrees" and HUM-04 "a personal guide" with UC-82 and UC-83 added at his request on 14-Dec-2026).  Nothing in either is dropped, softened or
   replaced by a session's opinion.**  The addendum's intent is paramount: the guide must feel human-like
   (organic, friendly, confident) and help with real context (what the camera sees, where the traveler is, the
   trip), and the UX must be top-notch.  Delivery is sequenced by the document's own

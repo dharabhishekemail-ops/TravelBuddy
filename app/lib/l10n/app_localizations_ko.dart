@@ -736,7 +736,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navTrips => '여행';
 
   @override
-  String get navTalk => '가이드 만나기';
+  String navTalk(String name) {
+    return '$name 만나기';
+  }
 
   @override
   String get aiGuideLabel => 'AI 가이드';
@@ -751,11 +753,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todaySeeTrip => '내 여행 보기';
 
   @override
-  String get guideTitle => '나의 가이드';
-
-  @override
-  String get guideGreeting =>
-      '안녕하세요! 저는 AI 가이드예요. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
+  String guideGreeting(String name) {
+    return '안녕하세요! 저는 AI 가이드 $name예요. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
+  }
 
   @override
   String get guideHear => '가이드 목소리 듣기';

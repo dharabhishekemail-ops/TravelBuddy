@@ -758,7 +758,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navTrips => 'यात्राएँ';
 
   @override
-  String get navTalk => 'अपने गाइड से मिलें';
+  String navTalk(String name) {
+    return '$name से मिलें';
+  }
 
   @override
   String get aiGuideLabel => 'एआई गाइड';
@@ -773,11 +775,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get todaySeeTrip => 'मेरी यात्रा देखें';
 
   @override
-  String get guideTitle => 'आपका गाइड';
-
-  @override
-  String get guideGreeting =>
-      'नमस्ते! मैं आपका एआई गाइड हूँ। रास्ता ढूँढने, लोगों से बात करने और यात्रा में सुरक्षित रहने में मैं आपकी मदद करूँगा।';
+  String guideGreeting(String name) {
+    return 'नमस्ते! मैं $name हूँ, आपकी एआई गाइड। रास्ता ढूँढने, लोगों से बात करने और यात्रा में सुरक्षित रहने में मैं आपकी मदद करूँगी।';
+  }
 
   @override
   String get guideHear => 'गाइड को सुनें';

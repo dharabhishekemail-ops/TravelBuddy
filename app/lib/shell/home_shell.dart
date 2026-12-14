@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../guide/guide_screen.dart';
 import '../l10n/app_localizations.dart';
+import '../guide/guide_name.dart';
 import '../screens/companion_screen.dart';
 import '../screens/help_screen.dart';
 import '../screens/more_screen.dart';
@@ -130,7 +131,7 @@ class _TabBar extends StatelessWidget {
               Expanded(
                 child: Center(
                   child: Tooltip(
-                    message: l.navTalk,
+                    message: l.navTalk(guideNameOf(context)),
                     excludeFromSemantics: true,
                     child: Material(
                       color: TbColors.voice,
@@ -142,7 +143,7 @@ class _TabBar extends StatelessWidget {
                         onTap: onTalk,
                         child: Semantics(
                           button: true,
-                          label: l.navTalk,
+                          label: l.navTalk(guideNameOf(context)),
                           child: const SizedBox.square(
                             dimension: 56,
                             child: Icon(

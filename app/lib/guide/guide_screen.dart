@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import 'guide_name.dart';
 import '../theme/tb_theme.dart';
 import 'guide_face.dart';
 import 'guide_voice.dart';
@@ -108,7 +109,7 @@ class _GuideScreenState extends State<GuideScreen> {
   Future<void> _hearOnce() async {
     final locale = Localizations.localeOf(context);
     final still = MediaQuery.disableAnimationsOf(context);
-    var text = AppLocalizations.of(context).guideGreeting;
+    var text = AppLocalizations.of(context).guideGreeting(guideName(locale));
     String? tag;
     for (final candidate in speechTagsFor(locale)) {
       if (await _voice.canSpeak(candidate)) {
@@ -124,7 +125,8 @@ class _GuideScreenState extends State<GuideScreen> {
       canSpeak = await _voice.canSpeak('en-US');
       fellBack = canSpeak && locale.languageCode != 'en';
       tag = 'en-US';
-      text = lookupAppLocalizations(const Locale('en')).guideGreeting;
+      text = lookupAppLocalizations(const Locale('en'))
+          .guideGreeting(guideName(const Locale('en')));
     }
     if (_closed || !mounted) return;
     if (!canSpeak) {
@@ -178,10 +180,10 @@ class _GuideScreenState extends State<GuideScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final text = _spoken ?? l.guideGreeting;
+    final text = _spoken ?? l.guideGreeting(guideNameOf(context));
     final highlight = _speaking && _wordEnd > _wordStart;
     return Scaffold(
-      appBar: AppBar(title: Text(l.guideTitle)),
+      appBar: AppBar(title: Text(guideNameOf(context))),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
@@ -227,7 +229,7 @@ class _GuideScreenState extends State<GuideScreen> {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            l.aiGuideLabel,
+                            '${guideNameOf(context)} · ${l.aiGuideLabel}',
                             style: theme.textTheme.labelMedium?.copyWith(
                               color: TbColors.text,
                             ),

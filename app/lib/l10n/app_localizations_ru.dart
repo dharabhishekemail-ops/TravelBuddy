@@ -760,7 +760,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navTrips => 'Поездки';
 
   @override
-  String get navTalk => 'Познакомьтесь с гидом';
+  String navTalk(String name) {
+    return 'Знакомьтесь: $name';
+  }
 
   @override
   String get aiGuideLabel => 'ИИ-гид';
@@ -775,11 +777,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get todaySeeTrip => 'Моя поездка';
 
   @override
-  String get guideTitle => 'Ваш гид';
-
-  @override
-  String get guideGreeting =>
-      'Здравствуйте! Я ваш ИИ-гид. Я помогу найти дорогу, поговорить с людьми и путешествовать безопасно.';
+  String guideGreeting(String name) {
+    return 'Здравствуйте! Я $name, ваш ИИ-гид. Я помогу найти дорогу, поговорить с людьми и путешествовать безопасно.';
+  }
 
   @override
   String get guideHear => 'Послушать гида';

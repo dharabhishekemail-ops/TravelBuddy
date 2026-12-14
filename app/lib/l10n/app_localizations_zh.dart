@@ -728,7 +728,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navTrips => '行程';
 
   @override
-  String get navTalk => '认识你的向导';
+  String navTalk(String name) {
+    return '认识$name';
+  }
 
   @override
   String get aiGuideLabel => 'AI 向导';
@@ -743,10 +745,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todaySeeTrip => '查看我的行程';
 
   @override
-  String get guideTitle => '你的向导';
-
-  @override
-  String get guideGreeting => '你好！我是你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。';
+  String guideGreeting(String name) {
+    return '你好！我是$name，你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。';
+  }
 
   @override
   String get guideHear => '听向导说话';
@@ -1496,7 +1497,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get navTrips => '行程';
 
   @override
-  String get navTalk => '認識你的導遊';
+  String navTalk(String name) {
+    return '認識$name';
+  }
 
   @override
   String get aiGuideLabel => 'AI 導遊';
@@ -1511,10 +1514,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get todaySeeTrip => '查看我的行程';
 
   @override
-  String get guideTitle => '你的導遊';
-
-  @override
-  String get guideGreeting => '你好！我是你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。';
+  String guideGreeting(String name) {
+    return '你好！我是$name，你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。';
+  }
 
   @override
   String get guideHear => '聽導遊說話';

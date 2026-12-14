@@ -733,7 +733,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navTrips => '旅行';
 
   @override
-  String get navTalk => 'ガイドに会う';
+  String navTalk(String name) {
+    return '$nameに会う';
+  }
 
   @override
   String get aiGuideLabel => 'AIガイド';
@@ -748,10 +750,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get todaySeeTrip => '旅行を見る';
 
   @override
-  String get guideTitle => 'あなたのガイド';
-
-  @override
-  String get guideGreeting => 'こんにちは！あなたのAIガイドです。道案内や人との会話、安全な旅をお手伝いします。';
+  String guideGreeting(String name) {
+    return 'こんにちは！AIガイドの$nameです。道案内や人との会話、安全な旅をお手伝いします。';
+  }
 
   @override
   String get guideHear => 'ガイドの声を聞く';

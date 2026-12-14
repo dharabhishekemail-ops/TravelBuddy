@@ -760,7 +760,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get navTrips => 'Perjalanan';
 
   @override
-  String get navTalk => 'Kenali pemandu Anda';
+  String navTalk(String name) {
+    return 'Kenali $name';
+  }
 
   @override
   String get aiGuideLabel => 'Pemandu AI';
@@ -775,11 +777,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get todaySeeTrip => 'Lihat perjalanan saya';
 
   @override
-  String get guideTitle => 'Pemandu Anda';
-
-  @override
-  String get guideGreeting =>
-      'Halo! Saya pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.';
+  String guideGreeting(String name) {
+    return 'Halo! Saya $name, pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.';
+  }
 
   @override
   String get guideHear => 'Dengarkan pemandu';

@@ -6,6 +6,7 @@ import '../guide/visemes.dart';
 import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
+import '../guide/guide_name.dart';
 import '../medication/medication_screens.dart';
 import '../theme/tb_theme.dart';
 import '../trips/trip_book.dart';
@@ -84,7 +85,7 @@ class CompanionScreen extends StatelessWidget {
         // picture's AI label here (CON-01).
         Semantics(
           image: true,
-          label: l.aiGuideLabel,
+          label: '${guideNameOf(context)}, ${l.aiGuideLabel}',
           excludeSemantics: true,
           child: GestureDetector(
             key: const Key('today-guide'),
@@ -104,7 +105,10 @@ class CompanionScreen extends StatelessWidget {
                     PositionedDirectional(
                       start: 14,
                       top: 14,
-                      child: _Chip(dot: TbColors.sunset, text: l.aiGuideLabel),
+                      child: _Chip(
+                        dot: TbColors.sunset,
+                        text: '${guideNameOf(context)} · ${l.aiGuideLabel}',
+                      ),
                     ),
                   ],
                 ),
@@ -153,7 +157,7 @@ class CompanionScreen extends StatelessWidget {
         OutlinedButton.icon(
           key: const Key('today-hear'),
           icon: const Icon(Icons.record_voice_over_outlined),
-          label: Text(l.navTalk),
+          label: Text(l.navTalk(guideNameOf(context))),
           onPressed: () => _openGuide(context),
         ),
         const SizedBox(height: 18),
