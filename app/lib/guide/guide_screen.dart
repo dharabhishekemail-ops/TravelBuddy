@@ -1,0 +1,214 @@
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/app_localizations.dart';
+import '../theme/tb_theme.dart';
+import 'guide_face.dart';
+import 'guide_voice.dart';
+import 'visemes.dart';
+
+/// The guide preview (WP-28, HUM-01): the guide says hello in the app's
+/// language with its lips moving to the words, captions always on.  The face
+/// is a drawn placeholder until the realistic frames exist, and conversation
+/// arrives with WP-11; the screen says both.
+class GuideScreen extends StatefulWidget {
+  const GuideScreen({super.key, this.voice, this.clock = DateTime.now});
+
+  /// Overridable for tests; the phone's speech engine by default.
+  final GuideVoice? voice;
+  final DateTime Function() clock;
+
+  @override
+  State<GuideScreen> createState() => _GuideScreenState();
+}
+
+class _GuideScreenState extends State<GuideScreen> {
+  late final GuideVoice _voice = widget.voice ?? TtsGuideVoice();
+  final _timeline = VisemeTimeline();
+  Timer? _frames;
+  bool _speaking = false;
+  String? _spoken;
+  int _wordStart = 0;
+  int _wordEnd = 0;
+  bool _fellBack = false;
+  bool _closed = false;
+
+  @override
+  void dispose() {
+    // Set first: stopping the voice reports "done" at once, and nothing may
+    // update this screen while it is being closed.
+    _closed = true;
+    _frames?.cancel();
+    if (_speaking) _voice.stop();
+    super.dispose();
+  }
+
+  void _done() {
+    if (_closed || !mounted) return;
+    _frames?.cancel();
+    _frames = null;
+    _timeline.stop();
+    setState(() {
+      _speaking = false;
+      _wordStart = _wordEnd = 0;
+    });
+  }
+
+  Future<void> _hear() async {
+    final locale = Localizations.localeOf(context);
+    var tag = locale.toLanguageTag();
+    var text = AppLocalizations.of(context).guideGreeting;
+    final canSpeak = await _voice.canSpeak(tag);
+    if (_closed || !mounted) return;
+    // A phone without this language's voice speaks English, and says so.
+    if (!canSpeak) {
+      tag = 'en-US';
+      text = lookupAppLocalizations(const Locale('en')).guideGreeting;
+    }
+    setState(() {
+      _fellBack = !canSpeak;
+      _speaking = true;
+      _spoken = text;
+    });
+    // Repaints the mouth about 30 times a second, only while speaking.
+    _frames = Timer.periodic(const Duration(milliseconds: 33), (_) {
+      if (!_closed && mounted) setState(() {});
+    });
+    await _voice.speak(
+      text,
+      tag,
+      onWord: (start, end) {
+        if (_closed || !mounted) return;
+        if (start < 0 || end > text.length || start >= end) return;
+        _timeline.startWord(text.substring(start, end), widget.clock());
+        setState(() {
+          _wordStart = start;
+          _wordEnd = end;
+        });
+      },
+      onDone: _done,
+    );
+  }
+
+  Future<void> _stop() async {
+    await _voice.stop();
+    _done();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final text = _spoken ?? l.guideGreeting;
+    final highlight = _speaking && _wordEnd > _wordStart;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.guideTitle)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: theme.colorScheme.surfaceContainer,
+                      child: GuideFace(
+                        key: const Key('guide-face'),
+                        mouth: _timeline.at(widget.clock()),
+                      ),
+                    ),
+                  ),
+                  PositionedDirectional(
+                    start: 14,
+                    top: 14,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: TbColors.night.withValues(alpha: 0.7),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 7,
+                            height: 7,
+                            decoration: const BoxDecoration(
+                              color: TbColors.sunset,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            l.aiGuideLabel,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: TbColors.text,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text.rich(
+            key: const Key('guide-caption'),
+            TextSpan(
+              style: theme.textTheme.headlineSmall,
+              children: highlight
+                  ? [
+                      TextSpan(text: text.substring(0, _wordStart)),
+                      TextSpan(
+                        text: text.substring(_wordStart, _wordEnd),
+                        style: const TextStyle(
+                          decoration: TextDecoration.underline,
+                          decorationColor: TbColors.sunset,
+                          decorationThickness: 2,
+                        ),
+                      ),
+                      TextSpan(text: text.substring(_wordEnd)),
+                    ]
+                  : [TextSpan(text: text)],
+            ),
+          ),
+          if (_fellBack)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l.guideVoiceFallback,
+                key: const Key('guide-fallback'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            key: const Key('guide-hear'),
+            icon: Icon(_speaking ? Icons.stop : Icons.volume_up_outlined),
+            label: Text(_speaking ? l.guideStop : l.guideHear),
+            onPressed: _speaking ? _stop : _hear,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            l.guidePreviewNote,
+            key: const Key('guide-note'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

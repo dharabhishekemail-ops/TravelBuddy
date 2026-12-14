@@ -214,5 +214,18 @@
   "childCardEdit": "Modifica scheda",
   "childCardRecovered": "Alcune schede bambino salvate non sono state lette e sono state messe da parte su questo telefono. Controlla l'elenco e aggiungi quelle mancanti.",
   "childCardShareFailed": "Impossibile condividere la scheda. Riprova.",
-  "childCardNoLocalKnown": "Non è nota una lingua locale per questa destinazione, quindi la scheda è mostrata in inglese."
+  "childCardNoLocalKnown": "Non è nota una lingua locale per questa destinazione, quindi la scheda è mostrata in inglese.",
+  "navToday": "Oggi",
+  "navTrips": "Viaggi",
+  "navTalk": "Parla con la tua guida",
+  "aiGuideLabel": "Guida IA",
+  "todayNoTrip": "Dove andiamo?",
+  "todayStartTrip": "Inizia un viaggio",
+  "todaySeeTrip": "Vedi il mio viaggio",
+  "guideTitle": "La tua guida",
+  "guideGreeting": "Ciao! Sono la tua guida IA. Ti aiuterò a orientarti, a parlare con le persone e a viaggiare sicuro.",
+  "guideHear": "Ascolta la tua guida",
+  "guideStop": "Ferma",
+  "guidePreviewNote": "Anteprima: un volto disegnato provvisorio e la voce del tuo telefono. La guida realistica e la conversazione arriveranno più avanti.",
+  "guideVoiceFallback": "Il tuo telefono non ha ancora una voce per questa lingua, quindi la guida parla in inglese."
 }

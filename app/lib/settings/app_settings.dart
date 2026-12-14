@@ -15,7 +15,8 @@ class AppSettings extends ChangeNotifier {
     _localeTag = kUiLocales.any((l) => l.tag == tag) ? tag : null;
     _themeMode = ThemeMode.values.firstWhere(
       (m) => m.name == _prefs.getString(_kTheme),
-      orElse: () => ThemeMode.system,
+      // Direction B is night by default; light is a choice (DESIGN.md).
+      orElse: () => ThemeMode.dark,
     );
     _textScale = (_prefs.getDouble(_kTextScale) ?? 1.0).clamp(
       minTextScale,

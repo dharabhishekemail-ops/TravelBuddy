@@ -75,7 +75,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tab-companion')));
     await tester.pumpAndSettle();
-    expect(find.text('Active trip: Kyoto, Japan'), findsOneWidget);
+    // Today leads with the active trip and one next step (direction B).
+    expect(
+      tester.widget<Text>(find.byKey(const Key('companion-trip'))).data,
+      'Kyoto, Japan',
+    );
+    await scrollAndTap(tester, const Key('today-primary'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kyoto, Japan'), findsWidgets);
+    expect(find.byKey(const Key('trip-new')), findsOneWidget);
   });
 
   testWidgets(

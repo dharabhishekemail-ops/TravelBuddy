@@ -214,5 +214,18 @@
   "childCardEdit": "Sửa thẻ",
   "childCardRecovered": "Không thể đọc một số thẻ trẻ em đã lưu và chúng đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những thẻ còn thiếu.",
   "childCardShareFailed": "Không thể chia sẻ thẻ. Vui lòng thử lại.",
-  "childCardNoLocalKnown": "Không rõ ngôn ngữ địa phương của điểm đến này, nên thẻ được hiện bằng tiếng Anh."
+  "childCardNoLocalKnown": "Không rõ ngôn ngữ địa phương của điểm đến này, nên thẻ được hiện bằng tiếng Anh.",
+  "navToday": "Hôm nay",
+  "navTrips": "Chuyến đi",
+  "navTalk": "Nói chuyện với hướng dẫn viên",
+  "aiGuideLabel": "Hướng dẫn viên AI",
+  "todayNoTrip": "Chúng ta đi đâu?",
+  "todayStartTrip": "Bắt đầu chuyến đi",
+  "todaySeeTrip": "Xem chuyến đi",
+  "guideTitle": "Hướng dẫn viên của bạn",
+  "guideGreeting": "Xin chào! Tôi là hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.",
+  "guideHear": "Nghe hướng dẫn viên",
+  "guideStop": "Dừng",
+  "guidePreviewNote": "Bản xem trước: khuôn mặt vẽ tạm thời và giọng nói của điện thoại. Hướng dẫn viên chân thực và trò chuyện sẽ có sau.",
+  "guideVoiceFallback": "Điện thoại của bạn chưa có giọng cho ngôn ngữ này, nên hướng dẫn viên đang nói tiếng Anh."
 }

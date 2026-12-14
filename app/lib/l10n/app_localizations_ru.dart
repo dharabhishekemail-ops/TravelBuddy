@@ -752,4 +752,46 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'Для этого места не известен местный язык, поэтому карточка показана на английском.';
+
+  @override
+  String get navToday => 'Сегодня';
+
+  @override
+  String get navTrips => 'Поездки';
+
+  @override
+  String get navTalk => 'Поговорить с гидом';
+
+  @override
+  String get aiGuideLabel => 'ИИ-гид';
+
+  @override
+  String get todayNoTrip => 'Куда едем?';
+
+  @override
+  String get todayStartTrip => 'Начать поездку';
+
+  @override
+  String get todaySeeTrip => 'Моя поездка';
+
+  @override
+  String get guideTitle => 'Ваш гид';
+
+  @override
+  String get guideGreeting =>
+      'Здравствуйте! Я ваш ИИ-гид. Я помогу найти дорогу, поговорить с людьми и путешествовать безопасно.';
+
+  @override
+  String get guideHear => 'Послушать гида';
+
+  @override
+  String get guideStop => 'Стоп';
+
+  @override
+  String get guidePreviewNote =>
+      'Предпросмотр: временное нарисованное лицо и голос вашего телефона. Реалистичный гид и разговор появятся позже.';
+
+  @override
+  String get guideVoiceFallback =>
+      'В вашем телефоне пока нет голоса для этого языка, поэтому гид говорит по-английски.';
 }

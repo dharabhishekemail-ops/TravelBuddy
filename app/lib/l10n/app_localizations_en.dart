@@ -748,4 +748,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'No local language is known for this destination, so the card is shown in English.';
+
+  @override
+  String get navToday => 'Today';
+
+  @override
+  String get navTrips => 'Trips';
+
+  @override
+  String get navTalk => 'Talk to your guide';
+
+  @override
+  String get aiGuideLabel => 'AI guide';
+
+  @override
+  String get todayNoTrip => 'Where are we going?';
+
+  @override
+  String get todayStartTrip => 'Start a trip';
+
+  @override
+  String get todaySeeTrip => 'See my trip';
+
+  @override
+  String get guideTitle => 'Your guide';
+
+  @override
+  String get guideGreeting =>
+      'Hello! I\'m your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.';
+
+  @override
+  String get guideHear => 'Hear your guide';
+
+  @override
+  String get guideStop => 'Stop';
+
+  @override
+  String get guidePreviewNote =>
+      'Preview: a drawn placeholder face and your phone\'s own voice. The realistic guide and conversation come later.';
+
+  @override
+  String get guideVoiceFallback =>
+      'Your phone has no voice for this language yet, so the guide is speaking English.';
 }

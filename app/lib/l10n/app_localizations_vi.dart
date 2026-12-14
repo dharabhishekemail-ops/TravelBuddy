@@ -751,4 +751,46 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'Không rõ ngôn ngữ địa phương của điểm đến này, nên thẻ được hiện bằng tiếng Anh.';
+
+  @override
+  String get navToday => 'Hôm nay';
+
+  @override
+  String get navTrips => 'Chuyến đi';
+
+  @override
+  String get navTalk => 'Nói chuyện với hướng dẫn viên';
+
+  @override
+  String get aiGuideLabel => 'Hướng dẫn viên AI';
+
+  @override
+  String get todayNoTrip => 'Chúng ta đi đâu?';
+
+  @override
+  String get todayStartTrip => 'Bắt đầu chuyến đi';
+
+  @override
+  String get todaySeeTrip => 'Xem chuyến đi';
+
+  @override
+  String get guideTitle => 'Hướng dẫn viên của bạn';
+
+  @override
+  String get guideGreeting =>
+      'Xin chào! Tôi là hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.';
+
+  @override
+  String get guideHear => 'Nghe hướng dẫn viên';
+
+  @override
+  String get guideStop => 'Dừng';
+
+  @override
+  String get guidePreviewNote =>
+      'Bản xem trước: khuôn mặt vẽ tạm thời và giọng nói của điện thoại. Hướng dẫn viên chân thực và trò chuyện sẽ có sau.';
+
+  @override
+  String get guideVoiceFallback =>
+      'Điện thoại của bạn chưa có giọng cho ngôn ngữ này, nên hướng dẫn viên đang nói tiếng Anh.';
 }

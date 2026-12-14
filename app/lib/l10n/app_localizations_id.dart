@@ -752,4 +752,46 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'Tidak ada bahasa setempat yang diketahui untuk tujuan ini, jadi kartu ditampilkan dalam bahasa Inggris.';
+
+  @override
+  String get navToday => 'Hari ini';
+
+  @override
+  String get navTrips => 'Perjalanan';
+
+  @override
+  String get navTalk => 'Bicara dengan pemandu';
+
+  @override
+  String get aiGuideLabel => 'Pemandu AI';
+
+  @override
+  String get todayNoTrip => 'Kita mau ke mana?';
+
+  @override
+  String get todayStartTrip => 'Mulai perjalanan';
+
+  @override
+  String get todaySeeTrip => 'Lihat perjalanan saya';
+
+  @override
+  String get guideTitle => 'Pemandu Anda';
+
+  @override
+  String get guideGreeting =>
+      'Halo! Saya pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.';
+
+  @override
+  String get guideHear => 'Dengarkan pemandu';
+
+  @override
+  String get guideStop => 'Berhenti';
+
+  @override
+  String get guidePreviewNote =>
+      'Pratinjau: wajah gambar sementara dan suara ponsel Anda sendiri. Pemandu yang realistis dan percakapan menyusul.';
+
+  @override
+  String get guideVoiceFallback =>
+      'Ponsel Anda belum punya suara untuk bahasa ini, jadi pemandu berbicara dalam bahasa Inggris.';
 }

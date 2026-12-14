@@ -720,6 +720,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get childCardNoLocalKnown => '该目的地没有已知的当地语言，因此卡片以英语显示。';
+
+  @override
+  String get navToday => '今天';
+
+  @override
+  String get navTrips => '行程';
+
+  @override
+  String get navTalk => '和向导对话';
+
+  @override
+  String get aiGuideLabel => 'AI 向导';
+
+  @override
+  String get todayNoTrip => '我们去哪儿？';
+
+  @override
+  String get todayStartTrip => '开始行程';
+
+  @override
+  String get todaySeeTrip => '查看我的行程';
+
+  @override
+  String get guideTitle => '你的向导';
+
+  @override
+  String get guideGreeting => '你好！我是你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。';
+
+  @override
+  String get guideHear => '听向导说话';
+
+  @override
+  String get guideStop => '停止';
+
+  @override
+  String get guidePreviewNote => '预览：临时绘制的面孔和手机自带的语音。逼真的向导和对话功能稍后推出。';
+
+  @override
+  String get guideVoiceFallback => '你的手机还没有这种语言的语音，所以向导在说英语。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1437,4 +1476,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get childCardNoLocalKnown => '此目的地沒有已知的當地語言，因此卡片以英文顯示。';
+
+  @override
+  String get navToday => '今天';
+
+  @override
+  String get navTrips => '行程';
+
+  @override
+  String get navTalk => '和導遊對話';
+
+  @override
+  String get aiGuideLabel => 'AI 導遊';
+
+  @override
+  String get todayNoTrip => '我們去哪裡？';
+
+  @override
+  String get todayStartTrip => '開始行程';
+
+  @override
+  String get todaySeeTrip => '查看我的行程';
+
+  @override
+  String get guideTitle => '你的導遊';
+
+  @override
+  String get guideGreeting => '你好！我是你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。';
+
+  @override
+  String get guideHear => '聽導遊說話';
+
+  @override
+  String get guideStop => '停止';
+
+  @override
+  String get guidePreviewNote => '預覽：暫時繪製的臉和手機內建的語音。逼真的導遊和對話功能稍後推出。';
+
+  @override
+  String get guideVoiceFallback => '你的手機還沒有這種語言的語音，所以導遊正在說英文。';
 }

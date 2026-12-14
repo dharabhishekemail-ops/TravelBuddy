@@ -7,6 +7,7 @@ import 'medication/medication_book.dart';
 import 'settings/app_settings.dart';
 import 'screens/welcome_screen.dart';
 import 'shell/home_shell.dart';
+import 'theme/tb_theme.dart';
 import 'trips/trip_book.dart';
 
 /// The application root: localization, theme and accessibility settings.
@@ -59,12 +60,8 @@ class TravelBuddyApp extends StatelessWidget {
                 localeResolutionCallback: (device, supported) =>
                     resolveUiLocale(device, supported),
                 themeMode: settings.themeMode,
-                theme: ThemeData(colorSchemeSeed: seed, useMaterial3: true),
-                darkTheme: ThemeData(
-                  colorSchemeSeed: seed,
-                  brightness: Brightness.dark,
-                  useMaterial3: true,
-                ),
+                theme: tbLightTheme(),
+                darkTheme: tbDarkTheme(),
                 builder: (context, child) {
                   // PRV-04: the app's text size multiplies the phone's; reduce motion
                   // is added to the phone's setting, never removed.

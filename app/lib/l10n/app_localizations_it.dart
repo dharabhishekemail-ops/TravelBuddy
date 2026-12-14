@@ -754,4 +754,46 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'Non è nota una lingua locale per questa destinazione, quindi la scheda è mostrata in inglese.';
+
+  @override
+  String get navToday => 'Oggi';
+
+  @override
+  String get navTrips => 'Viaggi';
+
+  @override
+  String get navTalk => 'Parla con la tua guida';
+
+  @override
+  String get aiGuideLabel => 'Guida IA';
+
+  @override
+  String get todayNoTrip => 'Dove andiamo?';
+
+  @override
+  String get todayStartTrip => 'Inizia un viaggio';
+
+  @override
+  String get todaySeeTrip => 'Vedi il mio viaggio';
+
+  @override
+  String get guideTitle => 'La tua guida';
+
+  @override
+  String get guideGreeting =>
+      'Ciao! Sono la tua guida IA. Ti aiuterò a orientarti, a parlare con le persone e a viaggiare sicuro.';
+
+  @override
+  String get guideHear => 'Ascolta la tua guida';
+
+  @override
+  String get guideStop => 'Ferma';
+
+  @override
+  String get guidePreviewNote =>
+      'Anteprima: un volto disegnato provvisorio e la voce del tuo telefono. La guida realistica e la conversazione arriveranno più avanti.';
+
+  @override
+  String get guideVoiceFallback =>
+      'Il tuo telefono non ha ancora una voce per questa lingua, quindi la guida parla in inglese.';
 }

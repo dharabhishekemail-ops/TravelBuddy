@@ -725,4 +725,44 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get childCardNoLocalKnown => 'この目的地の現地語が不明なため、カードは英語で表示しています。';
+
+  @override
+  String get navToday => '今日';
+
+  @override
+  String get navTrips => '旅行';
+
+  @override
+  String get navTalk => 'ガイドと話す';
+
+  @override
+  String get aiGuideLabel => 'AIガイド';
+
+  @override
+  String get todayNoTrip => 'どこへ行きましょう？';
+
+  @override
+  String get todayStartTrip => '旅行を始める';
+
+  @override
+  String get todaySeeTrip => '旅行を見る';
+
+  @override
+  String get guideTitle => 'あなたのガイド';
+
+  @override
+  String get guideGreeting => 'こんにちは！あなたのAIガイドです。道案内や人との会話、安全な旅をお手伝いします。';
+
+  @override
+  String get guideHear => 'ガイドの声を聞く';
+
+  @override
+  String get guideStop => '停止';
+
+  @override
+  String get guidePreviewNote =>
+      'プレビュー：仮のイラストの顔と端末の音声です。リアルなガイドと会話機能は今後追加されます。';
+
+  @override
+  String get guideVoiceFallback => 'この端末にはまだこの言語の音声がないため、ガイドは英語で話しています。';
 }

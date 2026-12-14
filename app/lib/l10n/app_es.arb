@@ -214,5 +214,18 @@
   "childCardEdit": "Editar tarjeta",
   "childCardRecovered": "Algunas tarjetas infantiles guardadas no se pudieron leer y se apartaron en este teléfono. Revisa la lista y añade las que falten.",
   "childCardShareFailed": "No se pudo compartir la tarjeta. Inténtalo de nuevo.",
-  "childCardNoLocalKnown": "No se conoce un idioma local para este destino, así que la tarjeta se muestra en inglés."
+  "childCardNoLocalKnown": "No se conoce un idioma local para este destino, así que la tarjeta se muestra en inglés.",
+  "navToday": "Hoy",
+  "navTrips": "Viajes",
+  "navTalk": "Habla con tu guía",
+  "aiGuideLabel": "Guía con IA",
+  "todayNoTrip": "¿Adónde vamos?",
+  "todayStartTrip": "Empezar un viaje",
+  "todaySeeTrip": "Ver mi viaje",
+  "guideTitle": "Tu guía",
+  "guideGreeting": "¡Hola! Soy tu guía con IA. Te ayudaré a orientarte, hablar con la gente y viajar seguro.",
+  "guideHear": "Escuchar a tu guía",
+  "guideStop": "Detener",
+  "guidePreviewNote": "Vista previa: una cara dibujada provisional y la voz de tu teléfono. El guía realista y las conversaciones llegarán más adelante.",
+  "guideVoiceFallback": "Tu teléfono aún no tiene voz para este idioma, así que el guía habla en inglés."
 }

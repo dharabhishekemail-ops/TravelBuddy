@@ -728,4 +728,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get childCardNoLocalKnown => '이 목적지의 현지 언어를 알 수 없어 카드가 영어로 표시됩니다.';
+
+  @override
+  String get navToday => '오늘';
+
+  @override
+  String get navTrips => '여행';
+
+  @override
+  String get navTalk => '가이드와 대화';
+
+  @override
+  String get aiGuideLabel => 'AI 가이드';
+
+  @override
+  String get todayNoTrip => '어디로 갈까요?';
+
+  @override
+  String get todayStartTrip => '여행 시작';
+
+  @override
+  String get todaySeeTrip => '내 여행 보기';
+
+  @override
+  String get guideTitle => '나의 가이드';
+
+  @override
+  String get guideGreeting =>
+      '안녕하세요! 저는 AI 가이드예요. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
+
+  @override
+  String get guideHear => '가이드 목소리 듣기';
+
+  @override
+  String get guideStop => '정지';
+
+  @override
+  String get guidePreviewNote =>
+      '미리보기: 임시로 그린 얼굴과 휴대폰 자체 음성입니다. 실감 나는 가이드와 대화 기능은 나중에 추가됩니다.';
+
+  @override
+  String get guideVoiceFallback => '휴대폰에 아직 이 언어의 음성이 없어 가이드가 영어로 말합니다.';
 }

@@ -751,4 +751,46 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'Bu yer için bilinen bir yerel dil yok, bu yüzden kart İngilizce gösteriliyor.';
+
+  @override
+  String get navToday => 'Bugün';
+
+  @override
+  String get navTrips => 'Seyahatler';
+
+  @override
+  String get navTalk => 'Rehberinle konuş';
+
+  @override
+  String get aiGuideLabel => 'Yapay zekâ rehberi';
+
+  @override
+  String get todayNoTrip => 'Nereye gidiyoruz?';
+
+  @override
+  String get todayStartTrip => 'Seyahat başlat';
+
+  @override
+  String get todaySeeTrip => 'Seyahatimi gör';
+
+  @override
+  String get guideTitle => 'Rehberin';
+
+  @override
+  String get guideGreeting =>
+      'Merhaba! Ben yapay zekâ rehberinim. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.';
+
+  @override
+  String get guideHear => 'Rehberini dinle';
+
+  @override
+  String get guideStop => 'Durdur';
+
+  @override
+  String get guidePreviewNote =>
+      'Önizleme: geçici çizilmiş bir yüz ve telefonunun kendi sesi. Gerçekçi rehber ve sohbet daha sonra gelecek.';
+
+  @override
+  String get guideVoiceFallback =>
+      'Telefonunda bu dil için henüz ses yok, bu yüzden rehber İngilizce konuşuyor.';
 }

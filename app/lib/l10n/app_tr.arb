@@ -214,5 +214,18 @@
   "childCardEdit": "Kartı düzenle",
   "childCardRecovered": "Kaydedilmiş bazı çocuk kartları okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edin ve eksik olanları ekleyin.",
   "childCardShareFailed": "Kart paylaşılamadı. Lütfen tekrar deneyin.",
-  "childCardNoLocalKnown": "Bu yer için bilinen bir yerel dil yok, bu yüzden kart İngilizce gösteriliyor."
+  "childCardNoLocalKnown": "Bu yer için bilinen bir yerel dil yok, bu yüzden kart İngilizce gösteriliyor.",
+  "navToday": "Bugün",
+  "navTrips": "Seyahatler",
+  "navTalk": "Rehberinle konuş",
+  "aiGuideLabel": "Yapay zekâ rehberi",
+  "todayNoTrip": "Nereye gidiyoruz?",
+  "todayStartTrip": "Seyahat başlat",
+  "todaySeeTrip": "Seyahatimi gör",
+  "guideTitle": "Rehberin",
+  "guideGreeting": "Merhaba! Ben yapay zekâ rehberinim. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.",
+  "guideHear": "Rehberini dinle",
+  "guideStop": "Durdur",
+  "guidePreviewNote": "Önizleme: geçici çizilmiş bir yüz ve telefonunun kendi sesi. Gerçekçi rehber ve sohbet daha sonra gelecek.",
+  "guideVoiceFallback": "Telefonunda bu dil için henüz ses yok, bu yüzden rehber İngilizce konuşuyor."
 }

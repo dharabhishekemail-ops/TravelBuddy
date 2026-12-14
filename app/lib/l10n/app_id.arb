@@ -214,5 +214,18 @@
   "childCardEdit": "Edit kartu",
   "childCardRecovered": "Beberapa kartu anak tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar dan tambahkan yang hilang.",
   "childCardShareFailed": "Kartu tidak dapat dibagikan. Silakan coba lagi.",
-  "childCardNoLocalKnown": "Tidak ada bahasa setempat yang diketahui untuk tujuan ini, jadi kartu ditampilkan dalam bahasa Inggris."
+  "childCardNoLocalKnown": "Tidak ada bahasa setempat yang diketahui untuk tujuan ini, jadi kartu ditampilkan dalam bahasa Inggris.",
+  "navToday": "Hari ini",
+  "navTrips": "Perjalanan",
+  "navTalk": "Bicara dengan pemandu",
+  "aiGuideLabel": "Pemandu AI",
+  "todayNoTrip": "Kita mau ke mana?",
+  "todayStartTrip": "Mulai perjalanan",
+  "todaySeeTrip": "Lihat perjalanan saya",
+  "guideTitle": "Pemandu Anda",
+  "guideGreeting": "Halo! Saya pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.",
+  "guideHear": "Dengarkan pemandu",
+  "guideStop": "Berhenti",
+  "guidePreviewNote": "Pratinjau: wajah gambar sementara dan suara ponsel Anda sendiri. Pemandu yang realistis dan percakapan menyusul.",
+  "guideVoiceFallback": "Ponsel Anda belum punya suara untuk bahasa ini, jadi pemandu berbicara dalam bahasa Inggris."
 }

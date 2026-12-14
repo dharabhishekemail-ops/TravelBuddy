@@ -214,5 +214,18 @@
   "childCardEdit": "カードを編集",
   "childCardRecovered": "保存された子ども用カードの一部を読み込めなかったため、この端末に別途保管しました。一覧を確認し、足りないものを追加してください。",
   "childCardShareFailed": "カードを共有できませんでした。もう一度お試しください。",
-  "childCardNoLocalKnown": "この目的地の現地語が不明なため、カードは英語で表示しています。"
+  "childCardNoLocalKnown": "この目的地の現地語が不明なため、カードは英語で表示しています。",
+  "navToday": "今日",
+  "navTrips": "旅行",
+  "navTalk": "ガイドと話す",
+  "aiGuideLabel": "AIガイド",
+  "todayNoTrip": "どこへ行きましょう？",
+  "todayStartTrip": "旅行を始める",
+  "todaySeeTrip": "旅行を見る",
+  "guideTitle": "あなたのガイド",
+  "guideGreeting": "こんにちは！あなたのAIガイドです。道案内や人との会話、安全な旅をお手伝いします。",
+  "guideHear": "ガイドの声を聞く",
+  "guideStop": "停止",
+  "guidePreviewNote": "プレビュー：仮のイラストの顔と端末の音声です。リアルなガイドと会話機能は今後追加されます。",
+  "guideVoiceFallback": "この端末にはまだこの言語の音声がないため、ガイドは英語で話しています。"
 }

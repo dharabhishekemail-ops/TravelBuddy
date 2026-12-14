@@ -4,10 +4,12 @@ import 'app.dart';
 import 'kids/child_card_book.dart';
 import 'medication/medication_book.dart';
 import 'settings/app_settings.dart';
+import 'theme/fonts.dart';
 import 'trips/trip_book.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerFontLicences();
   final settings = await AppSettings.load();
   final book = await TripBook.load();
   final medication = await MedicationBook.load();

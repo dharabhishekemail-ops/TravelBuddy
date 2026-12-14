@@ -214,5 +214,18 @@
   "childCardEdit": "Modifier la carte",
   "childCardRecovered": "Certaines cartes enfant enregistrées n'ont pas pu être lues et ont été mises de côté sur ce téléphone. Vérifiez la liste et ajoutez celles qui manquent.",
   "childCardShareFailed": "La carte n'a pas pu être partagée. Veuillez réessayer.",
-  "childCardNoLocalKnown": "Aucune langue locale n'est connue pour cette destination ; la carte s'affiche donc en anglais."
+  "childCardNoLocalKnown": "Aucune langue locale n'est connue pour cette destination ; la carte s'affiche donc en anglais.",
+  "navToday": "Aujourd'hui",
+  "navTrips": "Voyages",
+  "navTalk": "Parler à votre guide",
+  "aiGuideLabel": "Guide IA",
+  "todayNoTrip": "On va où ?",
+  "todayStartTrip": "Commencer un voyage",
+  "todaySeeTrip": "Voir mon voyage",
+  "guideTitle": "Votre guide",
+  "guideGreeting": "Bonjour ! Je suis votre guide IA. Je vous aiderai à trouver votre chemin, à parler avec les gens et à voyager en sécurité.",
+  "guideHear": "Écouter votre guide",
+  "guideStop": "Arrêter",
+  "guidePreviewNote": "Aperçu : un visage dessiné provisoire et la voix de votre téléphone. Le guide réaliste et la conversation arriveront plus tard.",
+  "guideVoiceFallback": "Votre téléphone n'a pas encore de voix pour cette langue ; le guide parle donc anglais."
 }

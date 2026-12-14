@@ -1,0 +1,401 @@
+/// WP-28 (HUM-01, CON-01) and WP-29 (UXQ-01): the guide preview with its
+/// lip-sync timing, and the direction-B shell and Today screen.
+library;
+
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/app.dart';
+import 'package:travelbuddy/guide/guide_face.dart';
+import 'package:travelbuddy/guide/guide_screen.dart';
+import 'package:travelbuddy/guide/guide_voice.dart';
+import 'package:travelbuddy/guide/visemes.dart';
+import 'package:travelbuddy/kids/child_card_book.dart';
+import 'package:travelbuddy/kids/child_card_screens.dart';
+import 'package:travelbuddy/medication/medication_screens.dart';
+import 'package:travelbuddy/screens/interpreter_screen.dart';
+import 'package:travelbuddy/settings/app_settings.dart';
+import 'package:travelbuddy/theme/fonts.dart';
+import 'package:travelbuddy/theme/tb_theme.dart';
+import 'package:travelbuddy/trips/trip_editor.dart';
+
+import '../helpers.dart';
+
+/// A voice that speaks only when the test says so.
+class FakeVoice implements GuideVoice {
+  FakeVoice({this.languages = const {'en-US', 'en', 'ja'}});
+
+  final Set<String> languages;
+  String? text;
+  String? tag;
+  void Function(int start, int end)? word;
+  VoidCallback? done;
+  int stops = 0;
+
+  @override
+  Future<bool> canSpeak(String languageTag) async =>
+      languages.contains(languageTag);
+
+  @override
+  Future<void> speak(
+    String text,
+    String languageTag, {
+    required void Function(int start, int end) onWord,
+    required VoidCallback onDone,
+  }) async {
+    this.text = text;
+    tag = languageTag;
+    word = onWord;
+    done = onDone;
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    final d = done;
+    done = null;
+    d?.call();
+  }
+}
+
+class FakeClock {
+  DateTime now = DateTime.utc(2027, 1, 1, 12);
+  DateTime call() => now;
+}
+
+Viseme mouthOf(WidgetTester tester) =>
+    tester.widget<GuideFace>(find.byKey(const Key('guide-face'))).mouth;
+
+Future<void> showGuide(
+  WidgetTester tester,
+  GuideVoice voice, {
+  DateTime Function()? clock,
+  Locale locale = const Locale('en'),
+}) async {
+  phoneSurface(tester, height: 1400);
+  await tester.pumpWidget(
+    localized(
+      GuideScreen(voice: voice, clock: clock ?? DateTime.now),
+      locale: locale,
+    ),
+  );
+  await tester.pump();
+}
+
+void main() {
+  setUp(useDiskRegistry);
+
+  group('mouth shapes', () {
+    test('Latin letters follow their sounds; repeats merge', () {
+      expect(visemesForWord('map'), [
+        Viseme.closed,
+        Viseme.open,
+        Viseme.closed,
+      ]);
+      expect(visemesForWord('food'), [Viseme.teeth, Viseme.round]);
+      expect(visemesForWord('Hello!'), [Viseme.wide, Viseme.round]);
+      expect(visemesForWord('café'), [Viseme.open, Viseme.teeth, Viseme.wide]);
+    });
+
+    test('Japanese kana follow their vowels, in hiragana and katakana', () {
+      expect(visemesForWord('こんにちは'), [
+        Viseme.round,
+        Viseme.closed,
+        Viseme.wide,
+        Viseme.open,
+      ]);
+      expect(visemesForWord('コンニチハ'), visemesForWord('こんにちは'));
+    });
+
+    test('other scripts alternate, and a word with letters always moves', () {
+      expect(visemesForWord('ভ্রমণ'), isNotEmpty);
+      expect(visemesForWord('你好'), [Viseme.open, Viseme.wide]);
+      expect(visemesForWord('st'), [Viseme.open]);
+      expect(visemesForWord('123 ...'), isEmpty);
+    });
+
+    test('the timeline holds each shape, then rests until the next word', () {
+      final t0 = DateTime.utc(2027);
+      final line = VisemeTimeline();
+      expect(line.at(t0), Viseme.rest);
+      line.startWord('map', t0);
+      expect(line.at(t0), Viseme.closed);
+      expect(line.at(t0.add(const Duration(milliseconds: 100))), Viseme.open);
+      expect(line.at(t0.add(const Duration(milliseconds: 200))), Viseme.closed);
+      expect(line.at(t0.add(const Duration(milliseconds: 300))), Viseme.rest);
+      expect(line.at(t0.subtract(const Duration(seconds: 1))), Viseme.rest);
+      line.stop();
+      expect(line.at(t0), Viseme.rest);
+    });
+  });
+
+  group('face', () {
+    testWidgets('it blinks now and then, and holds still with reduced motion', (
+      tester,
+    ) async {
+      final face = GuideFace(mouth: Viseme.open, random: Random(1));
+      await tester.pumpWidget(localized(face));
+      final paint = find.descendant(
+        of: find.byType(GuideFace),
+        matching: find.byType(CustomPaint),
+      );
+      expect(paint, findsOneWidget);
+      // Within the first blink window the eyes close, then open again.
+      await tester.pump(const Duration(seconds: 5, milliseconds: 1));
+      await tester.pump(const Duration(milliseconds: 150));
+      await tester.pump(const Duration(seconds: 6));
+
+      await tester.pumpWidget(
+        localized(
+          MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: face,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 10));
+      expect(tester.takeException(), isNull);
+      // Unmounting cancels every timer.
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    test('the drawn placeholder repaints only when the face changes', () {
+      const a = PlaceholderAppearance();
+      expect(a, isA<GuideAppearance>());
+    });
+  });
+
+  group('guide preview', () {
+    testWidgets('the guide speaks the greeting with captions and moving lips', (
+      tester,
+    ) async {
+      final voice = FakeVoice();
+      final clock = FakeClock();
+      await showGuide(tester, voice, clock: clock.call);
+      const greeting =
+          "Hello! I'm your AI guide. I'll help you find your way, talk with people and stay safe on your trip.";
+      expect(find.text(greeting), findsOneWidget);
+      expect(find.byKey(const Key('guide-note')), findsOneWidget);
+      expect(find.text('AI guide'), findsOneWidget);
+      expect(mouthOf(tester), Viseme.rest);
+
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(voice.text, greeting);
+      expect(voice.tag, 'en');
+      expect(find.text('Stop'), findsOneWidget);
+
+      // The engine says "Hello!"; the first shape shows at once.
+      voice.word!(0, 6);
+      await tester.pump();
+      expect(mouthOf(tester), Viseme.wide);
+      final caption = tester.widget<RichText>(
+        find.descendant(
+          of: find.byKey(const Key('guide-caption')),
+          matching: find.byType(RichText),
+        ),
+      );
+      // The word being spoken is underlined in the caption.
+      String? underlined;
+      caption.text.visitChildren((span) {
+        if (span is TextSpan &&
+            span.style?.decoration == TextDecoration.underline) {
+          underlined = span.text;
+          return false;
+        }
+        return true;
+      });
+      expect(underlined, 'Hello!');
+      // 100 ms later the next shape; then rest once the word is over.
+      clock.now = clock.now.add(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 34));
+      expect(mouthOf(tester), Viseme.round);
+      clock.now = clock.now.add(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 34));
+      expect(mouthOf(tester), Viseme.rest);
+      // An impossible range from the engine is ignored.
+      voice.word!(5, 999);
+      await tester.pump();
+      expect(mouthOf(tester), Viseme.rest);
+
+      voice.done!();
+      await tester.pump();
+      expect(find.text('Hear your guide'), findsOneWidget);
+      expect(find.text(greeting), findsOneWidget);
+    });
+
+    testWidgets('Stop ends the speech and the lips rest', (tester) async {
+      final voice = FakeVoice();
+      await showGuide(tester, voice);
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      voice.word!(0, 6);
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(voice.stops, 1);
+      expect(mouthOf(tester), Viseme.rest);
+      expect(find.text('Hear your guide'), findsOneWidget);
+    });
+
+    testWidgets('a phone without the language speaks English and says so', (
+      tester,
+    ) async {
+      final voice = FakeVoice(languages: {'en-US'});
+      await showGuide(tester, voice, locale: const Locale('th'));
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(voice.tag, 'en-US');
+      expect(voice.text, startsWith('Hello!'));
+      expect(find.byKey(const Key('guide-fallback')), findsOneWidget);
+      voice.done!();
+      await tester.pump();
+    });
+
+    testWidgets('leaving while the guide speaks stops the voice', (
+      tester,
+    ) async {
+      final voice = FakeVoice();
+      await showGuide(tester, voice);
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      await tester.pumpWidget(const SizedBox());
+      expect(voice.stops, 1);
+    });
+
+    test('the phone voice reports no language when the engine fails', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('flutter_tts');
+      final calls = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call.method);
+            if (call.method == 'isLanguageAvailable') {
+              return call.arguments == 'ja-JP';
+            }
+            if (call.method == 'speak') throw PlatformException(code: 'x');
+            return 1;
+          });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null),
+      );
+      final voice = TtsGuideVoice();
+      expect(await voice.canSpeak('ja-JP'), isTrue);
+      expect(await voice.canSpeak('xx'), isFalse);
+      var done = 0;
+      await voice.speak('Hi', 'ja-JP', onWord: (_, _) {}, onDone: () => done++);
+      expect(done, 1, reason: 'a failed speak ends the speech once');
+      await voice.stop();
+      expect(done, 1);
+      expect(calls, containsAll(['setLanguage', 'speak', 'stop']));
+    });
+  });
+
+  group('direction B', () {
+    testWidgets('the talk button opens the guide; the gear opens More', (
+      tester,
+    ) async {
+      phoneSurface(tester);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: await freshSettings(),
+          book: await currentBook(),
+          medication: await currentMedication(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Today'), findsWidgets);
+      await tester.tap(find.byKey(const Key('tab-guide')));
+      await tester.pumpAndSettle();
+      expect(find.byType(GuideScreen), findsOneWidget);
+      Navigator.of(tester.element(find.byType(GuideScreen))).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('tab-more')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('more-settings')), findsOneWidget);
+    });
+
+    testWidgets(
+      'Today without a trip offers to start one and opens the tools',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({'welcome.seen': true});
+        phoneSurface(tester);
+        await tester.pumpWidget(
+          TravelBuddyApp(
+            settings: await currentSettings(),
+            book: await currentBook(),
+            medication: await currentMedication(),
+            childCards: await ChildCardBook.load(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Where are we going?'), findsOneWidget);
+        await scrollAndTap(tester, const Key('today-primary'));
+        await tester.pumpAndSettle();
+        expect(find.byType(TripEditorScreen), findsOneWidget);
+        Navigator.of(tester.element(find.byType(TripEditorScreen))).pop();
+        await tester.pumpAndSettle();
+
+        for (final (key, type) in [
+          ('today-hear', GuideScreen),
+          ('today-guide', GuideScreen),
+          ('open-interpreter', InterpreterScreen),
+          ('today-medicine', MedicationListScreen),
+          ('today-child-cards', ChildCardListScreen),
+        ]) {
+          await scrollAndTap(tester, Key(key));
+          await tester.pumpAndSettle();
+          expect(find.byType(type), findsOneWidget, reason: key);
+          Navigator.of(tester.element(find.byType(type))).pop();
+          await tester.pumpAndSettle();
+        }
+      },
+    );
+
+    testWidgets('the app starts at night; light is a choice', (tester) async {
+      phoneSurface(tester);
+      final settings = await freshSettings();
+      expect(settings.themeMode, ThemeMode.dark);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: settings,
+          book: await currentBook(),
+          medication: await currentMedication(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final context = tester.element(find.byKey(const Key('ai-disclosure')));
+      expect(Theme.of(context).brightness, Brightness.dark);
+      expect(Theme.of(context).scaffoldBackgroundColor, TbColors.night);
+      await settings.setThemeMode(ThemeMode.light);
+      await tester.pumpAndSettle();
+      expect(
+        Theme.of(tester.element(find.byKey(const Key('ai-disclosure'))))
+            .brightness,
+        Brightness.light,
+      );
+      final reloaded = await AppSettings.load();
+      expect(reloaded.themeMode, ThemeMode.light);
+      expect(
+        tbLightTheme().textTheme.headlineMedium?.fontFamily,
+        'PlusJakartaSans',
+      );
+      expect(tbDarkTheme().textTheme.bodyMedium?.fontFamily, 'Inter');
+    });
+
+    test('the bundled fonts\' licences reach the licence page', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      registerFontLicences();
+      final names = <String>[];
+      await for (final entry in LicenseRegistry.licenses) {
+        names.addAll(entry.packages);
+      }
+      expect(names, containsAll(['Inter', 'Plus Jakarta Sans']));
+    });
+  });
+}

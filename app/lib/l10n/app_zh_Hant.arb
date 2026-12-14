@@ -214,5 +214,18 @@
   "childCardEdit": "編輯卡片",
   "childCardRecovered": "部分已儲存的兒童卡片無法讀取，已在本手機上另外保存。請檢查列表並補上缺少的卡片。",
   "childCardShareFailed": "無法分享卡片，請再試一次。",
-  "childCardNoLocalKnown": "此目的地沒有已知的當地語言，因此卡片以英文顯示。"
+  "childCardNoLocalKnown": "此目的地沒有已知的當地語言，因此卡片以英文顯示。",
+  "navToday": "今天",
+  "navTrips": "行程",
+  "navTalk": "和導遊對話",
+  "aiGuideLabel": "AI 導遊",
+  "todayNoTrip": "我們去哪裡？",
+  "todayStartTrip": "開始行程",
+  "todaySeeTrip": "查看我的行程",
+  "guideTitle": "你的導遊",
+  "guideGreeting": "你好！我是你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。",
+  "guideHear": "聽導遊說話",
+  "guideStop": "停止",
+  "guidePreviewNote": "預覽：暫時繪製的臉和手機內建的語音。逼真的導遊和對話功能稍後推出。",
+  "guideVoiceFallback": "你的手機還沒有這種語言的語音，所以導遊正在說英文。"
 }

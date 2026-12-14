@@ -750,4 +750,46 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'এই গন্তব্যের কোনো স্থানীয় ভাষা জানা নেই, তাই কার্ডটি ইংরেজিতে দেখানো হচ্ছে।';
+
+  @override
+  String get navToday => 'আজ';
+
+  @override
+  String get navTrips => 'ট্রিপ';
+
+  @override
+  String get navTalk => 'আপনার গাইডের সাথে কথা বলুন';
+
+  @override
+  String get aiGuideLabel => 'এআই গাইড';
+
+  @override
+  String get todayNoTrip => 'আমরা কোথায় যাচ্ছি?';
+
+  @override
+  String get todayStartTrip => 'একটি ট্রিপ শুরু করুন';
+
+  @override
+  String get todaySeeTrip => 'আমার ট্রিপ দেখুন';
+
+  @override
+  String get guideTitle => 'আপনার গাইড';
+
+  @override
+  String get guideGreeting =>
+      'নমস্কার! আমি আপনার এআই গাইড। পথ খুঁজে পেতে, মানুষের সাথে কথা বলতে আর ভ্রমণে নিরাপদ থাকতে আমি আপনাকে সাহায্য করব।';
+
+  @override
+  String get guideHear => 'গাইডের কথা শুনুন';
+
+  @override
+  String get guideStop => 'থামুন';
+
+  @override
+  String get guidePreviewNote =>
+      'প্রিভিউ: আঁকা একটি অস্থায়ী মুখ আর আপনার ফোনের নিজস্ব কণ্ঠ। বাস্তবসম্মত গাইড আর কথোপকথন পরে আসবে।';
+
+  @override
+  String get guideVoiceFallback =>
+      'আপনার ফোনে এখনও এই ভাষার কণ্ঠ নেই, তাই গাইড ইংরেজিতে বলছে।';
 }

@@ -78,6 +78,14 @@ void main() {
         await visit('tab $tab', () => tester.tap(find.byKey(Key('tab-$tab'))));
       }
 
+      // The guide preview behind the talk button, with its caption.
+      await visit(
+        'guide',
+        () => tester.tap(find.byKey(const Key('tab-guide'))),
+      );
+      expect(find.byKey(const Key('guide-caption')), findsOneWidget);
+      await back();
+
       await tester.tap(find.byKey(const Key('tab-more')));
       await tester.pumpAndSettle();
       await visit('pass', () => scrollAndTap(tester, const Key('more-pass')));

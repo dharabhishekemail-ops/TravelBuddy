@@ -1415,6 +1415,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No local language is known for this destination, so the card is shown in English.'**
   String get childCardNoLocalKnown;
+
+  /// Tab label: the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get navToday;
+
+  /// Tab label.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips'**
+  String get navTrips;
+
+  /// Accessibility label and tooltip of the round button in the middle of the tab bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to your guide'**
+  String get navTalk;
+
+  /// Label on the guide's face; the guide is always disclosed as AI (CON-01).
+  ///
+  /// In en, this message translates to:
+  /// **'AI guide'**
+  String get aiGuideLabel;
+
+  /// Large line on Today when no trip is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are we going?'**
+  String get todayNoTrip;
+
+  /// Main button on Today when no trip is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a trip'**
+  String get todayStartTrip;
+
+  /// Main button on Today when a trip is active.
+  ///
+  /// In en, this message translates to:
+  /// **'See my trip'**
+  String get todaySeeTrip;
+
+  /// Title of the guide preview screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guide'**
+  String get guideTitle;
+
+  /// Spoken aloud by the guide in this language and shown as a caption. Keep it short and warm.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! I\'m your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.'**
+  String get guideGreeting;
+
+  /// Button that makes the guide speak.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear your guide'**
+  String get guideHear;
+
+  /// Button that stops the guide speaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get guideStop;
+
+  /// Honest note on the guide preview screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: a drawn placeholder face and your phone\'s own voice. The realistic guide and conversation come later.'**
+  String get guidePreviewNote;
+
+  /// Shown when the phone cannot speak the app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone has no voice for this language yet, so the guide is speaking English.'**
+  String get guideVoiceFallback;
 }
 
 class _AppLocalizationsDelegate

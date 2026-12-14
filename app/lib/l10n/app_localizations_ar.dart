@@ -747,4 +747,46 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'لا توجد لغة محلية معروفة لهذه الوجهة، لذا تُعرض البطاقة بالإنجليزية.';
+
+  @override
+  String get navToday => 'اليوم';
+
+  @override
+  String get navTrips => 'الرحلات';
+
+  @override
+  String get navTalk => 'تحدّث مع مرشدك';
+
+  @override
+  String get aiGuideLabel => 'مرشد بالذكاء الاصطناعي';
+
+  @override
+  String get todayNoTrip => 'إلى أين نذهب؟';
+
+  @override
+  String get todayStartTrip => 'ابدأ رحلة';
+
+  @override
+  String get todaySeeTrip => 'عرض رحلتي';
+
+  @override
+  String get guideTitle => 'مرشدك';
+
+  @override
+  String get guideGreeting =>
+      'مرحبًا! أنا مرشدك بالذكاء الاصطناعي. سأساعدك في معرفة طريقك والتحدث مع الناس والبقاء آمنًا في رحلتك.';
+
+  @override
+  String get guideHear => 'استمع إلى مرشدك';
+
+  @override
+  String get guideStop => 'إيقاف';
+
+  @override
+  String get guidePreviewNote =>
+      'معاينة: وجه مرسوم مؤقت وصوت هاتفك. المرشد الواقعي والمحادثة لاحقًا.';
+
+  @override
+  String get guideVoiceFallback =>
+      'لا يوجد في هاتفك صوت لهذه اللغة بعد، لذا يتحدث المرشد بالإنجليزية.';
 }

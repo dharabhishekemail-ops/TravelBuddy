@@ -1019,5 +1019,57 @@
   "childCardNoLocalKnown": "No local language is known for this destination, so the card is shown in English.",
   "@childCardNoLocalKnown": {
     "description": "Shown on the child card when the destination has no language in the coverage registry."
+  },
+  "navToday": "Today",
+  "@navToday": {
+    "description": "Tab label: the home screen."
+  },
+  "navTrips": "Trips",
+  "@navTrips": {
+    "description": "Tab label."
+  },
+  "navTalk": "Talk to your guide",
+  "@navTalk": {
+    "description": "Accessibility label and tooltip of the round button in the middle of the tab bar."
+  },
+  "aiGuideLabel": "AI guide",
+  "@aiGuideLabel": {
+    "description": "Label on the guide's face; the guide is always disclosed as AI (CON-01)."
+  },
+  "todayNoTrip": "Where are we going?",
+  "@todayNoTrip": {
+    "description": "Large line on Today when no trip is active."
+  },
+  "todayStartTrip": "Start a trip",
+  "@todayStartTrip": {
+    "description": "Main button on Today when no trip is active."
+  },
+  "todaySeeTrip": "See my trip",
+  "@todaySeeTrip": {
+    "description": "Main button on Today when a trip is active."
+  },
+  "guideTitle": "Your guide",
+  "@guideTitle": {
+    "description": "Title of the guide preview screen."
+  },
+  "guideGreeting": "Hello! I'm your AI guide. I'll help you find your way, talk with people and stay safe on your trip.",
+  "@guideGreeting": {
+    "description": "Spoken aloud by the guide in this language and shown as a caption. Keep it short and warm."
+  },
+  "guideHear": "Hear your guide",
+  "@guideHear": {
+    "description": "Button that makes the guide speak."
+  },
+  "guideStop": "Stop",
+  "@guideStop": {
+    "description": "Button that stops the guide speaking."
+  },
+  "guidePreviewNote": "Preview: a drawn placeholder face and your phone's own voice. The realistic guide and conversation come later.",
+  "@guidePreviewNote": {
+    "description": "Honest note on the guide preview screen."
+  },
+  "guideVoiceFallback": "Your phone has no voice for this language yet, so the guide is speaking English.",
+  "@guideVoiceFallback": {
+    "description": "Shown when the phone cannot speak the app language."
   }
 }

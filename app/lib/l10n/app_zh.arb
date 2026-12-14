@@ -214,5 +214,18 @@
   "childCardEdit": "编辑卡片",
   "childCardRecovered": "部分已保存的儿童卡片无法读取，已在本手机上单独保存。请检查列表并补充缺少的卡片。",
   "childCardShareFailed": "无法分享卡片，请重试。",
-  "childCardNoLocalKnown": "该目的地没有已知的当地语言，因此卡片以英语显示。"
+  "childCardNoLocalKnown": "该目的地没有已知的当地语言，因此卡片以英语显示。",
+  "navToday": "今天",
+  "navTrips": "行程",
+  "navTalk": "和向导对话",
+  "aiGuideLabel": "AI 向导",
+  "todayNoTrip": "我们去哪儿？",
+  "todayStartTrip": "开始行程",
+  "todaySeeTrip": "查看我的行程",
+  "guideTitle": "你的向导",
+  "guideGreeting": "你好！我是你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。",
+  "guideHear": "听向导说话",
+  "guideStop": "停止",
+  "guidePreviewNote": "预览：临时绘制的面孔和手机自带的语音。逼真的向导和对话功能稍后推出。",
+  "guideVoiceFallback": "你的手机还没有这种语言的语音，所以向导在说英语。"
 }

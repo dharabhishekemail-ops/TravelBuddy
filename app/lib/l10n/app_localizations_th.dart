@@ -747,4 +747,46 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get childCardNoLocalKnown =>
       'ไม่ทราบภาษาท้องถิ่นของจุดหมายนี้ จึงแสดงบัตรเป็นภาษาอังกฤษ';
+
+  @override
+  String get navToday => 'วันนี้';
+
+  @override
+  String get navTrips => 'ทริป';
+
+  @override
+  String get navTalk => 'คุยกับไกด์';
+
+  @override
+  String get aiGuideLabel => 'ไกด์ AI';
+
+  @override
+  String get todayNoTrip => 'เราจะไปไหนกันดี';
+
+  @override
+  String get todayStartTrip => 'เริ่มทริป';
+
+  @override
+  String get todaySeeTrip => 'ดูทริปของฉัน';
+
+  @override
+  String get guideTitle => 'ไกด์ของคุณ';
+
+  @override
+  String get guideGreeting =>
+      'สวัสดี! ฉันคือไกด์ AI ของคุณ ฉันจะช่วยคุณหาทาง คุยกับผู้คน และเดินทางอย่างปลอดภัย';
+
+  @override
+  String get guideHear => 'ฟังเสียงไกด์';
+
+  @override
+  String get guideStop => 'หยุด';
+
+  @override
+  String get guidePreviewNote =>
+      'ตัวอย่าง: ใบหน้าวาดชั่วคราวและเสียงของโทรศัพท์คุณเอง ไกด์ที่สมจริงและการสนทนาจะมาภายหลัง';
+
+  @override
+  String get guideVoiceFallback =>
+      'โทรศัพท์ของคุณยังไม่มีเสียงสำหรับภาษานี้ ไกด์จึงพูดภาษาอังกฤษ';
 }

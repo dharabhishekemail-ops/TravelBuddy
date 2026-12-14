@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -145,13 +146,16 @@ class ChildCardBook extends ChangeNotifier {
       photos ?? FilePhotoStore(),
     );
     await book._persistRecovery();
-    // Photos no card uses are deleted (PRV-02); best effort, never blocks.
-    try {
-      await book._photos.sweep({
-        for (final c in book._cards)
-          if (c.photo != null) c.photo!,
-      });
-    } catch (_) {}
+    // Photos no card uses are deleted (PRV-02); in the background, so a slow
+    // or unanswered file lookup never holds up the app's start.
+    unawaited(
+      book._photos
+          .sweep({
+            for (final c in book._cards)
+              if (c.photo != null) c.photo!,
+          })
+          .catchError((Object _) {}),
+    );
     return book;
   }
 
