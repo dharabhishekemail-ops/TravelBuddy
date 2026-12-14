@@ -772,6 +772,49 @@ void main() {
         isA<Refused>(),
       );
     });
+
+    test(
+      'C1 C2 an abandoned confirmation goes; a mismatch is refused',
+      () async {
+        var t = DateTime.utc(2027, 3, 1, 8);
+        final gate = ActionGate(approvedSellers: const {});
+        final r = ActionRegistry(gate: gate, clock: () => t)
+          ..register(
+            AppAction(
+              const ActionSpec(
+                name: 'x.wipe',
+                description: 'wipes',
+                risk: ActionRisk.commit,
+                params: [ParamSpec('id', ParamKind.text, 'which')],
+              ),
+              (_) async => const ActionResult(),
+            ),
+          )
+          ..register(
+            AppAction(
+              const ActionSpec(
+                name: 'x.look',
+                description: 'looks',
+                risk: ActionRisk.look,
+              ),
+              (_) async => const ActionResult(),
+            ),
+          );
+        final a = await r.invoke('x.wipe', {
+          'id': 'a',
+        }, origin: ActionOrigin.model) as ActionNeedsTap;
+        t = t.add(const Duration(minutes: 5));
+        // Any later action prunes it, not only another request for a tap.
+        await r.invoke('x.look', const {}, origin: ActionOrigin.model);
+        final other = await r.invoke(
+          'x.wipe',
+          {'id': 'b'},
+          origin: ActionOrigin.model,
+          confirmationId: a.confirmation.id,
+        );
+        expect(other, isA<ActionRefused>());
+      },
+    );
   });
 }
 

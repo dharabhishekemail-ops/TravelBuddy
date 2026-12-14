@@ -348,6 +348,7 @@ class ActionRegistry extends ChangeNotifier {
     String? confirmationId,
     DateTime? now,
   }) async {
+    _gate.prune(now ?? _clock());
     final action = _actions[name];
     if (action == null) return ActionUnknown(name);
     final Map<String, Object?> checked;
@@ -390,6 +391,7 @@ class ActionRegistry extends ChangeNotifier {
     Map<String, Object?> args, {
     DateTime? now,
   }) async {
+    _gate.prune(now ?? _clock());
     final action = _actions[name];
     if (action == null) throw StateError('No action $name');
     final checked = action.spec.check(args);

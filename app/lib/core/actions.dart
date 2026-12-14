@@ -152,11 +152,16 @@ class ActionGate {
   /// inputs in its fingerprint are not kept.
   final Map<String, Confirmation> _issued = {};
   final Set<String> _spent = {};
-  final Set<String> _expired = {};
 
-  void _prune(DateTime now) => _issued.removeWhere((id, c) {
+  /// Expired ids, with only a hash of what they were for: enough to refuse
+  /// one presented for another action, without keeping its inputs.
+  final Map<String, int> _expired = {};
+
+  /// Removes confirmations that have expired; the registry calls this on
+  /// every action, so an abandoned one does not linger.
+  void prune(DateTime now) => _issued.removeWhere((id, c) {
     final gone = !now.isBefore(c.expiresAt);
-    if (gone) _expired.add(id);
+    if (gone) _expired[id] = c.fingerprint.hashCode;
     return gone;
   });
   int _counter = 0;
@@ -181,11 +186,15 @@ class ActionGate {
     if (!action.consequential) return const Allowed();
     if (request.origin == ActionOrigin.traveler) return const Allowed();
 
-    _prune(now);
+    prune(now);
     if (confirmationId != null) {
-      // Expired: ask again, as for a fresh request.
-      if (_expired.remove(confirmationId)) {
+      final expired = _expired.remove(confirmationId);
+      if (expired != null) {
         _spent.add(confirmationId);
+        if (expired != action.fingerprint.hashCode) {
+          return const Refused('The confirmation was for a different action.');
+        }
+        // Expired: ask again, as for a fresh request.
         return _ask(action, now);
       }
       final c = _issued[confirmationId];
