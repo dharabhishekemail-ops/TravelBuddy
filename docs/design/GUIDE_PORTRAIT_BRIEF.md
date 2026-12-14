@@ -112,3 +112,21 @@ the build environment).  Prices vary between sources.  Check the official page w
 
 Recommendation: Adobe Firefly Standard for one month; it covers the base portrait and the eight edits.
 Abhishek's cost decision.
+
+## 9. Using Gemini first (Abhishek's choice, 14-Dec-2026)
+
+Use **Google AI Studio** (aistudio.google.com) with the image model, not the Gemini app: the app puts a visible
+sparkle mark on free and AI Pro pictures.  An invisible SynthID mark is always in Gemini pictures; that is fine (the
+app says the guide is AI anyway).
+
+1. Sign in, choose the image model (Nano Banana), paste the prompt from section 4 with your `[LOOK]`.  Make several,
+   pick one, download it as the base.
+2. For each of the other eight pictures: start a new prompt, **upload the base picture** (always the base, never an
+   edited one, or small changes add up), and write: *"Edit this photo. Change only the mouth: [instruction from
+   section 5]. Keep the face, eyes, skin, hair, clothes, lighting, framing and background exactly the same."*
+3. Gemini redraws the whole picture, so do the flick test of section 5 carefully.  If the face shifts, try again or
+   tell me which picture: we can switch to Firefly for the edits only.
+4. If any picture shows a visible mark, do not crop it: tell me.
+5. Free tier: Google may use prompts and pictures to improve its products and people may review them.  Nothing
+   private goes in (a fictional face), so this is acceptable; never upload real people's photos.
+6. Keep a screenshot of the AI Studio page (model name, date) and of the terms page you accepted.
