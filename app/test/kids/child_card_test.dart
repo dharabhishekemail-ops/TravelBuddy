@@ -1182,6 +1182,14 @@ void main() {
       await tester.tap(find.byKey(const Key('child-confirm-delete')));
       await tester.pumpAndSettle();
       expect(cards.card(id), isNotNull, reason: 'the copy is still running');
+      await Navigator.of(tester.element(find.byType(ChildCardEditorScreen)))
+          .maybePop();
+      await tester.pump();
+      expect(
+        find.byType(ChildCardEditorScreen),
+        findsOneWidget,
+        reason: 'back waits with the confirmed delete',
+      );
       photos.gate.complete();
       await tester.pumpAndSettle();
       expect(cards.card(id), isNull, reason: 'deleted once it is settled');

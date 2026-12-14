@@ -53,11 +53,24 @@ class TtsGuideVoice implements GuideVoice {
   /// that arrives while they are spoken is theirs.
   Completer<void>? _settling;
 
-  /// Endings still owed by stopped words that did not report their end in
-  /// time: if they come late, they are not taken for the current words'.
-  /// The current words' start clears it (the engine ends one before it
-  /// starts the next).
+  /// Cancels still owed by stopped words that did not report their end in
+  /// time.  For a short while ([settleTimeout] twice) a cancel is taken as
+  /// theirs, not the current words', and word progress is not shown.  Only
+  /// a cancel: a completion or an error always ends the current words, so
+  /// the screen can end early on a misbehaving engine but never stays
+  /// "speaking" for good.
   int _late = 0;
+  Timer? _lateExpiry;
+
+  void _owe() {
+    _late++;
+    _lateExpiry?.cancel();
+    _lateExpiry = Timer(settleTimeout * 2, () => _late = 0);
+  }
+
+  /// A stop timed out: the sound goes back to other apps only once the
+  /// engine reports the stopped words' end.
+  bool _stopUnconfirmed = false;
 
   void _finish() {
     final done = _done;
@@ -82,7 +95,7 @@ class TtsGuideVoice implements GuideVoice {
   void _ended({required bool cancelled}) {
     if (_settling != null) {
       _settled();
-    } else if (_late > 0) {
+    } else if (cancelled && _late > 0) {
       _late--;
     } else if (_sent) {
       _sent = false;
@@ -92,11 +105,13 @@ class TtsGuideVoice implements GuideVoice {
     // itself; a cancelled one does not, so music lowered for the guide would
     // stay low.  Give it back once nothing of ours is speaking or about to
     // (new words replacing old ones keep it).
+    // Any end means the engine is past the stopped words.
+    _stopUnconfirmed = false;
     if (cancelled) _releaseIfIdle();
   }
 
   void _releaseIfIdle() {
-    if (!_sent && _done == null) _releaseAudio();
+    if (!_sent && _done == null && !_stopUnconfirmed) _releaseAudio();
   }
 
   void _releaseAudio() {
@@ -108,15 +123,18 @@ class TtsGuideVoice implements GuideVoice {
     if (_listening) return;
     _listening = true;
     _tts
-      ..setStartHandler(() {
-        if (_sent) _late = 0;
-      })
       ..setProgressHandler((_, start, end, _) {
         if (_sent && _late == 0) _onWord?.call(start, end);
       })
       ..setCompletionHandler(() => _ended(cancelled: false))
       ..setCancelHandler(() => _ended(cancelled: true))
-      ..setErrorHandler((_) => _ended(cancelled: true));
+      ..setErrorHandler((_) {
+        // An error is never a late cancel of stopped words.
+        final late = _late;
+        _late = 0;
+        _ended(cancelled: true);
+        _late = late;
+      });
   }
 
   /// The engine did not take words handed to it: no event will come.
@@ -194,7 +212,7 @@ class TtsGuideVoice implements GuideVoice {
         // these words' end if it comes later.
         if (identical(_settling, settling)) {
           _settled();
-          _late++;
+          _owe();
         }
         if (generation != _generation) return;
       }
@@ -224,8 +242,12 @@ class TtsGuideVoice implements GuideVoice {
     final done = _done;
     _done = null;
     _onWord = null;
+    _stopUnconfirmed = false;
     try {
-      await _tts.stop().timeout(settleTimeout, onTimeout: () {});
+      await _tts.stop().timeout(
+        settleTimeout,
+        onTimeout: () => _stopUnconfirmed = true,
+      );
     } catch (_) {
       // Already silent, or the engine is gone.
     } finally {

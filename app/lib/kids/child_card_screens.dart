@@ -514,6 +514,9 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   /// Completes when the photo being copied in is settled.
   Future<void>? _copied;
 
+  /// A confirmed delete waits for that photo: back waits with it.
+  bool _deleteWaiting = false;
+
   /// A save is running: it settles the picked photos itself when it ends.
   bool _saving = false;
   bool _saved = false;
@@ -684,11 +687,23 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       ),
     );
     if (ok != true || !mounted || _storing) return;
-    // A photo being copied in meanwhile is settled first.
+    // A photo being copied in meanwhile is settled first; back waits too,
+    // so a confirmed delete is not dropped.
     final copied = _copied;
     if (copied != null) {
-      await copied;
-      if (!mounted || _storing) return;
+      setState(() => _deleteWaiting = true);
+      var settled = true;
+      await copied.timeout(
+        const Duration(seconds: 10),
+        onTimeout: () => settled = false,
+      );
+      if (!mounted) return;
+      setState(() => _deleteWaiting = false);
+      if (!settled) {
+        setState(() => _error = l.saveFailed);
+        return;
+      }
+      if (_storing) return;
     }
     setState(() => _storing = true);
     try {
@@ -722,7 +737,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     // write: no photo work is waited for then): the person sees how it
     // ended, and cannot open the card again meanwhile.
     return PopScope(
-      canPop: !_storing,
+      canPop: !_storing && !_deleteWaiting,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.childCardEditTitle),
