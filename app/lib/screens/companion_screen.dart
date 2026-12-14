@@ -79,9 +79,9 @@ class CompanionScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
       children: [
-        Semantics(
-          button: true,
-          label: l.navTalk,
+        // A shortcut for sighted people: screen readers get the same action
+        // once, from the button below, and the AI note from the text above.
+        ExcludeSemantics(
           child: GestureDetector(
             key: const Key('today-guide'),
             onTap: () => _openGuide(context),

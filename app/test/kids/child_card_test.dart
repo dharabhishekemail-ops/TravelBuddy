@@ -707,6 +707,152 @@ void main() {
     );
   });
 
+  group('review round 4', () {
+    test('L3 a photo folder lookup that failed is tried again', () async {
+      SharedPreferences.setMockInitialValues({});
+      final photos = FlakyFolderPhotos();
+      final book = await ChildCardBook.load(photos: photos);
+      await Future<void>.delayed(Duration.zero);
+      expect(photos.inits, 1);
+      expect(book.photoFile('a.jpg'), isNull, reason: 'the folder is unknown');
+      await book.photosReady();
+      expect(photos.inits, 2);
+      expect(book.photoFile('a.jpg'), 'a.jpg');
+    });
+
+    testWidgets('L3 a card whose photo cannot be found is not shared', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      final id = cards.newId();
+      await cards.save(ana(id, photo: 'kept/gone.jpg'));
+      final dir = Directory.systemTemp.createTempSync('cards');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      var shared = 0;
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardView(
+          cardId: id,
+          tempDir: () async => dir,
+          sharer: (_) async => shared++,
+        ),
+      );
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const Key('child-share')));
+        for (var i = 0; i < 20; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          await tester.pump();
+        }
+      });
+      await tester.pump();
+      expect(shared, 0);
+      expect(find.byType(SnackBar), findsOneWidget);
+      expect(dir.listSync(), isEmpty);
+    });
+
+    testWidgets('L3 a card with its photo is shared with it', (tester) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final dir = Directory.systemTemp.createTempSync('cards');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final photo = File('${dir.path}/ana.png')
+        ..writeAsBytesSync(base64Decode(onePixelPng));
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      final id = cards.newId();
+      await cards.save(ana(id, photo: photo.path));
+      String? shared;
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardView(
+          cardId: id,
+          tempDir: () async => dir,
+          sharer: (path) async => shared = path,
+        ),
+      );
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const Key('child-share')));
+        for (var i = 0; i < 50 && shared == null; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          await tester.pump();
+        }
+      });
+      await tester.pumpAndSettle();
+      expect(shared, endsWith('.png'));
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('L5 leaving while the card saves keeps its photo', (
+      tester,
+    ) async {
+      final store = SlowStore({'welcome.seen': true});
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      SharedPreferencesStorePlatform.instance = store;
+      final photos = FakePhotos();
+      final cards = await ChildCardBook.load(photos: photos);
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      final nav = Navigator.of(
+        tester.element(find.byType(ChildCardListScreen)),
+      );
+      nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardEditorScreen(
+            picker: (ImageSource s) async => '/tmp/p.jpg',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('child-name')), 'Ana');
+      await tester.enterText(find.byKey(const Key('child-phone')), '+44 1');
+      store.hold = Completer<void>();
+      await scrollAndTap(tester, const Key('child-save'));
+      await tester.pump();
+      nav.pop();
+      await tester.pumpAndSettle();
+      expect(photos.removed, isEmpty, reason: 'the save is still running');
+      store.hold!.complete();
+      await tester.pumpAndSettle();
+      expect(cards.cards.single.photo, photos.kept.single);
+      expect(photos.removed, isEmpty);
+      expect(
+        find.byType(ChildCardListScreen),
+        findsOneWidget,
+        reason: 'the late save closes no other page',
+      );
+    });
+
+    testWidgets('L6 a photo copied after the editor closed is deleted', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final photos = SlowKeepPhotos();
+      final cards = await ChildCardBook.load(photos: photos);
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      final nav = Navigator.of(
+        tester.element(find.byType(ChildCardListScreen)),
+      );
+      nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardEditorScreen(
+            picker: (ImageSource s) async => '/tmp/p.jpg',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pump();
+      nav.pop();
+      await tester.pumpAndSettle();
+      photos.gate.complete();
+      await tester.pumpAndSettle();
+      expect(photos.kept, hasLength(1));
+      expect(photos.removed, photos.kept);
+    });
+  });
+
   // GLB-02: the card and its screens in every shipped language, on a narrow
   // phone with large text, with the card's local block in that language.
   for (final ui in kUiLocales) {
@@ -761,3 +907,34 @@ class SlowStore extends InMemorySharedPreferencesStore {
     return super.setValue(valueType, key, value);
   }
 }
+
+/// A photo store whose first folder lookup fails.
+class FlakyFolderPhotos extends FakePhotos {
+  int inits = 0;
+  bool _known = false;
+
+  @override
+  Future<void> init() async {
+    inits++;
+    if (inits == 1) throw const FileSystemException('not yet');
+    _known = true;
+  }
+
+  @override
+  String? fileFor(String name) => _known ? name : null;
+}
+
+/// A photo store whose copies wait for [gate].
+class SlowKeepPhotos extends FakePhotos {
+  final gate = Completer<void>();
+
+  @override
+  Future<String> keep(String sourcePath, String cardId) async {
+    await gate.future;
+    return super.keep(sourcePath, cardId);
+  }
+}
+
+/// A 1 x 1 PNG.
+const onePixelPng =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';

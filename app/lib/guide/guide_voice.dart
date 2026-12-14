@@ -1,5 +1,7 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:material_ui/material_ui.dart';
 
 /// The guide's voice: the phone's own text-to-speech engine, on the phone,
 /// offline where the phone has the voice installed, and free (WP-28).  Tests
@@ -30,20 +32,72 @@ class TtsGuideVoice implements GuideVoice {
 
   final FlutterTts _tts;
   VoidCallback? _done;
+  void Function(int start, int end)? _onWord;
+  bool _listening = false;
+  bool _audioSet = false;
 
   /// Raised by every speak and stop: a speak still setting up when it was
   /// stopped never starts talking.
   int _generation = 0;
 
-  /// The engine reported that the current words started.  Until then a
-  /// completion or cancel is a late one from earlier words and is ignored.
-  bool _started = false;
-  bool _audioSet = false;
+  /// The current words were handed to the engine and have not ended.
+  bool _sent = false;
+
+  /// Endings (complete, cancel or error) still to come from words that were
+  /// stopped or replaced after they reached the engine.  The engine's events
+  /// carry no utterance, so they are matched by count: the next endings
+  /// belong to those words, not to the current ones.  A start of the current
+  /// words clears the count, since the engine finishes one before it starts
+  /// the next.
+  int _owed = 0;
 
   void _finish() {
     final done = _done;
     _done = null;
+    _onWord = null;
     done?.call();
+  }
+
+  /// The current words are over on our side; if the engine has them, their
+  /// ending is still to come.
+  void _retire() {
+    if (_sent) _owed++;
+    _sent = false;
+  }
+
+  void _ended({required bool cancelled}) {
+    if (_owed > 0) {
+      _owed--;
+    } else if (_sent) {
+      _sent = false;
+      _finish();
+    }
+    // iOS: a finished utterance hands the sound back to other apps by
+    // itself; a cancelled one does not, so music lowered for the guide would
+    // stay low.  Give it back once nothing of ours is speaking.
+    if (cancelled && !_sent && _owed == 0) _releaseAudio();
+  }
+
+  void _releaseAudio() {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
+    unawaited(_tts.setSharedInstance(false).then((_) {}, onError: (_) {}));
+  }
+
+  void _listen() {
+    if (_listening) return;
+    _listening = true;
+    _tts
+      ..setStartHandler(() {
+        // A start before the current words were sent is a late one from
+        // earlier words.
+        if (_sent) _owed = 0;
+      })
+      ..setProgressHandler((_, start, end, _) {
+        if (_sent && _owed == 0) _onWord?.call(start, end);
+      })
+      ..setCompletionHandler(() => _ended(cancelled: false))
+      ..setCancelHandler(() => _ended(cancelled: true))
+      ..setErrorHandler((_) => _ended(cancelled: true));
   }
 
   @override
@@ -63,26 +117,12 @@ class TtsGuideVoice implements GuideVoice {
     required void Function(int start, int end) onWord,
     required VoidCallback onDone,
   }) async {
+    _retire();
     _finish();
     final generation = ++_generation;
-    _started = false;
     _done = onDone;
-    void ended() {
-      if (generation == _generation && _started) _finish();
-    }
-
-    _tts
-      ..setStartHandler(() {
-        if (generation == _generation) _started = true;
-      })
-      ..setProgressHandler((_, start, end, _) {
-        if (generation == _generation) onWord(start, end);
-      })
-      ..setCompletionHandler(ended)
-      ..setCancelHandler(ended)
-      ..setErrorHandler((_) {
-        if (generation == _generation) _finish();
-      });
+    _onWord = onWord;
+    _listen();
     try {
       if (!_audioSet) {
         // iOS: play through the ring/silent switch like a spoken answer, and
@@ -96,13 +136,20 @@ class TtsGuideVoice implements GuideVoice {
       if (generation != _generation) return;
       await _tts.setSpeechRate(0.5);
       if (generation != _generation) return;
+      _sent = true;
       // The engine answers 1 when it accepted the words; anything else means
       // nothing will be said and no handler will fire.
       final accepted = await _tts.speak(text);
-      if (accepted != 1 && generation == _generation) _finish();
+      if (accepted != 1 && generation == _generation) {
+        _sent = false;
+        _finish();
+      }
     } catch (_) {
       // Only these words end: newer ones started meanwhile keep going.
-      if (generation == _generation) _finish();
+      if (generation == _generation) {
+        _sent = false;
+        _finish();
+      }
     }
   }
 
@@ -110,10 +157,12 @@ class TtsGuideVoice implements GuideVoice {
   @override
   Future<void> stop() async {
     _generation++;
+    _retire();
     // The words being stopped are the ones done now; a speak started while
     // the engine is stopping has its own ending.
     final done = _done;
     _done = null;
+    _onWord = null;
     try {
       await _tts.stop();
     } catch (_) {

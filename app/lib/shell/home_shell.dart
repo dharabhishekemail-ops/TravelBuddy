@@ -218,11 +218,10 @@ class _TabItem extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: color,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  fontVariations: [FontVariation('wght', selected ? 700 : 500)],
-                ),
+                style: weighted(
+                  theme.textTheme.labelSmall,
+                  selected ? FontWeight.w700 : FontWeight.w500,
+                ).copyWith(color: color),
               ),
             ],
           ),

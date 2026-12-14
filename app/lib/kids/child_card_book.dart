@@ -191,16 +191,26 @@ class ChildCardBook extends ChangeNotifier {
     // it is known), then delete photos no card uses (PRV-02).  A photo of a
     // card in a change not yet stored counts as in use.
     unawaited(
-      book._photos
-          .init()
-          .then((_) {
-            book.notifyListeners();
-            return book._photos.sweep(book._photoInUse, started);
-          })
+      book
+          .photosReady()
+          .then((_) => book._photos.sweep(book._photoInUse, started))
           .catchError((Object _) {}),
     );
     return book;
   }
+
+  Future<void>? _ready;
+
+  /// Completes once the photo folder is known (cards then show their
+  /// photos).  A lookup that failed is tried again on the next call, so one
+  /// slow or failed start never hides the photos for the whole session.
+  Future<void> photosReady() => _ready ??= _photos.init().then(
+    (_) => notifyListeners(),
+    onError: (Object e, StackTrace s) {
+      _ready = null;
+      Error.throwWithStackTrace(e, s);
+    },
+  );
 
   static const storeKey = 'kids.v1';
   static const corruptKey = 'kids.v1.corrupt';
@@ -219,9 +229,16 @@ class ChildCardBook extends ChangeNotifier {
       _pinned.contains(name) ||
       _cards.any((c) => c.photo != null && photoName(c.photo!) == name);
 
-  /// The full path to show [card]'s photo, or null.
-  String? photoFile(String? name) =>
-      name == null ? null : _photos.fileFor(name);
+  /// The full path to show [card]'s photo, or null.  Null for a photo also
+  /// while the folder is not known yet: the lookup is (re)started and the
+  /// book notifies once it is known.
+  String? photoFile(String? name) {
+    if (name == null) return null;
+    final file = _photos.fileFor(name);
+    if (file == null) unawaited(photosReady().catchError((Object _) {}));
+    return file;
+  }
+
   bool _recovered = false;
   String? _pendingBackup;
   String? _pendingStore;

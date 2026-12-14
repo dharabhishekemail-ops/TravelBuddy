@@ -243,9 +243,26 @@ class _ChildCardViewState extends State<ChildCardView> {
     if (_sharing) return;
     final messenger = ScaffoldMessenger.of(context);
     final failed = AppLocalizations.of(context).childCardShareFailed;
+    final book = ChildCardScope.of(context);
     setState(() => _sharing = true);
     File? file;
     try {
+      // A card is never sent without its photo: wait for the photo folder,
+      // and refuse if the photo still cannot be found.
+      final photo = book.card(widget.cardId)?.photo;
+      if (photo != null) {
+        await book.photosReady();
+        if (!mounted) return;
+        final path = book.photoFile(photo);
+        if (path == null || !await File(path).exists()) {
+          throw StateError('photo missing');
+        }
+        if (!mounted) return;
+        // Let the card draw the photo before it is captured.
+        await precacheImage(FileImage(File(path)), context);
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted) return;
+      }
       final boundary =
           _face.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       final image = await boundary.toImage(pixelRatio: 3);
@@ -504,7 +521,8 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   @override
   void dispose() {
     // Photos picked but not saved are deleted, so nothing is left behind.
-    if (!_saved) {
+    // A save still running settles its own photos when it ends.
+    if (!_saved && !_busy) {
       for (final p in _picked) {
         _book?.discardPhoto(p);
       }
@@ -522,6 +540,11 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       final path = await widget.picker(source);
       if (path == null || !mounted) return;
       final kept = await book.keepPhoto(path, _id);
+      if (!mounted) {
+        // Closed while the photo was being copied: nothing will save it.
+        await book.discardPhoto(kept);
+        return;
+      }
       _picked.add(kept);
       if (mounted) setState(() => _photo = kept);
     } catch (_) {
@@ -571,6 +594,11 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
           _busy = false;
           _error = l.saveFailed;
         });
+      } else {
+        // Closed while saving, and nothing was saved.
+        for (final p in _picked) {
+          await book.discardPhoto(p);
+        }
       }
       return;
     }
@@ -579,7 +607,8 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     for (final p in _picked) {
       if (p != _photo) await book.discardPhoto(p);
     }
-    navigator.pop();
+    // Already closed by the person: popping now would close another page.
+    if (mounted) navigator.pop();
   }
 
   Future<void> _delete() async {

@@ -895,6 +895,129 @@ void main() {
       expect(find.byType(GuideScreen), findsOneWidget);
     });
   });
+
+  group('review round 4', () {
+    late List<MethodCall> calls;
+    late Future<void> Function(String method) engine;
+    late Completer<void>? languageGate;
+
+    setUp(() {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      calls = [];
+      languageGate = null;
+      const channel = MethodChannel('flutter_tts');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call);
+        final gate = languageGate;
+        if (call.method == 'setLanguage' && gate != null) await gate.future;
+        return 1;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      engine = (method) => messenger.handlePlatformMessage(
+        'flutter_tts',
+        const StandardMethodCodec().encodeMethodCall(MethodCall(method)),
+        (_) {},
+      );
+    });
+
+    test('L1 iOS gets other apps\' sound back after a stop', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        final voice = TtsGuideVoice();
+        await voice.speak('Hi', 'en-US', onWord: (_, _) {}, onDone: () {});
+        await engine('speak.onStart');
+        await voice.stop();
+        expect(calls.where((c) => c.method == 'setSharedInstance'), isEmpty);
+        await engine('speak.onCancel');
+        await Future<void>.delayed(Duration.zero);
+        final release = calls.where((c) => c.method == 'setSharedInstance');
+        expect(release.single.arguments, false);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    test(
+      'L2 late start and cancel of stopped words never end newer ones',
+      () async {
+        final voice = TtsGuideVoice();
+        var second = 0;
+        await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+        await voice.stop();
+        languageGate = Completer<void>();
+        final speaking = voice.speak(
+          'Two',
+          'en-US',
+          onWord: (_, _) {},
+          onDone: () => second++,
+        );
+        // The engine reports the first words' start and cancel only now,
+        // while the second ones are still being set up.
+        await engine('speak.onStart');
+        await engine('speak.onCancel');
+        languageGate!.complete();
+        await speaking;
+        expect(second, 0);
+        await engine('speak.onStart');
+        await engine('speak.onComplete');
+        expect(second, 1);
+      },
+    );
+
+    test('L4 words cancelled before they start still end', () async {
+      final voice = TtsGuideVoice();
+      var done = 0;
+      final words = <int>[];
+      await voice.speak(
+        'Hi there',
+        'en-US',
+        onWord: (start, _) => words.add(start),
+        onDone: () => done++,
+      );
+      // An interruption: the engine cancels without having started.
+      await engine('speak.onCancel');
+      expect(done, 1);
+      await engine('speak.onComplete');
+      expect(done, 1);
+    });
+
+    testWidgets('L7 Today offers the guide to screen readers once', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      phoneSurface(tester);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: await freshSettings(),
+          book: await currentBook(),
+          medication: await currentMedication(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('today-guide')),
+          matching: find.bySemanticsLabel('Meet your guide'),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.bySemanticsLabel(RegExp('Meet your guide')),
+        findsNWidgets(2),
+        reason: 'the Today button and the tab bar',
+      );
+      final today = tester.widget<Text>(
+        find.descendant(
+          of: find.byKey(const Key('tab-companion')),
+          matching: find.text('Today'),
+        ),
+      );
+      expect(today.style?.fontVariations, [const FontVariation('wght', 700)]);
+      semantics.dispose();
+    });
+  });
 }
 
 /// Appearance that records every eye state it is asked to draw.
