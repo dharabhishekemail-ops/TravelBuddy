@@ -70,6 +70,19 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   needs is refused, propose adding it to that environment rather than working from memory.
 * Version tags are `vMAJOR.MINOR.PATCH`; only Abhishek's yes creates a tag that reaches a store track.
 
+## App Store and Play approval is the acceptance test (Abhishek, 14-Dec-2026)
+
+"Approval criteria for everything is App Store review and submission.  We are making the app to monetize; without
+App Store submission all efforts are wastage."  So no feature, dependency, design or content is accepted unless
+it would pass Apple App Store review and Google Play review as shipped.  Before choosing a library, a service, a
+data flow or a screen, check it against `docs/APP_STORE_READINESS.md`; record the check in the WP's issue.  In
+particular: licences compatible with a paid closed-source app (no GPL/AGPL, no discretionary "ask us above N
+users" terms without Abhishek's signed agreement); no device fingerprinting or undeclared tracking; every
+collected data type declared in `ios/Runner/PrivacyInfo.xcprivacy` and the store privacy labels; permission
+prompts with purpose texts in every shipped language; digital goods (the trip pass) sold through Apple and
+Google in-app purchase; no downloaded executable code; medical content limited to reminders, never advice.
+`tools/check_app_store.py` (CI) enforces what can be checked without a Mac.
+
 ## Definition of done (Abhishek's standing instruction, 8-Dec-2026: "always bug-free, no compromise on quality")
 
 Nothing can be promised bug-free; these gates make a defect very unlikely to reach Abhishek and make sure
