@@ -501,7 +501,15 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   /// Photos picked in this editor that no saved card may use yet.
   final Set<String> _picked = {};
   String? _error;
-  bool _busy = false;
+
+  /// A save or delete is being stored: back waits for it.
+  bool _storing = false;
+
+  /// A photo is being picked or copied in: the photo buttons wait.
+  bool _picking = false;
+
+  /// A picked photo is being copied in: Save and Delete wait.
+  bool _copying = false;
 
   /// A save is running: it settles the picked photos itself when it ends.
   bool _saving = false;
@@ -547,12 +555,15 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   Future<void> _pick(ImageSource source) async {
     final book = ChildCardScope.of(context);
     final failed = AppLocalizations.of(context).saveFailed;
+    // One picker at a time: a double tap would make the second one fail.
+    if (_picking) return;
+    setState(() => _picking = true);
     try {
       final path = await widget.picker(source);
       if (path == null || !mounted) return;
       // Save and Delete wait for the copy, so a card is never saved with
       // the photo before it.
-      setState(() => _busy = true);
+      setState(() => _copying = true);
       final kept = await book.keepPhoto(path, _id);
       if (!mounted) {
         // Closed while the photo was being copied: nothing will save it.
@@ -565,12 +576,17 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       // The picker or the copy failed (for example a photo not downloaded).
       if (mounted) setState(() => _error = failed);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _picking = false;
+          _copying = false;
+        });
+      }
     }
   }
 
   Future<void> _save() async {
-    if (_busy) return;
+    if (_storing || _copying) return;
     final l = AppLocalizations.of(context);
     final book = ChildCardScope.of(context);
     final navigator = Navigator.of(context);
@@ -589,7 +605,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       return;
     }
     setState(() {
-      _busy = true;
+      _storing = true;
       _error = null;
     });
     _saving = true;
@@ -609,13 +625,13 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       _saving = false;
       if (mounted) {
         setState(() {
-          _busy = false;
+          _storing = false;
           _error = l.saveFailed;
         });
       } else {
         // Closed while saving, and nothing was saved.
         for (final p in _picked) {
-          await book.discardPhoto(p);
+          unawaited(book.discardPhoto(p));
         }
       }
       return;
@@ -624,7 +640,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     _saving = false;
     // Photos picked here but replaced before saving are not needed.
     for (final p in _picked) {
-      if (p != _photo) await book.discardPhoto(p);
+      if (p != _photo) unawaited(book.discardPhoto(p));
     }
     // Already closed by the person: popping now would close another page.
     if (mounted) navigator.pop();
@@ -654,13 +670,13 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       ),
     );
     if (ok != true || !mounted) return;
-    setState(() => _busy = true);
+    setState(() => _storing = true);
     try {
       await book.delete(_id);
     } catch (_) {
       if (mounted) {
         setState(() {
-          _busy = false;
+          _storing = false;
           _error = l.saveFailed;
         });
       }
@@ -682,11 +698,11 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     final exists = book.card(_id) != null;
     InputDecoration field(String label) =>
         InputDecoration(labelText: label, border: const OutlineInputBorder());
-    // Not closed by back while a save or delete is being stored (a quick
-    // write; photo clean-up runs after it without being waited for): the
-    // person sees how it ended, and cannot open the card again meanwhile.
+    // Not closed by back while a save or delete is being stored (one quick
+    // write: no photo work is waited for then): the person sees how it
+    // ended, and cannot open the card again meanwhile.
     return PopScope(
-      canPop: !_busy,
+      canPop: !_storing,
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.childCardEditTitle),
@@ -696,7 +712,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
                 key: const Key('child-delete'),
                 tooltip: l.actionDelete,
                 icon: const Icon(Icons.delete_outline),
-                onPressed: _busy ? null : _delete,
+                onPressed: _storing || _copying ? null : _delete,
               ),
           ],
         ),
@@ -714,20 +730,24 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
                   key: const Key('child-photo-take'),
                   icon: const Icon(Icons.photo_camera_outlined),
                   label: Text(l.childCardPhotoTake),
-                  onPressed: _busy ? null : () => _pick(ImageSource.camera),
+                  onPressed: _storing || _picking
+                      ? null
+                      : () => _pick(ImageSource.camera),
                 ),
                 TextButton.icon(
                   key: const Key('child-photo-choose'),
                   icon: const Icon(Icons.photo_library_outlined),
                   label: Text(l.childCardPhotoChoose),
-                  onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+                  onPressed: _storing || _picking
+                      ? null
+                      : () => _pick(ImageSource.gallery),
                 ),
                 if (_photo != null)
                   TextButton.icon(
                     key: const Key('child-photo-remove'),
                     icon: const Icon(Icons.hide_image_outlined),
                     label: Text(l.childCardPhotoRemove),
-                    onPressed: _busy
+                    onPressed: _storing || _picking
                         ? null
                         : () => setState(() => _photo = null),
                   ),
@@ -778,7 +798,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
             const SizedBox(height: 24),
             FilledButton(
               key: const Key('child-save'),
-              onPressed: _busy ? null : _save,
+              onPressed: _storing || _copying ? null : _save,
               child: Text(l.actionSave),
             ),
           ],

@@ -932,11 +932,11 @@ void main() {
         await voice.speak('Hi', 'en-US', onWord: (_, _) {}, onDone: () {});
         await engine('speak.onStart');
         await voice.stop();
-        expect(calls.where((c) => c.method == 'setSharedInstance'), isEmpty);
         await engine('speak.onCancel');
         await Future<void>.delayed(Duration.zero);
         final release = calls.where((c) => c.method == 'setSharedInstance');
-        expect(release.single.arguments, false);
+        expect(release, isNotEmpty);
+        expect(release.every((c) => c.arguments == false), isTrue);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
@@ -1145,6 +1145,92 @@ void main() {
         expect(second, 1);
       },
     );
+
+    test('Q3 iOS gets the sound back when new words fail to start', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        const channel = MethodChannel('flutter_tts');
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (call) async {
+              calls.add(call);
+              if (call.method == 'setLanguage' && call.arguments == 'xx') {
+                throw PlatformException(code: 'no voice');
+              }
+              return 1;
+            });
+        final voice = TtsGuideVoice();
+        await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+        await engine('speak.onStart');
+        var second = 0;
+        final speaking = voice.speak(
+          'Two',
+          'xx',
+          onWord: (_, _) {},
+          onDone: () => second++,
+        );
+        await engine('speak.onCancel');
+        await speaking;
+        await Future<void>.delayed(Duration.zero);
+        expect(second, 1);
+        expect(calls.where((c) => c.method == 'setSharedInstance'), isNotEmpty);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    test(
+      'Q5 overlapping new words keep the sound; a stop gives it back',
+      () async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        try {
+          final voice = TtsGuideVoice();
+          await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+          await engine('speak.onStart');
+          final a = voice.speak(
+            'Two',
+            'en-US',
+            onWord: (_, _) {},
+            onDone: () {},
+          );
+          final b = voice.speak(
+            'Three',
+            'en-US',
+            onWord: (_, _) {},
+            onDone: () {},
+          );
+          await engine('speak.onCancel');
+          await Future<void>.delayed(Duration.zero);
+          expect(calls.where((c) => c.method == 'setSharedInstance'), isEmpty);
+          await Future.wait([a, b]);
+          await voice.stop();
+          await Future<void>.delayed(Duration.zero);
+          expect(
+            calls.where((c) => c.method == 'setSharedInstance'),
+            isNotEmpty,
+          );
+        } finally {
+          debugDefaultTargetPlatformOverride = null;
+        }
+      },
+    );
+
+    test('Q6 an unanswered stop and end together wait one timeout', () async {
+      const channel = MethodChannel('flutter_tts');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call);
+            if (call.method == 'stop') return Completer<int>().future;
+            return 1;
+          });
+      final voice = TtsGuideVoice(
+        settleTimeout: const Duration(milliseconds: 150),
+      );
+      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await engine('speak.onStart');
+      final clock = Stopwatch()..start();
+      await voice.speak('Two', 'en-US', onWord: (_, _) {}, onDone: () {});
+      expect(clock.elapsedMilliseconds, lessThan(260));
+    });
 
     testWidgets('L7 Today offers the guide to screen readers once', (
       tester,

@@ -1034,6 +1034,91 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    testWidgets('Q1 a slow photo folder never holds the editor open', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final photos = HangingRemovePhotos();
+      final cards = await ChildCardBook.load(photos: photos);
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      Navigator.of(tester.element(find.byType(ChildCardListScreen))).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardEditorScreen(
+            picker: (ImageSource s) async => '/tmp/p.jpg',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-photo-choose')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('child-name')), 'Ana');
+      await tester.enterText(find.byKey(const Key('child-phone')), '+44 1');
+      await scrollAndTap(tester, const Key('child-save'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ChildCardEditorScreen), findsNothing);
+      expect(photos.asked, [photos.kept.first]);
+    });
+
+    testWidgets('Q2 back works while a photo is copied in', (tester) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final photos = SlowKeepPhotos();
+      final cards = await ChildCardBook.load(photos: photos);
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      final nav = Navigator.of(
+        tester.element(find.byType(ChildCardListScreen)),
+      );
+      nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardEditorScreen(
+            picker: (ImageSource s) async => '/tmp/p.jpg',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pump();
+      await nav.maybePop();
+      await tester.pumpAndSettle();
+      expect(find.byType(ChildCardEditorScreen), findsNothing);
+      photos.gate.complete();
+      await tester.pumpAndSettle();
+      expect(photos.removed, photos.kept);
+    });
+
+    testWidgets('Q4 a double tap opens one photo picker', (tester) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final picking = Completer<String?>();
+      var opened = 0;
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardEditorScreen(
+          picker: (ImageSource s) {
+            opened++;
+            return picking.future;
+          },
+        ),
+      );
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.tap(
+        find.byKey(const Key('child-photo-take')),
+        warnIfMissed: false,
+      );
+      await tester.pump();
+      expect(opened, 1);
+      picking.complete(null);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('child-save')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.byKey(const Key('child-error')), findsNothing);
+    });
+
     testWidgets('L5 leaving while the card saves keeps its photo', (
       tester,
     ) async {

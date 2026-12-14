@@ -47,10 +47,6 @@ class TtsGuideVoice implements GuideVoice {
   /// The current words were handed to the engine and have not ended.
   bool _sent = false;
 
-  /// The speak (by generation) that is stopping words still playing to say
-  /// new ones: the sound is not handed back to other apps in between.
-  int? _replacingFor;
-
   /// Set while words that were stopped after reaching the engine have not
   /// reported their end.  The engine's events carry no utterance, so new
   /// words are not handed over until then (or [settleTimeout]): every ending
@@ -86,8 +82,13 @@ class TtsGuideVoice implements GuideVoice {
     }
     // iOS: a finished utterance hands the sound back to other apps by
     // itself; a cancelled one does not, so music lowered for the guide would
-    // stay low.  Give it back once nothing of ours is speaking.
-    if (cancelled && !_sent && _replacingFor != _generation) _releaseAudio();
+    // stay low.  Give it back once nothing of ours is speaking or about to
+    // (new words replacing old ones keep it).
+    if (cancelled) _releaseIfIdle();
+  }
+
+  void _releaseIfIdle() {
+    if (!_sent && _done == null) _releaseAudio();
   }
 
   void _releaseAudio() {
@@ -112,6 +113,7 @@ class TtsGuideVoice implements GuideVoice {
     if (generation == _generation) {
       _sent = false;
       _finish();
+      _releaseIfIdle();
     } else {
       // Stopped meanwhile: their end will never be reported.
       _settled();
@@ -144,12 +146,18 @@ class TtsGuideVoice implements GuideVoice {
     _done = onDone;
     _onWord = onWord;
     _listen();
+    // One deadline for stopping old words and waiting for their end.
+    final deadline = DateTime.now().add(settleTimeout);
+    Duration left() {
+      final d = deadline.difference(DateTime.now());
+      return d.isNegative ? Duration.zero : d;
+    }
+
     var handedOver = false;
     try {
       if (replacing) {
-        _replacingFor = generation;
         try {
-          await _tts.stop().timeout(settleTimeout, onTimeout: () {});
+          await _tts.stop().timeout(left(), onTimeout: () {});
         } catch (_) {
           // Already silent.
         }
@@ -169,12 +177,11 @@ class TtsGuideVoice implements GuideVoice {
       if (generation != _generation) return;
       final settling = _settling;
       if (settling != null) {
-        await settling.future.timeout(settleTimeout, onTimeout: () {});
+        await settling.future.timeout(left(), onTimeout: () {});
         // No end came in time: stop waiting for it.
         if (identical(_settling, settling)) _settled();
         if (generation != _generation) return;
       }
-      _replacingFor = null;
       _sent = true;
       handedOver = true;
       // The engine answers 1 when it accepted the words; anything else means
@@ -186,6 +193,7 @@ class TtsGuideVoice implements GuideVoice {
       } else if (generation == _generation) {
         // Only these words end: newer ones started meanwhile keep going.
         _finish();
+        _releaseIfIdle();
       }
     }
   }
@@ -206,6 +214,9 @@ class TtsGuideVoice implements GuideVoice {
       // Already silent, or the engine is gone.
     } finally {
       done?.call();
+      // Nothing may have been playing (no cancel will come), for example
+      // when new words were still being set up.
+      _releaseIfIdle();
     }
   }
 }
