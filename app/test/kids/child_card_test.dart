@@ -1231,11 +1231,20 @@ void main() {
       expect(find.byKey(const Key('child-working')), findsOneWidget);
       await tester.pump(const Duration(seconds: 11));
       expect(cards.card(id), isNotNull);
-      expect(find.byKey(const Key('child-working')), findsNothing);
+      expect(
+        find.byKey(const Key('child-working')),
+        findsOneWidget,
+        reason: 'the copy is still running, and the page says so',
+      );
       await tester.scrollUntilVisible(
         find.byKey(const Key('child-error')),
         200,
-        scrollable: find.byType(Scrollable).last,
+        scrollable: find
+            .descendant(
+              of: find.byType(ChildCardEditorScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       expect(find.textContaining('the card was not deleted'), findsOneWidget);
       photos.gate.complete();

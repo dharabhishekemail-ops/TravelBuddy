@@ -49,8 +49,8 @@ class TtsGuideVoice implements GuideVoice {
 
   /// Set while words that were stopped after reaching the engine have not
   /// reported their end.  The engine's events carry no utterance, so new
-  /// words are not handed over until then (or [settleTimeout]): every ending
-  /// that arrives while they are spoken is theirs.
+  /// words are not handed over until then (or [settleTimeout], see speak):
+  /// every ending that arrives while they are spoken is theirs.
   Completer<void>? _settling;
 
   void _finish() {
@@ -179,17 +179,13 @@ class TtsGuideVoice implements GuideVoice {
       final settling = _settling;
       if (settling != null) {
         await settling.future.timeout(left(), onTimeout: () {});
+        // No end came in time: some engines never report one (Android
+        // before API 23 has no onStop), and the stop has silenced the
+        // engine already, so these words go ahead.  Known limit: an end
+        // reported later than this can end their caption early; it can
+        // never keep the screen "speaking" or drop the words.
+        if (identical(_settling, settling)) _settled();
         if (generation != _generation) return;
-        if (identical(_settling, settling)) {
-          // The engine did not report the old words' end in time.  Saying
-          // these now would leave the next events unattributable (they
-          // carry no utterance), so they are not said: the screen ends at
-          // once and the next try starts clean.
-          _settled();
-          _finish();
-          _releaseIfIdle();
-          return;
-        }
       }
       _sent = true;
       handedOver = true;

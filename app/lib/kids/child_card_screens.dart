@@ -754,9 +754,9 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            // Storing, or a confirmed delete waiting for a photo: say so,
-            // as back waits meanwhile.
-            if (_storing || _deleteWaiting)
+            // Storing, or copying a photo in (Save and Delete wait for it):
+            // say so.
+            if (_storing || _deleteWaiting || _copying)
               const Padding(
                 padding: EdgeInsets.only(bottom: 12),
                 child: LinearProgressIndicator(key: Key('child-working')),
