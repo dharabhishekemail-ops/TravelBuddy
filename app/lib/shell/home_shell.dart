@@ -129,6 +129,7 @@ class _TabBar extends StatelessWidget {
                 child: Center(
                   child: Tooltip(
                     message: l.navTalk,
+                    excludeFromSemantics: true,
                     child: Material(
                       color: TbColors.voice,
                       shape: const CircleBorder(),
@@ -142,7 +143,10 @@ class _TabBar extends StatelessWidget {
                           label: l.navTalk,
                           child: const SizedBox.square(
                             dimension: 56,
-                            child: Icon(Icons.mic_none, color: Colors.white),
+                            child: Icon(
+                              Icons.record_voice_over_outlined,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),

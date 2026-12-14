@@ -217,7 +217,7 @@
   "childCardNoLocalKnown": "此目的地沒有已知的當地語言，因此卡片以英文顯示。",
   "navToday": "今天",
   "navTrips": "行程",
-  "navTalk": "和導遊對話",
+  "navTalk": "認識你的導遊",
   "aiGuideLabel": "AI 導遊",
   "todayNoTrip": "我們去哪裡？",
   "todayStartTrip": "開始行程",
@@ -227,5 +227,8 @@
   "guideHear": "聽導遊說話",
   "guideStop": "停止",
   "guidePreviewNote": "預覽：暫時繪製的臉和手機內建的語音。逼真的導遊和對話功能稍後推出。",
-  "guideVoiceFallback": "你的手機還沒有這種語言的語音，所以導遊正在說英文。"
+  "guideVoiceFallback": "你的手機還沒有這種語言的語音，所以導遊正在說英文。",
+  "todayPickTrip": "我們在哪個行程中？",
+  "todayChooseTrip": "選擇行程",
+  "guideNoVoice": "這支手機沒有安裝可用的語音，因此導遊只以字幕顯示它說的話。"
 }

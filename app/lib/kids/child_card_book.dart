@@ -98,17 +98,22 @@ abstract class PhotoStore {
   /// Deletes a kept photo; a missing file is not an error.
   Future<void> remove(String path);
 
-  /// Deletes kept photos that are not in [inUse] (left by a deletion that
-  /// failed, or by an editor closed abruptly).
-  Future<void> sweep(Set<String> inUse);
+  /// Deletes kept photos written before [before] for which [inUse] answers
+  /// false (left by a deletion that failed, or an editor closed abruptly).
+  /// A photo kept since then is never touched, and [inUse] is asked at the
+  /// moment of deleting, so a card saved meanwhile keeps its photo.
+  Future<void> sweep(bool Function(String path) inUse, DateTime before);
 }
 
 class FilePhotoStore implements PhotoStore {
+  FilePhotoStore({Future<Directory> Function()? root})
+    : _root = root ?? getApplicationSupportDirectory;
+
+  final Future<Directory> Function() _root;
+
   @override
   Future<String> keep(String sourcePath, String cardId) async {
-    final dir = Directory(
-      '${(await getApplicationSupportDirectory()).path}/child_cards',
-    );
+    final dir = Directory('${(await _root()).path}/child_cards');
     await dir.create(recursive: true);
     final stamp = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
     final target = '${dir.path}/$cardId-$stamp.jpg';
@@ -123,13 +128,13 @@ class FilePhotoStore implements PhotoStore {
   }
 
   @override
-  Future<void> sweep(Set<String> inUse) async {
-    final dir = Directory(
-      '${(await getApplicationSupportDirectory()).path}/child_cards',
-    );
+  Future<void> sweep(bool Function(String path) inUse, DateTime before) async {
+    final dir = Directory('${(await _root()).path}/child_cards');
     if (!await dir.exists()) return;
     await for (final f in dir.list()) {
-      if (f is File && !inUse.contains(f.path)) await f.delete();
+      if (f is! File) continue;
+      if ((await f.lastModified()).isAfter(before)) continue;
+      if (!inUse(f.path)) await f.delete();
     }
   }
 }
@@ -150,10 +155,10 @@ class ChildCardBook extends ChangeNotifier {
     // or unanswered file lookup never holds up the app's start.
     unawaited(
       book._photos
-          .sweep({
-            for (final c in book._cards)
-              if (c.photo != null) c.photo!,
-          })
+          .sweep(
+            (path) => book._cards.any((c) => c.photo == path),
+            DateTime.now(),
+          )
           .catchError((Object _) {}),
     );
     return book;

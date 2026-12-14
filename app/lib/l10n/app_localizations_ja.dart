@@ -733,7 +733,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navTrips => '旅行';
 
   @override
-  String get navTalk => 'ガイドと話す';
+  String get navTalk => 'ガイドに会う';
 
   @override
   String get aiGuideLabel => 'AIガイド';
@@ -765,4 +765,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guideVoiceFallback => 'この端末にはまだこの言語の音声がないため、ガイドは英語で話しています。';
+
+  @override
+  String get todayPickTrip => 'どの旅行中ですか？';
+
+  @override
+  String get todayChooseTrip => '旅行を選ぶ';
+
+  @override
+  String get guideNoVoice => 'この端末には読み上げ用の音声がないため、ガイドの言葉は字幕でのみ表示されます。';
 }

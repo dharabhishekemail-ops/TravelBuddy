@@ -32,6 +32,8 @@ class _GuideScreenState extends State<GuideScreen> {
   int _wordStart = 0;
   int _wordEnd = 0;
   bool _fellBack = false;
+  bool _noVoice = false;
+  bool _starting = false;
   bool _closed = false;
 
   @override
@@ -56,22 +58,46 @@ class _GuideScreenState extends State<GuideScreen> {
   }
 
   Future<void> _hear() async {
+    // A second tap while the first is setting up does nothing.
+    if (_starting || _speaking) return;
+    _starting = true;
+    try {
+      await _hearOnce();
+    } finally {
+      _starting = false;
+    }
+  }
+
+  Future<void> _hearOnce() async {
     final locale = Localizations.localeOf(context);
     var tag = locale.toLanguageTag();
     var text = AppLocalizations.of(context).guideGreeting;
-    final canSpeak = await _voice.canSpeak(tag);
-    if (_closed || !mounted) return;
-    // A phone without this language's voice speaks English, and says so.
+    var canSpeak = await _voice.canSpeak(tag);
+    var fellBack = false;
+    // A phone without this language's voice speaks English and says so; one
+    // with no voice at all says that instead and only shows the words.
     if (!canSpeak) {
+      canSpeak = await _voice.canSpeak('en-US');
+      fellBack = canSpeak && locale.languageCode != 'en';
       tag = 'en-US';
       text = lookupAppLocalizations(const Locale('en')).guideGreeting;
     }
+    if (_closed || !mounted) return;
+    if (!canSpeak) {
+      setState(() {
+        _noVoice = true;
+        _fellBack = false;
+      });
+      return;
+    }
     setState(() {
-      _fellBack = !canSpeak;
+      _noVoice = false;
+      _fellBack = fellBack;
       _speaking = true;
       _spoken = text;
     });
     // Repaints the mouth about 30 times a second, only while speaking.
+    _frames?.cancel();
     _frames = Timer.periodic(const Duration(milliseconds: 33), (_) {
       if (!_closed && mounted) setState(() {});
     });
@@ -181,6 +207,17 @@ class _GuideScreenState extends State<GuideScreen> {
                   : [TextSpan(text: text)],
             ),
           ),
+          if (_noVoice)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l.guideNoVoice,
+                key: const Key('guide-no-voice'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
           if (_fellBack)
             Padding(
               padding: const EdgeInsets.only(top: 8),

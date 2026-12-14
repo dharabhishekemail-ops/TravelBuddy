@@ -764,7 +764,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get navTrips => 'Reisen';
 
   @override
-  String get navTalk => 'Mit deinem Guide sprechen';
+  String get navTalk => 'Lerne deinen Guide kennen';
 
   @override
   String get aiGuideLabel => 'KI-Guide';
@@ -798,4 +798,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'Dein Telefon hat noch keine Stimme für diese Sprache, deshalb spricht der Guide Englisch.';
+
+  @override
+  String get todayPickTrip => 'Auf welcher Reise sind wir?';
+
+  @override
+  String get todayChooseTrip => 'Reise auswählen';
+
+  @override
+  String get guideNoVoice =>
+      'Auf diesem Telefon ist keine Stimme zum Sprechen installiert, deshalb zeigt der Guide seine Worte nur als Untertitel.';
 }

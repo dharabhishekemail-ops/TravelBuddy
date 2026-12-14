@@ -1028,9 +1028,9 @@
   "@navTrips": {
     "description": "Tab label."
   },
-  "navTalk": "Talk to your guide",
+  "navTalk": "Meet your guide",
   "@navTalk": {
-    "description": "Accessibility label and tooltip of the round button in the middle of the tab bar."
+    "description": "Accessibility label and tooltip of the round button in the middle of the tab bar; opens the guide preview. Conversation is not built yet, so it must not promise talking."
   },
   "aiGuideLabel": "AI guide",
   "@aiGuideLabel": {
@@ -1071,5 +1071,17 @@
   "guideVoiceFallback": "Your phone has no voice for this language yet, so the guide is speaking English.",
   "@guideVoiceFallback": {
     "description": "Shown when the phone cannot speak the app language."
+  },
+  "todayPickTrip": "Which trip are we on?",
+  "@todayPickTrip": {
+    "description": "Large line on Today when trips exist but none is chosen as active."
+  },
+  "todayChooseTrip": "Choose a trip",
+  "@todayChooseTrip": {
+    "description": "Main button on Today when trips exist but none is active; opens Trips."
+  },
+  "guideNoVoice": "This phone has no voice installed for speaking, so the guide shows its words as captions only.",
+  "@guideNoVoice": {
+    "description": "Shown when the phone has no text-to-speech voice at all."
   }
 }

@@ -2,6 +2,8 @@
 /// lip-sync timing, and the direction-B shell and Today screen.
 library;
 
+import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -21,6 +23,7 @@ import 'package:travelbuddy/screens/interpreter_screen.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/theme/fonts.dart';
 import 'package:travelbuddy/theme/tb_theme.dart';
+import 'package:travelbuddy/trips/trip_book.dart';
 import 'package:travelbuddy/trips/trip_editor.dart';
 
 import '../helpers.dart';
@@ -398,4 +401,247 @@ void main() {
       expect(names, containsAll(['Inter', 'Plus Jakarta Sans']));
     });
   });
+
+  group('review round 1', () {
+    test(
+      'H1 the photo sweep spares new photos and asks about use live',
+      () async {
+        final root = Directory.systemTemp.createTempSync('photos');
+        addTearDown(() => root.deleteSync(recursive: true));
+        final dir = Directory('${root.path}/child_cards')..createSync();
+        final before = DateTime.now();
+        final old = DateTime.now().subtract(const Duration(days: 1));
+        final orphan = File('${dir.path}/orphan.jpg')
+          ..writeAsStringSync('x')
+          ..setLastModifiedSync(old);
+        final used = File('${dir.path}/used.jpg')
+          ..writeAsStringSync('x')
+          ..setLastModifiedSync(old);
+        final fresh = File('${dir.path}/fresh.jpg')
+          ..writeAsStringSync('x')
+          ..setLastModifiedSync(before.add(const Duration(seconds: 5)));
+        final store = FilePhotoStore(root: () async => root);
+        await store.sweep((p) => p == used.path, before);
+        expect(orphan.existsSync(), isFalse);
+        expect(used.existsSync(), isTrue);
+        expect(
+          fresh.existsSync(),
+          isTrue,
+          reason: 'kept after the app started',
+        );
+        // keep() copies into the same folder.
+        final src = File('${root.path}/picked.jpg')..writeAsStringSync('y');
+        final kept = await store.keep(src.path, 'card');
+        expect(File(kept).existsSync(), isTrue);
+        await store.remove(kept);
+        expect(File(kept).existsSync(), isFalse);
+        await store.remove(kept);
+      },
+    );
+
+    test('H2 a speak stopped while it sets up never starts talking', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('flutter_tts');
+      final gate = Completer<void>();
+      final calls = <String>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call.method);
+            if (call.method == 'setLanguage') await gate.future;
+            return 1;
+          });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null),
+      );
+      final voice = TtsGuideVoice();
+      var done = 0;
+      final speaking = voice.speak(
+        'Hi',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => done++,
+      );
+      await voice.stop();
+      gate.complete();
+      await speaking;
+      expect(calls, isNot(contains('speak')));
+      expect(done, 1);
+    });
+
+    test('H4 an utterance the engine refuses ends the speech', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      const channel = MethodChannel('flutter_tts');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            channel,
+            (call) async => call.method == 'speak' ? 0 : 1,
+          );
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null),
+      );
+      var done = 0;
+      await TtsGuideVoice().speak(
+        'Hi',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => done++,
+      );
+      expect(done, 1);
+    });
+
+    testWidgets('H3 a double tap on Hear speaks once', (tester) async {
+      final voice = SlowVoice();
+      await showGuide(tester, voice);
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      voice.gate.complete();
+      await tester.pump();
+      await tester.pump();
+      expect(voice.speaks, 1);
+      voice.done!();
+      await tester.pump();
+    });
+
+    testWidgets('H6 no voice at all says so and speaks nothing', (
+      tester,
+    ) async {
+      final voice = FakeVoice(languages: {});
+      await showGuide(tester, voice);
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(voice.text, isNull);
+      expect(find.byKey(const Key('guide-no-voice')), findsOneWidget);
+      expect(find.byKey(const Key('guide-fallback')), findsNothing);
+      expect(find.text('Hear your guide'), findsOneWidget);
+    });
+
+    testWidgets('H6 English without "en" but with en-US claims no fallback', (
+      tester,
+    ) async {
+      final voice = FakeVoice(languages: {'en-US'});
+      await showGuide(tester, voice);
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(voice.tag, 'en-US');
+      expect(find.byKey(const Key('guide-fallback')), findsNothing);
+      voice.done!();
+      await tester.pump();
+    });
+
+    testWidgets('H5 Today with trips but none active asks which one', (
+      tester,
+    ) async {
+      phoneSurface(tester);
+      final settings = await freshSettings();
+      final book = await currentBook();
+      final t = await book.createTrip(title: 'Kyoto', destination: 'JP');
+      await book.setActive(null);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: settings,
+          book: book,
+          medication: await currentMedication(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Which trip are we on?'), findsOneWidget);
+      expect(find.text('Where are we going?'), findsNothing);
+      await scrollAndTap(tester, const Key('today-primary'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(Key('trip-activate-${t.id}')), findsOneWidget);
+      expect(
+        TripScope.of(tester.element(find.byType(Scaffold).first)).active,
+        isNull,
+      );
+    });
+
+    testWidgets('H7 the middle button promises a preview, read once', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      phoneSurface(tester);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: await freshSettings(),
+          book: await currentBook(),
+          medication: await currentMedication(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Meet your guide'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Talk')), findsNothing);
+      semantics.dispose();
+    });
+
+    test('H8 Vietnamese and Turkish vowels move the lips as vowels', () {
+      expect(visemesForWord('hướng'), [Viseme.round]);
+      expect(visemesForWord('ơi'), [Viseme.round, Viseme.wide]);
+      expect(visemesForWord('ırmak'), [
+        Viseme.wide,
+        Viseme.closed,
+        Viseme.open,
+      ]);
+      expect(visemesForWord('año'), [Viseme.open, Viseme.round]);
+      expect(visemesForWord('ß'), [Viseme.open], reason: 'a consonant word');
+    });
+
+    testWidgets('H9 a hidden face does not blink', (tester) async {
+      final look = RecordingAppearance();
+      await tester.pumpWidget(
+        localized(
+          TickerMode(
+            enabled: false,
+            child: GuideFace(mouth: Viseme.open, appearance: look),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 20));
+      expect(look.closedFrames, everyElement(isFalse));
+      // Visible again: it blinks within a few seconds.
+      await tester.pumpWidget(
+        localized(GuideFace(mouth: Viseme.open, appearance: look)),
+      );
+      for (var i = 0; i < 120; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(look.closedFrames, contains(isTrue));
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+}
+
+/// Appearance that records every eye state it is asked to draw.
+class RecordingAppearance extends GuideAppearance {
+  final closedFrames = <bool>[];
+  @override
+  Widget build(BuildContext context, Viseme mouth, bool eyesClosed) {
+    closedFrames.add(eyesClosed);
+    return const SizedBox.expand();
+  }
+}
+
+/// A voice whose language check waits for the test.
+class SlowVoice extends FakeVoice {
+  final gate = Completer<void>();
+  int speaks = 0;
+  @override
+  Future<bool> canSpeak(String languageTag) async {
+    await gate.future;
+    return true;
+  }
+
+  @override
+  Future<void> speak(
+    String text,
+    String languageTag, {
+    required void Function(int start, int end) onWord,
+    required VoidCallback onDone,
+  }) {
+    speaks++;
+    return super.speak(text, languageTag, onWord: onWord, onDone: onDone);
+  }
 }

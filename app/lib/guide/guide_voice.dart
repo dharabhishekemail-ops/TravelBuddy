@@ -27,6 +27,10 @@ class TtsGuideVoice implements GuideVoice {
   final FlutterTts _tts;
   VoidCallback? _done;
 
+  /// Raised by every speak and stop: a speak still setting up when it was
+  /// stopped never starts talking.
+  int _generation = 0;
+
   void _finish() {
     final done = _done;
     _done = null;
@@ -51,6 +55,7 @@ class TtsGuideVoice implements GuideVoice {
     required VoidCallback onDone,
   }) async {
     _finish();
+    final generation = ++_generation;
     _done = onDone;
     _tts
       ..setProgressHandler((_, start, end, _) => onWord(start, end))
@@ -59,8 +64,13 @@ class TtsGuideVoice implements GuideVoice {
       ..setErrorHandler((_) => _finish());
     try {
       await _tts.setLanguage(languageTag);
+      if (generation != _generation) return;
       await _tts.setSpeechRate(0.5);
-      await _tts.speak(text);
+      if (generation != _generation) return;
+      // The engine answers 1 when it accepted the words; anything else means
+      // nothing will be said and no handler will fire.
+      final accepted = await _tts.speak(text);
+      if (accepted != 1) _finish();
     } catch (_) {
       _finish();
     }
@@ -68,6 +78,7 @@ class TtsGuideVoice implements GuideVoice {
 
   @override
   Future<void> stop() async {
+    _generation++;
     try {
       await _tts.stop();
     } finally {

@@ -759,7 +759,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get navTrips => 'Chuyến đi';
 
   @override
-  String get navTalk => 'Nói chuyện với hướng dẫn viên';
+  String get navTalk => 'Gặp hướng dẫn viên';
 
   @override
   String get aiGuideLabel => 'Hướng dẫn viên AI';
@@ -793,4 +793,14 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'Điện thoại của bạn chưa có giọng cho ngôn ngữ này, nên hướng dẫn viên đang nói tiếng Anh.';
+
+  @override
+  String get todayPickTrip => 'Chúng ta đang ở chuyến đi nào?';
+
+  @override
+  String get todayChooseTrip => 'Chọn chuyến đi';
+
+  @override
+  String get guideNoVoice =>
+      'Điện thoại này chưa cài giọng đọc nào, nên hướng dẫn viên chỉ hiện lời nói dưới dạng phụ đề.';
 }

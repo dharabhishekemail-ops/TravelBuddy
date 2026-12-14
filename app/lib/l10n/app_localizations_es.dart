@@ -763,7 +763,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navTrips => 'Viajes';
 
   @override
-  String get navTalk => 'Habla con tu guía';
+  String get navTalk => 'Conoce a tu guía';
 
   @override
   String get aiGuideLabel => 'Guía con IA';
@@ -797,4 +797,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'Tu teléfono aún no tiene voz para este idioma, así que el guía habla en inglés.';
+
+  @override
+  String get todayPickTrip => '¿En qué viaje estamos?';
+
+  @override
+  String get todayChooseTrip => 'Elegir un viaje';
+
+  @override
+  String get guideNoVoice =>
+      'Este teléfono no tiene ninguna voz instalada, así que el guía muestra sus palabras solo como subtítulos.';
 }

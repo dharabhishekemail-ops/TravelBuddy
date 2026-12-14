@@ -755,7 +755,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get navTrips => 'ทริป';
 
   @override
-  String get navTalk => 'คุยกับไกด์';
+  String get navTalk => 'พบไกด์ของคุณ';
 
   @override
   String get aiGuideLabel => 'ไกด์ AI';
@@ -789,4 +789,14 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'โทรศัพท์ของคุณยังไม่มีเสียงสำหรับภาษานี้ ไกด์จึงพูดภาษาอังกฤษ';
+
+  @override
+  String get todayPickTrip => 'เรากำลังอยู่ในทริปไหน';
+
+  @override
+  String get todayChooseTrip => 'เลือกทริป';
+
+  @override
+  String get guideNoVoice =>
+      'โทรศัพท์เครื่องนี้ไม่มีเสียงพูดติดตั้งไว้ ไกด์จึงแสดงคำพูดเป็นคำบรรยายเท่านั้น';
 }

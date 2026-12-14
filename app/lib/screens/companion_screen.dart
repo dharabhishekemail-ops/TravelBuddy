@@ -31,7 +31,10 @@ class CompanionScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final ml = MaterialLocalizations.of(context);
-    final active = TripScope.of(context).active;
+    final book = TripScope.of(context);
+    final active = book.active;
+    // Trips exist but none is chosen: ask which, never "no trip".
+    final choose = active == null && book.trips.isNotEmpty;
     final hasChildCards = ChildCardScope.maybeOf(context) != null;
     final when = active == null
         ? null
@@ -117,7 +120,7 @@ class CompanionScreen extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          active == null ? l.todayNoTrip : active.title,
+          active?.title ?? (choose ? l.todayPickTrip : l.todayNoTrip),
           key: const Key('companion-trip'),
           style: theme.textTheme.headlineMedium,
         ),
@@ -133,10 +136,16 @@ class CompanionScreen extends StatelessWidget {
         const SizedBox(height: 16),
         FilledButton(
           key: const Key('today-primary'),
-          onPressed: active == null
+          onPressed: active == null && !choose
               ? () => TripScreen.openEditor(context)
               : onOpenTrips,
-          child: Text(active == null ? l.todayStartTrip : l.todaySeeTrip),
+          child: Text(
+            active != null
+                ? l.todaySeeTrip
+                : choose
+                ? l.todayChooseTrip
+                : l.todayStartTrip,
+          ),
         ),
         const SizedBox(height: 10),
         OutlinedButton.icon(

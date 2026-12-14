@@ -32,6 +32,14 @@ const _hiraganaVowels = {
   Viseme.closed: 'ん',
 };
 
+// Latin vowels with their accents, as written in the shipped languages
+// (Vietnamese, Turkish, the European languages); other Latin letters are
+// consonants and do not move the lips on their own.
+const _open = 'aáàâäãåăạảấầẩẫậắằẳẵặ';
+const _wide = 'eiéíèêëìîïyýỳỷỹỵıẹẻẽếềểễệịỉĩ';
+const _round = 'ouwóòôõöúùûüøơưọỏốồổỗộớờởỡợụủũứừửữự';
+final _latin = RegExp(r'[a-z\u00C0-\u024F\u1E00-\u1EFF]');
+
 final Map<int, Viseme> _kana = () {
   final map = <int, Viseme>{};
   _hiraganaVowels.forEach((v, chars) {
@@ -53,11 +61,11 @@ List<Viseme> visemesForWord(String word) {
   for (final r in word.toLowerCase().runes) {
     final c = String.fromCharCode(r);
     Viseme? v;
-    if ('aáàâäã'.contains(c)) {
+    if (_open.contains(c)) {
       v = Viseme.open;
-    } else if ('eiéíèêëìîïy'.contains(c)) {
+    } else if (_wide.contains(c)) {
       v = Viseme.wide;
-    } else if ('ouwóòôõúùûöü'.contains(c)) {
+    } else if (_round.contains(c)) {
       v = Viseme.round;
     } else if ('mbp'.contains(c)) {
       v = Viseme.closed;
@@ -66,7 +74,7 @@ List<Viseme> visemesForWord(String word) {
     } else if (_kana.containsKey(r)) {
       v = _kana[r];
     } else if (RegExp(r'^[\p{L}\p{M}]$', unicode: true).hasMatch(c) &&
-        !RegExp('[a-z]').hasMatch(c)) {
+        !_latin.hasMatch(c)) {
       v = (other++).isEven ? Viseme.open : Viseme.wide;
     }
     if (v != null && (out.isEmpty || out.last != v)) out.add(v);

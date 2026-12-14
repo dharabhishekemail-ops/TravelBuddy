@@ -217,7 +217,7 @@
   "childCardNoLocalKnown": "该目的地没有已知的当地语言，因此卡片以英语显示。",
   "navToday": "今天",
   "navTrips": "行程",
-  "navTalk": "和向导对话",
+  "navTalk": "认识你的向导",
   "aiGuideLabel": "AI 向导",
   "todayNoTrip": "我们去哪儿？",
   "todayStartTrip": "开始行程",
@@ -227,5 +227,8 @@
   "guideHear": "听向导说话",
   "guideStop": "停止",
   "guidePreviewNote": "预览：临时绘制的面孔和手机自带的语音。逼真的向导和对话功能稍后推出。",
-  "guideVoiceFallback": "你的手机还没有这种语言的语音，所以向导在说英语。"
+  "guideVoiceFallback": "你的手机还没有这种语言的语音，所以向导在说英语。",
+  "todayPickTrip": "我们在哪个行程中？",
+  "todayChooseTrip": "选择行程",
+  "guideNoVoice": "这部手机没有安装可用的语音，因此向导只以字幕显示它说的话。"
 }

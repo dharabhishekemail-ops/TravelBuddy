@@ -758,7 +758,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navTrips => 'यात्राएँ';
 
   @override
-  String get navTalk => 'अपने गाइड से बात करें';
+  String get navTalk => 'अपने गाइड से मिलें';
 
   @override
   String get aiGuideLabel => 'एआई गाइड';
@@ -792,4 +792,14 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'आपके फ़ोन में अभी इस भाषा की आवाज़ नहीं है, इसलिए गाइड अंग्रेज़ी में बोल रहा है।';
+
+  @override
+  String get todayPickTrip => 'हम किस यात्रा पर हैं?';
+
+  @override
+  String get todayChooseTrip => 'यात्रा चुनें';
+
+  @override
+  String get guideNoVoice =>
+      'इस फ़ोन में बोलने के लिए कोई आवाज़ इंस्टॉल नहीं है, इसलिए गाइड अपनी बात केवल कैप्शन में दिखाता है।';
 }

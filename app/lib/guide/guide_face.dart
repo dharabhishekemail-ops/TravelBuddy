@@ -113,7 +113,8 @@ class _PlaceholderFacePainter extends CustomPainter {
 
 /// The guide's face: shows [mouth] and blinks now and then.  With reduced
 /// motion (the phone's or the app's setting) it holds still: no blinking and
-/// a resting mouth, while captions carry the speech.
+/// a resting mouth, while captions carry the speech.  Hidden, it holds still
+/// too.
 class GuideFace extends StatefulWidget {
   const GuideFace({
     super.key,
@@ -141,7 +142,11 @@ class _GuideFaceState extends State<GuideFace> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final still = MediaQuery.disableAnimationsOf(context);
+    // Still with reduced motion, and while nobody can see it (another tab, a
+    // screen on top): no timers, no repaints.
+    final still =
+        MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled;
     if (still != _still || _timer == null) {
       _still = still;
       _timer?.cancel();

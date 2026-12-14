@@ -755,7 +755,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navTrips => 'الرحلات';
 
   @override
-  String get navTalk => 'تحدّث مع مرشدك';
+  String get navTalk => 'تعرّف على مرشدك';
 
   @override
   String get aiGuideLabel => 'مرشد بالذكاء الاصطناعي';
@@ -789,4 +789,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'لا يوجد في هاتفك صوت لهذه اللغة بعد، لذا يتحدث المرشد بالإنجليزية.';
+
+  @override
+  String get todayPickTrip => 'في أي رحلة نحن؟';
+
+  @override
+  String get todayChooseTrip => 'اختر رحلة';
+
+  @override
+  String get guideNoVoice =>
+      'لا يوجد في هذا الهاتف صوت مثبّت للتحدث، لذا يعرض المرشد كلماته كتعليقات فقط.';
 }

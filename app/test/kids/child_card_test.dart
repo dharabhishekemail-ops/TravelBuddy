@@ -34,10 +34,14 @@ class FakePhotos implements PhotoStore {
   @override
   Future<void> remove(String path) async => removed.add(path);
 
-  Set<String>? sweptKeeping;
+  bool Function(String path)? sweptInUse;
+  DateTime? sweptBefore;
 
   @override
-  Future<void> sweep(Set<String> inUse) async => sweptKeeping = inUse;
+  Future<void> sweep(bool Function(String path) inUse, DateTime before) async {
+    sweptInUse = inUse;
+    sweptBefore = before;
+  }
 }
 
 class RefusingStore extends InMemorySharedPreferencesStore {
@@ -634,7 +638,9 @@ void main() {
       await first.save(ana(first.newId(), photo: 'kept/a.jpg'));
       final photos = FakePhotos();
       await ChildCardBook.load(photos: photos);
-      expect(photos.sweptKeeping, {'kept/a.jpg'});
+      expect(photos.sweptInUse!('kept/a.jpg'), isTrue);
+      expect(photos.sweptInUse!('kept/other.jpg'), isFalse);
+      expect(photos.sweptBefore, isNotNull);
     });
   });
 

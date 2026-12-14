@@ -728,7 +728,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navTrips => '行程';
 
   @override
-  String get navTalk => '和向导对话';
+  String get navTalk => '认识你的向导';
 
   @override
   String get aiGuideLabel => 'AI 向导';
@@ -759,6 +759,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guideVoiceFallback => '你的手机还没有这种语言的语音，所以向导在说英语。';
+
+  @override
+  String get todayPickTrip => '我们在哪个行程中？';
+
+  @override
+  String get todayChooseTrip => '选择行程';
+
+  @override
+  String get guideNoVoice => '这部手机没有安装可用的语音，因此向导只以字幕显示它说的话。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1484,7 +1493,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get navTrips => '行程';
 
   @override
-  String get navTalk => '和導遊對話';
+  String get navTalk => '認識你的導遊';
 
   @override
   String get aiGuideLabel => 'AI 導遊';
@@ -1515,4 +1524,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get guideVoiceFallback => '你的手機還沒有這種語言的語音，所以導遊正在說英文。';
+
+  @override
+  String get todayPickTrip => '我們在哪個行程中？';
+
+  @override
+  String get todayChooseTrip => '選擇行程';
+
+  @override
+  String get guideNoVoice => '這支手機沒有安裝可用的語音，因此導遊只以字幕顯示它說的話。';
 }

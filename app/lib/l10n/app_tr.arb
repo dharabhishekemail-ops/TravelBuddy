@@ -217,7 +217,7 @@
   "childCardNoLocalKnown": "Bu yer için bilinen bir yerel dil yok, bu yüzden kart İngilizce gösteriliyor.",
   "navToday": "Bugün",
   "navTrips": "Seyahatler",
-  "navTalk": "Rehberinle konuş",
+  "navTalk": "Rehberinle tanış",
   "aiGuideLabel": "Yapay zekâ rehberi",
   "todayNoTrip": "Nereye gidiyoruz?",
   "todayStartTrip": "Seyahat başlat",
@@ -227,5 +227,8 @@
   "guideHear": "Rehberini dinle",
   "guideStop": "Durdur",
   "guidePreviewNote": "Önizleme: geçici çizilmiş bir yüz ve telefonunun kendi sesi. Gerçekçi rehber ve sohbet daha sonra gelecek.",
-  "guideVoiceFallback": "Telefonunda bu dil için henüz ses yok, bu yüzden rehber İngilizce konuşuyor."
+  "guideVoiceFallback": "Telefonunda bu dil için henüz ses yok, bu yüzden rehber İngilizce konuşuyor.",
+  "todayPickTrip": "Hangi seyahatteyiz?",
+  "todayChooseTrip": "Seyahat seç",
+  "guideNoVoice": "Bu telefonda konuşma için yüklü bir ses yok, bu yüzden rehber sözlerini yalnızca altyazı olarak gösteriyor."
 }

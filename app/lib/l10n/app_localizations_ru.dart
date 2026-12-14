@@ -760,7 +760,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navTrips => 'Поездки';
 
   @override
-  String get navTalk => 'Поговорить с гидом';
+  String get navTalk => 'Познакомьтесь с гидом';
 
   @override
   String get aiGuideLabel => 'ИИ-гид';
@@ -794,4 +794,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'В вашем телефоне пока нет голоса для этого языка, поэтому гид говорит по-английски.';
+
+  @override
+  String get todayPickTrip => 'В какой мы поездке?';
+
+  @override
+  String get todayChooseTrip => 'Выбрать поездку';
+
+  @override
+  String get guideNoVoice =>
+      'На этом телефоне не установлен голос, поэтому гид показывает свои слова только субтитрами.';
 }

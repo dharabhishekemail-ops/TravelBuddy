@@ -760,7 +760,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get navTrips => 'Perjalanan';
 
   @override
-  String get navTalk => 'Bicara dengan pemandu';
+  String get navTalk => 'Kenali pemandu Anda';
 
   @override
   String get aiGuideLabel => 'Pemandu AI';
@@ -794,4 +794,14 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'Ponsel Anda belum punya suara untuk bahasa ini, jadi pemandu berbicara dalam bahasa Inggris.';
+
+  @override
+  String get todayPickTrip => 'Kita sedang dalam perjalanan yang mana?';
+
+  @override
+  String get todayChooseTrip => 'Pilih perjalanan';
+
+  @override
+  String get guideNoVoice =>
+      'Ponsel ini tidak memiliki suara terpasang, jadi pemandu hanya menampilkan kata-katanya sebagai teks.';
 }

@@ -217,7 +217,7 @@
   "childCardNoLocalKnown": "Tidak ada bahasa setempat yang diketahui untuk tujuan ini, jadi kartu ditampilkan dalam bahasa Inggris.",
   "navToday": "Hari ini",
   "navTrips": "Perjalanan",
-  "navTalk": "Bicara dengan pemandu",
+  "navTalk": "Kenali pemandu Anda",
   "aiGuideLabel": "Pemandu AI",
   "todayNoTrip": "Kita mau ke mana?",
   "todayStartTrip": "Mulai perjalanan",
@@ -227,5 +227,8 @@
   "guideHear": "Dengarkan pemandu",
   "guideStop": "Berhenti",
   "guidePreviewNote": "Pratinjau: wajah gambar sementara dan suara ponsel Anda sendiri. Pemandu yang realistis dan percakapan menyusul.",
-  "guideVoiceFallback": "Ponsel Anda belum punya suara untuk bahasa ini, jadi pemandu berbicara dalam bahasa Inggris."
+  "guideVoiceFallback": "Ponsel Anda belum punya suara untuk bahasa ini, jadi pemandu berbicara dalam bahasa Inggris.",
+  "todayPickTrip": "Kita sedang dalam perjalanan yang mana?",
+  "todayChooseTrip": "Pilih perjalanan",
+  "guideNoVoice": "Ponsel ini tidak memiliki suara terpasang, jadi pemandu hanya menampilkan kata-katanya sebagai teks."
 }

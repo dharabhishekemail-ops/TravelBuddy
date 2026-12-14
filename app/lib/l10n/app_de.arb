@@ -217,7 +217,7 @@
   "childCardNoLocalKnown": "Für dieses Reiseziel ist keine Landessprache bekannt, daher wird die Karte auf Englisch angezeigt.",
   "navToday": "Heute",
   "navTrips": "Reisen",
-  "navTalk": "Mit deinem Guide sprechen",
+  "navTalk": "Lerne deinen Guide kennen",
   "aiGuideLabel": "KI-Guide",
   "todayNoTrip": "Wohin geht es?",
   "todayStartTrip": "Reise beginnen",
@@ -227,5 +227,8 @@
   "guideHear": "Guide anhören",
   "guideStop": "Stopp",
   "guidePreviewNote": "Vorschau: ein gezeichnetes Platzhaltergesicht und die Stimme deines Telefons. Der realistische Guide und Gespräche folgen später.",
-  "guideVoiceFallback": "Dein Telefon hat noch keine Stimme für diese Sprache, deshalb spricht der Guide Englisch."
+  "guideVoiceFallback": "Dein Telefon hat noch keine Stimme für diese Sprache, deshalb spricht der Guide Englisch.",
+  "todayPickTrip": "Auf welcher Reise sind wir?",
+  "todayChooseTrip": "Reise auswählen",
+  "guideNoVoice": "Auf diesem Telefon ist keine Stimme zum Sprechen installiert, deshalb zeigt der Guide seine Worte nur als Untertitel."
 }

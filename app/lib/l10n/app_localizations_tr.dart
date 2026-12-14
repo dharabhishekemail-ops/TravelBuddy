@@ -759,7 +759,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navTrips => 'Seyahatler';
 
   @override
-  String get navTalk => 'Rehberinle konuş';
+  String get navTalk => 'Rehberinle tanış';
 
   @override
   String get aiGuideLabel => 'Yapay zekâ rehberi';
@@ -793,4 +793,14 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get guideVoiceFallback =>
       'Telefonunda bu dil için henüz ses yok, bu yüzden rehber İngilizce konuşuyor.';
+
+  @override
+  String get todayPickTrip => 'Hangi seyahatteyiz?';
+
+  @override
+  String get todayChooseTrip => 'Seyahat seç';
+
+  @override
+  String get guideNoVoice =>
+      'Bu telefonda konuşma için yüklü bir ses yok, bu yüzden rehber sözlerini yalnızca altyazı olarak gösteriyor.';
 }

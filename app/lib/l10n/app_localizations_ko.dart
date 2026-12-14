@@ -736,7 +736,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navTrips => '여행';
 
   @override
-  String get navTalk => '가이드와 대화';
+  String get navTalk => '가이드 만나기';
 
   @override
   String get aiGuideLabel => 'AI 가이드';
@@ -769,4 +769,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guideVoiceFallback => '휴대폰에 아직 이 언어의 음성이 없어 가이드가 영어로 말합니다.';
+
+  @override
+  String get todayPickTrip => '어떤 여행 중인가요?';
+
+  @override
+  String get todayChooseTrip => '여행 선택';
+
+  @override
+  String get guideNoVoice => '이 휴대폰에는 설치된 음성이 없어 가이드의 말은 자막으로만 표시됩니다.';
 }

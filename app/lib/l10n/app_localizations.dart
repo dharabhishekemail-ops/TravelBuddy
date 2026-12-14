@@ -1428,10 +1428,10 @@ abstract class AppLocalizations {
   /// **'Trips'**
   String get navTrips;
 
-  /// Accessibility label and tooltip of the round button in the middle of the tab bar.
+  /// Accessibility label and tooltip of the round button in the middle of the tab bar; opens the guide preview. Conversation is not built yet, so it must not promise talking.
   ///
   /// In en, this message translates to:
-  /// **'Talk to your guide'**
+  /// **'Meet your guide'**
   String get navTalk;
 
   /// Label on the guide's face; the guide is always disclosed as AI (CON-01).
@@ -1493,6 +1493,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your phone has no voice for this language yet, so the guide is speaking English.'**
   String get guideVoiceFallback;
+
+  /// Large line on Today when trips exist but none is chosen as active.
+  ///
+  /// In en, this message translates to:
+  /// **'Which trip are we on?'**
+  String get todayPickTrip;
+
+  /// Main button on Today when trips exist but none is active; opens Trips.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a trip'**
+  String get todayChooseTrip;
+
+  /// Shown when the phone has no text-to-speech voice at all.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no voice installed for speaking, so the guide shows its words as captions only.'**
+  String get guideNoVoice;
 }
 
 class _AppLocalizationsDelegate
