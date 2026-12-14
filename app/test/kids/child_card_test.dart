@@ -839,6 +839,13 @@ void main() {
       store.hold = Completer<void>();
       await scrollAndTap(tester, const Key('child-save'));
       await tester.pump();
+      await nav.maybePop();
+      await tester.pump();
+      expect(
+        find.byType(ChildCardEditorScreen),
+        findsOneWidget,
+        reason: 'P2 back waits while the card is stored',
+      );
       for (final key in ['child-photo-take', 'child-photo-choose']) {
         final button = tester.widget<ButtonStyleButton>(find.byKey(Key(key)));
         expect(button.onPressed, isNull, reason: key);
@@ -974,6 +981,57 @@ void main() {
       photos.gate.complete();
       await tester.pumpAndSettle();
       expect(save().onPressed, isNotNull);
+    });
+
+    test('P1 unused photos are deleted while another is copied in', () async {
+      SharedPreferences.setMockInitialValues({});
+      final photos = SlowKeepPhotos();
+      final book = await ChildCardBook.load(photos: photos);
+      final keeping = book.keepPhoto('/tmp/p.jpg', 'c');
+      await book.discardPhoto('unused.jpg');
+      expect(photos.removed, ['unused.jpg']);
+      photos.gate.complete();
+      await keeping;
+    });
+
+    test('P3 a slow photo folder never holds up a delete or save', () async {
+      SharedPreferences.setMockInitialValues({});
+      final photos = HangingRemovePhotos();
+      final book = await ChildCardBook.load(photos: photos);
+      final id = book.newId();
+      await book.save(ana(id, photo: 'a.jpg'));
+      await book.save(ana(id, photo: 'b.jpg'));
+      await book.delete(id);
+      expect(book.cards, isEmpty);
+      expect(photos.asked, ['a.jpg', 'b.jpg']);
+    });
+
+    testWidgets('P6 an open photo picker does not hold up Save', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final picking = Completer<String?>();
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardEditorScreen(picker: (ImageSource s) => picking.future),
+      );
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pump();
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('child-save')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        tester
+            .widget<ButtonStyleButton>(find.byKey(const Key('child-save')))
+            .onPressed,
+        isNotNull,
+      );
+      picking.complete(null);
+      await tester.pumpAndSettle();
     });
 
     testWidgets('L5 leaving while the card saves keeps its photo', (
@@ -1141,5 +1199,16 @@ class HoldRefuseStore extends SlowStore {
   Future<bool> setValue(String valueType, String key, Object value) async {
     final stored = await super.setValue(valueType, key, value);
     return refuse ? false : stored;
+  }
+}
+
+/// A photo store whose deletions never finish.
+class HangingRemovePhotos extends FakePhotos {
+  final asked = <String>[];
+
+  @override
+  Future<void> remove(String path) {
+    asked.add(path);
+    return Completer<void>().future;
   }
 }

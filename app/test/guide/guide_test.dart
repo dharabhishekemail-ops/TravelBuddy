@@ -1095,6 +1095,57 @@ void main() {
       expect(second, 1);
     });
 
+    test('P4 iOS keeps the sound while new words replace old ones', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        final voice = TtsGuideVoice();
+        await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+        await engine('speak.onStart');
+        final speaking = voice.speak(
+          'Two',
+          'en-US',
+          onWord: (_, _) {},
+          onDone: () {},
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        await engine('speak.onCancel');
+        await speaking;
+        await Future<void>.delayed(Duration.zero);
+        expect(calls.where((c) => c.method == 'setSharedInstance'), isEmpty);
+        expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    test(
+      'P5 an engine that never answers a stop holds new words briefly',
+      () async {
+        const channel = MethodChannel('flutter_tts');
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, (call) async {
+              calls.add(call);
+              if (call.method == 'stop') return Completer<int>().future;
+              return 1;
+            });
+        final voice = TtsGuideVoice(
+          settleTimeout: const Duration(milliseconds: 20),
+        );
+        await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+        await engine('speak.onStart');
+        var second = 0;
+        await voice.speak(
+          'Two',
+          'en-US',
+          onWord: (_, _) {},
+          onDone: () => second++,
+        );
+        expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+        await engine('speak.onComplete');
+        expect(second, 1);
+      },
+    );
+
     testWidgets('L7 Today offers the guide to screen readers once', (
       tester,
     ) async {

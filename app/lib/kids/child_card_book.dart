@@ -207,7 +207,9 @@ class ChildCardBook extends ChangeNotifier {
       _started = null;
       if (started != null) {
         unawaited(
-          _photos.sweep(_photoInUse, started).catchError((Object _) {}),
+          _photos
+              .sweep((name) => _keeping > 0 || _photoInUse(name), started)
+              .catchError((Object _) {}),
         );
       }
     },
@@ -235,7 +237,6 @@ class ChildCardBook extends ChangeNotifier {
   int _keeping = 0;
 
   bool _photoInUse(String name) =>
-      _keeping > 0 ||
       _pinned.contains(name) ||
       _cards.any((c) => c.photo != null && photoName(c.photo!) == name);
 
@@ -399,8 +400,9 @@ class ChildCardBook extends ChangeNotifier {
       },
       stored: () async {
         final previous = old;
+        // Not awaited: a slow photo folder never holds up the save.
         if (previous != null && previous != card.photo) {
-          await discardPhoto(previous);
+          unawaited(discardPhoto(previous));
         }
       },
     );
@@ -416,7 +418,8 @@ class ChildCardBook extends ChangeNotifier {
       },
       stored: () async {
         final p = photo;
-        if (p != null) await discardPhoto(p);
+        // Not awaited: a slow photo folder never holds up the delete.
+        if (p != null) unawaited(discardPhoto(p));
         try {
           await _scrubBackups(id);
         } catch (_) {}
