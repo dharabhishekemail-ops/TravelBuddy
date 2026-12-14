@@ -663,7 +663,8 @@ void main() {
       expect(await w.registry.undo(up), isFalse);
       expect(await w.registry.undo(made), isFalse);
       expect(w.trips.trip(id)!.title, 'Kyoto 2');
-      expect(up.canUndo, isTrue, reason: 'nothing was undone');
+      expect(up.canUndo, isFalse, reason: 'B1 no longer offered once stale');
+      expect(made.canUndo, isFalse);
 
       final other = await w.trips.createTrip(title: 'Rome', destination: 'IT');
       final act = done(await w.lina('trip.setActive', {'tripId': id}));
@@ -709,6 +710,67 @@ void main() {
         isA<ActionInvalid>(),
       );
       expect(w.trips.trip(t.id)!.title, 'Rome');
+    });
+  });
+
+  group('review round 2', () {
+    test('B1 the history keeps no names or medicine labels', () async {
+      final w = await World.make();
+      await w.tap('childCard.save', {'name': 'Ana', 'parentPhone': '+44 1'});
+      final listed = await w.lina('childCard.list') as ActionDone;
+      expect(
+        (listed.facts['cards']! as List).single,
+        containsPair('name', 'Ana'),
+      );
+      expect(listed.record.result.facts, isEmpty);
+      await w.medication.savePlan(draft(w.medication));
+      final meds = await w.tap('medicine.list');
+      expect(meds.facts.toString(), contains('Metformin'));
+      for (final r in w.registry.recent) {
+        expect(r.result.facts, isEmpty, reason: r.name);
+        expect(r.args.toString(), isNot(contains('Ana')));
+      }
+    });
+
+    test('B3 only the slider merges; different deletes stay apart', () async {
+      final w = await World.make();
+      final a = await w.trips.createTrip(title: 'Rome', destination: 'IT');
+      final b = await w.trips.createTrip(title: 'Oslo', destination: 'NO');
+      await w.tap('trip.delete', {'tripId': a.id});
+      await w.tap('trip.delete', {'tripId': b.id});
+      expect(
+        w.registry.recent.where((r) => r.name == 'trip.delete'),
+        hasLength(2),
+      );
+    });
+
+    test('B4 a used or expired confirmation is not kept', () async {
+      var t = DateTime.utc(2027, 3, 1, 8);
+      final gate = ActionGate(approvedSellers: const {});
+      const ask = ActionRequest(
+        RunAction('childCard.save', '{"parentPhone":"+44 1"}', commit: true),
+        ActionOrigin.model,
+      );
+      final c = (gate.evaluate(ask, now: t) as NeedsConfirmation).confirmation;
+      expect(gate.evaluate(ask, now: t, confirmationId: c.id), isA<Allowed>());
+      expect(
+        gate.evaluate(ask, now: t, confirmationId: c.id),
+        isA<Refused>(),
+        reason: 'used once',
+      );
+      final late =
+          (gate.evaluate(ask, now: t) as NeedsConfirmation).confirmation;
+      t = t.add(const Duration(minutes: 5));
+      // Another request prunes it; presenting it later asks again.
+      gate.evaluate(ask, now: t);
+      expect(
+        gate.evaluate(ask, now: t, confirmationId: late.id),
+        isA<NeedsConfirmation>(),
+      );
+      expect(
+        gate.evaluate(ask, now: t, confirmationId: late.id),
+        isA<Refused>(),
+      );
     });
   });
 }

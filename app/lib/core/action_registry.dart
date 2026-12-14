@@ -121,7 +121,12 @@ class ActionSpec {
     required this.description,
     required this.risk,
     this.params = const [],
+    this.mergeRepeats = false,
   });
+
+  /// Repeats one after another are one history entry (a slider being
+  /// dragged), so they never push an Undo out of the history.
+  final bool mergeRepeats;
 
   /// `area.verb`, for example `trip.setActive`.
   final String name;
@@ -195,7 +200,12 @@ class Presentation {
 }
 
 class ActionResult {
-  const ActionResult({this.facts = const {}, this.show, this.undo});
+  const ActionResult({
+    this.facts = const {},
+    this.show,
+    this.undo,
+    this.undoable,
+  });
 
   /// Plain facts about the result, for Lina to put into words; never shown
   /// to the traveler as they are.
@@ -206,6 +216,9 @@ class ActionResult {
   /// false, changing nothing, when the item has changed since: Undo never
   /// overwrites a later edit.
   final Future<bool> Function()? undo;
+
+  /// Whether [undo] still applies (the item is unchanged since).
+  final bool Function()? undoable;
 }
 
 /// The inputs of one run, checked against the spec.
@@ -246,7 +259,10 @@ class ActionRecord {
 
   /// Lina ran it: the screen marks it as hers.
   bool get byGuide => origin == ActionOrigin.model;
-  bool get canUndo => result.undo != null && !undone;
+
+  /// Undo is offered only while it still applies.
+  bool get canUndo =>
+      result.undo != null && !undone && (result.undoable?.call() ?? true);
 }
 
 sealed class ActionOutcome {
@@ -254,8 +270,11 @@ sealed class ActionOutcome {
 }
 
 class ActionDone extends ActionOutcome {
-  const ActionDone(this.record);
+  const ActionDone(this.record, this.facts);
   final ActionRecord record;
+
+  /// The result's facts, for the caller only: the history keeps none.
+  final Map<String, Object?> facts;
 }
 
 /// Prepared for the traveler's tap; nothing has happened yet.
@@ -355,7 +374,8 @@ class ActionRegistry extends ChangeNotifier {
         break;
     }
     try {
-      return ActionDone(await _run(action, checked, origin, at));
+      final (record, result) = await _run(action, checked, origin, at);
+      return ActionDone(record, result.facts);
     } on ArgumentError catch (e) {
       return ActionInvalid('${e.message}');
     } catch (e) {
@@ -373,19 +393,19 @@ class ActionRegistry extends ChangeNotifier {
     final action = _actions[name];
     if (action == null) throw StateError('No action $name');
     final checked = action.spec.check(args);
-    final record = await _run(
+    final (_, result) = await _run(
       action,
       checked,
       ActionOrigin.traveler,
       now ?? _clock(),
     );
-    return record.result;
+    return result;
   }
 
   /// Reverses [record]; false when it cannot be.
   Future<bool> undo(ActionRecord record) async {
     final undo = record.result.undo;
-    if (undo == null || record.undone) return false;
+    if (undo == null || !record.canUndo) return false;
     if (!await undo()) return false;
     record.undone = true;
     notifyListeners();
@@ -394,7 +414,7 @@ class ActionRegistry extends ChangeNotifier {
 
   bool _isCommit(AppAction a) => a.spec.risk == ActionRisk.commit;
 
-  Future<ActionRecord> _run(
+  Future<(ActionRecord, ActionResult)> _run(
     AppAction action,
     Map<String, Object?> args,
     ActionOrigin origin,
@@ -410,22 +430,24 @@ class ActionRegistry extends ChangeNotifier {
       },
       origin: origin,
       at: at,
-      result: result,
+      // Facts can name people or medicines: the history keeps none.
+      result: ActionResult(
+        show: result.show,
+        undo: result.undo,
+        undoable: result.undoable,
+      ),
     );
-    // Repeats with nothing to undo (a slider being dragged) are one entry,
-    // so they never push an Undo out of the history.
     final last = _recent.lastOrNull;
-    if (last != null &&
+    if (action.spec.mergeRepeats &&
+        last != null &&
         last.name == record.name &&
-        last.origin == origin &&
-        last.result.undo == null &&
-        result.undo == null) {
+        last.origin == origin) {
       _recent.removeLast();
     }
     _recent.add(record);
     if (_recent.length > keep) _recent.removeAt(0);
     notifyListeners();
-    return record;
+    return (record, result);
   }
 
   static String _canonical(Map<String, Object?> args) => jsonEncode(

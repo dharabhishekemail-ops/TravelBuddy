@@ -148,8 +148,17 @@ class ActionGate {
   final Map<String, Set<String>> approvedSellers;
   final Duration confirmationLifetime;
 
+  /// Confirmations still open.  A used or expired one is removed, so the
+  /// inputs in its fingerprint are not kept.
   final Map<String, Confirmation> _issued = {};
   final Set<String> _spent = {};
+  final Set<String> _expired = {};
+
+  void _prune(DateTime now) => _issued.removeWhere((id, c) {
+    final gone = !now.isBefore(c.expiresAt);
+    if (gone) _expired.add(id);
+    return gone;
+  });
   int _counter = 0;
 
   GateDecision evaluate(
@@ -172,7 +181,13 @@ class ActionGate {
     if (!action.consequential) return const Allowed();
     if (request.origin == ActionOrigin.traveler) return const Allowed();
 
+    _prune(now);
     if (confirmationId != null) {
+      // Expired: ask again, as for a fresh request.
+      if (_expired.remove(confirmationId)) {
+        _spent.add(confirmationId);
+        return _ask(action, now);
+      }
       final c = _issued[confirmationId];
       if (c == null || _spent.contains(confirmationId)) {
         return const Refused('This confirmation was already used.');
@@ -180,10 +195,7 @@ class ActionGate {
       if (c.fingerprint != action.fingerprint) {
         return const Refused('The confirmation was for a different action.');
       }
-      if (!now.isBefore(c.expiresAt)) {
-        _spent.add(confirmationId);
-        return _ask(action, now);
-      }
+      _issued.remove(confirmationId);
       _spent.add(confirmationId);
       return const Allowed();
     }

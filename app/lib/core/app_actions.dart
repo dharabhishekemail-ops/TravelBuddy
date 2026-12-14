@@ -15,6 +15,7 @@ import '../settings/app_settings.dart';
 import '../trips/models.dart';
 import '../trips/trip_book.dart';
 import 'action_registry.dart';
+import 'stored_changes.dart';
 
 ActionRegistry buildAppActions({
   required TripBook trips,
@@ -159,10 +160,13 @@ List<AppAction> tripActions(TripBook book) => [
       // already hides it, so a refused write here does not fail the action.
       try {
         await book.markWelcomeSeen();
-      } catch (_) {}
+      } on StorageRefused {
+        // Not stored: the trip keeps the welcome screen away anyway.
+      }
       return ActionResult(
         facts: _tripFacts(trip, book.active),
         show: Presentation(AppScreen.trip, id: trip.id),
+        undoable: () => _same(book.trip(trip.id), trip),
         undo: () async {
           if (!_same(book.trip(trip.id), trip)) return false;
           await book.deleteTrip(trip.id);
@@ -206,6 +210,7 @@ List<AppAction> tripActions(TripBook book) => [
       return ActionResult(
         facts: _tripFacts(updated, book.active),
         show: Presentation(AppScreen.trip, id: updated.id),
+        undoable: () => _same(book.trip(old.id), updated),
         undo: () async {
           if (!_same(book.trip(old.id), updated)) return false;
           await book.updateTrip(old);
@@ -228,6 +233,7 @@ List<AppAction> tripActions(TripBook book) => [
       return ActionResult(
         facts: _tripFacts(book.trip(id)!, book.active),
         show: const Presentation(AppScreen.today),
+        undoable: () => book.active?.id == id,
         undo: () async {
           if (book.active?.id != id) return false;
           await book.setActive(
@@ -533,6 +539,7 @@ List<AppAction> settingsActions(AppSettings settings) => [
           'Sets the app\'s text size as a factor of the phone\'s '
           '(${AppSettings.minTextScale} to ${AppSettings.maxTextScale}).',
       risk: ActionRisk.commit,
+      mergeRepeats: true,
       params: [
         ParamSpec('scale', ParamKind.number, 'The factor.', required: true),
       ],
