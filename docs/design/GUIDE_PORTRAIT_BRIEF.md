@@ -97,3 +97,18 @@ Upload the files in this conversation.  I will:
 1. Put them in the guide screen and on Today, and send you screenshots and a short check of the talking face.
 2. Write the code that swaps the pictures with the voice (a short cross-fade, still under reduced motion), with tests.
 3. Check the files against the App Store rules (size of the app, privacy, the AI label) before they go into Git.
+
+## 8. Tools compared (14-Dec-2026)
+
+From third-party summaries of each tool's terms (Adobe, OpenAI, Google and Midjourney pages could not be opened from
+the build environment).  Prices vary between sources.  Check the official page when you buy.
+
+| Tool | Commercial use | Mouth-only edits (the flick test) | Watch out for | About |
+|---|---|---|---|---|
+| **Adobe Firefly** (own model) + generative fill | yes on paid plans; trained on licensed material; IP cover reportedly enterprise only | best: only the selected area changes, everything else stays pixel-identical | use Adobe's own Firefly model, not the partner models offered in the same app | ~USD 10/month (Standard) |
+| **Google Gemini** (Nano Banana) | allowed under Google's terms | very good at keeping the same face across edits, but the whole picture is redrawn | visible sparkle watermark on free and AI Pro app images: use AI Studio / the API or a plan without it, never crop it out; invisible SynthID always | free tier / pay per image |
+| **ChatGPT** images | you own the output; no indemnity on normal plans | edits can drift the face slightly | output may not be unique | ChatGPT Plus |
+| **Midjourney** | paid plans only; companies above USD 1 M revenue need Pro or Mega | weaker for exact, small edits | images public unless stealth (Pro) | from ~USD 10/month |
+
+Recommendation: Adobe Firefly Standard for one month; it covers the base portrait and the eight edits.
+Abhishek's cost decision.
