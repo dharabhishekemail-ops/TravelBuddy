@@ -802,4 +802,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'এই ফোনে কথা বলার কোনো কণ্ঠ ইনস্টল করা নেই, তাই গাইড শুধু লেখায় তার কথা দেখায়।';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'ছবিটি এখনও সংরক্ষিত হচ্ছে, তাই কার্ডটি মোছা হয়নি। একটু পরে আবার মুছুন চাপুন।';
 }

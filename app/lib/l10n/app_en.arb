@@ -1083,5 +1083,9 @@
   "guideNoVoice": "This phone has no voice installed for speaking, so the guide shows its words as captions only.",
   "@guideNoVoice": {
     "description": "Shown when the phone has no text-to-speech voice at all."
+  },
+  "childCardDeleteWaiting": "The photo is still being saved, so the card was not deleted. Try Delete again in a moment.",
+  "@childCardDeleteWaiting": {
+    "description": "Shown when a confirmed child card deletion could not run because a photo was still being copied"
   }
 }

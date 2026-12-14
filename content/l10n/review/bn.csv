@@ -230,3 +230,4 @@ guideVoiceFallback,Shown when the phone cannot speak the app language.,"Your pho
 todayPickTrip,Large line on Today when trips exist but none is chosen as active.,Which trip are we on?,আমরা কোন ট্রিপে আছি?,,
 todayChooseTrip,Main button on Today when trips exist but none is active; opens Trips.,Choose a trip,একটি ট্রিপ বেছে নিন,,
 guideNoVoice,Shown when the phone has no text-to-speech voice at all.,"This phone has no voice installed for speaking, so the guide shows its words as captions only.","এই ফোনে কথা বলার কোনো কণ্ঠ ইনস্টল করা নেই, তাই গাইড শুধু লেখায় তার কথা দেখায়।",,
+childCardDeleteWaiting,Shown when a confirmed child card deletion could not run because a photo was still being copied,"The photo is still being saved, so the card was not deleted. Try Delete again in a moment.","ছবিটি এখনও সংরক্ষিত হচ্ছে, তাই কার্ডটি মোছা হয়নি। একটু পরে আবার মুছুন চাপুন।",,

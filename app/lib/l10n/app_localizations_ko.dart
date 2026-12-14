@@ -778,4 +778,8 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guideNoVoice => '이 휴대폰에는 설치된 음성이 없어 가이드의 말은 자막으로만 표시됩니다.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      '사진을 아직 저장 중이어서 카드가 삭제되지 않았습니다. 잠시 후 다시 삭제를 눌러 주세요.';
 }

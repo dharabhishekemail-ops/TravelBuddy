@@ -230,5 +230,6 @@
   "guideVoiceFallback": "Votre téléphone n'a pas encore de voix pour cette langue ; le guide parle donc anglais.",
   "todayPickTrip": "Quel voyage fait-on ?",
   "todayChooseTrip": "Choisir un voyage",
-  "guideNoVoice": "Aucune voix n'est installée sur ce téléphone ; le guide affiche donc ses paroles en sous-titres uniquement."
+  "guideNoVoice": "Aucune voix n'est installée sur ce téléphone ; le guide affiche donc ses paroles en sous-titres uniquement.",
+  "childCardDeleteWaiting": "La photo est encore en cours d'enregistrement : la carte n'a pas été supprimée. Réessayez Supprimer dans un instant."
 }

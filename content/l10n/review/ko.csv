@@ -230,3 +230,4 @@ guideVoiceFallback,Shown when the phone cannot speak the app language.,"Your pho
 todayPickTrip,Large line on Today when trips exist but none is chosen as active.,Which trip are we on?,어떤 여행 중인가요?,,
 todayChooseTrip,Main button on Today when trips exist but none is active; opens Trips.,Choose a trip,여행 선택,,
 guideNoVoice,Shown when the phone has no text-to-speech voice at all.,"This phone has no voice installed for speaking, so the guide shows its words as captions only.",이 휴대폰에는 설치된 음성이 없어 가이드의 말은 자막으로만 표시됩니다.,,
+childCardDeleteWaiting,Shown when a confirmed child card deletion could not run because a photo was still being copied,"The photo is still being saved, so the card was not deleted. Try Delete again in a moment.",사진을 아직 저장 중이어서 카드가 삭제되지 않았습니다. 잠시 후 다시 삭제를 눌러 주세요.,,

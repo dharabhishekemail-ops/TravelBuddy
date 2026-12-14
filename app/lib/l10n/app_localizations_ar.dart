@@ -799,4 +799,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'لا يوجد في هذا الهاتف صوت مثبّت للتحدث، لذا يعرض المرشد كلماته كتعليقات فقط.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'لا تزال الصورة قيد الحفظ، لذلك لم تُحذف البطاقة. اضغط «حذف» مرة أخرى بعد لحظة.';
 }

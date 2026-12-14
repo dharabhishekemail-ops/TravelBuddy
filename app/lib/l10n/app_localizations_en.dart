@@ -800,4 +800,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'This phone has no voice installed for speaking, so the guide shows its words as captions only.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'The photo is still being saved, so the card was not deleted. Try Delete again in a moment.';
 }

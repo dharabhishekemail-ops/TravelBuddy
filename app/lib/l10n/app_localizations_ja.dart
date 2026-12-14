@@ -774,4 +774,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guideNoVoice => 'この端末には読み上げ用の音声がないため、ガイドの言葉は字幕でのみ表示されます。';
+
+  @override
+  String get childCardDeleteWaiting =>
+      '写真をまだ保存中のため、カードは削除されていません。少し待ってからもう一度「削除」を押してください。';
 }

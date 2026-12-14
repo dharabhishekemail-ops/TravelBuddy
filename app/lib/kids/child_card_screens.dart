@@ -700,7 +700,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       if (!mounted) return;
       setState(() => _deleteWaiting = false);
       if (!settled) {
-        setState(() => _error = l.saveFailed);
+        setState(() => _error = l.childCardDeleteWaiting);
         return;
       }
       if (_storing) return;
@@ -754,6 +754,13 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            // Storing, or a confirmed delete waiting for a photo: say so,
+            // as back waits meanwhile.
+            if (_storing || _deleteWaiting)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 12),
+                child: LinearProgressIndicator(key: Key('child-working')),
+              ),
             Text(l.childCardPrivacy, key: const Key('child-privacy')),
             const SizedBox(height: 12),
             Center(child: _Photo(path: book.photoFile(_photo), size: 120)),

@@ -230,5 +230,6 @@
   "guideVoiceFallback": "Điện thoại của bạn chưa có giọng cho ngôn ngữ này, nên hướng dẫn viên đang nói tiếng Anh.",
   "todayPickTrip": "Chúng ta đang ở chuyến đi nào?",
   "todayChooseTrip": "Chọn chuyến đi",
-  "guideNoVoice": "Điện thoại này chưa cài giọng đọc nào, nên hướng dẫn viên chỉ hiện lời nói dưới dạng phụ đề."
+  "guideNoVoice": "Điện thoại này chưa cài giọng đọc nào, nên hướng dẫn viên chỉ hiện lời nói dưới dạng phụ đề.",
+  "childCardDeleteWaiting": "Ảnh vẫn đang được lưu nên thẻ chưa bị xóa. Hãy thử Xóa lại sau giây lát."
 }

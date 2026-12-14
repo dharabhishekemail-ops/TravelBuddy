@@ -808,4 +808,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'Auf diesem Telefon ist keine Stimme zum Sprechen installiert, deshalb zeigt der Guide seine Worte nur als Untertitel.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'Das Foto wird noch gespeichert, daher wurde die Karte nicht gelöscht. Tippe gleich noch einmal auf Löschen.';
 }

@@ -230,5 +230,6 @@
   "guideVoiceFallback": "Il tuo telefono non ha ancora una voce per questa lingua, quindi la guida parla in inglese.",
   "todayPickTrip": "In quale viaggio siamo?",
   "todayChooseTrip": "Scegli un viaggio",
-  "guideNoVoice": "Su questo telefono non è installata alcuna voce, quindi la guida mostra le sue parole solo come sottotitoli."
+  "guideNoVoice": "Su questo telefono non è installata alcuna voce, quindi la guida mostra le sue parole solo come sottotitoli.",
+  "childCardDeleteWaiting": "La foto è ancora in fase di salvataggio, quindi la scheda non è stata eliminata. Riprova Elimina tra un momento."
 }

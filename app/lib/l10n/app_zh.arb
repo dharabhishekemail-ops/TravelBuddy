@@ -230,5 +230,6 @@
   "guideVoiceFallback": "你的手机还没有这种语言的语音，所以向导在说英语。",
   "todayPickTrip": "我们在哪个行程中？",
   "todayChooseTrip": "选择行程",
-  "guideNoVoice": "这部手机没有安装可用的语音，因此向导只以字幕显示它说的话。"
+  "guideNoVoice": "这部手机没有安装可用的语音，因此向导只以字幕显示它说的话。",
+  "childCardDeleteWaiting": "照片仍在保存中，因此卡片尚未删除。请稍后再点“删除”。"
 }

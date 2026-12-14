@@ -803,4 +803,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'Este telefone não tem nenhuma voz instalada, então o guia mostra suas palavras apenas como legendas.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'A foto ainda está sendo salva, então o cartão não foi excluído. Toque em Excluir de novo daqui a pouco.';
 }

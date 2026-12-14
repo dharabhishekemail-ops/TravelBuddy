@@ -803,4 +803,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'Bu telefonda konuşma için yüklü bir ses yok, bu yüzden rehber sözlerini yalnızca altyazı olarak gösteriyor.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'Fotoğraf hâlâ kaydediliyor, bu yüzden kart silinmedi. Biraz sonra Sil\'e yeniden dokunun.';
 }

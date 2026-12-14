@@ -806,4 +806,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'Su questo telefono non è installata alcuna voce, quindi la guida mostra le sue parole solo come sottotitoli.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'La foto è ancora in fase di salvataggio, quindi la scheda non è stata eliminata. Riprova Elimina tra un momento.';
 }

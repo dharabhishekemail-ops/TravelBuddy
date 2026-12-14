@@ -804,4 +804,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'Ponsel ini tidak memiliki suara terpasang, jadi pemandu hanya menampilkan kata-katanya sebagai teks.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'Foto masih disimpan, jadi kartu belum dihapus. Coba Hapus lagi sebentar lagi.';
 }

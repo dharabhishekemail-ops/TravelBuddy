@@ -230,3 +230,4 @@ guideVoiceFallback,Shown when the phone cannot speak the app language.,"Your pho
 todayPickTrip,Large line on Today when trips exist but none is chosen as active.,Which trip are we on?,Auf welcher Reise sind wir?,,
 todayChooseTrip,Main button on Today when trips exist but none is active; opens Trips.,Choose a trip,Reise auswählen,,
 guideNoVoice,Shown when the phone has no text-to-speech voice at all.,"This phone has no voice installed for speaking, so the guide shows its words as captions only.","Auf diesem Telefon ist keine Stimme zum Sprechen installiert, deshalb zeigt der Guide seine Worte nur als Untertitel.",,
+childCardDeleteWaiting,Shown when a confirmed child card deletion could not run because a photo was still being copied,"The photo is still being saved, so the card was not deleted. Try Delete again in a moment.","Das Foto wird noch gespeichert, daher wurde die Karte nicht gelöscht. Tippe gleich noch einmal auf Löschen.",,

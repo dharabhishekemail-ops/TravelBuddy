@@ -768,6 +768,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guideNoVoice => '这部手机没有安装可用的语音，因此向导只以字幕显示它说的话。';
+
+  @override
+  String get childCardDeleteWaiting => '照片仍在保存中，因此卡片尚未删除。请稍后再点“删除”。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1533,4 +1536,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get guideNoVoice => '這支手機沒有安裝可用的語音，因此導遊只以字幕顯示它說的話。';
+
+  @override
+  String get childCardDeleteWaiting => '照片仍在儲存中，因此卡片尚未刪除。請稍後再點「刪除」。';
 }

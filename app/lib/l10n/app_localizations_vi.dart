@@ -803,4 +803,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'Điện thoại này chưa cài giọng đọc nào, nên hướng dẫn viên chỉ hiện lời nói dưới dạng phụ đề.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'Ảnh vẫn đang được lưu nên thẻ chưa bị xóa. Hãy thử Xóa lại sau giây lát.';
 }

@@ -1511,6 +1511,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This phone has no voice installed for speaking, so the guide shows its words as captions only.'**
   String get guideNoVoice;
+
+  /// Shown when a confirmed child card deletion could not run because a photo was still being copied
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is still being saved, so the card was not deleted. Try Delete again in a moment.'**
+  String get childCardDeleteWaiting;
 }
 
 class _AppLocalizationsDelegate

@@ -230,3 +230,4 @@ guideVoiceFallback,Shown when the phone cannot speak the app language.,"Your pho
 todayPickTrip,Large line on Today when trips exist but none is chosen as active.,Which trip are we on?,我們在哪個行程中？,,
 todayChooseTrip,Main button on Today when trips exist but none is active; opens Trips.,Choose a trip,選擇行程,,
 guideNoVoice,Shown when the phone has no text-to-speech voice at all.,"This phone has no voice installed for speaking, so the guide shows its words as captions only.",這支手機沒有安裝可用的語音，因此導遊只以字幕顯示它說的話。,,
+childCardDeleteWaiting,Shown when a confirmed child card deletion could not run because a photo was still being copied,"The photo is still being saved, so the card was not deleted. Try Delete again in a moment.",照片仍在儲存中，因此卡片尚未刪除。請稍後再點「刪除」。,,

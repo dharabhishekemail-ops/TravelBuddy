@@ -230,5 +230,6 @@
   "guideVoiceFallback": "Telefonunda bu dil için henüz ses yok, bu yüzden rehber İngilizce konuşuyor.",
   "todayPickTrip": "Hangi seyahatteyiz?",
   "todayChooseTrip": "Seyahat seç",
-  "guideNoVoice": "Bu telefonda konuşma için yüklü bir ses yok, bu yüzden rehber sözlerini yalnızca altyazı olarak gösteriyor."
+  "guideNoVoice": "Bu telefonda konuşma için yüklü bir ses yok, bu yüzden rehber sözlerini yalnızca altyazı olarak gösteriyor.",
+  "childCardDeleteWaiting": "Fotoğraf hâlâ kaydediliyor, bu yüzden kart silinmedi. Biraz sonra Sil'e yeniden dokunun."
 }

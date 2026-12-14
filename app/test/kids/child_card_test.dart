@@ -1180,8 +1180,10 @@ void main() {
       picking.complete('/tmp/p.jpg');
       await tester.pump();
       await tester.tap(find.byKey(const Key('child-confirm-delete')));
-      await tester.pumpAndSettle();
+      // Fixed frames: the progress bar never settles.
+      await tester.pump(const Duration(milliseconds: 500));
       expect(cards.card(id), isNotNull, reason: 'the copy is still running');
+      expect(find.byKey(const Key('child-working')), findsOneWidget);
       await Navigator.of(tester.element(find.byType(ChildCardEditorScreen)))
           .maybePop();
       await tester.pump();
@@ -1195,6 +1197,49 @@ void main() {
       expect(cards.card(id), isNull, reason: 'deleted once it is settled');
       expect(photos.removed, photos.kept, reason: 'with the photo copied in');
       expect(find.byType(ChildCardListScreen), findsOneWidget);
+    });
+
+    testWidgets('V1 a delete that waits too long for a photo says so', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final photos = SlowKeepPhotos();
+      final picking = Completer<String?>();
+      final cards = await ChildCardBook.load(photos: photos);
+      final id = cards.newId();
+      await cards.save(ana(id));
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      Navigator.of(tester.element(find.byType(ChildCardListScreen))).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardView(
+            cardId: id,
+            picker: (ImageSource s) => picking.future,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-edit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('child-delete')));
+      await tester.pumpAndSettle();
+      picking.complete('/tmp/p.jpg');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('child-confirm-delete')));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byKey(const Key('child-working')), findsOneWidget);
+      await tester.pump(const Duration(seconds: 11));
+      expect(cards.card(id), isNotNull);
+      expect(find.byKey(const Key('child-working')), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('child-error')),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.textContaining('the card was not deleted'), findsOneWidget);
+      photos.gate.complete();
+      await tester.pumpAndSettle();
     });
 
     testWidgets('L5 leaving while the card saves keeps its photo', (

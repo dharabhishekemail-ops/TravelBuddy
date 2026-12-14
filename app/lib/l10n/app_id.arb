@@ -230,5 +230,6 @@
   "guideVoiceFallback": "Ponsel Anda belum punya suara untuk bahasa ini, jadi pemandu berbicara dalam bahasa Inggris.",
   "todayPickTrip": "Kita sedang dalam perjalanan yang mana?",
   "todayChooseTrip": "Pilih perjalanan",
-  "guideNoVoice": "Ponsel ini tidak memiliki suara terpasang, jadi pemandu hanya menampilkan kata-katanya sebagai teks."
+  "guideNoVoice": "Ponsel ini tidak memiliki suara terpasang, jadi pemandu hanya menampilkan kata-katanya sebagai teks.",
+  "childCardDeleteWaiting": "Foto masih disimpan, jadi kartu belum dihapus. Coba Hapus lagi sebentar lagi."
 }

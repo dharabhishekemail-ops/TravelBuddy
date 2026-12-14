@@ -799,4 +799,8 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'โทรศัพท์เครื่องนี้ไม่มีเสียงพูดติดตั้งไว้ ไกด์จึงแสดงคำพูดเป็นคำบรรยายเท่านั้น';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'ยังบันทึกรูปภาพอยู่ จึงยังไม่ได้ลบบัตร ลองกดลบอีกครั้งในอีกสักครู่';
 }

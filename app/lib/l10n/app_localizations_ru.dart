@@ -804,4 +804,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'На этом телефоне не установлен голос, поэтому гид показывает свои слова только субтитрами.';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'Фото ещё сохраняется, поэтому карточка не удалена. Нажмите «Удалить» ещё раз чуть позже.';
 }

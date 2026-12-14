@@ -831,9 +831,12 @@ void main() {
         return 1;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-      final voice = TtsGuideVoice(
-        settleTimeout: const Duration(milliseconds: 20),
+      Future<void> engine(String method) => messenger.handlePlatformMessage(
+        'flutter_tts',
+        const StandardMethodCodec().encodeMethodCall(MethodCall(method)),
+        (_) {},
       );
+      final voice = TtsGuideVoice();
       var first = 0;
       var second = 0;
       await voice.speak(
@@ -843,12 +846,16 @@ void main() {
         onDone: () => first++,
       );
       final stop = voice.stop();
-      await voice.speak(
+      final speaking = voice.speak(
         'Two',
         'en-US',
         onWord: (_, _) {},
         onDone: () => second++,
       );
+      // The engine reports the first words' end; the stop call itself
+      // answers only later.
+      await engine('speak.onCancel');
+      await speaking;
       stopping.complete();
       await stop;
       expect(first, 1);
@@ -1049,7 +1056,7 @@ void main() {
       expect(second, 1);
     });
 
-    test('M2 an end that never comes delays new words briefly', () async {
+    test('M2 U1 words wait for the old end, or are not said', () async {
       final voice = TtsGuideVoice(
         settleTimeout: const Duration(milliseconds: 20),
       );
@@ -1062,13 +1069,23 @@ void main() {
         onWord: (_, _) {},
         onDone: () => second++,
       );
-      expect(calls.where((c) => c.method == 'speak'), hasLength(2));
-      // A late end of the old words would come before these start.
+      // The old words' end never came: these were not handed over, and the
+      // screen is told at once.
+      expect(calls.where((c) => c.method == 'speak'), hasLength(1));
+      expect(second, 1);
+      // The old end comes late: nothing of ours is speaking.
       await engine('speak.onCancel');
-      expect(second, 0);
+      var third = 0;
+      await voice.speak(
+        'Three',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => third++,
+      );
+      expect(calls.where((c) => c.method == 'speak'), hasLength(2));
       await engine('speak.onStart');
       await engine('speak.onComplete');
-      expect(second, 1);
+      expect(third, 1);
     });
 
     test('N3 new words stop the ones still playing first', () async {
@@ -1122,37 +1139,29 @@ void main() {
       }
     });
 
-    test(
-      'P5 an engine that never answers a stop holds new words briefly',
-      () async {
-        const channel = MethodChannel('flutter_tts');
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(channel, (call) async {
-              calls.add(call);
-              if (call.method == 'stop') return Completer<int>().future;
-              return 1;
-            });
-        final voice = TtsGuideVoice(
-          settleTimeout: const Duration(milliseconds: 20),
-        );
-        await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
-        await engine('speak.onStart');
-        var second = 0;
-        await voice.speak(
-          'Two',
-          'en-US',
-          onWord: (_, _) {},
-          onDone: () => second++,
-        );
-        expect(calls.where((c) => c.method == 'speak'), hasLength(2));
-        // A late end of the old words would come before these start.
-        await engine('speak.onCancel');
-        expect(second, 0);
-        await engine('speak.onStart');
-        await engine('speak.onComplete');
-        expect(second, 1);
-      },
-    );
+    test('P5 an engine that never answers a stop ends new words', () async {
+      const channel = MethodChannel('flutter_tts');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call);
+            if (call.method == 'stop') return Completer<int>().future;
+            return 1;
+          });
+      final voice = TtsGuideVoice(
+        settleTimeout: const Duration(milliseconds: 20),
+      );
+      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await engine('speak.onStart');
+      var second = 0;
+      await voice.speak(
+        'Two',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => second++,
+      );
+      expect(calls.where((c) => c.method == 'speak'), hasLength(1));
+      expect(second, 1, reason: 'the screen never waits on the engine');
+    });
 
     test('Q3 iOS gets the sound back when new words fail to start', () async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
@@ -1327,49 +1336,7 @@ void main() {
     });
 
     test(
-      'T1 a late start and cancel of stopped words spare new ones',
-      () async {
-        final voice = TtsGuideVoice(
-          settleTimeout: const Duration(milliseconds: 20),
-        );
-        await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
-        await voice.stop();
-        var second = 0;
-        final words = <int>[];
-        await voice.speak(
-          'Two words',
-          'en-US',
-          onWord: (start, _) => words.add(start),
-          onDone: () => second++,
-        );
-        // The first words' start and cancel come after the time limit.
-        await engine('speak.onStart');
-        await engine('speak.onCancel');
-        expect(second, 0);
-        await engine('speak.onComplete');
-        expect(second, 1);
-      },
-    );
-
-    test('T2 an error of new words ends them even after a time-out', () async {
-      final voice = TtsGuideVoice(
-        settleTimeout: const Duration(milliseconds: 20),
-      );
-      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
-      await voice.stop();
-      var second = 0;
-      await voice.speak(
-        'Two',
-        'en-US',
-        onWord: (_, _) {},
-        onDone: () => second++,
-      );
-      await engine('speak.onError');
-      expect(second, 1, reason: 'the screen never stays speaking');
-    });
-
-    test(
-      'T2 the late-cancel window closes, so a later cancel ends words',
+      'T1 a late start and cancel of stopped words change nothing',
       () async {
         final voice = TtsGuideVoice(
           settleTimeout: const Duration(milliseconds: 20),
@@ -1383,9 +1350,10 @@ void main() {
           onWord: (_, _) {},
           onDone: () => second++,
         );
-        await Future<void>.delayed(const Duration(milliseconds: 60));
+        await engine('speak.onStart');
         await engine('speak.onCancel');
         expect(second, 1);
+        expect(calls.where((c) => c.method == 'speak'), hasLength(1));
       },
     );
 
@@ -1415,12 +1383,9 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         expect(
           calls.where((c) => c.method == 'setSharedInstance'),
-          isEmpty,
-          reason: 'the engine may still be talking',
+          isNotEmpty,
+          reason: 'other apps never stay lowered',
         );
-        await engine('speak.onCancel');
-        await Future<void>.delayed(Duration.zero);
-        expect(calls.where((c) => c.method == 'setSharedInstance'), isNotEmpty);
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }

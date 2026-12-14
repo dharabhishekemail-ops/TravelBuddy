@@ -802,4 +802,8 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get guideNoVoice =>
       'इस फ़ोन में बोलने के लिए कोई आवाज़ इंस्टॉल नहीं है, इसलिए गाइड अपनी बात केवल कैप्शन में दिखाता है।';
+
+  @override
+  String get childCardDeleteWaiting =>
+      'फ़ोटो अभी सेव हो रही है, इसलिए कार्ड नहीं हटाया गया। थोड़ी देर में फिर से हटाएँ दबाएँ।';
 }

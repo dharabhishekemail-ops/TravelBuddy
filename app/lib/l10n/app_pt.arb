@@ -230,5 +230,6 @@
   "guideVoiceFallback": "Seu telefone ainda não tem voz para este idioma, então o guia está falando em inglês.",
   "todayPickTrip": "Em qual viagem estamos?",
   "todayChooseTrip": "Escolher uma viagem",
-  "guideNoVoice": "Este telefone não tem nenhuma voz instalada, então o guia mostra suas palavras apenas como legendas."
+  "guideNoVoice": "Este telefone não tem nenhuma voz instalada, então o guia mostra suas palavras apenas como legendas.",
+  "childCardDeleteWaiting": "A foto ainda está sendo salva, então o cartão não foi excluído. Toque em Excluir de novo daqui a pouco."
 }

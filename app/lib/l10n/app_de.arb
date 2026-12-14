@@ -230,5 +230,6 @@
   "guideVoiceFallback": "Dein Telefon hat noch keine Stimme für diese Sprache, deshalb spricht der Guide Englisch.",
   "todayPickTrip": "Auf welcher Reise sind wir?",
   "todayChooseTrip": "Reise auswählen",
-  "guideNoVoice": "Auf diesem Telefon ist keine Stimme zum Sprechen installiert, deshalb zeigt der Guide seine Worte nur als Untertitel."
+  "guideNoVoice": "Auf diesem Telefon ist keine Stimme zum Sprechen installiert, deshalb zeigt der Guide seine Worte nur als Untertitel.",
+  "childCardDeleteWaiting": "Das Foto wird noch gespeichert, daher wurde die Karte nicht gelöscht. Tippe gleich noch einmal auf Löschen."
 }
