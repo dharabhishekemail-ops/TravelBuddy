@@ -49,8 +49,15 @@ void main() {
       expect(trip.title, 'Asakusa, Japan');
       expect(trip.localLanguage, 'ja');
       expect(trip.hasDates, isFalse);
-      expect(find.byKey(const Key('trip-active-label')), findsOneWidget);
+      // Today, the home, leads with the new trip (direction B).
+      expect(
+        tester.widget<Text>(find.byKey(const Key('companion-trip'))).data,
+        'Asakusa, Japan',
+      );
       expect(find.text('Dates not set yet'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('tab-trip')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('trip-active-label')), findsOneWidget);
 
       // ACC-04: a restart restores the trip and it is active.
       final restored = await TripBook.load();
@@ -113,6 +120,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('tab-trip')));
+      await tester.pumpAndSettle();
 
       // Overlapping trips are flagged; the newest is active.
       expect(book.active?.id, b.id);
@@ -154,6 +163,8 @@ void main() {
         medication: await currentMedication(),
       ),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tab-trip')));
     await tester.pumpAndSettle();
     await scrollAndTap(tester, Key('trip-edit-${t.id}'));
     await tester.pumpAndSettle();

@@ -99,9 +99,8 @@ class StartGate extends StatelessWidget {
   Widget build(BuildContext context) {
     final book = TripScope.of(context);
     if (!book.welcomeSeen && book.trips.isEmpty) return const WelcomeScreen();
-    return HomeShell(
-      initialTab: book.trips.isEmpty ? HomeTab.companion : HomeTab.trip,
-    );
+    // Today is home (direction B): it leads with the active trip.
+    return const HomeShell();
   }
 }
 
