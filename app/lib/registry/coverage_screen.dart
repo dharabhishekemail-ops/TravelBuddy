@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
 import 'registry.dart';
+import '../theme/tb_theme.dart';
 
 /// Lists every destination with its coverage layer and opens a coverage card.
 /// Shows only what the registry records (GLB-01, DAT-02): unknown stays unknown.
@@ -244,8 +245,10 @@ class _NumberRow extends StatelessWidget {
         children: [
           Text(
             label,
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(fontWeight: FontWeight.w600),
+            style: weighted(
+              Theme.of(context).textTheme.bodyMedium,
+              FontWeight.w600,
+            ),
           ),
           Text(n),
           if (dial.isNotEmpty)
@@ -274,8 +277,10 @@ class _Row extends StatelessWidget {
         children: [
           Text(
             label,
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(fontWeight: FontWeight.w600),
+            style: weighted(
+              Theme.of(context).textTheme.bodyMedium,
+              FontWeight.w600,
+            ),
           ),
           Text(value),
         ],

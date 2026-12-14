@@ -117,7 +117,10 @@ class FilePhotoStore implements PhotoStore {
     await dir.create(recursive: true);
     final stamp = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
     final target = '${dir.path}/$cardId-$stamp.jpg';
-    await File(sourcePath).copy(target);
+    final copy = await File(sourcePath).copy(target);
+    // A copy can keep the picked photo's old date (iOS); the sweep judges
+    // age by this date, so the copy is stamped as new.
+    await copy.setLastModified(DateTime.now());
     return target;
   }
 

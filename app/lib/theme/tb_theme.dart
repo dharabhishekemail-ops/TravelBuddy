@@ -27,6 +27,16 @@ abstract final class TbColors {
   static const inkMuted = Color(0xFF5B6475);
 }
 
+/// [base] at weight [w].  The bundled fonts are variable fonts: a weight
+/// only shows when the `wght` variation says it too, and the theme's styles
+/// carry a variation, so setting `fontWeight` alone keeps the theme's weight.
+/// Every bold or semi-bold text in the app goes through this.
+TextStyle weighted(TextStyle? base, FontWeight w) =>
+    (base ?? const TextStyle()).copyWith(
+      fontWeight: w,
+      fontVariations: [FontVariation('wght', w.value.toDouble())],
+    );
+
 /// Text in a variable font needs its weight as a font variation too.
 TextStyle _w(
   double size,

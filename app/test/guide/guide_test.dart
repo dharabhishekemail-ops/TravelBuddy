@@ -612,6 +612,200 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
   });
+
+  group('review round 2', () {
+    test(
+      'J2 a late cancel from earlier words does not end the new ones',
+      () async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        const channel = MethodChannel('flutter_tts');
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(channel, (call) async => 1);
+        addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+        Future<void> engine(String method) => messenger.handlePlatformMessage(
+          'flutter_tts',
+          const StandardMethodCodec().encodeMethodCall(MethodCall(method)),
+          (_) {},
+        );
+        final voice = TtsGuideVoice();
+        var first = 0;
+        var second = 0;
+        await voice.speak(
+          'One',
+          'en-US',
+          onWord: (_, _) {},
+          onDone: () => first++,
+        );
+        await engine('speak.onStart');
+        await voice.stop();
+        expect(first, 1);
+        await voice.speak(
+          'Two',
+          'en-US',
+          onWord: (_, _) {},
+          onDone: () => second++,
+        );
+        // The engine reports the first words' cancel only now.
+        await engine('speak.onCancel');
+        expect(second, 0, reason: 'a late cancel belongs to the first words');
+        await engine('speak.onStart');
+        await engine('speak.onComplete');
+        expect(second, 1);
+      },
+    );
+
+    test(
+      'J3 a kept photo is stamped as new, whatever the picked file says',
+      () async {
+        final root = Directory.systemTemp.createTempSync('photos');
+        addTearDown(() => root.deleteSync(recursive: true));
+        final src = File('${root.path}/old.jpg')
+          ..writeAsStringSync('x')
+          ..setLastModifiedSync(DateTime(2020));
+        final before = DateTime.now().subtract(const Duration(seconds: 1));
+        final kept = await FilePhotoStore(root: () async => root)
+            .keep(src.path, 'c');
+        expect(File(kept).lastModifiedSync().isAfter(before), isTrue);
+      },
+    );
+
+    testWidgets('J4 Traditional Chinese uses the phone\'s zh-TW voice', (
+      tester,
+    ) async {
+      expect(
+        speechTagsFor(
+          const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+        ),
+        ['zh-Hant', 'zh-TW', 'zh-HK'],
+      );
+      expect(speechTagsFor(const Locale('zh')), ['zh', 'zh-CN', 'zh-Hans']);
+      expect(speechTagsFor(const Locale('ja')), ['ja']);
+      final voice = FakeVoice(languages: {'zh-TW', 'en-US'});
+      await showGuide(
+        tester,
+        voice,
+        locale: const Locale.fromSubtags(
+          languageCode: 'zh',
+          scriptCode: 'Hant',
+        ),
+      );
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(voice.tag, 'zh-TW');
+      expect(find.byKey(const Key('guide-fallback')), findsNothing);
+      voice.done!();
+      await tester.pump();
+    });
+
+    test('J5 every bold or semi-bold text also sets the font weight axis', () {
+      for (final f in Directory('lib').listSync(recursive: true)) {
+        if (f is! File || !f.path.endsWith('.dart')) continue;
+        if (f.path.contains('/l10n/') || f.path.endsWith('tb_theme.dart')) {
+          continue;
+        }
+        final text = f.readAsStringSync();
+        for (final m in RegExp('fontWeight:').allMatches(text)) {
+          final around = text.substring(
+            (m.start - 200).clamp(0, text.length),
+            (m.end + 200).clamp(0, text.length),
+          );
+          expect(
+            around.contains('fontVariations') || around.contains('weighted('),
+            isTrue,
+            reason: '${f.path}: use weighted() so the variable font shows it',
+          );
+        }
+      }
+      final style = weighted(const TextStyle(), FontWeight.w600);
+      expect(style.fontVariations, [const FontVariation('wght', 600)]);
+    });
+
+    testWidgets('J6 the Today face rests while another tab is shown', (
+      tester,
+    ) async {
+      phoneSurface(tester);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: await freshSettings(),
+          book: await currentBook(),
+          medication: await currentMedication(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final face = find.byType(GuideFace, skipOffstage: false);
+      expect(TickerMode.valuesOf(tester.element(face)).enabled, isTrue);
+      await tester.tap(find.byKey(const Key('tab-wallet')));
+      await tester.pumpAndSettle();
+      expect(TickerMode.valuesOf(tester.element(face)).enabled, isFalse);
+    });
+
+    testWidgets('J7 a voice that fails to stop never breaks the screen', (
+      tester,
+    ) async {
+      final voice = ThrowingStopVoice();
+      await showGuide(tester, voice);
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      expect(find.text('Hear your guide'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('guide-hear')));
+      await tester.pump();
+      await tester.pumpWidget(const SizedBox());
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+      'J8 with reduced motion the screen does not repaint 30 times a second',
+      (tester) async {
+        Future<int> buildsInOneSecond({required bool still}) async {
+          final look = RecordingAppearance();
+          final voice = FakeVoice();
+          phoneSurface(tester, height: 1400);
+          await tester.pumpWidget(
+            MediaQuery(
+              data: MediaQueryData(disableAnimations: still),
+              child: localized(GuideScreen(voice: voice, appearance: look)),
+            ),
+          );
+          await tester.pump();
+          await tester.tap(find.byKey(const Key('guide-hear')));
+          await tester.pump();
+          look.closedFrames.clear();
+          for (var i = 0; i < 20; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+          final n = look.closedFrames.length;
+          voice.done!();
+          await tester.pumpWidget(const SizedBox());
+          return n;
+        }
+
+        expect(await buildsInOneSecond(still: false), greaterThan(15));
+        expect(await buildsInOneSecond(still: true), lessThan(3));
+      },
+    );
+
+    test(
+      'J9 っ closes the lips, ー holds the vowel, a written accent adds no shape',
+      () {
+        expect(visemesForWord('ちょっと'), [
+          Viseme.wide,
+          Viseme.round,
+          Viseme.closed,
+          Viseme.round,
+        ]);
+        expect(visemesForWord('ビール'), [Viseme.wide, Viseme.round]);
+        expect(visemesForWord('ヴ'), [Viseme.round]);
+        expect(visemesForWord('cafe\u0301'), [
+          Viseme.open,
+          Viseme.teeth,
+          Viseme.wide,
+        ]);
+      },
+    );
+  });
 }
 
 /// Appearance that records every eye state it is asked to draw.
@@ -643,5 +837,14 @@ class SlowVoice extends FakeVoice {
   }) {
     speaks++;
     return super.speak(text, languageTag, onWord: onWord, onDone: onDone);
+  }
+}
+
+/// A voice whose engine throws when told to stop.
+class ThrowingStopVoice extends FakeVoice {
+  @override
+  Future<void> stop() async {
+    await super.stop();
+    throw StateError('engine gone');
   }
 }

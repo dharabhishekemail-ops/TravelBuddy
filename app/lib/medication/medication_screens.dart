@@ -11,6 +11,7 @@ import '../registry/registry.dart';
 import '../trips/trip_book.dart';
 import 'medication.dart';
 import 'medication_book.dart';
+import '../theme/tb_theme.dart';
 
 String _hm(BuildContext context, LocalTime t) =>
     MaterialLocalizations.of(context).formatTimeOfDay(
@@ -299,8 +300,7 @@ class _DoseTile extends StatelessWidget {
             Text(
               statusText,
               key: Key('dose-status-${o.id}'),
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
+              style: weighted(const TextStyle(), FontWeight.w600).copyWith(
                 color: status == DoseStatus.missed
                     ? Theme.of(context).colorScheme.error
                     : null,

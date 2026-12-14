@@ -21,6 +21,10 @@ abstract class GuideVoice {
   Future<void> stop();
 }
 
+/// The one voice the app uses: the speech engine is one per phone, so screens
+/// share it rather than each making their own.
+final GuideVoice sharedGuideVoice = TtsGuideVoice();
+
 class TtsGuideVoice implements GuideVoice {
   TtsGuideVoice() : _tts = FlutterTts();
 
@@ -30,6 +34,11 @@ class TtsGuideVoice implements GuideVoice {
   /// Raised by every speak and stop: a speak still setting up when it was
   /// stopped never starts talking.
   int _generation = 0;
+
+  /// The engine reported that the current words started.  Until then a
+  /// completion or cancel is a late one from earlier words and is ignored.
+  bool _started = false;
+  bool _audioSet = false;
 
   void _finish() {
     final done = _done;
@@ -56,13 +65,33 @@ class TtsGuideVoice implements GuideVoice {
   }) async {
     _finish();
     final generation = ++_generation;
+    _started = false;
     _done = onDone;
+    void ended() {
+      if (generation == _generation && _started) _finish();
+    }
+
     _tts
-      ..setProgressHandler((_, start, end, _) => onWord(start, end))
-      ..setCompletionHandler(_finish)
-      ..setCancelHandler(_finish)
-      ..setErrorHandler((_) => _finish());
+      ..setStartHandler(() {
+        if (generation == _generation) _started = true;
+      })
+      ..setProgressHandler((_, start, end, _) {
+        if (generation == _generation) onWord(start, end);
+      })
+      ..setCompletionHandler(ended)
+      ..setCancelHandler(ended)
+      ..setErrorHandler((_) {
+        if (generation == _generation) _finish();
+      });
     try {
+      if (!_audioSet) {
+        // iOS: play through the ring/silent switch like a spoken answer, and
+        // lower other audio meanwhile.  Does nothing on Android.
+        await _tts.setIosAudioCategory(IosTextToSpeechAudioCategory.playback, [
+          IosTextToSpeechAudioCategoryOptions.duckOthers,
+        ], IosTextToSpeechAudioMode.spokenAudio);
+        _audioSet = true;
+      }
       await _tts.setLanguage(languageTag);
       if (generation != _generation) return;
       await _tts.setSpeechRate(0.5);
@@ -76,11 +105,14 @@ class TtsGuideVoice implements GuideVoice {
     }
   }
 
+  /// Never throws: an engine that fails to stop has nothing left to say.
   @override
   Future<void> stop() async {
     _generation++;
     try {
       await _tts.stop();
+    } catch (_) {
+      // Already silent, or the engine is gone.
     } finally {
       _finish();
     }

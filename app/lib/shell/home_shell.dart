@@ -57,11 +57,15 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _tab.index,
         children: [
-          CompanionScreen(onOpenTrips: () => _go(HomeTab.trip)),
-          const TripScreen(),
-          const WalletScreen(),
-          const HelpScreen(),
-          const MoreScreen(),
+          for (final (i, page) in <Widget>[
+            CompanionScreen(onOpenTrips: () => _go(HomeTab.trip)),
+            const TripScreen(),
+            const WalletScreen(),
+            const HelpScreen(),
+            const MoreScreen(),
+          ].indexed)
+            // Hidden tabs keep their state but run no animation or timer.
+            TickerMode(enabled: i == _tab.index, child: page),
         ],
       ),
       // Labels are capped at 1.3x so the bar still fits on a narrow phone at

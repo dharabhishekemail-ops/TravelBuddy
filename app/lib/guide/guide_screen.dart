@@ -8,23 +8,43 @@ import 'guide_face.dart';
 import 'guide_voice.dart';
 import 'visemes.dart';
 
+/// Speech-engine language tags to try for the app's [locale], best first.
+/// Phones name Chinese voices by region (zh-TW, zh-HK, zh-CN), not by script.
+List<String> speechTagsFor(Locale locale) {
+  final tag = locale.toLanguageTag();
+  if (locale.languageCode == 'zh') {
+    return locale.scriptCode == 'Hant'
+        ? [tag, 'zh-TW', 'zh-HK']
+        : [tag, 'zh-CN', 'zh-Hans'];
+  }
+  return [tag];
+}
+
 /// The guide preview (WP-28, HUM-01): the guide says hello in the app's
 /// language with its lips moving to the words, captions always on.  The face
 /// is a drawn placeholder until the realistic frames exist, and conversation
 /// arrives with WP-11; the screen says both.
 class GuideScreen extends StatefulWidget {
-  const GuideScreen({super.key, this.voice, this.clock = DateTime.now});
+  const GuideScreen({
+    super.key,
+    this.voice,
+    this.clock = DateTime.now,
+    this.appearance = const PlaceholderAppearance(),
+  });
 
   /// Overridable for tests; the phone's speech engine by default.
   final GuideVoice? voice;
   final DateTime Function() clock;
+
+  /// How the guide looks: the drawn placeholder until the realistic frames.
+  final GuideAppearance appearance;
 
   @override
   State<GuideScreen> createState() => _GuideScreenState();
 }
 
 class _GuideScreenState extends State<GuideScreen> {
-  late final GuideVoice _voice = widget.voice ?? TtsGuideVoice();
+  late final GuideVoice _voice = widget.voice ?? sharedGuideVoice;
   final _timeline = VisemeTimeline();
   Timer? _frames;
   bool _speaking = false;
@@ -42,7 +62,7 @@ class _GuideScreenState extends State<GuideScreen> {
     // update this screen while it is being closed.
     _closed = true;
     _frames?.cancel();
-    if (_speaking) _voice.stop();
+    if (_speaking) unawaited(_voice.stop().catchError((Object _) {}));
     super.dispose();
   }
 
@@ -70,9 +90,16 @@ class _GuideScreenState extends State<GuideScreen> {
 
   Future<void> _hearOnce() async {
     final locale = Localizations.localeOf(context);
-    var tag = locale.toLanguageTag();
+    final still = MediaQuery.disableAnimationsOf(context);
     var text = AppLocalizations.of(context).guideGreeting;
-    var canSpeak = await _voice.canSpeak(tag);
+    String? tag;
+    for (final candidate in speechTagsFor(locale)) {
+      if (await _voice.canSpeak(candidate)) {
+        tag = candidate;
+        break;
+      }
+    }
+    var canSpeak = tag != null;
     var fellBack = false;
     // A phone without this language's voice speaks English and says so; one
     // with no voice at all says that instead and only shows the words.
@@ -96,11 +123,15 @@ class _GuideScreenState extends State<GuideScreen> {
       _speaking = true;
       _spoken = text;
     });
-    // Repaints the mouth about 30 times a second, only while speaking.
+    // Repaints the mouth about 30 times a second, only while speaking, and
+    // not at all with reduced motion: the face then holds still and the word
+    // callbacks refresh the caption.
     _frames?.cancel();
-    _frames = Timer.periodic(const Duration(milliseconds: 33), (_) {
-      if (!_closed && mounted) setState(() {});
-    });
+    _frames = still
+        ? null
+        : Timer.periodic(const Duration(milliseconds: 33), (_) {
+            if (!_closed && mounted) setState(() {});
+          });
     await _voice.speak(
       text,
       tag,
@@ -118,7 +149,11 @@ class _GuideScreenState extends State<GuideScreen> {
   }
 
   Future<void> _stop() async {
-    await _voice.stop();
+    try {
+      await _voice.stop();
+    } catch (_) {
+      // Nothing more to stop.
+    }
     _done();
   }
 
@@ -145,6 +180,7 @@ class _GuideScreenState extends State<GuideScreen> {
                       child: GuideFace(
                         key: const Key('guide-face'),
                         mouth: _timeline.at(widget.clock()),
+                        appearance: widget.appearance,
                       ),
                     ),
                   ),

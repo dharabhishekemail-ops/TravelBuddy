@@ -28,8 +28,8 @@ enum Viseme {
 const _hiraganaVowels = {
   Viseme.open: 'あかさたなはまやらわがざだばぱぁゃゎ',
   Viseme.wide: 'いきしちにひみりぎじぢびぴぃえけせてねへめれげぜでべぺぇ',
-  Viseme.round: 'うくすつぬふむゆるぐずづぶぷぅゅおこそとのほもよろをごぞどぼぽぉょ',
-  Viseme.closed: 'ん',
+  Viseme.round: 'うくすつぬふむゆるぐずづぶぷぅゅゔおこそとのほもよろをごぞどぼぽぉょ',
+  Viseme.closed: 'んっ',
 };
 
 // Latin vowels with their accents, as written in the shipped languages
@@ -60,6 +60,9 @@ List<Viseme> visemesForWord(String word) {
   var other = 0;
   for (final r in word.toLowerCase().runes) {
     final c = String.fromCharCode(r);
+    // A long-vowel mark holds the shape before it; a combining mark (an
+    // accent written separately, a vowel sign) belongs to its letter.
+    if (c == 'ー' || RegExp(r'^\p{M}$', unicode: true).hasMatch(c)) continue;
     Viseme? v;
     if (_open.contains(c)) {
       v = Viseme.open;
@@ -73,7 +76,7 @@ List<Viseme> visemesForWord(String word) {
       v = Viseme.teeth;
     } else if (_kana.containsKey(r)) {
       v = _kana[r];
-    } else if (RegExp(r'^[\p{L}\p{M}]$', unicode: true).hasMatch(c) &&
+    } else if (RegExp(r'^\p{L}$', unicode: true).hasMatch(c) &&
         !_latin.hasMatch(c)) {
       v = (other++).isEven ? Viseme.open : Viseme.wide;
     }

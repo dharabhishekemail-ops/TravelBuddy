@@ -16,6 +16,7 @@ import '../registry/registry.dart';
 import '../trips/trip_book.dart';
 import '../widgets/run_safely.dart';
 import 'child_card_book.dart';
+import '../theme/tb_theme.dart';
 
 /// Picks a photo and returns its path, or null when the traveler cancels.
 typedef PhotoPicker = Future<String?> Function(ImageSource source);
@@ -431,7 +432,7 @@ class _Block extends StatelessWidget {
             Text(l.childCardNotes(card.notes.trim())),
           Text(
             l.childCardCall(card.parentPhone),
-            style: t.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            style: weighted(t.titleMedium, FontWeight.bold),
           ),
           if (card.stay.trim().isNotEmpty)
             Text(l.childCardStay(card.stay.trim())),

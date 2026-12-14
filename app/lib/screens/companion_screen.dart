@@ -17,10 +17,10 @@ import 'trip_screen.dart';
 /// only what the app knows: the active trip and its dates, never invented
 /// live information.  Conversation arrives in WP-11.
 class CompanionScreen extends StatelessWidget {
-  const CompanionScreen({super.key, this.onOpenTrips});
+  const CompanionScreen({super.key, required this.onOpenTrips});
 
   /// Switches the shell to the Trips tab.
-  final VoidCallback? onOpenTrips;
+  final VoidCallback onOpenTrips;
 
   void _openGuide(BuildContext context) =>
       Navigator.of(context)

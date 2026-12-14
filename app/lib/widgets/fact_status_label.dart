@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/provenance.dart';
 import '../l10n/app_localizations.dart';
+import '../theme/tb_theme.dart';
 
 /// Shows how a fact is known: a status badge, when it was checked and who
 /// said so (DAT-02, UX-02).  The badge carries text and an icon, never colour
@@ -60,7 +61,7 @@ class FactStatusLabel extends StatelessWidget {
                   child: Text(
                     label,
                     key: const Key('fact-status'),
-                    style: TextStyle(color: color, fontWeight: FontWeight.w600),
+                    style: weighted(TextStyle(color: color), FontWeight.w600),
                   ),
                 ),
               ],
