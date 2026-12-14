@@ -131,6 +131,9 @@ class TtsGuideVoice implements GuideVoice {
     required void Function(int start, int end) onWord,
     required VoidCallback onDone,
   }) async {
+    // Words still playing are stopped first, so the engine reports their
+    // end before these go to it.
+    final replacing = _sent;
     _retire();
     _finish();
     final generation = ++_generation;
@@ -139,6 +142,14 @@ class TtsGuideVoice implements GuideVoice {
     _listen();
     var handedOver = false;
     try {
+      if (replacing) {
+        try {
+          await _tts.stop();
+        } catch (_) {
+          // Already silent.
+        }
+        if (generation != _generation) return;
+      }
       if (!_audioSet) {
         // iOS: play through the ring/silent switch like a spoken answer, and
         // lower other audio meanwhile.  Does nothing on Android.

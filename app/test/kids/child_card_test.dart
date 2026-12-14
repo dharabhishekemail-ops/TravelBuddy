@@ -817,9 +817,7 @@ void main() {
       tester.takeException();
     });
 
-    testWidgets('M4 M5 while a card saves, back and photo changes wait', (
-      tester,
-    ) async {
+    testWidgets('M5 while a card saves, photo changes wait', (tester) async {
       final store = SlowStore({'welcome.seen': true});
       SharedPreferences.setMockInitialValues({'welcome.seen': true});
       SharedPreferencesStorePlatform.instance = store;
@@ -841,9 +839,6 @@ void main() {
       store.hold = Completer<void>();
       await scrollAndTap(tester, const Key('child-save'));
       await tester.pump();
-      await nav.maybePop();
-      await tester.pump();
-      expect(find.byType(ChildCardEditorScreen), findsOneWidget);
       for (final key in ['child-photo-take', 'child-photo-choose']) {
         final button = tester.widget<ButtonStyleButton>(find.byKey(Key(key)));
         expect(button.onPressed, isNull, reason: key);
@@ -852,6 +847,133 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(ChildCardEditorScreen), findsNothing);
       expect(cards.cards.single.name, 'Ana');
+    });
+
+    testWidgets('N1 a delete that ends after the editor closed pops nothing', (
+      tester,
+    ) async {
+      final store = SlowStore({'welcome.seen': true});
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      SharedPreferencesStorePlatform.instance = store;
+      final photos = FakePhotos();
+      final cards = await ChildCardBook.load(photos: photos);
+      final id = cards.newId();
+      await cards.save(ana(id));
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      Navigator.of(tester.element(find.byType(ChildCardListScreen))).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardView(
+            cardId: id,
+            picker: (ImageSource s) async => '/tmp/p.jpg',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-edit')));
+      await tester.pumpAndSettle();
+      final nav = Navigator.of(
+        tester.element(find.byType(ChildCardEditorScreen)),
+      );
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pumpAndSettle();
+      expect(photos.kept, hasLength(1));
+      await tester.tap(find.byKey(const Key('child-delete')));
+      await tester.pumpAndSettle();
+      store.hold = Completer<void>();
+      await tester.tap(find.byKey(const Key('child-confirm-delete')));
+      await tester.pump();
+      nav.pop();
+      await tester.pumpAndSettle();
+      store.hold!.complete();
+      await tester.pumpAndSettle();
+      expect(cards.cards, isEmpty);
+      expect(find.byType(ChildCardView), findsOneWidget, reason: 'not popped');
+      expect(find.byType(ChildCardListScreen, skipOffstage: false), findsOne);
+      expect(
+        photos.removed,
+        photos.kept,
+        reason: 'the photo picked before deleting is not left behind',
+      );
+    });
+
+    testWidgets('N2 a save refused after the editor closed drops its photo', (
+      tester,
+    ) async {
+      final store = HoldRefuseStore({'welcome.seen': true});
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      SharedPreferencesStorePlatform.instance = store;
+      final photos = FakePhotos();
+      final cards = await ChildCardBook.load(photos: photos);
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      final nav = Navigator.of(
+        tester.element(find.byType(ChildCardListScreen)),
+      );
+      nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardEditorScreen(
+            picker: (ImageSource s) async => '/tmp/p.jpg',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('child-name')), 'Ana');
+      await tester.enterText(find.byKey(const Key('child-phone')), '+44 1');
+      store
+        ..hold = Completer<void>()
+        ..refuse = true;
+      await scrollAndTap(tester, const Key('child-save'));
+      await tester.pump();
+      nav.pop();
+      await tester.pumpAndSettle();
+      store.hold!.complete();
+      await tester.pumpAndSettle();
+      expect(cards.cards, isEmpty);
+      expect(photos.removed, photos.kept);
+      expect(find.byType(ChildCardListScreen), findsOneWidget);
+    });
+
+    test('N4 the clean-up spares every photo while one is copied in', () async {
+      SharedPreferences.setMockInitialValues({});
+      final photos = SlowKeepPhotos();
+      final book = await ChildCardBook.load(photos: photos);
+      await Future<void>.delayed(Duration.zero);
+      final inUse = photos.sweptInUse!;
+      expect(inUse('old.jpg'), isFalse);
+      final keeping = book.keepPhoto('/tmp/p.jpg', 'c');
+      expect(inUse('old.jpg'), isTrue);
+      photos.gate.complete();
+      await keeping;
+      expect(inUse('old.jpg'), isFalse);
+    });
+
+    testWidgets('N5 Save waits while a photo is being copied in', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final photos = SlowKeepPhotos();
+      final cards = await ChildCardBook.load(photos: photos);
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardEditorScreen(
+          picker: (ImageSource s) async => '/tmp/p.jpg',
+        ),
+      );
+      await tester.tap(find.byKey(const Key('child-photo-take')));
+      await tester.pump();
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('child-save')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      ButtonStyleButton save() =>
+          tester.widget<ButtonStyleButton>(find.byKey(const Key('child-save')));
+      expect(save().onPressed, isNull);
+      photos.gate.complete();
+      await tester.pumpAndSettle();
+      expect(save().onPressed, isNotNull);
     });
 
     testWidgets('L5 leaving while the card saves keeps its photo', (
@@ -1009,3 +1131,15 @@ class SlowKeepPhotos extends FakePhotos {
 /// A 1 x 1 PNG.
 const onePixelPng =
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+
+/// A store whose writes wait while [hold] is set, then refuse if [refuse].
+class HoldRefuseStore extends SlowStore {
+  HoldRefuseStore(super.data);
+  bool refuse = false;
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    final stored = await super.setValue(valueType, key, value);
+    return refuse ? false : stored;
+  }
+}

@@ -291,7 +291,9 @@ class _ChildCardViewState extends State<ChildCardView> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final card = ChildCardScope.of(context).card(widget.cardId);
-    if (card == null) return const SizedBox.shrink();
+    // Deleted (for example while its editor was being closed): an empty
+    // page the person can leave.
+    if (card == null) return Scaffold(appBar: AppBar());
     final trip = TripScope.of(context).active;
     return FutureBuilder<Registry>(
       future: _registry,
@@ -500,6 +502,9 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   final Set<String> _picked = {};
   String? _error;
   bool _busy = false;
+
+  /// A save is running: it settles the picked photos itself when it ends.
+  bool _saving = false;
   bool _saved = false;
   bool _loaded = false;
 
@@ -528,7 +533,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   void dispose() {
     // Photos picked but not saved are deleted, so nothing is left behind.
     // A save still running settles its own photos when it ends.
-    if (!_saved && !_busy) {
+    if (!_saved && !_saving) {
       for (final p in _picked) {
         _book?.discardPhoto(p);
       }
@@ -542,6 +547,9 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   Future<void> _pick(ImageSource source) async {
     final book = ChildCardScope.of(context);
     final failed = AppLocalizations.of(context).saveFailed;
+    // Save and Delete wait for the photo, so a card is never saved with the
+    // photo before it.
+    setState(() => _busy = true);
     try {
       final path = await widget.picker(source);
       if (path == null || !mounted) return;
@@ -556,6 +564,8 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     } catch (_) {
       // The picker or the copy failed (for example a photo not downloaded).
       if (mounted) setState(() => _error = failed);
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
@@ -582,6 +592,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       _busy = true;
       _error = null;
     });
+    _saving = true;
     try {
       await book.save(
         ChildCard(
@@ -595,6 +606,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
         ),
       );
     } catch (_) {
+      _saving = false;
       if (mounted) {
         setState(() {
           _busy = false;
@@ -609,6 +621,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       return;
     }
     _saved = true;
+    _saving = false;
     // Photos picked here but replaced before saving are not needed.
     for (final p in _picked) {
       if (p != _photo) await book.discardPhoto(p);
@@ -669,105 +682,99 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     final exists = book.card(_id) != null;
     InputDecoration field(String label) =>
         InputDecoration(labelText: label, border: const OutlineInputBorder());
-    // Not closed by back while a save or delete is running.
-    return PopScope(
-      canPop: !_busy,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(l.childCardEditTitle),
-          actions: [
-            if (exists)
-              IconButton(
-                key: const Key('child-delete'),
-                tooltip: l.actionDelete,
-                icon: const Icon(Icons.delete_outline),
-                onPressed: _busy ? null : _delete,
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l.childCardEditTitle),
+        actions: [
+          if (exists)
+            IconButton(
+              key: const Key('child-delete'),
+              tooltip: l.actionDelete,
+              icon: const Icon(Icons.delete_outline),
+              onPressed: _busy ? null : _delete,
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(l.childCardPrivacy, key: const Key('child-privacy')),
+          const SizedBox(height: 12),
+          Center(child: _Photo(path: book.photoFile(_photo), size: 120)),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                key: const Key('child-photo-take'),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: Text(l.childCardPhotoTake),
+                onPressed: _busy ? null : () => _pick(ImageSource.camera),
               ),
-          ],
-        ),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(l.childCardPrivacy, key: const Key('child-privacy')),
-            const SizedBox(height: 12),
-            Center(child: _Photo(path: book.photoFile(_photo), size: 120)),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              children: [
-                TextButton.icon(
-                  key: const Key('child-photo-take'),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: Text(l.childCardPhotoTake),
-                  onPressed: _busy ? null : () => _pick(ImageSource.camera),
-                ),
-                TextButton.icon(
-                  key: const Key('child-photo-choose'),
-                  icon: const Icon(Icons.photo_library_outlined),
-                  label: Text(l.childCardPhotoChoose),
-                  onPressed: _busy ? null : () => _pick(ImageSource.gallery),
-                ),
-                if (_photo != null)
-                  TextButton.icon(
-                    key: const Key('child-photo-remove'),
-                    icon: const Icon(Icons.hide_image_outlined),
-                    label: Text(l.childCardPhotoRemove),
-                    onPressed: _busy
-                        ? null
-                        : () => setState(() => _photo = null),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('child-name'),
-              controller: _name,
-              decoration: field(l.childCardFieldName),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('child-age'),
-              controller: _age,
-              keyboardType: TextInputType.number,
-              decoration: field(l.childCardFieldAge),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('child-notes'),
-              controller: _notes,
-              maxLines: 3,
-              decoration: field(l.childCardFieldNotes),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('child-phone'),
-              controller: _phone,
-              keyboardType: TextInputType.phone,
-              decoration: field(l.childCardFieldPhone),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('child-stay'),
-              controller: _stay,
-              decoration: field(l.childCardFieldStay),
-            ),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(
-                  _error!,
-                  key: const Key('child-error'),
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
+              TextButton.icon(
+                key: const Key('child-photo-choose'),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: Text(l.childCardPhotoChoose),
+                onPressed: _busy ? null : () => _pick(ImageSource.gallery),
               ),
-            const SizedBox(height: 24),
-            FilledButton(
-              key: const Key('child-save'),
-              onPressed: _busy ? null : _save,
-              child: Text(l.actionSave),
+              if (_photo != null)
+                TextButton.icon(
+                  key: const Key('child-photo-remove'),
+                  icon: const Icon(Icons.hide_image_outlined),
+                  label: Text(l.childCardPhotoRemove),
+                  onPressed: _busy ? null : () => setState(() => _photo = null),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-name'),
+            controller: _name,
+            decoration: field(l.childCardFieldName),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-age'),
+            controller: _age,
+            keyboardType: TextInputType.number,
+            decoration: field(l.childCardFieldAge),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-notes'),
+            controller: _notes,
+            maxLines: 3,
+            decoration: field(l.childCardFieldNotes),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-phone'),
+            controller: _phone,
+            keyboardType: TextInputType.phone,
+            decoration: field(l.childCardFieldPhone),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('child-stay'),
+            controller: _stay,
+            decoration: field(l.childCardFieldStay),
+          ),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                _error!,
+                key: const Key('child-error'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
-          ],
-        ),
+          const SizedBox(height: 24),
+          FilledButton(
+            key: const Key('child-save'),
+            onPressed: _busy ? null : _save,
+            child: Text(l.actionSave),
+          ),
+        ],
       ),
     );
   }

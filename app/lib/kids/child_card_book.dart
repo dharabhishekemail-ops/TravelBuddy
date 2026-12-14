@@ -230,7 +230,12 @@ class ChildCardBook extends ChangeNotifier {
   /// it is stored (or undone) they stay in use.
   Set<String> _pinned = const {};
 
+  /// Photos being copied in: their copies may still carry the picked
+  /// photo's old date, so the clean-up leaves every photo alone meanwhile.
+  int _keeping = 0;
+
   bool _photoInUse(String name) =>
+      _keeping > 0 ||
       _pinned.contains(name) ||
       _cards.any((c) => c.photo != null && photoName(c.photo!) == name);
 
@@ -356,8 +361,14 @@ class ChildCardBook extends ChangeNotifier {
 
   /// Keeps a picked photo for [cardId]; the copy is only used once a card
   /// that names it is saved.  Call [discardPhoto] for one that is not used.
-  Future<String> keepPhoto(String sourcePath, String cardId) =>
-      _photos.keep(sourcePath, cardId);
+  Future<String> keepPhoto(String sourcePath, String cardId) async {
+    _keeping++;
+    try {
+      return await _photos.keep(sourcePath, cardId);
+    } finally {
+      _keeping--;
+    }
+  }
 
   /// Deletes a kept photo that no saved card uses.
   Future<void> discardPhoto(String name) async {

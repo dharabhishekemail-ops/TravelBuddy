@@ -1067,6 +1067,34 @@ void main() {
       expect(second, 1);
     });
 
+    test('N3 new words stop the ones still playing first', () async {
+      final voice = TtsGuideVoice();
+      var first = 0;
+      var second = 0;
+      await voice.speak(
+        'One',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => first++,
+      );
+      await engine('speak.onStart');
+      final speaking = voice.speak(
+        'Two',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => second++,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(first, 1);
+      expect(calls.map((c) => c.method), contains('stop'));
+      await engine('speak.onCancel');
+      await speaking;
+      expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+      expect(second, 0);
+      await engine('speak.onComplete');
+      expect(second, 1);
+    });
+
     testWidgets('L7 Today offers the guide to screen readers once', (
       tester,
     ) async {
