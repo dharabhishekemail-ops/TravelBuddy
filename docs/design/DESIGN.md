@@ -1,9 +1,35 @@
-# TravelBuddy design direction (draft for Abhishek's approval, 14-Dec-2026)
+# TravelBuddy design direction (direction B approved by Abhishek, 14-Dec-2026)
 
 The target look and feel, drawn as a clickable phone prototype:
 https://claude.ai/artifact/DH6Smr6RZAXrcVtMVAh7dq (six screens: guide home, ask with the camera, interpreter,
 trip, help and SOS, the guide's look and voice).  The app's current screens are functional prototypes with
 default styling; they are rebuilt to this direction screen by screen once Abhishek approves it (WP-29, UXQ-01).
+
+## Decision (14-Dec-2026)
+
+Abhishek chose **direction B, "Night, face to face"** of three home-screen directions (canvas page
+"Directions v2"): a dark, calm interface where the guide's realistic face (WP-28, on-phone renderer) fills the
+top of the home screen like a video call, with what she says in large type below and one clear next step.
+Every screen follows it (canvas page "Direction B").  The light first draft is superseded.
+
+### Direction B tokens (these replace the light tokens below where they differ)
+
+| Token | Value | Use |
+|---|---|---|
+| night | `#0C1020` | app background |
+| raised | `#171C2E` (or white at 7 % over night) | cards, sheets, tiles |
+| raised-2 | `#1F2538` | pressed and selected surfaces, inputs |
+| text | `#F4F6FB` | primary text (17:1 on night) |
+| text-muted | `#A7B0C6` | secondary text (8:1 on night) |
+| primary-action | `#F4F6FB` pill with `#0C1020` text | the one main action per screen |
+| voice | `#0F5BD8` | the talk button and the guide tab |
+| link | `#9CC0FF` | links and secondary actions |
+| sunset | `#E8603C` | the guide's dot and accent only |
+| live | `#5BD69A` text on `#12301F` | LIVE |
+| caution | `#F5C76B` text on `#33280F` | cached, estimated, confirm-this |
+| emergency | `#C62828` fill, `#FFD7D7` text on `#3A1416` tint | emergency numbers and Help only |
+
+Tabs: Today · Trips · Guide (round talk button, centre) · Wallet · Help.
 
 ## Principles
 
