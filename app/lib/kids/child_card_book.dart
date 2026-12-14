@@ -185,27 +185,32 @@ class ChildCardBook extends ChangeNotifier {
       photos ?? FilePhotoStore(),
     );
     await book._persistRecovery();
-    final started = DateTime.now();
+    book._started = DateTime.now();
     // In the background, so a slow or unanswered file lookup never holds up
-    // the app's start: find the photo folder (cards show their photos once
-    // it is known), then delete photos no card uses (PRV-02).  A photo of a
-    // card in a change not yet stored counts as in use.
-    unawaited(
-      book
-          .photosReady()
-          .then((_) => book._photos.sweep(book._photoInUse, started))
-          .catchError((Object _) {}),
-    );
+    // the app's start.
+    unawaited(book.photosReady().catchError((Object _) {}));
     return book;
   }
 
   Future<void>? _ready;
+  DateTime? _started;
 
-  /// Completes once the photo folder is known (cards then show their
-  /// photos).  A lookup that failed is tried again on the next call, so one
-  /// slow or failed start never hides the photos for the whole session.
+  /// Completes once the photo folder is known: cards then show their
+  /// photos, and photos no card uses are deleted (PRV-02; a photo of a card
+  /// in a change not yet stored counts as in use).  A lookup that failed is
+  /// tried again on the next call, so one slow or failed start never hides
+  /// the photos, or skips the clean-up, for the whole session.
   Future<void> photosReady() => _ready ??= _photos.init().then(
-    (_) => notifyListeners(),
+    (_) {
+      notifyListeners();
+      final started = _started;
+      _started = null;
+      if (started != null) {
+        unawaited(
+          _photos.sweep(_photoInUse, started).catchError((Object _) {}),
+        );
+      }
+    },
     onError: (Object e, StackTrace s) {
       _ready = null;
       Error.throwWithStackTrace(e, s);

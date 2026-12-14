@@ -715,9 +715,12 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       expect(photos.inits, 1);
       expect(book.photoFile('a.jpg'), isNull, reason: 'the folder is unknown');
+      expect(photos.sweptBefore, isNull);
       await book.photosReady();
       expect(photos.inits, 2);
       expect(book.photoFile('a.jpg'), 'a.jpg');
+      await Future<void>.delayed(Duration.zero);
+      expect(photos.sweptBefore, isNotNull, reason: 'M7 the clean-up runs');
     });
 
     testWidgets('L3 a card whose photo cannot be found is not shared', (
@@ -781,6 +784,74 @@ void main() {
       await tester.pumpAndSettle();
       expect(shared, endsWith('.png'));
       expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('M3 a photo that cannot be read is not shared', (tester) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final dir = Directory.systemTemp.createTempSync('cards');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final photo = File('${dir.path}/ana.jpg')..writeAsStringSync('broken');
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      final id = cards.newId();
+      await cards.save(ana(id, photo: photo.path));
+      var shared = 0;
+      await showApp(
+        tester,
+        cards: cards,
+        home: ChildCardView(
+          cardId: id,
+          tempDir: () async => dir,
+          sharer: (_) async => shared++,
+        ),
+      );
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const Key('child-share')));
+        for (var i = 0; i < 30; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 10));
+          await tester.pump();
+        }
+      });
+      await tester.pump();
+      expect(shared, 0);
+      expect(find.byType(SnackBar), findsOneWidget);
+      tester.takeException();
+    });
+
+    testWidgets('M4 M5 while a card saves, back and photo changes wait', (
+      tester,
+    ) async {
+      final store = SlowStore({'welcome.seen': true});
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      SharedPreferencesStorePlatform.instance = store;
+      final cards = await ChildCardBook.load(photos: FakePhotos());
+      await showApp(tester, cards: cards, home: const ChildCardListScreen());
+      final nav = Navigator.of(
+        tester.element(find.byType(ChildCardListScreen)),
+      );
+      nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) => ChildCardEditorScreen(
+            picker: (ImageSource s) async => '/tmp/p.jpg',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('child-name')), 'Ana');
+      await tester.enterText(find.byKey(const Key('child-phone')), '+44 1');
+      store.hold = Completer<void>();
+      await scrollAndTap(tester, const Key('child-save'));
+      await tester.pump();
+      await nav.maybePop();
+      await tester.pump();
+      expect(find.byType(ChildCardEditorScreen), findsOneWidget);
+      for (final key in ['child-photo-take', 'child-photo-choose']) {
+        final button = tester.widget<ButtonStyleButton>(find.byKey(Key(key)));
+        expect(button.onPressed, isNull, reason: key);
+      }
+      store.hold!.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(ChildCardEditorScreen), findsNothing);
+      expect(cards.cards.single.name, 'Ana');
     });
 
     testWidgets('L5 leaving while the card saves keeps its photo', (

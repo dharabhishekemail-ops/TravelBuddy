@@ -648,7 +648,7 @@ void main() {
         await engine('speak.onStart');
         await voice.stop();
         expect(first, 1);
-        await voice.speak(
+        final speaking = voice.speak(
           'Two',
           'en-US',
           onWord: (_, _) {},
@@ -656,6 +656,7 @@ void main() {
         );
         // The engine reports the first words' cancel only now.
         await engine('speak.onCancel');
+        await speaking;
         expect(second, 0, reason: 'a late cancel belongs to the first words');
         await engine('speak.onStart');
         await engine('speak.onComplete');
@@ -830,7 +831,9 @@ void main() {
         return 1;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-      final voice = TtsGuideVoice();
+      final voice = TtsGuideVoice(
+        settleTimeout: const Duration(milliseconds: 20),
+      );
       var first = 0;
       var second = 0;
       await voice.speak(
@@ -983,6 +986,87 @@ void main() {
       expect(done, 1);
     });
 
+    test('M1 words the engine refused after a stop hold nothing up', () async {
+      final voice = TtsGuideVoice();
+      final engineAnswer = Completer<int>();
+      const channel = MethodChannel('flutter_tts');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            calls.add(call);
+            if (call.method == 'speak' && !engineAnswer.isCompleted) {
+              return engineAnswer.future;
+            }
+            return 1;
+          });
+      final first = voice.speak(
+        'One',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () {},
+      );
+      await Future<void>.delayed(Duration.zero);
+      await voice.stop();
+      engineAnswer.complete(0);
+      await first;
+      var second = 0;
+      final stopwatch = Stopwatch()..start();
+      await voice.speak(
+        'Two',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => second++,
+      );
+      expect(stopwatch.elapsed, lessThan(voice.settleTimeout));
+      // The engine fails these words before they start.
+      await engine('speak.onError');
+      expect(second, 1);
+    });
+
+    test('M2 new words wait for the stopped ones to end', () async {
+      final voice = TtsGuideVoice();
+      var second = 0;
+      final words = <int>[];
+      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await engine('speak.onStart');
+      await voice.stop();
+      final speaking = voice.speak(
+        'Two',
+        'en-US',
+        onWord: (start, _) => words.add(start),
+        onDone: () => second++,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(
+        calls.where((c) => c.method == 'speak'),
+        hasLength(1),
+        reason: 'not handed over before the first words ended',
+      );
+      await engine('speak.onCancel');
+      await speaking;
+      expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+      expect(second, 0);
+      await engine('speak.onComplete');
+      expect(second, 1);
+    });
+
+    test('M2 an end that never comes delays new words briefly', () async {
+      final voice = TtsGuideVoice(
+        settleTimeout: const Duration(milliseconds: 20),
+      );
+      var second = 0;
+      await voice.speak('One', 'en-US', onWord: (_, _) {}, onDone: () {});
+      await voice.stop();
+      await voice.speak(
+        'Two',
+        'en-US',
+        onWord: (_, _) {},
+        onDone: () => second++,
+      );
+      expect(calls.where((c) => c.method == 'speak'), hasLength(2));
+      await engine('speak.onComplete');
+      expect(second, 1);
+    });
+
     testWidgets('L7 Today offers the guide to screen readers once', (
       tester,
     ) async {
@@ -1003,6 +1087,7 @@ void main() {
         ),
         findsNothing,
       );
+      expect(find.bySemanticsLabel('AI guide'), findsWidgets);
       expect(
         find.bySemanticsLabel(RegExp('Meet your guide')),
         findsNWidgets(2),

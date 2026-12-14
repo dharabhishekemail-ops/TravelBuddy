@@ -28,7 +28,11 @@ abstract class GuideVoice {
 final GuideVoice sharedGuideVoice = TtsGuideVoice();
 
 class TtsGuideVoice implements GuideVoice {
-  TtsGuideVoice() : _tts = FlutterTts();
+  TtsGuideVoice({this.settleTimeout = const Duration(milliseconds: 800)})
+    : _tts = FlutterTts();
+
+  /// How long new words wait for the end of stopped ones before going ahead.
+  final Duration settleTimeout;
 
   final FlutterTts _tts;
   VoidCallback? _done;
@@ -43,13 +47,11 @@ class TtsGuideVoice implements GuideVoice {
   /// The current words were handed to the engine and have not ended.
   bool _sent = false;
 
-  /// Endings (complete, cancel or error) still to come from words that were
-  /// stopped or replaced after they reached the engine.  The engine's events
-  /// carry no utterance, so they are matched by count: the next endings
-  /// belong to those words, not to the current ones.  A start of the current
-  /// words clears the count, since the engine finishes one before it starts
-  /// the next.
-  int _owed = 0;
+  /// Set while words that were stopped after reaching the engine have not
+  /// reported their end.  The engine's events carry no utterance, so new
+  /// words are not handed over until then (or [settleTimeout]): every ending
+  /// that arrives while they are spoken is theirs.
+  Completer<void>? _settling;
 
   void _finish() {
     final done = _done;
@@ -61,13 +63,19 @@ class TtsGuideVoice implements GuideVoice {
   /// The current words are over on our side; if the engine has them, their
   /// ending is still to come.
   void _retire() {
-    if (_sent) _owed++;
+    if (_sent) _settling ??= Completer<void>();
     _sent = false;
   }
 
+  void _settled() {
+    final settling = _settling;
+    _settling = null;
+    if (settling != null && !settling.isCompleted) settling.complete();
+  }
+
   void _ended({required bool cancelled}) {
-    if (_owed > 0) {
-      _owed--;
+    if (_settling != null) {
+      _settled();
     } else if (_sent) {
       _sent = false;
       _finish();
@@ -75,7 +83,7 @@ class TtsGuideVoice implements GuideVoice {
     // iOS: a finished utterance hands the sound back to other apps by
     // itself; a cancelled one does not, so music lowered for the guide would
     // stay low.  Give it back once nothing of ours is speaking.
-    if (cancelled && !_sent && _owed == 0) _releaseAudio();
+    if (cancelled && !_sent) _releaseAudio();
   }
 
   void _releaseAudio() {
@@ -87,17 +95,23 @@ class TtsGuideVoice implements GuideVoice {
     if (_listening) return;
     _listening = true;
     _tts
-      ..setStartHandler(() {
-        // A start before the current words were sent is a late one from
-        // earlier words.
-        if (_sent) _owed = 0;
-      })
       ..setProgressHandler((_, start, end, _) {
-        if (_sent && _owed == 0) _onWord?.call(start, end);
+        if (_sent) _onWord?.call(start, end);
       })
       ..setCompletionHandler(() => _ended(cancelled: false))
       ..setCancelHandler(() => _ended(cancelled: true))
       ..setErrorHandler((_) => _ended(cancelled: true));
+  }
+
+  /// The engine did not take words handed to it: no event will come.
+  void _refused(int generation) {
+    if (generation == _generation) {
+      _sent = false;
+      _finish();
+    } else {
+      // Stopped meanwhile: their end will never be reported.
+      _settled();
+    }
   }
 
   @override
@@ -123,6 +137,7 @@ class TtsGuideVoice implements GuideVoice {
     _done = onDone;
     _onWord = onWord;
     _listen();
+    var handedOver = false;
     try {
       if (!_audioSet) {
         // iOS: play through the ring/silent switch like a spoken answer, and
@@ -136,18 +151,23 @@ class TtsGuideVoice implements GuideVoice {
       if (generation != _generation) return;
       await _tts.setSpeechRate(0.5);
       if (generation != _generation) return;
+      final settling = _settling;
+      if (settling != null) {
+        await settling.future.timeout(settleTimeout, onTimeout: () {});
+        // No end came in time: stop waiting for it.
+        if (identical(_settling, settling)) _settled();
+        if (generation != _generation) return;
+      }
       _sent = true;
+      handedOver = true;
       // The engine answers 1 when it accepted the words; anything else means
       // nothing will be said and no handler will fire.
-      final accepted = await _tts.speak(text);
-      if (accepted != 1 && generation == _generation) {
-        _sent = false;
-        _finish();
-      }
+      if (await _tts.speak(text) != 1) _refused(generation);
     } catch (_) {
-      // Only these words end: newer ones started meanwhile keep going.
-      if (generation == _generation) {
-        _sent = false;
+      if (handedOver) {
+        _refused(generation);
+      } else if (generation == _generation) {
+        // Only these words end: newer ones started meanwhile keep going.
         _finish();
       }
     }

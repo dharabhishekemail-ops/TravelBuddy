@@ -80,8 +80,12 @@ class CompanionScreen extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
       children: [
         // A shortcut for sighted people: screen readers get the same action
-        // once, from the button below, and the AI note from the text above.
-        ExcludeSemantics(
+        // once, from the "Meet your guide" button below, and hear the
+        // picture's AI label here (CON-01).
+        Semantics(
+          image: true,
+          label: l.aiGuideLabel,
+          excludeSemantics: true,
           child: GestureDetector(
             key: const Key('today-guide'),
             onTap: () => _openGuide(context),
