@@ -10,8 +10,9 @@ abstract class GuideAppearance {
   const GuideAppearance();
   Widget build(BuildContext context, Viseme mouth, bool eyesClosed);
 
-  /// Loads what [build] will show, so the first words do not flicker.
-  void precache(BuildContext context) {}
+  /// Loads what [build] will show, so the first words do not flicker: the
+  /// resting face and blink, and the mouth shapes too if [talking].
+  void precache(BuildContext context, {required bool talking}) {}
 }
 
 /// The guide (WP-28, HUM-01): an original, fictional person made with an
@@ -31,13 +32,16 @@ class PhotoAppearance extends GuideAppearance {
     '$folder/blink.jpg',
   ];
 
+  /// The pictures of a face that does not talk.
+  List<String> get stillAssets => ['$folder/rest.jpg', '$folder/blink.jpg'];
+
   /// The picture for [mouth]; a blink shows only with the mouth at rest.
   String assetFor(Viseme mouth, bool eyesClosed) =>
       '$folder/${eyesClosed && mouth == Viseme.rest ? 'blink' : mouth.name}.jpg';
 
   @override
-  void precache(BuildContext context) {
-    for (final a in assets) {
+  void precache(BuildContext context, {required bool talking}) {
+    for (final a in talking ? assets : stillAssets) {
       precacheImage(AssetImage(a), context, onError: (_, _) {});
     }
   }
@@ -53,7 +57,16 @@ class PhotoAppearance extends GuideAppearance {
         gaplessPlayback: true,
         // The picture's meaning ("AI guide") is given by its card.
         excludeFromSemantics: true,
-        errorBuilder: (_, _, _) => const SizedBox.expand(),
+        // A picture that cannot be loaded falls back to the resting face.
+        errorBuilder: (_, error, _) {
+          assert(() {
+            debugPrint('Guide picture failed: $error');
+            return true;
+          }());
+          return mouth == Viseme.rest && !eyesClosed
+              ? const SizedBox.expand()
+              : build(context, Viseme.rest, false);
+        },
       );
 }
 
@@ -66,8 +79,13 @@ class GuideFace extends StatefulWidget {
     super.key,
     required this.mouth,
     this.appearance = const PhotoAppearance(),
+    this.talking = false,
     this.random,
   });
+
+  /// The face will move its mouth (the guide screen): its mouth pictures are
+  /// loaded ahead too.  Today shows a still face and loads only two.
+  final bool talking;
 
   final Viseme mouth;
   final GuideAppearance appearance;
@@ -96,7 +114,7 @@ class _GuideFaceState extends State<GuideFace> {
         !TickerMode.valuesOf(context).enabled;
     if (!_precached) {
       _precached = true;
-      widget.appearance.precache(context);
+      widget.appearance.precache(context, talking: widget.talking);
     }
     if (still != _still || _timer == null) {
       _still = still;
@@ -118,6 +136,14 @@ class _GuideFaceState extends State<GuideFace> {
         _scheduleBlink();
       });
     });
+  }
+
+  @override
+  void didUpdateWidget(GuideFace old) {
+    super.didUpdateWidget(old);
+    if (old.appearance != widget.appearance || old.talking != widget.talking) {
+      widget.appearance.precache(context, talking: widget.talking);
+    }
   }
 
   @override

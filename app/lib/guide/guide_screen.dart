@@ -198,6 +198,7 @@ class _GuideScreenState extends State<GuideScreen> {
                         key: const Key('guide-face'),
                         mouth: _timeline.at(widget.clock()),
                         appearance: widget.appearance,
+                        talking: true,
                       ),
                     ),
                   ),

@@ -95,7 +95,8 @@ edit again with a smaller selection.
 Upload the files in this conversation.  I will:
 
 1. Put them in the guide screen and on Today, and send you screenshots and a short check of the talking face.
-2. Write the code that swaps the pictures with the voice (a short cross-fade, still under reduced motion), with tests.
+2. Write the code that swaps the pictures with the voice (a hard swap every 90 ms, as in lip-sync animation; the face
+   holds still under reduced motion), with tests.
 3. Check the files against the App Store rules (size of the app, privacy, the AI label) before they go into Git.
 
 ## 8. Tools compared (14-Dec-2026)

@@ -216,6 +216,67 @@ void main() {
     });
   });
 
+  group('guide pictures', () {
+    testWidgets('Today loads two pictures; the guide screen loads all', (
+      tester,
+    ) async {
+      final look = PreloadLog();
+      await tester.pumpWidget(
+        localized(GuideFace(mouth: Viseme.rest, appearance: look)),
+      );
+      expect(look.calls, [false]);
+      await tester.pumpWidget(
+        localized(
+          GuideFace(mouth: Viseme.rest, appearance: look, talking: true),
+        ),
+      );
+      expect(look.calls, [false, true], reason: 'a change loads again');
+      final other = PreloadLog();
+      await tester.pumpWidget(
+        localized(
+          GuideFace(mouth: Viseme.rest, appearance: other, talking: true),
+        ),
+      );
+      expect(other.calls, [true]);
+      await tester.pumpWidget(const SizedBox());
+
+      final shown = PreloadLog();
+      await tester.pumpWidget(
+        localized(GuideScreen(voice: FakeVoice(), appearance: shown)),
+      );
+      expect(shown.calls, [true]);
+      await tester.pumpWidget(const SizedBox());
+      expect(const PhotoAppearance().stillAssets, [
+        'assets/guide/guide1/rest.jpg',
+        'assets/guide/guide1/blink.jpg',
+      ]);
+    });
+
+    testWidgets('a picture that cannot load falls back to the resting face', (
+      tester,
+    ) async {
+      const look = PhotoAppearance(folder: 'assets/guide/none');
+      await tester.pumpWidget(
+        localized(GuideFace(mouth: Viseme.open, appearance: look)),
+      );
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pump();
+      final names = tester
+          .widgetList<Image>(find.byType(Image))
+          .map((i) => (i.image as AssetImage).assetName)
+          .toList();
+      expect(names, contains('assets/guide/none/rest.jpg'));
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   group('guide preview', () {
     testWidgets('the guide speaks the greeting with captions and moving lips', (
       tester,
@@ -1490,6 +1551,16 @@ void main() {
       semantics.dispose();
     });
   });
+}
+
+/// A guide look that records each preload and whether it was for talking.
+class PreloadLog extends PhotoAppearance {
+  PreloadLog();
+  final calls = <bool>[];
+
+  @override
+  void precache(BuildContext context, {required bool talking}) =>
+      calls.add(talking);
 }
 
 /// Appearance that records every eye state it is asked to draw.
