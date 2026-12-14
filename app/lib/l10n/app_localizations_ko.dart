@@ -765,7 +765,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      '미리보기: 임시로 그린 얼굴과 휴대폰 자체 음성입니다. 실감 나는 가이드와 대화 기능은 나중에 추가됩니다.';
+      '미리 보기: AI 가이드의 얼굴과 휴대폰 자체 음성입니다. 대화 기능은 나중에 제공됩니다.';
 
   @override
   String get guideVoiceFallback => '휴대폰에 아직 이 언어의 음성이 없어 가이드가 영어로 말합니다.';

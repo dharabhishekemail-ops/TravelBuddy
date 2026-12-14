@@ -760,8 +760,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guideStop => '停止';
 
   @override
-  String get guidePreviewNote =>
-      'プレビュー：仮のイラストの顔と端末の音声です。リアルなガイドと会話機能は今後追加されます。';
+  String get guidePreviewNote => 'プレビュー：AIガイドの顔と、スマートフォン本体の音声です。会話機能は今後追加されます。';
 
   @override
   String get guideVoiceFallback => 'この端末にはまだこの言語の音声がないため、ガイドは英語で話しています。';

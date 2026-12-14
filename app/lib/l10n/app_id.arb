@@ -226,7 +226,7 @@
   "guideGreeting": "Halo! Saya pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.",
   "guideHear": "Dengarkan pemandu",
   "guideStop": "Berhenti",
-  "guidePreviewNote": "Pratinjau: wajah gambar sementara dan suara ponsel Anda sendiri. Pemandu yang realistis dan percakapan menyusul.",
+  "guidePreviewNote": "Pratinjau: wajah pemandu AI Anda dengan suara ponsel Anda sendiri. Percakapan menyusul nanti.",
   "guideVoiceFallback": "Ponsel Anda belum punya suara untuk bahasa ini, jadi pemandu berbicara dalam bahasa Inggris.",
   "todayPickTrip": "Kita sedang dalam perjalanan yang mana?",
   "todayChooseTrip": "Pilih perjalanan",

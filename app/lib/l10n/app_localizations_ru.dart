@@ -789,7 +789,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Предпросмотр: временное нарисованное лицо и голос вашего телефона. Реалистичный гид и разговор появятся позже.';
+      'Предпросмотр: лицо вашего ИИ-гида и голос вашего телефона. Разговор появится позже.';
 
   @override
   String get guideVoiceFallback =>

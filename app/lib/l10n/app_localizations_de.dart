@@ -793,7 +793,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Vorschau: ein gezeichnetes Platzhaltergesicht und die Stimme deines Telefons. Der realistische Guide und Gespräche folgen später.';
+      'Vorschau: das Gesicht deines KI-Guides mit der Stimme deines Telefons. Gespräche folgen später.';
 
   @override
   String get guideVoiceFallback =>

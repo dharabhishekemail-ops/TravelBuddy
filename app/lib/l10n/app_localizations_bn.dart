@@ -787,7 +787,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'প্রিভিউ: আঁকা একটি অস্থায়ী মুখ আর আপনার ফোনের নিজস্ব কণ্ঠ। বাস্তবসম্মত গাইড আর কথোপকথন পরে আসবে।';
+      'প্রিভিউ: আপনার এআই গাইডের মুখ, আপনার ফোনের নিজের কণ্ঠে। কথোপকথন পরে আসবে।';
 
   @override
   String get guideVoiceFallback =>

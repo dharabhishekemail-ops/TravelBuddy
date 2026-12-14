@@ -3,112 +3,58 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/tb_theme.dart';
 import 'visemes.dart';
 
-/// How the guide looks for a mouth shape and eye state.  The drawn
-/// [PlaceholderAppearance] stands in until the realistic portrait frames
-/// exist (docs/research/AVATAR_ON_DEVICE.md); those become a second
-/// implementation, so nothing else changes.
+/// How the guide looks for a mouth shape and eye state.
 abstract class GuideAppearance {
   const GuideAppearance();
   Widget build(BuildContext context, Viseme mouth, bool eyesClosed);
+
+  /// Loads what [build] will show, so the first words do not flicker.
+  void precache(BuildContext context) {}
 }
 
-class PlaceholderAppearance extends GuideAppearance {
-  const PlaceholderAppearance();
+/// The guide (WP-28, HUM-01): an original, fictional person made with an
+/// image generator, in one picture per mouth shape plus one with the eyes
+/// closed, all from the same portrait so only the mouth or eyes change
+/// (docs/design/GUIDE_PORTRAIT_BRIEF.md, GUIDE_PORTRAIT_RECORD.md).  The app
+/// labels her as an AI guide (CON-01).
+class PhotoAppearance extends GuideAppearance {
+  const PhotoAppearance({this.folder = 'assets/guide/guide1'});
+
+  /// Holds rest, open, wide, round, closed, teeth and blink (.jpg).
+  final String folder;
+
+  /// Every picture of this guide.
+  List<String> get assets => [
+    for (final v in Viseme.values) '$folder/${v.name}.jpg',
+    '$folder/blink.jpg',
+  ];
+
+  /// The picture for [mouth]; a blink shows only with the mouth at rest.
+  String assetFor(Viseme mouth, bool eyesClosed) =>
+      '$folder/${eyesClosed && mouth == Viseme.rest ? 'blink' : mouth.name}.jpg';
 
   @override
-  Widget build(BuildContext context, Viseme mouth, bool eyesClosed) =>
-      CustomPaint(
-        painter: _PlaceholderFacePainter(mouth, eyesClosed),
-        child: const SizedBox.expand(),
-      );
-}
-
-class _PlaceholderFacePainter extends CustomPainter {
-  _PlaceholderFacePainter(this.mouth, this.eyesClosed);
-
-  final Viseme mouth;
-  final bool eyesClosed;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final s = min(size.width, size.height);
-    final c = Offset(size.width / 2, size.height / 2 + s * 0.04);
-    final skin = Paint()..color = const Color(0xFFE6BFA3);
-    final hair = Paint()..color = const Color(0xFF1B1F2B);
-    final dark = Paint()..color = const Color(0xFF2A2026);
-    // Shoulders.
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: c + Offset(0, s * 0.52),
-        width: s * 0.86,
-        height: s * 0.5,
-      ),
-      Paint()..color = TbColors.voice,
-    );
-    // Neck and head.
-    canvas.drawRect(
-      Rect.fromCenter(
-        center: c + Offset(0, s * 0.22),
-        width: s * 0.16,
-        height: s * 0.2,
-      ),
-      skin,
-    );
-    canvas.drawOval(
-      Rect.fromCenter(center: c, width: s * 0.42, height: s * 0.5),
-      skin,
-    );
-    // Hair.
-    canvas.drawArc(
-      Rect.fromCenter(
-        center: c - Offset(0, s * 0.04),
-        width: s * 0.46,
-        height: s * 0.5,
-      ),
-      pi,
-      pi,
-      true,
-      hair,
-    );
-    // Eyes.
-    for (final dx in [-0.08, 0.08]) {
-      final e = c + Offset(s * dx, -s * 0.02);
-      if (eyesClosed) {
-        canvas.drawLine(
-          e - Offset(s * 0.025, 0),
-          e + Offset(s * 0.025, 0),
-          dark..strokeWidth = s * 0.008,
-        );
-      } else {
-        canvas.drawCircle(e, s * 0.016, dark);
-      }
+  void precache(BuildContext context) {
+    for (final a in assets) {
+      precacheImage(AssetImage(a), context, onError: (_, _) {});
     }
-    // Mouth.
-    final m = c + Offset(0, s * 0.13);
-    final lips = Paint()..color = const Color(0xFF9C4A3C);
-    final (w, h) = switch (mouth) {
-      Viseme.rest => (0.09, 0.012),
-      Viseme.open => (0.08, 0.06),
-      Viseme.wide => (0.11, 0.03),
-      Viseme.round => (0.05, 0.05),
-      Viseme.closed => (0.08, 0.008),
-      Viseme.teeth => (0.09, 0.022),
-    };
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromCenter(center: m, width: s * w, height: s * h),
-        Radius.circular(s * 0.03),
-      ),
-      lips,
-    );
   }
 
   @override
-  bool shouldRepaint(_PlaceholderFacePainter old) =>
-      old.mouth != mouth || old.eyesClosed != eyesClosed;
+  Widget build(BuildContext context, Viseme mouth, bool eyesClosed) =>
+      Image.asset(
+        assetFor(mouth, eyesClosed),
+        // Fills the card; a wider card keeps the eyes in view.
+        fit: BoxFit.cover,
+        alignment: const Alignment(0, -0.35),
+        // No blank frame between two pictures.
+        gaplessPlayback: true,
+        // The picture's meaning ("AI guide") is given by its card.
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => const SizedBox.expand(),
+      );
 }
 
 /// The guide's face: shows [mouth] and blinks now and then.  With reduced
@@ -119,7 +65,7 @@ class GuideFace extends StatefulWidget {
   const GuideFace({
     super.key,
     required this.mouth,
-    this.appearance = const PlaceholderAppearance(),
+    this.appearance = const PhotoAppearance(),
     this.random,
   });
 
@@ -138,6 +84,7 @@ class _GuideFaceState extends State<GuideFace> {
   Timer? _timer;
   bool _eyesClosed = false;
   bool _still = false;
+  bool _precached = false;
 
   @override
   void didChangeDependencies() {
@@ -147,6 +94,10 @@ class _GuideFaceState extends State<GuideFace> {
     final still =
         MediaQuery.disableAnimationsOf(context) ||
         !TickerMode.valuesOf(context).enabled;
+    if (!_precached) {
+      _precached = true;
+      widget.appearance.precache(context);
+    }
     if (still != _still || _timer == null) {
       _still = still;
       _timer?.cancel();

@@ -225,7 +225,7 @@ guideTitle,Title of the guide preview screen.,Your guide,আপনার গা�
 guideGreeting,Spoken aloud by the guide in this language and shown as a caption. Keep it short and warm.,"Hello! I'm your AI guide. I'll help you find your way, talk with people and stay safe on your trip.","নমস্কার! আমি আপনার এআই গাইড। পথ খুঁজে পেতে, মানুষের সাথে কথা বলতে আর ভ্রমণে নিরাপদ থাকতে আমি আপনাকে সাহায্য করব।",,
 guideHear,Button that makes the guide speak.,Hear your guide,গাইডের কথা শুনুন,,
 guideStop,Button that stops the guide speaking.,Stop,থামুন,,
-guidePreviewNote,Honest note on the guide preview screen.,Preview: a drawn placeholder face and your phone's own voice. The realistic guide and conversation come later.,প্রিভিউ: আঁকা একটি অস্থায়ী মুখ আর আপনার ফোনের নিজস্ব কণ্ঠ। বাস্তবসম্মত গাইড আর কথোপকথন পরে আসবে।,,
+guidePreviewNote,Honest note on the guide preview screen.,Preview: your AI guide's face with your phone's own voice. Conversation comes later.,"প্রিভিউ: আপনার এআই গাইডের মুখ, আপনার ফোনের নিজের কণ্ঠে। কথোপকথন পরে আসবে।",,
 guideVoiceFallback,Shown when the phone cannot speak the app language.,"Your phone has no voice for this language yet, so the guide is speaking English.","আপনার ফোনে এখনও এই ভাষার কণ্ঠ নেই, তাই গাইড ইংরেজিতে বলছে।",,
 todayPickTrip,Large line on Today when trips exist but none is chosen as active.,Which trip are we on?,আমরা কোন ট্রিপে আছি?,,
 todayChooseTrip,Main button on Today when trips exist but none is active; opens Trips.,Choose a trip,একটি ট্রিপ বেছে নিন,,

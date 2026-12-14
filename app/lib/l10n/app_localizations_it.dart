@@ -791,7 +791,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Anteprima: un volto disegnato provvisorio e la voce del tuo telefono. La guida realistica e la conversazione arriveranno più avanti.';
+      'Anteprima: il volto della tua guida IA con la voce del tuo telefono. La conversazione arriverà più avanti.';
 
   @override
   String get guideVoiceFallback =>

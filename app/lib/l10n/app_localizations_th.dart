@@ -784,7 +784,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'ตัวอย่าง: ใบหน้าวาดชั่วคราวและเสียงของโทรศัพท์คุณเอง ไกด์ที่สมจริงและการสนทนาจะมาภายหลัง';
+      'ตัวอย่าง: ใบหน้าไกด์ AI ของคุณกับเสียงของโทรศัพท์คุณเอง การสนทนาจะมาในภายหลัง';
 
   @override
   String get guideVoiceFallback =>

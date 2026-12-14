@@ -39,21 +39,21 @@ List<String> speechTagsFor(Locale locale) {
 
 /// The guide preview (WP-28, HUM-01): the guide says hello in the app's
 /// language with its lips moving to the words, captions always on.  The face
-/// is a drawn placeholder until the realistic frames exist, and conversation
-/// arrives with WP-11; the screen says both.
+/// is the AI-made guide portrait; conversation arrives with WP-11, which the
+/// screen says.
 class GuideScreen extends StatefulWidget {
   const GuideScreen({
     super.key,
     this.voice,
     this.clock = DateTime.now,
-    this.appearance = const PlaceholderAppearance(),
+    this.appearance = const PhotoAppearance(),
   });
 
   /// Overridable for tests; the phone's speech engine by default.
   final GuideVoice? voice;
   final DateTime Function() clock;
 
-  /// How the guide looks: the drawn placeholder until the realistic frames.
+  /// How the guide looks: the guide portrait by default.
   final GuideAppearance appearance;
 
   @override

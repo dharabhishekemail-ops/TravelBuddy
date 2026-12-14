@@ -226,7 +226,7 @@
   "guideGreeting": "こんにちは！あなたのAIガイドです。道案内や人との会話、安全な旅をお手伝いします。",
   "guideHear": "ガイドの声を聞く",
   "guideStop": "停止",
-  "guidePreviewNote": "プレビュー：仮のイラストの顔と端末の音声です。リアルなガイドと会話機能は今後追加されます。",
+  "guidePreviewNote": "プレビュー：AIガイドの顔と、スマートフォン本体の音声です。会話機能は今後追加されます。",
   "guideVoiceFallback": "この端末にはまだこの言語の音声がないため、ガイドは英語で話しています。",
   "todayPickTrip": "どの旅行中ですか？",
   "todayChooseTrip": "旅行を選ぶ",

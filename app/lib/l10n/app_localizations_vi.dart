@@ -788,7 +788,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Bản xem trước: khuôn mặt vẽ tạm thời và giọng nói của điện thoại. Hướng dẫn viên chân thực và trò chuyện sẽ có sau.';
+      'Xem trước: khuôn mặt hướng dẫn viên AI của bạn với giọng nói của chính điện thoại. Tính năng trò chuyện sẽ có sau.';
 
   @override
   String get guideVoiceFallback =>

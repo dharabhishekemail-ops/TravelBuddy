@@ -18,7 +18,7 @@ Google Play's Developer Program Policies.  Both change: re-read the current text
 | Medical (1.4.1) | No dosage or diagnosis advice without approval | Medicine reminders (WP-22) | Reminders only, "not medical advice" shown; no dose suggestions |
 | Safety (1.4, 5.1) | Emergency features must not mislead | Help, SOS (SAF, WSF) | Never claims help was dispatched; numbers sourced; dialer only on a tap |
 | Kids | Not in the Kids category; child data protected | Child cards (KID-01) | App targets adult travellers; child card data stays on the phone |
-| AI content | Generated content disclosed; no impersonation of real people | The guide (CON-01, HUM) | "AI guide" label always visible; avatar faces original, rights-cleared, never a real person |
+| AI content | Generated content disclosed; no impersonation of real people | The guide (CON-01, HUM) | "AI guide" label always visible; avatar faces original, rights-cleared, never a real person.  14-Dec: guide1 made with Gemini (AI Studio); reverse image search and terms record pending (docs/design/GUIDE_PORTRAIT_RECORD.md) |
 | Accounts (5.1.1(v)) | If accounts exist, in-app account deletion | WP-03/WP-23 | No accounts yet; deletion flow required when they come |
 | Sign in (4.8) | Third-party sign-in requires Sign in with Apple too | Future accounts | Note for WP-03 |
 | Minimum functionality (4.2) | Real app value, not a web wrapper | Whole app | Native Flutter app, offline features |

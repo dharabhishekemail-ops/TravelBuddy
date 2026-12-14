@@ -1064,7 +1064,7 @@
   "@guideStop": {
     "description": "Button that stops the guide speaking."
   },
-  "guidePreviewNote": "Preview: a drawn placeholder face and your phone's own voice. The realistic guide and conversation come later.",
+  "guidePreviewNote": "Preview: your AI guide's face with your phone's own voice. Conversation comes later.",
   "@guidePreviewNote": {
     "description": "Honest note on the guide preview screen."
   },

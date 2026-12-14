@@ -226,7 +226,7 @@
   "guideGreeting": "Bonjour ! Je suis votre guide IA. Je vous aiderai à trouver votre chemin, à parler avec les gens et à voyager en sécurité.",
   "guideHear": "Écouter votre guide",
   "guideStop": "Arrêter",
-  "guidePreviewNote": "Aperçu : un visage dessiné provisoire et la voix de votre téléphone. Le guide réaliste et la conversation arriveront plus tard.",
+  "guidePreviewNote": "Aperçu : le visage de votre guide IA avec la voix de votre téléphone. La conversation viendra plus tard.",
   "guideVoiceFallback": "Votre téléphone n'a pas encore de voix pour cette langue ; le guide parle donc anglais.",
   "todayPickTrip": "Quel voyage fait-on ?",
   "todayChooseTrip": "Choisir un voyage",

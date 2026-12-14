@@ -789,7 +789,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Pratinjau: wajah gambar sementara dan suara ponsel Anda sendiri. Pemandu yang realistis dan percakapan menyusul.';
+      'Pratinjau: wajah pemandu AI Anda dengan suara ponsel Anda sendiri. Percakapan menyusul nanti.';
 
   @override
   String get guideVoiceFallback =>

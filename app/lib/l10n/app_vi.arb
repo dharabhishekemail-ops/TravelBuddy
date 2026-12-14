@@ -226,7 +226,7 @@
   "guideGreeting": "Xin chào! Tôi là hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.",
   "guideHear": "Nghe hướng dẫn viên",
   "guideStop": "Dừng",
-  "guidePreviewNote": "Bản xem trước: khuôn mặt vẽ tạm thời và giọng nói của điện thoại. Hướng dẫn viên chân thực và trò chuyện sẽ có sau.",
+  "guidePreviewNote": "Xem trước: khuôn mặt hướng dẫn viên AI của bạn với giọng nói của chính điện thoại. Tính năng trò chuyện sẽ có sau.",
   "guideVoiceFallback": "Điện thoại của bạn chưa có giọng cho ngôn ngữ này, nên hướng dẫn viên đang nói tiếng Anh.",
   "todayPickTrip": "Chúng ta đang ở chuyến đi nào?",
   "todayChooseTrip": "Chọn chuyến đi",

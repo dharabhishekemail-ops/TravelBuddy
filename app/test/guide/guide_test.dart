@@ -142,11 +142,10 @@ void main() {
     ) async {
       final face = GuideFace(mouth: Viseme.open, random: Random(1));
       await tester.pumpWidget(localized(face));
-      final paint = find.descendant(
-        of: find.byType(GuideFace),
-        matching: find.byType(CustomPaint),
-      );
-      expect(paint, findsOneWidget);
+      String shown() =>
+          (tester.widget<Image>(find.byType(Image)).image as AssetImage)
+              .assetName;
+      expect(shown(), 'assets/guide/guide1/open.jpg');
       // Within the first blink window the eyes close, then open again.
       await tester.pump(const Duration(seconds: 5, milliseconds: 1));
       await tester.pump(const Duration(milliseconds: 150));
@@ -166,9 +165,54 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    test('the drawn placeholder repaints only when the face changes', () {
-      const a = PlaceholderAppearance();
-      expect(a, isA<GuideAppearance>());
+    test('the guide has one picture per mouth shape, and a blink', () {
+      const look = PhotoAppearance();
+      expect(look.assetFor(Viseme.open, false), 'assets/guide/guide1/open.jpg');
+      expect(look.assetFor(Viseme.rest, true), 'assets/guide/guide1/blink.jpg');
+      expect(
+        look.assetFor(Viseme.round, true),
+        'assets/guide/guide1/round.jpg',
+        reason: 'a blink shows only with the mouth at rest',
+      );
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      expect(pubspec, contains('- assets/guide/guide1/'));
+      expect(look.assets, hasLength(Viseme.values.length + 1));
+      var total = 0;
+      for (final a in look.assets) {
+        final f = File(a);
+        expect(f.existsSync(), isTrue, reason: a);
+        // Small, so the app stays quick to download.
+        expect(f.lengthSync(), lessThan(120 * 1024), reason: a);
+        total += f.lengthSync();
+      }
+      expect(total, lessThan(700 * 1024));
+    });
+
+    testWidgets('the guide blinks only at rest and shows each picture', (
+      tester,
+    ) async {
+      String shown() =>
+          (tester.widget<Image>(find.byType(Image)).image as AssetImage)
+              .assetName;
+      for (final v in Viseme.values) {
+        await tester.pumpWidget(
+          localized(GuideFace(mouth: v, random: Random(1))),
+        );
+        expect(shown(), 'assets/guide/guide1/${v.name}.jpg');
+      }
+      await tester.pumpWidget(
+        localized(GuideFace(mouth: Viseme.rest, random: Random(1))),
+      );
+      // A blink comes within 5 s and lasts a moment.
+      var blinked = false;
+      for (var i = 0; i < 110 && !blinked; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        blinked = shown() == 'assets/guide/guide1/blink.jpg';
+      }
+      expect(blinked, isTrue);
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(shown(), 'assets/guide/guide1/rest.jpg');
+      await tester.pumpWidget(const SizedBox());
     });
   });
 

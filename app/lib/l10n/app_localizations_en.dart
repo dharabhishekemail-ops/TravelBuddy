@@ -785,7 +785,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Preview: a drawn placeholder face and your phone\'s own voice. The realistic guide and conversation come later.';
+      'Preview: your AI guide\'s face with your phone\'s own voice. Conversation comes later.';
 
   @override
   String get guideVoiceFallback =>

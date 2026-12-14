@@ -226,7 +226,7 @@
   "guideGreeting": "你好！我是你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。",
   "guideHear": "听向导说话",
   "guideStop": "停止",
-  "guidePreviewNote": "预览：临时绘制的面孔和手机自带的语音。逼真的向导和对话功能稍后推出。",
+  "guidePreviewNote": "预览：您的 AI 向导的面孔，配合手机自带的语音。对话功能稍后推出。",
   "guideVoiceFallback": "你的手机还没有这种语言的语音，所以向导在说英语。",
   "todayPickTrip": "我们在哪个行程中？",
   "todayChooseTrip": "选择行程",

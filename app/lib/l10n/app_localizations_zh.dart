@@ -755,7 +755,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guideStop => '停止';
 
   @override
-  String get guidePreviewNote => '预览：临时绘制的面孔和手机自带的语音。逼真的向导和对话功能稍后推出。';
+  String get guidePreviewNote => '预览：您的 AI 向导的面孔，配合手机自带的语音。对话功能稍后推出。';
 
   @override
   String get guideVoiceFallback => '你的手机还没有这种语言的语音，所以向导在说英语。';
@@ -1523,7 +1523,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get guideStop => '停止';
 
   @override
-  String get guidePreviewNote => '預覽：暫時繪製的臉和手機內建的語音。逼真的導遊和對話功能稍後推出。';
+  String get guidePreviewNote => '預覽：您的 AI 嚮導的面孔，搭配手機內建的語音。對話功能稍後推出。';
 
   @override
   String get guideVoiceFallback => '你的手機還沒有這種語言的語音，所以導遊正在說英文。';

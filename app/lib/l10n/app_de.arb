@@ -226,7 +226,7 @@
   "guideGreeting": "Hallo! Ich bin dein KI-Guide. Ich helfe dir, den Weg zu finden, mit Menschen zu sprechen und auf deiner Reise sicher zu bleiben.",
   "guideHear": "Guide anhören",
   "guideStop": "Stopp",
-  "guidePreviewNote": "Vorschau: ein gezeichnetes Platzhaltergesicht und die Stimme deines Telefons. Der realistische Guide und Gespräche folgen später.",
+  "guidePreviewNote": "Vorschau: das Gesicht deines KI-Guides mit der Stimme deines Telefons. Gespräche folgen später.",
   "guideVoiceFallback": "Dein Telefon hat noch keine Stimme für diese Sprache, deshalb spricht der Guide Englisch.",
   "todayPickTrip": "Auf welcher Reise sind wir?",
   "todayChooseTrip": "Reise auswählen",

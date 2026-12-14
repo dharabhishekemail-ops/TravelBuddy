@@ -794,7 +794,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Aperçu : un visage dessiné provisoire et la voix de votre téléphone. Le guide réaliste et la conversation arriveront plus tard.';
+      'Aperçu : le visage de votre guide IA avec la voix de votre téléphone. La conversation viendra plus tard.';
 
   @override
   String get guideVoiceFallback =>

@@ -76,6 +76,8 @@ flutter:
     - assets/registry/registry.json
     - assets/fonts/Inter-OFL.txt
     - assets/fonts/PlusJakartaSans-OFL.txt
+    # The guide's pictures (WP-28): docs/design/GUIDE_PORTRAIT_RECORD.md.
+    - assets/guide/guide1/
 
   # Direction B type (docs/design/DESIGN.md).  Variable fonts under the SIL Open
   # Font Licence 1.1, which allows bundling in a paid app; the licences are shown

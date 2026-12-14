@@ -784,7 +784,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'معاينة: وجه مرسوم مؤقت وصوت هاتفك. المرشد الواقعي والمحادثة لاحقًا.';
+      'معاينة: وجه دليلك الذكي بصوت هاتفك. المحادثة تأتي لاحقًا.';
 
   @override
   String get guideVoiceFallback =>

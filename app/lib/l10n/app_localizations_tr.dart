@@ -788,7 +788,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guidePreviewNote =>
-      'Önizleme: geçici çizilmiş bir yüz ve telefonunun kendi sesi. Gerçekçi rehber ve sohbet daha sonra gelecek.';
+      'Önizleme: yapay zekâ rehberinizin yüzü ve telefonunuzun kendi sesi. Sohbet daha sonra gelecek.';
 
   @override
   String get guideVoiceFallback =>

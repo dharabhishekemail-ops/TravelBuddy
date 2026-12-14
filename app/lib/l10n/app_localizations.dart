@@ -1485,7 +1485,7 @@ abstract class AppLocalizations {
   /// Honest note on the guide preview screen.
   ///
   /// In en, this message translates to:
-  /// **'Preview: a drawn placeholder face and your phone\'s own voice. The realistic guide and conversation come later.'**
+  /// **'Preview: your AI guide\'s face with your phone\'s own voice. Conversation comes later.'**
   String get guidePreviewNote;
 
   /// Shown when the phone cannot speak the app language.
