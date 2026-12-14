@@ -16,6 +16,7 @@ import '../trips/trip_book.dart';
 import '../widgets/run_safely.dart';
 import 'child_card_book.dart';
 import '../theme/tb_theme.dart';
+import '../core/action_registry.dart';
 
 /// Picks a photo and returns its path, or null when the traveler cancels.
 typedef PhotoPicker = Future<String?> Function(ImageSource source);
@@ -137,8 +138,11 @@ class ChildCardListScreen extends StatelessWidget {
                     if (book.hasSetAside)
                       TextButton(
                         key: const Key('child-discard-set-aside'),
-                        onPressed: () =>
-                            runSafely(context, book.discardSetAside),
+                        onPressed: () => runSafely(
+                          context,
+                          () => ActionScope.of(context)
+                              .perform('childCard.discardSetAside', const {}),
+                        ),
                         child: Text(l.setAsideDelete),
                       ),
                   ],
@@ -606,6 +610,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     if (_storing || _copying) return;
     final l = AppLocalizations.of(context);
     final book = ChildCardScope.of(context);
+    final actions = ActionScope.of(context);
     final navigator = Navigator.of(context);
     final ageText = _age.text.trim();
     final age = ageText.isEmpty ? null : int.tryParse(ageText);
@@ -627,17 +632,15 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     });
     _saving = true;
     try {
-      await book.save(
-        ChildCard(
-          id: _id,
-          name: _name.text.trim(),
-          age: age,
-          notes: _notes.text.trim(),
-          parentPhone: _phone.text.trim(),
-          stay: _stay.text.trim(),
-          photo: _photo,
-        ),
-      );
+      await actions.perform('childCard.save', {
+        'cardId': _id,
+        'name': _name.text.trim(),
+        'age': age,
+        'notes': _notes.text.trim(),
+        'parentPhone': _phone.text.trim(),
+        'stay': _stay.text.trim(),
+        'photo': _photo,
+      });
     } catch (_) {
       _saving = false;
       if (mounted) {
@@ -666,6 +669,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
   Future<void> _delete() async {
     final l = AppLocalizations.of(context);
     final book = ChildCardScope.of(context);
+    final actions = ActionScope.of(context);
     final navigator = Navigator.of(context);
     final card = book.card(_id);
     if (card == null) return;
@@ -707,7 +711,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     }
     setState(() => _storing = true);
     try {
-      await book.delete(_id);
+      await actions.perform('childCard.delete', {'cardId': _id});
     } catch (_) {
       if (mounted) {
         setState(() {

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/ui_locales.g.dart';
 import '../settings/app_settings.dart';
+import '../core/action_registry.dart';
 
 /// App settings (ACC-02, PRV-04).  Guide voice, personality and interpreter
 /// languages arrive with WP-11 to WP-13.
@@ -15,6 +16,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final settings = SettingsScope.of(context);
+    final actions = ActionScope.of(context);
     final current = Localizations.localeOf(context);
     final currentUi = kUiLocales.firstWhere(
       (u) =>
@@ -67,7 +69,8 @@ class SettingsScreen extends StatelessWidget {
                 ButtonSegment(value: ThemeMode.dark, label: Text(l.themeDark)),
               ],
               selected: {settings.themeMode},
-              onSelectionChanged: (s) => settings.setThemeMode(s.single),
+              onSelectionChanged: (s) =>
+                  actions.perform('settings.theme', {'mode': s.single.name}),
             ),
           ),
           const Divider(),
@@ -86,7 +89,8 @@ class SettingsScreen extends StatelessWidget {
             max: AppSettings.maxTextScale,
             divisions: 10,
             label: l.textSizeValue((settings.textScale * 100).round()),
-            onChanged: settings.setTextScale,
+            onChanged: (v) =>
+                actions.perform('settings.textSize', {'scale': v}),
           ),
           SwitchListTile(
             key: const Key('settings-reduce-motion'),
@@ -94,7 +98,8 @@ class SettingsScreen extends StatelessWidget {
             title: Text(l.settingsReduceMotion),
             subtitle: Text(l.settingsReduceMotionHint),
             value: settings.reduceMotion,
-            onChanged: settings.setReduceMotion,
+            onChanged: (v) =>
+                actions.perform('settings.reduceMotion', {'on': v}),
           ),
           const Divider(),
           ListTile(
@@ -126,6 +131,7 @@ class SettingsScreen extends StatelessWidget {
 
   Future<void> _pickLanguage(BuildContext context, AppSettings settings) async {
     final l = AppLocalizations.of(context);
+    final actions = ActionScope.of(context);
     final picked = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
@@ -156,6 +162,8 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
     if (picked == null) return;
-    await settings.setLocaleTag(picked.isEmpty ? null : picked);
+    await actions.perform('settings.language', {
+      'tag': picked.isEmpty ? 'system' : picked,
+    });
   }
 }

@@ -12,6 +12,7 @@ import '../trips/trip_book.dart';
 import 'medication.dart';
 import 'medication_book.dart';
 import '../theme/tb_theme.dart';
+import '../core/action_registry.dart';
 
 String _hm(BuildContext context, LocalTime t) =>
     MaterialLocalizations.of(context).formatTimeOfDay(
@@ -131,8 +132,12 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                         if (book.hasSetAside)
                           TextButton(
                             key: const Key('med-discard-set-aside'),
-                            onPressed: () =>
-                                runSafely(context, book.discardSetAside),
+                            onPressed: () => runSafely(
+                              context,
+                              () => ActionScope.of(
+                                context,
+                              ).perform('medicine.discardSetAside', const {}),
+                            ),
                             child: Text(l.setAsideDelete),
                           ),
                       ],
@@ -171,8 +176,12 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                 title: Text(l.medShowNames),
                 subtitle: Text(l.medShowNamesHint),
                 value: book.showNamesInNotifications,
-                onChanged: (v) =>
-                    runSafely(context, () => book.setShowNames(v)),
+                onChanged: (v) => runSafely(
+                  context,
+                  () =>
+                      ActionScope.of(context)
+                          .perform('medicine.showNames', {'show': v}),
+                ),
               ),
               if (doses.isNotEmpty) ...[
                 Padding(
@@ -314,9 +323,10 @@ class _DoseTile extends StatelessWidget {
                     key: Key('dose-taken-${o.id}'),
                     onPressed: () => runSafely(
                       context,
-                      () => book.record(
-                        DoseRecord(o.id, DoseAction.taken, clock().toUtc()),
-                      ),
+                      () => ActionScope.of(context).perform('medicine.dose', {
+                        'occurrenceId': o.id,
+                        'action': 'taken',
+                      }, now: clock()),
                     ),
                     child: Text(l.medTaken),
                   ),
@@ -332,16 +342,12 @@ class _DoseTile extends StatelessWidget {
                     OutlinedButton(
                       key: Key('dose-snooze-${o.id}'),
                       onPressed: () {
-                        final now = clock().toUtc();
                         runSafely(
                           context,
-                          () => book.record(
-                            DoseRecord(
-                              o.id,
-                              DoseAction.snoozed,
-                              now,
-                              snoozeUntil: now.add(const Duration(minutes: 10)),
-                            ),
+                          () => ActionScope.of(context).perform(
+                            'medicine.dose',
+                            {'occurrenceId': o.id, 'action': 'snoozed'},
+                            now: clock(),
                           ),
                         );
                       },
@@ -352,13 +358,10 @@ class _DoseTile extends StatelessWidget {
                       key: Key('dose-dismiss-${o.id}'),
                       onPressed: () => runSafely(
                         context,
-                        () => book.record(
-                          DoseRecord(
-                            o.id,
-                            DoseAction.dismissed,
-                            clock().toUtc(),
-                          ),
-                        ),
+                        () => ActionScope.of(context).perform('medicine.dose', {
+                          'occurrenceId': o.id,
+                          'action': 'dismissed',
+                        }, now: clock()),
                       ),
                       child: Text(l.medDismiss),
                     ),
@@ -537,6 +540,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
   Future<void> _delete() async {
     final l = AppLocalizations.of(context);
     final book = MedicationScope.of(context);
+    final actions = ActionScope.of(context);
     final navigator = Navigator.of(context);
     final p = book.plan(widget.planId!)!;
     final ok = await showDialog<bool>(
@@ -558,7 +562,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     );
     if (ok != true) return;
     try {
-      await book.deletePlan(p.id);
+      await actions.perform('medicine.delete', {'planId': p.id});
     } on StorageRefused {
       if (mounted) setState(() => _error = l.saveFailed);
       return;
@@ -821,6 +825,7 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final book = MedicationScope.of(context);
+    final actions = ActionScope.of(context);
     final p = book.plan(widget.planId);
     if (p == null) return const SizedBox.shrink();
     final theme = Theme.of(context);
@@ -945,7 +950,9 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
                     final failed = l.saveFailed;
                     var close = false;
                     try {
-                      await book.confirm(p.id, widget.clock().toUtc());
+                      await actions.perform('medicine.confirm', {
+                        'planId': p.id,
+                      }, now: widget.clock());
                       close = true;
                     } on StorageRefused {
                       messenger.showSnackBar(SnackBar(content: Text(failed)));

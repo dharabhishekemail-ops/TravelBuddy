@@ -85,6 +85,21 @@ class ChangeSetting extends ProposedAction {
   String get fingerprint => 'setting:$key=$value';
 }
 
+/// A registered app action (core/action_registry.dart, HUM-03): a commit
+/// action asked by the model needs the traveler's confirmation.
+class RunAction extends ProposedAction {
+  const RunAction(this.name, this.argsJson, {required this.commit});
+  final String name;
+
+  /// The checked inputs, keys sorted: a confirmation binds to exactly these.
+  final String argsJson;
+  final bool commit;
+  @override
+  bool get consequential => commit;
+  @override
+  String get fingerprint => 'run:$name:$argsJson';
+}
+
 class ActionRequest {
   const ActionRequest(this.action, this.origin);
   final ProposedAction action;

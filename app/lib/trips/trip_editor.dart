@@ -8,6 +8,7 @@ import 'country_picker.dart';
 import 'models.dart';
 import 'trip_book.dart';
 import 'traveler_names.dart';
+import '../core/action_registry.dart';
 
 /// Creates or edits a trip (ACC-01, ACC-02, ACC-05).  Only the destination is
 /// required; place, dates and languages can come later.  Nothing here asks for
@@ -86,11 +87,12 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
 
   Future<void> _saveOnce(Registry reg) async {
     final book = TripScope.of(context);
+    final actions = ActionScope.of(context);
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final failed = AppLocalizations.of(context).saveFailed;
     try {
-      await _store(book, reg);
+      await _store(book, actions, reg);
     } on StorageRefused {
       // The book kept its previous state; the editor stays open to retry.
       messenger.showSnackBar(SnackBar(content: Text(failed)));
@@ -99,36 +101,37 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     navigator.pop();
   }
 
-  Future<void> _store(TripBook book, Registry reg) async {
+  Future<void> _store(
+    TripBook book,
+    ActionRegistry actions,
+    Registry reg,
+  ) async {
     if (_travelerIds.isEmpty) _travelerIds.add((await book.ensureSelf()).id);
     final local =
         _localLanguage ?? reg.country(_destination!)?.languages.firstOrNull;
     if (widget.tripId == null) {
-      await book.createTrip(
-        title: _title(reg),
-        destination: _destination!,
-        place: _place.text,
-        start: _start,
-        end: _end,
-        travelerIds: _travelerIds.toList(),
-        replyLanguage: _replyLanguage,
-        localLanguage: local,
-      );
-      await book.markWelcomeSeen();
+      await actions.perform('trip.create', {
+        'title': _title(reg),
+        'destination': _destination!,
+        'place': _place.text,
+        'start': _start?.toString(),
+        'end': _end?.toString(),
+        'travelerIds': _travelerIds.toList(),
+        'replyLanguage': _replyLanguage,
+        'localLanguage': local,
+      });
     } else {
-      final trip = book.trip(widget.tripId!)!;
-      await book.updateTrip(
-        trip.copyWith(
-          title: _title(reg),
-          destination: _destination,
-          place: () => _place.text.trim().isEmpty ? null : _place.text.trim(),
-          start: () => _start,
-          end: () => _end,
-          travelerIds: _travelerIds.toList(),
-          replyLanguage: () => _replyLanguage,
-          localLanguage: () => local,
-        ),
-      );
+      await actions.perform('trip.update', {
+        'tripId': widget.tripId!,
+        'title': _title(reg),
+        'destination': _destination!,
+        'place': _place.text.trim().isEmpty ? null : _place.text.trim(),
+        'start': _start?.toString(),
+        'end': _end?.toString(),
+        'travelerIds': _travelerIds.toList(),
+        'replyLanguage': _replyLanguage,
+        'localLanguage': local,
+      });
     }
   }
 
@@ -163,6 +166,7 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
   Future<void> _delete() async {
     final l = AppLocalizations.of(context);
     final book = TripScope.of(context);
+    final actions = ActionScope.of(context);
     final navigator = Navigator.of(context);
     final trip = book.trip(widget.tripId!)!;
     final ok = await showDialog<bool>(
@@ -185,7 +189,7 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     if (ok != true || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await book.deleteTrip(trip.id);
+      await actions.perform('trip.delete', {'tripId': trip.id});
     } on StorageRefused {
       messenger.showSnackBar(SnackBar(content: Text(l.saveFailed)));
       return;
@@ -410,10 +414,13 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
     final navigator = Navigator.of(context);
     setState(() => _busy = true);
     try {
-      final t = await TripScope.of(
-        context,
-      ).addTraveler(name: _name.text, label: _label.text, stepFree: _stepFree);
-      navigator.pop(t);
+      final book = TripScope.of(context);
+      final result = await ActionScope.of(context).perform('trip.addTraveler', {
+        'name': _name.text,
+        'label': _label.text,
+        'stepFree': _stepFree,
+      });
+      navigator.pop(book.traveler(result.facts['id']! as String));
       return;
     } on DuplicateTravelerException {
       if (mounted) {

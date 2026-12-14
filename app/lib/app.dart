@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/action_registry.dart';
+import 'core/app_actions.dart';
 import 'kids/child_card_book.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/ui_locales.g.dart';
@@ -48,39 +50,49 @@ class TravelBuddyApp extends StatelessWidget {
         child: MedicationScope(
           book: medication,
           child: _withChildCards(
-            ListenableBuilder(
-              listenable: settings,
-              builder: (context, _) => MaterialApp(
-                onGenerateTitle: (context) =>
-                    AppLocalizations.of(context).appTitle,
-                debugShowCheckedModeBanner: false,
-                locale: settings.locale,
-                supportedLocales: [for (final l in kUiLocales) l.locale],
-                localizationsDelegates: AppLocalizations.localizationsDelegates,
-                localeResolutionCallback: (device, supported) =>
-                    resolveUiLocale(device, supported),
-                themeMode: settings.themeMode,
-                theme: tbLightTheme(),
-                darkTheme: tbDarkTheme(),
-                builder: (context, child) {
-                  // PRV-04: the app's text size multiplies the phone's; reduce motion
-                  // is added to the phone's setting, never removed.
-                  final mq = MediaQuery.of(context);
-                  final scale = (mq.textScaler.scale(1.0) * settings.textScale)
-                      .clamp(1.0, 3.0);
-                  return _ReminderTextsSync(
-                    medication: medication,
-                    child: MediaQuery(
-                      data: mq.copyWith(
-                        textScaler: TextScaler.linear(scale),
-                        disableAnimations:
-                            mq.disableAnimations || settings.reduceMotion,
+            _ActionHost(
+              trips: book,
+              medication: medication,
+              settings: settings,
+              childCards: childCards,
+              child: ListenableBuilder(
+                listenable: settings,
+                builder: (context, _) => MaterialApp(
+                  onGenerateTitle: (context) =>
+                      AppLocalizations.of(context).appTitle,
+                  debugShowCheckedModeBanner: false,
+                  locale: settings.locale,
+                  supportedLocales: [for (final l in kUiLocales) l.locale],
+                  localizationsDelegates:
+                      AppLocalizations.localizationsDelegates,
+                  localeResolutionCallback: (device, supported) =>
+                      resolveUiLocale(device, supported),
+                  themeMode: settings.themeMode,
+                  theme: tbLightTheme(),
+                  darkTheme: tbDarkTheme(),
+                  builder: (context, child) {
+                    // PRV-04: the app's text size multiplies the phone's; reduce motion
+                    // is added to the phone's setting, never removed.
+                    final mq = MediaQuery.of(context);
+                    final scale =
+                        (mq.textScaler.scale(1.0) * settings.textScale).clamp(
+                          1.0,
+                          3.0,
+                        );
+                    return _ReminderTextsSync(
+                      medication: medication,
+                      child: MediaQuery(
+                        data: mq.copyWith(
+                          textScaler: TextScaler.linear(scale),
+                          disableAnimations:
+                              mq.disableAnimations || settings.reduceMotion,
+                        ),
+                        child: child!,
                       ),
-                      child: child!,
-                    ),
-                  );
-                },
-                home: home ?? const StartGate(),
+                    );
+                  },
+                  home: home ?? const StartGate(),
+                ),
               ),
             ),
           ),
@@ -159,4 +171,58 @@ class _ReminderTextsSyncState extends State<_ReminderTextsSync>
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+/// Builds the app's actions once for the books it is given (HUM-03), and
+/// again only if a book is replaced.
+class _ActionHost extends StatefulWidget {
+  const _ActionHost({
+    required this.trips,
+    required this.medication,
+    required this.settings,
+    required this.childCards,
+    required this.child,
+  });
+
+  final TripBook trips;
+  final MedicationBook medication;
+  final AppSettings settings;
+  final ChildCardBook? childCards;
+  final Widget child;
+
+  @override
+  State<_ActionHost> createState() => _ActionHostState();
+}
+
+class _ActionHostState extends State<_ActionHost> {
+  late ActionRegistry _registry = _build();
+
+  ActionRegistry _build() => buildAppActions(
+    trips: widget.trips,
+    medication: widget.medication,
+    settings: widget.settings,
+    childCards: widget.childCards,
+  );
+
+  @override
+  void didUpdateWidget(_ActionHost old) {
+    super.didUpdateWidget(old);
+    if (old.trips != widget.trips ||
+        old.medication != widget.medication ||
+        old.settings != widget.settings ||
+        old.childCards != widget.childCards) {
+      _registry.dispose();
+      _registry = _build();
+    }
+  }
+
+  @override
+  void dispose() {
+    _registry.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      ActionScope(registry: _registry, child: widget.child);
 }

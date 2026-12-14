@@ -1,0 +1,646 @@
+/// The app's actions (HUM-03): what the screens do, declared once so Lina can
+/// do the same.  Screens call these through [ActionRegistry.perform]; Lina
+/// will call them through [ActionRegistry.invoke].
+library;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../kids/child_card_book.dart';
+import '../l10n/ui_locales.g.dart';
+import '../medication/medication.dart';
+import '../medication/medication_book.dart';
+import '../settings/app_settings.dart';
+import '../trips/models.dart';
+import '../trips/trip_book.dart';
+import 'action_registry.dart';
+
+ActionRegistry buildAppActions({
+  required TripBook trips,
+  required MedicationBook medication,
+  required AppSettings settings,
+  ChildCardBook? childCards,
+  DateTime Function()? clock,
+}) {
+  final registry = ActionRegistry(clock: clock)
+    ..registerAll(appActions())
+    ..registerAll(tripActions(trips))
+    ..registerAll(medicationActions(medication))
+    ..registerAll(settingsActions(settings));
+  if (childCards != null) registry.registerAll(childCardActions(childCards));
+  return registry;
+}
+
+// ---------------------------------------------------------------- the app
+
+List<AppAction> appActions() => [
+  AppAction(
+    ActionSpec(
+      name: 'app.open',
+      description: 'Opens a screen of the app, optionally on one item.',
+      risk: ActionRisk.look,
+      params: [
+        ParamSpec(
+          'screen',
+          ParamKind.choice,
+          'The screen to open.',
+          required: true,
+          choices: [for (final s in AppScreen.values) s.name],
+        ),
+        const ParamSpec('id', ParamKind.text, 'The item to show, if any.'),
+      ],
+    ),
+    (a) async => ActionResult(
+      show: Presentation(
+        AppScreen.values.byName(a.need<String>('screen')),
+        id: a.get<String>('id'),
+      ),
+    ),
+  ),
+];
+
+// ---------------------------------------------------------------- trips
+
+const _tripId = ParamSpec(
+  'tripId',
+  ParamKind.text,
+  'The trip id, from trip.list.',
+  required: true,
+);
+
+const _tripFields = [
+  ParamSpec('title', ParamKind.text, 'The trip name.'),
+  ParamSpec(
+    'destination',
+    ParamKind.text,
+    'Destination country, ISO 3166-1 alpha-2 code such as JP.',
+  ),
+  ParamSpec('place', ParamKind.text, 'City or area, if known.', nullable: true),
+  ParamSpec('start', ParamKind.date, 'First day.', nullable: true),
+  ParamSpec('end', ParamKind.date, 'Last day.', nullable: true),
+  ParamSpec(
+    'travelerIds',
+    ParamKind.textList,
+    'Who travels; the traveler alone if not given.',
+  ),
+  ParamSpec(
+    'replyLanguage',
+    ParamKind.text,
+    'Language for replies, BCP 47; the app language if not given.',
+    nullable: true,
+  ),
+  ParamSpec(
+    'localLanguage',
+    ParamKind.text,
+    'Language spoken at the destination, BCP 47.',
+    nullable: true,
+  ),
+];
+
+CalendarDate? _date(String? s) => s == null ? null : CalendarDate.parse(s);
+
+Map<String, Object?> _tripFacts(Trip t, Trip? active) => {
+  'id': t.id,
+  'title': t.title,
+  'destination': t.destination,
+  'place': t.place,
+  'start': t.start?.toString(),
+  'end': t.end?.toString(),
+  'active': t.id == active?.id,
+};
+
+List<AppAction> tripActions(TripBook book) => [
+  AppAction(
+    const ActionSpec(
+      name: 'trip.list',
+      description: 'Lists the traveler\'s trips and which one is active.',
+      risk: ActionRisk.look,
+    ),
+    (_) async => ActionResult(
+      facts: {
+        'trips': [for (final t in book.trips) _tripFacts(t, book.active)],
+      },
+      show: const Presentation(AppScreen.trips),
+    ),
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'trip.create',
+      description: 'Creates a trip and makes it the active one.',
+      risk: ActionRisk.change,
+      params: _tripFields,
+    ),
+    (a) async {
+      final before = book.active?.id;
+      final title = a.get<String>('title');
+      final destination = a.get<String>('destination');
+      if (title == null || title.trim().isEmpty) {
+        throw ArgumentError.value(title, 'title', 'a trip needs a name');
+      }
+      if (destination == null) {
+        throw ArgumentError.value(null, 'destination', 'required');
+      }
+      final trip = await book.createTrip(
+        title: title,
+        destination: destination,
+        place: a.get<String>('place'),
+        start: _date(a.get<String>('start')),
+        end: _date(a.get<String>('end')),
+        travelerIds: a.get<List<String>>('travelerIds'),
+        replyLanguage: a.get<String>('replyLanguage'),
+        localLanguage: a.get<String>('localLanguage'),
+      );
+      // A trip exists: the welcome screen is done with (ACC-01).
+      await book.markWelcomeSeen();
+      return ActionResult(
+        facts: _tripFacts(trip, book.active),
+        show: Presentation(AppScreen.trip, id: trip.id),
+        undo: () async {
+          await book.deleteTrip(trip.id);
+          if (before != null && book.trip(before) != null) {
+            await book.setActive(before);
+          }
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'trip.update',
+      description:
+          'Changes a trip.  Only the given fields change; null clears one.',
+      risk: ActionRisk.change,
+      params: [_tripId, ..._tripFields],
+    ),
+    (a) async {
+      final old = book.trip(a.need<String>('tripId'));
+      if (old == null) throw ArgumentError.value(a.get('tripId'), 'tripId');
+      String? Function()? keepOr(String k) =>
+          a.has(k) ? () => a.get<String>(k) : null;
+      final updated = await book.updateTrip(
+        old.copyWith(
+          title: a.get<String>('title'),
+          destination: a.get<String>('destination'),
+          place: keepOr('place'),
+          start: a.has('start') ? () => _date(a.get<String>('start')) : null,
+          end: a.has('end') ? () => _date(a.get<String>('end')) : null,
+          travelerIds: a.get<List<String>>('travelerIds'),
+          replyLanguage: keepOr('replyLanguage'),
+          localLanguage: keepOr('localLanguage'),
+        ),
+      );
+      return ActionResult(
+        facts: _tripFacts(updated, book.active),
+        show: Presentation(AppScreen.trip, id: updated.id),
+        undo: () async {
+          if (book.trip(old.id) != null) await book.updateTrip(old);
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'trip.setActive',
+      description: 'Makes a trip the active one, the trip Today is about.',
+      risk: ActionRisk.change,
+      params: [_tripId],
+    ),
+    (a) async {
+      final before = book.active?.id;
+      final id = a.need<String>('tripId');
+      await book.setActive(id);
+      return ActionResult(
+        facts: _tripFacts(book.trip(id)!, book.active),
+        show: const Presentation(AppScreen.today),
+        undo: () => book.setActive(
+          before != null && book.trip(before) != null ? before : null,
+        ),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'trip.addTraveler',
+      description:
+          'Adds a person who can travel on trips (name, optional label such '
+          'as "Mum", and whether they need step-free routes).',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('name', ParamKind.text, 'Their name.', required: true),
+        ParamSpec('label', ParamKind.text, 'A label to tell them apart.'),
+        ParamSpec('stepFree', ParamKind.flag, 'Needs step-free routes.'),
+      ],
+    ),
+    (a) async {
+      final t = await book.addTraveler(
+        name: a.need<String>('name'),
+        label: a.get<String>('label'),
+        stepFree: a.get<bool>('stepFree') ?? false,
+      );
+      return ActionResult(
+        facts: {'id': t.id, 'name': t.name},
+        show: const Presentation(AppScreen.trips),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'trip.discardSetAside',
+      description:
+          'Deletes the copy of unreadable trip data kept on the phone after '
+          'a recovery.',
+      risk: ActionRisk.commit,
+    ),
+    (_) async {
+      await book.discardSetAside();
+      return const ActionResult(show: Presentation(AppScreen.trips));
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'trip.delete',
+      description: 'Deletes a trip and its copies in backups.',
+      risk: ActionRisk.commit,
+      params: [_tripId],
+    ),
+    (a) async {
+      final id = a.need<String>('tripId');
+      if (book.trip(id) == null) throw ArgumentError.value(id, 'tripId');
+      await book.deleteTrip(id);
+      return const ActionResult(
+        facts: {'deleted': true},
+        show: Presentation(AppScreen.trips),
+      );
+    },
+  ),
+];
+
+// ---------------------------------------------------------------- medicine
+
+const _planId = ParamSpec(
+  'planId',
+  ParamKind.text,
+  'The medicine plan id, from medicine.list.',
+  required: true,
+);
+
+/// Medicines are entered by the traveler only: the label and instructions
+/// are exactly what they typed and nothing is reminded until they confirm
+/// (MED-01).  So Lina can show and prepare; confirming and deleting are
+/// the traveler's taps.
+List<AppAction> medicationActions(MedicationBook book) => [
+  AppAction(
+    const ActionSpec(
+      name: 'medicine.list',
+      description:
+          'Lists the traveler\'s medicine reminders as they typed them.',
+      risk: ActionRisk.look,
+    ),
+    (_) async => ActionResult(
+      facts: {
+        'medicines': [
+          for (final p in book.plans)
+            {'id': p.id, 'label': p.label, 'confirmed': p.confirmedAt != null},
+        ],
+      },
+      show: const Presentation(AppScreen.medicines),
+    ),
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'medicine.today',
+      description:
+          'Doses from the last 24 hours and the next 24, with their ids and '
+          'whether each is upcoming, due, snoozed, taken, dismissed or '
+          'missed.',
+      risk: ActionRisk.look,
+    ),
+    (a) async {
+      final now = a.now.toUtc();
+      return ActionResult(
+        facts: {
+          'doses': [
+            for (final o in book.upcoming(now))
+              {
+                'occurrenceId': o.id,
+                'label': book.plan(o.planId)?.label,
+                'at': o.instant.toIso8601String(),
+                'status': book.log.status(o, now).name,
+              },
+          ],
+        },
+        show: const Presentation(AppScreen.medicines),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'medicine.confirm',
+      description:
+          'Confirms a medicine plan so its reminders start (the traveler '
+          'must check the label, instructions and times first).',
+      risk: ActionRisk.commit,
+      params: [_planId],
+    ),
+    (a) async {
+      final id = a.need<String>('planId');
+      await book.confirm(id, a.now.toUtc());
+      return ActionResult(
+        facts: {'confirmed': true},
+        show: Presentation(AppScreen.medicine, id: id),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'medicine.dose',
+      description:
+          'Records a dose as taken, snoozed for 10 minutes, or dismissed '
+          '(the traveler taps to confirm: a wrong "taken" would silence a '
+          'real reminder).',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec(
+          'occurrenceId',
+          ParamKind.text,
+          'The dose occurrence id.',
+          required: true,
+        ),
+        ParamSpec(
+          'action',
+          ParamKind.choice,
+          'What happened.',
+          required: true,
+          choices: ['taken', 'snoozed', 'dismissed'],
+        ),
+      ],
+    ),
+    (a) async {
+      final at = a.now.toUtc();
+      final action = DoseAction.values.byName(a.need<String>('action'));
+      final recorded = await book.record(
+        DoseRecord(
+          a.need<String>('occurrenceId'),
+          action,
+          at,
+          snoozeUntil: action == DoseAction.snoozed
+              ? at.add(const Duration(minutes: 10))
+              : null,
+        ),
+      );
+      return ActionResult(
+        facts: {'recorded': recorded},
+        show: const Presentation(AppScreen.medicines),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'medicine.discardSetAside',
+      description:
+          'Deletes the copy of unreadable medicine data kept on the phone '
+          'after a recovery.',
+      risk: ActionRisk.commit,
+    ),
+    (_) async {
+      await book.discardSetAside();
+      return const ActionResult(show: Presentation(AppScreen.medicines));
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'medicine.delete',
+      description: 'Deletes a medicine plan and its reminders.',
+      risk: ActionRisk.commit,
+      params: [_planId],
+    ),
+    (a) async {
+      final id = a.need<String>('planId');
+      if (book.plan(id) == null) throw ArgumentError.value(id, 'planId');
+      await book.deletePlan(id);
+      return const ActionResult(
+        facts: {'deleted': true},
+        show: Presentation(AppScreen.medicines),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'medicine.showNames',
+      description:
+          'Whether reminders on the lock screen show the medicine name.',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('show', ParamKind.flag, 'Show names.', required: true),
+      ],
+    ),
+    (a) async {
+      await book.setShowNames(a.need<bool>('show'));
+      return ActionResult(
+        facts: {'show': a.need<bool>('show')},
+        show: const Presentation(AppScreen.medicines),
+      );
+    },
+  ),
+];
+
+// ---------------------------------------------------------------- settings
+
+/// Settings change only on the traveler's tap (DAT-04).
+List<AppAction> settingsActions(AppSettings settings) => [
+  AppAction(
+    ActionSpec(
+      name: 'settings.language',
+      description: 'Sets the app language, or the phone\'s language.',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec(
+          'tag',
+          ParamKind.choice,
+          'A shipped language, or "system".',
+          required: true,
+          choices: ['system', for (final u in kUiLocales) u.tag],
+        ),
+      ],
+    ),
+    (a) async {
+      final tag = a.need<String>('tag');
+      await settings.setLocaleTag(tag == 'system' ? null : tag);
+      return ActionResult(
+        facts: {'language': tag},
+        show: const Presentation(AppScreen.settings),
+      );
+    },
+  ),
+  AppAction(
+    ActionSpec(
+      name: 'settings.theme',
+      description: 'Sets the app to dark, light or the phone\'s choice.',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec(
+          'mode',
+          ParamKind.choice,
+          'The look.',
+          required: true,
+          choices: [for (final m in ThemeMode.values) m.name],
+        ),
+      ],
+    ),
+    (a) async {
+      await settings.setThemeMode(ThemeMode.values.byName(a.need('mode')));
+      return ActionResult(
+        facts: {'mode': a.need<String>('mode')},
+        show: const Presentation(AppScreen.settings),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'settings.textSize',
+      description:
+          'Sets the app\'s text size as a factor of the phone\'s '
+          '(${AppSettings.minTextScale} to ${AppSettings.maxTextScale}).',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('scale', ParamKind.number, 'The factor.', required: true),
+      ],
+    ),
+    (a) async {
+      final scale = a.need<double>('scale');
+      if (scale < AppSettings.minTextScale ||
+          scale > AppSettings.maxTextScale) {
+        throw ArgumentError.value(scale, 'scale', 'out of range');
+      }
+      await settings.setTextScale(scale);
+      return ActionResult(
+        facts: {'scale': scale},
+        show: const Presentation(AppScreen.settings),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'settings.reduceMotion',
+      description: 'Turns reduced motion on or off for the app.',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('on', ParamKind.flag, 'Reduce motion.', required: true),
+      ],
+    ),
+    (a) async {
+      await settings.setReduceMotion(a.need<bool>('on'));
+      return ActionResult(
+        facts: {'on': a.need<bool>('on')},
+        show: const Presentation(AppScreen.settings),
+      );
+    },
+  ),
+];
+
+// ---------------------------------------------------------------- child cards
+
+const _cardId = ParamSpec(
+  'cardId',
+  ParamKind.text,
+  'The child card id, from childCard.list.',
+  required: true,
+);
+
+/// A child's details are saved or deleted only on the traveler's tap.
+List<AppAction> childCardActions(ChildCardBook book) => [
+  AppAction(
+    const ActionSpec(
+      name: 'childCard.list',
+      description: 'Lists the child cards by name.',
+      risk: ActionRisk.look,
+    ),
+    (_) async => ActionResult(
+      facts: {
+        'cards': [
+          for (final c in book.cards) {'id': c.id, 'name': c.name},
+        ],
+      },
+      show: const Presentation(AppScreen.childCards),
+    ),
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'childCard.save',
+      description:
+          'Saves a child card (new if cardId is not given): name and '
+          'parent phone required.',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('cardId', ParamKind.text, 'The card to change, if any.'),
+        ParamSpec('name', ParamKind.text, 'The child\'s name.', required: true),
+        ParamSpec('age', ParamKind.number, 'Age, 0-17.', nullable: true),
+        ParamSpec('notes', ParamKind.text, 'Allergies and medical notes.'),
+        ParamSpec(
+          'parentPhone',
+          ParamKind.text,
+          'A parent\'s phone number.',
+          required: true,
+        ),
+        ParamSpec('stay', ParamKind.text, 'Where the family is staying.'),
+        ParamSpec(
+          'photo',
+          ParamKind.text,
+          'A kept photo\'s name (screens only).',
+          nullable: true,
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.get<String>('cardId') ?? book.newId();
+      final age = a.get<double>('age');
+      if (age != null && (age != age.roundToDouble() || age < 0 || age > 17)) {
+        throw ArgumentError.value(age, 'age', '0-17');
+      }
+      await book.save(
+        ChildCard(
+          id: id,
+          name: a.need<String>('name'),
+          age: age?.toInt(),
+          notes: a.get<String>('notes') ?? '',
+          parentPhone: a.need<String>('parentPhone'),
+          stay: a.get<String>('stay') ?? '',
+          photo: a.get<String>('photo'),
+        ),
+      );
+      return ActionResult(
+        facts: {'id': id},
+        show: Presentation(AppScreen.childCard, id: id),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'childCard.discardSetAside',
+      description:
+          'Deletes the copy of unreadable child card data kept on the phone '
+          'after a recovery.',
+      risk: ActionRisk.commit,
+    ),
+    (_) async {
+      await book.discardSetAside();
+      return const ActionResult(show: Presentation(AppScreen.childCards));
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'childCard.delete',
+      description: 'Deletes a child card, its photo and its backup copies.',
+      risk: ActionRisk.commit,
+      params: [_cardId],
+    ),
+    (a) async {
+      final id = a.need<String>('cardId');
+      if (book.card(id) == null) throw ArgumentError.value(id, 'cardId');
+      await book.delete(id);
+      return const ActionResult(
+        facts: {'deleted': true},
+        show: Presentation(AppScreen.childCards),
+      );
+    },
+  ),
+];

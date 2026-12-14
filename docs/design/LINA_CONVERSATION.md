@@ -18,10 +18,11 @@ Lina run the same action, with the same checks, so they cannot disagree.
 
 ## The parts
 
-1. **Action registry** (`lib/actions/`).  Each thing a screen can do is declared once: a name
+1. **Action registry** (`lib/core/action_registry.dart`, actions in `lib/core/app_actions.dart`).  Each thing a screen can do is declared once: a name
    (`trip.addItem`), its typed parameters, a description the language model reads, a risk level, and the function
-   that runs it.  The screens call these functions instead of doing the work inline.  A test walks every screen and
-   fails if a control does something that is not a registered action (HUM-03 acceptance 1).
+   that runs it.  The screens call these functions instead of doing the work inline.  Tests scan the app's code and
+   fail if a screen changes data any other way, or if an action that changes something has no screen that uses it
+   (HUM-03 acceptance 1; the recorded spoken requests come with WP-11).
 2. **Risk levels.**  *Look* (show a ticket, open a map) runs at once.  *Change* (add a trip item, set a reminder)
    runs at once and shows Undo.  *Commit* (pay, book, send, share location, call) is prepared and shown; only the
    traveler's tap runs it.  Lina is told the level and words her answer to match ("I've prepared it, tap Send").
@@ -45,7 +46,7 @@ Lina run the same action, with the same checks, so they cannot disagree.
 | Step | Needs | Status |
 |---|---|---|
 | Name in the app, greeting, labels in 18 languages | nothing | done 14-Dec-2026 ("Meet Lina": she cannot hold a conversation yet, so the button does not promise one) |
-| Action registry for the existing screens (trips, reminders, child cards, settings, help) and the parity test | nothing | next |
+| Action registry for the existing screens and the parity tests | nothing | done 14-Dec-2026: `lib/core/action_registry.dart`, `lib/core/app_actions.dart`; 23 actions (app, trips, medicine, settings, child cards); every screen change goes through them (a test scans the code); look / change / commit levels; Lina's commit requests are prepared for a tap through the existing DAT-04 gate; changes by Lina carry Undo; the declarations an AI model calls are generated from the same specs. Not offered to Lina, by design: typing a medicine (MED-01) and photo files |
 | Presenter (open and highlight from an action result) | registry | next |
 | "Lina and you" screen: her name, your name, tone, memory list | nothing | next |
 | Conversation engine, speech recognition, any language | the model key and budget (WP-11, Abhishek's cost decision) | waiting |
