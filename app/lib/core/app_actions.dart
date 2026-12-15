@@ -7,6 +7,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../guide/guide_profile.dart';
 import '../kids/child_card_book.dart';
 import '../l10n/ui_locales.g.dart';
 import '../medication/medication.dart';
@@ -22,6 +23,7 @@ ActionRegistry buildAppActions({
   required MedicationBook medication,
   required AppSettings settings,
   ChildCardBook? childCards,
+  GuideProfile? guide,
   DateTime Function()? clock,
 }) {
   final registry = ActionRegistry(clock: clock)
@@ -30,6 +32,7 @@ ActionRegistry buildAppActions({
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
   if (childCards != null) registry.registerAll(childCardActions(childCards));
+  if (guide != null) registry.registerAll(guideActions(guide));
   return registry;
 }
 
@@ -712,6 +715,189 @@ List<AppAction> childCardActions(ChildCardBook book) => [
       return const ActionResult(
         facts: {'deleted': true},
         show: Presentation(AppScreen.childCards),
+      );
+    },
+  ),
+];
+
+// ---------------------------------------------------------------- Lina
+
+const _nameParam = ParamSpec(
+  'name',
+  ParamKind.text,
+  'The name; empty for none.',
+  required: true,
+  sensitive: true,
+);
+
+/// Lina's own settings (HUM-04).  Keeping something in mind is personal
+/// data, so it waits for the traveler's tap; so does forgetting everything.
+List<AppAction> guideActions(GuideProfile p) => [
+  AppAction(
+    const ActionSpec(
+      name: 'guide.profile',
+      description:
+          'What Lina knows about herself and the traveler: her name, what '
+          'she calls them, her tone and what she remembers.',
+      risk: ActionRisk.look,
+    ),
+    (_) async => ActionResult(
+      facts: {
+        'name': p.name,
+        'callMe': p.callMe,
+        'tone': p.tone.name,
+        'memories': [
+          for (final m in p.memories) {'id': m.id, 'text': m.text},
+        ],
+      },
+      show: const Presentation(AppScreen.guideProfile),
+    ),
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'guide.setName',
+      description: 'Renames Lina; an empty name gives her back her own.',
+      risk: ActionRisk.change,
+      params: [_nameParam],
+    ),
+    (a) async {
+      final before = p.name;
+      await p.setName(a.need<String>('name'));
+      final after = p.name;
+      return ActionResult(
+        facts: {'name': after},
+        show: const Presentation(AppScreen.guideProfile),
+        undoable: () => p.name == after,
+        undo: () async {
+          if (p.name != after) return false;
+          await p.setName(before);
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'guide.setCallMe',
+      description: 'Sets the name Lina uses for the traveler; empty for none.',
+      risk: ActionRisk.change,
+      params: [_nameParam],
+    ),
+    (a) async {
+      final before = p.callMe;
+      await p.setCallMe(a.need<String>('name'));
+      final after = p.callMe;
+      return ActionResult(
+        facts: {'callMe': after},
+        show: const Presentation(AppScreen.guideProfile),
+        undoable: () => p.callMe == after,
+        undo: () async {
+          if (p.callMe != after) return false;
+          await p.setCallMe(before);
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    ActionSpec(
+      name: 'guide.setTone',
+      description: 'Sets how Lina talks.',
+      risk: ActionRisk.change,
+      params: [
+        ParamSpec(
+          'tone',
+          ParamKind.choice,
+          'The tone.',
+          required: true,
+          choices: [for (final t in GuideTone.values) t.name],
+        ),
+      ],
+    ),
+    (a) async {
+      final before = p.tone;
+      final after = GuideTone.values.byName(a.need<String>('tone'));
+      await p.setTone(after);
+      return ActionResult(
+        facts: {'tone': after.name},
+        show: const Presentation(AppScreen.guideProfile),
+        undoable: () => p.tone == after,
+        undo: () async {
+          if (p.tone != after) return false;
+          await p.setTone(before);
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'guide.remember',
+      description:
+          'Keeps something the traveler wants Lina to keep in mind, on this '
+          'phone only (an allergy, a preference, a contact).',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec(
+          'text',
+          ParamKind.text,
+          'What to remember, in the traveler\'s words.',
+          required: true,
+          sensitive: true,
+        ),
+      ],
+    ),
+    (a) async {
+      final m = await p.remember(a.need<String>('text'), a.now);
+      return ActionResult(
+        facts: {'id': m.id},
+        show: const Presentation(AppScreen.guideProfile),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'guide.forget',
+      description: 'Forgets one thing Lina remembers.',
+      risk: ActionRisk.change,
+      params: [
+        ParamSpec(
+          'memoryId',
+          ParamKind.text,
+          'The id, from guide.profile.',
+          required: true,
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.need<String>('memoryId');
+      final m = p.memory(id);
+      if (m == null) throw ArgumentError.value(id, 'memoryId');
+      final index = p.memories.indexOf(m);
+      await p.forget(id);
+      return ActionResult(
+        facts: const {'forgotten': true},
+        show: const Presentation(AppScreen.guideProfile),
+        undoable: () => p.memory(id) == null,
+        undo: () async {
+          if (p.memory(id) != null) return false;
+          await p.restore(m, index);
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'guide.forgetAll',
+      description: 'Forgets everything Lina remembers.',
+      risk: ActionRisk.commit,
+    ),
+    (_) async {
+      await p.forgetAll();
+      return const ActionResult(
+        facts: {'forgotten': true},
+        show: Presentation(AppScreen.guideProfile),
       );
     },
   ),

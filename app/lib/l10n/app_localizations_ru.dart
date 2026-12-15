@@ -808,4 +808,97 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'Фото ещё сохраняется, поэтому карточка не удалена. Нажмите «Удалить» ещё раз чуть позже.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name и вы';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'Её имя, как она к вам обращается и что она помнит';
+
+  @override
+  String get guideNotPerson => 'Ваш ИИ-гид, а не человек';
+
+  @override
+  String get guideNameLabel => 'Её имя';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Оставьте пустым, чтобы было $name.';
+  }
+
+  @override
+  String get callMeLabel => 'Как она к вам обращается';
+
+  @override
+  String get callMeNotSet => 'Не задано';
+
+  @override
+  String get callMeHint => 'Хранится только на этом телефоне.';
+
+  @override
+  String get toneLabel => 'Как она говорит';
+
+  @override
+  String get toneFriendly => 'Дружелюбно';
+
+  @override
+  String get toneProfessional => 'Деловито';
+
+  @override
+  String get tonePlayful => 'Весело';
+
+  @override
+  String toneNote(String name) {
+    return '$name будет так говорить, когда сможет с вами разговаривать.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'Что помнит $name';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Хранится только на этом телефоне. $name будет использовать это, чтобы помогать вам, когда сможет с вами разговаривать. Удаляйте что угодно в любой момент.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Пока ничего. Добавьте то, что ей стоит помнить, например аллергию или любимую еду.';
+
+  @override
+  String get memoryAdd => 'Добавить';
+
+  @override
+  String get memoryAddHint => 'Например: у меня аллергия на орехи';
+
+  @override
+  String get memoryForget => 'Забыть это';
+
+  @override
+  String get memoriesForgetAll => 'Забыть всё';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'Пусть $name забудет всё, что помнит? Это нельзя отменить.';
+  }
+
+  @override
+  String get memoryForgotten => 'Забыто';
+
+  @override
+  String get actionUndo => 'Отменить';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name помнит до 50 вещей. Удалите одну, чтобы добавить другую.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Здравствуйте, $you! Я $name, ваш ИИ-гид. Я помогу найти дорогу, поговорить с людьми и путешествовать безопасно.';
+  }
 }

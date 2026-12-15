@@ -782,4 +782,95 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       '사진을 아직 저장 중이어서 카드가 삭제되지 않았습니다. 잠시 후 다시 삭제를 눌러 주세요.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name와 나';
+  }
+
+  @override
+  String get linaAndYouHint => '이름, 나를 부르는 호칭, 기억하는 것';
+
+  @override
+  String get guideNotPerson => '사람이 아닌 AI 가이드예요';
+
+  @override
+  String get guideNameLabel => '이름';
+
+  @override
+  String guideNameHint(String name) {
+    return '비워 두면 $name로 돼요.';
+  }
+
+  @override
+  String get callMeLabel => '나를 부르는 호칭';
+
+  @override
+  String get callMeNotSet => '설정 안 함';
+
+  @override
+  String get callMeHint => '이 휴대폰에만 저장돼요.';
+
+  @override
+  String get toneLabel => '말투';
+
+  @override
+  String get toneFriendly => '친근하게';
+
+  @override
+  String get toneProfessional => '격식 있게';
+
+  @override
+  String get tonePlayful => '유쾌하게';
+
+  @override
+  String toneNote(String name) {
+    return '$name가 대화할 수 있게 되면 이 말투를 써요.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return '$name가 기억하는 것';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return '이 휴대폰에만 저장돼요. $name가 대화할 수 있게 되면 이것으로 도와드려요. 언제든지 무엇이든 지울 수 있어요.';
+  }
+
+  @override
+  String get memoriesEmpty => '아직 없어요. 알레르기나 좋아하는 음식처럼 기억해 줬으면 하는 것을 추가하세요.';
+
+  @override
+  String get memoryAdd => '추가하기';
+
+  @override
+  String get memoryAddHint => '예: 견과류 알레르기가 있어요';
+
+  @override
+  String get memoryForget => '잊기';
+
+  @override
+  String get memoriesForgetAll => '모두 잊기';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '$name가 기억하는 것을 모두 잊을까요? 되돌릴 수 없어요.';
+  }
+
+  @override
+  String get memoryForgotten => '잊었어요';
+
+  @override
+  String get actionUndo => '되돌리기';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name는 최대 50개까지 기억해요. 새로 추가하려면 하나를 지우세요.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return '안녕하세요, $you 님! 저는 AI 가이드 $name예요. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
+  }
 }

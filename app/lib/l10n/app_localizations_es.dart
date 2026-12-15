@@ -811,4 +811,96 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'La foto todavía se está guardando, así que la tarjeta no se ha eliminado. Vuelve a pulsar Eliminar en un momento.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name y tú';
+  }
+
+  @override
+  String get linaAndYouHint => 'Su nombre, cómo te llama y lo que recuerda';
+
+  @override
+  String get guideNotPerson => 'Tu guía con IA, no una persona';
+
+  @override
+  String get guideNameLabel => 'Su nombre';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Déjalo vacío para usar $name.';
+  }
+
+  @override
+  String get callMeLabel => 'Cómo te llama';
+
+  @override
+  String get callMeNotSet => 'Sin definir';
+
+  @override
+  String get callMeHint => 'Solo se guarda en este teléfono.';
+
+  @override
+  String get toneLabel => 'Cómo habla';
+
+  @override
+  String get toneFriendly => 'Cercana';
+
+  @override
+  String get toneProfessional => 'Profesional';
+
+  @override
+  String get tonePlayful => 'Divertida';
+
+  @override
+  String toneNote(String name) {
+    return '$name lo usará cuando pueda hablar contigo.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'Lo que recuerda $name';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Solo se guarda en este teléfono. $name lo usará para ayudarte cuando pueda hablar contigo. Puedes borrar lo que quieras cuando quieras.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Todavía nada. Añade cosas que deba tener en cuenta, como una alergia o tu comida favorita.';
+
+  @override
+  String get memoryAdd => 'Añadir algo';
+
+  @override
+  String get memoryAddHint => 'Por ejemplo: soy alérgico a los frutos secos';
+
+  @override
+  String get memoryForget => 'Olvidar esto';
+
+  @override
+  String get memoriesForgetAll => 'Olvidarlo todo';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '¿Quieres que $name olvide todo lo que recuerda? No se puede deshacer.';
+  }
+
+  @override
+  String get memoryForgotten => 'Olvidado';
+
+  @override
+  String get actionUndo => 'Deshacer';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name recuerda hasta 50 cosas. Borra una para añadir otra.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return '¡Hola, $you! Soy $name, tu guía con IA. Te ayudaré a orientarte, hablar con la gente y viajar con seguridad.';
+  }
 }

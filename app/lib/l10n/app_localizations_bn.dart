@@ -806,4 +806,97 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'ছবিটি এখনও সংরক্ষিত হচ্ছে, তাই কার্ডটি মোছা হয়নি। একটু পরে আবার মুছুন চাপুন।';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name আর আপনি';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'তার নাম, সে আপনাকে কী বলে ডাকে আর সে কী মনে রাখে';
+
+  @override
+  String get guideNotPerson => 'আপনার এআই গাইড, কোনো মানুষ নয়';
+
+  @override
+  String get guideNameLabel => 'তার নাম';
+
+  @override
+  String guideNameHint(String name) {
+    return '$name রাখতে খালি রাখুন।';
+  }
+
+  @override
+  String get callMeLabel => 'সে আপনাকে কী বলে ডাকে';
+
+  @override
+  String get callMeNotSet => 'ঠিক করা নেই';
+
+  @override
+  String get callMeHint => 'শুধু এই ফোনেই রাখা হয়।';
+
+  @override
+  String get toneLabel => 'সে কীভাবে কথা বলে';
+
+  @override
+  String get toneFriendly => 'বন্ধুসুলভ';
+
+  @override
+  String get toneProfessional => 'পেশাদার';
+
+  @override
+  String get tonePlayful => 'মজাদার';
+
+  @override
+  String toneNote(String name) {
+    return '$name আপনার সাথে কথা বলতে পারলে এটি ব্যবহার করবে।';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return '$name যা মনে রাখে';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'শুধু এই ফোনেই রাখা হয়। $name আপনার সাথে কথা বলতে পারলে এগুলো দিয়ে আপনাকে সাহায্য করবে। যেকোনো সময় যেকোনো কিছু মুছে ফেলুন।';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'এখনও কিছু নেই। মনে রাখার মতো কিছু যোগ করুন, যেমন কোনো অ্যালার্জি বা প্রিয় খাবার।';
+
+  @override
+  String get memoryAdd => 'কিছু যোগ করুন';
+
+  @override
+  String get memoryAddHint => 'যেমন: আমার বাদামে অ্যালার্জি আছে';
+
+  @override
+  String get memoryForget => 'এটা ভুলে যাও';
+
+  @override
+  String get memoriesForgetAll => 'সব ভুলে যাও';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '$name যা মনে রাখে সব ভুলে যাবে? এটি ফেরানো যাবে না।';
+  }
+
+  @override
+  String get memoryForgotten => 'ভুলে গেছে';
+
+  @override
+  String get actionUndo => 'আগের অবস্থায় ফেরান';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name সর্বোচ্চ ৫০টি জিনিস মনে রাখে। নতুন যোগ করতে একটি মুছুন।';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'নমস্কার, $you! আমি $name, আপনার এআই গাইড। পথ খুঁজে পেতে, মানুষের সাথে কথা বলতে আর ভ্রমণে নিরাপদ থাকতে আমি আপনাকে সাহায্য করব।';
+  }
 }

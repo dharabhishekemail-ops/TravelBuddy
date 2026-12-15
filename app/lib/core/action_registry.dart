@@ -182,6 +182,7 @@ enum AppScreen {
   childCard,
   interpreter,
   guide,
+  guideProfile,
   settings,
 }
 

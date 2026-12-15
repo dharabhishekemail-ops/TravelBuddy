@@ -807,4 +807,97 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'A foto ainda está sendo salva, então o cartão não foi excluído. Toque em Excluir de novo daqui a pouco.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name e você';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'O nome dela, como ela chama você e o que ela lembra';
+
+  @override
+  String get guideNotPerson => 'Sua guia com IA, não uma pessoa';
+
+  @override
+  String get guideNameLabel => 'Nome dela';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Deixe vazio para usar $name.';
+  }
+
+  @override
+  String get callMeLabel => 'Como ela chama você';
+
+  @override
+  String get callMeNotSet => 'Não definido';
+
+  @override
+  String get callMeHint => 'Guardado só neste celular.';
+
+  @override
+  String get toneLabel => 'Como ela fala';
+
+  @override
+  String get toneFriendly => 'Simpática';
+
+  @override
+  String get toneProfessional => 'Profissional';
+
+  @override
+  String get tonePlayful => 'Divertida';
+
+  @override
+  String toneNote(String name) {
+    return 'A $name vai usar isso quando puder conversar com você.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'O que a $name lembra';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Guardado só neste celular. A $name vai usar isso para ajudar você quando puder conversar com você. Apague o que quiser, quando quiser.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Nada ainda. Adicione coisas para ela lembrar, como uma alergia ou sua comida favorita.';
+
+  @override
+  String get memoryAdd => 'Adicionar algo';
+
+  @override
+  String get memoryAddHint => 'Por exemplo: tenho alergia a castanhas';
+
+  @override
+  String get memoryForget => 'Esquecer isto';
+
+  @override
+  String get memoriesForgetAll => 'Esquecer tudo';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'Esquecer tudo o que a $name lembra? Não é possível desfazer.';
+  }
+
+  @override
+  String get memoryForgotten => 'Esquecido';
+
+  @override
+  String get actionUndo => 'Desfazer';
+
+  @override
+  String memoriesFull(String name) {
+    return 'A $name guarda até 50 coisas. Apague uma para adicionar outra.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Olá, $you! Sou a $name, sua guia com IA. Vou ajudar você a se orientar, conversar com as pessoas e viajar com segurança.';
+  }
 }

@@ -808,4 +808,97 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'Foto masih disimpan, jadi kartu belum dihapus. Coba Hapus lagi sebentar lagi.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name dan Anda';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'Namanya, panggilannya untuk Anda, dan apa yang ia ingat';
+
+  @override
+  String get guideNotPerson => 'Pemandu AI Anda, bukan manusia';
+
+  @override
+  String get guideNameLabel => 'Namanya';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Kosongkan untuk memakai $name.';
+  }
+
+  @override
+  String get callMeLabel => 'Panggilannya untuk Anda';
+
+  @override
+  String get callMeNotSet => 'Belum diatur';
+
+  @override
+  String get callMeHint => 'Hanya disimpan di ponsel ini.';
+
+  @override
+  String get toneLabel => 'Cara ia berbicara';
+
+  @override
+  String get toneFriendly => 'Ramah';
+
+  @override
+  String get toneProfessional => 'Profesional';
+
+  @override
+  String get tonePlayful => 'Ceria';
+
+  @override
+  String toneNote(String name) {
+    return '$name akan memakainya setelah ia bisa berbicara dengan Anda.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'Yang diingat $name';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Hanya disimpan di ponsel ini. $name akan memakainya untuk membantu Anda setelah ia bisa berbicara dengan Anda. Hapus apa saja kapan saja.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Belum ada. Tambahkan hal yang perlu diingat, seperti alergi atau makanan favorit.';
+
+  @override
+  String get memoryAdd => 'Tambahkan sesuatu';
+
+  @override
+  String get memoryAddHint => 'Contoh: saya alergi kacang';
+
+  @override
+  String get memoryForget => 'Lupakan ini';
+
+  @override
+  String get memoriesForgetAll => 'Lupakan semuanya';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'Lupakan semua yang diingat $name? Tindakan ini tidak dapat dibatalkan.';
+  }
+
+  @override
+  String get memoryForgotten => 'Dilupakan';
+
+  @override
+  String get actionUndo => 'Urungkan';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name mengingat hingga 50 hal. Hapus satu untuk menambah yang lain.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Halo, $you! Saya $name, pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.';
+  }
 }

@@ -12,6 +12,7 @@ import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/core/app_actions.dart';
+import 'package:travelbuddy/guide/guide_profile.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
@@ -38,12 +39,13 @@ class NamePhotos implements PhotoStore {
 final now = DateTime.utc(2027, 3, 1, 7, 30);
 
 class World {
-  World(this.trips, this.medication, this.settings, this.cards)
+  World(this.trips, this.medication, this.settings, this.cards, [this.guide])
     : registry = buildAppActions(
         trips: trips,
         medication: medication,
         settings: settings,
         childCards: cards,
+        guide: guide,
         clock: () => now,
       );
 
@@ -51,6 +53,7 @@ class World {
   final MedicationBook medication;
   final AppSettings settings;
   final ChildCardBook cards;
+  final GuideProfile? guide;
   final ActionRegistry registry;
 
   static Future<World> make() async {
@@ -60,6 +63,7 @@ class World {
       await currentMedication(),
       settings,
       await ChildCardBook.load(photos: NamePhotos()),
+      await GuideProfile.load(),
     );
   }
 
@@ -436,7 +440,15 @@ void main() {
         for (final s in w.registry.specs)
           if (s.risk == ActionRisk.change) s.name,
       ];
-      expect(changes, {'trip.create', 'trip.update', 'trip.setActive'});
+      expect(changes.toSet(), {
+        'trip.create',
+        'trip.update',
+        'trip.setActive',
+        'guide.setName',
+        'guide.setCallMe',
+        'guide.setTone',
+        'guide.forget',
+      });
     });
   });
 
@@ -468,6 +480,13 @@ void main() {
       'setThemeMode',
       'setTextScale',
       'setReduceMotion',
+      'setName',
+      'setCallMe',
+      'setTone',
+      'remember',
+      'forget',
+      'restore',
+      'forgetAll',
     ];
     const owners = {
       'core/app_actions.dart',
@@ -475,11 +494,12 @@ void main() {
       'medication/medication_book.dart',
       'kids/child_card_book.dart',
       'settings/app_settings.dart',
+      'guide/guide_profile.dart',
     };
 
     test('screens change data only through actions', () {
       final pattern = RegExp(
-        r'\b(?:book|settings|medication|cards)\s*\.\s*'
+        r'\b(?:book|settings|medication|cards|profile|guide)\s*\.\s*'
         '(${mutators.join('|')})'
         r'\s*\(',
       );

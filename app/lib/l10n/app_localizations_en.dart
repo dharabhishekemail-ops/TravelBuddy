@@ -804,4 +804,97 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'The photo is still being saved, so the card was not deleted. Try Delete again in a moment.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name and you';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'Her name, what she calls you and what she remembers';
+
+  @override
+  String get guideNotPerson => 'Your AI guide, not a person';
+
+  @override
+  String get guideNameLabel => 'Her name';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Leave empty to use $name.';
+  }
+
+  @override
+  String get callMeLabel => 'What she calls you';
+
+  @override
+  String get callMeNotSet => 'Not set';
+
+  @override
+  String get callMeHint => 'Kept only on this phone.';
+
+  @override
+  String get toneLabel => 'How she talks';
+
+  @override
+  String get toneFriendly => 'Friendly';
+
+  @override
+  String get toneProfessional => 'Professional';
+
+  @override
+  String get tonePlayful => 'Playful';
+
+  @override
+  String toneNote(String name) {
+    return '$name uses this once she can talk with you.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'What $name remembers';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Kept only on this phone. $name will use these to help you once she can talk with you. Delete anything at any time.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Nothing yet. Add things to keep in mind, like an allergy or a favourite food.';
+
+  @override
+  String get memoryAdd => 'Add something';
+
+  @override
+  String get memoryAddHint => 'For example: I\'m allergic to nuts';
+
+  @override
+  String get memoryForget => 'Forget this';
+
+  @override
+  String get memoriesForgetAll => 'Forget everything';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'Forget everything $name remembers? This cannot be undone.';
+  }
+
+  @override
+  String get memoryForgotten => 'Forgotten';
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name keeps up to 50 things. Forget one to add another.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Hello, $you! I\'m $name, your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.';
+  }
 }

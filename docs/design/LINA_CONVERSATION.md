@@ -48,7 +48,7 @@ Lina run the same action, with the same checks, so they cannot disagree.
 | Name in the app, greeting, labels in 18 languages | nothing | done 14-Dec-2026 ("Meet Lina": she cannot hold a conversation yet, so the button does not promise one) |
 | Action registry for the existing screens and the parity tests | nothing | done 14-Dec-2026: `lib/core/action_registry.dart`, `lib/core/app_actions.dart`; 23 actions (app, trips, medicine, settings, child cards); every screen change goes through them (a test scans the code); look / change / commit levels; Lina's commit requests are prepared for a tap through the existing DAT-04 gate; changes by Lina carry Undo; the declarations an AI model calls are generated from the same specs. Not offered to Lina, by design: typing a medicine (MED-01) and photo files |
 | Presenter (open and highlight from an action result) | registry | next |
-| "Lina and you" screen: her name, your name, tone, memory list | nothing | next |
+| "Lina and you" screen: her name, your name, tone, memory list | nothing | done 15-Dec-2026: `lib/guide/guide_profile.dart`, `guide_profile_screen.dart`; reached from More and the guide screen; seven actions (guide.profile, setName, setCallMe, setTone, remember, forget, forgetAll; remembering and forgetting everything need a tap); her greeting uses your name; tone and memories say honestly that they take effect once she can talk |
 | Conversation engine, speech recognition, any language | the model key and budget (WP-11, Abhishek's cost decision) | waiting |
 | Camera context in conversation | WP-11 and HUM-02 | waiting |
 | Routes and maps (the ticket office example) | a maps and transit source (WP-20, cost decision) | waiting |

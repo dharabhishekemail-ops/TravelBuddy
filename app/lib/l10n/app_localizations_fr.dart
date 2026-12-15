@@ -813,4 +813,97 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'La photo est encore en cours d\'enregistrement : la carte n\'a pas été supprimée. Réessayez Supprimer dans un instant.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name et vous';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'Son nom, comment elle vous appelle et ce dont elle se souvient';
+
+  @override
+  String get guideNotPerson => 'Votre guide IA, pas une personne';
+
+  @override
+  String get guideNameLabel => 'Son nom';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Laissez vide pour garder $name.';
+  }
+
+  @override
+  String get callMeLabel => 'Comment elle vous appelle';
+
+  @override
+  String get callMeNotSet => 'Non défini';
+
+  @override
+  String get callMeHint => 'Conservé uniquement sur ce téléphone.';
+
+  @override
+  String get toneLabel => 'Sa façon de parler';
+
+  @override
+  String get toneFriendly => 'Chaleureuse';
+
+  @override
+  String get toneProfessional => 'Professionnelle';
+
+  @override
+  String get tonePlayful => 'Enjouée';
+
+  @override
+  String toneNote(String name) {
+    return '$name l\'utilisera dès qu\'elle pourra discuter avec vous.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'Ce dont $name se souvient';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Conservé uniquement sur ce téléphone. $name s\'en servira pour vous aider dès qu\'elle pourra discuter avec vous. Supprimez ce que vous voulez, quand vous voulez.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Rien pour l\'instant. Ajoutez ce qu\'elle doit garder en tête, comme une allergie ou votre plat préféré.';
+
+  @override
+  String get memoryAdd => 'Ajouter quelque chose';
+
+  @override
+  String get memoryAddHint => 'Par exemple : je suis allergique aux noix';
+
+  @override
+  String get memoryForget => 'Oublier';
+
+  @override
+  String get memoriesForgetAll => 'Tout oublier';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '$name doit-elle oublier tout ce dont elle se souvient ? Action irréversible.';
+  }
+
+  @override
+  String get memoryForgotten => 'Oublié';
+
+  @override
+  String get actionUndo => 'Annuler';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name retient jusqu\'à 50 éléments. Supprimez-en un pour en ajouter un autre.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Bonjour, $you ! Je suis $name, votre guide IA. Je vous aiderai à trouver votre chemin, à parler avec les gens et à voyager en sécurité.';
+  }
 }

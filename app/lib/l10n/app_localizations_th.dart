@@ -803,4 +803,97 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'ยังบันทึกรูปภาพอยู่ จึงยังไม่ได้ลบบัตร ลองกดลบอีกครั้งในอีกสักครู่';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name กับคุณ';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'ชื่อของเธอ ชื่อที่เธอเรียกคุณ และสิ่งที่เธอจำได้';
+
+  @override
+  String get guideNotPerson => 'ไกด์ AI ของคุณ ไม่ใช่คนจริง';
+
+  @override
+  String get guideNameLabel => 'ชื่อของเธอ';
+
+  @override
+  String guideNameHint(String name) {
+    return 'เว้นว่างไว้เพื่อใช้ชื่อ $name';
+  }
+
+  @override
+  String get callMeLabel => 'ชื่อที่เธอเรียกคุณ';
+
+  @override
+  String get callMeNotSet => 'ยังไม่ได้ตั้ง';
+
+  @override
+  String get callMeHint => 'เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น';
+
+  @override
+  String get toneLabel => 'วิธีพูดของเธอ';
+
+  @override
+  String get toneFriendly => 'เป็นกันเอง';
+
+  @override
+  String get toneProfessional => 'เป็นทางการ';
+
+  @override
+  String get tonePlayful => 'สนุกสนาน';
+
+  @override
+  String toneNote(String name) {
+    return '$name จะใช้สิ่งนี้เมื่อเธอคุยกับคุณได้';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'สิ่งที่ $name จำได้';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'เก็บไว้ในโทรศัพท์เครื่องนี้เท่านั้น $name จะใช้สิ่งเหล่านี้ช่วยคุณเมื่อเธอคุยกับคุณได้ ลบสิ่งใดก็ได้ทุกเมื่อ';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'ยังไม่มี เพิ่มสิ่งที่อยากให้เธอจำไว้ เช่น อาการแพ้หรืออาหารที่ชอบ';
+
+  @override
+  String get memoryAdd => 'เพิ่ม';
+
+  @override
+  String get memoryAddHint => 'ตัวอย่าง: ฉันแพ้ถั่ว';
+
+  @override
+  String get memoryForget => 'ลืมสิ่งนี้';
+
+  @override
+  String get memoriesForgetAll => 'ลืมทั้งหมด';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'ให้ $name ลืมทุกอย่างที่จำไว้ใช่ไหม ย้อนกลับไม่ได้';
+  }
+
+  @override
+  String get memoryForgotten => 'ลืมแล้ว';
+
+  @override
+  String get actionUndo => 'เลิกทำ';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name จำได้สูงสุด 50 อย่าง ลบหนึ่งอย่างเพื่อเพิ่มอย่างใหม่';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'สวัสดีค่ะ คุณ$you! ฉันชื่อ$name ไกด์ AI ของคุณ ฉันจะช่วยคุณหาทาง คุยกับผู้คน และเดินทางอย่างปลอดภัยค่ะ';
+  }
 }

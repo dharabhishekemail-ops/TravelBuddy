@@ -778,4 +778,95 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       '写真をまだ保存中のため、カードは削除されていません。少し待ってからもう一度「削除」を押してください。';
+
+  @override
+  String linaAndYou(String name) {
+    return '$nameとあなた';
+  }
+
+  @override
+  String get linaAndYouHint => '名前、あなたの呼び方、覚えていること';
+
+  @override
+  String get guideNotPerson => 'あなたのAIガイドです（人間ではありません）';
+
+  @override
+  String get guideNameLabel => '名前';
+
+  @override
+  String guideNameHint(String name) {
+    return '空欄にすると$nameになります。';
+  }
+
+  @override
+  String get callMeLabel => 'あなたの呼び方';
+
+  @override
+  String get callMeNotSet => '未設定';
+
+  @override
+  String get callMeHint => 'このスマートフォンにのみ保存されます。';
+
+  @override
+  String get toneLabel => '話し方';
+
+  @override
+  String get toneFriendly => 'フレンドリー';
+
+  @override
+  String get toneProfessional => 'ていねい';
+
+  @override
+  String get tonePlayful => '陽気';
+
+  @override
+  String toneNote(String name) {
+    return '会話ができるようになると、$nameがこの話し方を使います。';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return '$nameが覚えていること';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'このスマートフォンにのみ保存されます。会話ができるようになると、$nameがあなたを手助けするために使います。いつでも削除できます。';
+  }
+
+  @override
+  String get memoriesEmpty => 'まだありません。アレルギーや好きな食べ物など、覚えておいてほしいことを追加しましょう。';
+
+  @override
+  String get memoryAdd => '追加する';
+
+  @override
+  String get memoryAddHint => '例：ナッツアレルギーがあります';
+
+  @override
+  String get memoryForget => '忘れる';
+
+  @override
+  String get memoriesForgetAll => 'すべて忘れる';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '$nameが覚えていることをすべて忘れますか？元に戻せません。';
+  }
+
+  @override
+  String get memoryForgotten => '忘れました';
+
+  @override
+  String get actionUndo => '元に戻す';
+
+  @override
+  String memoriesFull(String name) {
+    return '$nameが覚えられるのは50件までです。追加するには1件削除してください。';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'こんにちは、$youさん！AIガイドの$nameです。道案内や人との会話、安全な旅をお手伝いします。';
+  }
 }

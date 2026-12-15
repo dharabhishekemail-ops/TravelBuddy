@@ -772,6 +772,97 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get childCardDeleteWaiting => '照片仍在保存中，因此卡片尚未删除。请稍后再点“删除”。';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name和你';
+  }
+
+  @override
+  String get linaAndYouHint => '她的名字、她怎么称呼你、她记得什么';
+
+  @override
+  String get guideNotPerson => '你的 AI 向导，不是真人';
+
+  @override
+  String get guideNameLabel => '她的名字';
+
+  @override
+  String guideNameHint(String name) {
+    return '留空则使用 $name。';
+  }
+
+  @override
+  String get callMeLabel => '她怎么称呼你';
+
+  @override
+  String get callMeNotSet => '未设置';
+
+  @override
+  String get callMeHint => '仅保存在这部手机上。';
+
+  @override
+  String get toneLabel => '她的说话方式';
+
+  @override
+  String get toneFriendly => '亲切';
+
+  @override
+  String get toneProfessional => '专业';
+
+  @override
+  String get tonePlayful => '活泼';
+
+  @override
+  String toneNote(String name) {
+    return '等$name能和你对话时会使用这个设置。';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return '$name记得的事';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return '仅保存在这部手机上。等$name能和你对话时，会用这些来帮助你。随时可以删除任何内容。';
+  }
+
+  @override
+  String get memoriesEmpty => '还没有内容。添加需要她记住的事，比如过敏或爱吃的东西。';
+
+  @override
+  String get memoryAdd => '添加';
+
+  @override
+  String get memoryAddHint => '例如：我对坚果过敏';
+
+  @override
+  String get memoryForget => '忘记这条';
+
+  @override
+  String get memoriesForgetAll => '全部忘记';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '要让$name忘记她记得的所有事吗？此操作无法撤销。';
+  }
+
+  @override
+  String get memoryForgotten => '已忘记';
+
+  @override
+  String get actionUndo => '撤销';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name最多记住 50 件事。删除一件才能添加新的。';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return '你好，$you！我是$name，你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1541,4 +1632,95 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get childCardDeleteWaiting => '照片仍在儲存中，因此卡片尚未刪除。請稍後再點「刪除」。';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name和你';
+  }
+
+  @override
+  String get linaAndYouHint => '她的名字、她怎麼稱呼你、她記得什麼';
+
+  @override
+  String get guideNotPerson => '你的 AI 導遊，不是真人';
+
+  @override
+  String get guideNameLabel => '她的名字';
+
+  @override
+  String guideNameHint(String name) {
+    return '留空則使用 $name。';
+  }
+
+  @override
+  String get callMeLabel => '她怎麼稱呼你';
+
+  @override
+  String get callMeNotSet => '未設定';
+
+  @override
+  String get callMeHint => '僅儲存在這支手機上。';
+
+  @override
+  String get toneLabel => '她的說話方式';
+
+  @override
+  String get toneFriendly => '親切';
+
+  @override
+  String get toneProfessional => '專業';
+
+  @override
+  String get tonePlayful => '活潑';
+
+  @override
+  String toneNote(String name) {
+    return '等$name能和你對話時會使用這個設定。';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return '$name記得的事';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return '僅儲存在這支手機上。等$name能和你對話時，會用這些來幫助你。隨時可以刪除任何內容。';
+  }
+
+  @override
+  String get memoriesEmpty => '還沒有內容。新增需要她記住的事，例如過敏或愛吃的東西。';
+
+  @override
+  String get memoryAdd => '新增';
+
+  @override
+  String get memoryAddHint => '例如：我對堅果過敏';
+
+  @override
+  String get memoryForget => '忘記這則';
+
+  @override
+  String get memoriesForgetAll => '全部忘記';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '要讓$name忘記她記得的所有事嗎？此操作無法復原。';
+  }
+
+  @override
+  String get memoryForgotten => '已忘記';
+
+  @override
+  String get actionUndo => '復原';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name最多記住 50 件事。刪除一件才能新增。';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return '你好，$you！我是$name，你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。';
+  }
 }

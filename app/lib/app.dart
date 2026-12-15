@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/action_registry.dart';
 import 'core/app_actions.dart';
+import 'guide/guide_profile.dart';
 import 'kids/child_card_book.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/ui_locales.g.dart';
@@ -20,6 +21,7 @@ class TravelBuddyApp extends StatelessWidget {
     required this.book,
     required this.medication,
     this.childCards,
+    this.guide,
     this.home,
   });
 
@@ -31,6 +33,10 @@ class TravelBuddyApp extends StatelessWidget {
   /// open the cards may leave it out.
   final ChildCardBook? childCards;
 
+  /// The traveler's own Lina (HUM-04).  Always given by the app; tests that
+  /// do not use it may leave it out.
+  final GuideProfile? guide;
+
   /// Overridable for tests; defaults to the tabbed shell.
   final Widget? home;
 
@@ -38,7 +44,13 @@ class TravelBuddyApp extends StatelessWidget {
 
   Widget _withChildCards(Widget child) {
     final cards = childCards;
-    return cards == null ? child : ChildCardScope(book: cards, child: child);
+    final profile = guide;
+    final withCards = cards == null
+        ? child
+        : ChildCardScope(book: cards, child: child);
+    return profile == null
+        ? withCards
+        : GuideProfileScope(profile: profile, child: withCards);
   }
 
   @override
@@ -55,6 +67,7 @@ class TravelBuddyApp extends StatelessWidget {
               medication: medication,
               settings: settings,
               childCards: childCards,
+              guide: guide,
               child: ListenableBuilder(
                 listenable: settings,
                 builder: (context, _) => MaterialApp(
@@ -181,6 +194,7 @@ class _ActionHost extends StatefulWidget {
     required this.medication,
     required this.settings,
     required this.childCards,
+    required this.guide,
     required this.child,
   });
 
@@ -188,6 +202,7 @@ class _ActionHost extends StatefulWidget {
   final MedicationBook medication;
   final AppSettings settings;
   final ChildCardBook? childCards;
+  final GuideProfile? guide;
   final Widget child;
 
   @override
@@ -202,6 +217,7 @@ class _ActionHostState extends State<_ActionHost> {
     medication: widget.medication,
     settings: widget.settings,
     childCards: widget.childCards,
+    guide: widget.guide,
   );
 
   @override
@@ -210,7 +226,8 @@ class _ActionHostState extends State<_ActionHost> {
     if (old.trips != widget.trips ||
         old.medication != widget.medication ||
         old.settings != widget.settings ||
-        old.childCards != widget.childCards) {
+        old.childCards != widget.childCards ||
+        old.guide != widget.guide) {
       _registry.dispose();
       _registry = _build();
     }

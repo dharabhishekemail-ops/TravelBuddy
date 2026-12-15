@@ -8,6 +8,8 @@ import '../theme/tb_theme.dart';
 import 'guide_face.dart';
 import 'guide_voice.dart';
 import 'visemes.dart';
+import 'guide_profile.dart';
+import 'guide_profile_screen.dart';
 
 bool _guideShowing = false;
 
@@ -109,7 +111,12 @@ class _GuideScreenState extends State<GuideScreen> {
   Future<void> _hearOnce() async {
     final locale = Localizations.localeOf(context);
     final still = MediaQuery.disableAnimationsOf(context);
-    var text = AppLocalizations.of(context).guideGreeting(guideName(locale));
+    final profile = GuideProfileScope.maybeOf(context);
+    var text = guideGreetingFor(
+      AppLocalizations.of(context),
+      guideNameOf(context),
+      profile?.callMe,
+    );
     String? tag;
     for (final candidate in speechTagsFor(locale)) {
       if (await _voice.canSpeak(candidate)) {
@@ -125,8 +132,11 @@ class _GuideScreenState extends State<GuideScreen> {
       canSpeak = await _voice.canSpeak('en-US');
       fellBack = canSpeak && locale.languageCode != 'en';
       tag = 'en-US';
-      text = lookupAppLocalizations(const Locale('en'))
-          .guideGreeting(guideName(const Locale('en')));
+      text = guideGreetingFor(
+        lookupAppLocalizations(const Locale('en')),
+        profile?.name ?? guideName(const Locale('en')),
+        profile?.callMe,
+      );
     }
     if (_closed || !mounted) return;
     if (!canSpeak) {
@@ -180,10 +190,31 @@ class _GuideScreenState extends State<GuideScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final text = _spoken ?? l.guideGreeting(guideNameOf(context));
+    final text =
+        _spoken ??
+        guideGreetingFor(
+          l,
+          guideNameOf(context),
+          GuideProfileScope.maybeOf(context)?.callMe,
+        );
     final highlight = _speaking && _wordEnd > _wordStart;
     return Scaffold(
-      appBar: AppBar(title: Text(guideNameOf(context))),
+      appBar: AppBar(
+        title: Text(guideNameOf(context)),
+        actions: [
+          if (GuideProfileScope.maybeOf(context) != null)
+            IconButton(
+              key: const Key('guide-profile'),
+              tooltip: l.linaAndYou(guideNameOf(context)),
+              icon: const Icon(Icons.tune),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const GuideProfileScreen(),
+                ),
+              ),
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [

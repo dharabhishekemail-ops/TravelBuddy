@@ -812,4 +812,97 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'Das Foto wird noch gespeichert, daher wurde die Karte nicht gelöscht. Tippe gleich noch einmal auf Löschen.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name und du';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'Ihr Name, wie sie dich nennt und was sie sich merkt';
+
+  @override
+  String get guideNotPerson => 'Deine KI-Begleiterin, kein Mensch';
+
+  @override
+  String get guideNameLabel => 'Ihr Name';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Leer lassen für $name.';
+  }
+
+  @override
+  String get callMeLabel => 'Wie sie dich nennt';
+
+  @override
+  String get callMeNotSet => 'Nicht festgelegt';
+
+  @override
+  String get callMeHint => 'Nur auf diesem Telefon gespeichert.';
+
+  @override
+  String get toneLabel => 'Wie sie spricht';
+
+  @override
+  String get toneFriendly => 'Freundlich';
+
+  @override
+  String get toneProfessional => 'Sachlich';
+
+  @override
+  String get tonePlayful => 'Verspielt';
+
+  @override
+  String toneNote(String name) {
+    return '$name nutzt das, sobald sie mit dir sprechen kann.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'Was $name sich merkt';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Nur auf diesem Telefon gespeichert. $name nutzt das, um dir zu helfen, sobald sie mit dir sprechen kann. Du kannst jederzeit alles löschen.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Noch nichts. Füge hinzu, was sie wissen soll, etwa eine Allergie oder dein Lieblingsessen.';
+
+  @override
+  String get memoryAdd => 'Etwas hinzufügen';
+
+  @override
+  String get memoryAddHint => 'Zum Beispiel: Ich habe eine Nussallergie';
+
+  @override
+  String get memoryForget => 'Vergessen';
+
+  @override
+  String get memoriesForgetAll => 'Alles vergessen';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'Soll $name alles vergessen, was sie sich gemerkt hat? Das lässt sich nicht rückgängig machen.';
+  }
+
+  @override
+  String get memoryForgotten => 'Vergessen';
+
+  @override
+  String get actionUndo => 'Rückgängig';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name merkt sich bis zu 50 Dinge. Lösche eines, um ein neues hinzuzufügen.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Hallo, $you! Ich bin $name, dein KI-Guide. Ich helfe dir, den Weg zu finden, mit Menschen zu sprechen und auf deiner Reise sicher zu bleiben.';
+  }
 }

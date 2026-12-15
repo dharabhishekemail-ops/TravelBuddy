@@ -1511,6 +1511,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The photo is still being saved, so the card was not deleted. Try Delete again in a moment.'**
   String get childCardDeleteWaiting;
+
+  /// Title of the screen where the traveler personalises the guide; name is the guide's name
+  ///
+  /// In en, this message translates to:
+  /// **'{name} and you'**
+  String linaAndYou(String name);
+
+  /// Subtitle of the entry to the guide profile screen
+  ///
+  /// In en, this message translates to:
+  /// **'Her name, what she calls you and what she remembers'**
+  String get linaAndYouHint;
+
+  /// Shown under the guide's name
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI guide, not a person'**
+  String get guideNotPerson;
+
+  /// Label for the guide's name setting
+  ///
+  /// In en, this message translates to:
+  /// **'Her name'**
+  String get guideNameLabel;
+
+  /// Help under the guide name field; name is her default name
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to use {name}.'**
+  String guideNameHint(String name);
+
+  /// Label for the name the guide uses for the traveler
+  ///
+  /// In en, this message translates to:
+  /// **'What she calls you'**
+  String get callMeLabel;
+
+  /// Shown when the traveler has not given a name
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get callMeNotSet;
+
+  /// Help under the traveler's name field
+  ///
+  /// In en, this message translates to:
+  /// **'Kept only on this phone.'**
+  String get callMeHint;
+
+  /// Label for the guide's tone
+  ///
+  /// In en, this message translates to:
+  /// **'How she talks'**
+  String get toneLabel;
+
+  /// Tone option
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly'**
+  String get toneFriendly;
+
+  /// Tone option
+  ///
+  /// In en, this message translates to:
+  /// **'Professional'**
+  String get toneProfessional;
+
+  /// Tone option
+  ///
+  /// In en, this message translates to:
+  /// **'Playful'**
+  String get tonePlayful;
+
+  /// Honest note: tone takes effect when conversation exists
+  ///
+  /// In en, this message translates to:
+  /// **'{name} uses this once she can talk with you.'**
+  String toneNote(String name);
+
+  /// Heading of the list of things the guide keeps in mind
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} remembers'**
+  String memoriesTitle(String name);
+
+  /// Privacy note above the guide's memory list
+  ///
+  /// In en, this message translates to:
+  /// **'Kept only on this phone. {name} will use these to help you once she can talk with you. Delete anything at any time.'**
+  String memoriesPrivacy(String name);
+
+  /// Shown when the memory list is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. Add things to keep in mind, like an allergy or a favourite food.'**
+  String get memoriesEmpty;
+
+  /// Button and dialog title to add a thing to remember
+  ///
+  /// In en, this message translates to:
+  /// **'Add something'**
+  String get memoryAdd;
+
+  /// Hint in the field for a thing to remember
+  ///
+  /// In en, this message translates to:
+  /// **'For example: I\'m allergic to nuts'**
+  String get memoryAddHint;
+
+  /// Tooltip of the button that deletes one remembered thing
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this'**
+  String get memoryForget;
+
+  /// Button that deletes all remembered things
+  ///
+  /// In en, this message translates to:
+  /// **'Forget everything'**
+  String get memoriesForgetAll;
+
+  /// Confirmation before deleting all remembered things
+  ///
+  /// In en, this message translates to:
+  /// **'Forget everything {name} remembers? This cannot be undone.'**
+  String memoriesForgetAllConfirm(String name);
+
+  /// Snackbar after deleting one remembered thing
+  ///
+  /// In en, this message translates to:
+  /// **'Forgotten'**
+  String get memoryForgotten;
+
+  /// Undo button
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// Shown when the memory list is full
+  ///
+  /// In en, this message translates to:
+  /// **'{name} keeps up to 50 things. Forget one to add another.'**
+  String memoriesFull(String name);
+
+  /// The guide's greeting when the traveler gave a name; spoken and shown as the caption
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {you}! I\'m {name}, your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.'**
+  String guideGreetingNamed(String name, String you);
 }
 
 class _AppLocalizationsDelegate

@@ -807,4 +807,97 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'Fotoğraf hâlâ kaydediliyor, bu yüzden kart silinmedi. Biraz sonra Sil\'e yeniden dokunun.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name ve sen';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'Adı, sana nasıl hitap ettiği ve neleri hatırladığı';
+
+  @override
+  String get guideNotPerson => 'İnsan değil, yapay zekâ rehberin';
+
+  @override
+  String get guideNameLabel => 'Adı';
+
+  @override
+  String guideNameHint(String name) {
+    return '$name kalması için boş bırak.';
+  }
+
+  @override
+  String get callMeLabel => 'Sana nasıl hitap ediyor';
+
+  @override
+  String get callMeNotSet => 'Belirlenmedi';
+
+  @override
+  String get callMeHint => 'Yalnızca bu telefonda saklanır.';
+
+  @override
+  String get toneLabel => 'Nasıl konuşuyor';
+
+  @override
+  String get toneFriendly => 'Samimi';
+
+  @override
+  String get toneProfessional => 'Resmî';
+
+  @override
+  String get tonePlayful => 'Neşeli';
+
+  @override
+  String toneNote(String name) {
+    return '$name seninle konuşabildiğinde bunu kullanacak.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return '$name neleri hatırlıyor';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Yalnızca bu telefonda saklanır. $name seninle konuşabildiğinde sana yardım etmek için bunları kullanacak. İstediğini istediğin zaman sil.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Henüz bir şey yok. Bir alerji ya da en sevdiğin yemek gibi akılda tutulacak şeyler ekle.';
+
+  @override
+  String get memoryAdd => 'Bir şey ekle';
+
+  @override
+  String get memoryAddHint => 'Örneğin: fındık alerjim var';
+
+  @override
+  String get memoryForget => 'Bunu unut';
+
+  @override
+  String get memoriesForgetAll => 'Her şeyi unut';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return '$name hatırladığı her şeyi unutsun mu? Bu geri alınamaz.';
+  }
+
+  @override
+  String get memoryForgotten => 'Unutuldu';
+
+  @override
+  String get actionUndo => 'Geri al';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name en fazla 50 şey hatırlar. Yenisini eklemek için birini sil.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Merhaba, $you! Ben $name, yapay zekâ rehberin. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.';
+  }
 }

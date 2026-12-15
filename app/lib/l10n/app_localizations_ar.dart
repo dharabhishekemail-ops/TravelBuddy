@@ -803,4 +803,96 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'لا تزال الصورة قيد الحفظ، لذلك لم تُحذف البطاقة. اضغط «حذف» مرة أخرى بعد لحظة.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name وأنت';
+  }
+
+  @override
+  String get linaAndYouHint => 'اسمها، وما تناديك به، وما تتذكره';
+
+  @override
+  String get guideNotPerson => 'مرشدتك بالذكاء الاصطناعي، وليست إنسانًا';
+
+  @override
+  String get guideNameLabel => 'اسمها';
+
+  @override
+  String guideNameHint(String name) {
+    return 'اتركه فارغًا لاستخدام $name.';
+  }
+
+  @override
+  String get callMeLabel => 'ما تناديك به';
+
+  @override
+  String get callMeNotSet => 'غير محدد';
+
+  @override
+  String get callMeHint => 'يُحفظ على هذا الهاتف فقط.';
+
+  @override
+  String get toneLabel => 'طريقة كلامها';
+
+  @override
+  String get toneFriendly => 'ودودة';
+
+  @override
+  String get toneProfessional => 'مهنية';
+
+  @override
+  String get tonePlayful => 'مرحة';
+
+  @override
+  String toneNote(String name) {
+    return 'ستستخدم $name هذا عندما تستطيع التحدث معك.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'ما تتذكره $name';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'تُحفظ على هذا الهاتف فقط. ستستخدمها $name لمساعدتك عندما تستطيع التحدث معك. احذف أي شيء في أي وقت.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'لا شيء بعد. أضف أشياء تريدها أن تتذكرها، مثل حساسية أو طعامك المفضل.';
+
+  @override
+  String get memoryAdd => 'أضف شيئًا';
+
+  @override
+  String get memoryAddHint => 'مثال: لديّ حساسية من المكسرات';
+
+  @override
+  String get memoryForget => 'انسَ هذا';
+
+  @override
+  String get memoriesForgetAll => 'انسَ كل شيء';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'هل تريد أن تنسى $name كل ما تتذكره؟ لا يمكن التراجع عن ذلك.';
+  }
+
+  @override
+  String get memoryForgotten => 'نُسي';
+
+  @override
+  String get actionUndo => 'تراجع';
+
+  @override
+  String memoriesFull(String name) {
+    return 'تحتفظ $name بما يصل إلى 50 شيئًا. احذف واحدًا لإضافة آخر.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'مرحبًا يا $you! أنا $name، مرشدتك بالذكاء الاصطناعي. سأساعدك في معرفة طريقك والتحدث مع الناس والبقاء آمنًا في رحلتك.';
+  }
 }

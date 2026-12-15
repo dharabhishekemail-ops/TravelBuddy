@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../guide/guide_name.dart';
+import '../guide/guide_profile.dart';
+import '../guide/guide_profile_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../registry/coverage_screen.dart';
 import 'pass_screen.dart';
@@ -17,6 +20,14 @@ class MoreScreen extends StatelessWidget {
             .push(MaterialPageRoute<void>(builder: (_) => page));
     return ListView(
       children: [
+        if (GuideProfileScope.maybeOf(context) != null)
+          ListTile(
+            key: const Key('more-lina'),
+            leading: const Icon(Icons.face_retouching_natural_outlined),
+            title: Text(l.linaAndYou(guideNameOf(context))),
+            subtitle: Text(l.linaAndYouHint),
+            onTap: () => open(const GuideProfileScreen()),
+          ),
         ListTile(
           key: const Key('more-pass'),
           leading: const Icon(Icons.confirmation_number_outlined),

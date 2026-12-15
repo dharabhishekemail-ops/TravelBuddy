@@ -807,4 +807,98 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get childCardDeleteWaiting =>
       'Ảnh vẫn đang được lưu nên thẻ chưa bị xóa. Hãy thử Xóa lại sau giây lát.';
+
+  @override
+  String linaAndYou(String name) {
+    return '$name và bạn';
+  }
+
+  @override
+  String get linaAndYouHint =>
+      'Tên cô ấy, cách cô ấy gọi bạn và những gì cô ấy nhớ';
+
+  @override
+  String get guideNotPerson =>
+      'Hướng dẫn viên AI của bạn, không phải người thật';
+
+  @override
+  String get guideNameLabel => 'Tên cô ấy';
+
+  @override
+  String guideNameHint(String name) {
+    return 'Để trống để dùng tên $name.';
+  }
+
+  @override
+  String get callMeLabel => 'Cách cô ấy gọi bạn';
+
+  @override
+  String get callMeNotSet => 'Chưa đặt';
+
+  @override
+  String get callMeHint => 'Chỉ lưu trên điện thoại này.';
+
+  @override
+  String get toneLabel => 'Cách cô ấy nói chuyện';
+
+  @override
+  String get toneFriendly => 'Thân thiện';
+
+  @override
+  String get toneProfessional => 'Chuyên nghiệp';
+
+  @override
+  String get tonePlayful => 'Vui nhộn';
+
+  @override
+  String toneNote(String name) {
+    return '$name sẽ dùng cách này khi có thể trò chuyện với bạn.';
+  }
+
+  @override
+  String memoriesTitle(String name) {
+    return 'Những gì $name nhớ';
+  }
+
+  @override
+  String memoriesPrivacy(String name) {
+    return 'Chỉ lưu trên điện thoại này. $name sẽ dùng những điều này để giúp bạn khi có thể trò chuyện với bạn. Xóa bất cứ lúc nào.';
+  }
+
+  @override
+  String get memoriesEmpty =>
+      'Chưa có gì. Hãy thêm những điều cần ghi nhớ, như dị ứng hay món ăn yêu thích.';
+
+  @override
+  String get memoryAdd => 'Thêm';
+
+  @override
+  String get memoryAddHint => 'Ví dụ: tôi bị dị ứng các loại hạt';
+
+  @override
+  String get memoryForget => 'Quên điều này';
+
+  @override
+  String get memoriesForgetAll => 'Quên tất cả';
+
+  @override
+  String memoriesForgetAllConfirm(String name) {
+    return 'Để $name quên mọi điều cô ấy nhớ? Không thể hoàn tác.';
+  }
+
+  @override
+  String get memoryForgotten => 'Đã quên';
+
+  @override
+  String get actionUndo => 'Hoàn tác';
+
+  @override
+  String memoriesFull(String name) {
+    return '$name nhớ tối đa 50 điều. Xóa một điều để thêm điều khác.';
+  }
+
+  @override
+  String guideGreetingNamed(String name, String you) {
+    return 'Xin chào, $you! Tôi là $name, hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.';
+  }
 }
