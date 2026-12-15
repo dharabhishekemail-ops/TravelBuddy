@@ -64,7 +64,10 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   each command's exit code, never on grepping its output: on 6-Dec-2026 a `grep -E "passed|failed"` matched
   the failure line and let a red build reach main.  On 13-Dec-2026 `check_coverage.py | tail -1` in an
   `&&` chain did the same: a pipe returns the last command's status.  Run gate chains under
-  `set -o pipefail`, or without pipes.
+  `set -o pipefail`, or without pipes.  On 15-Dec-2026 a commit ran after the gates with `;` instead of
+  being conditional on them, and pushed a failing localization check; and `flutter gen-l10n` output was
+  committed unformatted.  Order: `l10n.py generate`, `flutter gen-l10n`, `dart format`, then every gate,
+  then commit only if all of them passed (collect failures and test the list, as `l10n.py check` included).
 * Cloud sessions for this repository run in the personal environment "TravelBuddy and AutoBot", which allows
   en.wikipedia.org, support.apple.com, developer.apple.com, support.google.com, developers.google.com and
   ai.google.dev besides package registries; the Default environment allows none of them.  If a host the work
