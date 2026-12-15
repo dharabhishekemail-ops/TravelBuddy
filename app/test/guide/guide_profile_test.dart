@@ -291,7 +291,11 @@ void main() {
       final p = await freshProfile({GuideProfile.storeKey: '{broken'});
       await showApp(tester, p, home: const GuideProfileScreen());
       expect(find.byKey(const Key('lina-recovered')), findsOneWidget);
-      expect(find.byKey(const Key('lina-discard-set-aside')), findsNothing);
+      expect(
+        find.byKey(const Key('lina-discard-set-aside')),
+        findsOneWidget,
+        reason: 'T1: erasable before anything was set aside',
+      );
       await p.remember('Allergic to nuts', t0);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('lina-discard-set-aside')));
@@ -315,6 +319,42 @@ void main() {
         findsOneWidget,
       );
       expect(p.memories, hasLength(1));
+    });
+  });
+
+  group('review round 3', () {
+    testWidgets('T1 wholly unreadable data can be erased at once', (
+      tester,
+    ) async {
+      final p = await freshProfile({GuideProfile.storeKey: '{broken'});
+      await showApp(tester, p, home: const GuideProfileScreen());
+      expect(find.byKey(const Key('memories-forget-all')), findsNothing);
+      await tester.tap(find.byKey(const Key('lina-discard-set-aside')));
+      await tester.pumpAndSettle();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(GuideProfile.storeKey), isNot(contains('broken')));
+      expect(p.hasSetAside, isFalse);
+      expect(find.byKey(const Key('lina-recovered')), findsNothing);
+    });
+
+    test('T2 forget everything clears the list even if a copy stays', () async {
+      SharedPreferences.setMockInitialValues({
+        GuideProfile.storeKey: '{broken',
+      });
+      final store = RemoveRefusingStore();
+      SharedPreferencesStorePlatform.instance = store;
+      await store.setValue(
+        'String',
+        'flutter.${GuideProfile.storeKey}',
+        '{broken',
+      );
+      final p = await GuideProfile.load();
+      await p.remember('Allergic to nuts', t0);
+      store.refuse = true;
+      await p.forgetAll();
+      expect(p.memories, isEmpty);
+      expect(p.hasSetAside, isTrue);
+      expect(p.recoveredFromCorruption, isTrue, reason: 'the notice stays');
     });
   });
 
@@ -520,4 +560,14 @@ void main() {
       });
     }
   });
+}
+
+/// A phone that refuses to delete stored values when [refuse] is set.
+class RemoveRefusingStore extends InMemorySharedPreferencesStore {
+  RemoveRefusingStore() : super.empty();
+  bool refuse = false;
+
+  @override
+  Future<bool> remove(String key) =>
+      refuse ? Future.value(false) : super.remove(key);
 }

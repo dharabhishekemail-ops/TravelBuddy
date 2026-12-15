@@ -268,10 +268,17 @@ class GuideProfile extends ChangeNotifier {
     notifyListeners();
   });
 
-  /// Forgets everything Lina remembers, set-aside copies included.
+  /// Forgets everything Lina remembers, set-aside copies included.  A copy
+  /// the phone refuses to delete stays listed in the recovered notice, where
+  /// it can be deleted again; the list itself is cleared either way.
   Future<void> forgetAll() async {
     await _change(_memories.clear);
-    await discardSetAside();
+    try {
+      await discardSetAside();
+    } on StorageRefused {
+      _recovered = true;
+      notifyListeners();
+    }
   }
 }
 

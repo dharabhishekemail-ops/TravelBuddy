@@ -81,18 +81,17 @@ class GuideProfileScreen extends StatelessWidget {
                       l.guideRecovered(name),
                       key: const Key('lina-recovered'),
                     ),
-                    if (profile.hasSetAside)
-                      TextButton(
-                        key: const Key('lina-discard-set-aside'),
-                        onPressed: () => runSafely(
-                          context,
-                          () => actions.perform(
-                            'guide.discardSetAside',
-                            const {},
-                          ),
-                        ),
-                        child: Text(l.setAsideDelete),
+                    // Also before anything was set aside: the unreadable data
+                    // is still stored and must be erasable at once (PRV-02).
+                    TextButton(
+                      key: const Key('lina-discard-set-aside'),
+                      onPressed: () => runSafely(
+                        context,
+                        () =>
+                            actions.perform('guide.discardSetAside', const {}),
                       ),
+                      child: Text(l.setAsideDelete),
+                    ),
                   ],
                 ),
               ),
