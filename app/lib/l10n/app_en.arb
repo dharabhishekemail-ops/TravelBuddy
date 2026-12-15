@@ -1247,5 +1247,19 @@
         "example": "Abhi"
       }
     }
+  },
+  "guideRecovered": "Some of what {name} remembered could not be read and was set aside on this phone. Check the list and add anything that is missing.",
+  "@guideRecovered": {
+    "description": "Shown when the guide's stored memory was partly unreadable. Nothing was sent anywhere.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "undoChangedSince": "It has changed since, so it cannot be undone.",
+  "@undoChangedSince": {
+    "description": "Shown when Undo no longer applies because the item changed"
   }
 }

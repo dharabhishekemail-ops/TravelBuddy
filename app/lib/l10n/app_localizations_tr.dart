@@ -901,4 +901,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Merhaba, $you! Ben $name, yapay zekâ rehberin. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return '$name hatırladıklarının bir kısmı okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edip eksikleri ekle.';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'O zamandan beri değişti, bu yüzden geri alınamaz.';
 }

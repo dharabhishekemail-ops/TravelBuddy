@@ -863,6 +863,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return '你好，$you！我是$name，你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return '$name记得的部分内容无法读取，已在这部手机上另行保存。请检查列表并补上缺少的内容。';
+  }
+
+  @override
+  String get undoChangedSince => '之后已有更改，无法撤销。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1723,4 +1731,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String guideGreetingNamed(String name, String you) {
     return '你好，$you！我是$name，你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return '$name記得的部分內容無法讀取，已在這支手機上另行保存。請檢查清單並補上缺少的內容。';
+  }
+
+  @override
+  String get undoChangedSince => '之後已有變更，無法復原。';
 }

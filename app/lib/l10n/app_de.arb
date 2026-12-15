@@ -255,5 +255,7 @@
   "memoryForgotten": "Vergessen",
   "actionUndo": "Rückgängig",
   "memoriesFull": "{name} merkt sich bis zu 50 Dinge. Lösche eines, um ein neues hinzuzufügen.",
-  "guideGreetingNamed": "Hallo, {you}! Ich bin {name}, dein KI-Guide. Ich helfe dir, den Weg zu finden, mit Menschen zu sprechen und auf deiner Reise sicher zu bleiben."
+  "guideGreetingNamed": "Hallo, {you}! Ich bin {name}, dein KI-Guide. Ich helfe dir, den Weg zu finden, mit Menschen zu sprechen und auf deiner Reise sicher zu bleiben.",
+  "guideRecovered": "Einiges, was {name} sich gemerkt hat, war nicht lesbar und wurde auf diesem Telefon beiseitegelegt. Prüfe die Liste und ergänze, was fehlt.",
+  "undoChangedSince": "Das hat sich inzwischen geändert und lässt sich nicht mehr rückgängig machen."
 }

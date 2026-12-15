@@ -896,4 +896,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'مرحبًا يا $you! أنا $name، مرشدتك بالذكاء الاصطناعي. سأساعدك في معرفة طريقك والتحدث مع الناس والبقاء آمنًا في رحلتك.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'تعذّرت قراءة بعض ما تتذكره $name، فحُفظ جانبًا على هذا الهاتف. راجع القائمة وأضف ما ينقص.';
+  }
+
+  @override
+  String get undoChangedSince => 'تغيّر منذ ذلك الحين، لذا لا يمكن التراجع.';
 }

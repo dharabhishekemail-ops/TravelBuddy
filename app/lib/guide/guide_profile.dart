@@ -241,8 +241,38 @@ class GuideProfile extends ChangeNotifier {
     _memories.insert(index.clamp(0, _memories.length), m);
   });
 
-  /// Forgets everything Lina remembers.
-  Future<void> forgetAll() => _change(_memories.clear);
+  /// A copy of unreadable data is kept on this phone.
+  bool get hasSetAside =>
+      _prefs.getKeys().any((k) => k.startsWith('$corruptKey.'));
+
+  /// Erases every copy of unreadable data (PRV-02).
+  Future<void> discardSetAside() => _changes.run(() async {
+    if (_unread != null) {
+      await storeString(_prefs, storeKey, _encode());
+      _unread = null;
+    }
+    Object? failure;
+    for (final k in _prefs.getKeys().toList()) {
+      if (!k.startsWith('$corruptKey.')) continue;
+      try {
+        await removeStored(_prefs, k);
+      } catch (e) {
+        failure = e;
+      }
+    }
+    if (failure != null) {
+      notifyListeners();
+      throw failure;
+    }
+    _recovered = false;
+    notifyListeners();
+  });
+
+  /// Forgets everything Lina remembers, set-aside copies included.
+  Future<void> forgetAll() async {
+    await _change(_memories.clear);
+    await discardSetAside();
+  }
 }
 
 /// Lina already keeps [GuideProfile.maxMemories] things.

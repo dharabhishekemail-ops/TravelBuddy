@@ -902,4 +902,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Здравствуйте, $you! Я $name, ваш ИИ-гид. Я помогу найти дорогу, поговорить с людьми и путешествовать безопасно.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'Часть того, что помнила $name, не удалось прочитать; это отложено на этом телефоне. Проверьте список и добавьте недостающее.';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'С тех пор это изменилось, поэтому отменить нельзя.';
 }

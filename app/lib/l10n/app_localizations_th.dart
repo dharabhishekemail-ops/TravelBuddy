@@ -897,4 +897,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'สวัสดีค่ะ คุณ$you! ฉันชื่อ$name ไกด์ AI ของคุณ ฉันจะช่วยคุณหาทาง คุยกับผู้คน และเดินทางอย่างปลอดภัยค่ะ';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'บางส่วนที่ $name จำไว้อ่านไม่ได้ จึงแยกเก็บไว้ในโทรศัพท์เครื่องนี้ ตรวจรายการและเพิ่มสิ่งที่ขาดไป';
+  }
+
+  @override
+  String get undoChangedSince => 'มีการเปลี่ยนแปลงไปแล้ว จึงเลิกทำไม่ได้';
 }

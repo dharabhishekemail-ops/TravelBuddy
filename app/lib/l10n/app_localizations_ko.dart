@@ -873,4 +873,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return '안녕하세요, $you 님! 저는 AI 가이드, $name입니다. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return '$name의 기억 일부를 읽을 수 없어 이 휴대폰에 따로 보관했어요. 목록을 확인하고 빠진 것을 추가하세요.';
+  }
+
+  @override
+  String get undoChangedSince => '그 사이에 바뀌어서 되돌릴 수 없어요.';
 }

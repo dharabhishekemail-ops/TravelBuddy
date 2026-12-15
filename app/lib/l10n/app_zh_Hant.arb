@@ -255,5 +255,7 @@
   "memoryForgotten": "已忘記",
   "actionUndo": "復原",
   "memoriesFull": "{name}最多記住 50 件事。刪除一件才能新增。",
-  "guideGreetingNamed": "你好，{you}！我是{name}，你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。"
+  "guideGreetingNamed": "你好，{you}！我是{name}，你的 AI 導遊。我會幫你認路、與人交流，讓旅途更安全。",
+  "guideRecovered": "{name}記得的部分內容無法讀取，已在這支手機上另行保存。請檢查清單並補上缺少的內容。",
+  "undoChangedSince": "之後已有變更，無法復原。"
 }

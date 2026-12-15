@@ -68,6 +68,36 @@ class GuideProfileScreen extends StatelessWidget {
               ),
             ],
           ),
+          if (profile.recoveredFromCorruption || profile.hasSetAside) ...[
+            const SizedBox(height: 16),
+            Card(
+              color: theme.colorScheme.errorContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.guideRecovered(name),
+                      key: const Key('lina-recovered'),
+                    ),
+                    if (profile.hasSetAside)
+                      TextButton(
+                        key: const Key('lina-discard-set-aside'),
+                        onPressed: () => runSafely(
+                          context,
+                          () => actions.perform(
+                            'guide.discardSetAside',
+                            const {},
+                          ),
+                        ),
+                        child: Text(l.setAsideDelete),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           ListTile(
             key: const Key('lina-name'),
@@ -259,6 +289,12 @@ class GuideProfileScreen extends StatelessWidget {
           key: const Key('memory-undo'),
           label: l.actionUndo,
           onPressed: () async {
+            if (!record.canUndo) {
+              messenger.showSnackBar(
+                SnackBar(content: Text(l.undoChangedSince)),
+              );
+              return;
+            }
             final back = await actions
                 .undo(record)
                 .catchError((Object _) => false);

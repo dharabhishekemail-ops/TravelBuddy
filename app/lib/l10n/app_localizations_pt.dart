@@ -901,4 +901,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Olá, $you! Sou a $name, sua guia com IA. Vou ajudar você a se orientar, conversar com as pessoas e viajar com segurança.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'Parte do que a $name lembrava não pôde ser lida e foi separada neste celular. Confira a lista e adicione o que estiver faltando.';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'Isso mudou desde então, então não dá para desfazer.';
 }

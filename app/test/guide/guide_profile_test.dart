@@ -270,6 +270,54 @@ void main() {
     });
   });
 
+  group('review round 2', () {
+    test('S1 forget everything erases the set-aside copies too', () async {
+      final p = await freshProfile({GuideProfile.storeKey: '{broken'});
+      await p.remember('Allergic to nuts', t0);
+      expect(p.hasSetAside, isTrue);
+      await p.forgetAll();
+      expect(p.hasSetAside, isFalse);
+      expect(p.recoveredFromCorruption, isFalse);
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getKeys().where((k) => k.startsWith(GuideProfile.corruptKey)),
+        isEmpty,
+      );
+    });
+
+    testWidgets('S2 a recovery is shown, and its copy can be deleted', (
+      tester,
+    ) async {
+      final p = await freshProfile({GuideProfile.storeKey: '{broken'});
+      await showApp(tester, p, home: const GuideProfileScreen());
+      expect(find.byKey(const Key('lina-recovered')), findsOneWidget);
+      expect(find.byKey(const Key('lina-discard-set-aside')), findsNothing);
+      await p.remember('Allergic to nuts', t0);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('lina-discard-set-aside')));
+      await tester.pumpAndSettle();
+      expect(p.hasSetAside, isFalse);
+      expect(find.byKey(const Key('lina-recovered')), findsNothing);
+      expect(p.memories, hasLength(1), reason: 'only the copy is deleted');
+    });
+
+    testWidgets('S3 an Undo that no longer applies says so', (tester) async {
+      final p = await freshProfile();
+      final m = await p.remember('Allergic to nuts', t0);
+      await showApp(tester, p, home: const GuideProfileScreen());
+      await scrollAndTap(tester, Key('memory-forget-${m.id}'));
+      await tester.pumpAndSettle();
+      await p.restore(m, 0);
+      await tester.tap(find.byKey(const Key('memory-undo')));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('It has changed since, so it cannot be undone.'),
+        findsOneWidget,
+      );
+      expect(p.memories, hasLength(1));
+    });
+  });
+
   group('her actions', () {
     test('Lina renames herself with Undo; remembering needs a tap', () async {
       final p = await freshProfile();

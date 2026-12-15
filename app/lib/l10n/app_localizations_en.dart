@@ -898,4 +898,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Hello, $you! I\'m $name, your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'Some of what $name remembered could not be read and was set aside on this phone. Check the list and add anything that is missing.';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'It has changed since, so it cannot be undone.';
 }

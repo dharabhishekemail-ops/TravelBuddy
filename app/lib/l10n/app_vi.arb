@@ -255,5 +255,7 @@
   "memoryForgotten": "Đã quên",
   "actionUndo": "Hoàn tác",
   "memoriesFull": "{name} nhớ tối đa 50 điều. Xóa một điều để thêm điều khác.",
-  "guideGreetingNamed": "Xin chào, {you}! Tôi là {name}, hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn."
+  "guideGreetingNamed": "Xin chào, {you}! Tôi là {name}, hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.",
+  "guideRecovered": "Một phần những gì {name} nhớ không đọc được và đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những gì còn thiếu.",
+  "undoChangedSince": "Đã thay đổi kể từ đó nên không thể hoàn tác."
 }

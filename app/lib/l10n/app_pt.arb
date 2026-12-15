@@ -255,5 +255,7 @@
   "memoryForgotten": "Esquecido",
   "actionUndo": "Desfazer",
   "memoriesFull": "A {name} guarda até 50 coisas. Apague uma para adicionar outra.",
-  "guideGreetingNamed": "Olá, {you}! Sou a {name}, sua guia com IA. Vou ajudar você a se orientar, conversar com as pessoas e viajar com segurança."
+  "guideGreetingNamed": "Olá, {you}! Sou a {name}, sua guia com IA. Vou ajudar você a se orientar, conversar com as pessoas e viajar com segurança.",
+  "guideRecovered": "Parte do que a {name} lembrava não pôde ser lida e foi separada neste celular. Confira a lista e adicione o que estiver faltando.",
+  "undoChangedSince": "Isso mudou desde então, então não dá para desfazer."
 }

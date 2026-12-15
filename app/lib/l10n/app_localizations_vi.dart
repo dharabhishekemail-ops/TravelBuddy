@@ -902,4 +902,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Xin chào, $you! Tôi là $name, hướng dẫn viên AI của bạn. Tôi sẽ giúp bạn tìm đường, trò chuyện với mọi người và đi lại an toàn.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'Một phần những gì $name nhớ không đọc được và đã được để riêng trên điện thoại này. Hãy kiểm tra danh sách và thêm những gì còn thiếu.';
+  }
+
+  @override
+  String get undoChangedSince => 'Đã thay đổi kể từ đó nên không thể hoàn tác.';
 }

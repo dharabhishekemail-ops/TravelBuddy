@@ -900,4 +900,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'नमस्ते, $you! मैं $name हूँ, आपकी एआई गाइड। रास्ता ढूँढने, लोगों से बात करने और यात्रा में सुरक्षित रहने में मैं आपकी मदद करूँगी।';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return '$name को जो याद था उसका कुछ हिस्सा पढ़ा नहीं जा सका और इस फ़ोन पर अलग रख दिया गया। सूची देखें और जो छूटा है उसे जोड़ें।';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'तब से यह बदल चुका है, इसलिए पहले जैसा नहीं किया जा सकता।';
 }

@@ -255,5 +255,7 @@
   "memoryForgotten": "Dimenticato",
   "actionUndo": "Annulla",
   "memoriesFull": "{name} ricorda fino a 50 cose. Eliminane una per aggiungerne un'altra.",
-  "guideGreetingNamed": "Ciao, {you}! Sono {name}, la tua guida IA. Ti aiuterò a orientarti, a parlare con le persone e a viaggiare in sicurezza."
+  "guideGreetingNamed": "Ciao, {you}! Sono {name}, la tua guida IA. Ti aiuterò a orientarti, a parlare con le persone e a viaggiare in sicurezza.",
+  "guideRecovered": "Parte di ciò che {name} ricordava non era leggibile ed è stata messa da parte su questo telefono. Controlla l'elenco e aggiungi ciò che manca.",
+  "undoChangedSince": "Nel frattempo è cambiato, quindi non si può annullare."
 }

@@ -889,6 +889,19 @@ List<AppAction> guideActions(GuideProfile p) => [
   ),
   AppAction(
     const ActionSpec(
+      name: 'guide.discardSetAside',
+      description:
+          'Deletes the copy of unreadable profile data kept on the phone '
+          'after a recovery.',
+      risk: ActionRisk.commit,
+    ),
+    (_) async {
+      await p.discardSetAside();
+      return const ActionResult(show: Presentation(AppScreen.guideProfile));
+    },
+  ),
+  AppAction(
+    const ActionSpec(
       name: 'guide.forgetAll',
       description: 'Forgets everything Lina remembers.',
       risk: ActionRisk.commit,

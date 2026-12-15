@@ -255,3 +255,5 @@ memoryForgotten,Snackbar after deleting one remembered thing,Forgotten,ลืม
 actionUndo,Undo button,Undo,เลิกทำ,,
 memoriesFull,Shown when the memory list is full,{name} keeps up to 50 things. Forget one to add another.,{name} จำได้สูงสุด 50 อย่าง ลบหนึ่งอย่างเพื่อเพิ่มอย่างใหม่,,
 guideGreetingNamed,The guide's greeting when the traveler gave a name; spoken and shown as the caption,"Hello, {you}! I'm {name}, your AI guide. I'll help you find your way, talk with people and stay safe on your trip.",สวัสดีค่ะ คุณ{you}! ฉันชื่อ{name} ไกด์ AI ของคุณ ฉันจะช่วยคุณหาทาง คุยกับผู้คน และเดินทางอย่างปลอดภัยค่ะ,,
+guideRecovered,Shown when the guide's stored memory was partly unreadable. Nothing was sent anywhere.,Some of what {name} remembered could not be read and was set aside on this phone. Check the list and add anything that is missing.,บางส่วนที่ {name} จำไว้อ่านไม่ได้ จึงแยกเก็บไว้ในโทรศัพท์เครื่องนี้ ตรวจรายการและเพิ่มสิ่งที่ขาดไป,,
+undoChangedSince,Shown when Undo no longer applies because the item changed,"It has changed since, so it cannot be undone.",มีการเปลี่ยนแปลงไปแล้ว จึงเลิกทำไม่ได้,,

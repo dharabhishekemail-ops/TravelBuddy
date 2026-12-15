@@ -255,5 +255,7 @@
   "memoryForgotten": "Unutuldu",
   "actionUndo": "Geri al",
   "memoriesFull": "{name} en fazla 50 şey hatırlar. Yenisini eklemek için birini sil.",
-  "guideGreetingNamed": "Merhaba, {you}! Ben {name}, yapay zekâ rehberin. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim."
+  "guideGreetingNamed": "Merhaba, {you}! Ben {name}, yapay zekâ rehberin. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.",
+  "guideRecovered": "{name} hatırladıklarının bir kısmı okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edip eksikleri ekle.",
+  "undoChangedSince": "O zamandan beri değişti, bu yüzden geri alınamaz."
 }

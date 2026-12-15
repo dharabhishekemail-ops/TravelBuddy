@@ -900,4 +900,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'নমস্কার, $you! আমি $name, আপনার এআই গাইড। পথ খুঁজে পেতে, মানুষের সাথে কথা বলতে আর ভ্রমণে নিরাপদ থাকতে আমি আপনাকে সাহায্য করব।';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return '$name যা মনে রেখেছিল তার কিছু পড়া যায়নি, তাই এই ফোনে আলাদা করে রাখা হয়েছে। তালিকাটি দেখে যা নেই তা যোগ করুন।';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'এর মধ্যে বদলে গেছে, তাই আগের অবস্থায় ফেরানো যাবে না।';
 }

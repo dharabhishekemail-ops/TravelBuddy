@@ -902,4 +902,13 @@ class AppLocalizationsId extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Halo, $you! Saya $name, pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'Sebagian yang diingat $name tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftarnya dan tambahkan yang hilang.';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'Sudah berubah sejak itu, jadi tidak dapat diurungkan.';
 }

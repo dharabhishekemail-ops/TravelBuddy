@@ -255,3 +255,5 @@ memoryForgotten,Snackbar after deleting one remembered thing,Forgotten,잊었어
 actionUndo,Undo button,Undo,되돌리기,,
 memoriesFull,Shown when the memory list is full,{name} keeps up to 50 things. Forget one to add another.,{name}의 기억은 최대 50개예요. 새로 추가하려면 하나를 지우세요.,,
 guideGreetingNamed,The guide's greeting when the traveler gave a name; spoken and shown as the caption,"Hello, {you}! I'm {name}, your AI guide. I'll help you find your way, talk with people and stay safe on your trip.","안녕하세요, {you} 님! 저는 AI 가이드, {name}입니다. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.",,
+guideRecovered,Shown when the guide's stored memory was partly unreadable. Nothing was sent anywhere.,Some of what {name} remembered could not be read and was set aside on this phone. Check the list and add anything that is missing.,{name}의 기억 일부를 읽을 수 없어 이 휴대폰에 따로 보관했어요. 목록을 확인하고 빠진 것을 추가하세요.,,
+undoChangedSince,Shown when Undo no longer applies because the item changed,"It has changed since, so it cannot be undone.",그 사이에 바뀌어서 되돌릴 수 없어요.,,

@@ -255,3 +255,5 @@ memoryForgotten,Snackbar after deleting one remembered thing,Forgotten,忘れま
 actionUndo,Undo button,Undo,元に戻す,,
 memoriesFull,Shown when the memory list is full,{name} keeps up to 50 things. Forget one to add another.,{name}が覚えられるのは50件までです。追加するには1件削除してください。,,
 guideGreetingNamed,The guide's greeting when the traveler gave a name; spoken and shown as the caption,"Hello, {you}! I'm {name}, your AI guide. I'll help you find your way, talk with people and stay safe on your trip.",こんにちは、{you}さん！AIガイドの{name}です。道案内や人との会話、安全な旅をお手伝いします。,,
+guideRecovered,Shown when the guide's stored memory was partly unreadable. Nothing was sent anywhere.,Some of what {name} remembered could not be read and was set aside on this phone. Check the list and add anything that is missing.,{name}が覚えていた内容の一部を読み込めなかったため、このスマートフォンに別に保管しました。一覧を確認し、足りないものを追加してください。,,
+undoChangedSince,Shown when Undo no longer applies because the item changed,"It has changed since, so it cannot be undone.",その後に変更されたため、元に戻せません。,,

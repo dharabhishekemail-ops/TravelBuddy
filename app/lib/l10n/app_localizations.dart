@@ -1661,6 +1661,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hello, {you}! I\'m {name}, your AI guide. I\'ll help you find your way, talk with people and stay safe on your trip.'**
   String guideGreetingNamed(String name, String you);
+
+  /// Shown when the guide's stored memory was partly unreadable. Nothing was sent anywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of what {name} remembered could not be read and was set aside on this phone. Check the list and add anything that is missing.'**
+  String guideRecovered(String name);
+
+  /// Shown when Undo no longer applies because the item changed
+  ///
+  /// In en, this message translates to:
+  /// **'It has changed since, so it cannot be undone.'**
+  String get undoChangedSince;
 }
 
 class _AppLocalizationsDelegate

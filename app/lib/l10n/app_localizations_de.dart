@@ -906,4 +906,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Hallo, $you! Ich bin $name, dein KI-Guide. Ich helfe dir, den Weg zu finden, mit Menschen zu sprechen und auf deiner Reise sicher zu bleiben.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'Einiges, was $name sich gemerkt hat, war nicht lesbar und wurde auf diesem Telefon beiseitegelegt. Prüfe die Liste und ergänze, was fehlt.';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'Das hat sich inzwischen geändert und lässt sich nicht mehr rückgängig machen.';
 }

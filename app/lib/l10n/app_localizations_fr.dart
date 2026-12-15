@@ -907,4 +907,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String guideGreetingNamed(String name, String you) {
     return 'Bonjour, $you ! Je suis $name, votre guide IA. Je vous aiderai à trouver votre chemin, à parler avec les gens et à voyager en sécurité.';
   }
+
+  @override
+  String guideRecovered(String name) {
+    return 'Une partie de ce dont $name se souvenait n\'a pas pu être lue et a été mise de côté sur ce téléphone. Vérifiez la liste et ajoutez ce qui manque.';
+  }
+
+  @override
+  String get undoChangedSince =>
+      'Cela a changé depuis : impossible d\'annuler.';
 }

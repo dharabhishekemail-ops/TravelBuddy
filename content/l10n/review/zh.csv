@@ -255,3 +255,5 @@ memoryForgotten,Snackbar after deleting one remembered thing,Forgotten,已忘记
 actionUndo,Undo button,Undo,撤销,,
 memoriesFull,Shown when the memory list is full,{name} keeps up to 50 things. Forget one to add another.,{name}最多记住 50 件事。删除一件才能添加新的。,,
 guideGreetingNamed,The guide's greeting when the traveler gave a name; spoken and shown as the caption,"Hello, {you}! I'm {name}, your AI guide. I'll help you find your way, talk with people and stay safe on your trip.",你好，{you}！我是{name}，你的 AI 向导。我会帮你认路、和人交流，让旅途更安全。,,
+guideRecovered,Shown when the guide's stored memory was partly unreadable. Nothing was sent anywhere.,Some of what {name} remembered could not be read and was set aside on this phone. Check the list and add anything that is missing.,{name}记得的部分内容无法读取，已在这部手机上另行保存。请检查列表并补上缺少的内容。,,
+undoChangedSince,Shown when Undo no longer applies because the item changed,"It has changed since, so it cannot be undone.",之后已有更改，无法撤销。,,

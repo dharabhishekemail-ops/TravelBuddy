@@ -255,5 +255,7 @@
   "memoryForgotten": "忘れました",
   "actionUndo": "元に戻す",
   "memoriesFull": "{name}が覚えられるのは50件までです。追加するには1件削除してください。",
-  "guideGreetingNamed": "こんにちは、{you}さん！AIガイドの{name}です。道案内や人との会話、安全な旅をお手伝いします。"
+  "guideGreetingNamed": "こんにちは、{you}さん！AIガイドの{name}です。道案内や人との会話、安全な旅をお手伝いします。",
+  "guideRecovered": "{name}が覚えていた内容の一部を読み込めなかったため、このスマートフォンに別に保管しました。一覧を確認し、足りないものを追加してください。",
+  "undoChangedSince": "その後に変更されたため、元に戻せません。"
 }
