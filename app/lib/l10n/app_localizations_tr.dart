@@ -835,7 +835,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get callMeNotSet => 'Belirlenmedi';
 
   @override
-  String get callMeHint => 'Yalnızca bu telefonda saklanır.';
+  String get callMeHint =>
+      'Bu telefonda saklanır. Telefonunun kendi yedeği bunu içerebilir.';
 
   @override
   String get toneLabel => 'Nasıl konuşuyor';
@@ -861,7 +862,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Yalnızca bu telefonda saklanır. $name seninle konuşabildiğinde sana yardım etmek için bunları kullanacak. İstediğini istediğin zaman sil.';
+    return 'Bu telefonda saklanır; TravelBuddy bunları hiçbir yere göndermez, ama telefonunun kendi yedeği içerebilir. $name seninle konuşabildiğinde sana yardım etmek için bunları kullanacak. İstediğini istediğin zaman sil.';
   }
 
   @override

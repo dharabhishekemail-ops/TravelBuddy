@@ -759,7 +759,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String navTalk(String name) {
-    return '$name-র সাথে পরিচিত হোন';
+    return 'পরিচিত হোন: $name';
   }
 
   @override
@@ -834,7 +834,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get callMeNotSet => 'ঠিক করা নেই';
 
   @override
-  String get callMeHint => 'শুধু এই ফোনেই রাখা হয়।';
+  String get callMeHint =>
+      'এই ফোনে রাখা হয়। আপনার ফোনের নিজস্ব ব্যাকআপে এটি থাকতে পারে।';
 
   @override
   String get toneLabel => 'সে কীভাবে কথা বলে';
@@ -860,7 +861,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'শুধু এই ফোনেই রাখা হয়। $name আপনার সাথে কথা বলতে পারলে এগুলো দিয়ে আপনাকে সাহায্য করবে। যেকোনো সময় যেকোনো কিছু মুছে ফেলুন।';
+    return 'এই ফোনে রাখা হয়; TravelBuddy এগুলো কোথাও পাঠায় না, তবে আপনার ফোনের নিজস্ব ব্যাকআপে থাকতে পারে। $name আপনার সাথে কথা বলতে পারলে এগুলো দিয়ে আপনাকে সাহায্য করবে। যেকোনো সময় যেকোনো কিছু মুছে ফেলুন।';
   }
 
   @override

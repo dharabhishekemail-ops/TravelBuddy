@@ -834,7 +834,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get callMeNotSet => 'तय नहीं';
 
   @override
-  String get callMeHint => 'सिर्फ़ इसी फ़ोन पर रखा जाता है।';
+  String get callMeHint =>
+      'इसी फ़ोन पर रखा जाता है। आपके फ़ोन के अपने बैकअप में यह शामिल हो सकता है।';
 
   @override
   String get toneLabel => 'वह कैसे बात करती है';
@@ -860,7 +861,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'सिर्फ़ इसी फ़ोन पर रखा जाता है। $name आपसे बात कर पाने पर इनसे आपकी मदद करेगी। कभी भी कुछ भी मिटा दें।';
+    return 'इसी फ़ोन पर रखा जाता है; TravelBuddy इसे कहीं नहीं भेजता, पर आपके फ़ोन के अपने बैकअप में यह शामिल हो सकता है। $name आपसे बात कर पाने पर इनसे आपकी मदद करेगी। कभी भी कुछ भी मिटा दें।';
   }
 
   @override

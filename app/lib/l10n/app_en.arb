@@ -1136,7 +1136,7 @@
   "@callMeNotSet": {
     "description": "Shown when the traveler has not given a name"
   },
-  "callMeHint": "Kept only on this phone.",
+  "callMeHint": "Stored on this phone. Your phone's own backup may include it.",
   "@callMeHint": {
     "description": "Help under the traveler's name field"
   },
@@ -1176,7 +1176,7 @@
       }
     }
   },
-  "memoriesPrivacy": "Kept only on this phone. {name} will use these to help you once she can talk with you. Delete anything at any time.",
+  "memoriesPrivacy": "Stored on this phone; TravelBuddy sends them nowhere, but your phone's own backup may include them. {name} will use these to help you once she can talk with you. Delete anything at any time.",
   "@memoriesPrivacy": {
     "description": "Privacy note above the guide's memory list",
     "placeholders": {

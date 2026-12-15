@@ -258,7 +258,14 @@ class GuideProfileScreen extends StatelessWidget {
         action: SnackBarAction(
           key: const Key('memory-undo'),
           label: l.actionUndo,
-          onPressed: () => actions.undo(record).catchError((Object _) => false),
+          onPressed: () async {
+            final back = await actions
+                .undo(record)
+                .catchError((Object _) => false);
+            if (!back) {
+              messenger.showSnackBar(SnackBar(content: Text(l.saveFailed)));
+            }
+          },
         ),
       ),
     );

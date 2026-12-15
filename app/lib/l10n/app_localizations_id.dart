@@ -836,7 +836,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get callMeNotSet => 'Belum diatur';
 
   @override
-  String get callMeHint => 'Hanya disimpan di ponsel ini.';
+  String get callMeHint =>
+      'Disimpan di ponsel ini. Cadangan ponsel Anda sendiri mungkin menyertakannya.';
 
   @override
   String get toneLabel => 'Cara ia berbicara';
@@ -862,7 +863,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Hanya disimpan di ponsel ini. $name akan memakainya untuk membantu Anda setelah ia bisa berbicara dengan Anda. Hapus apa saja kapan saja.';
+    return 'Disimpan di ponsel ini; TravelBuddy tidak mengirimnya ke mana pun, tetapi cadangan ponsel Anda sendiri mungkin menyertakannya. $name akan memakainya untuk membantu Anda setelah ia bisa berbicara dengan Anda. Hapus apa saja kapan saja.';
   }
 
   @override

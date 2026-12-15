@@ -830,7 +830,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get callMeNotSet => 'غير محدد';
 
   @override
-  String get callMeHint => 'يُحفظ على هذا الهاتف فقط.';
+  String get callMeHint =>
+      'محفوظ على هذا الهاتف. قد تتضمنه النسخة الاحتياطية لهاتفك.';
 
   @override
   String get toneLabel => 'طريقة كلامها';
@@ -856,7 +857,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'تُحفظ على هذا الهاتف فقط. ستستخدمها $name لمساعدتك عندما تستطيع التحدث معك. احذف أي شيء في أي وقت.';
+    return 'محفوظة على هذا الهاتف؛ لا يرسلها TravelBuddy إلى أي مكان، لكن قد تتضمنها النسخة الاحتياطية لهاتفك. ستستخدمها $name لمساعدتك عندما تستطيع التحدث معك. احذف أي شيء في أي وقت.';
   }
 
   @override

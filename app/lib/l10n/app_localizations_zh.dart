@@ -799,7 +799,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get callMeNotSet => '未设置';
 
   @override
-  String get callMeHint => '仅保存在这部手机上。';
+  String get callMeHint => '保存在这部手机上。手机自身的备份可能会包含它。';
 
   @override
   String get toneLabel => '她的说话方式';
@@ -825,7 +825,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return '仅保存在这部手机上。等$name能和你对话时，会用这些来帮助你。随时可以删除任何内容。';
+    return '保存在这部手机上；TravelBuddy 不会发送到任何地方，但手机自身的备份可能会包含。等$name能和你对话时，会用这些来帮助你。随时可以删除任何内容。';
   }
 
   @override
@@ -1659,7 +1659,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get callMeNotSet => '未設定';
 
   @override
-  String get callMeHint => '僅儲存在這支手機上。';
+  String get callMeHint => '儲存在這支手機上。手機本身的備份可能會包含它。';
 
   @override
   String get toneLabel => '她的說話方式';
@@ -1685,7 +1685,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String memoriesPrivacy(String name) {
-    return '僅儲存在這支手機上。等$name能和你對話時，會用這些來幫助你。隨時可以刪除任何內容。';
+    return '儲存在這支手機上；TravelBuddy 不會傳送到任何地方，但手機本身的備份可能會包含。等$name能和你對話時，會用這些來幫助你。隨時可以刪除任何內容。';
   }
 
   @override

@@ -754,7 +754,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String guideGreeting(String name) {
-    return '안녕하세요! 저는 AI 가이드 $name예요. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
+    return '안녕하세요! 저는 AI 가이드, $name입니다. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
   }
 
   @override
@@ -785,7 +785,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String linaAndYou(String name) {
-    return '$name와 나';
+    return '나와 $name';
   }
 
   @override
@@ -799,7 +799,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String guideNameHint(String name) {
-    return '비워 두면 $name로 돼요.';
+    return '비워 두면 기본 이름($name)을 써요.';
   }
 
   @override
@@ -809,7 +809,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get callMeNotSet => '설정 안 함';
 
   @override
-  String get callMeHint => '이 휴대폰에만 저장돼요.';
+  String get callMeHint => '이 휴대폰에 저장돼요. 휴대폰 자체 백업에 포함될 수 있어요.';
 
   @override
   String get toneLabel => '말투';
@@ -825,17 +825,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String toneNote(String name) {
-    return '$name가 대화할 수 있게 되면 이 말투를 써요.';
+    return '대화가 가능해지면 이 말투를 써요.';
   }
 
   @override
   String memoriesTitle(String name) {
-    return '$name가 기억하는 것';
+    return '$name의 기억';
   }
 
   @override
   String memoriesPrivacy(String name) {
-    return '이 휴대폰에만 저장돼요. $name가 대화할 수 있게 되면 이것으로 도와드려요. 언제든지 무엇이든 지울 수 있어요.';
+    return '이 휴대폰에 저장되고 TravelBuddy는 어디에도 보내지 않지만, 휴대폰 자체 백업에 포함될 수 있어요. 대화가 가능해지면 도움을 드리는 데 쓰여요. 언제든지 무엇이든 지울 수 있어요.';
   }
 
   @override
@@ -855,7 +855,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String memoriesForgetAllConfirm(String name) {
-    return '$name가 기억하는 것을 모두 잊을까요? 되돌릴 수 없어요.';
+    return '$name의 기억을 모두 지울까요? 되돌릴 수 없어요.';
   }
 
   @override
@@ -866,11 +866,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String memoriesFull(String name) {
-    return '$name는 최대 50개까지 기억해요. 새로 추가하려면 하나를 지우세요.';
+    return '최대 50개까지 기억할 수 있어요. 새로 추가하려면 하나를 지우세요.';
   }
 
   @override
   String guideGreetingNamed(String name, String you) {
-    return '안녕하세요, $you 님! 저는 AI 가이드 $name예요. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
+    return '안녕하세요, $you 님! 저는 AI 가이드, $name입니다. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.';
   }
 }

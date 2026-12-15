@@ -832,7 +832,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callMeNotSet => 'Not set';
 
   @override
-  String get callMeHint => 'Kept only on this phone.';
+  String get callMeHint =>
+      'Stored on this phone. Your phone\'s own backup may include it.';
 
   @override
   String get toneLabel => 'How she talks';
@@ -858,7 +859,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Kept only on this phone. $name will use these to help you once she can talk with you. Delete anything at any time.';
+    return 'Stored on this phone; TravelBuddy sends them nowhere, but your phone\'s own backup may include them. $name will use these to help you once she can talk with you. Delete anything at any time.';
   }
 
   @override

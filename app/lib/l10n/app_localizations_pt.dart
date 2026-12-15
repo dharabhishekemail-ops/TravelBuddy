@@ -835,7 +835,8 @@ class AppLocalizationsPt extends AppLocalizations {
   String get callMeNotSet => 'Não definido';
 
   @override
-  String get callMeHint => 'Guardado só neste celular.';
+  String get callMeHint =>
+      'Guardado neste celular. O backup do próprio celular pode incluí-lo.';
 
   @override
   String get toneLabel => 'Como ela fala';
@@ -861,7 +862,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Guardado só neste celular. A $name vai usar isso para ajudar você quando puder conversar com você. Apague o que quiser, quando quiser.';
+    return 'Guardado neste celular; o TravelBuddy não envia para lugar nenhum, mas o backup do próprio celular pode incluir. A $name vai usar isso para ajudar você quando puder conversar com você. Apague o que quiser, quando quiser.';
   }
 
   @override

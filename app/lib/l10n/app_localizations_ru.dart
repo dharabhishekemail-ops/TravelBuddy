@@ -836,7 +836,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get callMeNotSet => 'Не задано';
 
   @override
-  String get callMeHint => 'Хранится только на этом телефоне.';
+  String get callMeHint =>
+      'Хранится на этом телефоне. Резервная копия телефона может его включать.';
 
   @override
   String get toneLabel => 'Как она говорит';
@@ -862,7 +863,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Хранится только на этом телефоне. $name будет использовать это, чтобы помогать вам, когда сможет с вами разговаривать. Удаляйте что угодно в любой момент.';
+    return 'Хранится на этом телефоне; TravelBuddy никуда это не отправляет, но резервная копия телефона может это включать. $name будет использовать это, чтобы помогать вам, когда сможет с вами разговаривать. Удаляйте что угодно в любой момент.';
   }
 
   @override

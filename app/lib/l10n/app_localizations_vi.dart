@@ -836,7 +836,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get callMeNotSet => 'Chưa đặt';
 
   @override
-  String get callMeHint => 'Chỉ lưu trên điện thoại này.';
+  String get callMeHint =>
+      'Lưu trên điện thoại này. Bản sao lưu của điện thoại có thể bao gồm thông tin này.';
 
   @override
   String get toneLabel => 'Cách cô ấy nói chuyện';
@@ -862,7 +863,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Chỉ lưu trên điện thoại này. $name sẽ dùng những điều này để giúp bạn khi có thể trò chuyện với bạn. Xóa bất cứ lúc nào.';
+    return 'Lưu trên điện thoại này; TravelBuddy không gửi đi đâu, nhưng bản sao lưu của điện thoại có thể bao gồm. $name sẽ dùng những điều này để giúp bạn khi có thể trò chuyện với bạn. Xóa bất cứ lúc nào.';
   }
 
   @override

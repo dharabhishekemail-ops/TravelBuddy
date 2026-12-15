@@ -49,6 +49,10 @@ class GuideProfile extends ChangeNotifier {
 
   static const storeKey = 'guide.profile.v1';
 
+  /// Where stored data that could not be fully read is set aside, with the
+  /// time, before anything overwrites it (as the other stores do).
+  static const corruptKey = 'guide.profile.v1.corrupt';
+
   /// Longest name, and longest thing to remember, in characters.
   static const maxName = 30;
   static const maxMemory = 200;
@@ -64,6 +68,13 @@ class GuideProfile extends ChangeNotifier {
   String? _callMe;
   GuideTone _tone = GuideTone.friendly;
   final List<GuideMemory> _memories = [];
+
+  /// Stored text that could not be fully read, kept until it is set aside.
+  String? _unread;
+
+  /// True when stored data could not be fully read; a copy is kept.
+  bool get recoveredFromCorruption => _recovered;
+  bool _recovered = false;
 
   /// The name the traveler gave her; null means Lina.
   String? get name => _name;
@@ -81,24 +92,40 @@ class GuideProfile extends ChangeNotifier {
   void _read() {
     final raw = _prefs.getString(storeKey);
     if (raw == null) return;
+    void unreadable() {
+      _unread = raw;
+      _recovered = true;
+    }
+
     Object? j;
     try {
       j = jsonDecode(raw);
     } catch (_) {
-      return;
+      return unreadable();
     }
-    if (j is! Map) return;
-    _name = _cleanName(j['name']);
-    _callMe = _cleanName(j['callMe']);
+    if (j is! Map) return unreadable();
+    final name = j['name'];
+    final callMe = j['callMe'];
+    _name = _cleanName(name);
+    _callMe = _cleanName(callMe);
+    if ((name != null && _name == null) ||
+        (callMe != null && _callMe == null)) {
+      unreadable();
+    }
     final tone = j['tone'];
-    _tone =
-        GuideTone.values.where((t) => t.name == tone).firstOrNull ??
-        GuideTone.friendly;
+    final known = GuideTone.values.where((t) => t.name == tone).firstOrNull;
+    if (tone != null && known == null) unreadable();
+    _tone = known ?? GuideTone.friendly;
     final list = j['memories'];
+    if (list != null && list is! List) unreadable();
     if (list is List) {
       for (final e in list) {
         final m = GuideMemory.fromJson(e);
-        if (m != null && memory(m.id) == null) _memories.add(m);
+        if (m == null || memory(m.id) != null) {
+          unreadable();
+          continue;
+        }
+        _memories.add(m);
       }
     }
   }
@@ -120,6 +147,16 @@ class GuideProfile extends ChangeNotifier {
   /// One change at a time; a refused write puts everything back as it was
   /// and passes the error on.
   Future<T> _change<T>(T Function() apply) => _changes.run(() async {
+    // Unreadable data is set aside before the first write replaces it.
+    final unread = _unread;
+    if (unread != null) {
+      await storeString(
+        _prefs,
+        '$corruptKey.${DateTime.now().toUtc().microsecondsSinceEpoch}',
+        unread,
+      );
+      _unread = null;
+    }
     final name = _name;
     final callMe = _callMe;
     final tone = _tone;
@@ -196,7 +233,11 @@ class GuideProfile extends ChangeNotifier {
 
   /// Puts back a forgotten thing in its place (Undo).
   Future<void> restore(GuideMemory m, int index) => _change(() {
-    if (memory(m.id) != null) return;
+    final again = m.text.toLowerCase();
+    if (memory(m.id) != null ||
+        _memories.any((x) => x.text.toLowerCase() == again)) {
+      return;
+    }
     _memories.insert(index.clamp(0, _memories.length), m);
   });
 

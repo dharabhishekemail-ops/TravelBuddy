@@ -1557,7 +1557,7 @@ abstract class AppLocalizations {
   /// Help under the traveler's name field
   ///
   /// In en, this message translates to:
-  /// **'Kept only on this phone.'**
+  /// **'Stored on this phone. Your phone\'s own backup may include it.'**
   String get callMeHint;
 
   /// Label for the guide's tone
@@ -1599,7 +1599,7 @@ abstract class AppLocalizations {
   /// Privacy note above the guide's memory list
   ///
   /// In en, this message translates to:
-  /// **'Kept only on this phone. {name} will use these to help you once she can talk with you. Delete anything at any time.'**
+  /// **'Stored on this phone; TravelBuddy sends them nowhere, but your phone\'s own backup may include them. {name} will use these to help you once she can talk with you. Delete anything at any time.'**
   String memoriesPrivacy(String name);
 
   /// Shown when the memory list is empty

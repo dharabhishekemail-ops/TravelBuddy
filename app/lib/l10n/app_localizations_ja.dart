@@ -805,7 +805,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get callMeNotSet => '未設定';
 
   @override
-  String get callMeHint => 'このスマートフォンにのみ保存されます。';
+  String get callMeHint => 'このスマートフォンに保存されます。スマートフォン本体のバックアップに含まれる場合があります。';
 
   @override
   String get toneLabel => '話し方';
@@ -831,7 +831,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'このスマートフォンにのみ保存されます。会話ができるようになると、$nameがあなたを手助けするために使います。いつでも削除できます。';
+    return 'このスマートフォンに保存されます。TravelBuddy がどこかに送ることはありませんが、スマートフォン本体のバックアップに含まれる場合があります。会話ができるようになると、$nameがあなたを手助けするために使います。いつでも削除できます。';
   }
 
   @override

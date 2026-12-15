@@ -187,6 +187,89 @@ void main() {
     });
   });
 
+  group('review round 1', () {
+    test(
+      'R1 unreadable data is set aside before anything overwrites it',
+      () async {
+        const raw = '{"name": "Maya", "memories": [{"id": "a"';
+        final p = await freshProfile({GuideProfile.storeKey: raw});
+        expect(p.recoveredFromCorruption, isTrue);
+        expect(p.memories, isEmpty);
+        await p.setName('Maya');
+        final prefs = await SharedPreferences.getInstance();
+        final kept = prefs.getKeys().where(
+          (k) => k.startsWith('${GuideProfile.corruptKey}.'),
+        );
+        expect(kept, hasLength(1));
+        expect(prefs.getString(kept.single), raw);
+        await p.setName('Mia');
+        expect(
+          prefs.getKeys().where(
+            (k) => k.startsWith('${GuideProfile.corruptKey}.'),
+          ),
+          hasLength(1),
+          reason: 'set aside once',
+        );
+
+        final partial = await freshProfile({
+          GuideProfile.storeKey: jsonEncode({
+            'memories': [
+              {'id': 'a', 'text': 'Kept', 'at': '2027-03-01T09:00:00Z'},
+              'junk',
+            ],
+          }),
+        });
+        expect(partial.recoveredFromCorruption, isTrue);
+        expect(partial.memories.single.text, 'Kept');
+        final clean = await freshProfile({
+          GuideProfile.storeKey: jsonEncode({
+            'name': 'Maya',
+            'tone': 'playful',
+          }),
+        });
+        expect(clean.recoveredFromCorruption, isFalse);
+      },
+    );
+
+    test('R3 Undo of a forget never lists a thing twice', () async {
+      final p = await freshProfile();
+      final a = await p.remember('Allergic to nuts', t0);
+      await p.forget(a.id);
+      await p.remember('allergic to nuts', t0);
+      await p.restore(a, 0);
+      expect(p.memories, hasLength(1));
+    });
+
+    testWidgets('R4 a failed Undo says so', (tester) async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final store = RefusingStore();
+      SharedPreferencesStorePlatform.instance = store;
+      await store.setValue('Bool', 'flutter.welcome.seen', true);
+      final p = await GuideProfile.load();
+      final m = await p.remember('Allergic to nuts', t0);
+      await showApp(tester, p, home: const GuideProfileScreen());
+      await scrollAndTap(tester, Key('memory-forget-${m.id}'));
+      await tester.pumpAndSettle();
+      store.refuse = true;
+      await tester.tap(find.byKey(const Key('memory-undo')));
+      await tester.pumpAndSettle();
+      expect(p.memories, isEmpty);
+      expect(find.text('Could not save. Please try again.'), findsOneWidget);
+    });
+
+    testWidgets('R2 the screen does not promise more than the phone does', (
+      tester,
+    ) async {
+      final p = await freshProfile();
+      await showApp(tester, p, home: const GuideProfileScreen());
+      final note = tester.widget<Text>(
+        find.byKey(const Key('memories-privacy')),
+      );
+      expect(note.data, contains("phone's own backup may include"));
+      expect(note.data, isNot(contains('only on this phone')));
+    });
+  });
+
   group('her actions', () {
     test('Lina renames herself with Undo; remembering needs a tap', () async {
       final p = await freshProfile();
