@@ -825,7 +825,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String toneNote(String name) {
-    return '대화가 가능해지면 이 말투를 써요.';
+    return '대화가 가능해지면 $name의 말투에 반영돼요.';
   }
 
   @override
@@ -835,7 +835,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return '이 휴대폰에 저장되고 TravelBuddy는 어디에도 보내지 않지만, 휴대폰 자체 백업에 포함될 수 있어요. 대화가 가능해지면 도움을 드리는 데 쓰여요. 언제든지 무엇이든 지울 수 있어요.';
+    return '이 휴대폰에 저장되고 TravelBuddy는 어디에도 보내지 않지만, 휴대폰 자체 백업에 포함될 수 있어요. 대화가 가능해지면 $name의 도움에 활용돼요. 언제든지 무엇이든 지울 수 있어요.';
   }
 
   @override
@@ -866,7 +866,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String memoriesFull(String name) {
-    return '최대 50개까지 기억할 수 있어요. 새로 추가하려면 하나를 지우세요.';
+    return '$name의 기억은 최대 50개예요. 새로 추가하려면 하나를 지우세요.';
   }
 
   @override
