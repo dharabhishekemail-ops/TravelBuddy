@@ -70,12 +70,13 @@ Future<World> showApp(
   WidgetTester tester, {
   bool cards = true,
   bool profile = true,
+  FakeReminderPlatform? reminders,
 }) async {
   SharedPreferences.setMockInitialValues({'welcome.seen': true});
   phoneSurface(tester);
   final w = World(
     await currentBook(),
-    await currentMedication(),
+    await currentMedication(reminders),
     cards ? await ChildCardBook.load(photos: NamePhotos()) : null,
   );
   await tester.pumpWidget(
@@ -544,23 +545,51 @@ void main() {
   testWidgets('the similar-medicine note never names the plan just stored', (
     tester,
   ) async {
-    final w = await showApp(tester);
+    final reminders = FakeReminderPlatform();
+    final w = await showApp(tester, reminders: reminders);
     final store = SlowStore();
     SharedPreferencesStorePlatform.instance = store;
     final nav = Navigator.of(
       tester.element(find.byType(HomeShell, skipOffstage: false)),
     );
-    nav.push(
-      MaterialPageRoute<void>(
-        builder: (_) => const MedicationEditorScreen(initialZone: 'UTC'),
-      ),
+    Future<void> newPlan() async {
+      nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) => const MedicationEditorScreen(initialZone: 'UTC'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('med-label')), 'Metformin');
+      await scrollAndTap(tester, const Key('med-add-time'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+    }
+
+    // While the phone's reminders are set, after the plan is stored.
+    await newPlan();
+    expect(find.byKey(const Key('med-similar')), findsNothing);
+    reminders.replaceDelays.addAll(
+      List.filled(reminders.replaceCalls + 4, const Duration(seconds: 2)),
     );
+    await scrollAndTap(tester, const Key('med-save'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(w.medication.plans, hasLength(1));
+    expect(find.byType(MedicationEditorScreen), findsOne);
+    expect(find.byKey(const Key('med-similar')), findsNothing);
+    // Settling does not move the clock: the delayed reminders need it.
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(seconds: 2));
+    }
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const Key('med-label')), 'Metformin');
-    await scrollAndTap(tester, const Key('med-add-time'));
+    expect(onTab(tester, MedicationReviewScreen), isTrue);
+    reminders.replaceDelays.clear();
+    await w.medication.deletePlan(w.medication.plans.single.id);
+    nav.pop();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
+
+    // Saved while another page covers the editor.
+    await newPlan();
     final before = find.byKey(const Key('med-similar')).evaluate().length;
     store.hold = Completer<void>();
     await scrollAndTap(tester, const Key('med-save'));

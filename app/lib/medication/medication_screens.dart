@@ -540,14 +540,18 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
         replacementActive: _useTrip,
       );
     }
+    // Recorded before the wait: the book shows the stored plan before
+    // savePlan returns, and the similar-medicine note must skip it then too.
+    final before = _savedId;
+    _savedId = plan.id;
     try {
       await book.savePlan(plan);
     } on StorageRefused {
+      _savedId = before;
       if (mounted) setState(() => _error = l.saveFailed);
       return;
     }
     // Only this page is replaced, and only while it is the one on top.
-    _savedId = plan.id;
     if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
