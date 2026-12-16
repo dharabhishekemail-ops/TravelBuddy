@@ -70,67 +70,96 @@ class _HomeShellState extends State<HomeShell> {
     WidgetsBinding.instance.scheduleFrame();
   }
 
-  /// Opens what [p] names, from the shell: whatever is open on top closes
-  /// first.  An item that is gone opens its list instead; the presenter is
-  /// told what was really shown.
-  void _open(Presentation p) {
-    final nav = Navigator.of(context);
-    nav.popUntil((r) => r.isFirst);
-    void push(Widget page) =>
-        nav.push(MaterialPageRoute<void>(builder: (_) => page));
-    var shown = p;
+  /// What [p] really opens: an item that is gone opens its list, child
+  /// cards without their book open Help, and Lina's page without a profile
+  /// opens the guide.
+  Presentation _resolve(Presentation p) {
     final id = p.id;
     switch (p.screen) {
-      case AppScreen.today:
-        _go(HomeTab.companion);
-      case AppScreen.trips:
-        _go(HomeTab.trip);
       case AppScreen.trip:
-        _go(HomeTab.trip);
         if (id == null || TripScope.of(context).trip(id) == null) {
-          shown = const Presentation(AppScreen.trips);
+          return const Presentation(AppScreen.trips);
         }
-      case AppScreen.wallet:
-        _go(HomeTab.wallet);
-      case AppScreen.help:
-        _go(HomeTab.help);
-      case AppScreen.medicines:
-        push(const MedicationListScreen());
       case AppScreen.medicine:
-        if (id != null && MedicationScope.of(context).plan(id) != null) {
-          push(MedicationReviewScreen(planId: id));
-        } else {
-          push(const MedicationListScreen());
-          shown = const Presentation(AppScreen.medicines);
+        if (id == null || MedicationScope.of(context).plan(id) == null) {
+          return const Presentation(AppScreen.medicines);
         }
       case AppScreen.childCards || AppScreen.childCard:
         final cards = ChildCardScope.maybeOf(context);
-        if (cards == null) {
-          _go(HomeTab.help);
-          shown = const Presentation(AppScreen.help);
-        } else if (p.screen == AppScreen.childCard &&
-            id != null &&
-            cards.card(id) != null) {
-          push(ChildCardView(cardId: id));
-        } else {
-          push(const ChildCardListScreen());
-          shown = const Presentation(AppScreen.childCards);
+        if (cards == null) return const Presentation(AppScreen.help);
+        if (p.screen == AppScreen.childCard &&
+            (id == null || cards.card(id) == null)) {
+          return const Presentation(AppScreen.childCards);
         }
-      case AppScreen.interpreter:
-        push(const InterpreterScreen());
-      case AppScreen.guide:
-        openGuide(context);
       case AppScreen.guideProfile:
-        if (GuideProfileScope.maybeOf(context) != null) {
-          push(const GuideProfileScreen());
-        } else {
-          openGuide(context);
-          shown = const Presentation(AppScreen.guide);
+        if (GuideProfileScope.maybeOf(context) == null) {
+          return const Presentation(AppScreen.guide);
         }
-      case AppScreen.settings:
-        push(const SettingsScreen());
+      default:
     }
-    _presenter?.opened(shown);
+    return p;
+  }
+
+  /// Opens what [p] names, from the shell, and tells the presenter what was
+  /// really shown.  Pages on top close first, one at a time and only if they
+  /// agree to: an editor that is saving does not, and then nothing opens and
+  /// the presenter is told so.  The guide's page stays for a request about
+  /// Lina herself, and a page the presenter already opened for the same
+  /// thing is left as it is.
+  void _open(Presentation request) {
+    final nav = Navigator.of(context);
+    final p = _resolve(request);
+    final aboutLina =
+        p.screen == AppScreen.guide || p.screen == AppScreen.guideProfile;
+    Route<dynamic>? top;
+    var held = false;
+    nav.popUntil((r) {
+      top = r;
+      if (r.isFirst || r.settings.arguments == p) return true;
+      if (aboutLina && isGuideRoute(r)) return true;
+      if (r is ModalRoute && r.popDisposition == RoutePopDisposition.doNotPop) {
+        held = true;
+        return true;
+      }
+      return false;
+    });
+    if (held) return _presenter?.opened(null);
+    if (top?.settings.arguments != p) {
+      void push(Widget page) => nav.push(
+        MaterialPageRoute<void>(
+          builder: (_) => page,
+          settings: RouteSettings(arguments: p),
+        ),
+      );
+      final id = p.id;
+      switch (p.screen) {
+        case AppScreen.today:
+          _go(HomeTab.companion);
+        case AppScreen.trips || AppScreen.trip:
+          _go(HomeTab.trip);
+        case AppScreen.wallet:
+          _go(HomeTab.wallet);
+        case AppScreen.help:
+          _go(HomeTab.help);
+        case AppScreen.medicines:
+          push(const MedicationListScreen());
+        case AppScreen.medicine:
+          push(MedicationReviewScreen(planId: id!));
+        case AppScreen.childCards:
+          push(const ChildCardListScreen());
+        case AppScreen.childCard:
+          push(ChildCardView(cardId: id!));
+        case AppScreen.interpreter:
+          push(const InterpreterScreen());
+        case AppScreen.guide:
+          openGuide(context);
+        case AppScreen.guideProfile:
+          push(const GuideProfileScreen());
+        case AppScreen.settings:
+          push(const SettingsScreen());
+      }
+    }
+    _presenter?.opened(p);
   }
 
   @override

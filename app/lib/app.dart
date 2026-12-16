@@ -219,7 +219,7 @@ class _ActionHostState extends State<_ActionHost> {
     settings: widget.settings,
     childCards: widget.childCards,
     guide: widget.guide,
-  );
+  )..onShow = _presenter.show;
 
   @override
   void didUpdateWidget(_ActionHost old) {

@@ -27,6 +27,9 @@ Future<void> openGuide(BuildContext context) async {
   }
 }
 
+/// True for the guide's own page while it is open.
+bool isGuideRoute(Route<dynamic> route) => identical(route, _guideRoute);
+
 /// Speech-engine language tags to try for the app's [locale], best first.
 /// Phones name Chinese voices by region (zh-TW, zh-HK, zh-CN), not by script.
 List<String> speechTagsFor(Locale locale) {

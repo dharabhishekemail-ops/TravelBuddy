@@ -317,6 +317,11 @@ class ActionRegistry extends ChangeNotifier {
   final Map<String, AppAction> _actions = {};
   final List<ActionRecord> _recent = [];
 
+  /// Told what a result of [invoke] names, so the screen follows what Lina
+  /// did (UX-01).  A tap through [perform] is not: the traveler is already
+  /// on the screen they tapped.
+  void Function(Presentation show)? onShow;
+
   static const keep = 30;
   static final _name = RegExp(r'^[a-z][a-zA-Z]*\.[a-z][a-zA-Z]*$');
 
@@ -377,6 +382,8 @@ class ActionRegistry extends ChangeNotifier {
     }
     try {
       final (record, result) = await _run(action, checked, origin, at);
+      final show = result.show;
+      if (show != null) onShow?.call(show);
       return ActionDone(record, result.facts);
     } on ArgumentError catch (e) {
       return ActionInvalid('${e.message}');

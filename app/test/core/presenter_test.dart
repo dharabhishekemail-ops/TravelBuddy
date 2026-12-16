@@ -75,11 +75,11 @@ Presenter presenterOf(WidgetTester tester) => PresenterScope.maybeOf(
   tester.element(find.byType(HomeShell, skipOffstage: false)),
 )!;
 
-Future<Presentation> present(WidgetTester tester, Presentation p) async {
+Future<Presentation?> present(WidgetTester tester, Presentation p) async {
   final presenter = presenterOf(tester);
   presenter.show(p);
   await tester.pumpAndSettle();
-  return presenter.shown!;
+  return presenter.shown;
 }
 
 /// Only the tab's own page is visible (no page pushed on top).
@@ -177,13 +177,93 @@ void main() {
     expect(onTab(tester, GuideScreen), isTrue);
   });
 
-  testWidgets('the guide reopens when it was already open', (tester) async {
+  testWidgets('the guide stays open, not restarted, for Lina herself', (
+    tester,
+  ) async {
     await showApp(tester);
     await present(tester, const Presentation(AppScreen.guide));
+    final guide = tester.state(find.byType(GuideScreen));
     await present(tester, const Presentation(AppScreen.guide));
-    expect(find.byType(GuideScreen), findsOneWidget);
+    expect(tester.state(find.byType(GuideScreen)), same(guide));
+    // Her own page opens over the guide, which stays below.
+    await present(tester, const Presentation(AppScreen.guideProfile));
+    expect(onTab(tester, GuideProfileScreen), isTrue);
+    expect(
+      tester.state(find.byType(GuideScreen, skipOffstage: false)),
+      same(guide),
+    );
+    await present(tester, const Presentation(AppScreen.guide));
+    expect(find.byType(GuideProfileScreen), findsNothing);
+    expect(tester.state(find.byType(GuideScreen)), same(guide));
+    // Anything else is a screen of the app: the guide closes.
     await present(tester, const Presentation(AppScreen.today));
     expect(find.byType(GuideScreen), findsNothing);
+  });
+
+  testWidgets('a page already opened for the same request is left alone', (
+    tester,
+  ) async {
+    await showApp(tester);
+    await present(tester, const Presentation(AppScreen.settings));
+    final page = tester.element(find.byType(SettingsScreen));
+    await present(tester, const Presentation(AppScreen.settings));
+    expect(tester.element(find.byType(SettingsScreen)), same(page));
+  });
+
+  testWidgets('a page that will not close keeps the screen, and says so', (
+    tester,
+  ) async {
+    await showApp(tester);
+    final shell = tester.element(find.byType(HomeShell, skipOffstage: false));
+    var canPop = false;
+    late StateSetter setPage;
+    Navigator.of(shell).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StatefulBuilder(
+          builder: (_, set) {
+            setPage = set;
+            return PopScope(
+              canPop: canPop,
+              child: const Scaffold(body: Text('saving', key: Key('busy'))),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await present(tester, const Presentation(AppScreen.trips));
+    expect(presenterOf(tester).shown, isNull);
+    expect(find.byKey(const Key('busy')).hitTestable(), findsOne);
+    await present(tester, const Presentation(AppScreen.settings));
+    expect(presenterOf(tester).shown, isNull);
+    expect(find.byType(SettingsScreen), findsNothing);
+    // Once it may close, the request goes through.
+    setPage(() => canPop = true);
+    await tester.pump();
+    expect(
+      await present(tester, const Presentation(AppScreen.settings)),
+      const Presentation(AppScreen.settings),
+    );
+    expect(find.byKey(const Key('busy')), findsNothing);
+  });
+
+  testWidgets('a trip far down the list is marked and scrolled to', (
+    tester,
+  ) async {
+    final w = await showApp(tester);
+    for (var i = 0; i < 20; i++) {
+      await w.trips.createTrip(title: 'Trip $i', destination: 'JP');
+    }
+    // The last card on screen: the other trips follow the active one.
+    final target = w.trips.trips.lastWhere((t) => t.id != w.trips.active?.id);
+    await tester.pumpAndSettle();
+    await present(tester, Presentation(AppScreen.trip, id: target.id));
+    final card = find.byKey(Key('trip-card-${target.id}'));
+    expect(card.hitTestable(), findsOne);
+    expect(
+      (tester.widget<Card>(card).shape! as RoundedRectangleBorder).side.width,
+      2,
+    );
   });
 
   testWidgets('the named trip is marked, and only while it is named', (
@@ -210,28 +290,42 @@ void main() {
     final registry = ActionScope.of(
       tester.element(find.byType(HomeShell, skipOffstage: false)),
     );
-    final created = await registry.invoke('trip.create', {
-      'title': 'Osaka',
-      'destination': 'JP',
-    }, origin: ActionOrigin.model) as ActionDone;
-    final show = created.record.result.show!;
-    final shown = await present(tester, show);
+    final presenter = presenterOf(tester);
+    await tester.runAsync(
+      () => registry.invoke('trip.create', {
+        'title': 'Osaka',
+        'destination': 'JP',
+      }, origin: ActionOrigin.model),
+    );
+    await tester.pumpAndSettle();
     final id = w.trips.active!.id;
-    expect(shown, Presentation(AppScreen.trip, id: id));
+    expect(presenter.shown, Presentation(AppScreen.trip, id: id));
+    final card = find.byKey(Key('trip-card-$id'));
+    expect(card.hitTestable(), findsOne);
     expect(
-      (tester.widget<Card>(find.byKey(Key('trip-card-$id'))).shape!
-              as RoundedRectangleBorder)
-          .side
-          .width,
+      (tester.widget<Card>(card).shape! as RoundedRectangleBorder).side.width,
       2,
     );
-    final opened = await registry.invoke('app.open', {
-      'screen': 'settings',
-    }, origin: ActionOrigin.model) as ActionDone;
-    expect(
-      await present(tester, opened.record.result.show!),
-      const Presentation(AppScreen.settings),
+    await tester.runAsync(
+      () => registry.invoke('app.open', {
+        'screen': 'settings',
+      }, origin: ActionOrigin.model),
     );
+    await tester.pumpAndSettle();
+    expect(presenter.shown, const Presentation(AppScreen.settings));
     expect(onTab(tester, SettingsScreen), isTrue);
+  });
+
+  testWidgets('a tap does not move the screen', (tester) async {
+    await showApp(tester);
+    final registry = ActionScope.of(
+      tester.element(find.byType(HomeShell, skipOffstage: false)),
+    );
+    await tester.runAsync(
+      () => registry.perform('app.open', {'screen': 'settings'}),
+    );
+    await tester.pumpAndSettle();
+    expect(presenterOf(tester).shown, isNull);
+    expect(find.byType(SettingsScreen), findsNothing);
   });
 }

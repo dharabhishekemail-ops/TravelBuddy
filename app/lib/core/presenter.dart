@@ -16,7 +16,9 @@ class Presenter extends ChangeNotifier {
   Presentation? _shown;
   int _sequence = 0;
 
-  /// What was last really put on screen.
+  /// What was last really put on screen; null when the last request could
+  /// not be opened (a page on top would not close, such as an editor that is
+  /// saving).
   Presentation? get shown => _shown;
 
   /// Raised with every request, so a screen marks an item once per request.
@@ -36,8 +38,8 @@ class Presenter extends ChangeNotifier {
     return p;
   }
 
-  /// The shell reports what it opened.
-  void opened(Presentation p) {
+  /// The shell reports what it opened, or null for nothing.
+  void opened(Presentation? p) {
     _shown = p;
     notifyListeners();
   }

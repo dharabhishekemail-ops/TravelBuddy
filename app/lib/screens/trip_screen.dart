@@ -50,27 +50,33 @@ class TripScreen extends StatelessWidget {
       );
     }
 
-    return ListView(
+    // Every card is built, not only those on screen: a trip the presenter
+    // names is marked and scrolled to wherever it is in the list (UX-01).
+    // A traveler keeps a handful of trips, so building them all is cheap.
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(12),
-      children: [
-        if (book.recoveredFromCorruption || book.hasSetAside)
-          const _RecoveredBanner(),
-        if (active != null) _TripCard(trip: active, isActive: true),
-        if (others.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
-            child: Text(l.tripOtherTrips, style: theme.textTheme.titleSmall),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (book.recoveredFromCorruption || book.hasSetAside)
+            const _RecoveredBanner(),
+          if (active != null) _TripCard(trip: active, isActive: true),
+          if (others.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
+              child: Text(l.tripOtherTrips, style: theme.textTheme.titleSmall),
+            ),
+            for (final t in others) _TripCard(trip: t, isActive: false),
+          ],
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            key: const Key('trip-new'),
+            icon: const Icon(Icons.add),
+            label: Text(l.tripNew),
+            onPressed: () => openEditor(context),
           ),
-          for (final t in others) _TripCard(trip: t, isActive: false),
         ],
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          key: const Key('trip-new'),
-          icon: const Icon(Icons.add),
-          label: Text(l.tripNew),
-          onPressed: () => openEditor(context),
-        ),
-      ],
+      ),
     );
   }
 }
