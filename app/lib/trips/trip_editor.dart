@@ -208,193 +208,202 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     final ml = MaterialLocalizations.of(context);
     // While saving or deleting the page does not close, by the back gesture
     // or by a screen Lina opens (UX-01).
+    // Nothing on it can be used meanwhile either: a picker or dialog opened
+    // mid-save would keep the page from closing once it is saved.
     return PopScope(
       canPop: !_busy,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(widget.tripId == null ? l.tripNew : l.tripEdit),
-          actions: [
-            if (widget.tripId != null)
-              IconButton(
-                key: const Key('trip-delete'),
-                tooltip: l.tripDelete,
-                icon: const Icon(Icons.delete_outline),
-                onPressed: _delete,
-              ),
-          ],
-        ),
-        body: FutureBuilder<Registry>(
-          future: _registry,
-          builder: (context, snap) {
-            if (!snap.hasData) {
-              return snap.hasError
-                  ? Center(child: Text(l.coverageLoadError))
-                  : const Center(child: CircularProgressIndicator());
-            }
-            final reg = snap.data!;
-            final country = _destination == null
-                ? null
-                : reg.country(_destination!);
-            final localOptions = <String>{
-              ...?country?.languages,
-              'en',
-            }.toList();
-            final localValue = _localLanguage ?? localOptions.first;
-            return ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                Text(
-                  l.tripDestination,
-                  style: Theme.of(context).textTheme.titleSmall,
+      child: IgnorePointer(
+        ignoring: _busy,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(widget.tripId == null ? l.tripNew : l.tripEdit),
+            actions: [
+              if (widget.tripId != null)
+                IconButton(
+                  key: const Key('trip-delete'),
+                  tooltip: l.tripDelete,
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: _busy ? null : _delete,
                 ),
-                const SizedBox(height: 4),
-                OutlinedButton.icon(
-                  key: const Key('trip-destination'),
-                  icon: const Icon(Icons.public),
-                  label: Text(country?.name ?? l.tripDestinationPick),
-                  onPressed: () async {
-                    final iso2 = await Navigator.of(context).push<String>(
-                      MaterialPageRoute(
-                        builder: (_) => CountryPickerScreen(registry: reg),
-                      ),
-                    );
-                    if (iso2 != null) {
-                      setState(() {
-                        _destination = iso2;
-                        _localLanguage = null;
-                        _showDestinationError = false;
-                      });
-                    }
-                  },
-                ),
-                if (_showDestinationError)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      l.tripNeedsDestination,
-                      key: const Key('trip-destination-error'),
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
+            ],
+          ),
+          body: FutureBuilder<Registry>(
+            future: _registry,
+            builder: (context, snap) {
+              if (!snap.hasData) {
+                return snap.hasError
+                    ? Center(child: Text(l.coverageLoadError))
+                    : const Center(child: CircularProgressIndicator());
+              }
+              final reg = snap.data!;
+              final country = _destination == null
+                  ? null
+                  : reg.country(_destination!);
+              final localOptions = <String>{
+                ...?country?.languages,
+                'en',
+              }.toList();
+              final localValue = _localLanguage ?? localOptions.first;
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(
+                    l.tripDestination,
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
-                const SizedBox(height: 16),
-                TextField(
-                  key: const Key('trip-place'),
-                  controller: _place,
-                  decoration: InputDecoration(
-                    labelText: l.tripPlace,
-                    hintText: l.tripPlaceHint,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l.tripDates,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                Text(
-                  _start == null
-                      ? l.tripDatesNotSet
-                      : l.tripDatesRange(
-                          ml.formatMediumDate(_start!.toUtcDateTime()),
-                          ml.formatMediumDate(_end!.toUtcDateTime()),
+                  const SizedBox(height: 4),
+                  OutlinedButton.icon(
+                    key: const Key('trip-destination'),
+                    icon: const Icon(Icons.public),
+                    label: Text(country?.name ?? l.tripDestinationPick),
+                    onPressed: () async {
+                      final iso2 = await Navigator.of(context).push<String>(
+                        MaterialPageRoute(
+                          builder: (_) => CountryPickerScreen(registry: reg),
                         ),
-                  key: const Key('trip-dates'),
-                ),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    TextButton.icon(
-                      key: const Key('trip-choose-dates'),
-                      icon: const Icon(Icons.date_range),
-                      label: Text(l.tripChooseDates),
-                      onPressed: _pickDates,
-                    ),
-                    if (_start != null)
-                      TextButton(
-                        onPressed: () => setState(() => _start = _end = null),
-                        child: Text(l.tripClearDates),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l.tripTravelers,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final t in book.travelers)
-                      FilterChip(
-                        key: Key('traveler-${t.id}'),
-                        label: Text(travelerName(l, t)),
-                        selected: _travelerIds.contains(t.id),
-                        onSelected: (on) => setState(
-                          () => on
-                              ? _travelerIds.add(t.id)
-                              : _travelerIds.remove(t.id),
+                      );
+                      if (iso2 != null) {
+                        setState(() {
+                          _destination = iso2;
+                          _localLanguage = null;
+                          _showDestinationError = false;
+                        });
+                      }
+                    },
+                  ),
+                  if (_showDestinationError)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        l.tripNeedsDestination,
+                        key: const Key('trip-destination-error'),
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
                         ),
                       ),
-                    ActionChip(
-                      key: const Key('traveler-add'),
-                      avatar: const Icon(Icons.person_add_alt),
-                      label: Text(l.travelerAdd),
-                      onPressed: _addTraveler,
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                DropdownButtonFormField<String>(
-                  key: const Key('trip-reply-language'),
-                  isExpanded: true,
-                  initialValue: _replyLanguage ?? '',
-                  decoration: InputDecoration(
-                    labelText: l.tripReplyLanguage,
-                    border: const OutlineInputBorder(),
-                  ),
-                  items: [
-                    DropdownMenuItem(
-                      value: '',
-                      child: Text(l.languageSameAsApp),
+                  const SizedBox(height: 16),
+                  TextField(
+                    key: const Key('trip-place'),
+                    controller: _place,
+                    decoration: InputDecoration(
+                      labelText: l.tripPlace,
+                      hintText: l.tripPlaceHint,
+                      border: const OutlineInputBorder(),
                     ),
-                    for (final u in kUiLocales)
-                      DropdownMenuItem(value: u.tag, child: Text(u.nativeName)),
-                  ],
-                  onChanged: (v) => setState(
-                    () => _replyLanguage = (v == null || v.isEmpty) ? null : v,
                   ),
-                ),
-                const SizedBox(height: 16),
-                DropdownButtonFormField<String>(
-                  key: ValueKey('trip-local-language-$_destination'),
-                  isExpanded: true,
-                  initialValue: localValue,
-                  decoration: InputDecoration(
-                    labelText: l.tripLocalLanguage,
-                    border: const OutlineInputBorder(),
+                  const SizedBox(height: 16),
+                  Text(
+                    l.tripDates,
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
-                  items: [
-                    for (final tag in localOptions)
+                  Text(
+                    _start == null
+                        ? l.tripDatesNotSet
+                        : l.tripDatesRange(
+                            ml.formatMediumDate(_start!.toUtcDateTime()),
+                            ml.formatMediumDate(_end!.toUtcDateTime()),
+                          ),
+                    key: const Key('trip-dates'),
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      TextButton.icon(
+                        key: const Key('trip-choose-dates'),
+                        icon: const Icon(Icons.date_range),
+                        label: Text(l.tripChooseDates),
+                        onPressed: _pickDates,
+                      ),
+                      if (_start != null)
+                        TextButton(
+                          onPressed: () => setState(() => _start = _end = null),
+                          child: Text(l.tripClearDates),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    l.tripTravelers,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final t in book.travelers)
+                        FilterChip(
+                          key: Key('traveler-${t.id}'),
+                          label: Text(travelerName(l, t)),
+                          selected: _travelerIds.contains(t.id),
+                          onSelected: (on) => setState(
+                            () => on
+                                ? _travelerIds.add(t.id)
+                                : _travelerIds.remove(t.id),
+                          ),
+                        ),
+                      ActionChip(
+                        key: const Key('traveler-add'),
+                        avatar: const Icon(Icons.person_add_alt),
+                        label: Text(l.travelerAdd),
+                        onPressed: _addTraveler,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  DropdownButtonFormField<String>(
+                    key: const Key('trip-reply-language'),
+                    isExpanded: true,
+                    initialValue: _replyLanguage ?? '',
+                    decoration: InputDecoration(
+                      labelText: l.tripReplyLanguage,
+                      border: const OutlineInputBorder(),
+                    ),
+                    items: [
                       DropdownMenuItem(
-                        value: tag,
-                        child: Text(reg.language(tag)?.name ?? tag),
+                        value: '',
+                        child: Text(l.languageSameAsApp),
                       ),
-                  ],
-                  onChanged: (v) => setState(() => _localLanguage = v),
-                ),
-                const SizedBox(height: 24),
-                FilledButton.icon(
-                  key: const Key('trip-save'),
-                  icon: const Icon(Icons.check),
-                  label: Text(l.tripSave),
-                  onPressed: _busy ? null : () => _save(reg),
-                ),
-              ],
-            );
-          },
+                      for (final u in kUiLocales)
+                        DropdownMenuItem(
+                          value: u.tag,
+                          child: Text(u.nativeName),
+                        ),
+                    ],
+                    onChanged: (v) => setState(
+                      () =>
+                          _replyLanguage = (v == null || v.isEmpty) ? null : v,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  DropdownButtonFormField<String>(
+                    key: ValueKey('trip-local-language-$_destination'),
+                    isExpanded: true,
+                    initialValue: localValue,
+                    decoration: InputDecoration(
+                      labelText: l.tripLocalLanguage,
+                      border: const OutlineInputBorder(),
+                    ),
+                    items: [
+                      for (final tag in localOptions)
+                        DropdownMenuItem(
+                          value: tag,
+                          child: Text(reg.language(tag)?.name ?? tag),
+                        ),
+                    ],
+                    onChanged: (v) => setState(() => _localLanguage = v),
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton.icon(
+                    key: const Key('trip-save'),
+                    icon: const Icon(Icons.check),
+                    label: Text(l.tripSave),
+                    onPressed: _busy ? null : () => _save(reg),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
@@ -452,52 +461,57 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l.travelerAdd),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              key: const Key('traveler-name'),
-              controller: _name,
-              autofocus: true,
-              decoration: InputDecoration(labelText: l.travelerName),
-            ),
-            TextField(
-              key: const Key('traveler-label'),
-              controller: _label,
-              decoration: InputDecoration(
-                labelText: l.travelerLabel,
-                hintText: l.travelerLabelHint,
+    // While adding, the dialog does not close (UX-01): closing it would take
+    // the editor below with it.
+    return PopScope(
+      canPop: !_busy,
+      child: AlertDialog(
+        title: Text(l.travelerAdd),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                key: const Key('traveler-name'),
+                controller: _name,
+                autofocus: true,
+                decoration: InputDecoration(labelText: l.travelerName),
               ),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l.travelerStepFree),
-              value: _stepFree,
-              onChanged: (v) => setState(() => _stepFree = v),
-            ),
-            if (_error != null)
-              Text(
-                _error!,
-                key: const Key('traveler-error'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              TextField(
+                key: const Key('traveler-label'),
+                controller: _label,
+                decoration: InputDecoration(
+                  labelText: l.travelerLabel,
+                  hintText: l.travelerLabelHint,
+                ),
               ),
-          ],
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.travelerStepFree),
+                value: _stepFree,
+                onChanged: (v) => setState(() => _stepFree = v),
+              ),
+              if (_error != null)
+                Text(
+                  _error!,
+                  key: const Key('traveler-error'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+            ],
+          ),
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(l.actionCancel),
+          ),
+          FilledButton(
+            key: const Key('traveler-save'),
+            onPressed: _busy ? null : _submit,
+            child: Text(l.actionSave),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l.actionCancel),
-        ),
-        FilledButton(
-          key: const Key('traveler-save'),
-          onPressed: _busy ? null : _submit,
-          child: Text(l.actionSave),
-        ),
-      ],
     );
   }
 }

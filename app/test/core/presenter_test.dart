@@ -293,6 +293,20 @@ void main() {
     store.hold = Completer<void>();
     await scrollAndTap(tester, const Key('trip-save'));
     await tester.pump();
+    // Nothing on it opens meanwhile: a picker or dialog on top would keep
+    // the saved editor open, and a confirmed delete would be dropped.
+    for (final key in const ['trip-delete', 'trip-choose-dates']) {
+      await tester.tap(find.byKey(Key(key)), warnIfMissed: false);
+      await tester.pump();
+      expect(find.byType(Dialog), findsNothing, reason: key);
+      expect(find.byType(DatePickerDialog), findsNothing, reason: key);
+    }
+    await tester.tap(
+      find.byKey(const Key('traveler-add')),
+      warnIfMissed: false,
+    );
+    await tester.pump();
+    expect(find.byType(AddTravelerDialog), findsNothing);
     for (final p in const [
       Presentation(AppScreen.today),
       Presentation(AppScreen.settings),
@@ -307,6 +321,33 @@ void main() {
     expect(find.byType(TripEditorScreen), findsNothing);
     expect(find.byType(HomeShell), findsOne);
 
+    // The add-traveler dialog holds too, and the editor below stays.
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => TripEditorScreen(tripId: trip.id),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await scrollAndTap(tester, const Key('traveler-add'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('traveler-name')), 'Mia');
+    store.hold = Completer<void>();
+    await tester.tap(find.byKey(const Key('traveler-save')));
+    await tester.pump();
+    expect(
+      await present(tester, const Presentation(AppScreen.settings)),
+      isNull,
+    );
+    expect(find.byType(AddTravelerDialog), findsOne);
+    expect(find.byType(TripEditorScreen), findsOne);
+    store.hold!.complete();
+    store.hold = null;
+    await tester.pumpAndSettle();
+    expect(find.byType(AddTravelerDialog), findsNothing);
+    expect(onTab(tester, TripEditorScreen), isTrue);
+    nav.pop();
+    await tester.pumpAndSettle();
+
     // The medicine editor: saved, it becomes the review of the plan.
     nav.push(
       MaterialPageRoute<void>(
@@ -319,6 +360,12 @@ void main() {
     store.hold = Completer<void>();
     await scrollAndTap(tester, const Key('med-save'));
     await tester.pump();
+    for (final key in const ['med-delete', 'med-time-08:00']) {
+      await tester.tap(find.byKey(Key(key)), warnIfMissed: false);
+      await tester.pump();
+      expect(find.byType(Dialog), findsNothing, reason: key);
+      expect(find.byType(TimePickerDialog), findsNothing, reason: key);
+    }
     expect(
       await present(tester, const Presentation(AppScreen.settings)),
       isNull,
