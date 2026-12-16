@@ -7,6 +7,7 @@ import '../trips/traveler_names.dart';
 import '../trips/trip_book.dart';
 import '../trips/trip_editor.dart';
 import '../core/action_registry.dart';
+import '../core/presenter.dart';
 
 /// The traveler's trips (ACC-01, ACC-04, ACC-05).  Routes and the next step
 /// arrive in WP-15.
@@ -107,13 +108,41 @@ class _RecoveredBanner extends StatelessWidget {
   }
 }
 
-class _TripCard extends StatelessWidget {
+class _TripCard extends StatefulWidget {
   const _TripCard({required this.trip, required this.isActive});
   final Trip trip;
   final bool isActive;
 
   @override
+  State<_TripCard> createState() => _TripCardState();
+}
+
+class _TripCardState extends State<_TripCard> {
+  /// The presenter request this card last scrolled into view for.
+  int _scrolledFor = -1;
+
+  @override
   Widget build(BuildContext context) {
+    final trip = widget.trip;
+    final isActive = widget.isActive;
+    // Marked when an action's result names this trip (UX-01, HUM-03): the
+    // screen shows what Lina talks about.
+    final presenter = PresenterScope.maybeOf(context);
+    final marked = presenter?.marks(AppScreen.trip, trip.id) ?? false;
+    if (marked && _scrolledFor != presenter!.sequence) {
+      _scrolledFor = presenter.sequence;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          Scrollable.ensureVisible(
+            context,
+            alignment: 0.1,
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 300),
+          );
+        }
+      });
+    }
     final l = AppLocalizations.of(context);
     final book = TripScope.of(context);
     final ml = MaterialLocalizations.of(context);
@@ -133,6 +162,12 @@ class _TripCard extends StatelessWidget {
     return Card(
       key: Key('trip-card-${trip.id}'),
       color: isActive ? theme.colorScheme.primaryContainer : null,
+      shape: marked
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: theme.colorScheme.primary, width: 2),
+            )
+          : null,
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(

@@ -11,18 +11,19 @@ import 'visemes.dart';
 import 'guide_profile.dart';
 import 'guide_profile_screen.dart';
 
-bool _guideShowing = false;
+Route<void>? _guideRoute;
 
 /// Opens the guide preview once: a second tap while it opens, or while it is
-/// shown, does nothing.
+/// shown, does nothing.  Once its page is closed it can open again at once.
 Future<void> openGuide(BuildContext context) async {
-  if (_guideShowing) return;
-  _guideShowing = true;
+  final open = _guideRoute;
+  if (open != null && open.isActive) return;
+  final route = MaterialPageRoute<void>(builder: (_) => const GuideScreen());
+  _guideRoute = route;
   try {
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const GuideScreen()));
+    await Navigator.of(context).push(route);
   } finally {
-    _guideShowing = false;
+    if (identical(_guideRoute, route)) _guideRoute = null;
   }
 }
 

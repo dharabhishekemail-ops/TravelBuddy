@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/action_registry.dart';
 import 'core/app_actions.dart';
+import 'core/presenter.dart';
 import 'guide/guide_profile.dart';
 import 'kids/child_card_book.dart';
 import 'l10n/app_localizations.dart';
@@ -233,13 +234,19 @@ class _ActionHostState extends State<_ActionHost> {
     }
   }
 
+  /// What the screen shows follows action results (UX-01).
+  final Presenter _presenter = Presenter();
+
   @override
   void dispose() {
     _registry.dispose();
+    _presenter.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) =>
-      ActionScope(registry: _registry, child: widget.child);
+  Widget build(BuildContext context) => ActionScope(
+    registry: _registry,
+    child: PresenterScope(presenter: _presenter, child: widget.child),
+  );
 }

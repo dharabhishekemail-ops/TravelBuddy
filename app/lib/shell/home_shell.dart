@@ -1,6 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/action_registry.dart';
+import '../core/presenter.dart';
+import '../guide/guide_profile.dart';
+import '../guide/guide_profile_screen.dart';
 import '../guide/guide_screen.dart';
+import '../kids/child_card_book.dart';
+import '../kids/child_card_screens.dart';
+import '../medication/medication_book.dart';
+import '../medication/medication_screens.dart';
+import '../screens/interpreter_screen.dart';
+import '../screens/settings_screen.dart';
+import '../trips/trip_book.dart';
 import '../l10n/app_localizations.dart';
 import '../guide/guide_name.dart';
 import '../screens/companion_screen.dart';
@@ -27,8 +38,100 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   late HomeTab _tab = widget.initialTab;
+  Presenter? _presenter;
 
   void _go(HomeTab tab) => setState(() => _tab = tab);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Listened to, not depended on: a request opens a page, it does not
+    // rebuild the shell.
+    final p = context.getInheritedWidgetOfExactType<PresenterScope>()?.notifier;
+    if (p != _presenter) {
+      _presenter?.removeListener(_onPresent);
+      _presenter = p?..addListener(_onPresent);
+    }
+  }
+
+  @override
+  void dispose() {
+    _presenter?.removeListener(_onPresent);
+    super.dispose();
+  }
+
+  void _onPresent() {
+    final p = _presenter?.takePending();
+    if (p == null) return;
+    // After the current frame: a request may come from a build or a tap.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _open(p);
+    });
+    WidgetsBinding.instance.scheduleFrame();
+  }
+
+  /// Opens what [p] names, from the shell: whatever is open on top closes
+  /// first.  An item that is gone opens its list instead; the presenter is
+  /// told what was really shown.
+  void _open(Presentation p) {
+    final nav = Navigator.of(context);
+    nav.popUntil((r) => r.isFirst);
+    void push(Widget page) =>
+        nav.push(MaterialPageRoute<void>(builder: (_) => page));
+    var shown = p;
+    final id = p.id;
+    switch (p.screen) {
+      case AppScreen.today:
+        _go(HomeTab.companion);
+      case AppScreen.trips:
+        _go(HomeTab.trip);
+      case AppScreen.trip:
+        _go(HomeTab.trip);
+        if (id == null || TripScope.of(context).trip(id) == null) {
+          shown = const Presentation(AppScreen.trips);
+        }
+      case AppScreen.wallet:
+        _go(HomeTab.wallet);
+      case AppScreen.help:
+        _go(HomeTab.help);
+      case AppScreen.medicines:
+        push(const MedicationListScreen());
+      case AppScreen.medicine:
+        if (id != null && MedicationScope.of(context).plan(id) != null) {
+          push(MedicationReviewScreen(planId: id));
+        } else {
+          push(const MedicationListScreen());
+          shown = const Presentation(AppScreen.medicines);
+        }
+      case AppScreen.childCards || AppScreen.childCard:
+        final cards = ChildCardScope.maybeOf(context);
+        if (cards == null) {
+          _go(HomeTab.help);
+          shown = const Presentation(AppScreen.help);
+        } else if (p.screen == AppScreen.childCard &&
+            id != null &&
+            cards.card(id) != null) {
+          push(ChildCardView(cardId: id));
+        } else {
+          push(const ChildCardListScreen());
+          shown = const Presentation(AppScreen.childCards);
+        }
+      case AppScreen.interpreter:
+        push(const InterpreterScreen());
+      case AppScreen.guide:
+        openGuide(context);
+      case AppScreen.guideProfile:
+        if (GuideProfileScope.maybeOf(context) != null) {
+          push(const GuideProfileScreen());
+        } else {
+          openGuide(context);
+          shown = const Presentation(AppScreen.guide);
+        }
+      case AppScreen.settings:
+        push(const SettingsScreen());
+    }
+    _presenter?.opened(shown);
+  }
 
   @override
   Widget build(BuildContext context) {
