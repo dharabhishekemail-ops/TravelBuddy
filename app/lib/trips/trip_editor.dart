@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/presenter.dart';
+import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/ui_locales.g.dart';
@@ -78,11 +78,16 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
       setState(() => _showDestinationError = true);
       return;
     }
+    // Focus leaves the page while it saves; it comes back if the page stays.
+    final focused = FocusManager.instance.primaryFocus;
     setState(() => _busy = true);
     try {
       await _saveOnce(reg);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+        refocusAfterWait(this, focused);
+      }
     }
   }
 

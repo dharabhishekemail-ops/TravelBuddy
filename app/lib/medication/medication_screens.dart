@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
-import '../core/presenter.dart';
+import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
@@ -453,30 +453,41 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
   /// is never stored twice.
   Future<void> _save() async {
     if (_busy) return;
+    // A form error is shown at once, without leaving the field being edited.
+    final error = _formError();
+    if (error != null) {
+      setState(() => _error = error);
+      return;
+    }
+    // Focus leaves the page while it saves; it comes back if the page stays.
+    final focused = FocusManager.instance.primaryFocus;
     setState(() => _busy = true);
     try {
       await _saveOnce();
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() => _busy = false);
+        refocusAfterWait(this, focused);
+      }
     }
+  }
+
+  String? _formError() {
+    final l = AppLocalizations.of(context);
+    if (_label.text.trim().isEmpty) return l.medNeedLabel;
+    if (_times.isEmpty || (_useTrip && _tripTimes.isEmpty)) {
+      return l.medNeedTime;
+    }
+    if (!isKnownZone(_zone.text.trim()) ||
+        (_useTrip && !isKnownZone(_tripZone.text.trim()))) {
+      return l.medZoneInvalid;
+    }
+    return null;
   }
 
   Future<void> _saveOnce() async {
     final l = AppLocalizations.of(context);
     final book = MedicationScope.of(context);
-    String? error;
-    if (_label.text.trim().isEmpty) {
-      error = l.medNeedLabel;
-    } else if (_times.isEmpty || (_useTrip && _tripTimes.isEmpty)) {
-      error = l.medNeedTime;
-    } else if (!isKnownZone(_zone.text.trim()) ||
-        (_useTrip && !isKnownZone(_tripZone.text.trim()))) {
-      error = l.medZoneInvalid;
-    }
-    if (error != null) {
-      setState(() => _error = error);
-      return;
-    }
     final original = DoseSchedule(zone: _zone.text.trim(), times: _times);
     final replacement = _useTrip
         ? DoseSchedule(zone: _tripZone.text.trim(), times: _tripTimes)
@@ -589,7 +600,8 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     final similar = similarLabels(
       _label.text,
       book.plans,
-      exceptId: widget.planId,
+      // Never the plan this editor itself stored.
+      exceptId: widget.planId ?? _savedId,
     );
     // While saving or deleting the page does not close, by the back gesture
     // or by a screen Lina opens (UX-01).

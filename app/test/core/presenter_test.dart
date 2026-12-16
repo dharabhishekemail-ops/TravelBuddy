@@ -44,15 +44,17 @@ class NamePhotos implements PhotoStore {
   Future<void> sweep(bool Function(String) inUse, DateTime before) async {}
 }
 
-/// Writes wait while [hold] is open.
+/// Writes wait while [hold] is open, and fail while [refuse] is set.
 class SlowStore extends InMemorySharedPreferencesStore {
   SlowStore() : super.withData({'welcome.seen': true});
   Completer<void>? hold;
+  bool refuse = false;
 
   @override
   Future<bool> setValue(String valueType, String key, Object value) async {
     final h = hold;
     if (h != null) await h.future;
+    if (refuse) return false;
     return super.setValue(valueType, key, value);
   }
 }
@@ -481,6 +483,100 @@ void main() {
     await tester.pumpAndSettle();
     expect(w.medication.plans, hasLength(1));
     expect(onTab(tester, MedicationReviewScreen), isTrue);
+  });
+
+  testWidgets('focus comes back when a save does not close the editor', (
+    tester,
+  ) async {
+    final w = await showApp(tester);
+    final trip = await w.trips.createTrip(title: 'Kyoto', destination: 'JP');
+    final store = SlowStore();
+    SharedPreferencesStorePlatform.instance = store;
+    final nav = Navigator.of(
+      tester.element(find.byType(HomeShell, skipOffstage: false)),
+    );
+    // A refused write: the trip editor stays, and so does the focus.
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => TripEditorScreen(tripId: trip.id),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(find.byKey(const Key('trip-place')));
+    final place = FocusManager.instance.primaryFocus;
+    expect(place, isNotNull);
+    store
+      ..hold = Completer<void>()
+      ..refuse = true;
+    await scrollAndTap(tester, const Key('trip-save'));
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus, isNot(place));
+    store.hold!.complete();
+    store.hold = null;
+    await tester.pumpAndSettle();
+    expect(find.byType(TripEditorScreen), findsOne);
+    expect(FocusManager.instance.primaryFocus, same(place));
+    store.refuse = false;
+    nav.pop();
+    tester
+        .state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger).first)
+        .clearSnackBars();
+    await tester.pumpAndSettle();
+
+    // A form error in the medicine editor: shown at once, focus stays.
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const MedicationEditorScreen(initialZone: 'UTC'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(find.byKey(const Key('med-label')));
+    await tester.enterText(find.byKey(const Key('med-label')), 'Metformin');
+    final label = FocusManager.instance.primaryFocus;
+    expect(label, isNotNull);
+    expect(label, isNot(place));
+    await scrollAndTap(tester, const Key('med-save'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('med-error')), findsOne);
+    expect(FocusManager.instance.primaryFocus, same(label));
+  });
+
+  testWidgets('the similar-medicine note never names the plan just stored', (
+    tester,
+  ) async {
+    final w = await showApp(tester);
+    final store = SlowStore();
+    SharedPreferencesStorePlatform.instance = store;
+    final nav = Navigator.of(
+      tester.element(find.byType(HomeShell, skipOffstage: false)),
+    );
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const MedicationEditorScreen(initialZone: 'UTC'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('med-label')), 'Metformin');
+    await scrollAndTap(tester, const Key('med-add-time'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    final before = find.byKey(const Key('med-similar')).evaluate().length;
+    store.hold = Completer<void>();
+    await scrollAndTap(tester, const Key('med-save'));
+    await tester.pump();
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('over', key: Key('over'))),
+      ),
+    );
+    store.hold!.complete();
+    store.hold = null;
+    await tester.pumpAndSettle();
+    expect(w.medication.plans, hasLength(1));
+    nav.pop();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('med-similar')).evaluate().length, before);
   });
 
   testWidgets('a trip far down the list is marked and scrolled to', (
