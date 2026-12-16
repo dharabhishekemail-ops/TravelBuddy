@@ -49,6 +49,16 @@ class Presenter extends ChangeNotifier {
       _shown?.screen == screen && _shown?.id == id;
 }
 
+/// Closes [state]'s own page after a wait, and only while it is still the
+/// page on top: meanwhile the presenter may have opened another, which must
+/// not be the one closed (UX-01).
+void closeOwnPage<T extends Object?>(State<StatefulWidget> state, [T? result]) {
+  if (!state.mounted) return;
+  if (ModalRoute.of(state.context)?.isCurrent ?? false) {
+    Navigator.of(state.context).pop(result);
+  }
+}
+
 class PresenterScope extends InheritedNotifier<Presenter> {
   const PresenterScope({
     super.key,

@@ -1,9 +1,12 @@
 /// UX-01, HUM-03: the screen shows what an action's result names.
 library;
 
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
@@ -23,6 +26,7 @@ import 'package:travelbuddy/screens/wallet_screen.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/trips/models.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
+import 'package:travelbuddy/trips/trip_editor.dart';
 
 import '../helpers.dart';
 
@@ -37,6 +41,19 @@ class NamePhotos implements PhotoStore {
   Future<void> remove(String name) async {}
   @override
   Future<void> sweep(bool Function(String) inUse, DateTime before) async {}
+}
+
+/// Writes wait while [hold] is open.
+class SlowStore extends InMemorySharedPreferencesStore {
+  SlowStore() : super.withData({'welcome.seen': true});
+  Completer<void>? hold;
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    final h = hold;
+    if (h != null) await h.future;
+    return super.setValue(valueType, key, value);
+  }
 }
 
 class World {
@@ -245,6 +262,74 @@ void main() {
       const Presentation(AppScreen.settings),
     );
     expect(find.byKey(const Key('busy')), findsNothing);
+  });
+
+  testWidgets('an editor that is saving holds the screen, then closes itself', (
+    tester,
+  ) async {
+    final w = await showApp(tester);
+    final trip = await w.trips.createTrip(title: 'Kyoto', destination: 'JP');
+    final plan = MedicationPlan(
+      id: w.medication.newId(),
+      label: 'Metformin',
+      instructions: '',
+      original: DoseSchedule(zone: 'UTC', times: [LocalTime.parse('08:00')]),
+      startDate: const CalendarDate(2027, 3, 1),
+    );
+    await w.medication.savePlan(plan);
+    final store = SlowStore();
+    SharedPreferencesStorePlatform.instance = store;
+    final nav = Navigator.of(
+      tester.element(find.byType(HomeShell, skipOffstage: false)),
+    );
+
+    // The trip editor.
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => TripEditorScreen(tripId: trip.id),
+      ),
+    );
+    await tester.pumpAndSettle();
+    store.hold = Completer<void>();
+    await scrollAndTap(tester, const Key('trip-save'));
+    await tester.pump();
+    for (final p in const [
+      Presentation(AppScreen.today),
+      Presentation(AppScreen.settings),
+    ]) {
+      expect(await present(tester, p), isNull, reason: '${p.screen}');
+      expect(find.byType(TripEditorScreen), findsOne, reason: '${p.screen}');
+      expect(find.byType(SettingsScreen), findsNothing);
+    }
+    store.hold!.complete();
+    store.hold = null;
+    await tester.pumpAndSettle();
+    expect(find.byType(TripEditorScreen), findsNothing);
+    expect(find.byType(HomeShell), findsOne);
+
+    // The medicine editor: saved, it becomes the review of the plan.
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            MedicationEditorScreen(planId: plan.id, initialZone: 'UTC'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('med-label')), 'Metformin XR');
+    store.hold = Completer<void>();
+    await scrollAndTap(tester, const Key('med-save'));
+    await tester.pump();
+    expect(
+      await present(tester, const Presentation(AppScreen.settings)),
+      isNull,
+    );
+    expect(find.byType(MedicationEditorScreen), findsOne);
+    store.hold!.complete();
+    store.hold = null;
+    await tester.pumpAndSettle();
+    expect(find.byType(MedicationEditorScreen), findsNothing);
+    expect(onTab(tester, MedicationReviewScreen), isTrue);
+    expect(find.byType(HomeShell, skipOffstage: false), findsOne);
   });
 
   testWidgets('a trip far down the list is marked and scrolled to', (

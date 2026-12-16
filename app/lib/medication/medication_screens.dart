@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../core/presenter.dart';
 import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
@@ -459,7 +460,6 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
   Future<void> _saveOnce() async {
     final l = AppLocalizations.of(context);
     final book = MedicationScope.of(context);
-    final navigator = Navigator.of(context);
     String? error;
     if (_label.text.trim().isEmpty) {
       error = l.medNeedLabel;
@@ -489,7 +489,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
             MedicationPlan.scheduleKey(existing.replacement!) ==
                 MedicationPlan.scheduleKey(replacement!))) {
       // Nothing changed: the plan stays confirmed and reminders stay on.
-      navigator.pop();
+      closeOwnPage(this);
       return;
     }
     final MedicationPlan plan;
@@ -530,7 +530,9 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
       if (mounted) setState(() => _error = l.saveFailed);
       return;
     }
-    navigator.pushReplacement(
+    // Only this page is replaced, and only while it is the one on top.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => MedicationReviewScreen(planId: plan.id),
       ),
@@ -541,7 +543,6 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     final l = AppLocalizations.of(context);
     final book = MedicationScope.of(context);
     final actions = ActionScope.of(context);
-    final navigator = Navigator.of(context);
     final p = book.plan(widget.planId!)!;
     final ok = await showDialog<bool>(
       context: context,
@@ -560,7 +561,8 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
         ],
       ),
     );
-    if (ok != true) return;
+    if (ok != true || !mounted || _busy) return;
+    setState(() => _busy = true);
     try {
       await actions.perform('medicine.delete', {'planId': p.id});
     } on ArgumentError {
@@ -568,8 +570,10 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     } on StorageRefused {
       if (mounted) setState(() => _error = l.saveFailed);
       return;
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
-    navigator.pop();
+    closeOwnPage(this);
   }
 
   @override
@@ -581,96 +585,101 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
       book.plans,
       exceptId: widget.planId,
     );
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.medTitle),
-        actions: [
-          if (widget.planId != null)
-            IconButton(
-              key: const Key('med-delete'),
-              tooltip: l.medDelete,
-              icon: const Icon(Icons.delete_outline),
-              onPressed: _delete,
+    // While saving or deleting the page does not close, by the back gesture
+    // or by a screen Lina opens (UX-01).
+    return PopScope(
+      canPop: !_busy,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l.medTitle),
+          actions: [
+            if (widget.planId != null)
+              IconButton(
+                key: const Key('med-delete'),
+                tooltip: l.medDelete,
+                icon: const Icon(Icons.delete_outline),
+                onPressed: _delete,
+              ),
+          ],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            TextField(
+              key: const Key('med-label'),
+              controller: _label,
+              decoration: InputDecoration(
+                labelText: l.medLabel,
+                border: const OutlineInputBorder(),
+              ),
+              onChanged: (_) => setState(() {}),
             ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          TextField(
-            key: const Key('med-label'),
-            controller: _label,
-            decoration: InputDecoration(
-              labelText: l.medLabel,
-              border: const OutlineInputBorder(),
-            ),
-            onChanged: (_) => setState(() {}),
-          ),
-          if (similar.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                l.medSimilar(similar.first.label),
-                key: const Key('med-similar'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+            if (similar.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  l.medSimilar(similar.first.label),
+                  key: const Key('med-similar'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('med-instructions'),
+              controller: _instructions,
+              minLines: 2,
+              maxLines: 6,
+              decoration: InputDecoration(
+                labelText: l.medInstructions,
+                helperText: l.medInstructionsHint,
+                helperMaxLines: 3,
+                border: const OutlineInputBorder(),
               ),
             ),
-          const SizedBox(height: 12),
-          TextField(
-            key: const Key('med-instructions'),
-            controller: _instructions,
-            minLines: 2,
-            maxLines: 6,
-            decoration: InputDecoration(
-              labelText: l.medInstructions,
-              helperText: l.medInstructionsHint,
-              helperMaxLines: 3,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          _ScheduleFields(
-            zone: _zone,
-            times: _times,
-            onChanged: () => setState(() {}),
-            phoneZone: widget.phoneZone,
-          ),
-          const SizedBox(height: 8),
-          SwitchListTile(
-            key: const Key('med-use-trip'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.medReplacement),
-            subtitle: Text(l.medReplacementHint),
-            value: _useTrip,
-            onChanged: (v) => setState(() {
-              _useTrip = v;
-              if (v && _tripZone.text.isEmpty) _tripZone.text = _zone.text;
-            }),
-          ),
-          if (_useTrip)
+            const SizedBox(height: 12),
             _ScheduleFields(
-              zone: _tripZone,
-              times: _tripTimes,
+              zone: _zone,
+              times: _times,
               onChanged: () => setState(() {}),
-              keyPrefix: 'trip-',
+              phoneZone: widget.phoneZone,
             ),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                _error!,
-                key: const Key('med-error'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+            const SizedBox(height: 8),
+            SwitchListTile(
+              key: const Key('med-use-trip'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.medReplacement),
+              subtitle: Text(l.medReplacementHint),
+              value: _useTrip,
+              onChanged: (v) => setState(() {
+                _useTrip = v;
+                if (v && _tripZone.text.isEmpty) _tripZone.text = _zone.text;
+              }),
+            ),
+            if (_useTrip)
+              _ScheduleFields(
+                zone: _tripZone,
+                times: _tripTimes,
+                onChanged: () => setState(() {}),
+                keyPrefix: 'trip-',
               ),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _error!,
+                  key: const Key('med-error'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              key: const Key('med-save'),
+              icon: const Icon(Icons.fact_check_outlined),
+              label: Text(l.medReview),
+              onPressed: _busy ? null : _save,
             ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            key: const Key('med-save'),
-            icon: const Icon(Icons.fact_check_outlined),
-            label: Text(l.medReview),
-            onPressed: _busy ? null : _save,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
