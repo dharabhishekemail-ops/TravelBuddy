@@ -3,6 +3,7 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -290,9 +291,24 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // A keyboard user has the dates button focused.
+    Focus.of(
+      tester.element(
+        find
+            .descendant(
+              of: find.byKey(const Key('trip-choose-dates')),
+              matching: find.byType(Text),
+            )
+            .first,
+      ),
+    ).requestFocus();
+    await tester.pump();
     store.hold = Completer<void>();
     await scrollAndTap(tester, const Key('trip-save'));
     await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(find.byType(DateRangePickerDialog), findsNothing);
     // Nothing on it opens meanwhile: a picker or dialog on top would keep
     // the saved editor open, and a confirmed delete would be dropped.
     for (final key in const ['trip-delete', 'trip-choose-dates']) {
@@ -340,6 +356,15 @@ void main() {
     );
     expect(find.byType(AddTravelerDialog), findsOne);
     expect(find.byType(TripEditorScreen), findsOne);
+    // Cancel waits too: the traveler is being stored.
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AddTravelerDialog),
+        matching: find.byType(TextButton),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(AddTravelerDialog), findsOne);
     store.hold!.complete();
     store.hold = null;
     await tester.pumpAndSettle();
@@ -377,6 +402,85 @@ void main() {
     expect(find.byType(MedicationEditorScreen), findsNothing);
     expect(onTab(tester, MedicationReviewScreen), isTrue);
     expect(find.byType(HomeShell, skipOffstage: false), findsOne);
+  });
+
+  testWidgets('a new trip saved under another page is not made twice', (
+    tester,
+  ) async {
+    final w = await showApp(tester);
+    final store = SlowStore();
+    SharedPreferencesStorePlatform.instance = store;
+    final nav = Navigator.of(
+      tester.element(find.byType(HomeShell, skipOffstage: false)),
+    );
+    nav.push(MaterialPageRoute<void>(builder: (_) => const TripEditorScreen()));
+    await tester.pumpAndSettle();
+    await scrollAndTap(tester, const Key('trip-destination'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('country-search')), 'Japan');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('country-JP')));
+    await tester.pumpAndSettle();
+    store.hold = Completer<void>();
+    await scrollAndTap(tester, const Key('trip-save'));
+    await tester.pump();
+    // Something else opens a page over the editor while it saves.
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('over', key: Key('over'))),
+      ),
+    );
+    store.hold!.complete();
+    store.hold = null;
+    await tester.pumpAndSettle();
+    expect(w.trips.trips, hasLength(1));
+    expect(find.byType(TripEditorScreen, skipOffstage: false), findsOne);
+    nav.pop();
+    await tester.pumpAndSettle();
+    await scrollAndTap(tester, const Key('trip-save'));
+    await tester.pumpAndSettle();
+    expect(w.trips.trips, hasLength(1));
+    expect(find.byType(TripEditorScreen), findsNothing);
+  });
+
+  testWidgets('a new medicine saved under another page is not stored twice', (
+    tester,
+  ) async {
+    final w = await showApp(tester);
+    final store = SlowStore();
+    SharedPreferencesStorePlatform.instance = store;
+    final nav = Navigator.of(
+      tester.element(find.byType(HomeShell, skipOffstage: false)),
+    );
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const MedicationEditorScreen(initialZone: 'UTC'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('med-label')), 'Metformin');
+    await scrollAndTap(tester, const Key('med-add-time'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    store.hold = Completer<void>();
+    await scrollAndTap(tester, const Key('med-save'));
+    await tester.pump();
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('over', key: Key('over'))),
+      ),
+    );
+    store.hold!.complete();
+    store.hold = null;
+    await tester.pumpAndSettle();
+    expect(w.medication.plans, hasLength(1));
+    nav.pop();
+    await tester.pumpAndSettle();
+    await scrollAndTap(tester, const Key('med-save'));
+    await tester.pumpAndSettle();
+    expect(w.medication.plans, hasLength(1));
+    expect(onTab(tester, MedicationReviewScreen), isTrue);
   });
 
   testWidgets('a trip far down the list is marked and scrolled to', (

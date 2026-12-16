@@ -407,6 +407,10 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
   bool _useTrip = false;
   bool _init = false;
   bool _busy = false;
+
+  /// The plan this editor stored, if its page could not be replaced at
+  /// once: a second save changes that plan instead of storing another.
+  String? _savedId;
   String? _error;
 
   @override
@@ -477,7 +481,8 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
     final replacement = _useTrip
         ? DoseSchedule(zone: _tripZone.text.trim(), times: _tripTimes)
         : null;
-    final existing = widget.planId == null ? null : book.plan(widget.planId!);
+    final id = widget.planId ?? _savedId;
+    final existing = id == null ? null : book.plan(id);
     if (existing != null &&
         existing.isConfirmed &&
         existing.label == _label.text.trim() &&
@@ -531,6 +536,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
       return;
     }
     // Only this page is replaced, and only while it is the one on top.
+    _savedId = plan.id;
     if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
@@ -593,100 +599,106 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
       canPop: !_busy,
       child: IgnorePointer(
         ignoring: _busy,
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text(l.medTitle),
-            actions: [
-              if (widget.planId != null)
-                IconButton(
-                  key: const Key('med-delete'),
-                  tooltip: l.medDelete,
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: _busy ? null : _delete,
+        // Nor by keyboard: focus leaves the page while it saves.
+        child: ExcludeFocus(
+          excluding: _busy,
+          child: Scaffold(
+            appBar: AppBar(
+              title: Text(l.medTitle),
+              actions: [
+                if (widget.planId != null)
+                  IconButton(
+                    key: const Key('med-delete'),
+                    tooltip: l.medDelete,
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: _busy ? null : _delete,
+                  ),
+              ],
+            ),
+            body: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                TextField(
+                  key: const Key('med-label'),
+                  controller: _label,
+                  decoration: InputDecoration(
+                    labelText: l.medLabel,
+                    border: const OutlineInputBorder(),
+                  ),
+                  onChanged: (_) => setState(() {}),
                 ),
-            ],
-          ),
-          body: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              TextField(
-                key: const Key('med-label'),
-                controller: _label,
-                decoration: InputDecoration(
-                  labelText: l.medLabel,
-                  border: const OutlineInputBorder(),
-                ),
-                onChanged: (_) => setState(() {}),
-              ),
-              if (similar.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    l.medSimilar(similar.first.label),
-                    key: const Key('med-similar'),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+                if (similar.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      l.medSimilar(similar.first.label),
+                      key: const Key('med-similar'),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
                     ),
                   ),
+                const SizedBox(height: 12),
+                TextField(
+                  key: const Key('med-instructions'),
+                  controller: _instructions,
+                  minLines: 2,
+                  maxLines: 6,
+                  decoration: InputDecoration(
+                    labelText: l.medInstructions,
+                    helperText: l.medInstructionsHint,
+                    helperMaxLines: 3,
+                    border: const OutlineInputBorder(),
+                  ),
                 ),
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('med-instructions'),
-                controller: _instructions,
-                minLines: 2,
-                maxLines: 6,
-                decoration: InputDecoration(
-                  labelText: l.medInstructions,
-                  helperText: l.medInstructionsHint,
-                  helperMaxLines: 3,
-                  border: const OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 12),
-              _ScheduleFields(
-                zone: _zone,
-                times: _times,
-                onChanged: () => setState(() {}),
-                phoneZone: widget.phoneZone,
-              ),
-              const SizedBox(height: 8),
-              SwitchListTile(
-                key: const Key('med-use-trip'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l.medReplacement),
-                subtitle: Text(l.medReplacementHint),
-                value: _useTrip,
-                onChanged: (v) => setState(() {
-                  _useTrip = v;
-                  if (v && _tripZone.text.isEmpty) _tripZone.text = _zone.text;
-                }),
-              ),
-              if (_useTrip)
+                const SizedBox(height: 12),
                 _ScheduleFields(
-                  zone: _tripZone,
-                  times: _tripTimes,
+                  zone: _zone,
+                  times: _times,
                   onChanged: () => setState(() {}),
-                  keyPrefix: 'trip-',
+                  phoneZone: widget.phoneZone,
                 ),
-              if (_error != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    _error!,
-                    key: const Key('med-error'),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+                const SizedBox(height: 8),
+                SwitchListTile(
+                  key: const Key('med-use-trip'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.medReplacement),
+                  subtitle: Text(l.medReplacementHint),
+                  value: _useTrip,
+                  onChanged: (v) => setState(() {
+                    _useTrip = v;
+                    if (v && _tripZone.text.isEmpty) {
+                      _tripZone.text = _zone.text;
+                    }
+                  }),
+                ),
+                if (_useTrip)
+                  _ScheduleFields(
+                    zone: _tripZone,
+                    times: _tripTimes,
+                    onChanged: () => setState(() {}),
+                    keyPrefix: 'trip-',
+                  ),
+                if (_error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      _error!,
+                      key: const Key('med-error'),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
                     ),
                   ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  key: const Key('med-save'),
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: Text(l.medReview),
+                  onPressed: _busy ? null : _save,
                 ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
-                key: const Key('med-save'),
-                icon: const Icon(Icons.fact_check_outlined),
-                label: Text(l.medReview),
-                onPressed: _busy ? null : _save,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
