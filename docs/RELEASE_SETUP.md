@@ -36,7 +36,9 @@ store upload.
 2. App Store Connect > Apps > New App: platform iOS, name TravelBuddy, the bundle ID from step 1, SKU
    `travelbuddy`.
 3. App Store Connect > Users and Access > Integrations > App Store Connect API > Team Keys > Generate.  Role:
-   App Manager.  Download the `.p8` once (it cannot be downloaded again).  Set:
+   **Admin** (the first build creates the signing certificate through this key, which a key with a narrower
+   role may not be allowed to do; the preflight in step 10 can only check that the key reads certificates,
+   so choose Admin here).  Download the `.p8` once (it cannot be downloaded again).  Set:
    `APP_STORE_CONNECT_API_KEY_ID` (the Key ID shown), `APP_STORE_CONNECT_API_ISSUER_ID` (Issuer ID shown at
    the top), `APP_STORE_CONNECT_API_KEY_CONTENT` = the `.p8` file base64-encoded on one line
    (`base64 -w0 AuthKey_XXXX.p8` on Linux, `[Convert]::ToBase64String([IO.File]::ReadAllBytes("AuthKey_XXXX.p8"))` in PowerShell).
@@ -48,9 +50,18 @@ store upload.
 7. GitHub > Settings > Developer settings > Personal access tokens > Fine-grained: a token with access to only
    `travelbuddy-certs`, permission Contents: Read and write.  Set `MATCH_GIT_BASIC_AUTHORIZATION` = base64 of
    `your-github-username:the-token` (one line).
-8. `MATCH_PASSWORD`: any strong passphrase you keep; it encrypts the certificates in that repository.
+8. `MATCH_PASSWORD`: a strong passphrase you keep (12 characters or more); it encrypts the certificates in
+   that repository.  Changing it later is possible but fiddly, so pick it once.
 9. TestFlight: in App Store Connect > TestFlight > Internal Testing, add yourself as a tester and install the
    TestFlight app on the iPhone 17.  Each `v*` tag then delivers a build to the phone within about 30 minutes.
+10. Check the setup before any build: Actions > **iOS preflight** > Run workflow.  It takes about a minute on
+   Linux (no Mac is used), asks Apple and GitHub whether every value works, and its summary page lists what is
+   in place and, in plain words, what to fix.  No secret value is printed.  Run it again after any change.
+11. First build: Actions > **Release iOS (TestFlight)** > Run workflow (branch main).  It repeats the preflight,
+   then builds and signs on a macOS runner (these are sometimes busy: a run that waits long or is cancelled
+   with "not acquired by Runner" is GitHub's capacity, not the app; run it again).  About 30 minutes after a
+   green run the build shows in the TestFlight app on the iPhone.  Internal testers need no Apple review, and
+   the export-compliance question is already answered in the app (no non-exempt encryption).
 
 The first run of `Release iOS` with `readonly: false` creates the Apple Distribution certificate and the App
 Store profile through the API key and pushes them to `travelbuddy-certs`.  Apple allows a limited number of

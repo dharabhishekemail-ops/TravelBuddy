@@ -25,10 +25,6 @@ on:
       - ".github/workflows/ci.yml"
   workflow_dispatch:
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
 env:
   FLUTTER_VERSION: "3.50.2"
 
@@ -39,6 +35,10 @@ defaults:
 jobs:
   android:
     name: Analyze, test, debug APK
+    # A newer push replaces this job: only the latest commit's checks matter.
+    concurrency:
+      group: ci-android-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -63,6 +63,16 @@ jobs:
       - name: Interface translations complete and consistent (GLB-02)
         working-directory: .
         run: python3 -I tools/l10n/l10n.py check
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Release tooling tests (iOS preflight)
+        working-directory: .
+        run: |
+          python3 -m pip install --quiet "cryptography==44.0.0"
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools/tests -v
 
       - uses: actions/setup-java@v4
         with:
@@ -109,6 +119,12 @@ jobs:
     name: iOS build (no signing)
     needs: android
     if: github.event_name != 'pull_request'
+    # A newer push does not cancel an iOS build that has started: before 17-Dec a burst of pushes cancelled
+    # every one and the iPhone build went unchecked for days.  One newer build waits and runs after it;
+    # GitHub drops older waiting ones, so the latest commit is always the one built next.
+    concurrency:
+      group: ci-ios-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: macos-latest
     timeout-minutes: 45
     steps:

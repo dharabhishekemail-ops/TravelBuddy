@@ -59,7 +59,7 @@ Play Console account early enough for its 14-day closed test before the planned 
 | Turn on TalkBack on the Android phone and walk Welcome > New trip > Help > emergency numbers; say what was hard | - | WP-06 done (UC-53 smoke path) |
 | Ask a Bengali speaker (and any other native speakers you know) to fill in their review sheet | `content/l10n/review/<language>.csv` | GLB-02 reviewed layer for that language |
 | Android secrets (4) from the generated keystore; Play Console app | RELEASE_SETUP.md B | WP-02 Android |
-| App ID, App Store Connect app, API key, Team ID, `travelbuddy-certs` repo, PAT, match passphrase (8 secrets) | RELEASE_SETUP.md C | WP-02 iOS, TestFlight on the iPhone 17 |
+| App ID, App Store Connect app, API key (Admin role), Team ID, `travelbuddy-certs` repo, PAT, match passphrase (8 secrets); then Actions > iOS preflight > Run workflow (one minute, says what to fix), then Actions > Release iOS (TestFlight) > Run workflow | RELEASE_SETUP.md C, steps 1-11 | WP-02 iOS, TestFlight on the iPhone 17 |
 | Cloudflare account and token | RELEASE_SETUP.md D | WP-03 |
 | Google Cloud project, budget, keys | RELEASE_SETUP.md E | WP-11, WP-15 |
 | Guide face: reverse image search of app/assets/guide/guide1/rest.jpg (Google Lens or tineye.com: no close match to a real person), and keep a screenshot of AI Studio (model, date) and of the terms you accepted | docs/design/GUIDE_PORTRAIT_RECORD.md | before the first store release |

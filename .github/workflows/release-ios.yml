@@ -18,7 +18,32 @@ env:
   FLUTTER_VERSION: "3.50.2"
 
 jobs:
+  # Checks every secret against Apple and GitHub on Linux first: a wrong value fails here in about a minute,
+  # with a plain-language fix on the run's summary page, instead of after the wait for a macOS runner.
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the release setup (docs/RELEASE_SETUP.md, part C)
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_CONTENT: ${{ secrets.APP_STORE_CONNECT_API_KEY_CONTENT }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          IOS_BUNDLE_ID: ${{ secrets.IOS_BUNDLE_ID }}
+          MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+        run: |
+          python3 -m pip install --quiet "cryptography==44.0.0"
+          python3 tools/ios_preflight.py --online
+
   ios-testflight:
+    needs: preflight
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
