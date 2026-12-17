@@ -912,4 +912,30 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'Nel frattempo è cambiato, quindi non si può annullare.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Emergenza in $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Aggiungi un viaggio con la sua destinazione per vedere qui i numeri di emergenza di quel paese. Quelli di qualsiasi paese sono a un tocco, più in basso.';
+
+  @override
+  String get helpAllCountries => 'Numeri di emergenza di qualsiasi paese';
+
+  @override
+  String get helpDialerNote =>
+      'Un pulsante apre il tastierino del telefono con il numero già inserito; sei tu a chiamare. Funziona offline.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Questo dispositivo non può aprire una chiamata. Componi il $number da un telefono.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Anche: $number';
+  }
 }

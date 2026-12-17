@@ -871,6 +871,30 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get undoChangedSince => '之后已有更改，无法撤销。';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return '$country紧急求助';
+  }
+
+  @override
+  String get helpNoTrip => '添加带目的地的行程后，这里会显示该国的紧急电话。任何国家的号码都在下方，一点即达。';
+
+  @override
+  String get helpAllCountries => '各国紧急电话';
+
+  @override
+  String get helpDialerNote => '按钮会打开手机拨号界面并填好号码，由你按下拨打。无网络也可用。';
+
+  @override
+  String helpCannotCall(String number) {
+    return '此设备无法拨打电话。请用手机拨打$number。';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return '另可拨打：$number';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1739,4 +1763,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get undoChangedSince => '之後已有變更，無法復原。';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return '$country緊急求助';
+  }
+
+  @override
+  String get helpNoTrip => '新增有目的地的行程後，這裡會顯示該國的緊急電話。任何國家的號碼都在下方，一點即達。';
+
+  @override
+  String get helpAllCountries => '各國緊急電話';
+
+  @override
+  String get helpDialerNote => '按鈕會開啟手機撥號畫面並填好號碼，由你按下撥打。沒有網路也能用。';
+
+  @override
+  String helpCannotCall(String number) {
+    return '此裝置無法撥打電話。請用手機撥打$number。';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return '另可撥打：$number';
+  }
 }

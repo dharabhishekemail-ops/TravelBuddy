@@ -257,5 +257,11 @@
   "memoriesFull": "{name} en fazla 50 şey hatırlar. Yenisini eklemek için birini sil.",
   "guideGreetingNamed": "Merhaba, {you}! Ben {name}, yapay zekâ rehberin. Yolunu bulmana, insanlarla konuşmana ve seyahatinde güvende kalmana yardım edeceğim.",
   "guideRecovered": "{name} hatırladıklarının bir kısmı okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edip eksikleri ekle.",
-  "undoChangedSince": "O zamandan beri değişti, bu yüzden geri alınamaz."
+  "undoChangedSince": "O zamandan beri değişti, bu yüzden geri alınamaz.",
+  "helpEmergencyIn": "{country} acil durum",
+  "helpNoTrip": "Varış yeriyle bir gezi eklersen o ülkenin acil numaraları burada görünür. Her ülkenin numaraları aşağıda tek dokunuşla.",
+  "helpAllCountries": "Her ülkenin acil numaraları",
+  "helpDialerNote": "Düğme, numara yazılı olarak telefonun arama ekranını açar; aramayı sen başlatırsın. İnternetsiz çalışır.",
+  "helpCannotCall": "Bu cihaz arama açamıyor. {number} numarasını bir telefondan ara.",
+  "helpAlsoNumbers": "Ayrıca: {number}"
 }

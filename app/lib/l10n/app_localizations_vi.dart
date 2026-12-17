@@ -910,4 +910,30 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get undoChangedSince => 'Đã thay đổi kể từ đó nên không thể hoàn tác.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Khẩn cấp tại $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Hãy thêm chuyến đi có điểm đến để xem số khẩn cấp của nước đó ở đây. Số của mọi quốc gia chỉ cách một lần chạm ở bên dưới.';
+
+  @override
+  String get helpAllCountries => 'Số khẩn cấp của mọi quốc gia';
+
+  @override
+  String get helpDialerNote =>
+      'Nút sẽ mở trình quay số của điện thoại với số đã điền sẵn; bạn tự bấm gọi. Dùng được khi không có mạng.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Thiết bị này không thể mở cuộc gọi. Hãy gọi $number từ điện thoại.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Ngoài ra: $number';
+  }
 }

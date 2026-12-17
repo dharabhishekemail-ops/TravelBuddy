@@ -910,4 +910,30 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'O zamandan beri değişti, bu yüzden geri alınamaz.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return '$country acil durum';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Varış yeriyle bir gezi eklersen o ülkenin acil numaraları burada görünür. Her ülkenin numaraları aşağıda tek dokunuşla.';
+
+  @override
+  String get helpAllCountries => 'Her ülkenin acil numaraları';
+
+  @override
+  String get helpDialerNote =>
+      'Düğme, numara yazılı olarak telefonun arama ekranını açar; aramayı sen başlatırsın. İnternetsiz çalışır.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Bu cihaz arama açamıyor. $number numarasını bir telefondan ara.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Ayrıca: $number';
+  }
 }

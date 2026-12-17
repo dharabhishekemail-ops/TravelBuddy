@@ -257,5 +257,11 @@
   "memoriesFull": "{name} ricorda fino a 50 cose. Eliminane una per aggiungerne un'altra.",
   "guideGreetingNamed": "Ciao, {you}! Sono {name}, la tua guida IA. Ti aiuterò a orientarti, a parlare con le persone e a viaggiare in sicurezza.",
   "guideRecovered": "Parte di ciò che {name} ricordava non era leggibile ed è stata messa da parte su questo telefono. Controlla l'elenco e aggiungi ciò che manca.",
-  "undoChangedSince": "Nel frattempo è cambiato, quindi non si può annullare."
+  "undoChangedSince": "Nel frattempo è cambiato, quindi non si può annullare.",
+  "helpEmergencyIn": "Emergenza in {country}",
+  "helpNoTrip": "Aggiungi un viaggio con la sua destinazione per vedere qui i numeri di emergenza di quel paese. Quelli di qualsiasi paese sono a un tocco, più in basso.",
+  "helpAllCountries": "Numeri di emergenza di qualsiasi paese",
+  "helpDialerNote": "Un pulsante apre il tastierino del telefono con il numero già inserito; sei tu a chiamare. Funziona offline.",
+  "helpCannotCall": "Questo dispositivo non può aprire una chiamata. Componi il {number} da un telefono.",
+  "helpAlsoNumbers": "Anche: {number}"
 }

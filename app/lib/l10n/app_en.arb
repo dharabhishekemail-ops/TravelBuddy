@@ -1261,5 +1261,47 @@
   "undoChangedSince": "It has changed since, so it cannot be undone.",
   "@undoChangedSince": {
     "description": "Shown when Undo no longer applies because the item changed"
+  },
+  "helpEmergencyIn": "Emergency in {country}",
+  "@helpEmergencyIn": {
+    "description": "Title of the red card on Help: the emergency numbers of the active trip's country",
+    "placeholders": {
+      "country": {
+        "type": "String",
+        "example": "Japan"
+      }
+    }
+  },
+  "helpNoTrip": "Add a trip with its destination to see that country's emergency numbers here. Any country's numbers are one tap below.",
+  "@helpNoTrip": {
+    "description": "Help, red card, when there is no active trip"
+  },
+  "helpAllCountries": "Emergency numbers for any country",
+  "@helpAllCountries": {
+    "description": "Link on Help to the list of every country's emergency numbers"
+  },
+  "helpDialerNote": "A button opens your phone's dialer with the number filled in; you press call. Works offline.",
+  "@helpDialerNote": {
+    "description": "Help, under the call buttons: the app never dials by itself"
+  },
+  "helpCannotCall": "This device cannot open a phone call. Dial {number} from a phone.",
+  "@helpCannotCall": {
+    "description": "Help: shown when the device has no dialer (tablet, no SIM). The number must stay visible.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "110"
+      }
+    }
+  },
+  "helpAlsoNumbers": "Also: {number}",
+  "@helpAlsoNumbers": {
+    "description": "Help: other numbers for the same service, under its call button",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "110"
+      }
+    }
   }
 }

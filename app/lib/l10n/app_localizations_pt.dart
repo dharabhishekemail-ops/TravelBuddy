@@ -910,4 +910,30 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'Isso mudou desde então, então não dá para desfazer.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Emergência em $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Adicione uma viagem com o destino para ver aqui os números de emergência desse país. Os de qualquer país estão a um toque, mais abaixo.';
+
+  @override
+  String get helpAllCountries => 'Números de emergência de qualquer país';
+
+  @override
+  String get helpDialerNote =>
+      'O botão abre o discador do celular com o número preenchido; quem liga é você. Funciona offline.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Este aparelho não consegue abrir uma chamada. Ligue para $number de um telefone.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Também: $number';
+  }
 }

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_on": "2026-12-06",
+ "generated_on": "2026-12-17",
  "about": "TravelBuddy coverage registry. Every country and territory is in scope; each record says what is known, from where and when, and which layer (available / reviewed / verified) it is in. Nothing here is a claim of verified quality until 'layer.reviewed' or 'layer.verified' is set.",
  "layer_definitions": {
   "available": "The app can be bought in the market and works from data and the model; nothing has been checked by a person for this destination.",
@@ -790,7 +790,7 @@
     "ambulance": "144",
     "fire": "122",
     "general": null,
-    "notes": "Gas emergency – 128; Mountain rescue – 140; Doctors – 141; Crisis hotline – 142; Support for children and teens – 147; Non-emergency police – 059 133; Deaf fax/",
+    "notes": "Gas emergency – 128; Mountain rescue – 140; Doctors – 141; Crisis hotline – 142; Support for children and teens – 147; Non-emergency police – 059 133 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -1265,7 +1265,7 @@
     "ambulance": "999",
     "fire": "999",
     "general": "999",
-    "notes": "Anti Corruption Commission – 106, Agricultural Information Services – 16123, Health Services – 16263, Dhaka WASA – 16162, Women and Children Ministry – 109, Leg",
+    "notes": "Anti Corruption Commission – 106, Agricultural Information Services – 16123, Health Services – 16263, Dhaka WASA – 16162, Women and Children Ministry – 109 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -2081,7 +2081,7 @@
     "ambulance": "192",
     "fire": "193",
     "general": null,
-    "notes": "Federal highway police – 191; Federal police – 194; Civil police – 197; State highway police – 198; Civil defense – 199; Municipal guard – 153; Human rights – 1",
+    "notes": "Federal highway police – 191; Federal police – 194; Civil police – 197; State highway police – 198; Civil defense – 199; Municipal guard – 153 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -2913,7 +2913,7 @@
     "ambulance": "144",
     "fire": "118",
     "general": null,
-    "notes": "Poison control – 145; Road help – 0800 140 140; Psychological support – 143; Psychological support for teens and children – 147; Rega air rescue – 1414 or by ra",
+    "notes": "Poison control – 145; Road help – 0800 140 140; Psychological support – 143; Psychological support for teens and children – 147 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -3579,7 +3579,7 @@
     "ambulance": "910/912",
     "fire": "911",
     "general": null,
-    "notes": "Calls to 112 forward to 911. Please consult the current list for [https://www.curacao.com/en/questions/health-and-vaccinations/what-is-the-phone-number-for-emer",
+    "notes": "Calls to 112 forward to 911 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -3845,7 +3845,7 @@
     "ambulance": "112",
     "fire": "112",
     "general": null,
-    "notes": "Traditionally 110 for the police and 112 for the fire brigade and rescue service. Due to EU Directive 112 works also for the police; 911 redirects to 112 on tel",
+    "notes": "Traditionally 110 for the police and 112 for the fire brigade and rescue service. Due to EU Directive 112 works also for the police …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -4581,7 +4581,7 @@
     "ambulance": "112",
     "fire": "112",
     "general": "112",
-    "notes": "Police: National Police – 091; Civil Guard – 062; Autonomic Police – 112; Municipal Police – 092.Fire: Local Firefighters – 080; Autonomic Firefighters – 085. A",
+    "notes": "Police: National Police – 091; Civil Guard – 062; Autonomic Police – 112; Municipal Police – 092.Fire: Local Firefighters – 080; Autonomic Firefighters – 085 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -4713,7 +4713,7 @@
     "ambulance": "112",
     "fire": "112",
     "general": "112",
-    "notes": "+358 9 2297 0908 from abroad; Maritime rescue – 02 94 1000; Poison Control – 0800 147 111; Medical Helpline – 116 117 (except in Åland); Report lost or stolen c",
+    "notes": "+358 9 2297 0908 from abroad; Maritime rescue – 02 94 1000; Poison Control – 0800 147 111; Medical Helpline – 116 117 (except in Åland) …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -5050,7 +5050,7 @@
     "ambulance": "112/15",
     "fire": "112/18",
     "general": null,
-    "notes": "Deaf FAX/SMS – 114; Hotline for beaten children – 119; Missing children – 116 000; Maritime rescue – 196. in 80% of departments 112 will redirect to fire and re",
+    "notes": "Deaf FAX/SMS – 114; Hotline for beaten children – 119; Missing children – 116 000; Maritime rescue – 196 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -5180,7 +5180,7 @@
     "ambulance": "999/112",
     "fire": "999/112",
     "general": "999/112",
-    "notes": "Non-emergency police – 101; Power outages – 105; Non-emergency health issues – 111; COVID-19 testing helpline – 119; gas leaks – 0800 111 999. SMS messages can ",
+    "notes": "Non-emergency police – 101; Power outages – 105; Non-emergency health issues – 111; COVID-19 testing helpline – 119; gas leaks – 0800 111 999 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -5975,7 +5975,7 @@
     "ambulance": "166/112",
     "fire": "199/112",
     "general": null,
-    "notes": "European emergency service line – 112; Coast guard – 108; National Child Protection Helpline – 1056; European Hotline for Missing Children – 116000; EU Helpline",
+    "notes": "European emergency service line – 112; Coast guard – 108; National Child Protection Helpline – 1056; European Hotline for Missing Children – 116000 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -6759,7 +6759,7 @@
     "ambulance": "112",
     "fire": "112",
     "general": "112",
-    "notes": "Police – 110; Ambulance – 118 or 119; Fire – 113 or 1131; Search & rescue – 115; Natural disasters – 129; Electricity emergency – 123; Mental health – 1-500-454",
+    "notes": "Police – 110; Ambulance – 118 or 119; Fire – 113 or 1131; Search & rescue – 115; Natural disasters – 129; Electricity emergency – 123 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -6893,7 +6893,7 @@
     "ambulance": "101",
     "fire": "102",
     "general": null,
-    "notes": "Israel Electric Corporation – 103; Home Front Command – 104; Online child abuse hotline – 105; Non-emergency municipal hazards – 106; Non-emergency police inqui",
+    "notes": "Israel Electric Corporation – 103; Home Front Command – 104; Online child abuse hotline – 105; Non-emergency municipal hazards – 106 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -7362,7 +7362,7 @@
     "ambulance": "112",
     "fire": "112",
     "general": "112",
-    "notes": "The 112 was originally the national emergency number of the Carabinieri; it is now the European single emergency number; NUE 112 is operational throughout Italy",
+    "notes": "The 112 was originally the national emergency number of the Carabinieri; it is now the European single emergency number …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -7632,7 +7632,7 @@
     "ambulance": "119",
     "fire": "119",
     "general": null,
-    "notes": "Coast guard – 118; Information about emergencies – #7119 free call; Information about emergencies – #9110 pay call; Roadside assistance – #8139. 112 and 911 red",
+    "notes": "Coast guard – 118; Information about emergencies – #7119 free call; Information about emergencies – #9110 pay call; Roadside assistance – #8139 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -9177,7 +9177,7 @@
     "ambulance": "15",
     "fire": "15",
     "general": null,
-    "notes": "Royal gendarmerie – 177; Drugs & alcohol service – 113; Racial discrimination hotline – 114; Non-emergency disturbances – 110; General information – 160; Nation",
+    "notes": "Royal gendarmerie – 177; Drugs & alcohol service – 113; Racial discrimination hotline – 114; Non-emergency disturbances – 110; General information – 160 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -11116,7 +11116,7 @@
     "ambulance": "112",
     "fire": "112",
     "general": "112",
-    "notes": "Text phone – 0800 81 12; Non-emergency police – 0900 88 44 or 0343 578 844; Non-emergency police (text phone) – 0900 18 44; Suicide prevention – 0800-0113; Anim",
+    "notes": "Text phone – 0800 81 12; Non-emergency police – 0900 88 44 or 0343 578 844; Non-emergency police (text phone) – 0900 18 44; Suicide prevention – 0800-0113 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -11185,7 +11185,7 @@
     "ambulance": "113",
     "fire": "110",
     "general": null,
-    "notes": "Emergency at sea: 120; non-emergency police: 02 800; child abuse and family violence: 116 111; text phone: 1412; nearest health care outside office hours: 116 1",
+    "notes": "Emergency at sea: 120; non-emergency police: 02 800; child abuse and family violence: 116 111; text phone: 1412 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -11454,7 +11454,7 @@
     "ambulance": "111",
     "fire": "111",
     "general": "111",
-    "notes": "SMS messages can be sent to 111 from registered mobile phones. Traffic – *555 (mobile phones only). 112 and 911 redirect to 111 on mobile phones. Dialing 000 an",
+    "notes": "SMS messages can be sent to 111 from registered mobile phones. Traffic – *555 (mobile phones only). 112 and 911 redirect to 111 on mobile phones …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -11928,7 +11928,7 @@
     "ambulance": "115/1122",
     "fire": "16",
     "general": null,
-    "notes": "Ambulance – 1122; Traffic police – 1915; Mobile phones – 112; Punjab Women's toll free helpline – 1043; Tourist police – 1422; National Highways & Motorway Poli",
+    "notes": "Ambulance – 1122; Traffic police – 1915; Mobile phones – 112; Punjab Women's toll free helpline – 1043; Tourist police – 1422 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -11993,7 +11993,7 @@
     "ambulance": "999/112",
     "fire": "998/112",
     "general": null,
-    "notes": "Road help – 981, Elevator emergency – 982, Veterinary emergency – 983, Rescue on lakes and rivers – 984 or +48 601 100 100, Sea and mountain rescue – 985 or +48",
+    "notes": "Road help – 981, Elevator emergency – 982, Veterinary emergency – 983, Rescue on lakes and rivers – 984 or +48 601 100 100 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -12725,7 +12725,7 @@
     "ambulance": "194",
     "fire": "193",
     "general": null,
-    "notes": "Civil protection – 1985; 112 redirects to 192. It is possible to dial 112 and get direct connection with the emergency services by pressing 1 for police, 2 for ",
+    "notes": "Civil protection – 1985; 112 redirects to 192. It is possible to dial 112 and get direct connection with the emergency services by pressing 1 for police …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -14606,7 +14606,7 @@
     "ambulance": "1669",
     "fire": "199",
     "general": null,
-    "notes": "It's been proposed that the number 1669 be discontinued and be replaced with 191. However, as of 2026, the number 191, 199 and 1669 remain available. Ambulance ",
+    "notes": "It's been proposed that the number 1669 be discontinued and be replaced with 191. However, as of 2026, the number 191, 199 and 1669 remain available …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -15073,7 +15073,7 @@
     "ambulance": "112/911",
     "fire": "112/911",
     "general": null,
-    "notes": "Municipal police – 153 (112 connects to national police); Gas emergency and outages – 187; Electricity emergency and outages – 186; Water emergency and outages ",
+    "notes": "Municipal police – 153 (112 connects to national police); Gas emergency and outages – 187; Electricity emergency and outages – 186 …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"
@@ -15631,7 +15631,7 @@
     "ambulance": "911",
     "fire": "911",
     "general": "911",
-    "notes": "Suicide hotline – 988Text-to-9-1-1 is available in many regions and will respond with an error anywhere else. Various services available through regional or nat",
+    "notes": "Suicide hotline – 988Text-to-9-1-1 is available in many regions and will respond with an error anywhere else …",
     "source": "https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers (CC BY-SA 4.0), parsed 2026-12-06; status sourced-unreviewed until a reviewer checks the destination against its official source (SAF-01)",
     "retrieved": "2026-12-06",
     "status": "sourced-unreviewed"

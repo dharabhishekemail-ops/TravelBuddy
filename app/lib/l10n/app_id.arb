@@ -257,5 +257,11 @@
   "memoriesFull": "{name} mengingat hingga 50 hal. Hapus satu untuk menambah yang lain.",
   "guideGreetingNamed": "Halo, {you}! Saya {name}, pemandu AI Anda. Saya akan membantu Anda menemukan jalan, berbicara dengan orang, dan tetap aman selama perjalanan.",
   "guideRecovered": "Sebagian yang diingat {name} tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftarnya dan tambahkan yang hilang.",
-  "undoChangedSince": "Sudah berubah sejak itu, jadi tidak dapat diurungkan."
+  "undoChangedSince": "Sudah berubah sejak itu, jadi tidak dapat diurungkan.",
+  "helpEmergencyIn": "Darurat di {country}",
+  "helpNoTrip": "Tambahkan perjalanan beserta tujuannya untuk melihat nomor darurat negara itu di sini. Nomor negara mana pun ada satu ketukan di bawah.",
+  "helpAllCountries": "Nomor darurat untuk negara mana pun",
+  "helpDialerNote": "Tombol membuka aplikasi telepon dengan nomor sudah terisi; Anda yang menekan panggil. Berfungsi tanpa internet.",
+  "helpCannotCall": "Perangkat ini tidak dapat membuka panggilan telepon. Hubungi {number} dari ponsel.",
+  "helpAlsoNumbers": "Juga: {number}"
 }

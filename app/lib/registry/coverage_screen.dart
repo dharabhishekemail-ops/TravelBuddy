@@ -221,6 +221,14 @@ class CoverageCard extends StatelessWidget {
   }
 }
 
+/// What to show and what to dial for a registry number cell.  A cell can
+/// hold alternatives such as 112/911: the first is offered.  [dial] keeps only
+/// what a dialer accepts and is empty when nothing is dialable.
+({String first, String dial}) emergencyDial(String number) {
+  final first = number.split('/').first.trim();
+  return (first: first, dial: first.replaceAll(RegExp(r'[^0-9+#*]'), ''));
+}
+
 /// An emergency number with a button that opens the phone's dialer with the
 /// number filled in.  The traveler still presses call (SAF-01); nothing is
 /// dialled by the app.
@@ -234,9 +242,7 @@ class _NumberRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final n = number;
     if (n == null) return _Row(label, l.valueUnknown);
-    // A cell can hold alternatives such as 112/911: offer the first.
-    final first = n.split('/').first.trim();
-    final dial = first.replaceAll(RegExp(r'[^0-9+#*]'), '');
+    final (:first, :dial) = emergencyDial(n);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Wrap(

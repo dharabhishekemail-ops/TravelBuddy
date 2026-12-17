@@ -907,4 +907,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'It has changed since, so it cannot be undone.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Emergency in $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Add a trip with its destination to see that country\'s emergency numbers here. Any country\'s numbers are one tap below.';
+
+  @override
+  String get helpAllCountries => 'Emergency numbers for any country';
+
+  @override
+  String get helpDialerNote =>
+      'A button opens your phone\'s dialer with the number filled in; you press call. Works offline.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'This device cannot open a phone call. Dial $number from a phone.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Also: $number';
+  }
 }

@@ -904,4 +904,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get undoChangedSince => 'تغيّر منذ ذلك الحين، لذا لا يمكن التراجع.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'الطوارئ في $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'أضف رحلة مع وجهتها لترى أرقام الطوارئ في ذلك البلد هنا. أرقام أي بلد على بُعد نقرة واحدة في الأسفل.';
+
+  @override
+  String get helpAllCountries => 'أرقام الطوارئ لأي بلد';
+
+  @override
+  String get helpDialerNote =>
+      'يفتح الزر لوحة الاتصال في هاتفك والرقم مكتوب؛ أنت من يضغط اتصال. يعمل دون إنترنت.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'لا يستطيع هذا الجهاز فتح مكالمة هاتفية. اطلب $number من هاتف.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'أيضًا: $number';
+  }
 }

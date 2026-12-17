@@ -911,4 +911,30 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'Sudah berubah sejak itu, jadi tidak dapat diurungkan.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Darurat di $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Tambahkan perjalanan beserta tujuannya untuk melihat nomor darurat negara itu di sini. Nomor negara mana pun ada satu ketukan di bawah.';
+
+  @override
+  String get helpAllCountries => 'Nomor darurat untuk negara mana pun';
+
+  @override
+  String get helpDialerNote =>
+      'Tombol membuka aplikasi telepon dengan nomor sudah terisi; Anda yang menekan panggil. Berfungsi tanpa internet.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Perangkat ini tidak dapat membuka panggilan telepon. Hubungi $number dari ponsel.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Juga: $number';
+  }
 }

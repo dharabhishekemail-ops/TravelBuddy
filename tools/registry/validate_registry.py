@@ -74,6 +74,11 @@ def main() -> int:
                     errors.append(f"{p}: emergency {k} is not a number string: {v!r}")
             if not em.get("source") or not em.get("retrieved"):
                 errors.append(f"{p}: sourced emergency record without source or retrieval date")
+            # The source extraction cut notes at 160 characters; a cut note must end visibly (SAF-01), never
+            # in the middle of a number.
+            note = em.get("notes") or ""
+            if len(note) >= 158 and not note.endswith("…"):
+                errors.append(f"{p}: emergency note may be cut off without an ellipsis (build_registry.whole_items)")
         for t in c["languages"]:
             if t not in tags:
                 errors.append(f"{p}: language {t} missing from languages table")

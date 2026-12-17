@@ -915,4 +915,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'Das hat sich inzwischen geändert und lässt sich nicht mehr rückgängig machen.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Notfall in $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Lege eine Reise mit Reiseziel an, dann stehen die Notrufnummern dieses Landes hier. Die Nummern jedes Landes findest du mit einem Tipp weiter unten.';
+
+  @override
+  String get helpAllCountries => 'Notrufnummern für jedes Land';
+
+  @override
+  String get helpDialerNote =>
+      'Eine Taste öffnet die Telefon-App mit eingetragener Nummer; anrufen musst du selbst. Funktioniert offline.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Dieses Gerät kann keinen Anruf öffnen. Wähle $number von einem Telefon.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Auch: $number';
+  }
 }

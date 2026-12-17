@@ -881,4 +881,30 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get undoChangedSince => '그 사이에 바뀌어서 되돌릴 수 없어요.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return '$country 긴급 상황';
+  }
+
+  @override
+  String get helpNoTrip =>
+      '목적지가 있는 여행을 추가하면 그 나라의 긴급 번호가 여기에 표시돼요. 다른 나라 번호는 아래에서 한 번만 누르면 볼 수 있어요.';
+
+  @override
+  String get helpAllCountries => '모든 나라의 긴급 번호';
+
+  @override
+  String get helpDialerNote =>
+      '버튼을 누르면 번호가 입력된 전화 앱이 열려요. 통화는 직접 누르세요. 오프라인에서도 작동해요.';
+
+  @override
+  String helpCannotCall(String number) {
+    return '이 기기에서는 전화를 걸 수 없어요. 휴대폰으로 $number에 전화하세요.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return '다른 번호: $number';
+  }
 }

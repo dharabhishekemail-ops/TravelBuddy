@@ -913,4 +913,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'Ha cambiado desde entonces, así que no se puede deshacer.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Emergencia en $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Añade un viaje con su destino para ver aquí los números de emergencia de ese país. Los de cualquier país están a un toque, más abajo.';
+
+  @override
+  String get helpAllCountries => 'Números de emergencia de cualquier país';
+
+  @override
+  String get helpDialerNote =>
+      'Cada botón abre el marcador del teléfono con el número escrito; tú pulsas llamar. Funciona sin conexión.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Este dispositivo no puede abrir una llamada. Marca el $number desde un teléfono.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'También: $number';
+  }
 }

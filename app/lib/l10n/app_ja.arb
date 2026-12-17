@@ -257,5 +257,11 @@
   "memoriesFull": "{name}が覚えられるのは50件までです。追加するには1件削除してください。",
   "guideGreetingNamed": "こんにちは、{you}さん！AIガイドの{name}です。道案内や人との会話、安全な旅をお手伝いします。",
   "guideRecovered": "{name}が覚えていた内容の一部を読み込めなかったため、このスマートフォンに別に保管しました。一覧を確認し、足りないものを追加してください。",
-  "undoChangedSince": "その後に変更されたため、元に戻せません。"
+  "undoChangedSince": "その後に変更されたため、元に戻せません。",
+  "helpEmergencyIn": "{country}での緊急時",
+  "helpNoTrip": "目的地を入れた旅行を追加すると、その国の緊急番号がここに表示されます。どの国の番号も、下からワンタップで見られます。",
+  "helpAllCountries": "すべての国の緊急番号",
+  "helpDialerNote": "ボタンを押すと番号が入力された状態で電話アプリが開きます。発信はご自身で行います。オフラインでも使えます。",
+  "helpCannotCall": "この端末では電話をかけられません。電話機から{number}にかけてください。",
+  "helpAlsoNumbers": "ほかに: {number}"
 }

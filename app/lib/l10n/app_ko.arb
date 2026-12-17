@@ -257,5 +257,11 @@
   "memoriesFull": "{name}의 기억은 최대 50개예요. 새로 추가하려면 하나를 지우세요.",
   "guideGreetingNamed": "안녕하세요, {you} 님! 저는 AI 가이드, {name}입니다. 길 찾기, 사람들과의 대화, 안전한 여행을 도와드릴게요.",
   "guideRecovered": "{name}의 기억 일부를 읽을 수 없어 이 휴대폰에 따로 보관했어요. 목록을 확인하고 빠진 것을 추가하세요.",
-  "undoChangedSince": "그 사이에 바뀌어서 되돌릴 수 없어요."
+  "undoChangedSince": "그 사이에 바뀌어서 되돌릴 수 없어요.",
+  "helpEmergencyIn": "{country} 긴급 상황",
+  "helpNoTrip": "목적지가 있는 여행을 추가하면 그 나라의 긴급 번호가 여기에 표시돼요. 다른 나라 번호는 아래에서 한 번만 누르면 볼 수 있어요.",
+  "helpAllCountries": "모든 나라의 긴급 번호",
+  "helpDialerNote": "버튼을 누르면 번호가 입력된 전화 앱이 열려요. 통화는 직접 누르세요. 오프라인에서도 작동해요.",
+  "helpCannotCall": "이 기기에서는 전화를 걸 수 없어요. 휴대폰으로 {number}에 전화하세요.",
+  "helpAlsoNumbers": "다른 번호: {number}"
 }

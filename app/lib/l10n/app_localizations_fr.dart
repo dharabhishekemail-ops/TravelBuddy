@@ -916,4 +916,30 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'Cela a changé depuis : impossible d\'annuler.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Urgence : $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Ajoutez un voyage avec sa destination pour voir ici les numéros d\'urgence de ce pays. Ceux de tous les pays sont à un geste, plus bas.';
+
+  @override
+  String get helpAllCountries => 'Numéros d\'urgence de tous les pays';
+
+  @override
+  String get helpDialerNote =>
+      'Un bouton ouvre le clavier du téléphone avec le numéro déjà saisi ; c\'est vous qui appelez. Fonctionne hors ligne.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Cet appareil ne peut pas ouvrir d\'appel. Composez le $number depuis un téléphone.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Aussi : $number';
+  }
 }

@@ -81,6 +81,8 @@ def main() -> int:
     for cc, zones in ovr.get("timezones", {}).items():
         tz_by_cc[cc] = zones
 
+    # The extraction of emergency_numbers.csv (6-Dec-2026) kept the first 160 characters of each note.
+    NOTE_CAP = 160
     # ---- emergency numbers ----------------------------------------------------------------------------
     emergency: dict[str, dict] = {}
     unmatched_emergency: list[str] = []
@@ -92,6 +94,16 @@ def main() -> int:
         v = re.sub(r"\s+", " ", v).strip(" /")
         return v or None
 
+    def whole_items(note: str) -> str:
+        """The raw extraction cut notes at NOTE_CAP characters, sometimes inside a number ('Human rights - 1').
+        A cut note is shortened to its last complete item and ends with an ellipsis, so no partial number is
+        ever shown as if it were whole (SAF-01)."""
+        if len(note or "") < NOTE_CAP:  # measured before trimming: a cut note can end in a space
+            return (note or "").strip()
+        note = note.strip()
+        cut = max(note.rfind("; "), note.rfind(". "), note.rfind(", "))
+        return (note[:cut].rstrip(" ;,.") if cut > 0 else "") + " …"
+
     with open(RAW / "emergency_numbers.csv", encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             iso2 = match(row["country"])
@@ -100,7 +112,7 @@ def main() -> int:
                 "ambulance": num(row["ambulance"]),
                 "fire": num(row["fire"]),
                 "general": num(row["general"]),
-                "notes": row["notes"] or None,
+                "notes": whole_items(row["notes"]) or None,
                 "source": ovr["sources"]["emergency"],
                 "retrieved": ovr["retrieved"]["emergency"],
                 "status": "sourced-unreviewed",

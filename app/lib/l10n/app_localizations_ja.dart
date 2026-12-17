@@ -877,4 +877,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get undoChangedSince => 'その後に変更されたため、元に戻せません。';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return '$countryでの緊急時';
+  }
+
+  @override
+  String get helpNoTrip =>
+      '目的地を入れた旅行を追加すると、その国の緊急番号がここに表示されます。どの国の番号も、下からワンタップで見られます。';
+
+  @override
+  String get helpAllCountries => 'すべての国の緊急番号';
+
+  @override
+  String get helpDialerNote =>
+      'ボタンを押すと番号が入力された状態で電話アプリが開きます。発信はご自身で行います。オフラインでも使えます。';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'この端末では電話をかけられません。電話機から$numberにかけてください。';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'ほかに: $number';
+  }
 }

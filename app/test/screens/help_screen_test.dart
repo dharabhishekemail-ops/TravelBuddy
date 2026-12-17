@@ -1,0 +1,210 @@
+/// SAF-01, direction B: Help leads with the active trip's emergency numbers.
+library;
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/l10n/ui_locales.g.dart';
+import 'package:travelbuddy/registry/coverage_screen.dart';
+import 'package:travelbuddy/registry/registry.dart';
+import 'package:travelbuddy/screens/help_screen.dart';
+import 'package:travelbuddy/theme/tb_theme.dart';
+import 'package:travelbuddy/trips/trip_book.dart';
+
+import '../helpers.dart';
+
+/// The bundled registry with one country's emergency entry replaced.
+Registry withEmergency(String iso2, Map<String, Object?> emergency) {
+  final json = jsonDecode(
+    File('assets/registry/registry.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  for (final c in json['countries'] as List) {
+    final m = c as Map<String, dynamic>;
+    if (m['iso2'] == iso2) {
+      m['emergency'] = {
+        ...m['emergency'] as Map<String, dynamic>,
+        ...emergency,
+      };
+    }
+  }
+  return Registry.fromJson(json);
+}
+
+Future<List<Uri>> showHelp(
+  WidgetTester tester, {
+  String? destination,
+  Future<bool> Function(Uri uri)? openDialer,
+  Future<Registry> Function()? registry,
+  Locale locale = const Locale('en'),
+  double width = 360,
+}) async {
+  SharedPreferences.setMockInitialValues({'welcome.seen': true});
+  phoneSurface(tester, width: width);
+  final book = await currentBook();
+  if (destination != null) {
+    await book.createTrip(title: 'Trip', destination: destination);
+  }
+  final dialled = <Uri>[];
+  await tester.pumpWidget(
+    TripScope(
+      book: book,
+      child: localized(
+        Scaffold(
+          body: HelpScreen(
+            registryLoader: registry ?? () async => diskRegistry,
+            openDialer: (uri) async {
+              dialled.add(uri);
+              return openDialer == null ? true : openDialer(uri);
+            },
+          ),
+        ),
+        locale: locale,
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return dialled;
+}
+
+String buttonText(WidgetTester tester, String dial) => tester
+    .widgetList<Text>(
+      find.descendant(
+        of: find.byKey(Key('help-call-$dial')),
+        matching: find.byType(Text),
+      ),
+    )
+    .map((t) => t.data)
+    .join(' ');
+
+void main() {
+  setUp(useDiskRegistry);
+
+  testWidgets('the trip country\'s numbers, one button each, none hidden', (
+    tester,
+  ) async {
+    final dialled = await showHelp(tester, destination: 'JP');
+    expect(find.text('Emergency in Japan'), findsOne);
+    expect(buttonText(tester, '110'), 'Police 110');
+    // Ambulance and fire share 119 in Japan: one button names both.
+    expect(buttonText(tester, '119'), 'Ambulance · Fire 119');
+    expect(find.byKey(const Key('emergency-status')), findsOne);
+    // A note cut by the source extraction ends visibly, never mid-number.
+    final notes = tester.widget<Text>(
+      find.byKey(const Key('help-emergency-notes')),
+    );
+    expect(notes.data, endsWith('…'));
+    expect(notes.data, isNot(contains('911 red')));
+
+    await tester.tap(find.byKey(const Key('help-call-119')));
+    expect(dialled, [Uri(scheme: 'tel', path: '119')]);
+    // Red belongs to emergencies: the call buttons use it.
+    final button = tester.widget<FilledButton>(
+      find.descendant(
+        of: find.byKey(const Key('help-call-110')),
+        matching: find.byType(FilledButton),
+      ),
+    );
+    expect(
+      button.style!.backgroundColor!.resolve(const {}),
+      TbColors.emergency,
+    );
+  });
+
+  testWidgets('all services stands alone; other numbers keep their names', (
+    tester,
+  ) async {
+    final reg = withEmergency('JP', {
+      'general': '112',
+      'police': '112',
+      'ambulance': '119',
+      'fire': '119',
+      'notes': null,
+    });
+    await showHelp(tester, destination: 'JP', registry: () async => reg);
+    expect(buttonText(tester, '112'), 'All services 112');
+    expect(buttonText(tester, '119'), 'Ambulance · Fire 119');
+    expect(find.byKey(const Key('help-call-110')), findsNothing);
+    expect(find.byKey(const Key('help-emergency-notes')), findsNothing);
+  });
+
+  testWidgets('alternatives offer the first number; prose is not dialled', (
+    tester,
+  ) async {
+    final reg = withEmergency('JP', {
+      'general': null,
+      'police': '112/911',
+      'ambulance': null,
+      'fire': 'ask locally',
+    });
+    final dialled = await showHelp(
+      tester,
+      destination: 'JP',
+      registry: () async => reg,
+    );
+    expect(buttonText(tester, '112'), 'Police 112');
+    // The other numbers of the cell stay visible under the button.
+    expect(find.text('Also: 911'), findsOne);
+    expect(find.byKey(const Key('help-call-')), findsNothing);
+    await tester.tap(find.byKey(const Key('help-call-112')));
+    expect(dialled.single.path, '112');
+  });
+
+  testWidgets('a device that cannot call says so, with the number', (
+    tester,
+  ) async {
+    for (final opener in <Future<bool> Function(Uri)>[
+      (_) async => false,
+      (_) async => throw StateError('no dialer'),
+    ]) {
+      await showHelp(tester, destination: 'JP', openDialer: opener);
+      await tester.tap(find.byKey(const Key('help-call-110')));
+      await tester.pump();
+      expect(
+        find.text(
+          'This device cannot open a phone call. Dial 110 from a phone.',
+        ),
+        findsOne,
+      );
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('without a trip it says how to get numbers here', (tester) async {
+    await showHelp(tester);
+    expect(find.text('Emergency numbers'), findsOne);
+    expect(find.byKey(const Key('help-no-trip')), findsOne);
+    expect(find.byType(FilledButton), findsNothing);
+    await tester.tap(find.byKey(const Key('help-emergency-numbers')));
+    await tester.pumpAndSettle();
+    expect(find.byType(CoverageScreen), findsOne);
+  });
+
+  testWidgets('a country without known numbers says so', (tester) async {
+    await showHelp(tester, destination: 'AQ');
+    expect(find.byKey(const Key('emergency-unknown')), findsOne);
+    expect(find.byType(FilledButton), findsNothing);
+  });
+
+  testWidgets('a registry that cannot be read says so', (tester) async {
+    await showHelp(
+      tester,
+      destination: 'JP',
+      registry: () async => throw StateError('broken'),
+    );
+    expect(find.text('Coverage data could not be read.'), findsOne);
+  });
+
+  // GLB-02: every shipped language, narrow phone, large text.
+  for (final ui in kUiLocales) {
+    testWidgets('renders in ${ui.tag} at 320 pt and 1.5x', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await showHelp(tester, destination: 'JP', locale: ui.locale, width: 320);
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const Key('help-call-119')), findsOne);
+    });
+  }
+}

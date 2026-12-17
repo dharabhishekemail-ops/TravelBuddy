@@ -911,4 +911,30 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'С тех пор это изменилось, поэтому отменить нельзя.';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'Экстренная помощь: $country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'Добавьте поездку с местом назначения, и здесь появятся экстренные номера этой страны. Номера любой страны — одним нажатием ниже.';
+
+  @override
+  String get helpAllCountries => 'Экстренные номера любой страны';
+
+  @override
+  String get helpDialerNote =>
+      'Кнопка открывает набор номера на телефоне с уже введённым номером; звоните вы сами. Работает без интернета.';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'Это устройство не может открыть звонок. Наберите $number с телефона.';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'Также: $number';
+  }
 }

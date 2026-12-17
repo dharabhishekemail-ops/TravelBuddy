@@ -1673,6 +1673,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It has changed since, so it cannot be undone.'**
   String get undoChangedSince;
+
+  /// Title of the red card on Help: the emergency numbers of the active trip's country
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency in {country}'**
+  String helpEmergencyIn(String country);
+
+  /// Help, red card, when there is no active trip
+  ///
+  /// In en, this message translates to:
+  /// **'Add a trip with its destination to see that country\'s emergency numbers here. Any country\'s numbers are one tap below.'**
+  String get helpNoTrip;
+
+  /// Link on Help to the list of every country's emergency numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency numbers for any country'**
+  String get helpAllCountries;
+
+  /// Help, under the call buttons: the app never dials by itself
+  ///
+  /// In en, this message translates to:
+  /// **'A button opens your phone\'s dialer with the number filled in; you press call. Works offline.'**
+  String get helpDialerNote;
+
+  /// Help: shown when the device has no dialer (tablet, no SIM). The number must stay visible.
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot open a phone call. Dial {number} from a phone.'**
+  String helpCannotCall(String number);
+
+  /// Help: other numbers for the same service, under its call button
+  ///
+  /// In en, this message translates to:
+  /// **'Also: {number}'**
+  String helpAlsoNumbers(String number);
 }
 
 class _AppLocalizationsDelegate

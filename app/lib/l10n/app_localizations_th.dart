@@ -905,4 +905,30 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get undoChangedSince => 'มีการเปลี่ยนแปลงไปแล้ว จึงเลิกทำไม่ได้';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return 'เหตุฉุกเฉินใน$country';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'เพิ่มทริปพร้อมจุดหมายปลายทาง แล้วเบอร์ฉุกเฉินของประเทศนั้นจะแสดงที่นี่ เบอร์ของทุกประเทศกดเพียงครั้งเดียวด้านล่าง';
+
+  @override
+  String get helpAllCountries => 'เบอร์ฉุกเฉินของทุกประเทศ';
+
+  @override
+  String get helpDialerNote =>
+      'ปุ่มจะเปิดแอปโทรศัพท์พร้อมใส่เบอร์ไว้ให้ คุณกดโทรเอง ใช้งานได้แม้ออฟไลน์';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'อุปกรณ์นี้โทรออกไม่ได้ โทร $number จากโทรศัพท์';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'หรือ: $number';
+  }
 }

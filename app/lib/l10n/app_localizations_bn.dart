@@ -909,4 +909,30 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get undoChangedSince =>
       'এর মধ্যে বদলে গেছে, তাই আগের অবস্থায় ফেরানো যাবে না।';
+
+  @override
+  String helpEmergencyIn(String country) {
+    return '$country-এ জরুরি অবস্থা';
+  }
+
+  @override
+  String get helpNoTrip =>
+      'গন্তব্যসহ একটি ভ্রমণ যোগ করুন, তাহলে সেই দেশের জরুরি নম্বর এখানে দেখা যাবে। যেকোনো দেশের নম্বর নিচে এক ট্যাপেই পাবেন।';
+
+  @override
+  String get helpAllCountries => 'যেকোনো দেশের জরুরি নম্বর';
+
+  @override
+  String get helpDialerNote =>
+      'বোতামটি আপনার ফোনের ডায়ালার নম্বর বসিয়ে খোলে; কল আপনিই চাপবেন। ইন্টারনেট ছাড়াও কাজ করে।';
+
+  @override
+  String helpCannotCall(String number) {
+    return 'এই ডিভাইস থেকে ফোন কল খোলা যায় না। একটি ফোন থেকে $number ডায়াল করুন।';
+  }
+
+  @override
+  String helpAlsoNumbers(String number) {
+    return 'এছাড়াও: $number';
+  }
 }

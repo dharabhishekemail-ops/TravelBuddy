@@ -257,5 +257,11 @@
   "memoriesFull": "A {name} guarda até 50 coisas. Apague uma para adicionar outra.",
   "guideGreetingNamed": "Olá, {you}! Sou a {name}, sua guia com IA. Vou ajudar você a se orientar, conversar com as pessoas e viajar com segurança.",
   "guideRecovered": "Parte do que a {name} lembrava não pôde ser lida e foi separada neste celular. Confira a lista e adicione o que estiver faltando.",
-  "undoChangedSince": "Isso mudou desde então, então não dá para desfazer."
+  "undoChangedSince": "Isso mudou desde então, então não dá para desfazer.",
+  "helpEmergencyIn": "Emergência em {country}",
+  "helpNoTrip": "Adicione uma viagem com o destino para ver aqui os números de emergência desse país. Os de qualquer país estão a um toque, mais abaixo.",
+  "helpAllCountries": "Números de emergência de qualquer país",
+  "helpDialerNote": "O botão abre o discador do celular com o número preenchido; quem liga é você. Funciona offline.",
+  "helpCannotCall": "Este aparelho não consegue abrir uma chamada. Ligue para {number} de um telefone.",
+  "helpAlsoNumbers": "Também: {number}"
 }
