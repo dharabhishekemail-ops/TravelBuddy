@@ -12,6 +12,8 @@ import '../kids/child_card_book.dart';
 import '../l10n/ui_locales.g.dart';
 import '../medication/medication.dart';
 import '../medication/medication_book.dart';
+import '../registry/coverage_screen.dart' show emergencyLines;
+import '../registry/registry.dart';
 import '../settings/app_settings.dart';
 import '../trips/models.dart';
 import '../trips/trip_book.dart';
@@ -28,6 +30,7 @@ ActionRegistry buildAppActions({
 }) {
   final registry = ActionRegistry(clock: clock)
     ..registerAll(appActions())
+    ..registerAll(helpActions(trips))
     ..registerAll(tripActions(trips))
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
@@ -55,12 +58,108 @@ List<AppAction> appActions() => [
         const ParamSpec('id', ParamKind.text, 'The item to show, if any.'),
       ],
     ),
-    (a) async => ActionResult(
-      show: Presentation(
-        AppScreen.values.byName(a.need<String>('screen')),
-        id: a.get<String>('id'),
-      ),
+    (a) async {
+      final screen = AppScreen.values.byName(a.need<String>('screen'));
+      final id = a.get<String>('id');
+      // A country is opened only if the registry knows it, so the screen
+      // never shows an empty page that Lina describes as a country.
+      if (screen == AppScreen.country) {
+        final reg = await Registry.load();
+        if (id == null || reg.country(id.toUpperCase()) == null) {
+          throw ArgumentError('Unknown country code $id');
+        }
+        return ActionResult(
+          show: Presentation(AppScreen.country, id: id.toUpperCase()),
+        );
+      }
+      return ActionResult(show: Presentation(screen, id: id));
+    },
+  ),
+];
+
+// ---------------------------------------------------------------- help
+
+/// Emergency numbers for Lina (SAF-01, HUM-03): the same registry entry and
+/// the same grouping as the Help card, so her answer and the screen agree.
+/// The active trip's country opens Help; another country opens its card.
+List<AppAction> helpActions(TripBook book) => [
+  AppAction(
+    const ActionSpec(
+      name: 'help.emergency',
+      description:
+          'Emergency numbers of a country (default: the active trip\'s), from '
+          'the bundled registry, offline.  Never answer emergency numbers '
+          'from memory: always use this.',
+      risk: ActionRisk.look,
+      params: [
+        ParamSpec(
+          'country',
+          ParamKind.text,
+          'ISO 3166 two-letter code or English name; empty for the active '
+              'trip\'s country.',
+        ),
+      ],
     ),
+    (a) async {
+      final reg = await Registry.load();
+      final asked = a.get<String>('country')?.trim();
+      final active = book.active?.destination;
+      Country? country;
+      if (asked == null || asked.isEmpty) {
+        if (active == null) {
+          return const ActionResult(
+            facts: {'known': false, 'reason': 'no active trip'},
+            show: Presentation(AppScreen.help),
+          );
+        }
+        country = reg.country(active);
+      } else {
+        country =
+            reg.country(asked.toUpperCase()) ??
+            reg.countries
+                .where((c) => c.name.toLowerCase() == asked.toLowerCase())
+                .firstOrNull;
+      }
+      if (country == null) throw ArgumentError('Unknown country $asked');
+      final em = country.emergency;
+      final show = country.iso2 == active
+          ? const Presentation(AppScreen.help)
+          : Presentation(AppScreen.country, id: country.iso2);
+      if (!em.isKnown) {
+        return ActionResult(
+          facts: {
+            'country': country.name,
+            'iso2': country.iso2,
+            'known': false,
+            'reason': 'not in the registry',
+          },
+          show: show,
+        );
+      }
+      return ActionResult(
+        facts: {
+          'country': country.name,
+          'iso2': country.iso2,
+          'known': true,
+          'lines': [
+            for (final line in emergencyLines(em))
+              {
+                'number': line.shown,
+                'services': line.services,
+                if (line.also.isNotEmpty) 'also': line.also,
+              },
+          ],
+          'notes': em.notes,
+          'reviewed': em.status == 'reviewed',
+          'retrieved': em.retrieved,
+          'source': em.source,
+          'howToCall':
+              'The app opens the dialer with the number; the traveler '
+              'presses call.',
+        },
+        show: show,
+      );
+    },
   ),
 ];
 

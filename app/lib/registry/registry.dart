@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 /// The coverage registry (GLB-01, GLB-03, GLB-04): every country and territory,
@@ -42,13 +43,35 @@ class Registry {
 
   /// Loads the registry.  Tests replace [loader]; the default reads the
   /// bundled asset.  WP-03 adds a refresh from the Worker.
-  static Future<Registry> load() => loader();
+  ///
+  /// The bundled registry is read once and kept: Help, the country pages
+  /// and Lina's answers share it (480 KB of JSON is not parsed per
+  /// question).  A failed read is not kept, so the next call tries again.
+  static Future<Registry> load() {
+    if (!identical(loader, defaultLoader)) return loader();
+    return _cached ??= loadBundled().catchError((Object e) {
+      _cached = null;
+      throw e;
+    });
+  }
 
-  static Future<Registry> Function() loader = loadBundled;
+  static Future<Registry>? _cached;
+
+  /// The bundled asset; [load] keeps its result.
+  static Future<Registry> defaultLoader() => loadBundled();
+
+  /// Forgets the kept registry (tests).
+  @visibleForTesting
+  static void forgetCached() => _cached = null;
+
+  static Future<Registry> Function() loader = defaultLoader;
 
   static Future<Registry> loadBundled({AssetBundle? bundle}) async {
     final text = await (bundle ?? rootBundle).loadString(
       'assets/registry/registry.json',
+      // Not the bundle's own cache: [load] keeps the parsed registry, and a
+      // failed read must not be kept.
+      cache: false,
     );
     return fromJson(jsonDecode(text) as Map<String, dynamic>);
   }

@@ -1,0 +1,215 @@
+/// Simulated Lina for BDD tests.  Stands in for the conversation model of
+/// WP-11, which is not connected yet.  It does what that model is allowed to
+/// do and nothing more: turn a request into calls of the app's actions
+/// (ActionRegistry.invoke with origin `model`, the same tool declarations the
+/// model gets), then put the returned facts into words.  Her reply may quote
+/// only values the actions returned; every quoted value is listed in
+/// [Reply.quoted], and the scenarios check each one is on screen.
+///
+/// What is simulated is only the understanding of the request (a fixed
+/// phrase table in a few languages).  The actions, facts, gate, presenter and
+/// screens are the real app.
+library;
+
+import 'package:travelbuddy/core/action_registry.dart';
+import 'package:travelbuddy/core/actions.dart';
+
+class Reply {
+  Reply(
+    this.text, {
+    this.quoted = const [],
+    this.outcome,
+    this.answered = true,
+  });
+
+  final String text;
+
+  /// The fact values her words contain; each must be visible on screen.
+  final List<String> quoted;
+
+  /// The last action outcome, when an action was called.
+  final ActionOutcome? outcome;
+
+  /// False when she says honestly that she cannot answer yet.
+  final bool answered;
+}
+
+class SimLina {
+  SimLina(this.actions);
+  final ActionRegistry actions;
+
+  /// What she says when nothing in the app can answer: never a guess.
+  static const cannotYet =
+      "I can't answer that yet: I only know your trips, medicines, child "
+      'cards, emergency numbers and settings until my conversation service '
+      'is connected.';
+
+  Future<Map<String, Object?>?> _call(
+    String name,
+    Map<String, Object?> args,
+    void Function(ActionOutcome) keep,
+  ) async {
+    final o = await actions.invoke(name, args, origin: ActionOrigin.model);
+    keep(o);
+    return o is ActionDone ? o.facts : null;
+  }
+
+  Future<Reply> ask(String request) async {
+    final r = request.trim();
+    ActionOutcome? last;
+    void keep(ActionOutcome o) => last = o;
+
+    RegExpMatch? m(String pattern) =>
+        RegExp(pattern, caseSensitive: false, unicode: true).firstMatch(r);
+
+    // Emergency numbers, in three languages (the model will handle all).
+    final em =
+        m(
+          r"^what(?:'s| is| are) the (?:police|emergency|ambulance|fire) numbers?(?: in (.+?))?\??$",
+        ) ??
+        m(r'^(.+?)の緊急番号は？$') ??
+        m(r'^(?:(.+?)-এ )?জরুরি নম্বর কত\?$');
+    if (em != null) {
+      final country = em.groupCount >= 1 ? em.group(1) : null;
+      final facts = await _call('help.emergency', {
+        if (country != null) 'country': _countryName(country),
+      }, keep);
+      if (facts == null) {
+        return Reply("I don't have that country in my list.", outcome: last);
+      }
+      if (facts['known'] != true) {
+        return Reply(
+          facts['reason'] == 'no active trip'
+              ? 'Tell me which country, or add a trip, and I will show its numbers.'
+              : 'I have no checked emergency numbers for ${facts['country']}.',
+          quoted: [if (facts['country'] != null) '${facts['country']}'],
+          outcome: last,
+        );
+      }
+      final lines = (facts['lines']! as List).cast<Map<String, Object?>>();
+      final parts = [
+        for (final l in lines)
+          '${(l['services']! as List).join(' and ')} ${l['number']}',
+      ];
+      final date = '${facts['retrieved']}';
+      return Reply(
+        'In ${facts['country']}: ${parts.join(', ')}. '
+        "${facts['reviewed'] == true ? 'Checked locally.' : 'From a public list of $date, not yet checked locally.'} "
+        'Tap a number and your phone opens the dialer; you press call.',
+        quoted: [
+          '${facts['country']}',
+          for (final l in lines) '${l['number']}',
+          if (facts['reviewed'] != true) date,
+        ],
+        outcome: last,
+      );
+    }
+
+    final active =
+        m(r'^make (?:my )?(.+?) (?:trip )?(?:my )?active(?: trip)?$') ??
+        m(r'^(.+?)の旅行に切り替えて$');
+    if (active != null) {
+      final trip = await _findTrip(active.group(1)!, keep);
+      if (trip == null) {
+        return Reply(
+          "I couldn't find a trip called ${active.group(1)}.",
+          outcome: last,
+        );
+      }
+      await _call('trip.setActive', {'tripId': trip['id']}, keep);
+      return Reply(
+        '${trip['title']} is now your active trip.',
+        quoted: ['${trip['title']}'],
+        outcome: last,
+      );
+    }
+
+    if (m(r'^show me my trips$') != null) {
+      final facts = await _call('trip.list', {}, keep);
+      final trips = (facts!['trips']! as List).cast<Map<String, Object?>>();
+      return Reply(
+        trips.isEmpty
+            ? 'You have no trips yet.'
+            : 'Your trips: ${trips.map((t) => t['title']).join(', ')}.',
+        quoted: [for (final t in trips) '${t['title']}'],
+        outcome: last,
+      );
+    }
+
+    final plan = m(r'^plan a trip to (.+)$');
+    if (plan != null) {
+      final facts = await _call('trip.create', {
+        'title': plan.group(1),
+        'destination': _iso2(plan.group(1)!),
+      }, keep);
+      if (facts == null) {
+        return Reply("I couldn't make that trip.", outcome: last);
+      }
+      return Reply(
+        'I made your trip ${facts['title']}.',
+        quoted: ['${facts['title']}'],
+        outcome: last,
+      );
+    }
+
+    final del = m(r'^delete my (.+?) trip$');
+    if (del != null) {
+      final trip = await _findTrip(del.group(1)!, keep);
+      if (trip == null) return Reply('No such trip.', outcome: last);
+      await _call('trip.delete', {'tripId': trip['id']}, keep);
+      return Reply(
+        last is ActionNeedsTap
+            ? 'Please tap Confirm to delete ${trip['title']}.'
+            : 'Deleted ${trip['title']}.',
+        outcome: last,
+      );
+    }
+
+    final open = m(r'^open (settings|wallet|help|my medicines|my trips)$');
+    if (open != null) {
+      const screens = {
+        'settings': 'settings',
+        'wallet': 'wallet',
+        'help': 'help',
+        'my medicines': 'medicines',
+        'my trips': 'trips',
+      };
+      await _call('app.open', {
+        'screen': screens[open.group(1)!.toLowerCase()],
+      }, keep);
+      return Reply('Here you are.', outcome: last);
+    }
+
+    return Reply(cannotYet, answered: false);
+  }
+
+  Future<Map<String, Object?>?> _findTrip(
+    String name,
+    void Function(ActionOutcome) keep,
+  ) async {
+    final facts = await _call('trip.list', {}, keep);
+    final trips = (facts!['trips']! as List).cast<Map<String, Object?>>();
+    final want = name.toLowerCase();
+    return trips
+        .where((t) => '${t['title']}'.toLowerCase().contains(want))
+        .firstOrNull;
+  }
+
+  // The model knows country names in every language; the simulation knows
+  // these few.
+  static const _names = {
+    'japan': 'JP',
+    '日本': 'JP',
+    'thailand': 'TH',
+    'india': 'IN',
+    'ভারত': 'IN',
+    'italy': 'IT',
+    'kyoto': 'JP',
+    'rome': 'IT',
+  };
+
+  static String _iso2(String place) =>
+      _names[place.toLowerCase()] ?? place.toUpperCase();
+
+  static String _countryName(String said) => _names[said.toLowerCase()] ?? said;
+}

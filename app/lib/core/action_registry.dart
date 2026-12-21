@@ -184,6 +184,9 @@ enum AppScreen {
   guide,
   guideProfile,
   settings,
+
+  /// One country's coverage card: emergency numbers, languages, time zones.
+  country,
 }
 
 /// What the screen shows for a result: Lina's words describe this.

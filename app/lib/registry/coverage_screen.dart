@@ -229,6 +229,72 @@ class CoverageCard extends StatelessWidget {
   return (first: first, dial: first.replaceAll(RegExp(r'[^0-9+#*]'), ''));
 }
 
+/// One number to call and the services it reaches, in the order Help shows
+/// them.  Services that share a number share it; "general" (all services)
+/// stands alone.  The Help card and Lina's answer (help.emergency) are both
+/// built from this, so what she says and what the screen shows cannot differ
+/// (HUM-03).
+typedef EmergencyLine = ({
+  String dial,
+  String shown,
+  List<String> services,
+  List<String> also,
+});
+
+List<EmergencyLine> emergencyLines(Emergency em) {
+  final lines = <String, EmergencyLine>{};
+  for (final (service, number) in [
+    ('general', em.general),
+    ('police', em.police),
+    ('ambulance', em.ambulance),
+    ('fire', em.fire),
+  ]) {
+    if (number == null) continue;
+    final (:first, :dial) = emergencyDial(number);
+    if (dial.isEmpty) continue;
+    final also = [
+      for (final n in number.split('/').skip(1))
+        if (n.trim().isNotEmpty && n.trim() != first) n.trim(),
+    ];
+    final known = lines[dial];
+    if (known == null) {
+      lines[dial] = (dial: dial, shown: first, services: [service], also: also);
+    } else {
+      if (known.services.first != 'general') known.services.add(service);
+      for (final a in also) {
+        if (!known.also.contains(a)) known.also.add(a);
+      }
+    }
+  }
+  return lines.values.toList();
+}
+
+/// A country's card on its own page, for a presenter request (UX-01).
+class CountryPage extends StatelessWidget {
+  const CountryPage({super.key, required this.iso2});
+  final String iso2;
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Registry>(
+    future: Registry.load(),
+    builder: (context, snap) {
+      final reg = snap.data;
+      final country = reg?.country(iso2);
+      if (reg != null && country != null) {
+        return CoverageCard(country: country, registry: reg);
+      }
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(
+          child: snap.hasError || reg != null
+              ? Text(AppLocalizations.of(context).coverageLoadError)
+              : const CircularProgressIndicator(),
+        ),
+      );
+    },
+  );
+}
+
 /// An emergency number with a button that opens the phone's dialer with the
 /// number filled in.  The traveler still presses call (SAF-01); nothing is
 /// dialled by the app.

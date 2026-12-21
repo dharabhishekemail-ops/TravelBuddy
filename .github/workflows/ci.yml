@@ -68,6 +68,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Every requirement has a BDD scenario (running or pending)
+        working-directory: .
+        run: python3 -I tools/check_bdd_coverage.py
+
       - name: Release tooling tests (iOS preflight)
         working-directory: .
         run: |

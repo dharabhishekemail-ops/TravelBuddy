@@ -172,37 +172,13 @@ class _EmergencyCard extends StatelessWidget {
         ),
       );
     } else {
-      // One button per number.  Services that share a number share the
-      // button, so none is hidden ("Ambulance · Fire 119"); "All services"
-      // stands alone, as it already covers the others.
-      final buttons =
-          <String, ({String first, List<String> labels, Set<String> also})>{};
-      for (final (label, number) in [
-        (l.emergencyAllServices, em.general),
-        (l.emergencyPolice, em.police),
-        (l.emergencyAmbulance, em.ambulance),
-        (l.emergencyFire, em.fire),
-      ]) {
-        if (number == null) continue;
-        final (:first, :dial) = emergencyDial(number);
-        if (dial.isEmpty) continue;
-        // Alternatives in the same cell ("112/911") stay visible.
-        final also = {
-          for (final n in number.split('/').skip(1))
-            if (n.trim().isNotEmpty) n.trim(),
-        };
-        final known = buttons[dial];
-        if (known == null) {
-          buttons[dial] = (first: first, labels: [label], also: also);
-        } else {
-          if (known.labels.first != l.emergencyAllServices) {
-            known.labels.add(label);
-          }
-          known.also.addAll(also);
-        }
-      }
-      for (final MapEntry(key: dial, value: b) in buttons.entries) {
-        final also = b.also.difference({b.first});
+      final labels = {
+        'general': l.emergencyAllServices,
+        'police': l.emergencyPolice,
+        'ambulance': l.emergencyAmbulance,
+        'fire': l.emergencyFire,
+      };
+      for (final line in emergencyLines(em)) {
         children.add(
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -210,17 +186,18 @@ class _EmergencyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _CallButton(
-                  key: Key('help-call-$dial'),
-                  label: b.labels.join(' · '),
-                  number: b.first,
-                  onPressed: () => _call(context, dial, b.first),
+                  key: Key('help-call-${line.dial}'),
+                  label: [for (final s in line.services) labels[s]!]
+                      .join(' · '),
+                  number: line.shown,
+                  onPressed: () => _call(context, line.dial, line.shown),
                 ),
-                if (also.isNotEmpty)
+                if (line.also.isNotEmpty)
                   Padding(
                     padding: const EdgeInsetsDirectional.only(start: 4, top: 4),
                     child: Text(
-                      l.helpAlsoNumbers(also.join(' / ')),
-                      key: Key('help-also-$dial'),
+                      l.helpAlsoNumbers(line.also.join(' / ')),
+                      key: Key('help-also-${line.dial}'),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: TbColors.emergencyText,
                       ),

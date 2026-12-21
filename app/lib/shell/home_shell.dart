@@ -9,6 +9,7 @@ import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../medication/medication_book.dart';
 import '../medication/medication_screens.dart';
+import '../registry/coverage_screen.dart';
 import '../screens/interpreter_screen.dart';
 import '../screens/settings_screen.dart';
 import '../trips/trip_book.dart';
@@ -95,6 +96,9 @@ class _HomeShellState extends State<HomeShell> {
         if (GuideProfileScope.maybeOf(context) == null) {
           return const Presentation(AppScreen.guide);
         }
+      case AppScreen.country:
+        // The action checked the code against the registry.
+        if (id == null) return const Presentation(AppScreen.help);
       default:
     }
     return p;
@@ -157,6 +161,8 @@ class _HomeShellState extends State<HomeShell> {
           push(const GuideProfileScreen());
         case AppScreen.settings:
           push(const SettingsScreen());
+        case AppScreen.country:
+          push(CountryPage(iso2: id!));
       }
     }
     _presenter?.opened(p);

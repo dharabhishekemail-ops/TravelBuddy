@@ -51,6 +51,11 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # Test-only: the BDD suite replaces the phone's URL launcher to check the
+  # emergency call buttons open the dialer with the right number.  Already in
+  # the build as dependencies of url_launcher; pinned to the locked versions.
+  url_launcher_platform_interface: 2.3.2
+  plugin_platform_interface: 2.1.8
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
