@@ -40,7 +40,15 @@ pass (ZERO_COST_PLAN.md): every paid trip still pays its own AI bill, but the 6-
 per trip was low for heavy talkers.  The per-pass allowance of talk and interpreter minutes (REV-03) is what
 keeps a trip inside its price.
 
-## What deciding means
+## Decision (21-Dec-2026)
+
+**Abhishek approved option A: natural live voice** (`gemini-4-live`, or `gemini-live-1` at the same prices),
+paid tier only for real travelers, with a monthly cap he sets.  Architecture that follows from it: the phone
+opens the live session itself (lowest delay), but never holds the API key; the Cloudflare Worker (WP-03) checks
+the traveler's pass and remaining minutes and hands the phone a short-lived session token.  Lina acts only
+through the app's actions (HUM-03), so the BDD sync rules of docs/testing/BDD.md apply unchanged.
+
+## What deciding meant
 
 1. A Google Cloud project with billing, a paid Gemini API key and a **hard monthly cap** you choose (alerts at
    INR 500 already planned).  Development with test data stays almost free.

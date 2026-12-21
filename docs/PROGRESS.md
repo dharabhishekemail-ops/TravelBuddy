@@ -47,7 +47,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 
 ## Waiting on Abhishek
 
-Decision of 6-Dec-2026: the setup below is deferred.  Development continues on everything that needs no
+Decision of 21-Dec-2026: WP-11 approved with natural live voice (`docs/research/WP11_COSTS.md`): about INR 80 to 265 per 7-day trip at 2027 prices, paid tier only for real travelers, monthly cap set by Abhishek; Cloudflare (D) and Google Cloud (E) are now needed.  Decision of 6-Dec-2026: the setup below is deferred.  Development continues on everything that needs no
 secrets (WP-04, WP-05, WP-06, WP-10, and the offline parts of later WPs); debug APKs keep coming from CI.
 Latest sensible dates: Cloudflare and Google Cloud before WP-03 and WP-11 start (about two weeks);
 Apple before WP-16 (iOS notification and background behaviour must be tested on the iPhone);
@@ -60,8 +60,8 @@ Play Console account early enough for its 14-day closed test before the planned 
 | Ask a Bengali speaker (and any other native speakers you know) to fill in their review sheet | `content/l10n/review/<language>.csv` | GLB-02 reviewed layer for that language |
 | Android secrets (4) from the generated keystore; Play Console app | RELEASE_SETUP.md B | WP-02 Android |
 | App ID, App Store Connect app, API key (Admin role), Team ID, `travelbuddy-certs` repo, PAT, match passphrase (8 secrets); then Actions > iOS preflight > Run workflow (one minute, says what to fix), then Actions > Release iOS (TestFlight) > Run workflow | RELEASE_SETUP.md C, steps 1-11 | WP-02 iOS, TestFlight on the iPhone 17 |
-| Cloudflare account and token | RELEASE_SETUP.md D | WP-03 |
-| Google Cloud project, budget, keys | RELEASE_SETUP.md E | WP-11, WP-15 |
+| **Now (WP-11 approved 21-Dec-2026):** Cloudflare account and token | RELEASE_SETUP.md D | WP-03, the Worker that gives Lina's live voice a short-lived token so the key never sits in the app |
+| **Now (WP-11 approved 21-Dec-2026):** Google Cloud project, billing with a monthly budget, Gemini API key on the paid tier (maps keys later) | RELEASE_SETUP.md E | WP-11 Lina's natural live voice; WP-15 later |
 | Guide face: reverse image search of app/assets/guide/guide1/rest.jpg (Google Lens or tineye.com: no close match to a real person), and keep a screenshot of AI Studio (model, date) and of the terms you accepted | docs/design/GUIDE_PORTRAIT_RECORD.md | before the first store release |
 | Later: rate 30 guide exchanges in Bengali and Japanese for natural, friendly tone (about 30 minutes) | WP-28 when it starts | HUM-01 acceptance |
 | Phone check of medicine reminders (about 15 minutes, after installing the latest APK, and on the iPhone once TestFlight works): add a plan for 3 minutes from now, confirm it, lock the phone; check it rings, tap Snooze, check it rings again 10 minutes later; restart the phone and check the next one still comes | WP-22 | WP-22 verified on real phones |

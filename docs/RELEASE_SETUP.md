@@ -75,15 +75,23 @@ distribution certificates per team; match reuses the one it created from then on
 3. Model and maps keys are stored as **Worker secrets**, not GitHub secrets: I will give you the exact
    `wrangler secret put` names when the Worker exists, or you paste them in the Cloudflare dashboard.
 
-## E. Google Cloud (Gemini and Maps keys), when WP-11 and WP-15 start
+## E. Google Cloud: Gemini now (WP-11, approved 21-Dec-2026), Maps later (WP-15, WP-20)
 
-1. console.cloud.google.com: new project `travelbuddy`.  Enable Generative Language API, Routes API, Places API
-   (New), Maps SDK for Android, Maps SDK for iOS.
-2. Billing: attach a card, then **Billing > Budgets**: a budget with alerts at INR 500 and 2,000.  Quotas:
-   I will list the exact per-day caps to set so the account cannot bill until the first pass is sold.
-3. Keys: one key restricted to the Worker (Gemini, Routes, Places), one key per platform restricted by package
-   name and SHA-1 (Android) and bundle ID (iOS) for the map display.  Worker key goes to Cloudflare secrets;
-   the platform keys are build-time values I will wire through GitHub secrets.
+Now, for Lina's live voice:
+
+1. console.cloud.google.com: new project `travelbuddy`.  APIs & Services > Library: enable **Generative
+   Language API** (Gemini).  Maps APIs wait for the maps decision (WP-20).
+2. Billing: attach a card to the project.  **Billing > Budgets & alerts**: one monthly budget with alerts at
+   INR 500, 2,000 and the cap you choose.  A budget only warns; it does not stop spending by itself.  What stops
+   it: **APIs & Services > Generative Language API > Quotas**, where I will give you the exact per-day limits to
+   set, and the Worker's per-pass minutes (REV-03).
+3. aistudio.google.com > Get API key > create a key **in the `travelbuddy` project** (so it is on the paid tier:
+   content not used to improve Google's products).  Restrict it to the Generative Language API.  Do not put it
+   in GitHub or send it to me: it goes into the Worker as a secret (step D3) when the Worker exists.
+
+Later, with the maps decision (WP-15, WP-20): enable Routes API, Places API (New), Maps SDK for Android and iOS,
+one key restricted to the Worker and one per platform restricted by package name and SHA-1 (Android) and
+bundle ID (iOS).
 
 ## F. Store-wide, before the first submission
 
