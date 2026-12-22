@@ -1,0 +1,12 @@
+{
+  "name": "travelbuddy-worker",
+  "private": true,
+  "type": "module",
+  "description": "TravelBuddy backend (WP-03): health, remote config, installs, and Lina's live-voice tokens (WP-11). No dependencies.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

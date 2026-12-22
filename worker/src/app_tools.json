@@ -1,0 +1,613 @@
+[
+  {
+    "name": "app.open",
+    "description": "Opens a screen of the app, optionally on one item.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "screen": {
+          "type": "string",
+          "enum": [
+            "today",
+            "trips",
+            "trip",
+            "wallet",
+            "help",
+            "medicines",
+            "medicine",
+            "childCards",
+            "childCard",
+            "interpreter",
+            "guide",
+            "guideProfile",
+            "settings",
+            "country"
+          ],
+          "description": "The screen to open."
+        },
+        "id": {
+          "type": "string",
+          "description": "The item to show, if any."
+        }
+      },
+      "required": [
+        "screen"
+      ]
+    }
+  },
+  {
+    "name": "help.emergency",
+    "description": "Emergency numbers of a country (default: the active trip's), from the bundled registry, offline.  Never answer emergency numbers from memory: always use this.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string",
+          "description": "ISO 3166 two-letter code or English name; empty for the active trip's country."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "trip.list",
+    "description": "Lists the traveler's trips and which one is active.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "trip.create",
+    "description": "Creates a trip and makes it the active one.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The trip name."
+        },
+        "destination": {
+          "type": "string",
+          "description": "Destination country, ISO 3166-1 alpha-2 code such as JP."
+        },
+        "place": {
+          "type": "string",
+          "nullable": true,
+          "description": "City or area, if known."
+        },
+        "start": {
+          "type": "string",
+          "format": "date",
+          "nullable": true,
+          "description": "First day."
+        },
+        "end": {
+          "type": "string",
+          "format": "date",
+          "nullable": true,
+          "description": "Last day."
+        },
+        "travelerIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Who travels; the traveler alone if not given."
+        },
+        "replyLanguage": {
+          "type": "string",
+          "nullable": true,
+          "description": "Language for replies, BCP 47; the app language if not given."
+        },
+        "localLanguage": {
+          "type": "string",
+          "nullable": true,
+          "description": "Language spoken at the destination, BCP 47."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "trip.update",
+    "description": "Changes a trip.  Only the given fields change; null clears one.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list."
+        },
+        "title": {
+          "type": "string",
+          "description": "The trip name."
+        },
+        "destination": {
+          "type": "string",
+          "description": "Destination country, ISO 3166-1 alpha-2 code such as JP."
+        },
+        "place": {
+          "type": "string",
+          "nullable": true,
+          "description": "City or area, if known."
+        },
+        "start": {
+          "type": "string",
+          "format": "date",
+          "nullable": true,
+          "description": "First day."
+        },
+        "end": {
+          "type": "string",
+          "format": "date",
+          "nullable": true,
+          "description": "Last day."
+        },
+        "travelerIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Who travels; the traveler alone if not given."
+        },
+        "replyLanguage": {
+          "type": "string",
+          "nullable": true,
+          "description": "Language for replies, BCP 47; the app language if not given."
+        },
+        "localLanguage": {
+          "type": "string",
+          "nullable": true,
+          "description": "Language spoken at the destination, BCP 47."
+        }
+      },
+      "required": [
+        "tripId"
+      ]
+    }
+  },
+  {
+    "name": "trip.setActive",
+    "description": "Makes a trip the active one, the trip Today is about.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list."
+        }
+      },
+      "required": [
+        "tripId"
+      ]
+    }
+  },
+  {
+    "name": "trip.addTraveler",
+    "description": "Adds a person who can travel on trips (name, optional label such as \"Mum\", and whether they need step-free routes). The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Their name."
+        },
+        "label": {
+          "type": "string",
+          "description": "A label to tell them apart."
+        },
+        "stepFree": {
+          "type": "boolean",
+          "description": "Needs step-free routes."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "trip.discardSetAside",
+    "description": "Deletes the copy of unreadable trip data kept on the phone after a recovery. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "trip.delete",
+    "description": "Deletes a trip and its copies in backups. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list."
+        }
+      },
+      "required": [
+        "tripId"
+      ]
+    }
+  },
+  {
+    "name": "medicine.list",
+    "description": "Lists the traveler's medicine reminders as they typed them.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "medicine.today",
+    "description": "Doses from the last 24 hours and the next 24, with their ids and whether each is upcoming, due, snoozed, taken, dismissed or missed.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "medicine.confirm",
+    "description": "Confirms a medicine plan so its reminders start (the traveler must check the label, instructions and times first). The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "planId": {
+          "type": "string",
+          "description": "The medicine plan id, from medicine.list."
+        }
+      },
+      "required": [
+        "planId"
+      ]
+    }
+  },
+  {
+    "name": "medicine.dose",
+    "description": "Records a dose as taken, snoozed for 10 minutes, or dismissed (the traveler taps to confirm: a wrong \"taken\" would silence a real reminder). The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "occurrenceId": {
+          "type": "string",
+          "description": "The dose occurrence id."
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "taken",
+            "snoozed",
+            "dismissed"
+          ],
+          "description": "What happened."
+        }
+      },
+      "required": [
+        "occurrenceId",
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "medicine.discardSetAside",
+    "description": "Deletes the copy of unreadable medicine data kept on the phone after a recovery. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "medicine.delete",
+    "description": "Deletes a medicine plan and its reminders. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "planId": {
+          "type": "string",
+          "description": "The medicine plan id, from medicine.list."
+        }
+      },
+      "required": [
+        "planId"
+      ]
+    }
+  },
+  {
+    "name": "medicine.showNames",
+    "description": "Whether reminders on the lock screen show the medicine name. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "show": {
+          "type": "boolean",
+          "description": "Show names."
+        }
+      },
+      "required": [
+        "show"
+      ]
+    }
+  },
+  {
+    "name": "settings.language",
+    "description": "Sets the app language, or the phone's language. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "enum": [
+            "system",
+            "en",
+            "ar",
+            "bn",
+            "de",
+            "es",
+            "fr",
+            "hi",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "pt",
+            "ru",
+            "th",
+            "tr",
+            "vi",
+            "zh",
+            "zh_Hant"
+          ],
+          "description": "A shipped language, or \"system\"."
+        }
+      },
+      "required": [
+        "tag"
+      ]
+    }
+  },
+  {
+    "name": "settings.theme",
+    "description": "Sets the app to dark, light or the phone's choice. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ],
+          "description": "The look."
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    }
+  },
+  {
+    "name": "settings.textSize",
+    "description": "Sets the app's text size as a factor of the phone's (1.0 to 2.0). The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "scale": {
+          "type": "number",
+          "description": "The factor."
+        }
+      },
+      "required": [
+        "scale"
+      ]
+    }
+  },
+  {
+    "name": "settings.reduceMotion",
+    "description": "Turns reduced motion on or off for the app. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean",
+          "description": "Reduce motion."
+        }
+      },
+      "required": [
+        "on"
+      ]
+    }
+  },
+  {
+    "name": "childCard.list",
+    "description": "Lists the child cards by name.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "childCard.save",
+    "description": "Saves a child card.  Without cardId a new card is made and name and parentPhone are required; with cardId only the given fields change (null clears age). The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cardId": {
+          "type": "string",
+          "description": "The card to change, if any."
+        },
+        "name": {
+          "type": "string",
+          "description": "The child's name."
+        },
+        "age": {
+          "type": "number",
+          "nullable": true,
+          "description": "Age, 0-17."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Allergies and medical notes."
+        },
+        "parentPhone": {
+          "type": "string",
+          "description": "A parent's phone number."
+        },
+        "stay": {
+          "type": "string",
+          "description": "Where the family is staying."
+        },
+        "photo": {
+          "type": "string",
+          "nullable": true,
+          "description": "A kept photo's name (screens only)."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "childCard.discardSetAside",
+    "description": "Deletes the copy of unreadable child card data kept on the phone after a recovery. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "childCard.delete",
+    "description": "Deletes a child card, its photo and its backup copies. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cardId": {
+          "type": "string",
+          "description": "The child card id, from childCard.list."
+        }
+      },
+      "required": [
+        "cardId"
+      ]
+    }
+  },
+  {
+    "name": "guide.profile",
+    "description": "What Lina knows about herself and the traveler: her name, what she calls them, her tone and what she remembers.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "guide.setName",
+    "description": "Renames Lina; an empty name gives her back her own.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name; empty for none."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "guide.setCallMe",
+    "description": "Sets the name Lina uses for the traveler; empty for none.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name; empty for none."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "guide.setTone",
+    "description": "Sets how Lina talks.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tone": {
+          "type": "string",
+          "enum": [
+            "friendly",
+            "professional",
+            "playful"
+          ],
+          "description": "The tone."
+        }
+      },
+      "required": [
+        "tone"
+      ]
+    }
+  },
+  {
+    "name": "guide.remember",
+    "description": "Keeps something the traveler wants Lina to keep in mind, on this phone only (an allergy, a preference, a contact). The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "What to remember, in the traveler's words."
+        }
+      },
+      "required": [
+        "text"
+      ]
+    }
+  },
+  {
+    "name": "guide.forget",
+    "description": "Forgets one thing Lina remembers.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "memoryId": {
+          "type": "string",
+          "description": "The id, from guide.profile."
+        }
+      },
+      "required": [
+        "memoryId"
+      ]
+    }
+  },
+  {
+    "name": "guide.discardSetAside",
+    "description": "Deletes the copy of unreadable profile data kept on the phone after a recovery. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "guide.forgetAll",
+    "description": "Forgets everything Lina remembers. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  }
+]

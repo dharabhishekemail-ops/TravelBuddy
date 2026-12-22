@@ -67,13 +67,27 @@ The first run of `Release iOS` with `readonly: false` creates the Apple Distribu
 Store profile through the API key and pushes them to `travelbuddy-certs`.  Apple allows a limited number of
 distribution certificates per team; match reuses the one it created from then on.
 
-## D. Backend (Cloudflare), when WP-03 starts
+## D. Backend (Cloudflare): the server is written and tested (`worker/`, 22-Dec-2026)
 
-1. Create a free Cloudflare account (no card).  Dashboard > Workers & Pages.
-2. Create an API token with the "Edit Cloudflare Workers" template.  Set `CLOUDFLARE_API_TOKEN` and
-   `CLOUDFLARE_ACCOUNT_ID`.
-3. Model and maps keys are stored as **Worker secrets**, not GitHub secrets: I will give you the exact
-   `wrangler secret put` names when the Worker exists, or you paste them in the Cloudflare dashboard.
+1. Create a free Cloudflare account (no card).  Note the **Account ID** shown on the right of the
+   Workers & Pages overview.
+2. My Profile > API Tokens > Create Token > template **"Edit Cloudflare Workers"** > Continue to summary >
+   Create.  Copy the token once.
+3. GitHub > Settings > Secrets and variables > Actions: add `CLOUDFLARE_API_TOKEN` (the token) and
+   `CLOUDFLARE_ACCOUNT_ID` (the Account ID).
+4. GitHub > Actions > **Worker** > Run workflow (branch main), tick **First-time setup**.  It deploys the
+   server (with its usage counter), creates its install-signing secret, and checks `/health`.  The run's
+   summary page shows the server's address; tell me it (not a secret) and I wire it into the app.
+5. After part E: Cloudflare dashboard > Workers & Pages > **travelbuddy** > Settings > Variables and Secrets >
+   Add > type **Secret**, name `GEMINI_API_KEY`, value the paid-tier key.  This is the only place the key
+   lives: not GitHub, not the app, not a message to me.  `/health` then shows `"gemini": true`.
+
+Live conversation ships **switched off** (`LIVE_ENABLED = "false"`, all caps 0) until you choose the caps, a
+money decision: `DAILY_TOKEN_CAP` conversations a day for everyone, `INSTALL_DAILY_TOKENS` per phone,
+`IP_DAILY_TOKENS` and `IP_DAILY_INSTALLS` per network address.  Each conversation lasts at most 30 minutes, so
+the worst day costs DAILY_TOKEN_CAP x 30 x USD 0.0128 (for example 50 a day: about USD 19 a day, USD 580 a
+month at the very most).  Counted one request at a time, so parallel requests cannot get past them.  Setting
+`LIVE_ENABLED` back to `"false"` stops new conversations at once without an app release.
 
 ## E. Google Cloud: Gemini now (WP-11, approved 21-Dec-2026), Maps later (WP-15, WP-20)
 
