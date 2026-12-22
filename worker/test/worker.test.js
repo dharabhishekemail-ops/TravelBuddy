@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import worker, { handle, settings } from '../src/index.js';
+import worker, { handle, networkOf, settings } from '../src/index.js';
 import { MAX_AGE_SECONDS, installOf, newInstall } from '../src/install.js';
 import { LINA_INSTRUCTION } from '../src/lina.js';
 import { AUTH_TOKENS_URL, LAST_MS, START_WITHIN_MS } from '../src/live.js';
@@ -95,6 +95,25 @@ test('registration is limited per network address', async () => {
     200, 'another address still can');
   assert.equal((await handle(req('POST', '/v1/install'), env({ IP_DAILY_INSTALLS: undefined }),
     { now: () => NOW })).status, 429, 'no cap set: none allowed');
+});
+
+test('per-address limits count an IPv6 /64 as one network', async () => {
+  assert.equal(networkOf('203.0.113.7'), '203.0.113.7');
+  assert.equal(networkOf('::ffff:203.0.113.7'), '203.0.113.7');
+  assert.equal(networkOf('2001:db8:1:2:aaaa:bbbb:cccc:dddd'), '2001:db8:1:2::/64');
+  assert.equal(networkOf('2001:0DB8:0001:0002::1'), '2001:db8:1:2::/64');
+  assert.equal(networkOf('2001:db8::1'), '2001:db8:0:0::/64');
+  assert.equal(networkOf('::1'), '0:0:0:0::/64');
+  for (const bad of [undefined, '', 'nonsense', '1.2.3', '2001:db8::1::2', '2001:db8:zz::1', '1:2:3:4:5:6:7:8:9']) {
+    assert.equal(networkOf(bad), 'unknown', String(bad));
+  }
+
+  const e = env({ IP_DAILY_INSTALLS: '2' });
+  const from = (ip) => handle(req('POST', '/v1/install', { ip }), e, { now: () => NOW });
+  assert.equal((await from('2001:db8:1:2::a')).status, 200);
+  assert.equal((await from('2001:db8:1:2::b')).status, 200);
+  assert.equal((await from('2001:db8:1:2:ffff:ffff:ffff:ffff')).status, 429, 'same /64, new address');
+  assert.equal((await from('2001:db8:1:3::a')).status, 200, 'another /64');
 });
 
 test('a live token: the full session is locked on the server', async () => {

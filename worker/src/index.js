@@ -46,8 +46,25 @@ export function settings(env) {
   };
 }
 
-// The caller's network address, from Cloudflare; one shared bucket when it is missing.
-const addressOf = (request) => request.headers.get('cf-connecting-ip') ?? 'unknown';
+// The caller's network, from Cloudflare's cf-connecting-ip: an IPv4 address as it is, an IPv6 address by
+// its /64 prefix (one subscriber holds a whole /64, so per-address limits must count the prefix), one
+// shared bucket when it is missing or unreadable.
+export function networkOf(ip) {
+  if (typeof ip !== 'string' || ip.length === 0 || ip.length > 64) return 'unknown';
+  if (!ip.includes(':')) return /^\d{1,3}(\.\d{1,3}){3}$/.test(ip) ? ip : 'unknown';
+  const v4 = ip.match(/^::ffff:(\d{1,3}(\.\d{1,3}){3})$/i);
+  if (v4) return v4[1];
+  const halves = ip.toLowerCase().split('::');
+  if (halves.length > 2) return 'unknown';
+  const head = halves[0] ? halves[0].split(':') : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const fill = halves.length === 2 ? 8 - head.length - tail.length : 0;
+  const groups = [...head, ...Array(Math.max(fill, 0)).fill('0'), ...tail];
+  if (groups.length !== 8 || fill < 0 || !groups.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return 'unknown';
+  return `${groups.slice(0, 4).map((g) => Number.parseInt(g, 16).toString(16)).join(':')}::/64`;
+}
+
+const addressOf = (request) => networkOf(request.headers.get('cf-connecting-ip'));
 
 const REFUSED = {
   all: [429, 'daily-cap', 'Live conversation has reached today\'s limit. Try again tomorrow.'],
