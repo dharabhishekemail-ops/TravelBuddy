@@ -39,7 +39,7 @@ only partly checked; `@pending` scenarios are skipped and counted as pending, ne
 | Medicines and reminders across time zones, child cards, Lina's profile | built | real (own tests; BDD scenarios pending) |
 | Actions layer, confirmation gate, presenter (screen follows result) | built | real |
 | Decision rules: which place is meant, what matters first, freshness labels | built (`core/context.dart`, `provenance.dart`) | unit tests |
-| Lina understanding speech in any language and replying in her own words | not connected (WP-11, Gemini; Abhishek's cost decision) | **simulated**: a fixed phrase table in English, Japanese and Bengali turns a request into the same action calls the model will make; everything after that is the real app |
+| Lina understanding speech in any language and replying in her own words | the session code is written (`app/lib/conversation/`, 23-Dec-2026); the model is not connected (Gemini key not yet in the Worker) | **simulated**: two ways. (1) A fixed phrase table in English, Japanese and Bengali turns a request into the same action calls the model will make. (2) The app's real live-session code runs with a stand-in for Gemini Live that sends the documented messages: an action call, then her words; the live check fails if she says a number no action gave her, or repeats a name or number the screen she opened does not show |
 | Live location, maps, places, opening hours, transit, disruptions | not built (WP-15, WP-20; maps cost decision) | `@pending` |
 | Camera understanding (kiosk, signs, menus, taxi meter) | not built (WP-12, HUM-02) | `@pending` |
 | Wallet, bookings, merchant offers, interpreter, group trips, check-ins | not built (WP-17/19/25/33, WP-14, WP-36) | `@pending` |

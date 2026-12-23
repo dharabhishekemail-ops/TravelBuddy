@@ -4,6 +4,8 @@
 /// docs/testing/BDD.md.
 library;
 
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -11,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/presenter.dart';
+import 'package:travelbuddy/conversation/live_session.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
 import 'package:travelbuddy/registry/coverage_screen.dart';
 import 'package:travelbuddy/screens/companion_screen.dart';
@@ -25,6 +28,7 @@ import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../helpers.dart';
+import '../conversation/fakes.dart';
 import 'gherkin.dart';
 import 'sim_lina.dart';
 
@@ -56,6 +60,11 @@ class World {
   late FakeLauncher launcher;
   Reply? reply;
   double textScale = 1;
+
+  // Lina's real live session, against stand-ins for Gemini Live and the server.
+  LiveSession? live;
+  FakeTransport? liveTransport;
+  ActionDone? liveDone;
 }
 
 late World w;
@@ -142,6 +151,68 @@ Future<void> checkSync(WidgetTester t, Reply r) async {
   }
 }
 
+/// Waits on the test clock for [f] and [until].
+Future<void> settle(
+  WidgetTester t,
+  Future<void> f, {
+  required bool Function() until,
+}) async {
+  var done = false;
+  Object? error;
+  unawaited(
+    f.then(
+      (_) {
+        done = true;
+      },
+      onError: (Object e) {
+        error = e;
+      },
+    ),
+  );
+  for (var i = 0; i < 200 && !(done && until()) && error == null; i++) {
+    await t.pump(const Duration(milliseconds: 10));
+  }
+  if (error != null) throw TestFailure('$error');
+  expect(done && until(), isTrue, reason: 'timed out');
+}
+
+/// Every value an action returned, as text.
+Set<String> factValues(Object? v) => switch (v) {
+  Map() => {for (final x in v.values) ...factValues(x)},
+  List() => {for (final x in v) ...factValues(x)},
+  null => const {},
+  _ => {'$v'},
+};
+
+/// Lina's live words against the screen: the action finished and its screen
+/// is on top; every number she says came from the action; every fact she
+/// repeats is visible there.
+Future<void> checkLive(WidgetTester t) async {
+  final done = w.liveDone!;
+  final show = done.record.result.show!;
+  expect(presenter(t).shown, show, reason: 'the screen shows something else');
+  expect(find.byType(screenFor(show.screen)).hitTestable(), findsWidgets);
+  final said = w.live!.linaCaption;
+  final facts = factValues(done.facts);
+  for (final n in RegExp(
+    r'(?<![\w#])\d[\d,.]*\d|(?<![\w#])\d',
+  ).allMatches(said)) {
+    expect(
+      facts,
+      contains(n[0]),
+      reason: 'Lina said ${n[0]}, which no action gave her',
+    );
+  }
+  for (final f in facts) {
+    // Lowercase codes (police, fire, sourced-unreviewed) are identifiers for
+    // Lina, shown on screen in the traveler's words; names, numbers and dates
+    // are what a person reads, and those must be visible as she says them.
+    if (f.length < 2 || RegExp(r'^[a-z][a-z-]*$').hasMatch(f)) continue;
+    final re = RegExp('(?<![\\w#])${RegExp.escape(f)}(?![\\w])');
+    if (re.hasMatch(said)) await expectVisible(t, f);
+  }
+}
+
 final steps = <StepDef>[
   // ------------------------------------------------------------- Given
   StepDef(RegExp(r'^a trip to (\w+) called "(.+)"$'), (t, a) async {
@@ -220,6 +291,77 @@ final steps = <StepDef>[
       failed = true;
     }
     expect(failed, isTrue, reason: 'the sync check accepted "${a[0]}"');
+  }),
+  // ---------------------------------------------- Lina's real live session
+  StepDef(RegExp(r'^Lina.s live session calls "(\S+)"$'), (t, a) async {
+    await ensureApp(t);
+    final transport = FakeTransport();
+    final session = LiveSession(
+      actions: actions(t),
+      worker: FakeWorker().client(),
+      connect: (_) async => transport,
+    );
+    w
+      ..live = session
+      ..liveTransport = transport;
+    // Starting waits for the server's setupComplete, which is sent once the
+    // setup message has gone out.
+    final starting = session.start();
+    await settle(
+      t,
+      Future<void>.value(),
+      until: () => transport.sent.isNotEmpty,
+    );
+    transport.server({'setupComplete': {}});
+    await settle(t, starting, until: () => session.status == LiveStatus.ready);
+    transport.server({
+      'toolCall': {
+        'functionCalls': [
+          {'id': 'c1', 'name': a[0], 'args': <String, Object?>{}},
+        ],
+      },
+    });
+    await settle(
+      t,
+      Future<void>.value(),
+      until: () => transport.sent.any((m) => m.containsKey('toolResponse')),
+    );
+    final outcome = session.outcomes.single;
+    expect(outcome, isA<ActionDone>(), reason: '$outcome');
+    w.liveDone = outcome as ActionDone;
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^Lina.s live voice says "(.+)"$'), (t, a) async {
+    w.liveTransport!.server({
+      'serverContent': {
+        'outputTranscription': {'text': a[0]},
+      },
+    });
+    await settle(
+      t,
+      Future<void>.value(),
+      until: () => w.live!.linaCaption == a[0],
+    );
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^Lina.s live words and the screen agree$'), (t, a) async {
+    await checkLive(t);
+  }),
+  StepDef(RegExp(r'^the live check rejects her words$'), (t, a) async {
+    var failed = false;
+    try {
+      await checkLive(t);
+    } on TestFailure {
+      failed = true;
+    }
+    expect(
+      failed,
+      isTrue,
+      reason: 'the live check accepted "${w.live!.linaCaption}"',
+    );
+  }),
+  StepDef(RegExp(r'^her caption reads "(.+)"$'), (t, a) async {
+    expect(w.live!.linaCaption, contains(a[0]));
   }),
   StepDef(RegExp(r'^Lina says "(.+)"$'), (t, a) async {
     expect(w.reply!.text, contains(a[0]));

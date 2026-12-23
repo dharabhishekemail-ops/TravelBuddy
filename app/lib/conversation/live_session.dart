@@ -1,0 +1,371 @@
+/// One live conversation with Lina (WP-11, HUM-03): the phone talks to
+/// Gemini Live directly with a pass from the server (worker_client.dart).
+/// Every action Lina calls runs through the app's ActionRegistry with origin
+/// `model`, so the gate decides as for any request and the presenter opens
+/// what the action names; her answer is told the action's facts and nothing
+/// else.  Her words and the traveler's arrive as text too: the captions.
+///
+/// Message format: Live API WebSocket reference and guides (aistudio.google.com
+/// docs, read 23-Dec-2026).  Audio capture and playback are separate
+/// (`onAudio`, `sendAudio`); this class moves the messages.
+library;
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../core/action_registry.dart';
+import '../core/actions.dart';
+import 'worker_client.dart';
+
+/// A message channel to the Live API; a WebSocket in the app, a fake in tests.
+abstract class LiveTransport {
+  Stream<String> get incoming;
+  void send(String message);
+  Future<void> close([int code = 1000]);
+
+  /// The close code once the channel has closed, if known.
+  int? get closeCode;
+}
+
+class WebSocketTransport implements LiveTransport {
+  WebSocketTransport._(this._socket);
+  final WebSocket _socket;
+
+  static const endpoint =
+      'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained';
+
+  static Future<WebSocketTransport> connect(String token) async {
+    final uri = Uri.parse(endpoint)
+        .replace(queryParameters: {'access_token': token});
+    final socket = await WebSocket.connect(uri.toString())
+        .timeout(const Duration(seconds: 15));
+    return WebSocketTransport._(socket);
+  }
+
+  @override
+  Stream<String> get incoming =>
+      _socket.map((m) => m is String ? m : utf8.decode(m as List<int>));
+
+  @override
+  void send(String message) => _socket.add(message);
+
+  @override
+  Future<void> close([int code = 1000]) => _socket.close(code);
+
+  @override
+  int? get closeCode => _socket.closeCode;
+}
+
+enum LiveStatus { idle, connecting, ready, ended }
+
+/// Why a conversation ended, for the screen and for Lina's next words.
+enum LiveEnd {
+  /// The traveler or the app closed it.
+  closed,
+
+  /// The server refused a pass (see [LiveSession.refusal]).
+  refused,
+
+  /// The connection broke or the pass was not accepted.
+  lost,
+
+  /// Idle too long (the Live API closes a quiet session after 120 s).
+  idle,
+}
+
+class LiveSession extends ChangeNotifier {
+  LiveSession({
+    required this.actions,
+    required this.worker,
+    Future<LiveTransport> Function(String token)? connect,
+    this.language,
+    this.voice,
+    this.onAudio,
+    this.onInterrupted,
+  }) : _connect = connect ?? WebSocketTransport.connect;
+
+  final ActionRegistry actions;
+  final WorkerClient worker;
+  final Future<LiveTransport> Function(String token) _connect;
+  final String? language;
+  final String? voice;
+
+  /// Lina's speech, 16-bit PCM as the Live API sends it.
+  final void Function(Uint8List pcm, String mimeType)? onAudio;
+
+  /// The traveler started talking over Lina: stop playing her at once.
+  final VoidCallback? onInterrupted;
+
+  LiveTransport? _transport;
+  StreamSubscription<String>? _sub;
+  LiveTicket? _ticket;
+  String? _resumeHandle;
+  Completer<void>? _ready;
+
+  LiveStatus status = LiveStatus.idle;
+  LiveEnd? ended;
+  LiveRefusal? refusal;
+
+  /// What Lina is saying in this turn, and what the traveler said.
+  String linaCaption = '';
+  String travelerCaption = '';
+
+  /// Action calls Lina made in this conversation, latest last.
+  final List<ActionOutcome> outcomes = [];
+
+  /// Starts a conversation: a pass from the server, then the connection.
+  Future<void> start() async {
+    if (status == LiveStatus.connecting || status == LiveStatus.ready) return;
+    status = LiveStatus.connecting;
+    ended = null;
+    refusal = null;
+    // A new conversation: nothing of the previous one carries over.
+    _closing = false;
+    _turnDone = false;
+    linaCaption = '';
+    travelerCaption = '';
+    notifyListeners();
+    try {
+      _ticket = await worker.liveTicket(
+        actions: [for (final s in actions.specs) s.name],
+        language: language,
+        voice: voice,
+      );
+    } on WorkerRefused catch (e) {
+      refusal = e.reason;
+      return _end(LiveEnd.refused);
+    }
+    await _open();
+  }
+
+  Future<void> _open() async {
+    final ticket = _ticket!;
+    try {
+      _transport = await _connect(ticket.token);
+    } on Object {
+      return _end(LiveEnd.lost);
+    }
+    _ready = Completer<void>();
+    _sub = _transport!.incoming.listen(
+      _onMessage,
+      onDone: _onClosed,
+      onError: (Object _) => _onClosed(),
+    );
+    // The first message is the setup; the pass already fixes everything in
+    // it (model, Lina's instructions, actions, voice), so only the model and
+    // the resumption handle are sent.
+    _send({
+      'setup': {
+        'model': 'models/${ticket.model}',
+        'sessionResumption': {'handle': ?_resumeHandle},
+      },
+    });
+    try {
+      await _ready!.future.timeout(const Duration(seconds: 15));
+    } on TimeoutException {
+      await _transport?.close();
+      return _end(LiveEnd.lost);
+    }
+  }
+
+  void _send(Map<String, Object?> message) =>
+      _transport?.send(jsonEncode(message));
+
+  /// Text from the traveler, typed instead of spoken (works with the
+  /// microphone denied: WP-11 acceptance).
+  void sendText(String text) {
+    if (status != LiveStatus.ready || text.trim().isEmpty) return;
+    // A new turn: the traveler's words, and Lina's answer to come.
+    travelerCaption = text.trim();
+    linaCaption = '';
+    _turnDone = false;
+    notifyListeners();
+    _send({
+      'realtimeInput': {'text': text.trim()},
+    });
+  }
+
+  /// Microphone audio: raw 16-bit PCM, 16 kHz, little-endian.
+  void sendAudio(Uint8List pcm) {
+    if (status != LiveStatus.ready) return;
+    _send({
+      'realtimeInput': {
+        'audio': {
+          'data': base64Encode(pcm),
+          'mimeType': 'audio/pcm;rate=16000',
+        },
+      },
+    });
+  }
+
+  Future<void> close() async {
+    if (status == LiveStatus.ended) return;
+    _closing = true;
+    await _transport?.close();
+    _end(LiveEnd.closed);
+  }
+
+  bool _closing = false;
+
+  void _onMessage(String raw) {
+    final Map<String, Object?> m;
+    try {
+      m = (jsonDecode(raw) as Map).cast<String, Object?>();
+    } on Object {
+      return;
+    }
+    if (m.containsKey('setupComplete')) {
+      status = LiveStatus.ready;
+      if (!(_ready?.isCompleted ?? true)) _ready!.complete();
+      notifyListeners();
+    }
+    final content = (m['serverContent'] as Map?)?.cast<String, Object?>();
+    if (content != null) _onContent(content);
+    final call = (m['toolCall'] as Map?)?.cast<String, Object?>();
+    if (call != null) unawaited(_onToolCall(call));
+    final update = (m['sessionResumptionUpdate'] as Map?)
+        ?.cast<String, Object?>();
+    if (update != null && update['resumable'] == true) {
+      final handle = update['newHandle'];
+      if (handle is String && handle.isNotEmpty) _resumeHandle = handle;
+    }
+    if (m.containsKey('goAway')) unawaited(_resume());
+  }
+
+  void _onContent(Map<String, Object?> c) {
+    String? text(Object? t) => (t as Map?)?['text'] as String?;
+    final heard = text(c['inputTranscription']);
+    final said = text(c['outputTranscription']);
+    // The first words after a finished turn start fresh captions.
+    if (_turnDone && ((heard ?? '').isNotEmpty || (said ?? '').isNotEmpty)) {
+      _turnDone = false;
+      linaCaption = '';
+      travelerCaption = '';
+    }
+    if (heard != null && heard.isNotEmpty) {
+      travelerCaption += heard;
+      notifyListeners();
+    }
+    if (said != null && said.isNotEmpty) {
+      linaCaption += said;
+      notifyListeners();
+    }
+    final parts = ((c['modelTurn'] as Map?)?['parts'] as List?) ?? const [];
+    for (final p in parts) {
+      final data = (p as Map?)?['inlineData'] as Map?;
+      final b64 = data?['data'];
+      if (b64 is String && onAudio != null) {
+        onAudio!(base64Decode(b64), '${data!['mimeType'] ?? ''}');
+      }
+    }
+    if (c['interrupted'] == true) {
+      onInterrupted?.call();
+    }
+    if (c['turnComplete'] == true) _turnDone = true;
+  }
+
+  bool _turnDone = false;
+
+  Future<void> _onToolCall(Map<String, Object?> call) async {
+    final calls = (call['functionCalls'] as List?) ?? const [];
+    final responses = <Map<String, Object?>>[];
+    for (final raw in calls) {
+      final fc = (raw as Map).cast<String, Object?>();
+      final name = '${fc['name']}';
+      final args = ((fc['args'] as Map?) ?? const {}).cast<String, Object?>();
+      final outcome = await actions.invoke(
+        name,
+        args,
+        origin: ActionOrigin.model,
+      );
+      outcomes.add(outcome);
+      responses.add({
+        'id': fc['id'],
+        'name': name,
+        'response': responseFor(outcome),
+      });
+    }
+    notifyListeners();
+    _send({
+      'toolResponse': {'functionResponses': responses},
+    });
+  }
+
+  /// What Lina is told about an action's outcome: its facts and what the
+  /// screen now shows, or plainly why it did not happen.  She is told nothing
+  /// she could present as a fact that is not on the screen.
+  static Map<String, Object?> responseFor(ActionOutcome o) => switch (o) {
+    ActionDone(:final record, :final facts) => {
+      'status': 'done',
+      'facts': facts,
+      if (record.result.show != null)
+        'onScreen': {
+          'screen': record.result.show!.screen.name,
+          'id': ?record.result.show!.id,
+        },
+    },
+    ActionNeedsTap() => {
+      'status': 'waiting-for-tap',
+      'say': 'It is prepared and waits for the traveler to tap Confirm. It is not done yet.',
+    },
+    ActionUnknown(:final name) => {
+      'status': 'unavailable',
+      'say': 'This app cannot do "$name". Say so; do not guess.',
+    },
+    ActionInvalid(:final message) => {'status': 'invalid', 'reason': message},
+    ActionRefused(:final reason) => {'status': 'refused', 'reason': reason},
+    ActionFailed() => {
+      'status': 'failed',
+      'say': 'It did not work. Say so and suggest trying again.',
+    },
+  };
+
+  /// GoAway: the connection will close soon; reconnect with the same pass
+  /// and the last resumption handle while the pass is valid.
+  Future<void> _resume() async {
+    final ticket = _ticket;
+    if (ticket == null ||
+        _resumeHandle == null ||
+        DateTime.now().toUtc().isAfter(ticket.expires)) {
+      return;
+    }
+    _resuming = true;
+    await _sub?.cancel();
+    await _transport?.close();
+    _resuming = false;
+    status = LiveStatus.connecting;
+    notifyListeners();
+    await _open();
+  }
+
+  bool _resuming = false;
+
+  void _onClosed() {
+    if (_resuming || _closing || status == LiveStatus.ended) return;
+    final code = _transport?.closeCode;
+    if (!(_ready?.isCompleted ?? true)) _ready!.complete();
+    _end(
+      code == 1008 && status == LiveStatus.ready ? LiveEnd.idle : LiveEnd.lost,
+    );
+  }
+
+  void _end(LiveEnd why) {
+    if (status == LiveStatus.ended) return;
+    status = LiveStatus.ended;
+    ended = why;
+    unawaited(_sub?.cancel());
+    _transport = null;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    unawaited(_sub?.cancel());
+    unawaited(_transport?.close());
+    super.dispose();
+  }
+}

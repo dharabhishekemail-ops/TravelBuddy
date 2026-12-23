@@ -87,3 +87,20 @@ Feature: Lina and the screen always say the same thing
   Scenario: A question the app cannot answer gets an honest answer, not a guess
     When I ask Lina "Which restaurant near me is open now?"
     Then Lina says honestly that she cannot answer yet
+
+  @HUM-03 @SAF-01
+  Scenario: Lina's real live session answers from the action, and the screen shows the same
+    # The live-session code is the app's own; Gemini Live and the server are stand-ins.
+    Given a trip to Japan called "Kyoto in spring"
+    When Lina's live session calls "help.emergency"
+    And Lina's live voice says "In Japan, call 110 for the police, or 119 for an ambulance or the fire brigade."
+    Then Lina's live words and the screen agree
+    And the Help screen is open
+    And her caption reads "call 110 for the police"
+
+  @HUM-03 @SAF-01
+  Scenario: The live check catches a number Lina was not given
+    Given a trip to Japan called "Kyoto in spring"
+    When Lina's live session calls "help.emergency"
+    And Lina's live voice says "In Japan, dial 999 for help."
+    Then the live check rejects her words

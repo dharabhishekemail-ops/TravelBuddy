@@ -1,0 +1,213 @@
+/// The app's side of the TravelBuddy server (worker/, WP-03): register this
+/// phone, read whether live conversation is on, and ask for a pass for one
+/// conversation with Lina (WP-11).  The API key never reaches the phone.
+library;
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Sends one HTTP request; replaceable in tests.  Returns the status and body.
+typedef HttpSend = Future<(int, String)> Function(
+  String method,
+  Uri uri,
+  Map<String, String> headers,
+  String? body,
+);
+
+Future<(int, String)> _dartIoSend(
+  String method,
+  Uri uri,
+  Map<String, String> headers,
+  String? body,
+) async {
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
+  try {
+    final req = await client.openUrl(method, uri);
+    headers.forEach(req.headers.set);
+    if (body != null) req.write(body);
+    final res = await req.close().timeout(const Duration(seconds: 20));
+    final text = await res.transform(utf8.decoder).join();
+    return (res.statusCode, text);
+  } finally {
+    client.close(force: true);
+  }
+}
+
+/// Why the server said no, in words the screen and Lina can use.
+enum LiveRefusal {
+  /// Live conversation is switched off on the server.
+  off,
+
+  /// The server is not set up yet (no key or counter).
+  notConfigured,
+
+  /// Today's limit for everyone, this phone or this network is used up.
+  dailyLimit,
+  phoneLimit,
+  networkLimit,
+
+  /// The server or the model service is busy or unreachable: try later.
+  busy,
+
+  /// The phone has no connection, or the server could not be reached.
+  offline,
+
+  /// Something the app sent was refused (a bug, never the traveler's fault).
+  rejected,
+}
+
+class WorkerRefused implements Exception {
+  const WorkerRefused(this.reason, [this.detail]);
+  final LiveRefusal reason;
+  final String? detail;
+  @override
+  String toString() =>
+      'WorkerRefused($reason${detail == null ? '' : ': $detail'})';
+}
+
+/// What the server reports at start.
+class LiveConfig {
+  const LiveConfig({required this.enabled, required this.model});
+  final bool enabled;
+  final String model;
+}
+
+/// One conversation's pass: single use, to be used at once.
+class LiveTicket {
+  const LiveTicket({
+    required this.token,
+    required this.model,
+    required this.expires,
+    required this.startBy,
+    required this.left,
+    required this.missing,
+  });
+  final String token;
+  final String model;
+  final DateTime expires;
+  final DateTime startBy;
+
+  /// Conversations this phone has left today.
+  final int left;
+
+  /// Action names the server does not know (an app newer than the server).
+  final List<String> missing;
+}
+
+class WorkerClient {
+  WorkerClient(this.base, {HttpSend? send}) : _send = send ?? _dartIoSend;
+
+  /// The server's address, for example `https://travelbuddy.ACCOUNT.workers.dev`.
+  final Uri base;
+  final HttpSend _send;
+
+  static const installKey = 'worker.install.v1';
+
+  Future<Map<String, Object?>> _call(
+    String method,
+    String path, {
+    Map<String, Object?>? body,
+    String? bearer,
+  }) async {
+    final (int, String) res;
+    try {
+      res = await _send(method, base.resolve(path), {
+        'accept': 'application/json',
+        if (body != null) 'content-type': 'application/json',
+        'authorization': ?(bearer == null ? null : 'Bearer $bearer'),
+      }, body == null ? null : jsonEncode(body));
+    } on SocketException {
+      throw const WorkerRefused(LiveRefusal.offline);
+    } on HttpException {
+      throw const WorkerRefused(LiveRefusal.offline);
+    } on Exception catch (e) {
+      throw WorkerRefused(LiveRefusal.offline, '$e');
+    }
+    final (status, text) = res;
+    Map<String, Object?> json;
+    try {
+      json = (jsonDecode(text) as Map).cast<String, Object?>();
+    } on Object {
+      json = const {};
+    }
+    if (status == 200) return json;
+    final error = json['error'];
+    throw WorkerRefused(switch (error) {
+      'live-off' => LiveRefusal.off,
+      'not-configured' => LiveRefusal.notConfigured,
+      'daily-cap' => LiveRefusal.dailyLimit,
+      'install-cap' => LiveRefusal.phoneLimit,
+      'address-cap' => LiveRefusal.networkLimit,
+      'counter-unavailable' || 'model-unavailable' => LiveRefusal.busy,
+      'no-install' => LiveRefusal.rejected,
+      _ => status >= 500 ? LiveRefusal.busy : LiveRefusal.rejected,
+    }, error is String ? error : 'HTTP $status');
+  }
+
+  Future<LiveConfig> config() async {
+    final json = await _call('GET', '/v1/config');
+    final live = (json['live'] as Map?)?.cast<String, Object?>() ?? const {};
+    return LiveConfig(
+      enabled: live['enabled'] == true,
+      model: live['model'] is String ? live['model']! as String : '',
+    );
+  }
+
+  Future<String> _install(SharedPreferences prefs, {bool fresh = false}) async {
+    final kept = prefs.getString(installKey);
+    if (kept != null && !fresh) return kept;
+    final json = await _call('POST', '/v1/install');
+    final token = json['token'];
+    if (token is! String || token.isEmpty) {
+      throw const WorkerRefused(LiveRefusal.busy, 'no install token');
+    }
+    await prefs.setString(installKey, token);
+    return token;
+  }
+
+  /// A pass for one conversation.  [actions] are the names of the actions
+  /// this app has (ActionRegistry.specs); the server supplies their text.
+  /// An install token the server no longer accepts (expired, or the server's
+  /// key changed) is replaced once, then the request is tried again.
+  Future<LiveTicket> liveTicket({
+    required List<String> actions,
+    String? language,
+    String? voice,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    final body = <String, Object?>{
+      'actions': actions,
+      'language': ?language,
+      'voice': ?voice,
+    };
+    var install = await _install(prefs);
+    Map<String, Object?> json;
+    try {
+      json = await _call('POST', '/v1/live/token', body: body, bearer: install);
+    } on WorkerRefused catch (e) {
+      if (e.detail != 'no-install') rethrow;
+      install = await _install(prefs, fresh: true);
+      json = await _call('POST', '/v1/live/token', body: body, bearer: install);
+    }
+    final token = json['token'];
+    if (token is! String || token.isEmpty) {
+      throw const WorkerRefused(LiveRefusal.busy, 'no live token');
+    }
+    DateTime time(Object? v) =>
+        DateTime.tryParse(v is String ? v : '')?.toUtc() ??
+        DateTime.now().toUtc();
+    return LiveTicket(
+      token: token,
+      model: json['model'] is String ? json['model']! as String : '',
+      expires: time(json['expireTime']),
+      startBy: time(json['newSessionExpireTime']),
+      left: json['left'] is int ? json['left']! as int : 0,
+      missing: [
+        for (final m in (json['missing'] as List?) ?? const [])
+          if (m is String) m,
+      ],
+    );
+  }
+}

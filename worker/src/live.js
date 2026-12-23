@@ -30,7 +30,9 @@ export function tokenRequest({ model, tools, language, voice }, now = Date.now()
       model: `models/${model}`,
       generationConfig,
       systemInstruction: { parts: LINA_INSTRUCTION.map((text) => ({ text })) },
-      tools: [{ functionDeclarations: tools }],
+      // BLOCKING: Lina waits for each action's result before she speaks, so she never talks ahead of the
+      // facts (on gemini-4-live functions are NON_BLOCKING by default; Live API tools guide, 23-Dec-2026).
+      tools: [{ functionDeclarations: tools.map((t) => ({ ...t, behavior: 'BLOCKING' })) }],
       // Captions of both sides: what Lina says is shown as she says it (CON-02, HUM-03).
       inputAudioTranscription: {},
       outputAudioTranscription: {},

@@ -143,7 +143,8 @@ test('a live token: the full session is locked on the server', async () => {
     speechConfig: { languageCode: 'bn-IN', voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
   });
   assert.deepEqual(setup.systemInstruction.parts.map((p) => p.text), LINA_INSTRUCTION);
-  assert.deepEqual(setup.tools[0].functionDeclarations, appTools(), 'the server\'s own declarations');
+  assert.deepEqual(setup.tools[0].functionDeclarations, appTools().map((t) => ({ ...t, behavior: 'BLOCKING' })),
+    'the server\'s own declarations, each waiting for its result');
   assert.deepEqual(setup.inputAudioTranscription, {});
   assert.deepEqual(setup.outputAudioTranscription, {});
   assert.deepEqual(setup.sessionResumption, {});
