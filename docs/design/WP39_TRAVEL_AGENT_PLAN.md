@@ -72,6 +72,32 @@ purchase; every provider is one that authorizes us by contract or affiliate term
 | Lina's talk-time packs | In-app purchase (Apple and Google), already decided 24-Dec-2026; a dearer video-face pack possible | REV-02 | With live conversation |
 | Offers | Providers may pay for placement only if it is labelled and never changes the ranking (AGT-06) | Offers catalogue (OFR-01) | Phase 1 onward |
 
+### Affiliate programmes, from their official terms (25-Dec-2026)
+
+**Agoda: read in full** (Online Affiliate Agreement v.2023, partners.agoda.com/Content/pdf/Agoda_OnlineAffiliateAgreement.pdf):
+
+* Apps are allowed: "Affiliate Website(s)" means websites, **mobile applications** and mobile web.  No country
+  restriction on who may join was found in the agreement (Agoda Company Pte. Ltd., Singapore law and courts).
+* Commission: a percentage of the booking value net of taxes and fees, on completed stays: **4 %** (1-50 departures
+  a month), **4.5 %** (51-300), **5 %** (301+); Agoda may change it with 15 days' notice.  Paid monthly in USD by
+  bank transfer (USD 10 charge), **minimum USD 200** (smaller amounts carry over).  (Agoda's FAQ page claims "up to
+  60 % commission on margin"; the agreement's table is the contract.)
+* Showing prices beside other providers is "Price Comparison": allowed only if declared, through Agoda's API for
+  rates and availability, and then Agoda's other content (descriptions, photos) may not be shown there (4.8); Agoda
+  data may not otherwise be combined with a competitor's content (4.3.2).  The planner compares providers, so it
+  registers as Price Comparison and shows rates and availability only, with the provider's own page for details.
+* The traveler must pay Agoda directly in their own name ("Reselling" is a material breach): the hand-off model.
+* No scraping, no cloaking, a reasonable look-to-book ratio; no rewards in e-money or crypto.
+
+**Booking.com: not readable automatically** (its affiliate pages answer automated readers with a challenge).  Its
+developer site says API access (Demand API) needs a Managed Affiliate Partner contract; its link-based affiliate
+programme pays a share of Booking.com's commission (third-party figures conflict).  Country and app terms to be
+read by Abhishek or the desktop chat in the Partner Centre.
+
+**Travelpayouts: not readable automatically** (its help centre returns 403 to automated readers).  Its public-offer
+agreement covers partner IDs in "websites, mobile apps" (search excerpt).  India eligibility, payout methods for
+India and the data-API terms to be read in the help centre by Abhishek or the desktop chat.
+
 ## 2. Architecture
 
 ```
