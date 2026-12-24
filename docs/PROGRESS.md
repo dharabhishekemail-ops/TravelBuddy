@@ -58,7 +58,7 @@ Play Console account early enough for its 14-day closed test before the planned 
 | Install the debug APK from the latest CI run on the Android phone and confirm it opens; then try a trip (Help tab, More > Settings > App language) | RELEASE_SETUP.md, "How to get a build onto your phones" | WP-01 done, WP-06 phone check |
 | Turn on TalkBack on the Android phone and walk Welcome > New trip > Help > emergency numbers; say what was hard | - | WP-06 done (UC-53 smoke path) |
 | Ask a Bengali speaker (and any other native speakers you know) to fill in their review sheet | `content/l10n/review/<language>.csv` | GLB-02 reviewed layer for that language |
-| Android secrets (4) from the generated keystore; Play Console app | RELEASE_SETUP.md B | WP-02 Android |
+| Android secrets (4) from the generated keystore; Play Console app (the Play Console personal developer account exists, confirmed 24-Dec-2026: as a personal account it needs a closed test with 12 testers for 14 days before production) | RELEASE_SETUP.md B | WP-02 Android |
 | App ID, App Store Connect app, API key (Admin role), Team ID, `travelbuddy-certs` repo, PAT, match passphrase (8 secrets); then Actions > iOS preflight > Run workflow (one minute, says what to fix), then Actions > Release iOS (TestFlight) > Run workflow | RELEASE_SETUP.md C, steps 1-11 | WP-02 iOS, TestFlight on the iPhone 17 |
 | **Now (WP-11 approved 21-Dec-2026):** Cloudflare account and token | RELEASE_SETUP.md D | WP-03, the Worker that gives Lina's live voice a short-lived token so the key never sits in the app |
 | **Now (WP-11 approved 21-Dec-2026):** Google Cloud project, billing with a monthly budget, Gemini API key on the paid tier (maps keys later) | RELEASE_SETUP.md E | WP-11 Lina's natural live voice; WP-15 later |
