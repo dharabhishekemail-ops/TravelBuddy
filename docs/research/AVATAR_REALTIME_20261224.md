@@ -24,6 +24,28 @@ the lips move through each word and on phones that report no word timings; that 
 | MuseTalk | MIT | no (needs a GPU) | out |
 | DH_live | no licence file found | - | out until it has one |
 
+## On-phone feasibility check (24-Dec-2026, from the projects' own code)
+
+- **MatesX: rejected.**  Its Android app is a WebView that loads https://www.matesx.com; the face engine is a
+  closed WebAssembly binary (DHLiveMini2.wasm, no source in the repository); voices and assets come from servers
+  in Beijing (matesx.oss-cn-beijing.aliyuncs.com, dashscope.aliyuncs.com); custom faces go through its platform.
+  Fails "no closed binaries, no hidden network calls" and our privacy rules.
+- **FeatherTalk (github.com/anliyuan/FeatherTalk, successor of Ultralight-Digital-Human): the one candidate.**
+  Apache-2.0; a C++ / MNN runtime (MNN is Apache-2.0, iOS and Android) on the CPU; the mouth model is about
+  5.5 M parameters at 144 x 144, redrawn over a looping base video.  Conditions before it could ship:
+  1. A 3-5 minute, 25 fps video of Lina speaking clearly, to train her model.  Lina is one still portrait, so
+     that video has to be generated once from her photo, keeping her face, with a tool whose terms allow
+     commercial use and training.  Not solved; may cost money (Abhishek's decision).
+  2. Its training data step uses SCRFD (an InsightFace model, non-commercial research only) and a PFLD
+     landmark checkpoint of unclear licence: both must be replaced (e.g. MediaPipe face detection, Apache-2.0)
+     before training Lina's model.
+  3. One training run on a GPU (Google Colab's free GPUs may do).
+  4. A Flutter FFI plugin around the C++ runtime for iOS and Android, built and checked only in CI (no Mac);
+     download size, speed and battery on older phones unknown until measured.
+  5. Expression comes from the base video; only the mouth follows the voice.
+  Verdict: feasible, several sessions of work, with step 1 unsolved.  Worth it to remove the per-minute face cost
+  later; not a quick win.
+
 ## Two separate problems
 
 1. **Voice.**  Fixed by the already approved live voice (WP-11, Gemini Live): a natural AI voice, paid by travelers'
