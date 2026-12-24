@@ -8,7 +8,7 @@ never a guess.  This file says how that is tested, what is real today and what i
 
 ```
 cd app && flutter test test/bdd          # the scenarios (real ones pass, @pending ones are reported as skipped)
-python3 -I tools/check_bdd_coverage.py   # which of the 111 requirements have a scenario
+python3 -I tools/check_bdd_coverage.py   # which of the 119 requirements have a scenario
 cd app && flutter test test/perf         # performance baselines
 ```
 
@@ -55,8 +55,8 @@ built to them.
 
 ## Coverage (21-Dec-2026)
 
-A scenario counts for a requirement only if its steps check that requirement.  88 of the 111 requirements have
-a scenario: 9 run as real tests (ACC-01, ACC-05, DAT-04, DAT-06, GLB-01, HUM-03, PRV-04, SAF-01, UX-01), 79 are
+A scenario counts for a requirement only if its steps check that requirement.  96 of the 119 requirements have
+a scenario: 9 run as real tests (ACC-01, ACC-05, DAT-04, DAT-06, GLB-01, HUM-03, PRV-04, SAF-01, UX-01), 87 are
 pending.  23 have none yet and the check lists them on every run: ACC-02, ADV-04, ADV-05, ADV-07, CON-01,
 CON-06, DAT-03, GLB-03, GLB-05, GLB-06, MED-01, MED-04, MED-05, NFR-03, PRV-01, PRV-03, PRV-05, REV-01, REV-02,
 REV-04, REV-05, UX-04, UX-05.  15 scenarios pass, 52 are pending.  The floor in `tools/bdd_coverage_baseline.txt`

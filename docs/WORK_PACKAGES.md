@@ -63,6 +63,7 @@ time).  It is an estimate for sequencing, not a commitment.
 | WP-34 | Agency distribution: contracts, activation, reporting, reconciliation | REV-04 | UC-47 | One activation per traveler; agency sees aggregate only | Agency agreement | 2 |
 | WP-35 | Destination pack process: reviewer workflow, freshness reviews, moving destinations from available to reviewed to verified | GLB-04, LOC-02 curated | UC-51, UC-52 | First five destinations reviewed with named reviewers and dates | Native-speaker reviewers | ongoing |
 | WP-38 | Group travel: shared itinerary with explicit conflicts, shared costs in any currency, where-is-everyone and regroup, group votes | GRP-01, GRP-02, GRP-03, GRP-04 | UC-80, UC-81 | Conflicting edits prompt; mixed-currency ledger reconciles exactly; sharing expires and offline members show last seen | Decision if sync outgrows the free tier | 3 |
+| WP-39 | Lina as travel agent: trip brief by conversation, a plan with visible reasoning and budget breakdown, options and choice, booking (in-app where the provider allows, hand-off otherwise), after-booking care, honest ranking; offers catalogue added without app releases (v1.4) | AGT-01, AGT-02, AGT-03, AGT-04, AGT-05, AGT-06, OFR-01, OFR-02 | UC-84, UC-85, UC-86, UC-87 | UC-84 end to end against provider sandboxes (flights: Duffel test mode; stays: a partner sandbox or hand-off); an offer added to the catalogue appears without an app release and is re-checked at booking | Provider partnerships and per-booking fees; travel-seller rules per country | 6 |
 
 ## Phase P0 - Demand test (parallel with M0, costs nothing)
 
@@ -79,7 +80,7 @@ INT 5 (WP-13), DAT 7 (WP-14, WP-30), TRP 7 (WP-15, WP-30), UX 6 (WP-06, WP-16), 
 LOC 5 (WP-20, WP-33), SAF 5 (WP-21, WP-32), MED 5 (WP-22), REV 5 (WP-24, WP-31, WP-34), ADV 7 (WP-25),
 GLB 6 (WP-04, WP-05, WP-27, WP-30, WP-35), PRV 5 (WP-23, WP-27), NFR 5 (WP-01, WP-02, WP-03, WP-26),
 ART 6 (WP-18).  Total 92.  Addendum v1.3 (approved 8-Dec-2026, `requirements/TravelBuddy_Requirements_v1_3_Addendum.md`): HUM 4 (WP-28; HUM-03 and HUM-04 added 14-Dec-2026), UXQ 1 (WP-29),
-SOL 4 and WSF 3 (WP-36), KID 3 (WP-37), GRP 4 (WP-38).  Total 111.  A CI check (`tools/check_traceability.py`, WP-04) will keep this count honest.
+SOL 4 and WSF 3 (WP-36), KID 3 (WP-37), GRP 4 (WP-38); v1.4: AGT 6 and OFR 2 (WP-39).  Total 119.  A CI check (`tools/check_traceability.py`, WP-04) will keep this count honest.
 
 ## Order of execution
 

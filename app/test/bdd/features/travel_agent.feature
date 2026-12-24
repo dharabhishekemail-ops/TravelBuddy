@@ -1,0 +1,81 @@
+Feature: Lina as travel agent: plan, choose, book, and offers without app releases
+  Lina plans the whole trip within my budget, shows how she planned it, lets me
+  choose, and books only what I confirm with a tap.  Every price is a live quote
+  from a named provider; offers are data the server adds without an app release.
+  Requirements v1.4 (AGT, OFR), WP-39.  Not built yet: all @pending.
+
+  @pending @AGT-01 @HUM-03
+  Scenario: The trip brief is built by conversation and shown as it grows
+    Given my app is in English and my currency is Indian rupees
+    When I tell Lina "I want to go to Japan for 10 days in April, budget 5 lakh rupees, direct flights"
+    Then the screen shows the brief: Japan, 10 days in April, budget INR 5,00,000, direct flights only
+    And Lina asks only how many people travel
+    And nothing is searched until I answer
+
+  @pending @AGT-02
+  Scenario: The plan shows its budget breakdown, its sources and its reasons
+    Given my brief for Japan is complete
+    When Lina drafts the plan
+    Then the budget breakdown adds up exactly to the total shown in rupees
+    And every flight and stay price names its provider and the time it was quoted
+    And local transport and food are labelled as estimates with their basis
+    And each choice says why it was chosen
+
+  @pending @AGT-02
+  Scenario: A budget that cannot be met is said plainly, with the nearest plans
+    Given my budget is lower than the cheapest direct flights and stay for those dates
+    When Lina drafts the plan
+    Then she says the budget cannot be met with direct flights in April
+    And she offers the nearest plans: other dates, a flight with one stop, a cheaper area
+    And no plan over budget is shown as within budget
+
+  @pending @AGT-03 @HUM-03
+  Scenario: I choose among options by tapping or by telling Lina, and the total follows
+    Given the plan shows three flight options and three stay options
+    When I tell Lina "take the second flight"
+    Then the second flight is selected on the screen
+    And the stay dates and the total are updated at once
+    And the previous flight can be restored with one tap
+
+  @pending @AGT-04 @HUM-03
+  Scenario: Nothing is booked without my tap on the full price and terms
+    Given I have chosen a flight and a stay
+    When I ask Lina to book them
+    Then the screen shows the full price with every fee, the cancellation terms, the baggage and the traveler names
+    And nothing is booked until I tap to confirm
+    And a booking is shown as booked only after the provider confirms it
+
+  @pending @AGT-04
+  Scenario: A provider without in-app booking hands off with my choice filled in
+    Given my chosen stay's provider does not allow booking through its API
+    When I tap Book
+    Then the provider's own site or app opens with my dates and stay filled in
+    And the screen says I am booking with that provider
+
+  @pending @AGT-05 @AGT-04
+  Scenario: The airline moves my flight and the trip follows
+    Given my return flight is booked
+    When the airline moves it two hours later
+    Then I am told the new time and Lina explains my options
+    And the trip and my airport reminder follow the new time
+
+  @pending @AGT-06
+  Scenario: Commission never changes the order, and it is always said
+    Given one stay earns TravelBuddy a commission and a cheaper one does not
+    When I sort the stays by price
+    Then the cheaper stay is first
+    And the stay that earns a commission says so where it is shown
+
+  @pending @OFR-01 @OFR-02 @AGT-06
+  Scenario: A voucher added on the server appears without an app update and is true at booking
+    Given a stay provider's 10 % voucher for April bookings in Japan is added to the offers catalogue
+    When Lina drafts my plan with that provider's stay
+    Then the stay shows the voucher with its source and terms
+    And when I prepare the booking the voucher is checked with the provider
+    And the price shown is the price charged
+
+  @pending @OFR-01
+  Scenario: An offer switched off disappears at once
+    Given the voucher is switched off in the catalogue
+    When I open my plan again
+    Then the voucher is no longer shown or applied

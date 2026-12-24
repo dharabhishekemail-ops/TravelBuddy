@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Which of the 111 requirements have a BDD scenario (app/test/bdd/features).
+"""Which of the 119 requirements have a BDD scenario (app/test/bdd/features).
 
 A requirement is covered when a scenario carries its tag (for example @SAF-01).  A scenario tagged @pending
 is skipped by the test run and counted here as PENDING, never as passing.  Prints the three lists:
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check_traceability import ALL  # noqa: E402  the 111 requirement IDs
+from check_traceability import ALL  # noqa: E402  the 119 requirement IDs
 
 ROOT = Path(__file__).resolve().parents[1]
 FEATURES = ROOT / "app" / "test" / "bdd" / "features"

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check that every requirement of Requirements v1.3 is named by at least one work package.
+"""Check that every requirement of Requirements v1.4 is named by at least one work package.
+v1.4 adds AGT-01..06 and OFR-01..02 (addendum approved 25-Dec-2026) to v1.3.
 
 v1.3 is v1.2 (92 requirements) plus the addendum approved on 8-Dec-2026
 (docs/requirements/TravelBuddy_Requirements_v1_3_Addendum.md, 19 requirements; HUM-03 and HUM-04 added 14-Dec-2026).  The IDs are listed below
@@ -21,9 +22,12 @@ GROUPS = {
     "SAF": 5, "MED": 5, "REV": 5, "ADV": 7, "GLB": 6, "PRV": 5, "NFR": 5, "ART": 6,
 }
 ADDENDUM = {"HUM": 4, "UXQ": 1, "SOL": 4, "WSF": 3, "KID": 3, "GRP": 4}
-GROUPS = {**GROUPS, **ADDENDUM}
+# v1.4 addendum, approved 25-Dec-2026 (docs/requirements/TravelBuddy_Requirements_v1_4_Addendum.md): Lina as travel
+# agent, and offers added without an app release.
+ADDENDUM_V14 = {"AGT": 6, "OFR": 2}
+GROUPS = {**GROUPS, **ADDENDUM, **ADDENDUM_V14}
 ALL = {f"{g}-{i:02d}" for g, n in GROUPS.items() for i in range(1, n + 1)}
-assert len(ALL) == 111
+assert len(ALL) == 119
 
 
 def mapped_ids(text: str) -> set[str]:
@@ -51,7 +55,7 @@ def main() -> int:
         if bogus:
             print(f"IDs that are not v1.3 requirements: {', '.join(bogus)}")
         return 1
-    print("Traceability OK: all 111 requirements of v1.3 (v1.2 and its addendum) are mapped to work packages.")
+    print("Traceability OK: all 119 requirements of v1.4 (v1.2 and its v1.3 and v1.4 addenda) are mapped to work packages.")
     return 0
 
 

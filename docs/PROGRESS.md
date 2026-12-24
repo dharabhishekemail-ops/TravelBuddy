@@ -41,6 +41,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-34 | Agency distribution | todo | |
 | WP-35 | Destination pack process | todo | |
 | WP-38 | Group travel (v1.3) | todo | Added 8-Dec-2026 |
+| WP-39 | Lina as travel agent, offers (v1.4) | todo | Added 25-Dec-2026 (docs/requirements/TravelBuddy_Requirements_v1_4_Addendum.md); BDD scenarios pending in travel_agent.feature |
 | WP-P1 | Landing page | todo | |
 | WP-P2 | Interview script | todo | |
 | WP-P3 | Concierge playbook | todo | |
