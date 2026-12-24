@@ -72,7 +72,7 @@ Hindi, Indonesian, Italian, Japanese, Korean, Portuguese (Brazilian), Russian, S
 - Every source market in the free top 10 is covered.
 - Every top-25 destination's main language is covered except **Greek** (Greece #12), **Dutch** (Netherlands #19)
   and **Malay** (Malaysia #18), and Portugal (#17) speaks **European** Portuguese, which differs from our Brazilian.
-- Candidates to add, in this order: Dutch (also a large, high-spending source market by size of population),
-  Greek, Malay, European Portuguese as a variant, then Polish (a fast-growing source and destination).  Each new
+- Candidates to add: Dutch,
+  Greek, Malay, European Portuguese as a variant, and possibly Polish (to be checked against ranks 11-25).  Each new
   language: about 270 strings translated by Claude, a native reviewer before it counts as reviewed (GLB-02), and
   App Store / Play listing text.  Ranks 11-25 of the source markets should be checked before choosing further.
