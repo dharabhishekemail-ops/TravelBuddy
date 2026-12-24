@@ -29,7 +29,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.travelbuddy.travelbuddy"
+        // The ID the stores see (decided 24-Dec-2026).  The code package (namespace) stays
+        // com.travelbuddy.travelbuddy: "in" is a reserved word in Kotlin package names.
+        applicationId = "in.dharabhishek.travelbuddy"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

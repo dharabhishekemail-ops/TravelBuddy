@@ -93,7 +93,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.travelbuddy.travelbuddy
+          packageName: in.dharabhishek.travelbuddy
           releaseFiles: app/build/app/outputs/bundle/release/app-release.aab
           track: internal
           status: completed

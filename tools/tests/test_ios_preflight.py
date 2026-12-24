@@ -42,7 +42,7 @@ def good_env(pem: bytes = FAKE_PEM) -> dict:
         "APP_STORE_CONNECT_API_ISSUER_ID": "69a6de70-03db-47e3-e053-5b8c7c11a4d1",
         "APP_STORE_CONNECT_API_KEY_CONTENT": b64(pem),
         "APPLE_TEAM_ID": "TEAM123456",
-        "IOS_BUNDLE_ID": "com.travelbuddy.travelbuddy",
+        "IOS_BUNDLE_ID": "in.dharabhishek.travelbuddy",
         "MATCH_GIT_URL": "https://github.com/someone/travelbuddy-certs.git",
         "MATCH_GIT_BASIC_AUTHORIZATION": b64("someone:github_pat_x"),
         "MATCH_PASSWORD": "a long enough passphrase",

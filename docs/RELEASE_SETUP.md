@@ -10,7 +10,9 @@ repository (the CI secret scan would fail the build anyway).
 
 ## A. Decide the bundle identifier (do this first, it is painful to change later)
 
-**Decided 6 December 2026: `com.travelbuddy.travelbuddy` for both stores.**  Do not change it after the first
+**Decided 24 December 2026: `in.dharabhishek.travelbuddy` for both stores** (replacing `com.travelbuddy.travelbuddy`
+of 6 December before anything was uploaded, to match Abhishek's other apps and avoid a name someone else may hold;
+the Android code package stays `com.travelbuddy.travelbuddy`).  Do not change it after the first
 store upload.
 
 ## B. Android (Google Play)

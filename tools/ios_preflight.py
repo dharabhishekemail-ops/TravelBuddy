@@ -28,7 +28,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Callable
 
-BUNDLE_ID = "com.travelbuddy.travelbuddy"  # decided 6-Dec-2026, RELEASE_SETUP.md A
+BUNDLE_ID = "in.dharabhishek.travelbuddy"  # decided 24-Dec-2026, RELEASE_SETUP.md A
 ASC = "https://api.appstoreconnect.apple.com"
 
 # Apple allows a few distribution certificates per team; match needs one free slot the first time.
