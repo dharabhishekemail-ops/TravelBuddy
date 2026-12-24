@@ -274,5 +274,6 @@
   "faceTestEnded": "La sessione è terminata.",
   "faceTestUnavailable": "Il volto video non è disponibile al momento. Riprova più tardi.",
   "faceTestLimit": "Le sessioni di volto video di oggi sono esaurite. Riprova domani.",
-  "faceTestOffline": "Nessuna connessione. Controlla internet e riprova."
+  "faceTestOffline": "Nessuna connessione. Controlla internet e riprova.",
+  "guideVoiceNote": "Online, {name} parla con una voce IA naturale, altrimenti con la voce del tuo telefono. La conversazione nei due sensi arriverà in una versione successiva."
 }

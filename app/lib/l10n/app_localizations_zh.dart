@@ -934,6 +934,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get faceTestOffline => '没有网络连接。请检查网络后重试。';
+
+  @override
+  String guideVoiceNote(String name) {
+    return '联网时，$name使用自然的 AI 声音说话，否则使用你手机的声音。与她双向对话将在以后的版本中推出。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1865,4 +1870,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get faceTestOffline => '沒有網路連線。請檢查網路後再試一次。';
+
+  @override
+  String guideVoiceNote(String name) {
+    return '連網時，$name使用自然的 AI 聲音說話，否則使用你手機的聲音。與她雙向對話將在之後的版本中推出。';
+  }
 }

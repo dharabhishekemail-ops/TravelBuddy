@@ -980,4 +980,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get faceTestOffline =>
       'Нет подключения. Проверьте интернет и попробуйте снова.';
+
+  @override
+  String guideVoiceNote(String name) {
+    return 'Онлайн $name говорит естественным голосом ИИ, без сети — голосом вашего телефона. Разговор в обе стороны появится в следующей версии.';
+  }
 }

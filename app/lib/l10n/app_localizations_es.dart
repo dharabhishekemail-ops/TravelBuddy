@@ -982,4 +982,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get faceTestOffline =>
       'Sin conexión. Comprueba internet e inténtalo de nuevo.';
+
+  @override
+  String guideVoiceNote(String name) {
+    return 'Con conexión, $name habla con una voz natural de IA; sin ella, con la voz de tu teléfono. Conversar con ella en ambos sentidos llegará en una versión posterior.';
+  }
 }

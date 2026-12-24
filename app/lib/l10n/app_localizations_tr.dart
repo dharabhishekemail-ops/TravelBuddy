@@ -979,4 +979,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get faceTestOffline =>
       'Bağlantı yok. İnterneti kontrol edip tekrar dene.';
+
+  @override
+  String guideVoiceNote(String name) {
+    return '$name çevrimiçiyken doğal bir yapay zekâ sesiyle, değilken telefonunun sesiyle konuşur. Onunla karşılıklı konuşma sonraki bir sürümde gelecek.';
+  }
 }

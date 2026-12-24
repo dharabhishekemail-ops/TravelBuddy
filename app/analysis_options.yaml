@@ -14,6 +14,8 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # A local, uncommitted screen-rendering tool (UX polish checks), never shipped.
+    - test_shots/**
 
 linter:
   # The lint rules applied to this project can be customized in the

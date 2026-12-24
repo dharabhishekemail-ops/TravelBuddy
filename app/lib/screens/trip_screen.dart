@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
 import '../trips/models.dart';
@@ -30,7 +31,7 @@ class TripScreen extends StatelessWidget {
 
     if (book.trips.isEmpty) {
       return ListView(
-        padding: const EdgeInsets.all(24),
+        padding: kPagePadding,
         children: [
           if (book.recoveredFromCorruption || book.hasSetAside)
             const _RecoveredBanner(),
@@ -54,7 +55,7 @@ class TripScreen extends StatelessWidget {
     // names is marked and scrolled to wherever it is in the list (UX-01).
     // A traveler keeps a handful of trips, so building them all is cheap.
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(12),
+      padding: kPagePadding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -63,12 +64,17 @@ class TripScreen extends StatelessWidget {
           if (active != null) _TripCard(trip: active, isActive: true),
           if (others.isNotEmpty) ...[
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
-              child: Text(l.tripOtherTrips, style: theme.textTheme.titleSmall),
+              padding: const EdgeInsets.fromLTRB(0, TbSpace.section, 0, 8),
+              child: Text(
+                l.tripOtherTrips,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             ),
             for (final t in others) _TripCard(trip: t, isActive: false),
           ],
-          const SizedBox(height: 12),
+          const SizedBox(height: TbSpace.section),
           OutlinedButton.icon(
             key: const Key('trip-new'),
             icon: const Icon(Icons.add),
@@ -170,24 +176,53 @@ class _TripCardState extends State<_TripCard> {
       color: isActive ? theme.colorScheme.primaryContainer : null,
       shape: marked
           ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(20),
               side: BorderSide(color: theme.colorScheme.primary, width: 2),
             )
           : null,
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.fromLTRB(
+          TbSpace.card,
+          TbSpace.card,
+          TbSpace.card,
+          4,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // A small label, the trip's name as the heading, the details
+            // quieter: one clear hierarchy.
             if (isActive)
-              Text(
-                l.tripActive,
-                key: const Key('trip-active-label'),
-                style: theme.textTheme.labelLarge,
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  l.tripActive,
+                  key: const Key('trip-active-label'),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    letterSpacing: 0.3,
+                  ),
+                ),
               ),
-            Text(trip.title, style: theme.textTheme.titleMedium),
-            Text(dates),
-            if (people.isNotEmpty) Text(people),
+            Text(
+              trip.title,
+              style: theme.textTheme.titleLarge,
+              textScaler: headingScaler(context),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              dates,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            if (people.isNotEmpty)
+              Text(
+                people,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
             if (overlaps.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -197,11 +232,13 @@ class _TripCardState extends State<_TripCard> {
                   style: TextStyle(color: theme.colorScheme.error),
                 ),
               ),
+            const SizedBox(height: 4),
             Wrap(
-              spacing: 8,
+              spacing: 16,
               children: [
                 TextButton.icon(
                   key: Key('trip-edit-${trip.id}'),
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
                   icon: const Icon(Icons.edit_outlined),
                   label: Text(l.tripEdit),
                   onPressed: () =>
@@ -210,6 +247,7 @@ class _TripCardState extends State<_TripCard> {
                 if (!isActive)
                   TextButton.icon(
                     key: Key('trip-activate-${trip.id}'),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     icon: const Icon(Icons.check_circle_outline),
                     label: Text(l.tripMakeActive),
                     onPressed: () => runSafely(

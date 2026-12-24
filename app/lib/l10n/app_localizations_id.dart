@@ -980,4 +980,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get faceTestOffline =>
       'Tidak ada koneksi. Periksa internet lalu coba lagi.';
+
+  @override
+  String guideVoiceNote(String name) {
+    return 'Saat online, $name berbicara dengan suara AI yang alami; jika tidak, dengan suara ponsel Anda. Bercakap dua arah dengannya hadir di versi berikutnya.';
+  }
 }

@@ -274,3 +274,4 @@ faceTestEnded,Shown when a video face session is over,The session has ended.,セ
 faceTestUnavailable,Shown when the server or the face service cannot start a session,The video face is not available right now. Please try again later.,ビデオの顔は今は使えません。後でもう一度お試しください。,,
 faceTestLimit,Shown when the daily limit is reached,Today's video face sessions are used up. Please try again tomorrow.,今日のビデオの顔のセッションは使い切りました。明日もう一度お試しください。,,
 faceTestOffline,Shown when the phone is offline,No connection. Check the internet and try again.,接続がありません。インターネットを確認して、もう一度お試しください。,,
+guideVoiceNote,"Note under the guide's Hear button: which voice is used, and that two-way conversation is not there yet","{name} speaks with a natural AI voice when you are online, and with your phone's voice otherwise. Talking with her both ways comes in a later version.",オンラインのとき{name}は自然なAIの声で話し、オフラインのときはスマートフォンの声で話します。双方向の会話は今後のバージョンで対応します。,,

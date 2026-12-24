@@ -274,5 +274,6 @@
   "faceTestEnded": "本次已结束。",
   "faceTestUnavailable": "视频面孔现在无法使用，请稍后再试。",
   "faceTestLimit": "今天的视频面孔次数已用完，请明天再试。",
-  "faceTestOffline": "没有网络连接。请检查网络后重试。"
+  "faceTestOffline": "没有网络连接。请检查网络后重试。",
+  "guideVoiceNote": "联网时，{name}使用自然的 AI 声音说话，否则使用你手机的声音。与她双向对话将在以后的版本中推出。"
 }

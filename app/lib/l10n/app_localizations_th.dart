@@ -974,4 +974,9 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get faceTestOffline =>
       'ไม่มีการเชื่อมต่อ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง';
+
+  @override
+  String guideVoiceNote(String name) {
+    return 'เมื่อออนไลน์ $name จะพูดด้วยเสียง AI ที่เป็นธรรมชาติ ถ้าไม่ออนไลน์จะใช้เสียงของโทรศัพท์ การคุยโต้ตอบกับเธอจะมาในเวอร์ชันถัดไป';
+  }
 }

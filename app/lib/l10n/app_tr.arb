@@ -274,5 +274,6 @@
   "faceTestEnded": "Oturum sona erdi.",
   "faceTestUnavailable": "Video yüzü şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
   "faceTestLimit": "Bugünkü video yüzü oturumları bitti. Lütfen yarın tekrar dene.",
-  "faceTestOffline": "Bağlantı yok. İnterneti kontrol edip tekrar dene."
+  "faceTestOffline": "Bağlantı yok. İnterneti kontrol edip tekrar dene.",
+  "guideVoiceNote": "{name} çevrimiçiyken doğal bir yapay zekâ sesiyle, değilken telefonunun sesiyle konuşur. Onunla karşılıklı konuşma sonraki bir sürümde gelecek."
 }

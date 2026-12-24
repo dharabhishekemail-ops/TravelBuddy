@@ -10,10 +10,6 @@ class WalletScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return PurposePage(
-      icon: Icons.wallet,
-      purpose: l.purposeWallet,
-      requirements: 'WAL-01..07, ART-01..06',
-    );
+    return PurposePage(icon: Icons.wallet, purpose: l.purposeWallet);
   }
 }

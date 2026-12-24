@@ -978,4 +978,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get faceTestOffline =>
       'कनेक्शन नहीं है। इंटरनेट जाँचें और फिर कोशिश करें।';
+
+  @override
+  String guideVoiceNote(String name) {
+    return 'ऑनलाइन होने पर $name स्वाभाविक एआई आवाज़ में बोलती है, वरना आपके फ़ोन की आवाज़ में। उससे दोनों तरफ़ बातचीत बाद के संस्करण में आएगी।';
+  }
 }

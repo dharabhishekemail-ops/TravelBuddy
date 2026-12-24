@@ -942,4 +942,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get faceTestOffline => '接続がありません。インターネットを確認して、もう一度お試しください。';
+
+  @override
+  String guideVoiceNote(String name) {
+    return 'オンラインのとき$nameは自然なAIの声で話し、オフラインのときはスマートフォンの声で話します。双方向の会話は今後のバージョンで対応します。';
+  }
 }

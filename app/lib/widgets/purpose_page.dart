@@ -1,22 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../theme/tb_layout.dart';
 
-/// A page whose features are not built yet: its purpose, the requirement IDs
-/// that will land on it, and any actions that already work.  Requirement IDs
-/// are shown for testers and are not translated.
+/// A page whose features are not built yet: what it is for, any actions that
+/// already work, and a plain note that the rest comes later.  The requirement
+/// IDs it will carry live in docs/WORK_PACKAGES.md, never on the screen.
+/// Before an App Store submission such pages must be finished or hidden
+/// (guideline 2.1, docs/APP_STORE_READINESS.md).
 class PurposePage extends StatelessWidget {
   const PurposePage({
     super.key,
     required this.icon,
     required this.purpose,
-    required this.requirements,
     this.children = const [],
   });
 
   final IconData icon;
   final String purpose;
-  final String requirements;
   final List<Widget> children;
 
   @override
@@ -24,20 +25,33 @@ class PurposePage extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: kPagePadding.copyWith(top: TbSpace.section),
       children: [
-        Icon(icon, size: 48, color: theme.colorScheme.primary),
-        const SizedBox(height: 12),
-        Text(purpose, style: theme.textTheme.titleMedium),
-        const SizedBox(height: 16),
-        ...children,
-        if (children.isNotEmpty) const SizedBox(height: 16),
-        Text(l.comingLater, style: theme.textTheme.bodyMedium),
-        const SizedBox(height: 4),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainer,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Icon(icon, size: 32, color: theme.colorScheme.primary),
+          ),
+        ),
+        const SizedBox(height: TbSpace.card),
         Text(
-          requirements,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.outline,
+          purpose,
+          style: theme.textTheme.titleMedium,
+          textScaler: headingScaler(context),
+        ),
+        const SizedBox(height: TbSpace.gap),
+        ...children,
+        if (children.isNotEmpty) const SizedBox(height: TbSpace.gap),
+        Text(
+          l.comingLater,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
       ],

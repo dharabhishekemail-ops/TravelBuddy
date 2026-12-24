@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'tb_layout.dart';
+
 /// Direction B "Night, face to face" (docs/design/DESIGN.md, approved
 /// 14-Dec-2026).  Dark is the default; a light variant exists for travelers
 /// who choose it in Settings.  Red is for emergencies only.
@@ -84,6 +86,7 @@ ThemeData _build(ColorScheme scheme, Color ground, Color muted) {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
+      titleSpacing: TbSpace.page,
       titleTextStyle: text.titleLarge,
     ),
     cardTheme: CardThemeData(
@@ -115,6 +118,7 @@ ThemeData _build(ColorScheme scheme, Color ground, Color muted) {
     ),
     listTileTheme: ListTileThemeData(
       iconColor: muted,
+      contentPadding: kPageInsets,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     inputDecorationTheme: InputDecorationTheme(

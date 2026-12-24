@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../core/action_registry.dart';
 import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
@@ -29,215 +30,220 @@ class GuideProfileScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.linaAndYou(name))),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
-          Row(
-            children: [
-              ClipOval(
-                child: SizedBox.square(
-                  dimension: 64,
-                  child: const PhotoAppearance().build(
-                    context,
-                    Viseme.rest,
-                    false,
+      body: PageColumn(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          children: [
+            Row(
+              children: [
+                ClipOval(
+                  child: SizedBox.square(
+                    dimension: 64,
+                    child: const PhotoAppearance().build(
+                      context,
+                      Viseme.rest,
+                      false,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        key: const Key('lina-profile-name'),
+                        style: weighted(
+                          theme.textTheme.titleLarge,
+                          FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        l.guideNotPerson,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (profile.recoveredFromCorruption || profile.hasSetAside) ...[
+              const SizedBox(height: 16),
+              Card(
+                color: theme.colorScheme.errorContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.guideRecovered(name),
+                        key: const Key('lina-recovered'),
+                      ),
+                      // Also before anything was set aside: the unreadable data
+                      // is still stored and must be erasable at once (PRV-02).
+                      TextButton(
+                        key: const Key('lina-discard-set-aside'),
+                        onPressed: () => runSafely(
+                          context,
+                          () => actions.perform(
+                            'guide.discardSetAside',
+                            const {},
+                          ),
+                        ),
+                        child: Text(l.setAsideDelete),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name,
-                      key: const Key('lina-profile-name'),
-                      style: weighted(
-                        theme.textTheme.titleLarge,
-                        FontWeight.w700,
-                      ),
-                    ),
-                    Text(
-                      l.guideNotPerson,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+            ],
+            const SizedBox(height: 16),
+            ListTile(
+              key: const Key('lina-name'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.guideNameLabel),
+              subtitle: Text(name),
+              trailing: const Icon(Icons.edit_outlined),
+              onTap: () async {
+                final picked = await askText(
+                  context,
+                  title: l.guideNameLabel,
+                  initial: profile.name ?? '',
+                  help: l.guideNameHint(own),
+                  maxLength: GuideProfile.maxName,
+                );
+                if (picked == null || !context.mounted) return;
+                await runSafely(
+                  context,
+                  () => actions.perform('guide.setName', {'name': picked}),
+                );
+              },
+            ),
+            ListTile(
+              key: const Key('lina-call-me'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l.callMeLabel),
+              subtitle: Text(profile.callMe ?? l.callMeNotSet),
+              trailing: const Icon(Icons.edit_outlined),
+              onTap: () async {
+                final picked = await askText(
+                  context,
+                  title: l.callMeLabel,
+                  initial: profile.callMe ?? '',
+                  help: l.callMeHint,
+                  maxLength: GuideProfile.maxName,
+                );
+                if (picked == null || !context.mounted) return;
+                await runSafely(
+                  context,
+                  () => actions.perform('guide.setCallMe', {'name': picked}),
+                );
+              },
+            ),
+            const SizedBox(height: 12),
+            Text(l.toneLabel, style: theme.textTheme.titleSmall),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<GuideTone>(
+                key: const Key('lina-tone'),
+                segments: [
+                  ButtonSegment(
+                    value: GuideTone.friendly,
+                    label: Text(l.toneFriendly),
+                  ),
+                  ButtonSegment(
+                    value: GuideTone.professional,
+                    label: Text(l.toneProfessional),
+                  ),
+                  ButtonSegment(
+                    value: GuideTone.playful,
+                    label: Text(l.tonePlayful),
+                  ),
+                ],
+                selected: {profile.tone},
+                onSelectionChanged: (s) => runSafely(
+                  context,
+                  () =>
+                      actions.perform('guide.setTone', {'tone': s.single.name}),
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              l.toneNote(name),
+              key: const Key('lina-tone-note'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const Divider(height: 40),
+            Text(l.memoriesTitle(name), style: theme.textTheme.titleMedium),
+            const SizedBox(height: 6),
+            Text(
+              l.memoriesPrivacy(name),
+              key: const Key('memories-privacy'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (profile.memories.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(l.memoriesEmpty, key: const Key('memories-empty')),
+              ),
+            for (final m in profile.memories)
+              ListTile(
+                key: Key('memory-${m.id}'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(m.text),
+                trailing: IconButton(
+                  key: Key('memory-forget-${m.id}'),
+                  tooltip: l.memoryForget,
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () => _forget(context, actions, m.id),
+                ),
+              ),
+            if (full)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  l.memoriesFull(name),
+                  key: const Key('memories-full'),
+                  style: TextStyle(color: theme.colorScheme.error),
+                ),
+              ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton.tonalIcon(
+                key: const Key('memory-add'),
+                icon: const Icon(Icons.add),
+                label: Text(l.memoryAdd),
+                onPressed: full ? null : () => _add(context, actions),
+              ),
+            ),
+            if (profile.memories.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  key: const Key('memories-forget-all'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.error,
+                  ),
+                  onPressed: () => _forgetAll(context, actions, name),
+                  child: Text(l.memoriesForgetAll),
                 ),
               ),
             ],
-          ),
-          if (profile.recoveredFromCorruption || profile.hasSetAside) ...[
-            const SizedBox(height: 16),
-            Card(
-              color: theme.colorScheme.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.guideRecovered(name),
-                      key: const Key('lina-recovered'),
-                    ),
-                    // Also before anything was set aside: the unreadable data
-                    // is still stored and must be erasable at once (PRV-02).
-                    TextButton(
-                      key: const Key('lina-discard-set-aside'),
-                      onPressed: () => runSafely(
-                        context,
-                        () =>
-                            actions.perform('guide.discardSetAside', const {}),
-                      ),
-                      child: Text(l.setAsideDelete),
-                    ),
-                  ],
-                ),
-              ),
-            ),
           ],
-          const SizedBox(height: 16),
-          ListTile(
-            key: const Key('lina-name'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.guideNameLabel),
-            subtitle: Text(name),
-            trailing: const Icon(Icons.edit_outlined),
-            onTap: () async {
-              final picked = await askText(
-                context,
-                title: l.guideNameLabel,
-                initial: profile.name ?? '',
-                help: l.guideNameHint(own),
-                maxLength: GuideProfile.maxName,
-              );
-              if (picked == null || !context.mounted) return;
-              await runSafely(
-                context,
-                () => actions.perform('guide.setName', {'name': picked}),
-              );
-            },
-          ),
-          ListTile(
-            key: const Key('lina-call-me'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l.callMeLabel),
-            subtitle: Text(profile.callMe ?? l.callMeNotSet),
-            trailing: const Icon(Icons.edit_outlined),
-            onTap: () async {
-              final picked = await askText(
-                context,
-                title: l.callMeLabel,
-                initial: profile.callMe ?? '',
-                help: l.callMeHint,
-                maxLength: GuideProfile.maxName,
-              );
-              if (picked == null || !context.mounted) return;
-              await runSafely(
-                context,
-                () => actions.perform('guide.setCallMe', {'name': picked}),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          Text(l.toneLabel, style: theme.textTheme.titleSmall),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<GuideTone>(
-              key: const Key('lina-tone'),
-              segments: [
-                ButtonSegment(
-                  value: GuideTone.friendly,
-                  label: Text(l.toneFriendly),
-                ),
-                ButtonSegment(
-                  value: GuideTone.professional,
-                  label: Text(l.toneProfessional),
-                ),
-                ButtonSegment(
-                  value: GuideTone.playful,
-                  label: Text(l.tonePlayful),
-                ),
-              ],
-              selected: {profile.tone},
-              onSelectionChanged: (s) => runSafely(
-                context,
-                () => actions.perform('guide.setTone', {'tone': s.single.name}),
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l.toneNote(name),
-            key: const Key('lina-tone-note'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const Divider(height: 40),
-          Text(l.memoriesTitle(name), style: theme.textTheme.titleMedium),
-          const SizedBox(height: 6),
-          Text(
-            l.memoriesPrivacy(name),
-            key: const Key('memories-privacy'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (profile.memories.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text(l.memoriesEmpty, key: const Key('memories-empty')),
-            ),
-          for (final m in profile.memories)
-            ListTile(
-              key: Key('memory-${m.id}'),
-              contentPadding: EdgeInsets.zero,
-              title: Text(m.text),
-              trailing: IconButton(
-                key: Key('memory-forget-${m.id}'),
-                tooltip: l.memoryForget,
-                icon: const Icon(Icons.delete_outline),
-                onPressed: () => _forget(context, actions, m.id),
-              ),
-            ),
-          if (full)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                l.memoriesFull(name),
-                key: const Key('memories-full'),
-                style: TextStyle(color: theme.colorScheme.error),
-              ),
-            ),
-          const SizedBox(height: 12),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: FilledButton.tonalIcon(
-              key: const Key('memory-add'),
-              icon: const Icon(Icons.add),
-              label: Text(l.memoryAdd),
-              onPressed: full ? null : () => _add(context, actions),
-            ),
-          ),
-          if (profile.memories.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton(
-                key: const Key('memories-forget-all'),
-                style: TextButton.styleFrom(
-                  foregroundColor: theme.colorScheme.error,
-                ),
-                onPressed: () => _forgetAll(context, actions, name),
-                child: Text(l.memoriesForgetAll),
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import 'guide_name.dart';
 import '../theme/tb_theme.dart';
@@ -303,141 +304,146 @@ class _GuideScreenState extends State<GuideScreen> {
             ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(28),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: ColoredBox(
-                      color: theme.colorScheme.surfaceContainer,
-                      child: GuideFace(
-                        key: const Key('guide-face'),
-                        mouth: _timeline.at(widget.clock()),
-                        appearance: widget.appearance,
-                        talking: true,
-                      ),
-                    ),
-                  ),
-                  PositionedDirectional(
-                    start: 14,
-                    top: 14,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: TbColors.night.withValues(alpha: 0.7),
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 7,
-                            height: 7,
-                            decoration: const BoxDecoration(
-                              color: TbColors.sunset,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(
-                            '${guideNameOf(context)} · ${l.aiGuideLabel}',
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: TbColors.text,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text.rich(
-            key: const Key('guide-caption'),
-            TextSpan(
-              style: theme.textTheme.headlineSmall,
-              children: highlight
-                  ? [
-                      TextSpan(text: text.substring(0, _wordStart)),
-                      TextSpan(
-                        text: text.substring(_wordStart, _wordEnd),
-                        style: const TextStyle(
-                          decoration: TextDecoration.underline,
-                          decorationColor: TbColors.sunset,
-                          decorationThickness: 2,
+      body: PageColumn(
+        child: ListView(
+          padding: kPagePadding,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: ColoredBox(
+                        color: theme.colorScheme.surfaceContainer,
+                        child: GuideFace(
+                          key: const Key('guide-face'),
+                          mouth: _timeline.at(widget.clock()),
+                          appearance: widget.appearance,
+                          talking: true,
                         ),
                       ),
-                      TextSpan(text: text.substring(_wordEnd)),
-                    ]
-                  : [TextSpan(text: text)],
-            ),
-          ),
-          if (_noVoice)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                l.guideNoVoice,
-                key: const Key('guide-no-voice'),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          if (_fellBack)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                l.guideVoiceFallback,
-                key: const Key('guide-fallback'),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          const SizedBox(height: 20),
-          FilledButton.icon(
-            key: const Key('guide-hear'),
-            icon: Icon(_speaking ? Icons.stop : Icons.volume_up_outlined),
-            label: Text(_speaking ? l.guideStop : l.guideHear),
-            onPressed: _speaking ? _stop : _hear,
-          ),
-          if (_faceTest && faceTestWorker != null) ...[
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              key: const Key('guide-face-test'),
-              icon: const Icon(Icons.videocam_outlined),
-              label: Text(l.faceTestOpen(guideNameOf(context))),
-              onPressed: () {
-                if (_speaking) unawaited(_stop());
-                unawaited(
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => FaceTestScreen(worker: faceTestWorker!),
                     ),
+                    PositionedDirectional(
+                      start: 14,
+                      top: 14,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: TbColors.night.withValues(alpha: 0.7),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: const BoxDecoration(
+                                color: TbColors.sunset,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              '${guideNameOf(context)} · ${l.aiGuideLabel}',
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: TbColors.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: TbSpace.section),
+            // The caption: Lina's words, large enough for any reader but not a
+            // poster (titleLarge, capped at 1.4x of the phone's text size).
+            Text.rich(
+              key: const Key('guide-caption'),
+              textScaler: headingScaler(context),
+              TextSpan(
+                style: theme.textTheme.titleLarge,
+                children: highlight
+                    ? [
+                        TextSpan(text: text.substring(0, _wordStart)),
+                        TextSpan(
+                          text: text.substring(_wordStart, _wordEnd),
+                          style: const TextStyle(
+                            decoration: TextDecoration.underline,
+                            decorationColor: TbColors.sunset,
+                            decorationThickness: 2,
+                          ),
+                        ),
+                        TextSpan(text: text.substring(_wordEnd)),
+                      ]
+                    : [TextSpan(text: text)],
+              ),
+            ),
+            if (_noVoice)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  l.guideNoVoice,
+                  key: const Key('guide-no-voice'),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
-                );
-              },
+                ),
+              ),
+            if (_fellBack)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  l.guideVoiceFallback,
+                  key: const Key('guide-fallback'),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              key: const Key('guide-hear'),
+              icon: Icon(_speaking ? Icons.stop : Icons.volume_up_outlined),
+              label: Text(_speaking ? l.guideStop : l.guideHear),
+              onPressed: _speaking ? _stop : _hear,
+            ),
+            if (_faceTest && faceTestWorker != null) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('guide-face-test'),
+                icon: const Icon(Icons.videocam_outlined),
+                label: Text(l.faceTestOpen(guideNameOf(context))),
+                onPressed: () {
+                  if (_speaking) unawaited(_stop());
+                  unawaited(
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => FaceTestScreen(worker: faceTestWorker!),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+            const SizedBox(height: 16),
+            Text(
+              l.guideVoiceNote(guideNameOf(context)),
+              key: const Key('guide-note'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
-          const SizedBox(height: 16),
-          Text(
-            l.guidePreviewNote,
-            key: const Key('guide-note'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

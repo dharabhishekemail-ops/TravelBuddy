@@ -274,5 +274,6 @@
   "faceTestEnded": "Phiên đã kết thúc.",
   "faceTestUnavailable": "Khuôn mặt video hiện không dùng được. Vui lòng thử lại sau.",
   "faceTestLimit": "Đã dùng hết phiên khuôn mặt video hôm nay. Vui lòng thử lại vào ngày mai.",
-  "faceTestOffline": "Không có kết nối. Hãy kiểm tra internet rồi thử lại."
+  "faceTestOffline": "Không có kết nối. Hãy kiểm tra internet rồi thử lại.",
+  "guideVoiceNote": "Khi có mạng, {name} nói bằng giọng AI tự nhiên; khi không có, bằng giọng của điện thoại. Trò chuyện hai chiều với cô ấy sẽ có trong phiên bản sau."
 }

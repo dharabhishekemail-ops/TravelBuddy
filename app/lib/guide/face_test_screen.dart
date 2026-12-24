@@ -13,6 +13,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../conversation/face_session.dart';
 import '../conversation/live_session.dart';
 import '../conversation/livekit_face_room.dart';
@@ -172,73 +173,75 @@ class _FaceTestScreenState extends State<FaceTestScreen> {
     const still = GuideFace(key: Key('face-test-still'), mouth: Viseme.rest);
     return Scaffold(
       appBar: AppBar(title: Text(l.faceTestTitle)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(28),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: ColoredBox(
-                color: theme.colorScheme.surfaceContainer,
-                child: room is LiveKitFaceRoom
-                    ? FaceVideo(room: room, placeholder: still)
-                    : still,
+      body: PageColumn(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: ColoredBox(
+                  color: theme.colorScheme.surfaceContainer,
+                  child: room is LiveKitFaceRoom
+                      ? FaceVideo(room: room, placeholder: still)
+                      : still,
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 16),
-          if (caption.isNotEmpty)
+            const SizedBox(height: 16),
+            if (caption.isNotEmpty)
+              Text(
+                caption,
+                key: const Key('face-test-caption'),
+                style: theme.textTheme.bodyLarge,
+              ),
+            if (message != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  message,
+                  key: const Key('face-test-message'),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            const SizedBox(height: 20),
+            if (ready)
+              FilledButton.icon(
+                key: const Key('face-test-hello'),
+                icon: const Icon(Icons.waving_hand_outlined),
+                label: Text(l.faceTestSayHello(name)),
+                onPressed: _sayHello,
+              ),
+            const SizedBox(height: 12),
+            running
+                ? OutlinedButton.icon(
+                    key: const Key('face-test-stop'),
+                    icon: const Icon(Icons.stop),
+                    label: Text(l.guideStop),
+                    onPressed: _busy && !ready ? null : _stop,
+                  )
+                : FilledButton.tonalIcon(
+                    key: const Key('face-test-start'),
+                    icon: const Icon(Icons.videocam_outlined),
+                    label: Text(l.faceTestStart),
+                    onPressed: _start,
+                  ),
+            const SizedBox(height: 16),
             Text(
-              caption,
-              key: const Key('face-test-caption'),
-              style: theme.textTheme.bodyLarge,
-            ),
-          if (message != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                message,
-                key: const Key('face-test-message'),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+              l.faceTestNote(
+                name,
+                (_face.seconds == 0 ? 180 : _face.seconds) ~/ 60,
+              ),
+              key: const Key('face-test-note'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-          const SizedBox(height: 20),
-          if (ready)
-            FilledButton.icon(
-              key: const Key('face-test-hello'),
-              icon: const Icon(Icons.waving_hand_outlined),
-              label: Text(l.faceTestSayHello(name)),
-              onPressed: _sayHello,
-            ),
-          const SizedBox(height: 12),
-          running
-              ? OutlinedButton.icon(
-                  key: const Key('face-test-stop'),
-                  icon: const Icon(Icons.stop),
-                  label: Text(l.guideStop),
-                  onPressed: _busy && !ready ? null : _stop,
-                )
-              : FilledButton.tonalIcon(
-                  key: const Key('face-test-start'),
-                  icon: const Icon(Icons.videocam_outlined),
-                  label: Text(l.faceTestStart),
-                  onPressed: _start,
-                ),
-          const SizedBox(height: 16),
-          Text(
-            l.faceTestNote(
-              name,
-              (_face.seconds == 0 ? 180 : _face.seconds) ~/ 60,
-            ),
-            key: const Key('face-test-note'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

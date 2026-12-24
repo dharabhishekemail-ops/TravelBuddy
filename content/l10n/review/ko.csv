@@ -274,3 +274,4 @@ faceTestEnded,Shown when a video face session is over,The session has ended.,세
 faceTestUnavailable,Shown when the server or the face service cannot start a session,The video face is not available right now. Please try again later.,지금은 영상 얼굴을 사용할 수 없어요. 나중에 다시 시도해 주세요.,,
 faceTestLimit,Shown when the daily limit is reached,Today's video face sessions are used up. Please try again tomorrow.,오늘의 영상 얼굴 세션을 모두 사용했어요. 내일 다시 시도해 주세요.,,
 faceTestOffline,Shown when the phone is offline,No connection. Check the internet and try again.,연결이 없어요. 인터넷을 확인하고 다시 시도해 주세요.,,
+guideVoiceNote,"Note under the guide's Hear button: which voice is used, and that two-way conversation is not there yet","{name} speaks with a natural AI voice when you are online, and with your phone's voice otherwise. Talking with her both ways comes in a later version.","온라인일 때 {name}은(는) 자연스러운 AI 목소리로, 오프라인일 때는 휴대폰 목소리로 말해요. 양방향 대화는 이후 버전에서 제공돼요.",,

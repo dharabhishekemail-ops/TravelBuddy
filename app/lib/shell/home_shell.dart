@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../core/action_registry.dart';
 import '../core/presenter.dart';
 import '../guide/guide_profile.dart';
@@ -173,9 +174,10 @@ class _HomeShellState extends State<HomeShell> {
     final l = AppLocalizations.of(context);
     final titles = {
       HomeTab.companion: l.navToday,
-      HomeTab.trip: l.screenTripAndMap,
-      HomeTab.wallet: l.screenWalletAndScan,
-      HomeTab.help: l.screenHelpAndReminders,
+      // Each page is titled as its tab is labelled: one name per place.
+      HomeTab.trip: l.navTrips,
+      HomeTab.wallet: l.navWallet,
+      HomeTab.help: l.navHelp,
       HomeTab.more: l.navMore,
     };
     return Scaffold(
@@ -193,19 +195,21 @@ class _HomeShellState extends State<HomeShell> {
           const SizedBox(width: 4),
         ],
       ),
-      body: IndexedStack(
-        index: _tab.index,
-        children: [
-          for (final (i, page) in <Widget>[
-            CompanionScreen(onOpenTrips: () => _go(HomeTab.trip)),
-            const TripScreen(),
-            const WalletScreen(),
-            const HelpScreen(),
-            const MoreScreen(),
-          ].indexed)
-            // Hidden tabs keep their state but run no animation or timer.
-            TickerMode(enabled: i == _tab.index, child: page),
-        ],
+      body: PageColumn(
+        child: IndexedStack(
+          index: _tab.index,
+          children: [
+            for (final (i, page) in <Widget>[
+              CompanionScreen(onOpenTrips: () => _go(HomeTab.trip)),
+              const TripScreen(),
+              const WalletScreen(),
+              const HelpScreen(),
+              const MoreScreen(),
+            ].indexed)
+              // Hidden tabs keep their state but run no animation or timer.
+              TickerMode(enabled: i == _tab.index, child: page),
+          ],
+        ),
       ),
       // Labels are capped at 1.3x so the bar still fits on a narrow phone at
       // large text sizes; the page content keeps the full scale (PRV-04).

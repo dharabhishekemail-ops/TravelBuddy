@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/purpose_page.dart';
 
@@ -12,10 +13,11 @@ class PassScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.screenPassAndOffers)),
-      body: PurposePage(
-        icon: Icons.confirmation_number,
-        purpose: l.purposePass,
-        requirements: 'REV-01..05, ADV-01..07',
+      body: PageColumn(
+        child: PurposePage(
+          icon: Icons.confirmation_number,
+          purpose: l.purposePass,
+        ),
       ),
     );
   }

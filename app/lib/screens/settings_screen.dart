@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/ui_locales.g.dart';
 import '../settings/app_settings.dart';
@@ -26,105 +27,110 @@ class SettingsScreen extends StatelessWidget {
     );
     return Scaffold(
       appBar: AppBar(title: Text(l.screenSettings)),
-      body: ListView(
-        children: [
-          ListTile(
-            key: const Key('settings-language'),
-            leading: const Icon(Icons.language),
-            title: Text(l.settingsLanguage),
-            subtitle: Text(
-              settings.localeTag == null
-                  ? '${l.settingsLanguageSystem} (${currentUi.nativeName})'
-                  : currentUi.nativeName,
+      body: PageColumn(
+        child: ListView(
+          children: [
+            ListTile(
+              key: const Key('settings-language'),
+              leading: const Icon(Icons.language),
+              title: Text(l.settingsLanguage),
+              subtitle: Text(
+                settings.localeTag == null
+                    ? '${l.settingsLanguageSystem} (${currentUi.nativeName})'
+                    : currentUi.nativeName,
+              ),
+              onTap: () => _pickLanguage(context, settings),
             ),
-            onTap: () => _pickLanguage(context, settings),
-          ),
-          if (currentUi.isMachineTranslated)
+            if (currentUi.isMachineTranslated)
+              Padding(
+                key: const Key('translation-notice'),
+                padding: const EdgeInsets.fromLTRB(76, 0, 20, 8),
+                child: Text(
+                  l.translationNotice,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.brightness_6_outlined),
+              title: Text(l.settingsTheme),
+            ),
             Padding(
-              key: const Key('translation-notice'),
-              padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: SegmentedButton<ThemeMode>(
+                key: const Key('settings-theme'),
+                segments: [
+                  ButtonSegment(
+                    value: ThemeMode.system,
+                    label: Text(l.themeSystem),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    label: Text(l.themeLight),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    label: Text(l.themeDark),
+                  ),
+                ],
+                selected: {settings.themeMode},
+                onSelectionChanged: (s) =>
+                    actions.perform('settings.theme', {'mode': s.single.name}),
+              ),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.format_size),
+              title: Text(l.settingsTextSize),
+              trailing: Text(
+                l.textSizeValue((settings.textScale * 100).round()),
+                key: const Key('settings-text-size-value'),
+              ),
+            ),
+            Slider(
+              key: const Key('settings-text-size'),
+              value: settings.textScale,
+              min: AppSettings.minTextScale,
+              max: AppSettings.maxTextScale,
+              divisions: 10,
+              label: l.textSizeValue((settings.textScale * 100).round()),
+              onChanged: (v) =>
+                  actions.perform('settings.textSize', {'scale': v}),
+            ),
+            SwitchListTile(
+              key: const Key('settings-reduce-motion'),
+              secondary: const Icon(Icons.motion_photos_off_outlined),
+              title: Text(l.settingsReduceMotion),
+              subtitle: Text(l.settingsReduceMotionHint),
+              value: settings.reduceMotion,
+              onChanged: (v) =>
+                  actions.perform('settings.reduceMotion', {'on': v}),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.info_outline),
+              title: Text(l.settingsAbout),
+              subtitle: Text(l.aboutVersion(appVersion)),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(76, 0, 20, 8),
               child: Text(
-                l.translationNotice,
+                l.aboutData,
+                key: const Key('about-data'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.brightness_6_outlined),
-            title: Text(l.settingsTheme),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SegmentedButton<ThemeMode>(
-              key: const Key('settings-theme'),
-              segments: [
-                ButtonSegment(
-                  value: ThemeMode.system,
-                  label: Text(l.themeSystem),
-                ),
-                ButtonSegment(
-                  value: ThemeMode.light,
-                  label: Text(l.themeLight),
-                ),
-                ButtonSegment(value: ThemeMode.dark, label: Text(l.themeDark)),
-              ],
-              selected: {settings.themeMode},
-              onSelectionChanged: (s) =>
-                  actions.perform('settings.theme', {'mode': s.single.name}),
+            ListTile(
+              leading: const Icon(Icons.description_outlined),
+              title: Text(l.aboutLicences),
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: l.appTitle,
+                applicationVersion: appVersion,
+              ),
             ),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.format_size),
-            title: Text(l.settingsTextSize),
-            trailing: Text(
-              l.textSizeValue((settings.textScale * 100).round()),
-              key: const Key('settings-text-size-value'),
-            ),
-          ),
-          Slider(
-            key: const Key('settings-text-size'),
-            value: settings.textScale,
-            min: AppSettings.minTextScale,
-            max: AppSettings.maxTextScale,
-            divisions: 10,
-            label: l.textSizeValue((settings.textScale * 100).round()),
-            onChanged: (v) =>
-                actions.perform('settings.textSize', {'scale': v}),
-          ),
-          SwitchListTile(
-            key: const Key('settings-reduce-motion'),
-            secondary: const Icon(Icons.motion_photos_off_outlined),
-            title: Text(l.settingsReduceMotion),
-            subtitle: Text(l.settingsReduceMotionHint),
-            value: settings.reduceMotion,
-            onChanged: (v) =>
-                actions.perform('settings.reduceMotion', {'on': v}),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.info_outline),
-            title: Text(l.settingsAbout),
-            subtitle: Text(l.aboutVersion(appVersion)),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
-            child: Text(
-              l.aboutData,
-              key: const Key('about-data'),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.description_outlined),
-            title: Text(l.aboutLicences),
-            onTap: () => showLicensePage(
-              context: context,
-              applicationName: l.appTitle,
-              applicationVersion: appVersion,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

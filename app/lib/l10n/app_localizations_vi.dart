@@ -979,4 +979,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get faceTestOffline =>
       'Không có kết nối. Hãy kiểm tra internet rồi thử lại.';
+
+  @override
+  String guideVoiceNote(String name) {
+    return 'Khi có mạng, $name nói bằng giọng AI tự nhiên; khi không có, bằng giọng của điện thoại. Trò chuyện hai chiều với cô ấy sẽ có trong phiên bản sau.';
+  }
 }

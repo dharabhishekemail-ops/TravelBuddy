@@ -947,4 +947,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get faceTestOffline => '연결이 없어요. 인터넷을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String guideVoiceNote(String name) {
+    return '온라인일 때 $name은(는) 자연스러운 AI 목소리로, 오프라인일 때는 휴대폰 목소리로 말해요. 양방향 대화는 이후 버전에서 제공돼요.';
+  }
 }

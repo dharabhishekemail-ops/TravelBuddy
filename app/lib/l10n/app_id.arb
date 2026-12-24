@@ -274,5 +274,6 @@
   "faceTestEnded": "Sesi telah berakhir.",
   "faceTestUnavailable": "Wajah video sedang tidak tersedia. Coba lagi nanti.",
   "faceTestLimit": "Sesi wajah video hari ini sudah habis. Coba lagi besok.",
-  "faceTestOffline": "Tidak ada koneksi. Periksa internet lalu coba lagi."
+  "faceTestOffline": "Tidak ada koneksi. Periksa internet lalu coba lagi.",
+  "guideVoiceNote": "Saat online, {name} berbicara dengan suara AI yang alami; jika tidak, dengan suara ponsel Anda. Bercakap dua arah dengannya hadir di versi berikutnya."
 }

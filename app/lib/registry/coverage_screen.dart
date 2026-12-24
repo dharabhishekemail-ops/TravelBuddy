@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import 'registry.dart';
 import '../theme/tb_theme.dart';
@@ -27,65 +28,68 @@ class _CoverageScreenState extends State<CoverageScreen> {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.coverageTitle)),
-      body: FutureBuilder<Registry>(
-        future: _registry,
-        builder: (context, snap) {
-          if (snap.hasError) {
-            return Center(child: Text(l.coverageLoadError));
-          }
-          if (!snap.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          final reg = snap.data!;
-          final results = reg.search(_query);
-          return CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: TextField(
-                    key: const Key('coverage-search'),
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search),
-                      hintText: l.coverageSearchHint,
-                      border: const OutlineInputBorder(),
-                    ),
-                    onChanged: (v) => setState(() => _query = v),
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Text(
-                    l.coverageSummary(
-                      reg.countries.length,
-                      reg.languages.length,
-                      reg.generatedOn,
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
-              ),
-              SliverList.builder(
-                itemCount: results.length,
-                itemBuilder: (context, i) {
-                  final c = results[i];
-                  return ListTile(
-                    title: Text(c.name),
-                    subtitle: Text(layerLabel(l, c.layer)),
-                    leading: _LayerIcon(c.layer),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => CoverageCard(country: c, registry: reg),
+      body: PageColumn(
+        child: FutureBuilder<Registry>(
+          future: _registry,
+          builder: (context, snap) {
+            if (snap.hasError) {
+              return Center(child: Text(l.coverageLoadError));
+            }
+            if (!snap.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final reg = snap.data!;
+            final results = reg.search(_query);
+            return CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: TextField(
+                      key: const Key('coverage-search'),
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.search),
+                        hintText: l.coverageSearchHint,
+                        border: const OutlineInputBorder(),
                       ),
+                      onChanged: (v) => setState(() => _query = v),
                     ),
-                  );
-                },
-              ),
-            ],
-          );
-        },
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      l.coverageSummary(
+                        reg.countries.length,
+                        reg.languages.length,
+                        reg.generatedOn,
+                      ),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ),
+                SliverList.builder(
+                  itemCount: results.length,
+                  itemBuilder: (context, i) {
+                    final c = results[i];
+                    return ListTile(
+                      title: Text(c.name),
+                      subtitle: Text(layerLabel(l, c.layer)),
+                      leading: _LayerIcon(c.layer),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              CoverageCard(country: c, registry: reg),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -152,70 +156,75 @@ class CoverageCard extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(c.name)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(c.officialName, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 4),
-          Text(
-            layerLabel(l, c.layer),
-            key: const Key('coverage-layer'),
-            style: theme.textTheme.bodyLarge,
-          ),
-          Text(layerExplanation(l, c.layer), style: theme.textTheme.bodySmall),
-          const Divider(height: 24),
-          Text(l.emergencyTitle, style: theme.textTheme.titleMedium),
-          if (!em.isKnown)
-            Text(l.emergencyUnknown, key: const Key('emergency-unknown'))
-          else ...[
-            if (em.general != null)
-              _NumberRow(label: l.emergencyAllServices, number: em.general!),
-            _NumberRow(label: l.emergencyPolice, number: em.police),
-            _NumberRow(label: l.emergencyAmbulance, number: em.ambulance),
-            _NumberRow(label: l.emergencyFire, number: em.fire),
-            if (em.notes != null) _Row(l.emergencyNotes, em.notes!),
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                em.status == 'reviewed'
-                    ? l.emergencyReviewed
-                    : l.emergencyUnreviewed(em.retrieved ?? l.valueUnknown),
-                key: const Key('emergency-status'),
-                style: theme.textTheme.bodySmall,
-              ),
+      body: PageColumn(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(c.officialName, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              layerLabel(l, c.layer),
+              key: const Key('coverage-layer'),
+              style: theme.textTheme.bodyLarge,
             ),
-          ],
-          const Divider(height: 24),
-          _Row(l.fieldRegion, '${c.subregion}, ${c.region}'),
-          _Row(
-            l.fieldCapital,
-            c.capital.isEmpty ? l.valueNone : c.capital.join(', '),
-          ),
-          _Row(l.fieldCallingCode, orUnknown(c.callingCode)),
-          _Row(
-            l.fieldCurrency,
-            c.currencies.isEmpty
-                ? l.valueNone
-                : c.currencies.map((x) => '${x.name} (${x.code})').join(', '),
-          ),
-          _Row(
-            l.fieldLanguages,
-            languages.isEmpty ? l.valueUnknown : languages,
-          ),
-          _Row(
-            l.fieldTimeZones,
-            c.timezones.isEmpty ? l.valueNone : c.timezones.join(', '),
-          ),
-          const Divider(height: 24),
-          Text(l.availabilityTitle, style: theme.textTheme.titleMedium),
-          _Row(l.storeApple, yesNo(c.appleAppStore)),
-          _Row(l.storeGoogle, yesNo(c.googlePlayDeveloperRegistration)),
-          _Row(l.transitRouting, transit),
-          if (c.notes != null) ...[
+            Text(
+              layerExplanation(l, c.layer),
+              style: theme.textTheme.bodySmall,
+            ),
             const Divider(height: 24),
-            Text(c.notes!, style: theme.textTheme.bodyMedium),
+            Text(l.emergencyTitle, style: theme.textTheme.titleMedium),
+            if (!em.isKnown)
+              Text(l.emergencyUnknown, key: const Key('emergency-unknown'))
+            else ...[
+              if (em.general != null)
+                _NumberRow(label: l.emergencyAllServices, number: em.general!),
+              _NumberRow(label: l.emergencyPolice, number: em.police),
+              _NumberRow(label: l.emergencyAmbulance, number: em.ambulance),
+              _NumberRow(label: l.emergencyFire, number: em.fire),
+              if (em.notes != null) _Row(l.emergencyNotes, em.notes!),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  em.status == 'reviewed'
+                      ? l.emergencyReviewed
+                      : l.emergencyUnreviewed(em.retrieved ?? l.valueUnknown),
+                  key: const Key('emergency-status'),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+            const Divider(height: 24),
+            _Row(l.fieldRegion, '${c.subregion}, ${c.region}'),
+            _Row(
+              l.fieldCapital,
+              c.capital.isEmpty ? l.valueNone : c.capital.join(', '),
+            ),
+            _Row(l.fieldCallingCode, orUnknown(c.callingCode)),
+            _Row(
+              l.fieldCurrency,
+              c.currencies.isEmpty
+                  ? l.valueNone
+                  : c.currencies.map((x) => '${x.name} (${x.code})').join(', '),
+            ),
+            _Row(
+              l.fieldLanguages,
+              languages.isEmpty ? l.valueUnknown : languages,
+            ),
+            _Row(
+              l.fieldTimeZones,
+              c.timezones.isEmpty ? l.valueNone : c.timezones.join(', '),
+            ),
+            const Divider(height: 24),
+            Text(l.availabilityTitle, style: theme.textTheme.titleMedium),
+            _Row(l.storeApple, yesNo(c.appleAppStore)),
+            _Row(l.storeGoogle, yesNo(c.googlePlayDeveloperRegistration)),
+            _Row(l.transitRouting, transit),
+            if (c.notes != null) ...[
+              const Divider(height: 24),
+              Text(c.notes!, style: theme.textTheme.bodyMedium),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -285,10 +294,12 @@ class CountryPage extends StatelessWidget {
       }
       return Scaffold(
         appBar: AppBar(),
-        body: Center(
-          child: snap.hasError || reg != null
-              ? Text(AppLocalizations.of(context).coverageLoadError)
-              : const CircularProgressIndicator(),
+        body: PageColumn(
+          child: Center(
+            child: snap.hasError || reg != null
+                ? Text(AppLocalizations.of(context).coverageLoadError)
+                : const CircularProgressIndicator(),
+          ),
         ),
       );
     },

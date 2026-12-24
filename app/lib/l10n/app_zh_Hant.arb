@@ -274,5 +274,6 @@
   "faceTestEnded": "本次已結束。",
   "faceTestUnavailable": "視訊臉孔目前無法使用，請稍後再試。",
   "faceTestLimit": "今天的視訊臉孔次數已用完，請明天再試。",
-  "faceTestOffline": "沒有網路連線。請檢查網路後再試一次。"
+  "faceTestOffline": "沒有網路連線。請檢查網路後再試一次。",
+  "guideVoiceNote": "連網時，{name}使用自然的 AI 聲音說話，否則使用你手機的聲音。與她雙向對話將在之後的版本中推出。"
 }

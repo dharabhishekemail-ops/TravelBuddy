@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/purpose_page.dart';
 
@@ -12,10 +13,11 @@ class InterpreterScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l.screenInterpreter)),
-      body: PurposePage(
-        icon: Icons.translate,
-        purpose: l.purposeInterpreter,
-        requirements: 'INT-01..05',
+      body: PageColumn(
+        child: PurposePage(
+          icon: Icons.translate,
+          purpose: l.purposeInterpreter,
+        ),
       ),
     );
   }

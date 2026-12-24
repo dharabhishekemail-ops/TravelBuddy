@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_layout.dart';
 import '../guide/guide_face.dart';
 import '../guide/guide_screen.dart';
 import '../guide/visemes.dart';
@@ -78,7 +79,7 @@ class CompanionScreen extends StatelessWidget {
         );
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      padding: kPagePadding,
       children: [
         // A shortcut for sighted people: screen readers get the same action
         // once, from the "Meet your guide" button below, and hear the
@@ -116,7 +117,7 @@ class CompanionScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: TbSpace.gap),
         Text(
           l.aiDisclosure,
           key: const Key('ai-disclosure'),
@@ -124,11 +125,12 @@ class CompanionScreen extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: TbSpace.section),
         Text(
           active?.title ?? (choose ? l.todayPickTrip : l.todayNoTrip),
           key: const Key('companion-trip'),
           style: theme.textTheme.headlineMedium,
+          textScaler: headingScaler(context),
         ),
         if (when != null) ...[
           const SizedBox(height: 4),
@@ -139,7 +141,7 @@ class CompanionScreen extends StatelessWidget {
             ),
           ),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: TbSpace.section),
         FilledButton(
           key: const Key('today-primary'),
           onPressed: active == null && !choose
@@ -153,7 +155,7 @@ class CompanionScreen extends StatelessWidget {
                 : l.todayStartTrip,
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: TbSpace.gap),
         OutlinedButton.icon(
           key: const Key('today-hear'),
           icon: const Icon(Icons.record_voice_over_outlined),

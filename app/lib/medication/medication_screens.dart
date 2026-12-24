@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../theme/tb_layout.dart';
 import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
@@ -106,143 +107,148 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
           ),
         ),
       ),
-      body: FutureBuilder<_PreviewPlace?>(
-        future: _preview,
-        builder: (context, snap) {
-          final preview = snap.data;
-          final doses = book.upcoming(now);
+      body: PageColumn(
+        child: FutureBuilder<_PreviewPlace?>(
+          future: _preview,
+          builder: (context, snap) {
+            final preview = snap.data;
+            final doses = book.upcoming(now);
 
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
-            children: [
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(l.medNotAdvice, key: const Key('med-not-advice')),
-                ),
-              ),
-              if (book.recoveredFromCorruption || book.hasSetAside)
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+              children: [
                 Card(
-                  color: theme.colorScheme.errorContainer,
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l.medRecovered, key: const Key('med-recovered')),
-                        if (book.hasSetAside)
-                          TextButton(
-                            key: const Key('med-discard-set-aside'),
-                            onPressed: () => runSafely(
-                              context,
-                              () => ActionScope.of(
+                    child: Text(
+                      l.medNotAdvice,
+                      key: const Key('med-not-advice'),
+                    ),
+                  ),
+                ),
+                if (book.recoveredFromCorruption || book.hasSetAside)
+                  Card(
+                    color: theme.colorScheme.errorContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l.medRecovered, key: const Key('med-recovered')),
+                          if (book.hasSetAside)
+                            TextButton(
+                              key: const Key('med-discard-set-aside'),
+                              onPressed: () => runSafely(
                                 context,
-                              ).perform('medicine.discardSetAside', const {}),
+                                () => ActionScope.of(
+                                  context,
+                                ).perform('medicine.discardSetAside', const {}),
+                              ),
+                              child: Text(l.setAsideDelete),
                             ),
-                            child: Text(l.setAsideDelete),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              if (book.plans.any((p) => p.isConfirmed) &&
-                  book.delivery != ReminderDelivery.onTime)
-                Card(
-                  color: theme.colorScheme.tertiaryContainer,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(switch (book.delivery) {
-                      ReminderDelivery.off => l.medDeliveryOff,
-                      ReminderDelivery.mayBeLate => l.medDeliveryLate,
-                      _ => l.medDeliveryNotAsked,
-                    }, key: const Key('med-delivery')),
-                  ),
-                ),
-              if (book.scheduledUntil case final until?)
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 4,
-                  ),
-                  child: Text(
-                    l.medScheduledUntil(
-                      MaterialLocalizations.of(context)
-                          .formatMediumDate(until.toLocal()),
-                    ),
-                    key: const Key('med-scheduled-until'),
-                  ),
-                ),
-              SwitchListTile(
-                key: const Key('med-show-names'),
-                title: Text(l.medShowNames),
-                subtitle: Text(l.medShowNamesHint),
-                value: book.showNamesInNotifications,
-                onChanged: (v) => runSafely(
-                  context,
-                  () =>
-                      ActionScope.of(context)
-                          .perform('medicine.showNames', {'show': v}),
-                ),
-              ),
-              if (doses.isNotEmpty) ...[
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-                  child: Text(l.medToday, style: theme.textTheme.titleSmall),
-                ),
-                for (final o in doses)
-                  _DoseTile(
-                    occurrence: o,
-                    plan: book.plan(o.planId)!,
-                    status: book.log.status(o, now),
-                    statusText: _status(l, book.log.status(o, now)),
-                    preview: preview,
-                    clock: widget.clock,
-                  ),
-              ],
-              Padding(
-                padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-                child: Text(l.medTitle, style: theme.textTheme.titleSmall),
-              ),
-              if (book.plans.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(4),
-                  child: Text(l.medEmpty, key: const Key('med-empty')),
-                ),
-              for (final p in book.plans)
-                Card(
-                  child: ListTile(
-                    key: Key('med-plan-${p.id}'),
-                    title: Text(p.label),
-                    subtitle: Text(
-                      [
-                        '${p.active.times.map((t) => _hm(context, t)).join(', ')} (${p.active.zone})',
-                        !p.isConfirmed
-                            ? l.medDraft
-                            : book.hasPhoneReminders(p.id)
-                            ? l.medOn
-                            : l.medConfirmedInAppOnly,
-                        if (p.replacementActive && p.replacement != null)
-                          l.medTripScheduleActive,
-                      ].join('\n'),
-                    ),
-                    isThreeLine: true,
-                    trailing: Icon(
-                      p.isConfirmed && book.hasPhoneReminders(p.id)
-                          ? Icons.notifications_active
-                          : Icons.notifications_off,
-                    ),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => p.isConfirmed
-                            ? MedicationEditorScreen(planId: p.id)
-                            : MedicationReviewScreen(planId: p.id),
+                        ],
                       ),
                     ),
                   ),
+                if (book.plans.any((p) => p.isConfirmed) &&
+                    book.delivery != ReminderDelivery.onTime)
+                  Card(
+                    color: theme.colorScheme.tertiaryContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(switch (book.delivery) {
+                        ReminderDelivery.off => l.medDeliveryOff,
+                        ReminderDelivery.mayBeLate => l.medDeliveryLate,
+                        _ => l.medDeliveryNotAsked,
+                      }, key: const Key('med-delivery')),
+                    ),
+                  ),
+                if (book.scheduledUntil case final until?)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 4,
+                      vertical: 4,
+                    ),
+                    child: Text(
+                      l.medScheduledUntil(
+                        MaterialLocalizations.of(context)
+                            .formatMediumDate(until.toLocal()),
+                      ),
+                      key: const Key('med-scheduled-until'),
+                    ),
+                  ),
+                SwitchListTile(
+                  key: const Key('med-show-names'),
+                  title: Text(l.medShowNames),
+                  subtitle: Text(l.medShowNamesHint),
+                  value: book.showNamesInNotifications,
+                  onChanged: (v) => runSafely(
+                    context,
+                    () =>
+                        ActionScope.of(context)
+                            .perform('medicine.showNames', {'show': v}),
+                  ),
                 ),
-            ],
-          );
-        },
+                if (doses.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+                    child: Text(l.medToday, style: theme.textTheme.titleSmall),
+                  ),
+                  for (final o in doses)
+                    _DoseTile(
+                      occurrence: o,
+                      plan: book.plan(o.planId)!,
+                      status: book.log.status(o, now),
+                      statusText: _status(l, book.log.status(o, now)),
+                      preview: preview,
+                      clock: widget.clock,
+                    ),
+                ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
+                  child: Text(l.medTitle, style: theme.textTheme.titleSmall),
+                ),
+                if (book.plans.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Text(l.medEmpty, key: const Key('med-empty')),
+                  ),
+                for (final p in book.plans)
+                  Card(
+                    child: ListTile(
+                      key: Key('med-plan-${p.id}'),
+                      title: Text(p.label),
+                      subtitle: Text(
+                        [
+                          '${p.active.times.map((t) => _hm(context, t)).join(', ')} (${p.active.zone})',
+                          !p.isConfirmed
+                              ? l.medDraft
+                              : book.hasPhoneReminders(p.id)
+                              ? l.medOn
+                              : l.medConfirmedInAppOnly,
+                          if (p.replacementActive && p.replacement != null)
+                            l.medTripScheduleActive,
+                        ].join('\n'),
+                      ),
+                      isThreeLine: true,
+                      trailing: Icon(
+                        p.isConfirmed && book.hasPhoneReminders(p.id)
+                            ? Icons.notifications_active
+                            : Icons.notifications_off,
+                      ),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => p.isConfirmed
+                              ? MedicationEditorScreen(planId: p.id)
+                              : MedicationReviewScreen(planId: p.id),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -631,89 +637,91 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
                   ),
               ],
             ),
-            body: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                TextField(
-                  key: const Key('med-label'),
-                  controller: _label,
-                  decoration: InputDecoration(
-                    labelText: l.medLabel,
-                    border: const OutlineInputBorder(),
+            body: PageColumn(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  TextField(
+                    key: const Key('med-label'),
+                    controller: _label,
+                    decoration: InputDecoration(
+                      labelText: l.medLabel,
+                      border: const OutlineInputBorder(),
+                    ),
+                    onChanged: (_) => setState(() {}),
                   ),
-                  onChanged: (_) => setState(() {}),
-                ),
-                if (similar.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      l.medSimilar(similar.first.label),
-                      key: const Key('med-similar'),
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
+                  if (similar.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(
+                        l.medSimilar(similar.first.label),
+                        key: const Key('med-similar'),
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
                       ),
                     ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    key: const Key('med-instructions'),
+                    controller: _instructions,
+                    minLines: 2,
+                    maxLines: 6,
+                    decoration: InputDecoration(
+                      labelText: l.medInstructions,
+                      helperText: l.medInstructionsHint,
+                      helperMaxLines: 3,
+                      border: const OutlineInputBorder(),
+                    ),
                   ),
-                const SizedBox(height: 12),
-                TextField(
-                  key: const Key('med-instructions'),
-                  controller: _instructions,
-                  minLines: 2,
-                  maxLines: 6,
-                  decoration: InputDecoration(
-                    labelText: l.medInstructions,
-                    helperText: l.medInstructionsHint,
-                    helperMaxLines: 3,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _ScheduleFields(
-                  zone: _zone,
-                  times: _times,
-                  onChanged: () => setState(() {}),
-                  phoneZone: widget.phoneZone,
-                ),
-                const SizedBox(height: 8),
-                SwitchListTile(
-                  key: const Key('med-use-trip'),
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l.medReplacement),
-                  subtitle: Text(l.medReplacementHint),
-                  value: _useTrip,
-                  onChanged: (v) => setState(() {
-                    _useTrip = v;
-                    if (v && _tripZone.text.isEmpty) {
-                      _tripZone.text = _zone.text;
-                    }
-                  }),
-                ),
-                if (_useTrip)
+                  const SizedBox(height: 12),
                   _ScheduleFields(
-                    zone: _tripZone,
-                    times: _tripTimes,
+                    zone: _zone,
+                    times: _times,
                     onChanged: () => setState(() {}),
-                    keyPrefix: 'trip-',
+                    phoneZone: widget.phoneZone,
                   ),
-                if (_error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Text(
-                      _error!,
-                      key: const Key('med-error'),
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
+                  const SizedBox(height: 8),
+                  SwitchListTile(
+                    key: const Key('med-use-trip'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l.medReplacement),
+                    subtitle: Text(l.medReplacementHint),
+                    value: _useTrip,
+                    onChanged: (v) => setState(() {
+                      _useTrip = v;
+                      if (v && _tripZone.text.isEmpty) {
+                        _tripZone.text = _zone.text;
+                      }
+                    }),
+                  ),
+                  if (_useTrip)
+                    _ScheduleFields(
+                      zone: _tripZone,
+                      times: _tripTimes,
+                      onChanged: () => setState(() {}),
+                      keyPrefix: 'trip-',
+                    ),
+                  if (_error != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        _error!,
+                        key: const Key('med-error'),
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
                       ),
                     ),
+                  const SizedBox(height: 16),
+                  FilledButton.icon(
+                    key: const Key('med-save'),
+                    icon: const Icon(Icons.fact_check_outlined),
+                    label: Text(l.medReview),
+                    onPressed: _busy ? null : _save,
                   ),
-                const SizedBox(height: 16),
-                FilledButton.icon(
-                  key: const Key('med-save'),
-                  icon: const Icon(Icons.fact_check_outlined),
-                  label: Text(l.medReview),
-                  onPressed: _busy ? null : _save,
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -883,154 +891,156 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
     );
     return Scaffold(
       appBar: AppBar(title: Text(l.medReview)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(l.medReviewIntro, key: const Key('med-review-intro')),
-          const Divider(height: 24),
-          Text(l.medLabel, style: theme.textTheme.labelLarge),
-          Text(
-            p.label,
-            key: const Key('med-review-label'),
-            style: theme.textTheme.titleLarge,
-          ),
-          const SizedBox(height: 12),
-          Text(l.medInstructions, style: theme.textTheme.labelLarge),
-          Text(
-            p.instructions.isEmpty ? '—' : p.instructions,
-            key: const Key('med-review-instructions'),
-          ),
-          const SizedBox(height: 12),
-          Text(l.medTimes, style: theme.textTheme.labelLarge),
-          schedule(p.original),
-          if (p.replacementActive && p.replacement != null) ...[
-            const SizedBox(height: 8),
-            Text(l.medTripScheduleActive, style: theme.textTheme.labelLarge),
-            schedule(p.replacement!),
-          ],
-          FutureBuilder<_PreviewPlace?>(
-            future: _preview,
-            builder: (context, snap) {
-              final place = snap.data;
-              if (place == null || place.zone == p.active.zone) {
-                return const SizedBox.shrink();
-              }
-              final today = widget.clock().toUtc();
-              final preview = occurrences(
-                p.confirmed(today),
-                today,
-                today.add(const Duration(days: 1)),
-              );
-              return Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final o in preview)
-                      Builder(
-                        builder: (context) {
-                          final v = viewIn(o, place.zone);
-                          final t = _hm(context, v.time);
-                          return Text(
-                            '${_hm(context, o.localTime)}: ${switch (v.dayShift) {
-                              0 => l.medPreview(t, place.name),
-                              > 0 => l.medPreviewNextDay(t, place.name),
-                              _ => l.medPreviewPrevDay(t, place.name),
-                            }}',
-                          );
-                        },
-                      ),
-                  ],
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 16),
-          // MED-02: confirming or switching a schedule is never silent; the
-          // traveler sees what comes next and what was last taken.
-          Text(l.medNextDoses, style: theme.textTheme.labelLarge),
-          for (final o in occurrences(
-            p.confirmed(widget.clock().toUtc()),
-            widget.clock().toUtc(),
-            widget.clock().toUtc().add(const Duration(days: 2)),
-          ).take(3))
+      body: PageColumn(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(l.medReviewIntro, key: const Key('med-review-intro')),
+            const Divider(height: 24),
+            Text(l.medLabel, style: theme.textTheme.labelLarge),
             Text(
-              '${MaterialLocalizations.of(context).formatMediumDate(o.localDate.toUtcDateTime())}, '
-              '${_hm(context, o.localTime)} (${o.zone})',
-              key: Key('med-next-${o.id}'),
+              p.label,
+              key: const Key('med-review-label'),
+              style: theme.textTheme.titleLarge,
             ),
-          if (_switchWarning(book, p, widget.clock().toUtc())
-              case final takenAt?)
-            Card(
-              color: theme.colorScheme.errorContainer,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(
-                  l.medSwitchWarning(
-                    '${MaterialLocalizations.of(context).formatMediumDate(takenAt.toLocal())}, '
-                    '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(takenAt.toLocal()), alwaysUse24HourFormat: true)}',
+            const SizedBox(height: 12),
+            Text(l.medInstructions, style: theme.textTheme.labelLarge),
+            Text(
+              p.instructions.isEmpty ? '—' : p.instructions,
+              key: const Key('med-review-instructions'),
+            ),
+            const SizedBox(height: 12),
+            Text(l.medTimes, style: theme.textTheme.labelLarge),
+            schedule(p.original),
+            if (p.replacementActive && p.replacement != null) ...[
+              const SizedBox(height: 8),
+              Text(l.medTripScheduleActive, style: theme.textTheme.labelLarge),
+              schedule(p.replacement!),
+            ],
+            FutureBuilder<_PreviewPlace?>(
+              future: _preview,
+              builder: (context, snap) {
+                final place = snap.data;
+                if (place == null || place.zone == p.active.zone) {
+                  return const SizedBox.shrink();
+                }
+                final today = widget.clock().toUtc();
+                final preview = occurrences(
+                  p.confirmed(today),
+                  today,
+                  today.add(const Duration(days: 1)),
+                );
+                return Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final o in preview)
+                        Builder(
+                          builder: (context) {
+                            final v = viewIn(o, place.zone);
+                            final t = _hm(context, v.time);
+                            return Text(
+                              '${_hm(context, o.localTime)}: ${switch (v.dayShift) {
+                                0 => l.medPreview(t, place.name),
+                                > 0 => l.medPreviewNextDay(t, place.name),
+                                _ => l.medPreviewPrevDay(t, place.name),
+                              }}',
+                            );
+                          },
+                        ),
+                    ],
                   ),
-                  key: const Key('med-switch-warning'),
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+            // MED-02: confirming or switching a schedule is never silent; the
+            // traveler sees what comes next and what was last taken.
+            Text(l.medNextDoses, style: theme.textTheme.labelLarge),
+            for (final o in occurrences(
+              p.confirmed(widget.clock().toUtc()),
+              widget.clock().toUtc(),
+              widget.clock().toUtc().add(const Duration(days: 2)),
+            ).take(3))
+              Text(
+                '${MaterialLocalizations.of(context).formatMediumDate(o.localDate.toUtcDateTime())}, '
+                '${_hm(context, o.localTime)} (${o.zone})',
+                key: Key('med-next-${o.id}'),
+              ),
+            if (_switchWarning(book, p, widget.clock().toUtc())
+                case final takenAt?)
+              Card(
+                color: theme.colorScheme.errorContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(
+                    l.medSwitchWarning(
+                      '${MaterialLocalizations.of(context).formatMediumDate(takenAt.toLocal())}, '
+                      '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(takenAt.toLocal()), alwaysUse24HourFormat: true)}',
+                    ),
+                    key: const Key('med-switch-warning'),
+                  ),
                 ),
               ),
-            ),
-          if (book.lastTaken(p.id) case final last?)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                l.medLastTaken(
-                  '${MaterialLocalizations.of(context).formatMediumDate(last.at.toLocal())}, '
-                  '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(last.at.toLocal()), alwaysUse24HourFormat: true)}',
+            if (book.lastTaken(p.id) case final last?)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  l.medLastTaken(
+                    '${MaterialLocalizations.of(context).formatMediumDate(last.at.toLocal())}, '
+                    '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(last.at.toLocal()), alwaysUse24HourFormat: true)}',
+                  ),
+                  key: const Key('med-last-taken'),
                 ),
-                key: const Key('med-last-taken'),
               ),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              key: const Key('med-confirm'),
+              icon: const Icon(Icons.notifications_active),
+              label: Text(l.medConfirm),
+              onPressed: _busy
+                  ? null
+                  : () async {
+                      setState(() => _busy = true);
+                      final messenger = ScaffoldMessenger.of(context);
+                      final failed = l.saveFailed;
+                      var close = false;
+                      try {
+                        await actions.perform('medicine.confirm', {
+                          'planId': p.id,
+                        }, now: widget.clock());
+                        close = true;
+                      } on StorageRefused {
+                        messenger.showSnackBar(SnackBar(content: Text(failed)));
+                      } on ArgumentError {
+                        // The plan was deleted meanwhile: nothing is left to
+                        // confirm, so this screen closes.
+                        close = book.plan(p.id) == null;
+                        if (!close) rethrow;
+                      } finally {
+                        if (mounted) setState(() => _busy = false);
+                      }
+                      // Only this screen is closed, and only while it is shown.
+                      if (close &&
+                          mounted &&
+                          (ModalRoute.of(this.context)?.isCurrent ?? false)) {
+                        Navigator.of(this.context).pop();
+                      }
+                    },
             ),
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            key: const Key('med-confirm'),
-            icon: const Icon(Icons.notifications_active),
-            label: Text(l.medConfirm),
-            onPressed: _busy
-                ? null
-                : () async {
-                    setState(() => _busy = true);
-                    final messenger = ScaffoldMessenger.of(context);
-                    final failed = l.saveFailed;
-                    var close = false;
-                    try {
-                      await actions.perform('medicine.confirm', {
-                        'planId': p.id,
-                      }, now: widget.clock());
-                      close = true;
-                    } on StorageRefused {
-                      messenger.showSnackBar(SnackBar(content: Text(failed)));
-                    } on ArgumentError {
-                      // The plan was deleted meanwhile: nothing is left to
-                      // confirm, so this screen closes.
-                      close = book.plan(p.id) == null;
-                      if (!close) rethrow;
-                    } finally {
-                      if (mounted) setState(() => _busy = false);
-                    }
-                    // Only this screen is closed, and only while it is shown.
-                    if (close &&
-                        mounted &&
-                        (ModalRoute.of(this.context)?.isCurrent ?? false)) {
-                      Navigator.of(this.context).pop();
-                    }
-                  },
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton(
-            key: const Key('med-change'),
-            onPressed: () => Navigator.of(context).pushReplacement(
-              MaterialPageRoute<void>(
-                builder: (_) => MedicationEditorScreen(planId: p.id),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('med-change'),
+              onPressed: () => Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(
+                  builder: (_) => MedicationEditorScreen(planId: p.id),
+                ),
               ),
+              child: Text(l.medChange),
             ),
-            child: Text(l.medChange),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

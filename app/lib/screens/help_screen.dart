@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../theme/tb_layout.dart';
 import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
@@ -39,7 +40,7 @@ class _HelpScreenState extends State<HelpScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      padding: kPagePadding,
       children: [
         FutureBuilder<Registry>(
           future: _registry,
@@ -138,6 +139,7 @@ class _EmergencyCard extends StatelessWidget {
                   ? l.emergencyTitle
                   : l.helpEmergencyIn(country.name),
               key: const Key('help-emergency-title'),
+              textScaler: headingScaler(context),
               style: weighted(
                 theme.textTheme.titleLarge?.copyWith(
                   color: TbColors.emergencyText,
@@ -303,6 +305,7 @@ class _CallButton extends StatelessWidget {
           Text(
             number,
             textDirection: TextDirection.ltr,
+            textScaler: headingScaler(context),
             style: weighted(
               theme.textTheme.headlineSmall?.copyWith(color: Colors.white),
               FontWeight.w700,
