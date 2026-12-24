@@ -3,6 +3,31 @@
 Requirements: AGT-01..06, OFR-01..02 (docs/requirements/TravelBuddy_Requirements_v1_4_Addendum.md).  Use cases
 UC-84..87.  Scenarios: app/test/bdd/features/travel_agent.feature (pending until each part exists).
 
+## 0. Phase 1 without any partner (Abhishek, 25-Dec-2026: "if we are having so much trouble preparing Partner API integration how do we meet the Preplan phase?")
+
+Planning needs no partner API.  Phase 1 is **estimate and link**:
+
+1. **Brief (AGT-01)** by conversation, shown on the screen as it grows.
+2. **Itinerary and budget breakdown (AGT-02, planning part)**: flights, stay, local transport, food and a margin, in
+   the traveler's currency, adding up exactly (computed by the plan engine, never by the model).  Flight and stay
+   figures are **estimates, labelled as such, each with its basis and source**: Lina finds typical fares and nightly
+   rates with Google Search grounding (supported by gemini-4-live; 5,000 free grounded requests a month shared across
+   Gemini 3 and newer models, then USD 14 per 1,000, per Google's pricing page read 24-Dec-2026) and the screen shows
+   the sources she used.  No figure without a source; "I could not find a typical fare" is an allowed answer.
+3. **Options and choice (AGT-03, planning part)**: options are kinds and areas (direct or one stop, which airport,
+   which neighbourhood, hotel or flat, price band), each with its estimate; the total follows the choice.
+4. **Hand-off links (AGT-04, hand-off form)**: plain links that open the provider's own site or app with the
+   destination, dates and travelers filled in (for example Google Flights, Skyscanner, the airline, Booking.com).
+   We link out and never display their listings or prices, so Apple 5.2.2 and Google's Intellectual Property
+   policy are met without a partnership; the traveler books and pays there.  Link formats are checked on Abhishek's
+   phones before they ship.
+5. **After booking (AGT-05, light)**: the traveler adds the booking to the trip (or the wallet imports it) and Lina's
+   reminders and guidance follow it.
+
+What waits for an authorizing provider: live, bookable quotes (the stricter part of AGT-02), in-app booking
+(AGT-04 in-app), provider offers (OFR-01/02 with provider data; the catalogue itself can start, empty).
+Income in phase 1: Lina's talk-time packs; affiliate links can replace plain links later without other change.
+
 ## 1. Providers, from their own documentation (read 25-Dec-2026)
 
 | Need | Provider | What its docs say | Use |
@@ -177,7 +202,8 @@ India and the data-API terms to be read in the help centre by Abhishek or the de
 
 | Phase | Builds | Done when | Needs from Abhishek |
 |---|---|---|---|
-| 1. Plan with real flight quotes (test mode) | Server: Duffel flights adapter, caching, caps; app: brief, plan engine, Plan and Options screens, the actions, Lina's tools; offers catalogue v1 | AGT-01, AGT-02, AGT-03 and OFR-01 scenarios run; a plan to Japan within a budget uses live test quotes; an offer added in KV shows without an app release | A free Duffel account and its **test** token as the Worker secret `DUFFEL_ACCESS_TOKEN` |
+| 1. Estimate and link (section 0) | Brief, plan engine, Plan and Options screens, the actions, Lina's tools, Google Search grounding for estimates with sources, hand-off links | AGT-01 and the planning parts of AGT-02/03 run; a Japan plan within a budget shows sourced estimates and opens Google Flights and a stay site with the dates filled in | Nothing (Google Search grounding stays within the free monthly allowance during tests) |
+| 1b. Live flight quotes (test mode), if a provider authorizes us | Server: Duffel flights adapter, caching, caps; app: brief, plan engine, Plan and Options screens, the actions, Lina's tools; offers catalogue v1 | AGT-01, AGT-02, AGT-03 and OFR-01 scenarios run; a plan to Japan within a budget uses live test quotes; an offer added in KV shows without an app release | A free Duffel account and its **test** token as the Worker secret `DUFFEL_ACCESS_TOKEN` |
 | 2. Stays | Duffel Stays adapter (search, rates, quote), hand-off links where no API | Stays options in the plan; hand-off opens the provider with the choice filled in | Request Duffel Stays access |
 | 3. Checkout in test mode | Duffel Cards form, 3-D Secure, orders, notices, booking status, after-booking (trip, wallet, reminders, changes) | AGT-04, AGT-05, AGT-06 and OFR-02 scenarios run against Duffel's test airline with test cards | - |
 | 4. Live | Live token, fees passed into prices or absorbed, support and refunds process, privacy policy and App Store / Play privacy labels (passport names and dates of birth go to Duffel and the airline) | First real booking end to end | Duffel live account (its checks), the fee decision, travel-seller rules per launch country (for example the UK's ATOL), support process |
