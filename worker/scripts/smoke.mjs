@@ -72,7 +72,7 @@ if (face.status === 200) {
   say(r.ok, 'Simli signalling', `${r.why}; messages: ${seen.join(' ')}`);
 }
 
-const live = await post('/v1/live/token', it, { actions: ['trip.list'], language: 'en-US', voice: 'Sulafat' });
+const live = await post('/v1/live/token', it, { actions: ['trip.list'], language: 'en-GB', voice: 'Sulafat' });
 say(live.status === 200, 'live pass', live.status === 200
   ? `model=${live.json.model} left=${live.json.left}` : `HTTP ${live.status} ${live.json.error}: ${live.json.message}`);
 if (live.status === 200) {

@@ -32,6 +32,36 @@ const linaVoice = 'Sulafat';
 /// and before it is set) means the phone's voice.
 LiveGuideVoice Function(ActionRegistry actions)? liveGuideVoiceFor;
 
+/// The Live API language for a speech tag of the app (BCP 47).  Google: the
+/// language code conditions the voice's language AND accent, and without one
+/// prebuilt voices default to American English, overriding accent requests
+/// (ai.google.dev/gemini-api/docs/live-guide, read 25-Dec-2026).
+///
+/// English is British (Abhishek, 25-Dec-2026: "slightly neutral posh London
+/// accent instead of such strong American accent"); Chinese and Portuguese use
+/// the codes Google lists (zh-Hans / zh-Hant, pt-BR: the app's Portuguese is
+/// Brazilian); every other language its own code, for a native accent.
+String liveLanguageFor(String tag) {
+  final parts = tag.replaceAll('_', '-').split('-');
+  final language = parts.first.toLowerCase();
+  final rest = parts.skip(1).map((p) => p.toLowerCase()).toSet();
+  return switch (language) {
+    'en' => 'en-GB',
+    'zh' =>
+      rest.intersection({'hant', 'tw', 'hk', 'mo'}).isNotEmpty
+          ? 'zh-Hant'
+          : 'zh-Hans',
+    'pt' => rest.contains('pt') ? 'pt-PT' : 'pt-BR',
+    _ => language,
+  };
+}
+
+/// How she should sound in [language] (a Live API code from
+/// [liveLanguageFor]).
+String accentFor(String language) => language == 'en-GB'
+    ? 'with a neutral, well-spoken London accent (standard British English).'
+    : 'with the natural, standard accent of a native speaker of that language.';
+
 /// Opens a live session for [language] whose audio and turn ends are
 /// reported to the given callbacks.
 typedef LiveSessionOpener = LiveSession Function({
@@ -93,14 +123,16 @@ class LiveGuideVoice implements GuideVoice {
       return fallback.speak(text, languageTag, onWord: onWord, onDone: onDone);
     }
     final u = _current = _Utterance(text, onWord, onDone);
-    final session = await _sessionFor(languageTag);
+    final language = liveLanguageFor(languageTag);
+    final session = await _sessionFor(language);
     if (!identical(_current, u)) return; // stopped meanwhile
     if (session == null) return _fallBack(u, languageTag);
     u.turn = ++_turnsSent;
     session.sendText(
       'Read the following words aloud exactly as written, word for word, in a '
-      'warm and natural voice, in the language they are written in. Do not '
-      'add, change or leave out anything, and say nothing else:\n\n$text',
+      'warm and natural voice, in the language they are written in, '
+      '${accentFor(language)} Do not add, change or leave out anything, and '
+      'say nothing else:\n\n$text',
     );
     u.noAudio = Timer(firstAudioWithin, () {
       if (identical(_current, u) && u.startedAt == null) {

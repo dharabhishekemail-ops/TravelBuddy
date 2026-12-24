@@ -110,7 +110,9 @@ class _FaceTestScreenState extends State<FaceTestScreen> {
         actions: ActionScope.of(context),
         worker: widget.worker,
         connect: widget.connectLive,
-        language: Localizations.localeOf(context).toLanguageTag(),
+        language: liveLanguageFor(
+          Localizations.localeOf(context).toLanguageTag(),
+        ),
         voice: faceTestVoice,
         onAudio: _onAudio,
         onInterrupted: _onInterrupted,

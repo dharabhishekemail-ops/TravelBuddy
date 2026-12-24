@@ -184,6 +184,12 @@ void main() {
     final ask = (r.t.sent.last['realtimeInput'] as Map)['text'] as String;
     expect(ask, contains('exactly as written'));
     expect(ask, endsWith(text));
+    // English in a British accent: the language code conditions it.
+    expect(ask, contains('London accent'));
+    final pass = r.worker.calls.firstWhere(
+      (c) => c.$2.path == '/v1/live/token',
+    );
+    expect((jsonDecode(pass.$4!) as Map)['language'], 'en-GB');
     expect(r.passes, 1);
 
     // Her audio: 2 s, all of it at once, then the turn ends.
@@ -320,6 +326,21 @@ void main() {
     expect((jsonDecode(second.$4!) as Map)['language'], 'ja');
     expect((jsonDecode(second.$4!) as Map)['voice'], linaVoice);
     await r.voice.close();
+  });
+
+  test('each language with its own accent; English British', () {
+    expect(liveLanguageFor('en'), 'en-GB');
+    expect(liveLanguageFor('en-US'), 'en-GB');
+    expect(liveLanguageFor('zh-CN'), 'zh-Hans');
+    expect(liveLanguageFor('zh-Hans'), 'zh-Hans');
+    expect(liveLanguageFor('zh-TW'), 'zh-Hant');
+    expect(liveLanguageFor('zh_Hant'), 'zh-Hant');
+    expect(liveLanguageFor('pt'), 'pt-BR');
+    expect(liveLanguageFor('pt-PT'), 'pt-PT');
+    expect(liveLanguageFor('pl'), 'pl');
+    expect(liveLanguageFor('bn-IN'), 'bn');
+    expect(accentFor('en-GB'), contains('London'));
+    expect(accentFor('pl'), contains('native speaker'));
   });
 
   testWidgets('the guide page uses the live voice when the app set it up', (
