@@ -17,6 +17,26 @@ UC-84..87.  Scenarios: app/test/bdd/features/travel_agent.feature (pending until
 Apple: real-world travel services must not use in-app purchase (App Review Guidelines 3.1.3(e), read 25-Dec-2026: "you must use purchase methods other than in-app purchase"); paying the
 provider through Duffel Cards fits.
 
+### India (25-Dec-2026): Duffel's sign-up does not list India
+
+Abhishek found India missing from Duffel's sign-up.  Duffel's help centre lists 22 countries for Duffel Payments
+(the UK, most of the EU, Australia, the United States) and says it may work with a company registered in one of
+them (help.duffel.com, via search; not read directly).  Consequences and options, for Abhishek's decision:
+
+* **Ask Duffel** whether an India-based founder can use test mode and, later, live (one email; free).
+* **Phase 1 without booking**: plan with real prices and hand off to the provider for booking (AGT-04 allows a
+  hand-off).  Price sources that take affiliates: Travelpayouts (Aviasales flight data, cached up to 7 days, and a
+  live flight search for partners; hotel rates; registration and a token; India eligibility to confirm), Kiwi.com
+  (affiliate request), Booking.com and Agoda affiliate links.  Income: commissions on hand-off bookings.
+* **In-app booking from India**: Indian B2B suppliers (TBO, Tripjack) need a registered agency with a trade licence,
+  verification and payment terms (a prepaid deposit or credit line; a reseller claims about INR 2 lakh, unverified),
+  and certification before live access.
+* **A company in a Duffel country** (for example a UK limited company) would open Duffel fully: a cost and legal
+  decision.
+
+The architecture below does not change: providers are server adapters, so the first source can be an affiliate
+price API and Duffel or an Indian supplier can be added later without an app release.
+
 ## 2. Architecture
 
 ```
