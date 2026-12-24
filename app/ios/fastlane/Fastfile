@@ -29,7 +29,9 @@ platform :ios do
       team_id: ENV.fetch("APPLE_TEAM_ID"),
       git_url: ENV.fetch("MATCH_GIT_URL"),
       git_basic_authorization: ENV.fetch("MATCH_GIT_BASIC_AUTHORIZATION"),
-      storage_mode: "git"
+      storage_mode: "git",
+      # travelbuddy-certs was created with a README on "main"; match's default branch is "master".
+      git_branch: "main"
     )
 
     profile_name = ENV.fetch("sigh_#{bundle_id}_appstore_profile-name")
