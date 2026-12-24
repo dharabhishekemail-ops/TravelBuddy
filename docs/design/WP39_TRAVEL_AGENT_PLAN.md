@@ -34,6 +34,20 @@ them (help.duffel.com, via search; not read directly).  Consequences and options
 * **A company in a Duffel country** (for example a UK limited company) would open Duffel fully: a cost and legal
   decision.
 
+Checked on Abhishek's links (25-Dec-2026):
+
+* developers.booking.com lists four APIs: Demand (approved partners), Connectivity (property software), Metasearch
+  Connect (metasearch providers) and Data Portability (a user moving their own data).  None is open to an app like
+  ours without a partnership.
+* The FlightsLogic "MakeMyTrip API integration" page is a travel-software vendor's marketing: it describes supplying
+  inventory to MakeMyTrip ("Activity XML Out") and serves "EXCLUSIVELY travel agencies".  It shows no MakeMyTrip API
+  for outside apps.
+* Unofficial "Airbnb API" / "Booking.com API" services (scrapers and wrappers on Apify, RapidAPI, SearchApi and
+  similar) are **not usable**: Apple's App Review Guideline 5.2.2 (read 25-Dec-2026) requires that an app using or
+  displaying a third-party service's content be "specifically permitted to do so under the service's terms of use",
+  with authorization provided on request; Airbnb's and Booking.com's terms do not permit this, the data cannot be
+  booked, and it can stop without notice.  Only providers that authorize us (contract or affiliate terms) qualify.
+
 The architecture below does not change: providers are server adapters, so the first source can be an affiliate
 price API and Duffel or an Indian supplier can be added later without an app release.
 
