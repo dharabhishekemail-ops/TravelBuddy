@@ -86,6 +86,7 @@ class LiveSession extends ChangeNotifier {
     this.voice,
     this.onAudio,
     this.onInterrupted,
+    this.onTurnComplete,
   }) : _connect = connect ?? WebSocketTransport.connect;
 
   final ActionRegistry actions;
@@ -99,6 +100,9 @@ class LiveSession extends ChangeNotifier {
 
   /// The traveler started talking over Lina: stop playing her at once.
   final VoidCallback? onInterrupted;
+
+  /// Lina finished a turn: all of its audio has arrived.
+  final VoidCallback? onTurnComplete;
 
   LiveTransport? _transport;
   StreamSubscription<String>? _sub;
@@ -265,7 +269,10 @@ class LiveSession extends ChangeNotifier {
     if (c['interrupted'] == true) {
       onInterrupted?.call();
     }
-    if (c['turnComplete'] == true) _turnDone = true;
+    if (c['turnComplete'] == true) {
+      _turnDone = true;
+      onTurnComplete?.call();
+    }
   }
 
   bool _turnDone = false;

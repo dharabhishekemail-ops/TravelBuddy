@@ -22,6 +22,7 @@ import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import 'guide_face.dart';
 import 'guide_name.dart';
+import 'live_guide_voice.dart';
 import 'visemes.dart';
 
 /// Whether to offer the test on the guide page.  Set by main() to ask the
@@ -32,7 +33,7 @@ Future<bool> Function()? faceTestAvailable;
 WorkerClient? faceTestWorker;
 
 /// Lina's voice for the preset face (a woman), one of Gemini's prebuilt voices.
-const faceTestVoice = 'Sulafat';
+const faceTestVoice = linaVoice;
 
 class FaceTestScreen extends StatefulWidget {
   const FaceTestScreen({

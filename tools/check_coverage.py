@@ -20,6 +20,9 @@ FILE_EXCEPTIONS: dict[str, str] = {
     "lib/conversation/livekit_face_room.dart":
         "WebRTC and LiveKit's native code run only on a phone; FaceSession, which makes every decision, is tested "
         "with a fake room (test/conversation/face_session_test.dart).",
+    "lib/conversation/voice_output.dart":
+        "PhonePcmOutput drives the phone's speaker and the app's native audio-focus channel; LiveGuideVoice, which "
+        "decides what plays and when, is tested with a fake output (test/guide/live_guide_voice_test.dart).",
 }
 
 

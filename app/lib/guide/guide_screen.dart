@@ -7,7 +7,9 @@ import 'guide_name.dart';
 import '../theme/tb_theme.dart';
 import 'guide_face.dart';
 import 'guide_voice.dart';
+import '../core/action_registry.dart';
 import 'face_test_screen.dart';
+import 'live_guide_voice.dart';
 import 'visemes.dart';
 import 'guide_profile.dart';
 import 'guide_profile_screen.dart';
@@ -69,7 +71,18 @@ class GuideScreen extends StatefulWidget {
 }
 
 class _GuideScreenState extends State<GuideScreen> {
-  late final GuideVoice _voice = widget.voice ?? sharedGuideVoice;
+  // Made on first use: Lina's live voice where the app set one up and the
+  // page has the app's actions, else the phone's voice.
+  GuideVoice? _made;
+  GuideVoice get _voice =>
+      _made ??= widget.voice ?? _liveVoice() ?? sharedGuideVoice;
+
+  GuideVoice? _liveVoice() {
+    final make = liveGuideVoiceFor;
+    final scope = context.getInheritedWidgetOfExactType<ActionScope>();
+    return make == null || scope == null ? null : make(scope.registry);
+  }
+
   final _timeline = VisemeTimeline();
   Timer? _frames;
   bool _speaking = false;
@@ -112,7 +125,12 @@ class _GuideScreenState extends State<GuideScreen> {
     _closed = true;
     _frames?.cancel();
     _estimateAfter?.cancel();
-    if (_speaking) unawaited(_voice.stop().catchError((Object _) {}));
+    final voice = _made;
+    if (voice is LiveGuideVoice) {
+      unawaited(voice.close().catchError((Object _) {}));
+    } else if (_speaking && voice != null) {
+      unawaited(voice.stop().catchError((Object _) {}));
+    }
     super.dispose();
   }
 

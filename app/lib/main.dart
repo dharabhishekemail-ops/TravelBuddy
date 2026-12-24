@@ -2,7 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'conversation/worker_client.dart';
+import 'conversation/live_session.dart';
+import 'conversation/voice_output.dart';
 import 'guide/face_test_screen.dart';
+import 'guide/guide_voice.dart';
+import 'guide/live_guide_voice.dart';
 import 'guide/guide_profile.dart';
 import 'kids/child_card_book.dart';
 import 'medication/medication_book.dart';
@@ -22,6 +26,21 @@ Future<void> main() async {
   final worker = WorkerClient(Uri.parse(travelBuddyServer));
   faceTestWorker = worker;
   faceTestAvailable = () async => (await worker.config()).faceEnabled;
+  // Lina speaks on her own page with her live voice (WP-11), the phone's voice
+  // standing in when the live voice is not available.
+  liveGuideVoiceFor = (actions) => LiveGuideVoice(
+    open: ({required language, required onAudio, required onTurnComplete}) =>
+        LiveSession(
+          actions: actions,
+          worker: worker,
+          language: language,
+          voice: linaVoice,
+          onAudio: onAudio,
+          onTurnComplete: onTurnComplete,
+        ),
+    output: PhonePcmOutput(),
+    fallback: sharedGuideVoice,
+  );
   runApp(
     TravelBuddyApp(
       settings: settings,
