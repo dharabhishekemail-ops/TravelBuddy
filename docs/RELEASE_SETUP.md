@@ -110,6 +110,13 @@ Google's free trial, so never click "Upgrade"), Generative Language API enabled,
 restricted to that API, stored only as the Worker secret.  Free-tier terms: prompts may be used by Google, so
 testing uses made-up data only.  Billing (below) comes only together with in-app talk-time purchases.
 
+**Changed 24-Dec-2026 (evening):** Google refused every live conversation with "prepayment credits are depleted":
+AI Studio lists `travelbuddy-518714` as "Free trial - Prepay required" (the Cloud free trial puts a project under
+the Prepay rules).  The Worker's `GEMINI_API_KEY` is now the key "TravelBuddy server (free)" of the project
+`gen-lang-client-0785811482` ("Default Gemini Project", Billing Tier "Free tier") in the same Google account.  The
+end-to-end check (Actions > Worker > Run workflow, Smoke test) then passed: Simli's room and Gemini Live setup.
+Never "Activate billing", "Set up billing" or "Buy credits" for testing.
+
 Now, for Lina's live voice:
 
 1. console.cloud.google.com: new project `travelbuddy`.  APIs & Services > Library: enable **Generative
