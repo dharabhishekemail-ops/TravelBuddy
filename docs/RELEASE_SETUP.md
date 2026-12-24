@@ -67,7 +67,9 @@ The first run of `Release iOS` with `readonly: false` creates the Apple Distribu
 Store profile through the API key and pushes them to `travelbuddy-certs`.  Apple allows a limited number of
 distribution certificates per team; match reuses the one it created from then on.
 
-## D. Backend (Cloudflare): the server is written and tested (`worker/`, 22-Dec-2026)
+## D. Backend (Cloudflare): done 24-Dec-2026, live at `https://travelbuddy.dhar-abhishek-email.workers.dev`
+
+Steps 1-4 are done (account, token, GitHub secrets, first deploy with setup).  Step 5 waits for part E.
 
 1. Create a free Cloudflare account (no card).  Note the **Account ID** shown on the right of the
    Workers & Pages overview.
