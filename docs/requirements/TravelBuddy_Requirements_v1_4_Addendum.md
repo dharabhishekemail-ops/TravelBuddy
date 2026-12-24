@@ -138,7 +138,7 @@ Acceptance:
 * Flights: Duffel offers self-serve search and booking (about USD 3 per order + 1 % per comparison sites);
   Amadeus' free self-service portal closed on 17-Jul-2026; Skyscanner is partner-only price search; Kiwi.com by
   affiliate request.
-* Apple's App Review Guidelines: physical goods and services used outside the app (such as travel) must not use
+* Apple's App Review Guidelines 3.1.3(e): physical goods and services used outside the app (such as travel) must not use
   in-app purchase; the traveler pays the provider.
 * Selling flights can bring travel-seller rules in some countries (for example the UK's ATOL); to be checked
   before in-app booking.

@@ -1,0 +1,99 @@
+# WP-39 plan: Lina as travel agent, and offers without app releases (25-Dec-2026)
+
+Requirements: AGT-01..06, OFR-01..02 (docs/requirements/TravelBuddy_Requirements_v1_4_Addendum.md).  Use cases
+UC-84..87.  Scenarios: app/test/bdd/features/travel_agent.feature (pending until each part exists).
+
+## 1. Providers, from their own documentation (read 25-Dec-2026)
+
+| Need | Provider | What its docs say | Use |
+|---|---|---|---|
+| Flights: search and book | **Duffel** (duffel.com/docs) | Sign up yourself; a **test access token** at once ("Duffel Airways" test airline).  Flow: offer request (slices + passengers; ages for under-18s) -> offers (they go stale quickly: re-fetch the chosen one) -> order (passenger details + payment).  Legal notices must be shown during and after checkout.  Uses Duffel's own IATA accreditations ("Managed Content"), so no accreditation of our own | Phase 1 |
+| Flights: price | Duffel pricing page | **USD 3 per confirmed order + 1 % of order value** (Managed Content) + USD 2 per paid extra (bag, seat) + **USD 0.005 per search beyond 1,500 searches per order in the month** + 2 % on currency conversion | Cost model below |
+| Stays: search and book | **Duffel Stays** | "Request access to Duffel Stays"; flow: search (latitude/longitude + radius, dates, guests) -> rates -> final quote -> booking; same legal-notice duty.  Income: a **share of the provider's commission on completed stays** (after check-out); sales contact for terms | Phase 2, once access is granted |
+| Stays: Booking.com | Booking.com Demand API | Search, availability, booking; a sandbox exists, but **even the sandbox needs Managed Affiliate Partner credentials** from an account manager after a contract | Later, if a partnership is signed |
+| Stays: Airbnb | - | No public guest API (third-party guides) | Not possible |
+| Paying | **Duffel Cards** | Duffel's card form captures the card on Duffel's PCI DSS Level 1 servers, runs 3-D Secure, and the traveler **pays the airline or accommodation provider directly**; card data never reaches our app or server | Phase 3 |
+
+Apple: real-world travel services must not use in-app purchase (App Review Guidelines 3.1.3(e), read 25-Dec-2026: "you must use purchase methods other than in-app purchase"); paying the
+provider through Duffel Cards fits.
+
+## 2. Architecture
+
+```
+ Lina (Gemini Live)  ──actions──>  ActionRegistry (app)  <──taps──  Plan screen
+                                         │
+                                         ▼
+                         TravelBuddy server (Cloudflare Worker)
+                     /v1/travel/*  ── provider adapters ──>  Duffel (flights, stays, cards)
+                     /v1/offers    ── offers catalogue (KV)     later: Booking.com, others
+```
+
+* **Provider keys stay on the server** (`DUFFEL_ACCESS_TOKEN` as a Worker secret: the test token first), like
+  Gemini and Simli.  One "travel supply" interface on the server: `searchFlights`, `getOffer`, `searchStays`,
+  `getRates`, `quoteStay`, `createOrder`, `getOrder`, `cancel`.  A new provider is a server change, never an app
+  release.
+* **Lina's abilities are app actions** (HUM-03: the screen and Lina use the same ones):
+  `trip.brief.update` (look), `travel.flights.search` / `travel.stays.search` (look), `plan.compose` (look),
+  `plan.select` (change, with Undo), `booking.prepare` (commit: only the traveler's tap books), `offers.find`
+  (look).  Their declarations go to Gemini from the server's tool list, as today.
+* **Numbers come from code, never from the model.**  A plan engine (Dart, tested) allocates the budget, adds up
+  the totals and checks "within budget"; Lina reads its results as facts (the never-guess rule).  The live check
+  that her spoken numbers appear on the screen applies here too.
+* **Money:** the budget in the traveler's currency; provider prices in the provider's currency; conversion shown
+  with its rate, source and date.  Which rate source (the provider's or a published reference rate) is decided in
+  phase 1.
+* **Search cost guard:** in live mode Duffel charges USD 0.005 per search beyond 1,500 per order in the month, so
+  before any orders every live search costs.  Searches are cached on the server (same request within minutes),
+  capped per install per day (Usage Durable Object, as for live voice), and phase 1 runs on the free test token.
+* **Offers catalogue (OFR-01):** entries in a Cloudflare KV namespace, edited without a deploy (dashboard or a
+  signed admin route); each entry validated against a schema on read, invalid entries ignored and logged:
+
+  ```json
+  {"id": "stays-jp-apr-10", "enabled": true, "provider": "duffel-stays",
+   "applies_to": {"kind": "stay", "countries": ["JP"], "check_in": ["2027-04-01", "2027-04-30"],
+                  "min_total": {"amount": 50000, "currency": "INR"}},
+   "benefit": {"type": "percent", "value": 10}, "apply": {"type": "provider-rate", "code": "..."},
+   "valid": ["2027-01-01", "2027-03-31"], "terms_url": "https://...", "source": "Provider newsletter 2027-01"}
+  ```
+
+  The server matches entries against a plan; the app draws them with one generic card; `booking.prepare`
+  re-checks the offer with the provider (OFR-02).
+
+## 3. Screens
+
+* **Plan** (one page): the brief card (fields as Lina fills them), the budget bar (flights, stay, estimates,
+  margin; tap for the breakdown), the flight and stay choices with "why", and "what I could not meet".
+* **Options** (per part): three cards, filters, compare side by side, Undo.
+* **Checkout:** passenger names as on the passports, the full price with every fee, terms and Duffel's notices;
+  the card form (Duffel's component in a web view); the traveler's tap; then the booking status.
+* **Trip and wallet:** confirmations with the provider reference, reminders (AGT-05).
+
+## 4. Phases
+
+| Phase | Builds | Done when | Needs from Abhishek |
+|---|---|---|---|
+| 1. Plan with real flight quotes (test mode) | Server: Duffel flights adapter, caching, caps; app: brief, plan engine, Plan and Options screens, the actions, Lina's tools; offers catalogue v1 | AGT-01, AGT-02, AGT-03 and OFR-01 scenarios run; a plan to Japan within a budget uses live test quotes; an offer added in KV shows without an app release | A free Duffel account and its **test** token as the Worker secret `DUFFEL_ACCESS_TOKEN` |
+| 2. Stays | Duffel Stays adapter (search, rates, quote), hand-off links where no API | Stays options in the plan; hand-off opens the provider with the choice filled in | Request Duffel Stays access |
+| 3. Checkout in test mode | Duffel Cards form, 3-D Secure, orders, notices, booking status, after-booking (trip, wallet, reminders, changes) | AGT-04, AGT-05, AGT-06 and OFR-02 scenarios run against Duffel's test airline with test cards | - |
+| 4. Live | Live token, fees passed into prices or absorbed, support and refunds process, privacy policy and App Store / Play privacy labels (passport names and dates of birth go to Duffel and the airline) | First real booking end to end | Duffel live account (its checks), the fee decision, travel-seller rules per launch country (for example the UK's ATOL), support process |
+
+## 5. Costs (from Duffel's pricing page; Abhishek's decisions)
+
+* Test mode: no charges stated for test bookings.
+* Live, per flight order: USD 3 + 1 % of the order (+ USD 2 per paid bag or seat, + 2 % if currency is converted).
+  On a INR 1,00,000 return ticket: about USD 3 + INR 1,000, roughly INR 1,260 at INR 88 per dollar.  Under the
+  pay-as-used rule this goes into the traveler's price or our margin, never Abhishek's pocket.
+* Live searches beyond 1,500 per order a month: USD 0.005 each (1,000 extra searches = USD 5).
+* Stays: income, not cost (a share of commission on completed stays).
+
+## 6. Risks and how the plan meets them
+
+| Risk | Answer |
+|---|---|
+| Lina states a wrong price | Prices only from provider quotes through the plan engine; the live sync check fails a spoken number the screen does not show |
+| Offers go stale (Duffel: "quickly") | Re-fetch on choice and again at checkout; the screen shows the quote time |
+| Partial booking (flight yes, stay no) | Separate orders, each shown booked only on the provider's confirmation; plain next steps (AGT-04) |
+| Card data liability | Duffel Cards only: card data never touches our app or server |
+| App Store rejection | Provider payment, not in-app purchase (3.1.3(e)); no test labels on shipped screens; privacy labels updated in phase 4 |
+| Search bills | Caching, per-install caps, test mode until phase 4 |
+| Commission bias | Ranking by the traveler's criteria in code; commission shown (AGT-06), tested |
