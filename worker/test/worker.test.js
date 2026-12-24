@@ -45,12 +45,14 @@ test('live conversation is off unless explicitly on, and caps default to none', 
     { live: { enabled: false, model: 'gemini-4-live' } });
 });
 
-test('the shipped configuration keeps live conversation off', async () => {
+test('the shipped configuration keeps live conversation off, with the agreed testing limits', async () => {
   const { readFileSync } = await import('node:fs');
   const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
   assert.match(toml, /^LIVE_ENABLED = "false"$/m);
-  for (const cap of ['DAILY_TOKEN_CAP', 'INSTALL_DAILY_TOKENS', 'IP_DAILY_TOKENS', 'IP_DAILY_INSTALLS']) {
-    assert.match(toml, new RegExp(`^${cap} = "0"$`, 'm'), cap);
+  // Changing these is Abhishek's decision (24-Dec-2026: 20 a day, 5 per phone, 10 per network, 3 installs).
+  for (const [cap, n] of [['DAILY_TOKEN_CAP', 20], ['INSTALL_DAILY_TOKENS', 5], ['IP_DAILY_TOKENS', 10],
+    ['IP_DAILY_INSTALLS', 3]]) {
+    assert.match(toml, new RegExp(`^${cap} = "${n}"$`, 'm'), cap);
   }
 });
 

@@ -69,7 +69,7 @@ distribution certificates per team; match reuses the one it created from then on
 
 ## D. Backend (Cloudflare): done 24-Dec-2026, live at `https://travelbuddy.dhar-abhishek-email.workers.dev`
 
-Steps 1-4 are done (account, token, GitHub secrets, first deploy with setup).  Step 5 waits for part E.
+Steps 1-5 are done (24-Dec-2026): account, token, GitHub secrets, first deploy with setup, and the Gemini key as the Worker secret `GEMINI_API_KEY` (`/health`: `"gemini":true`).
 
 1. Create a free Cloudflare account (no card).  Note the **Account ID** shown on the right of the
    Workers & Pages overview.
@@ -92,6 +92,11 @@ month at the very most).  Counted one request at a time, so parallel requests ca
 `LIVE_ENABLED` back to `"false"` stops new conversations at once without an app release.
 
 ## E. Google Cloud: Gemini now (WP-11, approved 21-Dec-2026), Maps later (WP-15, WP-20)
+
+**Done 24-Dec-2026 for testing:** project `travelbuddy-518714` (no billing account attached; the account is in
+Google's free trial, so never click "Upgrade"), Generative Language API enabled, an API key "TravelBuddy server"
+restricted to that API, stored only as the Worker secret.  Free-tier terms: prompts may be used by Google, so
+testing uses made-up data only.  Billing (below) comes only together with in-app talk-time purchases.
 
 Now, for Lina's live voice:
 

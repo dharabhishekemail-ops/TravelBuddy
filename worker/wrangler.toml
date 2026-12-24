@@ -14,12 +14,14 @@ LIVE_MODEL = "gemini-4-live"
 # Off until Abhishek sets the caps below (a money decision: docs/RELEASE_SETUP.md D).  Only "true" turns live
 # conversation on; "false" is also the kill switch (NFR-05), effective at once without an app release.
 LIVE_ENABLED = "false"
-# Budget guard, counted in the Usage Durable Object.  0 = none allowed.  Each conversation lasts at most 30
+# Budget guard, counted in the Usage Durable Object.  0 = none allowed.  Testing limits agreed 24-Dec-2026 for
+# Abhishek's own tests on the free-tier key (no billing: nothing can be charged).  Before real travelers, each
+# phone's limit becomes the talk time it bought (docs/research/WP11_COSTS.md).  Each conversation lasts at most 30
 # minutes, so a day's worst case is DAILY_TOKEN_CAP x 30 minutes of Gemini Live (about USD 0.0128/min).
-DAILY_TOKEN_CAP = "0"
-INSTALL_DAILY_TOKENS = "0"
-IP_DAILY_TOKENS = "0"
-IP_DAILY_INSTALLS = "0"
+DAILY_TOKEN_CAP = "20"
+INSTALL_DAILY_TOKENS = "5"
+IP_DAILY_TOKENS = "10"
+IP_DAILY_INSTALLS = "3"
 
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]
