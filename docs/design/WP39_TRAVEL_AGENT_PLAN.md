@@ -51,6 +51,27 @@ Checked on Abhishek's links (25-Dec-2026):
 The architecture below does not change: providers are server adapters, so the first source can be an affiliate
 price API and Duffel or an Indian supplier can be added later without an app release.
 
+### Store rules that bind every choice (Abhishek, 25-Dec-2026: "We won't do anything that disallows that")
+
+| Rule | Apple App Review Guidelines (read 25-Dec-2026) | Google Play policy (read 25-Dec-2026) |
+|---|---|---|
+| Paying for travel | 3.1.3(e): goods and services used outside the app "must use purchase methods other than in-app purchase" | Payments policy: Play billing "must not be used" for "physical services (such as transportation services ... airfare ...)" |
+| Lina's talk time and the video face (digital, used in the app) | In-app purchase (3.1.1) | Play billing (Payments policy) |
+| Using another service's listings or prices | 5.2.2: the app must be "specifically permitted to do so under the service's terms of use"; authorization on request | Intellectual Property policy: content must be our own "or that you have the necessary licenses and/or permissions to use it" |
+
+So: travel is paid to the provider (never through in-app purchase); talk time is sold through each store's in-app
+purchase; every provider is one that authorizes us by contract or affiliate terms.
+
+### How the travel agent earns money (for Abhishek's choice)
+
+| Way | How it pays | What it needs | When |
+|---|---|---|---|
+| Commissions on hand-off bookings | The provider pays a commission when a traveler books through our link | An affiliate programme that accepts an India-based partner and allows app use (Booking.com, Agoda, Travelpayouts: terms to confirm) | Soonest: phase 1 |
+| Margin or a service fee on in-app bookings | Added to the price the traveler pays the provider; shown as a fee | Duffel (a company in one of its countries, or Duffel's agreement) or an Indian B2B supplier (registered agency, verification, deposit) | Phase 3-4 |
+| Stays profit share | A share of the provider's commission after check-out | Duffel Stays access (or a stays partner) | Phase 2 |
+| Lina's talk-time packs | In-app purchase (Apple and Google), already decided 24-Dec-2026; a dearer video-face pack possible | REV-02 | With live conversation |
+| Offers | Providers may pay for placement only if it is labelled and never changes the ranking (AGT-06) | Offers catalogue (OFR-01) | Phase 1 onward |
+
 ## 2. Architecture
 
 ```
