@@ -1,0 +1,59 @@
+# A natural, video-like face for Lina: options and official prices, 24-Dec-2026
+
+Why: Abhishek tested the guide preview on 24-Dec: "LipSync is like a Cartoon character speaking ... Voice also seemed
+less natural".  Both are expected from what ships today (docs/research/AVATAR_ON_DEVICE.md): six still mouth pictures
+swapped in turn, driven by the phone's text-to-speech, which reports only when each word starts.  Commit ff22ad6 made
+the lips move through each word and on phones that report no word timings; that is timing, not realism.
+
+## Two separate problems
+
+1. **Voice.**  Fixed by the already approved live voice (WP-11, Gemini Live): a natural AI voice, paid by travelers'
+   talk time.  It also gives the app Lina's actual audio, which any face below needs.  No new decision.
+2. **Face.**  A video-like face needs a neural face animator.  That is the decision below.
+
+## Cloud streaming avatars: the app sends Lina's audio, gets a talking-face video back
+
+Read from each vendor's own pricing page on 24-Dec-2026 (simli.com/pricing, liveavatar.com/pricing, anam.ai/pricing,
+tavus.io/pricing).  USD; prices change, so re-read before buying.
+
+| Vendor | Per minute, face only (our voice) | Plans | Concurrency | Notes |
+|---|---|---|---|---|
+| **Simli** | **$0.01** (Hobby) to $0.009 (Scale); $0.005 enterprise | Free 50 min/month; Hobby $10 = 1,000 min; Pro $49 = 5,500; Scale $249 = 27,500 | 1 / 2 / 10 / 50 sessions | Face only by design: audio in, video out.  Custom avatars from a photo.  "Zero data retention" listed for enterprise.  Its FAQ answers (own voice, commercial use, stored data) load by script and could not be read |
+| **HeyGen LiveAvatar** | **$0.09** (LITE, "bring your own agent"); $0.18 FULL | Free 10 credits (2-min sessions); Essential $99 = 1,100 credits, overage $0.095; Business $475 = 6,000 (about $0.079) | Unlimited on paid plans | 1 custom avatar per paid plan; sessions up to 20 min on Essential |
+| **Anam** | **$0.16** to $0.11 after included minutes; from $0.04 enterprise | Free 30 min, no commercial use; Starter $12 = 50 min; Explorer $49; Growth $299; $999 | 1 on Starter | Billed per second.  Whether it accepts our own audio is not stated on the pricing page |
+| **Tavus** | $0.37 to $0.32 (bundled with its own conversation stack) | Free, Starter, Growth, Enterprise | 3 / 10 streams | "Bring your own LLM", not our own live voice: a poor fit |
+
+### What that does to a 30-minute talk-time pack (planned around INR 99)
+
+Face cost alone, before Gemini, Apple's / Google's share and tax: Simli about $0.30 (roughly INR 25-27 at INR 85-90 a
+dollar); HeyGen LITE about $2.70 (roughly INR 230-245); Anam $3.30-4.80; Tavus about $10.  Only Simli fits beside the
+planned price; the others would need a much higher price or a separate "video" pack.
+
+### What every cloud face means for the app
+
+- Needs network (true already for the live voice) and adds a hop: the face arrives a little after the sound unless the
+  app delays the audio to match (the vendor's video carries its own audio track in most designs).
+- Only Lina's voice goes to the face vendor, never the traveler's microphone.  Still a new processor of data in the
+  privacy policy and App Store privacy label, and a new contract for Abhishek.
+- Flutter needs a WebRTC client (flutter_webrtc is a widely used package) on iOS and Android; to be checked against the
+  vendor's documented protocol before any commitment.
+- The face must be an original, synthetic, rights-cleared portrait (CON-01), with the "AI guide" label always visible.
+- Monthly plan minimums are paid whether travelers talk or not: start on the free tier.
+
+## On the phone, no per-minute cost
+
+- No open-source model was found that runs in real time on both iOS and Android under a licence clearly allowing
+  commercial use (search 24-Dec; Duix was rejected on 14-Dec).  Tencent Cloud's client-side 2D avatar SDK and a
+  commercial Unreal plugin exist; both are commercial SDKs with terms not read.
+- What we can do ourselves, free: drive the existing face from Lina's real audio (loudness and sound changes, many more
+  frames, smooth blending, head and eye movement).  Clearly better than today and in sync with the sound, but still an
+  animated picture, not video.
+
+## Recommendation
+
+1. Build the live voice now (approved).  Drive today's face from the real audio as part of it: free, offline-safe
+   fallback, and needed anyway for low data / no video.
+2. Prototype a cloud face with **Simli on its free tier** (50 min/month, no plan needed): one test screen behind a
+   developer switch, judged by Abhishek on his phones against the video he liked.  Signing up and accepting Simli's terms
+   are Abhishek's actions; no paid plan without his decision.
+3. Decide after seeing it: ship as a "video face" option inside talk time, or stay with the drawn face.
