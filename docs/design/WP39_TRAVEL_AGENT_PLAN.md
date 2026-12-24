@@ -89,6 +89,24 @@ purchase; every provider is one that authorizes us by contract or affiliate term
 * The traveler must pay Agoda directly in their own name ("Reselling" is a material breach): the hand-off model.
 * No scraping, no cloaking, a reasonable look-to-book ratio; no rewards in e-money or crypto.
 
+**Agoda now runs its affiliate programme through CJ** (25-Dec-2026: partners.agoda.com sends new affiliates to
+www.cj.com/en-gb/publisher/partners/agoda, "CJ is Agoda's official affiliate partner"; Abhishek applied, status
+pending).  The terms CJ publishes for Agoda:
+
+* Commission as above: 4 % (up to 50 departed bookings a month), 4.5 % (51-300), 5 % (301+); referral period **1 day**.
+* Tools: "approved links, banners, and tools"; **no hotel-search API is mentioned**.  Live Agoda prices inside the app
+  (the server's /v1/travel/stays/search, built from the Lite API document) need API access confirmed in writing by
+  CJ or Agoda; until then Agoda can only be a hand-off link.
+* "Agoda.com does not allow advertisement on third-party platforms (like search engines, **meta-comparison websites**
+  etc.)": showing Agoda beside other providers in Lina's comparisons needs Agoda's written agreement first.
+* **Incentivized traffic: not allowed** without Agoda's review: TravelBuddy's own rewards or vouchers may not be tied to
+  Agoda bookings (Agoda's own deals, which CJ shares, may be shown as Agoda's).
+* No iframes: Agoda opens in the browser or Agoda's app (the hand-off), never inside a frame of ours.
+* Social media organic only; no bidding on Agoda brand terms; no domain names resembling "Agoda".
+
+Questions for CJ / Agoda in writing: (1) may we use an API for live rates and availability in the app; (2) may a
+trip planner show Agoda options beside other providers' options, ranked by the traveler's criteria.
+
 **Booking.com: not readable automatically** (its affiliate pages answer automated readers with a challenge).  Its
 developer site says API access (Demand API) needs a Managed Affiliate Partner contract; its link-based affiliate
 programme pays a share of Booking.com's commission (third-party figures conflict).  Country and app terms to be
