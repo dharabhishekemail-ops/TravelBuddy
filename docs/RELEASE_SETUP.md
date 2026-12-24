@@ -103,17 +103,6 @@ month at the very most).  Counted one request at a time, so parallel requests ca
 4. Limits are in `worker/wrangler.toml` (6 sessions a day, 4 per phone, 3 minutes each); `FACE_ENABLED = "false"`
    switches the test off at once.
 
-### D3. Agoda affiliate programme (stays for Lina's trip plans, WP-39; from 25-Dec-2026)
-
-1. Sign up as an affiliate at https://partners.agoda.com.  Accepting Agoda's Online Affiliate Agreement is
-   Abhishek's decision (read in full: apps allowed, 4-5 % commission on completed stays, paid in USD from USD 200;
-   docs/design/WP39_TRAVEL_AGENT_PLAN.md).  Name the TravelBuddy app (iOS and Android) as the place it is used.
-2. From the Partner Center: the **site ID** and the **API key**.  Never paste them into a chat or the repository.
-3. Ask the Agoda account manager for the **https** address of the Affiliate Lite API (the document's address is
-   plain http, which the server refuses so the key is never sent unencrypted) and for Agoda's **city ID list**.
-4. Cloudflare -> travelbuddy -> Settings -> Variables and Secrets: secrets `AGODA_SITE_ID`, `AGODA_API_KEY`,
-   `AGODA_API_URL` (the https address).  `/health` then shows `"stays": true`; Claude switches `STAYS_ENABLED` on.
-
 ## E. Google Cloud: Gemini now (WP-11, approved 21-Dec-2026), Maps later (WP-15, WP-20)
 
 **Done 24-Dec-2026 for testing:** project `travelbuddy-518714` (no billing account attached; the account is in

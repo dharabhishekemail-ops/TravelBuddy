@@ -5,13 +5,11 @@
 //   POST /v1/install        a signed install token for this phone
 //   POST /v1/live/token     a locked, short-lived Gemini Live token for one conversation with Lina
 //   POST /v1/face/token     a short-lived Simli session token: Lina's video face for one conversation
-//   POST /v1/travel/stays/search   stays from Agoda's affiliate programme for a city, dates and guests (WP-39)
 //
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
 import { FaceError, faceIdOf, faceRequest, mintFaceToken } from './face.js';
 import { installOf, newInstall } from './install.js';
-import { StaysError, searchStays } from './stays_agoda.js';
 import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
 import { SchemaError, pickTools } from './schema.js';
@@ -51,9 +49,6 @@ export function settings(env) {
     faceDailyCap: intVar(env.FACE_DAILY_SESSIONS, 0),
     faceInstallCap: intVar(env.FACE_INSTALL_DAILY_SESSIONS, 0),
     faceSeconds: Math.min(intVar(env.FACE_SESSION_SECONDS, 0), 1800),
-    staysEnabled: env.STAYS_ENABLED === 'true',
-    staysDailyCap: intVar(env.STAYS_DAILY_SEARCHES, 0),
-    staysInstallCap: intVar(env.STAYS_INSTALL_DAILY_SEARCHES, 0),
   };
 }
 
@@ -83,8 +78,6 @@ const REFUSED = {
   ip: [429, 'address-cap', 'Too many requests from this network today.'],
   face: [429, 'daily-cap', 'Lina\'s video face has reached today\'s limit. Try again tomorrow.'],
   faceinstall: [429, 'install-cap', 'This phone has used today\'s video face sessions.'],
-  stays: [429, 'daily-cap', 'Stay searches have reached today\'s limit. Try again tomorrow.'],
-  staysinstall: [429, 'install-cap', 'This phone has used today\'s stay searches.'],
 };
 
 function refused(key) {
@@ -200,40 +193,6 @@ async function faceToken(request, env, deps) {
   }
 }
 
-async function staysSearch(request, env, deps) {
-  const s = settings(env);
-  if (!s.staysEnabled) return problem(503, 'stays-off', 'Stay search is switched off for now.');
-  if (!env.AGODA_SITE_ID || !env.AGODA_API_KEY || !env.AGODA_API_URL || !env.INSTALL_SIGNING_KEY || !env.USAGE) {
-    return problem(503, 'not-configured', 'The server is not set up for stay search yet.');
-  }
-  const install = await installFrom(request, env, deps);
-  if (!install) return problem(401, 'no-install', 'Register this install (again).');
-  const { body, error } = await readJson(request);
-  if (error) return error;
-  const now = deps.now();
-  const entries = [
-    { key: 'stays', cap: s.staysDailyCap },
-    { key: `staysinstall:${install}`, cap: s.staysInstallCap },
-    { key: `ip:${addressOf(request)}:stays`, cap: s.ipTokenCap },
-  ];
-  let taken;
-  try {
-    taken = await take(env.USAGE, entries, now);
-  } catch {
-    return problem(503, 'counter-unavailable', 'Stay search is busy. Try again in a moment.');
-  }
-  if (!taken.ok) return refused(taken.key);
-  try {
-    const found = await searchStays({ siteId: env.AGODA_SITE_ID, apiKey: env.AGODA_API_KEY, base: env.AGODA_API_URL },
-      body, { fetchImpl: deps.fetch, now: deps.now });
-    return json(200, { ...found, left: s.staysInstallCap - taken.counts[`staysinstall:${install}`] });
-  } catch (e) {
-    await give(env.USAGE, entries.map((x) => x.key), now).catch(() => {});
-    if (e instanceof StaysError) return problem(e.status, e.code, e.message);
-    throw e;
-  }
-}
-
 export async function handle(request, env, deps = {}) {
   const d = { fetch: deps.fetch ?? fetch, now: deps.now ?? Date.now };
   const url = new URL(request.url);
@@ -248,13 +207,11 @@ export async function handle(request, env, deps = {}) {
           installs: Boolean(env.INSTALL_SIGNING_KEY),
           usage: Boolean(env.USAGE),
           face: Boolean(env.SIMLI_API_KEY),
-          stays: Boolean(env.AGODA_SITE_ID && env.AGODA_API_KEY && env.AGODA_API_URL),
         },
       });
     case 'GET /v1/config': {
       const s = settings(env);
-      return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled },
-        stays: { enabled: s.staysEnabled } });
+      return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled } });
     }
     case 'POST /v1/install': {
       if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
@@ -276,11 +233,8 @@ export async function handle(request, env, deps = {}) {
       return liveToken(request, env, d);
     case 'POST /v1/face/token':
       return faceToken(request, env, d);
-    case 'POST /v1/travel/stays/search':
-      return staysSearch(request, env, d);
     default: {
-      const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token', '/v1/face/token',
-        '/v1/travel/stays/search'];
+      const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token', '/v1/face/token'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

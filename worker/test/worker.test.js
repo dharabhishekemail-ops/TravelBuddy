@@ -26,26 +26,25 @@ test('health says what is configured, never a secret', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('cache-control'), 'no-store');
   const text = await res.text();
-  assert.deepEqual(JSON.parse(text).configured, { gemini: true, installs: true, usage: true, face: true, stays: false });
+  assert.deepEqual(JSON.parse(text).configured, { gemini: true, installs: true, usage: true, face: true });
   assert.ok(!text.includes(e.GEMINI_API_KEY) && !text.includes(e.INSTALL_SIGNING_KEY) &&
     !text.includes(e.SIMLI_API_KEY));
   const bare = await (await handle(req('GET', '/health'), {})).json();
-  assert.deepEqual(bare.configured, { gemini: false, installs: false, usage: false, face: false, stays: false });
+  assert.deepEqual(bare.configured, { gemini: false, installs: false, usage: false, face: false });
 });
 
 test('live conversation is off unless explicitly on, and caps default to none', async () => {
   assert.deepEqual(settings({}), { liveEnabled: false, model: 'gemini-4-live', dailyCap: 0, installCap: 0,
-    ipTokenCap: 0, ipInstallCap: 0, faceEnabled: false, faceDailyCap: 0, faceInstallCap: 0, faceSeconds: 0, staysEnabled: false,
-    staysDailyCap: 0, staysInstallCap: 0 });
+    ipTokenCap: 0, ipInstallCap: 0, faceEnabled: false, faceDailyCap: 0, faceInstallCap: 0, faceSeconds: 0 });
   for (const value of [undefined, '', 'yes', 'TRUE', 'false']) {
     const res = await askToken(env({ LIVE_ENABLED: value }), fakeGoogle());
     assert.equal(res.status, 503, String(value));
   }
   assert.deepEqual(await (await handle(req('GET', '/v1/config'), env())).json(),
-    { live: { enabled: true, model: 'gemini-4-live' }, face: { enabled: true }, stays: { enabled: false } });
+    { live: { enabled: true, model: 'gemini-4-live' }, face: { enabled: true } });
   assert.deepEqual(await (await handle(req('GET', '/v1/config'),
     env({ LIVE_ENABLED: 'false', FACE_ENABLED: 'false' }))).json(),
-    { live: { enabled: false, model: 'gemini-4-live' }, face: { enabled: false }, stays: { enabled: false } });
+    { live: { enabled: false, model: 'gemini-4-live' }, face: { enabled: false } });
 });
 
 test('the shipped configuration: live voice and face on for testing, with the agreed limits', async () => {
@@ -63,9 +62,6 @@ test('the shipped configuration: live voice and face on for testing, with the ag
     assert.match(toml, new RegExp(`^${cap} = "${n}"$`, 'm'), cap);
   }
   assert.doesNotMatch(toml, /SIMLI_API_KEY\s*=/);
-  // Stays (Agoda) stay off until Abhishek's Agoda account and an https address exist.
-  assert.match(toml, /^STAYS_ENABLED = "false"$/m);
-  assert.doesNotMatch(toml, /AGODA_API_KEY\s*=/);
 });
 
 test('unknown routes and methods', async () => {

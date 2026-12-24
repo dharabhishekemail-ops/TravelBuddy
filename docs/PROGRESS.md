@@ -41,7 +41,7 @@ Status values: `todo`, `in progress`, `blocked (who, what)`, `done (date)`.
 | WP-34 | Agency distribution | todo | |
 | WP-35 | Destination pack process | todo | |
 | WP-38 | Group travel (v1.3) | todo | Added 8-Dec-2026 |
-| WP-39 | Lina as travel agent, offers (v1.4) | phase 1 started 25-Dec-2026: server stays search from Agoda's affiliate API (`/v1/travel/stays/search`, https only, off until credentials); planned 25-Dec-2026 (docs/design/WP39_TRAVEL_AGENT_PLAN.md: Duffel for flights, stays and card payments; four phases; phase 1 needs a free Duffel test token) | Added 25-Dec-2026 (docs/requirements/TravelBuddy_Requirements_v1_4_Addendum.md); BDD scenarios pending in travel_agent.feature |
+| WP-39 | Lina as travel agent, offers (v1.4) | Agoda left out by Abhishek 25-Dec-2026 (too much trouble: through CJ, no price API, no comparison); planned 25-Dec-2026 (docs/design/WP39_TRAVEL_AGENT_PLAN.md: Duffel for flights, stays and card payments; four phases; phase 1 needs a free Duffel test token) | Added 25-Dec-2026 (docs/requirements/TravelBuddy_Requirements_v1_4_Addendum.md); BDD scenarios pending in travel_agent.feature |
 | WP-P1 | Landing page | todo | |
 | WP-P2 | Interview script | todo | |
 | WP-P3 | Concierge playbook | todo | |
@@ -56,7 +56,6 @@ Play Console account early enough for its 14-day closed test before the planned 
 
 | Item | Where described | Unblocks |
 |---|---|---|
-| Agoda affiliate sign-up, site ID, API key, the https API address and the city ID list (RELEASE_SETUP.md D3) | RELEASE_SETUP.md D3 | WP-39 phase 1: stays in Lina's trip plans |
 | Simli free plan and the `SIMLI_API_KEY` server secret (5 minutes, no card) | RELEASE_SETUP.md D2 | WP-28 video face test on the phones |
 | Install the debug APK from the latest CI run on the Android phone and confirm it opens; then try a trip (Help tab, More > Settings > App language) | RELEASE_SETUP.md, "How to get a build onto your phones" | WP-01 done, WP-06 phone check |
 | Turn on TalkBack on the Android phone and walk Welcome > New trip > Help > emergency numbers; say what was hard | - | WP-06 done (UC-53 smoke path) |

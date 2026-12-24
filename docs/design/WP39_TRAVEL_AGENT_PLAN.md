@@ -72,6 +72,12 @@ purchase; every provider is one that authorizes us by contract or affiliate term
 | Lina's talk-time packs | In-app purchase (Apple and Google), already decided 24-Dec-2026; a dearer video-face pack possible | REV-02 | With live conversation |
 | Offers | Providers may pay for placement only if it is labelled and never changes the ranking (AGT-06) | Offers catalogue (OFR-01) | Phase 1 onward |
 
+### Decision (Abhishek, 25-Dec-2026): Agoda is left out
+
+"Too much trouble....leave AGODA out".  Its programme now runs through CJ, mentions no price API, forbids
+meta-comparison sites and incentives (below).  The server's Agoda stays adapter (commit d464bd3) was removed; it
+can be restored from git if Agoda is ever reconsidered.  The findings stay below for the record.
+
 ### Affiliate programmes, from their official terms (25-Dec-2026)
 
 **Agoda: read in full** (Online Affiliate Agreement v.2023, partners.agoda.com/Content/pdf/Agoda_OnlineAffiliateAgreement.pdf):

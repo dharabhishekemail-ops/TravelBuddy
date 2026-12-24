@@ -4,8 +4,6 @@
 # Secrets (never in this file or the repository; set with `wrangler secret put NAME`):
 #   GEMINI_API_KEY        paid-tier key of the travelbuddy Google Cloud project (RELEASE_SETUP.md E)
 #   INSTALL_SIGNING_KEY   any long random string; signs the install tokens the app keeps
-#   AGODA_SITE_ID, AGODA_API_KEY   Agoda affiliate programme (WP-39), from Agoda's Partner Center
-#   AGODA_API_URL         the https:// address of Agoda's Affiliate Lite API, from Agoda's account manager
 #   SIMLI_API_KEY         Lina's video face (Simli, free plan, no card): docs/research/AVATAR_REALTIME_20261224.md
 name = "travelbuddy"
 main = "src/index.js"
@@ -35,12 +33,6 @@ FACE_DAILY_SESSIONS = "6"
 FACE_INSTALL_DAILY_SESSIONS = "4"
 FACE_SESSION_SECONDS = "180"
 # SIMLI_FACE_ID: unset = Simli's preset Trinity-2 face, until Lina's own original face exists.
-
-# Stays from Agoda's affiliate programme (WP-39 phase 1), off until Abhishek's Agoda account and an https address
-# exist.  Searches cost nothing, but Agoda's agreement asks for a reasonable look-to-book ratio.
-STAYS_ENABLED = "false"
-STAYS_DAILY_SEARCHES = "200"
-STAYS_INSTALL_DAILY_SEARCHES = "30"
 
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]
