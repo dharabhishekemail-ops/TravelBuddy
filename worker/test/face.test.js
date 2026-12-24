@@ -96,6 +96,7 @@ test('Simli refusing or unreachable: a clear status without its text, and the se
     const body = await res.text();
     assert.equal(JSON.parse(body).error, 'face-unavailable');
     assert.ok(!body.includes('abc') && !body.includes('oops'));
+    assert.match(JSON.parse(body).message, /\((401|500|200|no answer)\)\.$/);
   }
   // Every failure gave its session back: the one allowed today still works.
   assert.equal((await askFace(e, simli(), { token })).status, 200);

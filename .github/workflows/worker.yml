@@ -24,6 +24,10 @@ on:
         description: "First-time setup: create the install signing secret"
         type: boolean
         default: false
+      smoke:
+        description: "Smoke test: the app's path end to end (uses one face session and one live pass)"
+        type: boolean
+        default: false
 
 concurrency:
   group: worker-${{ github.ref }}
@@ -103,3 +107,13 @@ jobs:
           curl -fsS "${{ steps.deploy.outputs.url }}/health" | tee health.json
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Health: $(cat health.json)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Smoke test (the app's path, statuses only)
+        if: steps.deploy.outputs.url != '' && inputs.smoke
+        run: |
+          set +e
+          node scripts/smoke.mjs "${{ steps.deploy.outputs.url }}" > smoke.log 2>&1
+          status=$?
+          cat smoke.log
+          { echo '```'; cat smoke.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

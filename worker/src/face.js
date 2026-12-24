@@ -45,7 +45,7 @@ export async function mintFaceToken(apiKey, request, fetchImpl = fetch) {
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch {
-    throw new FaceError(502, 'The face service could not be reached.');
+    throw new FaceError(502, 'The face service could not be reached (no answer).');
   }
   let data = null;
   try {
@@ -55,8 +55,9 @@ export async function mintFaceToken(apiKey, request, fetchImpl = fetch) {
   }
   // Simli's own error text is not passed on: it could echo request details.
   if (!res.ok || typeof data?.session_token !== 'string' || data.session_token.length === 0) {
+    // Only its status number is passed on, so a refusal can be told apart (401: the key) without leaking text.
     throw new FaceError(res.status === 401 || res.status === 403 ? 503 : 502,
-      'The face service refused the session.');
+      `The face service refused the session (${res.status}).`);
   }
   return { sessionToken: data.session_token, seconds: request.maxSessionLength };
 }
