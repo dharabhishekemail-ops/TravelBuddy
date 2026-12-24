@@ -89,20 +89,29 @@ List<Viseme> visemesForWord(String word) {
   return out;
 }
 
+/// About how long [word] takes to say at the speech rate the guide uses (the
+/// phone's voice at rate 0.5, an ordinary speaking pace): roughly 70 ms per
+/// letter, never shorter than a short syllable or longer than a long word.
+Duration spokenLength(String word) {
+  final letters = RegExp(r'\p{L}', unicode: true).allMatches(word).length;
+  final ms = (letters * 70).clamp(180, 900);
+  return Duration(milliseconds: ms);
+}
+
 /// The shape to show at a moment while a word is spoken.
 class VisemeTimeline {
-  VisemeTimeline({this.perShape = const Duration(milliseconds: 90)});
-
-  /// How long each shape is held.
-  final Duration perShape;
-
   List<Viseme> _shapes = const [];
   DateTime? _wordStart;
+  Duration _length = Duration.zero;
 
-  /// The speech engine started saying [word] at [at].
-  void startWord(String word, DateTime at) {
+  /// The speech engine started saying [word] at [at].  Its shapes are spread
+  /// over the time the word takes ([length], or an estimate from its letters),
+  /// so the lips move for the whole word instead of closing after the first
+  /// shapes while the voice is still speaking.
+  void startWord(String word, DateTime at, {Duration? length}) {
     _shapes = visemesForWord(word);
     _wordStart = at;
+    _length = length ?? spokenLength(word);
   }
 
   /// Speech stopped or finished: back to rest.
@@ -111,14 +120,38 @@ class VisemeTimeline {
     _wordStart = null;
   }
 
-  /// The shape at [now]: each of the word's shapes in turn, then rest until
-  /// the next word starts.
+  /// The shape at [now]: the word's shapes in turn across its length, then
+  /// rest until the next word starts.
   Viseme at(DateTime now) {
     final start = _wordStart;
     if (start == null || _shapes.isEmpty) return Viseme.rest;
     final elapsed = now.difference(start);
-    if (elapsed.isNegative) return Viseme.rest;
-    final i = elapsed.inMicroseconds ~/ perShape.inMicroseconds;
-    return i < _shapes.length ? _shapes[i] : Viseme.rest;
+    if (elapsed.isNegative || elapsed >= _length) return Viseme.rest;
+    final i = elapsed.inMicroseconds * _shapes.length ~/ _length.inMicroseconds;
+    return _shapes[i.clamp(0, _shapes.length - 1)];
   }
+}
+
+/// One word of a text, where it is and when it is expected to be heard.
+typedef TimedWord = ({int start, int end, Duration at, Duration length});
+
+/// When each word of [text] is expected to be heard, for phones whose voice
+/// does not report word timings: each word's [spokenLength], a short gap
+/// between words and a longer pause after a comma or full stop.
+List<TimedWord> estimateWords(String text) {
+  final out = <TimedWord>[];
+  var t = Duration.zero;
+  for (final m in RegExp(r'\S+').allMatches(text)) {
+    final word = m.group(0)!;
+    final length = spokenLength(word);
+    out.add((start: m.start, end: m.end, at: t, length: length));
+    t += length + const Duration(milliseconds: 60);
+    if (RegExp(r'[,;:]$').hasMatch(word)) {
+      t += const Duration(milliseconds: 150);
+    }
+    if (RegExp(r'[.!?。！？]$').hasMatch(word)) {
+      t += const Duration(milliseconds: 300);
+    }
+  }
+  return out;
 }

@@ -76,6 +76,16 @@ class _GuideScreenState extends State<GuideScreen> {
   int _wordStart = 0;
   int _wordEnd = 0;
   bool _fellBack = false;
+
+  // Some phones' voices never report which word they are saying.  If none is
+  // reported soon after speech starts, the face follows an estimate of the
+  // words' timing instead of staying still while the voice talks.
+  static const _waitForWords = Duration(milliseconds: 700);
+  Timer? _estimateAfter;
+  bool _heardWord = false;
+  DateTime? _estimateFrom;
+  List<TimedWord> _estimate = const [];
+  int _estimatedWord = -1;
   bool _noVoice = false;
   bool _starting = false;
   bool _closed = false;
@@ -86,6 +96,7 @@ class _GuideScreenState extends State<GuideScreen> {
     // update this screen while it is being closed.
     _closed = true;
     _frames?.cancel();
+    _estimateAfter?.cancel();
     if (_speaking) unawaited(_voice.stop().catchError((Object _) {}));
     super.dispose();
   }
@@ -94,6 +105,8 @@ class _GuideScreenState extends State<GuideScreen> {
     if (_closed || !mounted) return;
     _frames?.cancel();
     _frames = null;
+    _estimateAfter?.cancel();
+    _estimateFrom = null;
     _timeline.stop();
     setState(() {
       _speaking = false;
@@ -163,7 +176,19 @@ class _GuideScreenState extends State<GuideScreen> {
     _frames = still
         ? null
         : Timer.periodic(const Duration(milliseconds: 33), (_) {
-            if (!_closed && mounted) setState(() {});
+            if (!_closed && mounted) setState(_followEstimate);
+          });
+    _heardWord = false;
+    _estimateFrom = null;
+    _estimatedWord = -1;
+    _estimate = estimateWords(text);
+    _estimateAfter?.cancel();
+    _estimateAfter = still
+        ? null
+        : Timer(_waitForWords, () {
+            if (!_heardWord && _speaking && !_closed) {
+              _estimateFrom = widget.clock().subtract(_waitForWords);
+            }
           });
     await _voice.speak(
       text,
@@ -171,6 +196,9 @@ class _GuideScreenState extends State<GuideScreen> {
       onWord: (start, end) {
         if (_closed || !mounted) return;
         if (start < 0 || end > text.length || start >= end) return;
+        // Real word timings: the estimate is not needed.
+        _heardWord = true;
+        _estimateFrom = null;
         _timeline.startWord(text.substring(start, end), widget.clock());
         setState(() {
           _wordStart = start;
@@ -179,6 +207,29 @@ class _GuideScreenState extends State<GuideScreen> {
       },
       onDone: _done,
     );
+  }
+
+  /// With no word timings from the voice, moves the mouth and the caption to
+  /// the word expected at this moment.
+  void _followEstimate() {
+    final from = _estimateFrom;
+    final text = _spoken;
+    if (from == null || text == null || !_speaking) return;
+    final elapsed = widget.clock().difference(from);
+    var i = -1;
+    for (var k = 0; k < _estimate.length; k++) {
+      if (_estimate[k].at <= elapsed) i = k;
+    }
+    if (i < 0 || i == _estimatedWord) return;
+    _estimatedWord = i;
+    final w = _estimate[i];
+    _timeline.startWord(
+      text.substring(w.start, w.end),
+      from.add(w.at),
+      length: w.length,
+    );
+    _wordStart = w.start;
+    _wordEnd = w.end;
   }
 
   Future<void> _stop() async {

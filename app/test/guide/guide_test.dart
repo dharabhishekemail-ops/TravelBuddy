@@ -123,18 +123,52 @@ void main() {
       expect(visemesForWord('123 ...'), isEmpty);
     });
 
-    test('the timeline holds each shape, then rests until the next word', () {
+    test('the timeline spreads a word\'s shapes over the time it takes', () {
       final t0 = DateTime.utc(2027);
+      Duration ms(int n) => Duration(milliseconds: n);
       final line = VisemeTimeline();
       expect(line.at(t0), Viseme.rest);
+      // "map": closed, open, closed over about 210 ms (3 letters x 70 ms).
       line.startWord('map', t0);
       expect(line.at(t0), Viseme.closed);
-      expect(line.at(t0.add(const Duration(milliseconds: 100))), Viseme.open);
-      expect(line.at(t0.add(const Duration(milliseconds: 200))), Viseme.closed);
-      expect(line.at(t0.add(const Duration(milliseconds: 300))), Viseme.rest);
+      expect(line.at(t0.add(ms(100))), Viseme.open);
+      expect(line.at(t0.add(ms(180))), Viseme.closed);
+      expect(line.at(t0.add(ms(215))), Viseme.rest);
       expect(line.at(t0.subtract(const Duration(seconds: 1))), Viseme.rest);
+      // A long word keeps the lips moving for its whole length, never closing
+      // after the first shapes while the voice still speaks.
+      line.startWord('beautiful', t0); // 9 letters: 630 ms
+      final shapes = visemesForWord('beautiful');
+      for (var t = 0; t < 630; t += 20) {
+        expect(line.at(t0.add(ms(t))), isNot(Viseme.rest), reason: '$t ms');
+      }
+      expect(line.at(t0.add(ms(640))), Viseme.rest);
+      expect(shapes.length, greaterThan(2));
+      // A length the engine knows wins over the estimate.
+      line.startWord('map', t0, length: ms(600));
+      expect(line.at(t0.add(ms(300))), Viseme.open);
       line.stop();
       expect(line.at(t0), Viseme.rest);
+    });
+
+    test('word lengths and the timing estimate for silent engines', () {
+      expect(spokenLength('a'), const Duration(milliseconds: 180));
+      expect(spokenLength('trip'), const Duration(milliseconds: 280));
+      expect(spokenLength('x' * 40), const Duration(milliseconds: 900));
+      final words = estimateWords('Hello! I am Lina, your guide.');
+      expect([for (final w in words) w.start], [0, 7, 9, 12, 18, 23]);
+      expect(words.first.at, Duration.zero);
+      // After "Hello!" a full-stop pause; after "Lina," a shorter one.
+      expect(
+        words[1].at,
+        spokenLength('Hello!') + const Duration(milliseconds: 360),
+      );
+      final afterLina = words[4].at - words[3].at;
+      expect(
+        afterLina,
+        spokenLength('Lina,') + const Duration(milliseconds: 210),
+      );
+      expect(estimateWords('   '), isEmpty);
     });
   });
 
@@ -299,6 +333,45 @@ void main() {
   });
 
   group('guide preview', () {
+    testWidgets(
+      'a voice that reports no words still moves the lips, by estimate',
+      (tester) async {
+        final voice = FakeVoice();
+        final clock = FakeClock();
+        await showGuide(tester, voice, clock: clock.call);
+        await tester.tap(find.byKey(const Key('guide-hear')));
+        await tester.pump();
+        // The voice speaks but never says which word: after a short wait the
+        // face follows the estimate.
+        final seen = <Viseme>{};
+        for (var i = 0; i < 90; i++) {
+          clock.now = clock.now.add(const Duration(milliseconds: 33));
+          await tester.pump(const Duration(milliseconds: 33));
+          seen.add(mouthOf(tester));
+        }
+        expect(
+          seen.difference({Viseme.rest}),
+          isNotEmpty,
+          reason: 'the lips moved',
+        );
+        // A real word event takes over from the estimate at once.
+        voice.word!(0, 6); // "Hello!"
+        await tester.pump();
+        expect(mouthOf(tester), Viseme.wide);
+        clock.now = clock.now.add(const Duration(seconds: 3));
+        await tester.pump(const Duration(milliseconds: 33));
+        expect(
+          mouthOf(tester),
+          Viseme.rest,
+          reason: 'no estimate after real words',
+        );
+        await voice.stop();
+        await tester.pump();
+        expect(mouthOf(tester), Viseme.rest);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+
     testWidgets('the guide speaks the greeting with captions and moving lips', (
       tester,
     ) async {
@@ -339,8 +412,9 @@ void main() {
         return true;
       });
       expect(underlined, 'Hello!');
-      // 100 ms later the next shape; then rest once the word is over.
-      clock.now = clock.now.add(const Duration(milliseconds: 100));
+      // The word's two shapes share its length (about 350 ms for "Hello!"):
+      // the second half shows the next shape; then rest once it is over.
+      clock.now = clock.now.add(const Duration(milliseconds: 200));
       await tester.pump(const Duration(milliseconds: 34));
       expect(mouthOf(tester), Viseme.round);
       clock.now = clock.now.add(const Duration(milliseconds: 300));
