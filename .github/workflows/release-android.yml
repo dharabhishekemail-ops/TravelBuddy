@@ -38,7 +38,9 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          # 21: Android's release lint (lintVital) calls List.removeLast(), a Java 21 method, and crashed on 17
+          # while checking image_picker_android (24-Dec-2026).  Debug builds skip that lint, so CI stays on 17.
+          java-version: "21"
 
       - uses: subosito/flutter-action@v2
         with:
