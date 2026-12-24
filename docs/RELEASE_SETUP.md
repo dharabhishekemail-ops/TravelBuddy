@@ -93,6 +93,16 @@ the worst day costs DAILY_TOKEN_CAP x 30 x USD 0.0128 (for example 50 a day: abo
 month at the very most).  Counted one request at a time, so parallel requests cannot get past them.  Setting
 `LIVE_ENABLED` back to `"false"` stops new conversations at once without an app release.
 
+### D2. Simli (Lina's video face, a free-plan test from 24-Dec-2026)
+
+1. Sign up at https://app.simli.com on the free plan (50 minutes a month).  No card, no paid plan: a paid plan is
+   Abhishek's decision.  Accepting Simli's terms is his.
+2. Copy the API key from the dashboard.  Never paste it into a chat, a file or the repository.
+3. Cloudflare dashboard -> Workers & Pages -> travelbuddy -> Settings -> Variables and Secrets -> Add -> type Secret,
+   name `SIMLI_API_KEY`, paste -> Deploy.  `/health` then shows `"face": true`.
+4. Limits are in `worker/wrangler.toml` (6 sessions a day, 4 per phone, 3 minutes each); `FACE_ENABLED = "false"`
+   switches the test off at once.
+
 ## E. Google Cloud: Gemini now (WP-11, approved 21-Dec-2026), Maps later (WP-15, WP-20)
 
 **Done 24-Dec-2026 for testing:** project `travelbuddy-518714` (no billing account attached; the account is in
@@ -118,6 +128,10 @@ bundle ID (iOS).
 
 ## F. Store-wide, before the first submission
 
+* Lina's video face test (WP-28, 24-Dec-2026): the guide page offers "Try Lina's video face (test)" while the
+  server's `FACE_ENABLED` is "true".  Before an App Store / Play submission either set it to "false" (the button
+  disappears without an app release) or turn the test into the real feature: a page labelled "test" fails review
+  guideline 2.1.  A paid Simli plan, its privacy-label and data-safety entries are part of that decision.
 * EU trader status in both consoles, or exclude EU countries from the first release.
 * Age rating questionnaires, data-safety forms, privacy policy URL (I draft; you publish on the GitHub Pages
   site), payout bank and tax forms (W-8BEN for the US, GST position for India).

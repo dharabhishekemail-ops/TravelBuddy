@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lina's live voice and video face talk to the TravelBuddy server, Gemini and Simli (WP-11, WP-28).
+         Flutter adds this only to debug builds; a release build needs it here. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Medicine reminders (MED-03): show notifications, restore them after a reboot,
          and deliver them on time when the traveler allows exact alarms. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>

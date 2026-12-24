@@ -907,4 +907,44 @@ class AppLocalizationsKo extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return '다른 번호: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return '$name의 영상 얼굴 체험하기(테스트)';
+  }
+
+  @override
+  String get faceTestTitle => '영상 얼굴(테스트)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return '$name의 실시간 목소리로 말하는 사실적인 얼굴 테스트입니다. 인터넷을 사용하며, 한 세션은 최대 $minutes분입니다.';
+  }
+
+  @override
+  String get faceTestStart => '시작';
+
+  @override
+  String faceTestSayHello(String name) {
+    return '$name에게 인사해 달라고 하기';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      '짧은 한두 문장으로 따뜻하게 인사하고, 내 여행에서 무엇을 도와줄 수 있는지 알려 줘.';
+
+  @override
+  String get faceTestConnecting => '연결 중…';
+
+  @override
+  String get faceTestEnded => '세션이 끝났어요.';
+
+  @override
+  String get faceTestUnavailable => '지금은 영상 얼굴을 사용할 수 없어요. 나중에 다시 시도해 주세요.';
+
+  @override
+  String get faceTestLimit => '오늘의 영상 얼굴 세션을 모두 사용했어요. 내일 다시 시도해 주세요.';
+
+  @override
+  String get faceTestOffline => '연결이 없어요. 인터넷을 확인하고 다시 시도해 주세요.';
 }

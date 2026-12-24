@@ -936,4 +936,47 @@ class AppLocalizationsTr extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'Ayrıca: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return '$name için video yüzü dene (test)';
+  }
+
+  @override
+  String get faceTestTitle => 'Video yüzü (test)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return '$name adlı rehberin canlı sesiyle konuşan gerçekçi bir yüzün testi. İnternet kullanır ve bir oturum en fazla $minutes dakika sürer.';
+  }
+
+  @override
+  String get faceTestStart => 'Başlat';
+
+  @override
+  String faceTestSayHello(String name) {
+    return '$name adlı rehberden selam vermesini iste';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'Lütfen beni bir iki kısa cümleyle sıcak bir şekilde karşıla ve yolculuğumda neler için yardım edebileceğini söyle.';
+
+  @override
+  String get faceTestConnecting => 'Bağlanıyor…';
+
+  @override
+  String get faceTestEnded => 'Oturum sona erdi.';
+
+  @override
+  String get faceTestUnavailable =>
+      'Video yüzü şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.';
+
+  @override
+  String get faceTestLimit =>
+      'Bugünkü video yüzü oturumları bitti. Lütfen yarın tekrar dene.';
+
+  @override
+  String get faceTestOffline =>
+      'Bağlantı yok. İnterneti kontrol edip tekrar dene.';
 }

@@ -263,5 +263,16 @@
   "helpAllCountries": "Notrufnummern für jedes Land",
   "helpDialerNote": "Eine Taste öffnet die Telefon-App mit eingetragener Nummer; anrufen musst du selbst. Funktioniert offline.",
   "helpCannotCall": "Dieses Gerät kann keinen Anruf öffnen. Wähle {number} von einem Telefon.",
-  "helpAlsoNumbers": "Auch: {number}"
+  "helpAlsoNumbers": "Auch: {number}",
+  "faceTestOpen": "{name}s Videogesicht ausprobieren (Test)",
+  "faceTestTitle": "Videogesicht (Test)",
+  "faceTestNote": "Ein Test eines realistischen Gesichts, das mit {name}s Live-Stimme spricht. Er nutzt das Internet, und eine Sitzung dauert höchstens {minutes} Minuten.",
+  "faceTestStart": "Starten",
+  "faceTestSayHello": "{name} bitten, Hallo zu sagen",
+  "faceTestHelloPrompt": "Bitte begrüße mich herzlich in ein oder zwei kurzen Sätzen und sag mir, wobei du mir auf meiner Reise helfen kannst.",
+  "faceTestConnecting": "Verbindung wird hergestellt…",
+  "faceTestEnded": "Die Sitzung ist beendet.",
+  "faceTestUnavailable": "Das Videogesicht ist gerade nicht verfügbar. Bitte versuche es später noch einmal.",
+  "faceTestLimit": "Die Videogesicht-Sitzungen für heute sind aufgebraucht. Bitte versuche es morgen wieder.",
+  "faceTestOffline": "Keine Verbindung. Prüfe das Internet und versuche es erneut."
 }

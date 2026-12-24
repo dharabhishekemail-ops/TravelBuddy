@@ -263,5 +263,16 @@
   "helpAllCountries": "Nomor darurat untuk negara mana pun",
   "helpDialerNote": "Tombol membuka aplikasi telepon dengan nomor sudah terisi; Anda yang menekan panggil. Berfungsi tanpa internet.",
   "helpCannotCall": "Perangkat ini tidak dapat membuka panggilan telepon. Hubungi {number} dari ponsel.",
-  "helpAlsoNumbers": "Juga: {number}"
+  "helpAlsoNumbers": "Juga: {number}",
+  "faceTestOpen": "Coba wajah video {name} (uji)",
+  "faceTestTitle": "Wajah video (uji)",
+  "faceTestNote": "Uji coba wajah realistis yang berbicara dengan suara langsung {name}. Menggunakan internet, dan satu sesi paling lama {minutes} menit.",
+  "faceTestStart": "Mulai",
+  "faceTestSayHello": "Minta {name} menyapa",
+  "faceTestHelloPrompt": "Tolong sapa saya dengan hangat dalam satu atau dua kalimat pendek dan beri tahu apa saja yang bisa kamu bantu dalam perjalanan saya.",
+  "faceTestConnecting": "Menghubungkan…",
+  "faceTestEnded": "Sesi telah berakhir.",
+  "faceTestUnavailable": "Wajah video sedang tidak tersedia. Coba lagi nanti.",
+  "faceTestLimit": "Sesi wajah video hari ini sudah habis. Coba lagi besok.",
+  "faceTestOffline": "Tidak ada koneksi. Periksa internet lalu coba lagi."
 }

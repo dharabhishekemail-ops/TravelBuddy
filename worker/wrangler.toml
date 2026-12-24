@@ -4,6 +4,7 @@
 # Secrets (never in this file or the repository; set with `wrangler secret put NAME`):
 #   GEMINI_API_KEY        paid-tier key of the travelbuddy Google Cloud project (RELEASE_SETUP.md E)
 #   INSTALL_SIGNING_KEY   any long random string; signs the install tokens the app keeps
+#   SIMLI_API_KEY         Lina's video face (Simli, free plan, no card): docs/research/AVATAR_REALTIME_20261224.md
 name = "travelbuddy"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -11,9 +12,10 @@ compatibility_date = "2026-12-01"
 [vars]
 # Lina's natural live voice, approved 21-Dec-2026 (docs/research/WP11_COSTS.md).
 LIVE_MODEL = "gemini-4-live"
-# Off until Abhishek sets the caps below (a money decision: docs/RELEASE_SETUP.md D).  Only "true" turns live
-# conversation on; "false" is also the kill switch (NFR-05), effective at once without an app release.
-LIVE_ENABLED = "false"
+# On 24-Dec-2026 for Abhishek's own tests on the free-tier key with the caps below (no billing: nothing can be
+# charged).  Only "true" turns live conversation on; "false" is the kill switch (NFR-05), effective at once
+# without an app release.
+LIVE_ENABLED = "true"
 # Budget guard, counted in the Usage Durable Object.  0 = none allowed.  Testing limits agreed 24-Dec-2026 for
 # Abhishek's own tests on the free-tier key (no billing: nothing can be charged).  Before real travelers, each
 # phone's limit becomes the talk time it bought (docs/research/WP11_COSTS.md).  Each conversation lasts at most 30
@@ -22,6 +24,15 @@ DAILY_TOKEN_CAP = "20"
 INSTALL_DAILY_TOKENS = "5"
 IP_DAILY_TOKENS = "10"
 IP_DAILY_INSTALLS = "3"
+
+# Lina's video face (Simli), a test on Simli's free plan from 24-Dec-2026 ("Try Simli free").  Simli ends each
+# session after FACE_SESSION_SECONDS, so the worst case is 6 x 3 = 18 minutes a day; the free plan's 50 minutes a
+# month are a hard stop (no card on the account).  A paid plan is Abhishek's decision.
+FACE_ENABLED = "true"
+FACE_DAILY_SESSIONS = "6"
+FACE_INSTALL_DAILY_SESSIONS = "4"
+FACE_SESSION_SECONDS = "180"
+# SIMLI_FACE_ID: unset = Simli's preset Trinity-2 face, until Lina's own original face exists.
 
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]

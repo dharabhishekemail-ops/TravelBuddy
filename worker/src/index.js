@@ -4,9 +4,11 @@
 //   GET  /v1/config         remote config the app reads at start (feature flags, live model)
 //   POST /v1/install        a signed install token for this phone
 //   POST /v1/live/token     a locked, short-lived Gemini Live token for one conversation with Lina
+//   POST /v1/face/token     a short-lived Simli session token: Lina's video face for one conversation
 //
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
+import { FaceError, faceIdOf, faceRequest, mintFaceToken } from './face.js';
 import { installOf, newInstall } from './install.js';
 import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
@@ -43,6 +45,10 @@ export function settings(env) {
     installCap: intVar(env.INSTALL_DAILY_TOKENS, 0),
     ipTokenCap: intVar(env.IP_DAILY_TOKENS, 0),
     ipInstallCap: intVar(env.IP_DAILY_INSTALLS, 0),
+    faceEnabled: env.FACE_ENABLED === 'true',
+    faceDailyCap: intVar(env.FACE_DAILY_SESSIONS, 0),
+    faceInstallCap: intVar(env.FACE_INSTALL_DAILY_SESSIONS, 0),
+    faceSeconds: Math.min(intVar(env.FACE_SESSION_SECONDS, 0), 1800),
   };
 }
 
@@ -70,6 +76,8 @@ const REFUSED = {
   all: [429, 'daily-cap', 'Live conversation has reached today\'s limit. Try again tomorrow.'],
   install: [429, 'install-cap', 'This phone has used today\'s live conversations.'],
   ip: [429, 'address-cap', 'Too many requests from this network today.'],
+  face: [429, 'daily-cap', 'Lina\'s video face has reached today\'s limit. Try again tomorrow.'],
+  faceinstall: [429, 'install-cap', 'This phone has used today\'s video face sessions.'],
 };
 
 function refused(key) {
@@ -145,6 +153,46 @@ async function liveToken(request, env, deps) {
   }
 }
 
+async function installFrom(request, env, deps) {
+  const auth = request.headers.get('authorization') ?? '';
+  return auth.startsWith('Bearer ')
+    ? installOf(env.INSTALL_SIGNING_KEY, auth.slice(7), deps.now())
+    : null;
+}
+
+async function faceToken(request, env, deps) {
+  const s = settings(env);
+  if (!s.faceEnabled) return problem(503, 'face-off', 'Lina\'s video face is switched off for now.');
+  const faceId = faceIdOf(env);
+  if (!env.SIMLI_API_KEY || !env.INSTALL_SIGNING_KEY || !env.USAGE || !faceId || s.faceSeconds < 30) {
+    return problem(503, 'not-configured', 'The server is not set up for the video face yet.');
+  }
+  const install = await installFrom(request, env, deps);
+  if (!install) return problem(401, 'no-install', 'Register this install (again).');
+  const now = deps.now();
+  const entries = [
+    { key: 'face', cap: s.faceDailyCap },
+    { key: `faceinstall:${install}`, cap: s.faceInstallCap },
+    { key: `ip:${addressOf(request)}:face`, cap: s.ipTokenCap },
+  ];
+  let taken;
+  try {
+    taken = await take(env.USAGE, entries, now);
+  } catch {
+    return problem(503, 'counter-unavailable', 'The video face is busy. Try again in a moment.');
+  }
+  if (!taken.ok) return refused(taken.key);
+  try {
+    const minted = await mintFaceToken(env.SIMLI_API_KEY, faceRequest({ faceId, seconds: s.faceSeconds }),
+      deps.fetch);
+    return json(200, { ...minted, left: s.faceInstallCap - taken.counts[`faceinstall:${install}`] });
+  } catch (e) {
+    await give(env.USAGE, entries.map((x) => x.key), now).catch(() => {});
+    if (e instanceof FaceError) return problem(e.status, 'face-unavailable', e.message);
+    throw e;
+  }
+}
+
 export async function handle(request, env, deps = {}) {
   const d = { fetch: deps.fetch ?? fetch, now: deps.now ?? Date.now };
   const url = new URL(request.url);
@@ -158,11 +206,12 @@ export async function handle(request, env, deps = {}) {
           gemini: Boolean(env.GEMINI_API_KEY),
           installs: Boolean(env.INSTALL_SIGNING_KEY),
           usage: Boolean(env.USAGE),
+          face: Boolean(env.SIMLI_API_KEY),
         },
       });
     case 'GET /v1/config': {
       const s = settings(env);
-      return json(200, { live: { enabled: s.liveEnabled, model: s.model } });
+      return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled } });
     }
     case 'POST /v1/install': {
       if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
@@ -182,8 +231,10 @@ export async function handle(request, env, deps = {}) {
     }
     case 'POST /v1/live/token':
       return liveToken(request, env, d);
+    case 'POST /v1/face/token':
+      return faceToken(request, env, d);
     default: {
-      const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token'];
+      const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token', '/v1/face/token'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

@@ -263,5 +263,16 @@
   "helpAllCountries": "Números de emergência de qualquer país",
   "helpDialerNote": "O botão abre o discador do celular com o número preenchido; quem liga é você. Funciona offline.",
   "helpCannotCall": "Este aparelho não consegue abrir uma chamada. Ligue para {number} de um telefone.",
-  "helpAlsoNumbers": "Também: {number}"
+  "helpAlsoNumbers": "Também: {number}",
+  "faceTestOpen": "Experimente o rosto em vídeo da {name} (teste)",
+  "faceTestTitle": "Rosto em vídeo (teste)",
+  "faceTestNote": "Um teste de um rosto realista que fala com a voz ao vivo da {name}. Usa a internet, e cada sessão dura no máximo {minutes} minutos.",
+  "faceTestStart": "Começar",
+  "faceTestSayHello": "Peça à {name} para dizer olá",
+  "faceTestHelloPrompt": "Me cumprimente com carinho em uma ou duas frases curtas e diga em que você pode me ajudar na viagem.",
+  "faceTestConnecting": "Conectando…",
+  "faceTestEnded": "A sessão terminou.",
+  "faceTestUnavailable": "O rosto em vídeo não está disponível agora. Tente novamente mais tarde.",
+  "faceTestLimit": "As sessões de rosto em vídeo de hoje acabaram. Tente novamente amanhã.",
+  "faceTestOffline": "Sem conexão. Verifique a internet e tente novamente."
 }

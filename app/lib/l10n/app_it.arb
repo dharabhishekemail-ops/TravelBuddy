@@ -263,5 +263,16 @@
   "helpAllCountries": "Numeri di emergenza di qualsiasi paese",
   "helpDialerNote": "Un pulsante apre il tastierino del telefono con il numero già inserito; sei tu a chiamare. Funziona offline.",
   "helpCannotCall": "Questo dispositivo non può aprire una chiamata. Componi il {number} da un telefono.",
-  "helpAlsoNumbers": "Anche: {number}"
+  "helpAlsoNumbers": "Anche: {number}",
+  "faceTestOpen": "Prova il volto video di {name} (test)",
+  "faceTestTitle": "Volto video (test)",
+  "faceTestNote": "Un test di un volto realistico che parla con la voce dal vivo di {name}. Usa internet e una sessione dura al massimo {minutes} minuti.",
+  "faceTestStart": "Avvia",
+  "faceTestSayHello": "Chiedi a {name} di salutare",
+  "faceTestHelloPrompt": "Salutami con calore in una o due frasi brevi e dimmi in cosa puoi aiutarmi durante il viaggio.",
+  "faceTestConnecting": "Connessione…",
+  "faceTestEnded": "La sessione è terminata.",
+  "faceTestUnavailable": "Il volto video non è disponibile al momento. Riprova più tardi.",
+  "faceTestLimit": "Le sessioni di volto video di oggi sono esaurite. Riprova domani.",
+  "faceTestOffline": "Nessuna connessione. Controlla internet e riprova."
 }

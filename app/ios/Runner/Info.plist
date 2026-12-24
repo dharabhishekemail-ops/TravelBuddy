@@ -93,5 +93,7 @@
 	<string>To take a photo for a child card.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>To choose a photo for a child card.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>So you can talk with Lina, your AI guide.</string>
 </dict>
 </plist>

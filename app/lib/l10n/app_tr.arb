@@ -263,5 +263,16 @@
   "helpAllCountries": "Her ülkenin acil numaraları",
   "helpDialerNote": "Düğme, numara yazılı olarak telefonun arama ekranını açar; aramayı sen başlatırsın. İnternetsiz çalışır.",
   "helpCannotCall": "Bu cihaz arama açamıyor. {number} numarasını bir telefondan ara.",
-  "helpAlsoNumbers": "Ayrıca: {number}"
+  "helpAlsoNumbers": "Ayrıca: {number}",
+  "faceTestOpen": "{name} için video yüzü dene (test)",
+  "faceTestTitle": "Video yüzü (test)",
+  "faceTestNote": "{name} adlı rehberin canlı sesiyle konuşan gerçekçi bir yüzün testi. İnternet kullanır ve bir oturum en fazla {minutes} dakika sürer.",
+  "faceTestStart": "Başlat",
+  "faceTestSayHello": "{name} adlı rehberden selam vermesini iste",
+  "faceTestHelloPrompt": "Lütfen beni bir iki kısa cümleyle sıcak bir şekilde karşıla ve yolculuğumda neler için yardım edebileceğini söyle.",
+  "faceTestConnecting": "Bağlanıyor…",
+  "faceTestEnded": "Oturum sona erdi.",
+  "faceTestUnavailable": "Video yüzü şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
+  "faceTestLimit": "Bugünkü video yüzü oturumları bitti. Lütfen yarın tekrar dene.",
+  "faceTestOffline": "Bağlantı yok. İnterneti kontrol edip tekrar dene."
 }

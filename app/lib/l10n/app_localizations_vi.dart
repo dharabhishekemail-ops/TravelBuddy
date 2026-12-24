@@ -936,4 +936,47 @@ class AppLocalizationsVi extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'Ngoài ra: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return 'Thử khuôn mặt video của $name (thử nghiệm)';
+  }
+
+  @override
+  String get faceTestTitle => 'Khuôn mặt video (thử nghiệm)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'Thử nghiệm một khuôn mặt chân thực nói bằng giọng trực tiếp của $name. Cần internet, mỗi phiên dài tối đa $minutes phút.';
+  }
+
+  @override
+  String get faceTestStart => 'Bắt đầu';
+
+  @override
+  String faceTestSayHello(String name) {
+    return 'Nhờ $name chào bạn';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'Hãy chào tôi thật ấm áp trong một hoặc hai câu ngắn và cho tôi biết bạn có thể giúp gì trong chuyến đi của tôi.';
+
+  @override
+  String get faceTestConnecting => 'Đang kết nối…';
+
+  @override
+  String get faceTestEnded => 'Phiên đã kết thúc.';
+
+  @override
+  String get faceTestUnavailable =>
+      'Khuôn mặt video hiện không dùng được. Vui lòng thử lại sau.';
+
+  @override
+  String get faceTestLimit =>
+      'Đã dùng hết phiên khuôn mặt video hôm nay. Vui lòng thử lại vào ngày mai.';
+
+  @override
+  String get faceTestOffline =>
+      'Không có kết nối. Hãy kiểm tra internet rồi thử lại.';
 }

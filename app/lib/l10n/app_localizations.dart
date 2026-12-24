@@ -1709,6 +1709,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also: {number}'**
   String helpAlsoNumbers(String number);
+
+  /// Button on the guide page that opens a test of a realistic video face
+  ///
+  /// In en, this message translates to:
+  /// **'Try {name}\'s video face (test)'**
+  String faceTestOpen(String name);
+
+  /// Title of the video face test page
+  ///
+  /// In en, this message translates to:
+  /// **'Video face (test)'**
+  String get faceTestTitle;
+
+  /// Explains the video face test page
+  ///
+  /// In en, this message translates to:
+  /// **'A test of a realistic face that speaks with {name}\'s live voice. It uses the internet, and a session lasts at most {minutes} minutes.'**
+  String faceTestNote(String name, int minutes);
+
+  /// Starts a video face test session
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get faceTestStart;
+
+  /// Asks the guide to greet the traveler during the test
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} to say hello'**
+  String faceTestSayHello(String name);
+
+  /// Sent to the AI guide as the traveler's request; she answers it aloud
+  ///
+  /// In en, this message translates to:
+  /// **'Please greet me warmly in one or two short sentences and tell me what you can help with on my trip.'**
+  String get faceTestHelloPrompt;
+
+  /// Shown while the video face session starts
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get faceTestConnecting;
+
+  /// Shown when a video face session is over
+  ///
+  /// In en, this message translates to:
+  /// **'The session has ended.'**
+  String get faceTestEnded;
+
+  /// Shown when the server or the face service cannot start a session
+  ///
+  /// In en, this message translates to:
+  /// **'The video face is not available right now. Please try again later.'**
+  String get faceTestUnavailable;
+
+  /// Shown when the daily limit is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s video face sessions are used up. Please try again tomorrow.'**
+  String get faceTestLimit;
+
+  /// Shown when the phone is offline
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check the internet and try again.'**
+  String get faceTestOffline;
 }
 
 class _AppLocalizationsDelegate

@@ -7,6 +7,7 @@ import 'guide_name.dart';
 import '../theme/tb_theme.dart';
 import 'guide_face.dart';
 import 'guide_voice.dart';
+import 'face_test_screen.dart';
 import 'visemes.dart';
 import 'guide_profile.dart';
 import 'guide_profile_screen.dart';
@@ -89,6 +90,20 @@ class _GuideScreenState extends State<GuideScreen> {
   bool _noVoice = false;
   bool _starting = false;
   bool _closed = false;
+  bool _faceTest = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final available = faceTestAvailable;
+    if (available != null) {
+      unawaited(
+        available().then((yes) {
+          if (yes && !_closed && mounted) setState(() => _faceTest = true);
+        }, onError: (Object _) {}),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -378,6 +393,24 @@ class _GuideScreenState extends State<GuideScreen> {
             label: Text(_speaking ? l.guideStop : l.guideHear),
             onPressed: _speaking ? _stop : _hear,
           ),
+          if (_faceTest && faceTestWorker != null) ...[
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const Key('guide-face-test'),
+              icon: const Icon(Icons.videocam_outlined),
+              label: Text(l.faceTestOpen(guideNameOf(context))),
+              onPressed: () {
+                if (_speaking) unawaited(_stop());
+                unawaited(
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => FaceTestScreen(worker: faceTestWorker!),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
           const SizedBox(height: 16),
           Text(
             l.guidePreviewNote,

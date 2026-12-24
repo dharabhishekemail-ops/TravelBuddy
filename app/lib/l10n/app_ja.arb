@@ -263,5 +263,16 @@
   "helpAllCountries": "すべての国の緊急番号",
   "helpDialerNote": "ボタンを押すと番号が入力された状態で電話アプリが開きます。発信はご自身で行います。オフラインでも使えます。",
   "helpCannotCall": "この端末では電話をかけられません。電話機から{number}にかけてください。",
-  "helpAlsoNumbers": "ほかに: {number}"
+  "helpAlsoNumbers": "ほかに: {number}",
+  "faceTestOpen": "{name}のビデオの顔を試す（テスト）",
+  "faceTestTitle": "ビデオの顔（テスト）",
+  "faceTestNote": "{name}のライブの声で話すリアルな顔のテストです。インターネットを使い、1回のセッションは最長{minutes}分です。",
+  "faceTestStart": "開始",
+  "faceTestSayHello": "{name}にあいさつしてもらう",
+  "faceTestHelloPrompt": "短い一、二文で温かくあいさつして、旅行で何を手伝えるか教えてください。",
+  "faceTestConnecting": "接続しています…",
+  "faceTestEnded": "セッションが終了しました。",
+  "faceTestUnavailable": "ビデオの顔は今は使えません。後でもう一度お試しください。",
+  "faceTestLimit": "今日のビデオの顔のセッションは使い切りました。明日もう一度お試しください。",
+  "faceTestOffline": "接続がありません。インターネットを確認して、もう一度お試しください。"
 }

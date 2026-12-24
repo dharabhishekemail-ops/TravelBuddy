@@ -5,6 +5,9 @@ library;
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+import 'package:travelbuddy/conversation/face_session.dart';
+
 import 'package:travelbuddy/conversation/live_session.dart';
 import 'package:travelbuddy/conversation/worker_client.dart';
 
@@ -39,9 +42,18 @@ class FakeTransport implements LiveTransport {
 
 /// The TravelBuddy server: answers by path, records requests.
 class FakeWorker {
-  FakeWorker({this.tokenStatus = 200, this.tokenError});
+  FakeWorker({
+    this.tokenStatus = 200,
+    this.tokenError,
+    this.faceStatus = 200,
+    this.faceError,
+    this.faceEnabled = true,
+  });
   int tokenStatus;
   String? tokenError;
+  int faceStatus;
+  String? faceError;
+  bool faceEnabled;
   final List<(String, Uri, Map<String, String>, String?)> calls = [];
   int installs = 0;
 
@@ -61,6 +73,22 @@ class FakeWorker {
           200,
           jsonEncode({
             'live': {'enabled': true, 'model': 'gemini-4-live'},
+            'face': {'enabled': faceEnabled},
+          }),
+        );
+      case 'POST /v1/face/token':
+        if (faceStatus != 200) {
+          return (
+            faceStatus,
+            jsonEncode({'error': faceError, 'message': 'no'}),
+          );
+        }
+        return (
+          200,
+          jsonEncode({
+            'sessionToken': 'sess-${calls.length}',
+            'seconds': 180,
+            'left': 3,
           }),
         );
       case 'POST /v1/live/token':
@@ -94,3 +122,57 @@ class FakeWorker {
   WorkerClient client() =>
       WorkerClient(Uri.parse('https://travelbuddy.test'), send: send);
 }
+
+/// Simli's signalling socket: records what the phone sends.
+class FakeLink implements FaceLink {
+  final _in = StreamController<Object>();
+  final List<Object> sent = [];
+  bool closed = false;
+  bool failSend = false;
+
+  @override
+  Stream<Object> get incoming => _in.stream;
+
+  @override
+  void send(Object data) {
+    if (failSend) throw StateError('closing');
+    sent.add(data);
+  }
+
+  @override
+  Future<void> close() async {
+    closed = true;
+    // Not awaited: a stream nobody listens to never reports its close.
+    if (!_in.isClosed) unawaited(_in.close());
+  }
+
+  void server(Object message) => _in.add(message);
+  Future<void> drop() => _in.close();
+}
+
+class FakeRoom implements FaceRoom {
+  final List<(String, String)> joins = [];
+  int leaves = 0;
+  bool showVideo = true;
+  bool failJoin = false;
+  VoidCallback? left;
+
+  @override
+  Future<void> join(
+    String url,
+    String token, {
+    required VoidCallback onVideo,
+    required VoidCallback onLeft,
+  }) async {
+    if (failJoin) throw StateError('no room');
+    joins.add((url, token));
+    left = onLeft;
+    if (showVideo) onVideo();
+  }
+
+  @override
+  Future<void> leave() async => leaves++;
+}
+
+const connectionInfo =
+    '{"livekit_url":"wss://room.example","livekit_token":"lk-token"}';

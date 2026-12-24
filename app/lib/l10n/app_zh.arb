@@ -263,5 +263,16 @@
   "helpAllCountries": "各国紧急电话",
   "helpDialerNote": "按钮会打开手机拨号界面并填好号码，由你按下拨打。无网络也可用。",
   "helpCannotCall": "此设备无法拨打电话。请用手机拨打{number}。",
-  "helpAlsoNumbers": "另可拨打：{number}"
+  "helpAlsoNumbers": "另可拨打：{number}",
+  "faceTestOpen": "试试{name}的视频面孔（测试）",
+  "faceTestTitle": "视频面孔（测试）",
+  "faceTestNote": "测试一个用{name}实时声音说话的逼真面孔。需要联网，每次最长 {minutes} 分钟。",
+  "faceTestStart": "开始",
+  "faceTestSayHello": "请{name}打个招呼",
+  "faceTestHelloPrompt": "请用一两句简短的话热情地跟我打招呼，并告诉我旅途中你能帮我做什么。",
+  "faceTestConnecting": "正在连接…",
+  "faceTestEnded": "本次已结束。",
+  "faceTestUnavailable": "视频面孔现在无法使用，请稍后再试。",
+  "faceTestLimit": "今天的视频面孔次数已用完，请明天再试。",
+  "faceTestOffline": "没有网络连接。请检查网络后重试。"
 }

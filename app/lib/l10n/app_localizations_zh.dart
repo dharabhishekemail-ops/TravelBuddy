@@ -895,6 +895,45 @@ class AppLocalizationsZh extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return '另可拨打：$number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return '试试$name的视频面孔（测试）';
+  }
+
+  @override
+  String get faceTestTitle => '视频面孔（测试）';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return '测试一个用$name实时声音说话的逼真面孔。需要联网，每次最长 $minutes 分钟。';
+  }
+
+  @override
+  String get faceTestStart => '开始';
+
+  @override
+  String faceTestSayHello(String name) {
+    return '请$name打个招呼';
+  }
+
+  @override
+  String get faceTestHelloPrompt => '请用一两句简短的话热情地跟我打招呼，并告诉我旅途中你能帮我做什么。';
+
+  @override
+  String get faceTestConnecting => '正在连接…';
+
+  @override
+  String get faceTestEnded => '本次已结束。';
+
+  @override
+  String get faceTestUnavailable => '视频面孔现在无法使用，请稍后再试。';
+
+  @override
+  String get faceTestLimit => '今天的视频面孔次数已用完，请明天再试。';
+
+  @override
+  String get faceTestOffline => '没有网络连接。请检查网络后重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1787,4 +1826,43 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String helpAlsoNumbers(String number) {
     return '另可撥打：$number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return '試試$name的視訊臉孔（測試）';
+  }
+
+  @override
+  String get faceTestTitle => '視訊臉孔（測試）';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return '測試一個以$name即時聲音說話的逼真臉孔。需要連網，每次最長 $minutes 分鐘。';
+  }
+
+  @override
+  String get faceTestStart => '開始';
+
+  @override
+  String faceTestSayHello(String name) {
+    return '請$name打個招呼';
+  }
+
+  @override
+  String get faceTestHelloPrompt => '請用一兩句簡短的話熱情地跟我打招呼，並告訴我旅途中你能幫我做什麼。';
+
+  @override
+  String get faceTestConnecting => '正在連線…';
+
+  @override
+  String get faceTestEnded => '本次已結束。';
+
+  @override
+  String get faceTestUnavailable => '視訊臉孔目前無法使用，請稍後再試。';
+
+  @override
+  String get faceTestLimit => '今天的視訊臉孔次數已用完，請明天再試。';
+
+  @override
+  String get faceTestOffline => '沒有網路連線。請檢查網路後再試一次。';
 }

@@ -933,4 +933,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'Also: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return 'Try $name\'s video face (test)';
+  }
+
+  @override
+  String get faceTestTitle => 'Video face (test)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'A test of a realistic face that speaks with $name\'s live voice. It uses the internet, and a session lasts at most $minutes minutes.';
+  }
+
+  @override
+  String get faceTestStart => 'Start';
+
+  @override
+  String faceTestSayHello(String name) {
+    return 'Ask $name to say hello';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'Please greet me warmly in one or two short sentences and tell me what you can help with on my trip.';
+
+  @override
+  String get faceTestConnecting => 'Connecting…';
+
+  @override
+  String get faceTestEnded => 'The session has ended.';
+
+  @override
+  String get faceTestUnavailable =>
+      'The video face is not available right now. Please try again later.';
+
+  @override
+  String get faceTestLimit =>
+      'Today\'s video face sessions are used up. Please try again tomorrow.';
+
+  @override
+  String get faceTestOffline =>
+      'No connection. Check the internet and try again.';
 }

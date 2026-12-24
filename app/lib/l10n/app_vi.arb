@@ -263,5 +263,16 @@
   "helpAllCountries": "Số khẩn cấp của mọi quốc gia",
   "helpDialerNote": "Nút sẽ mở trình quay số của điện thoại với số đã điền sẵn; bạn tự bấm gọi. Dùng được khi không có mạng.",
   "helpCannotCall": "Thiết bị này không thể mở cuộc gọi. Hãy gọi {number} từ điện thoại.",
-  "helpAlsoNumbers": "Ngoài ra: {number}"
+  "helpAlsoNumbers": "Ngoài ra: {number}",
+  "faceTestOpen": "Thử khuôn mặt video của {name} (thử nghiệm)",
+  "faceTestTitle": "Khuôn mặt video (thử nghiệm)",
+  "faceTestNote": "Thử nghiệm một khuôn mặt chân thực nói bằng giọng trực tiếp của {name}. Cần internet, mỗi phiên dài tối đa {minutes} phút.",
+  "faceTestStart": "Bắt đầu",
+  "faceTestSayHello": "Nhờ {name} chào bạn",
+  "faceTestHelloPrompt": "Hãy chào tôi thật ấm áp trong một hoặc hai câu ngắn và cho tôi biết bạn có thể giúp gì trong chuyến đi của tôi.",
+  "faceTestConnecting": "Đang kết nối…",
+  "faceTestEnded": "Phiên đã kết thúc.",
+  "faceTestUnavailable": "Khuôn mặt video hiện không dùng được. Vui lòng thử lại sau.",
+  "faceTestLimit": "Đã dùng hết phiên khuôn mặt video hôm nay. Vui lòng thử lại vào ngày mai.",
+  "faceTestOffline": "Không có kết nối. Hãy kiểm tra internet rồi thử lại."
 }

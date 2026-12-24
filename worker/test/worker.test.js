@@ -26,34 +26,42 @@ test('health says what is configured, never a secret', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('cache-control'), 'no-store');
   const text = await res.text();
-  assert.deepEqual(JSON.parse(text).configured, { gemini: true, installs: true, usage: true });
-  assert.ok(!text.includes(e.GEMINI_API_KEY) && !text.includes(e.INSTALL_SIGNING_KEY));
+  assert.deepEqual(JSON.parse(text).configured, { gemini: true, installs: true, usage: true, face: true });
+  assert.ok(!text.includes(e.GEMINI_API_KEY) && !text.includes(e.INSTALL_SIGNING_KEY) &&
+    !text.includes(e.SIMLI_API_KEY));
   const bare = await (await handle(req('GET', '/health'), {})).json();
-  assert.deepEqual(bare.configured, { gemini: false, installs: false, usage: false });
+  assert.deepEqual(bare.configured, { gemini: false, installs: false, usage: false, face: false });
 });
 
 test('live conversation is off unless explicitly on, and caps default to none', async () => {
   assert.deepEqual(settings({}), { liveEnabled: false, model: 'gemini-4-live', dailyCap: 0, installCap: 0,
-    ipTokenCap: 0, ipInstallCap: 0 });
+    ipTokenCap: 0, ipInstallCap: 0, faceEnabled: false, faceDailyCap: 0, faceInstallCap: 0, faceSeconds: 0 });
   for (const value of [undefined, '', 'yes', 'TRUE', 'false']) {
     const res = await askToken(env({ LIVE_ENABLED: value }), fakeGoogle());
     assert.equal(res.status, 503, String(value));
   }
   assert.deepEqual(await (await handle(req('GET', '/v1/config'), env())).json(),
-    { live: { enabled: true, model: 'gemini-4-live' } });
-  assert.deepEqual(await (await handle(req('GET', '/v1/config'), env({ LIVE_ENABLED: 'false' }))).json(),
-    { live: { enabled: false, model: 'gemini-4-live' } });
+    { live: { enabled: true, model: 'gemini-4-live' }, face: { enabled: true } });
+  assert.deepEqual(await (await handle(req('GET', '/v1/config'),
+    env({ LIVE_ENABLED: 'false', FACE_ENABLED: 'false' }))).json(),
+    { live: { enabled: false, model: 'gemini-4-live' }, face: { enabled: false } });
 });
 
-test('the shipped configuration keeps live conversation off, with the agreed testing limits', async () => {
+test('the shipped configuration: live voice and face on for testing, with the agreed limits', async () => {
   const { readFileSync } = await import('node:fs');
   const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
-  assert.match(toml, /^LIVE_ENABLED = "false"$/m);
-  // Changing these is Abhishek's decision (24-Dec-2026: 20 a day, 5 per phone, 10 per network, 3 installs).
+  // 24-Dec-2026: on for Abhishek's own tests ("Try Simli free"), on free tiers only: the Gemini key has no
+  // billing and the Simli account has no card, so nothing can be charged.  "false" is the kill switch.
+  assert.match(toml, /^LIVE_ENABLED = "true"$/m);
+  assert.match(toml, /^FACE_ENABLED = "true"$/m);
+  // Changing these is Abhishek's decision (24-Dec-2026: 20 a day, 5 per phone, 10 per network, 3 installs;
+  // the face: 6 sessions a day, 4 per phone, 3 minutes each = at most 18 minutes a day).
   for (const [cap, n] of [['DAILY_TOKEN_CAP', 20], ['INSTALL_DAILY_TOKENS', 5], ['IP_DAILY_TOKENS', 10],
-    ['IP_DAILY_INSTALLS', 3]]) {
+    ['IP_DAILY_INSTALLS', 3], ['FACE_DAILY_SESSIONS', 6], ['FACE_INSTALL_DAILY_SESSIONS', 4],
+    ['FACE_SESSION_SECONDS', 180]]) {
     assert.match(toml, new RegExp(`^${cap} = "${n}"$`, 'm'), cap);
   }
+  assert.doesNotMatch(toml, /SIMLI_API_KEY\s*=/);
 });
 
 test('unknown routes and methods', async () => {

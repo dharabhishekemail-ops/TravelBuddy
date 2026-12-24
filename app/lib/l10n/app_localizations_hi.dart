@@ -935,4 +935,47 @@ class AppLocalizationsHi extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'ये भी: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return '$name का वीडियो चेहरा आज़माएँ (परीक्षण)';
+  }
+
+  @override
+  String get faceTestTitle => 'वीडियो चेहरा (परीक्षण)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'एक वास्तविक चेहरे का परीक्षण, जो $name की लाइव आवाज़ में बोलता है। यह इंटरनेट इस्तेमाल करता है, और एक सत्र अधिकतम $minutes मिनट चलता है।';
+  }
+
+  @override
+  String get faceTestStart => 'शुरू करें';
+
+  @override
+  String faceTestSayHello(String name) {
+    return '$name से नमस्ते कहने को कहें';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'कृपया एक-दो छोटे वाक्यों में मेरा गर्मजोशी से स्वागत करो और बताओ कि मेरी यात्रा में तुम किसमें मदद कर सकती हो।';
+
+  @override
+  String get faceTestConnecting => 'कनेक्ट हो रहा है…';
+
+  @override
+  String get faceTestEnded => 'सत्र समाप्त हो गया।';
+
+  @override
+  String get faceTestUnavailable =>
+      'वीडियो चेहरा अभी उपलब्ध नहीं है। कृपया बाद में फिर कोशिश करें।';
+
+  @override
+  String get faceTestLimit =>
+      'आज के वीडियो चेहरे के सत्र पूरे हो गए। कृपया कल फिर कोशिश करें।';
+
+  @override
+  String get faceTestOffline =>
+      'कनेक्शन नहीं है। इंटरनेट जाँचें और फिर कोशिश करें।';
 }

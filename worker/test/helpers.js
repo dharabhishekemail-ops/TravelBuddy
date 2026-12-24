@@ -56,6 +56,11 @@ export function env(over = {}) {
     INSTALL_DAILY_TOKENS: '20',
     IP_DAILY_TOKENS: '100',
     IP_DAILY_INSTALLS: '100',
+    SIMLI_API_KEY: 'test-simli-key-not-real',
+    FACE_ENABLED: 'true',
+    FACE_DAILY_SESSIONS: '50',
+    FACE_INSTALL_DAILY_SESSIONS: '10',
+    FACE_SESSION_SECONDS: '180',
     ...over,
   };
 }

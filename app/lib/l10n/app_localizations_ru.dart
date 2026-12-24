@@ -937,4 +937,47 @@ class AppLocalizationsRu extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'Также: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return 'Попробовать видеолицо $name (тест)';
+  }
+
+  @override
+  String get faceTestTitle => 'Видеолицо (тест)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'Тест реалистичного лица, которое говорит живым голосом $name. Нужен интернет, сеанс длится не больше $minutes минут.';
+  }
+
+  @override
+  String get faceTestStart => 'Начать';
+
+  @override
+  String faceTestSayHello(String name) {
+    return 'Попросить $name поздороваться';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'Пожалуйста, тепло поприветствуй меня одной-двумя короткими фразами и скажи, чем можешь помочь в поездке.';
+
+  @override
+  String get faceTestConnecting => 'Подключение…';
+
+  @override
+  String get faceTestEnded => 'Сеанс завершён.';
+
+  @override
+  String get faceTestUnavailable =>
+      'Видеолицо сейчас недоступно. Попробуйте позже.';
+
+  @override
+  String get faceTestLimit =>
+      'Сеансы видеолица на сегодня закончились. Попробуйте завтра.';
+
+  @override
+  String get faceTestOffline =>
+      'Нет подключения. Проверьте интернет и попробуйте снова.';
 }

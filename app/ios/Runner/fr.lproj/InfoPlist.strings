@@ -1,3 +1,4 @@
 /* iOS permission prompts (KID-01). Keep in step with Info.plist. */
 "NSCameraUsageDescription" = "Pour prendre une photo pour une carte enfant.";
 "NSPhotoLibraryUsageDescription" = "Pour choisir une photo pour une carte enfant.";
+"NSMicrophoneUsageDescription" = "Pour parler avec Lina, votre guide IA.";

@@ -938,4 +938,47 @@ class AppLocalizationsIt extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'Anche: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return 'Prova il volto video di $name (test)';
+  }
+
+  @override
+  String get faceTestTitle => 'Volto video (test)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'Un test di un volto realistico che parla con la voce dal vivo di $name. Usa internet e una sessione dura al massimo $minutes minuti.';
+  }
+
+  @override
+  String get faceTestStart => 'Avvia';
+
+  @override
+  String faceTestSayHello(String name) {
+    return 'Chiedi a $name di salutare';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'Salutami con calore in una o due frasi brevi e dimmi in cosa puoi aiutarmi durante il viaggio.';
+
+  @override
+  String get faceTestConnecting => 'Connessione…';
+
+  @override
+  String get faceTestEnded => 'La sessione è terminata.';
+
+  @override
+  String get faceTestUnavailable =>
+      'Il volto video non è disponibile al momento. Riprova più tardi.';
+
+  @override
+  String get faceTestLimit =>
+      'Le sessioni di volto video di oggi sono esaurite. Riprova domani.';
+
+  @override
+  String get faceTestOffline =>
+      'Nessuna connessione. Controlla internet e riprova.';
 }

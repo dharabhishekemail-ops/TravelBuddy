@@ -16,7 +16,11 @@ LCOV = ROOT / "app" / "coverage" / "lcov.info"
 TOTAL_FLOOR = 90.0   # percent of hand-written lines, all files together
 FILE_FLOOR = 75.0    # percent for any single hand-written file
 # Files that cannot be exercised off a device; each needs a reason here.
-FILE_EXCEPTIONS: dict[str, str] = {}
+FILE_EXCEPTIONS: dict[str, str] = {
+    "lib/conversation/livekit_face_room.dart":
+        "WebRTC and LiveKit's native code run only on a phone; FaceSession, which makes every decision, is tested "
+        "with a fake room (test/conversation/face_session_test.dart).",
+}
 
 
 def main() -> int:

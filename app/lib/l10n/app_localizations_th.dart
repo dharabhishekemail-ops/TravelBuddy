@@ -931,4 +931,47 @@ class AppLocalizationsTh extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'หรือ: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return 'ลองใบหน้าวิดีโอของ $name (ทดสอบ)';
+  }
+
+  @override
+  String get faceTestTitle => 'ใบหน้าวิดีโอ (ทดสอบ)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'การทดสอบใบหน้าที่สมจริงซึ่งพูดด้วยเสียงสดของ $name ใช้อินเทอร์เน็ต และแต่ละครั้งนานไม่เกิน $minutes นาที';
+  }
+
+  @override
+  String get faceTestStart => 'เริ่ม';
+
+  @override
+  String faceTestSayHello(String name) {
+    return 'ขอให้ $name ทักทาย';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'ช่วยทักทายฉันอย่างอบอุ่นในหนึ่งหรือสองประโยคสั้นๆ และบอกว่าคุณช่วยอะไรฉันได้บ้างในการเดินทาง';
+
+  @override
+  String get faceTestConnecting => 'กำลังเชื่อมต่อ…';
+
+  @override
+  String get faceTestEnded => 'สิ้นสุดแล้ว';
+
+  @override
+  String get faceTestUnavailable =>
+      'ใบหน้าวิดีโอยังใช้ไม่ได้ในตอนนี้ โปรดลองอีกครั้งภายหลัง';
+
+  @override
+  String get faceTestLimit =>
+      'ใช้ใบหน้าวิดีโอของวันนี้ครบแล้ว โปรดลองอีกครั้งพรุ่งนี้';
+
+  @override
+  String get faceTestOffline =>
+      'ไม่มีการเชื่อมต่อ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง';
 }

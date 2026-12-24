@@ -937,4 +937,47 @@ class AppLocalizationsId extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'Juga: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return 'Coba wajah video $name (uji)';
+  }
+
+  @override
+  String get faceTestTitle => 'Wajah video (uji)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'Uji coba wajah realistis yang berbicara dengan suara langsung $name. Menggunakan internet, dan satu sesi paling lama $minutes menit.';
+  }
+
+  @override
+  String get faceTestStart => 'Mulai';
+
+  @override
+  String faceTestSayHello(String name) {
+    return 'Minta $name menyapa';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'Tolong sapa saya dengan hangat dalam satu atau dua kalimat pendek dan beri tahu apa saja yang bisa kamu bantu dalam perjalanan saya.';
+
+  @override
+  String get faceTestConnecting => 'Menghubungkan…';
+
+  @override
+  String get faceTestEnded => 'Sesi telah berakhir.';
+
+  @override
+  String get faceTestUnavailable =>
+      'Wajah video sedang tidak tersedia. Coba lagi nanti.';
+
+  @override
+  String get faceTestLimit =>
+      'Sesi wajah video hari ini sudah habis. Coba lagi besok.';
+
+  @override
+  String get faceTestOffline =>
+      'Tidak ada koneksi. Periksa internet lalu coba lagi.';
 }

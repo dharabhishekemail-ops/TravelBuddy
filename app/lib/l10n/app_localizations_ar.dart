@@ -930,4 +930,47 @@ class AppLocalizationsAr extends AppLocalizations {
   String helpAlsoNumbers(String number) {
     return 'أيضًا: $number';
   }
+
+  @override
+  String faceTestOpen(String name) {
+    return 'جرّب وجه $name المرئي (تجربة)';
+  }
+
+  @override
+  String get faceTestTitle => 'الوجه المرئي (تجربة)';
+
+  @override
+  String faceTestNote(String name, int minutes) {
+    return 'تجربة لوجه واقعي يتحدث بصوت $name المباشر. تستخدم الإنترنت، وتستمر الجلسة $minutes دقائق على الأكثر.';
+  }
+
+  @override
+  String get faceTestStart => 'ابدأ';
+
+  @override
+  String faceTestSayHello(String name) {
+    return 'اطلب من $name أن تلقي التحية';
+  }
+
+  @override
+  String get faceTestHelloPrompt =>
+      'من فضلك رحّبي بي بحرارة في جملة أو جملتين قصيرتين، وأخبريني بما يمكنك مساعدتي فيه في رحلتي.';
+
+  @override
+  String get faceTestConnecting => 'جارٍ الاتصال…';
+
+  @override
+  String get faceTestEnded => 'انتهت الجلسة.';
+
+  @override
+  String get faceTestUnavailable =>
+      'الوجه المرئي غير متاح الآن. يُرجى المحاولة لاحقًا.';
+
+  @override
+  String get faceTestLimit =>
+      'نفدت جلسات الوجه المرئي لهذا اليوم. يُرجى المحاولة غدًا.';
+
+  @override
+  String get faceTestOffline =>
+      'لا يوجد اتصال. تحقّق من الإنترنت وحاول مرة أخرى.';
 }

@@ -263,5 +263,16 @@
   "helpAllCountries": "Números de emergencia de cualquier país",
   "helpDialerNote": "Cada botón abre el marcador del teléfono con el número escrito; tú pulsas llamar. Funciona sin conexión.",
   "helpCannotCall": "Este dispositivo no puede abrir una llamada. Marca el {number} desde un teléfono.",
-  "helpAlsoNumbers": "También: {number}"
+  "helpAlsoNumbers": "También: {number}",
+  "faceTestOpen": "Prueba la cara en vídeo de {name} (prueba)",
+  "faceTestTitle": "Cara en vídeo (prueba)",
+  "faceTestNote": "Una prueba de una cara realista que habla con la voz en directo de {name}. Usa internet y cada sesión dura como máximo {minutes} minutos.",
+  "faceTestStart": "Empezar",
+  "faceTestSayHello": "Pide a {name} que salude",
+  "faceTestHelloPrompt": "Salúdame con cariño en una o dos frases cortas y dime en qué puedes ayudarme en mi viaje.",
+  "faceTestConnecting": "Conectando…",
+  "faceTestEnded": "La sesión ha terminado.",
+  "faceTestUnavailable": "La cara en vídeo no está disponible ahora. Inténtalo más tarde.",
+  "faceTestLimit": "Se han agotado las sesiones de cara en vídeo de hoy. Inténtalo mañana.",
+  "faceTestOffline": "Sin conexión. Comprueba internet e inténtalo de nuevo."
 }

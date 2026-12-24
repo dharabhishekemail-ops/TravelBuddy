@@ -8,6 +8,9 @@ import 'dart:io';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// The TravelBuddy server (docs/RELEASE_SETUP.md D).
+const travelBuddyServer = 'https://travelbuddy.dhar-abhishek-email.workers.dev';
+
 /// Sends one HTTP request; replaceable in tests.  Returns the status and body.
 typedef HttpSend = Future<(int, String)> Function(
   String method,
@@ -69,9 +72,32 @@ class WorkerRefused implements Exception {
 
 /// What the server reports at start.
 class LiveConfig {
-  const LiveConfig({required this.enabled, required this.model});
+  const LiveConfig({
+    required this.enabled,
+    required this.model,
+    this.faceEnabled = false,
+  });
   final bool enabled;
   final String model;
+
+  /// Lina's video face (a test, WP-28) is switched on on the server.
+  final bool faceEnabled;
+}
+
+/// One video-face session's pass (Simli): single use, to be used at once.
+class FaceTicket {
+  const FaceTicket({
+    required this.sessionToken,
+    required this.seconds,
+    required this.left,
+  });
+  final String sessionToken;
+
+  /// The face service ends the session after this many seconds.
+  final int seconds;
+
+  /// Sessions this phone has left today.
+  final int left;
 }
 
 /// One conversation's pass: single use, to be used at once.
@@ -135,12 +161,14 @@ class WorkerClient {
     if (status == 200) return json;
     final error = json['error'];
     throw WorkerRefused(switch (error) {
-      'live-off' => LiveRefusal.off,
+      'live-off' || 'face-off' => LiveRefusal.off,
       'not-configured' => LiveRefusal.notConfigured,
       'daily-cap' => LiveRefusal.dailyLimit,
       'install-cap' => LiveRefusal.phoneLimit,
       'address-cap' => LiveRefusal.networkLimit,
-      'counter-unavailable' || 'model-unavailable' => LiveRefusal.busy,
+      'counter-unavailable' ||
+      'model-unavailable' ||
+      'face-unavailable' => LiveRefusal.busy,
       'no-install' => LiveRefusal.rejected,
       _ => status >= 500 ? LiveRefusal.busy : LiveRefusal.rejected,
     }, error is String ? error : 'HTTP $status');
@@ -149,9 +177,11 @@ class WorkerClient {
   Future<LiveConfig> config() async {
     final json = await _call('GET', '/v1/config');
     final live = (json['live'] as Map?)?.cast<String, Object?>() ?? const {};
+    final face = (json['face'] as Map?)?.cast<String, Object?>() ?? const {};
     return LiveConfig(
       enabled: live['enabled'] == true,
       model: live['model'] is String ? live['model']! as String : '',
+      faceEnabled: face['enabled'] == true,
     );
   }
 
@@ -167,30 +197,50 @@ class WorkerClient {
     return token;
   }
 
+  /// A POST as this install.  An install token the server no longer accepts
+  /// (expired, or the server's key changed) is replaced once, then the
+  /// request is tried again.
+  Future<Map<String, Object?>> _authed(
+    String path,
+    Map<String, Object?> body,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    var install = await _install(prefs);
+    try {
+      return await _call('POST', path, body: body, bearer: install);
+    } on WorkerRefused catch (e) {
+      if (e.detail != 'no-install') rethrow;
+      install = await _install(prefs, fresh: true);
+      return _call('POST', path, body: body, bearer: install);
+    }
+  }
+
+  /// A pass for one session of Lina's video face (WP-28 test).
+  Future<FaceTicket> faceTicket() async {
+    final json = await _authed('/v1/face/token', const {});
+    final token = json['sessionToken'];
+    if (token is! String || token.isEmpty) {
+      throw const WorkerRefused(LiveRefusal.busy, 'no face token');
+    }
+    return FaceTicket(
+      sessionToken: token,
+      seconds: json['seconds'] is int ? json['seconds']! as int : 0,
+      left: json['left'] is int ? json['left']! as int : 0,
+    );
+  }
+
   /// A pass for one conversation.  [actions] are the names of the actions
   /// this app has (ActionRegistry.specs); the server supplies their text.
-  /// An install token the server no longer accepts (expired, or the server's
-  /// key changed) is replaced once, then the request is tried again.
   Future<LiveTicket> liveTicket({
     required List<String> actions,
     String? language,
     String? voice,
   }) async {
-    final prefs = await SharedPreferences.getInstance();
-    final body = <String, Object?>{
+    final json = await _authed('/v1/live/token', <String, Object?>{
       'actions': actions,
       'language': ?language,
       'voice': ?voice,
-    };
-    var install = await _install(prefs);
-    Map<String, Object?> json;
-    try {
-      json = await _call('POST', '/v1/live/token', body: body, bearer: install);
-    } on WorkerRefused catch (e) {
-      if (e.detail != 'no-install') rethrow;
-      install = await _install(prefs, fresh: true);
-      json = await _call('POST', '/v1/live/token', body: body, bearer: install);
-    }
+    });
     final token = json['token'];
     if (token is! String || token.isEmpty) {
       throw const WorkerRefused(LiveRefusal.busy, 'no live token');

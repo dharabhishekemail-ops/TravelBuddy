@@ -1303,5 +1303,71 @@
         "example": "110"
       }
     }
+  },
+  "faceTestOpen": "Try {name}'s video face (test)",
+  "@faceTestOpen": {
+    "description": "Button on the guide page that opens a test of a realistic video face",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "faceTestTitle": "Video face (test)",
+  "@faceTestTitle": {
+    "description": "Title of the video face test page"
+  },
+  "faceTestNote": "A test of a realistic face that speaks with {name}'s live voice. It uses the internet, and a session lasts at most {minutes} minutes.",
+  "@faceTestNote": {
+    "description": "Explains the video face test page",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      },
+      "minutes": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "faceTestStart": "Start",
+  "@faceTestStart": {
+    "description": "Starts a video face test session"
+  },
+  "faceTestSayHello": "Ask {name} to say hello",
+  "@faceTestSayHello": {
+    "description": "Asks the guide to greet the traveler during the test",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "faceTestHelloPrompt": "Please greet me warmly in one or two short sentences and tell me what you can help with on my trip.",
+  "@faceTestHelloPrompt": {
+    "description": "Sent to the AI guide as the traveler's request; she answers it aloud"
+  },
+  "faceTestConnecting": "Connecting…",
+  "@faceTestConnecting": {
+    "description": "Shown while the video face session starts"
+  },
+  "faceTestEnded": "The session has ended.",
+  "@faceTestEnded": {
+    "description": "Shown when a video face session is over"
+  },
+  "faceTestUnavailable": "The video face is not available right now. Please try again later.",
+  "@faceTestUnavailable": {
+    "description": "Shown when the server or the face service cannot start a session"
+  },
+  "faceTestLimit": "Today's video face sessions are used up. Please try again tomorrow.",
+  "@faceTestLimit": {
+    "description": "Shown when the daily limit is reached"
+  },
+  "faceTestOffline": "No connection. Check the internet and try again.",
+  "@faceTestOffline": {
+    "description": "Shown when the phone is offline"
   }
 }

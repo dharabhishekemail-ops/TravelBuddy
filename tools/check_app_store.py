@@ -5,7 +5,7 @@ Fails (exit 1) when a known review blocker appears:
   * iOS: the app privacy manifest is missing, invalid, or not in the Xcode project's resources;
     ITSAppUsesNonExemptEncryption is not declared; a plugin that needs a permission prompt is used
     without its usage-description text in Info.plist and in every shipped language's InfoPlist.strings.
-  * Android: cleartext traffic is allowed.
+  * Android: cleartext traffic is allowed, or the release manifest lacks INTERNET.
   * Dependencies: a package whose licence or behaviour is known to block review or monetisation.
 """
 from __future__ import annotations
@@ -28,6 +28,9 @@ USAGE_KEYS = {
     "speech_to_text": ["NSSpeechRecognitionUsageDescription", "NSMicrophoneUsageDescription"],
     "record": ["NSMicrophoneUsageDescription"],
     "contacts_service": ["NSContactsUsageDescription"],
+    # WebRTC (Lina's video face, live voice) contains camera and microphone code; App Store Connect refuses an
+    # upload whose binary uses them without the purpose strings (ITMS-90683), even if they are never called.
+    "flutter_webrtc": ["NSCameraUsageDescription", "NSMicrophoneUsageDescription"],
 }
 
 # Packages that must not ship: licence terms incompatible with a monetised App Store app, or
@@ -97,6 +100,10 @@ def main() -> int:
     manifest_xml = (APP / "android" / "app" / "src" / "main" / "AndroidManifest.xml").read_text(encoding="utf-8")
     if 'usesCleartextTraffic="true"' in manifest_xml:
         errors.append("Android manifest allows cleartext traffic")
+    # Flutter declares INTERNET only in the debug and profile manifests; a release build without it cannot reach
+    # the TravelBuddy server, Gemini or Simli (found 24-Dec-2026, before the first network feature shipped).
+    if 'android.permission.INTERNET"' not in manifest_xml:
+        errors.append("Android release manifest does not declare android.permission.INTERNET")
 
     if errors:
         print("App Store readiness problems:")

@@ -17,6 +17,43 @@ void main() {
     final c = await FakeWorker().client().config();
     expect(c.enabled, isTrue);
     expect(c.model, 'gemini-4-live');
+    expect(c.faceEnabled, isTrue);
+    expect(
+      (await FakeWorker(faceEnabled: false).client().config()).faceEnabled,
+      isFalse,
+    );
+  });
+
+  test('a face pass: as this install, refusals in the same words', () async {
+    final w = FakeWorker();
+    final t = await w.client().faceTicket();
+    expect(t.sessionToken, startsWith('sess-'));
+    expect(t.seconds, 180);
+    expect(t.left, 3);
+    final call = w.calls.firstWhere((c) => c.$2.path == '/v1/face/token');
+    expect(call.$3['authorization'], 'Bearer install-1');
+    for (final (status, error, reason) in [
+      (503, 'face-off', LiveRefusal.off),
+      (502, 'face-unavailable', LiveRefusal.busy),
+      (429, 'daily-cap', LiveRefusal.dailyLimit),
+    ]) {
+      await expectLater(
+        FakeWorker(faceStatus: status, faceError: error).client().faceTicket(),
+        throwsA(isA<WorkerRefused>().having((e) => e.reason, 'reason', reason)),
+      );
+    }
+    final empty = WorkerClient(
+      Uri.parse('https://travelbuddy.test'),
+      send: (m, u, h, b) async => u.path == '/v1/install'
+          ? (200, '{"token":"i"}')
+          : (200, '{"seconds":180}'),
+    );
+    await expectLater(
+      empty.faceTicket(),
+      throwsA(
+        isA<WorkerRefused>().having((e) => e.reason, 'r', LiveRefusal.busy),
+      ),
+    );
   });
 
   test(
