@@ -5,6 +5,25 @@ less natural".  Both are expected from what ships today (docs/research/AVATAR_ON
 swapped in turn, driven by the phone's text-to-speech, which reports only when each word starts.  Commit ff22ad6 made
 the lips move through each word and on phones that report no word timings; that is timing, not realism.
 
+## Abhishek's requirements (24-Dec-2026)
+
+- **Lina keeps her original photo as her face** (docs/design/GUIDE_PORTRAIT_RECORD.md), whichever route is taken: a
+  cloud face is made from that photo (Simli: custom avatar from a photo), an on-phone face from a short base video
+  generated from that same portrait.  No stock face beyond tests.
+- **App Store and Google Play approval is the bar**: only MIT / Apache-2.0 (or equally permissive) code and models,
+  nothing research-only (Wav2Lip, InsightFace models in LivePortrait), no closed binaries or device fingerprinting
+  (Duix, 14-Dec), no hidden network calls or tracking, a privacy manifest, an acceptable download size.
+- **No cost to Abhishek**: travelers pay for what they use; free tiers only for testing.
+
+## On-phone neural face candidates (checked 24-Dec-2026 from their licence files and READMEs)
+
+| Project | Licence | Phone | Open questions |
+|---|---|---|---|
+| Ultralight-Digital-Human | Apache-2.0 | claims real time on phones | trained once per face on minutes of video, on a GPU; quality and speed on Abhishek's phones unproven |
+| MatesX (successor of DH_live) | Apache-2.0 code | claims iOS / Android | custom faces through its matesx.com platform: cost, data sent, needed at run time? |
+| MuseTalk | MIT | no (needs a GPU) | out |
+| DH_live | no licence file found | - | out until it has one |
+
 ## Two separate problems
 
 1. **Voice.**  Fixed by the already approved live voice (WP-11, Gemini Live): a natural AI voice, paid by travelers'
