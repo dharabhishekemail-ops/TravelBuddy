@@ -48,6 +48,18 @@ opens the live session itself (lowest delay), but never holds the API key; the C
 the traveler's pass and remaining minutes and hands the phone a short-lived session token.  Lina acts only
 through the app's actions (HUM-03), so the BDD sync rules of docs/testing/BDD.md apply unchanged.
 
+## Who pays (direction set by Abhishek, 24-Dec-2026)
+
+Not Abhishek: travelers buy Lina's talk time **as and when they need it**, as one-off in-app purchases
+(consumables) through the App Store and Google Play, for example 30 minutes for INR 99 (cost about INR 34 at
+USD 0.0128/min; after the store's 15-30 % about INR 69-84 remains).  Prices are examples until Abhishek sets
+them.  Design: the server credits minutes only after verifying the purchase with Apple or Google (REV-02),
+and each live pass lasts at most the minutes left (never above 30), so no conversation runs on unpaid time;
+when credit runs out Lina says so and offers a top-up.  Everything that runs on the phone stays free.  Until
+purchases exist, live conversation stays off except Abhishek's own testing on the free tier (made-up data
+only; free-tier content may be used by Google).  A small budget alert still covers the month between a sale
+and the store's payout.
+
 ## What deciding meant
 
 1. A Google Cloud project with billing, a paid Gemini API key and a **hard monthly cap** you choose (alerts at
