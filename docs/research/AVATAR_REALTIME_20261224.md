@@ -46,6 +46,14 @@ the lips move through each word and on phones that report no word timings; that 
   Verdict: feasible, several sessions of work, with step 1 unsolved.  Worth it to remove the per-minute face cost
   later; not a quick win.
 
+## Verdict (Abhishek, 25-Dec-2026, on his phone)
+
+Simli's video face made from Lina's own portrait, speaking her live Gemini voice: "looks much better" than the
+drawn face, after the stock Simli face had still looked flat to him.  Direction: Lina's face is a neural video face
+(Simli, Hobby plan for now), with the drawn face as the offline and low-data fallback.  Open: the per-minute cost
+goes into a video talk-time pack (about USD 0.01 a minute at Simli's published rates), and the on-phone option
+(FeatherTalk) stays the long-term way to remove that cost.
+
 ## Two separate problems
 
 1. **Voice.**  Fixed by the already approved live voice (WP-11, Gemini Live): a natural AI voice, paid by travelers'
