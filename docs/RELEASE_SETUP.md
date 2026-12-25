@@ -147,6 +147,10 @@ bundle ID (iOS).
 * Talk with Lina uses the microphone (WP-11, 25-Dec-2026): App Store privacy label and Play data-safety form must
   declare audio recorded while talking, sent to Google (Gemini) to answer, not stored by TravelBuddy's server; the
   iPhone purpose text is in all 18 languages; Android's RECORD_AUDIO comes from the record package.
+* Xcode (ITMS-90725, warning on build 6, 25-Dec-2026): from April 2027 uploads must be built with the iOS 27 SDK
+  (Xcode 27).  The iOS workflows pick the newest released Xcode on GitHub's Mac and write the Xcode and SDK into
+  the run summary, with a warning while the SDK is older than 27; check that a build after GitHub adds Xcode 27
+  shows SDK 27 before the first store submission.
 * EU trader status in both consoles, or exclude EU countries from the first release.
 * Age rating questionnaires, data-safety forms, privacy policy URL (I draft; you publish on the GitHub Pages
   site), payout bank and tax forms (W-8BEN for the US, GST position for India).
