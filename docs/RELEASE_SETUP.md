@@ -93,7 +93,12 @@ the worst day costs DAILY_TOKEN_CAP x 30 x USD 0.0128 (for example 50 a day: abo
 month at the very most).  Counted one request at a time, so parallel requests cannot get past them.  Setting
 `LIVE_ENABLED` back to `"false"` stops new conversations at once without an app release.
 
-### D2. Simli (Lina's video face, a free-plan test from 24-Dec-2026)
+### D2. Simli (Lina's video face, from 24-Dec-2026)
+
+**State 25-Dec-2026:** key in the Worker; Abhishek moved to the **Hobby plan** (USD 10 a month, 1,000 minutes) to
+create Lina's own face from her portrait (queued, "usually ready within 6 hours").  When it is ready its Face ID
+goes into `SIMLI_FACE_ID` (a plain variable, not a secret).  Keep Simli's Pay-As-You-Go off (or a monthly limit).
+The steps below are the original free-plan setup.
 
 1. Sign up at https://app.simli.com on the free plan (50 minutes a month).  No card, no paid plan: a paid plan is
    Abhishek's decision.  Accepting Simli's terms is his.

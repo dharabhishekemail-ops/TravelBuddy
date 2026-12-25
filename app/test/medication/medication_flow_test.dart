@@ -88,7 +88,22 @@ void main() {
     final p = med.plans.single;
     expect(p.isConfirmed, isTrue);
     expect(p.original.zone, 'Asia/Kolkata');
-    expect(find.textContaining('Reminders on'), findsWidgets);
+    // The plan's row is in a lazily built list: near a dose time the list
+    // also shows that dose (with Taken), which can push the row below the
+    // fold, so scroll to it as a person would (failed at 02:26 UTC on
+    // 25-Dec-2026, 4 minutes before the 08:00 Kolkata dose).
+    await tester.scrollUntilVisible(
+      find.byKey(Key('med-plan-${p.id}')),
+      80,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(Key('med-plan-${p.id}')),
+        matching: find.textContaining('Reminders on'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('MED-01: similar names are flagged in the editor', (

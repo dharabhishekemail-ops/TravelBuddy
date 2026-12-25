@@ -29,7 +29,10 @@ say so explicitly and say exactly what to do; do not wait on it silently.
 * **The specification of record is Requirements v1.2 (all 92 requirements and 69 use cases, worldwide) plus
   the v1.3 addendum Abhishek approved on 8-Dec-2026 (`docs/requirements/TravelBuddy_Requirements_v1_3_Addendum.md`:
   17 requirements HUM, UXQ, SOL, WSF, KID, GRP and UC-70 to UC-81; HUM-03 "everything by conversation, and the
-  screen agrees" and HUM-04 "a personal guide" with UC-82 and UC-83 added at his request on 14-Dec-2026).  Nothing in either is dropped, softened or
+  screen agrees" and HUM-04 "a personal guide" with UC-82 and UC-83 added at his request on 14-Dec-2026), and the
+  v1.4 addendum he approved on 25-Dec-2026 (`docs/requirements/TravelBuddy_Requirements_v1_4_Addendum.md`: AGT-01..06
+  "Lina as travel agent" and OFR-01..02 "offers without an app release", UC-84 to UC-87; plan in
+  `docs/design/WP39_TRAVEL_AGENT_PLAN.md`).  Nothing in any of them is dropped, softened or
   replaced by a session's opinion.**  The addendum's intent is paramount: the guide must feel human-like
   (organic, friendly, confident) and help with real context (what the camera sees, where the traveler is, the
   trip), and the UX must be top-notch.  Delivery is sequenced by the document's own
@@ -37,8 +40,9 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   suggestions to cut features are advice to Abhishek, not decisions; he has chosen to keep the documents as
   written, so where a free implementation is thinner than the requirement, build the thinner version now,
   record the gap in the coverage registry, and keep the requirement open.  Name requirement IDs (ACC, CON,
-  INT, DAT, TRP, UX, WAL, LOC, SAF, MED, REV, ADV, GLB, PRV, NFR, ART, HUM, UXQ, SOL, WSF, KID, GRP) and use cases (UC-01 to UC-81) in
-  commits, issues and tests.  Do not add requirements that are not in v1.3 without Abhishek's yes.
+  INT, DAT, TRP, UX, WAL, LOC, SAF, MED, REV, ADV, GLB, PRV, NFR, ART, HUM, UXQ, SOL, WSF, KID, GRP, AGT, OFR) and use cases
+  (UC-01 to UC-87) in commits, issues and tests.  Do not add requirements that are not in v1.4 without Abhishek's yes.
+  `tools/check_traceability.py` counts all 119 and `tools/check_bdd_coverage.py` the scenarios that cover them.
 
 ## Git and progress discipline (Abhishek tracks the project through the repository, nothing else)
 
@@ -69,8 +73,13 @@ say so explicitly and say exactly what to do; do not wait on it silently.
   committed unformatted.  Order: `l10n.py generate`, `flutter gen-l10n`, `dart format`, then every gate,
   then commit only if all of them passed (collect failures and test the list, as `l10n.py check` included).
 * Cloud sessions for this repository run in the personal environment "TravelBuddy and AutoBot", which allows
-  en.wikipedia.org, support.apple.com, developer.apple.com, support.google.com, developers.google.com and
-  ai.google.dev besides package registries; the Default environment allows none of them.  If a host the work
+  en.wikipedia.org, support.apple.com, developer.apple.com, support.google.com, developers.google.com,
+  ai.google.dev, aistudio.google.com, the avatar vendors (www.simli.com, www.liveavatar.com, anam.ai, www.tavus.io)
+  and the travel providers read for WP-39 (duffel.com, developers.booking.com, www.booking.com,
+  partners.agoda.com, support.travelpayouts.com, www.cj.com, www.flightslogic.com) besides package registries;
+  the Default environment allows none of them.  The deployed Worker (`*.workers.dev`) is not reachable from a
+  session: check it through GitHub Actions (Worker > Run workflow, "Smoke test": the app's path end to end,
+  statuses only).  If a host the work
   needs is refused, propose adding it to that environment rather than working from memory.
 * Version tags are `vMAJOR.MINOR.PATCH`; only Abhishek's yes creates a tag that reaches a store track.
 
