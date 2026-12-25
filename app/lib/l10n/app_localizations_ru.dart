@@ -985,4 +985,62 @@ class AppLocalizationsRu extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'Онлайн $name говорит естественным голосом ИИ, без сети — голосом вашего телефона. Разговор в обе стороны появится в следующей версии.';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'Поговорить с $name';
+  }
+
+  @override
+  String get convStart => 'Начать разговор';
+
+  @override
+  String get convEnd => 'Закончить разговор';
+
+  @override
+  String get convConnecting => 'Подключение…';
+
+  @override
+  String get convListening => 'Слушаю… говорите, когда захотите.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name говорит…';
+  }
+
+  @override
+  String get convInterrupt => 'Перебить';
+
+  @override
+  String get convEnded => 'Разговор завершён.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'Сейчас нельзя поговорить с $name. Попробуйте позже.';
+  }
+
+  @override
+  String get convLimit =>
+      'Разговоры на сегодня закончились. Попробуйте завтра.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'Микрофон для TravelBuddy выключен. Можно написать $name или разрешить микрофон в настройках телефона.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'Напишите $name';
+  }
+
+  @override
+  String get convSend => 'Отправить';
+
+  @override
+  String get convYou => 'Вы';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name — это ИИ. Ваши слова отправляются в Gemini от Google, чтобы получить ответ; сервер TravelBuddy их не получает.';
+  }
 }

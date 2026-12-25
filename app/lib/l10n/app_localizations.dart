@@ -1781,6 +1781,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} speaks with a natural AI voice when you are online, and with your phone\'s voice otherwise. Talking with her both ways comes in a later version.'**
   String guideVoiceNote(String name);
+
+  /// Button and page title: a spoken conversation with the AI guide
+  ///
+  /// In en, this message translates to:
+  /// **'Talk with {name}'**
+  String convTalk(String name);
+
+  /// Starts the conversation
+  ///
+  /// In en, this message translates to:
+  /// **'Start talking'**
+  String get convStart;
+
+  /// Ends the conversation
+  ///
+  /// In en, this message translates to:
+  /// **'End conversation'**
+  String get convEnd;
+
+  /// Shown while the conversation starts
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get convConnecting;
+
+  /// Shown while the microphone is open for the traveler
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… speak whenever you like.'**
+  String get convListening;
+
+  /// Shown while the guide speaks; the microphone is paused
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is speaking…'**
+  String convSpeaking(String name);
+
+  /// Stops the guide mid-sentence so the traveler can speak
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupt'**
+  String get convInterrupt;
+
+  /// Shown when the conversation is over
+  ///
+  /// In en, this message translates to:
+  /// **'The conversation has ended.'**
+  String get convEnded;
+
+  /// Shown when the server or the voice service cannot start a conversation
+  ///
+  /// In en, this message translates to:
+  /// **'Talking with {name} is not available right now. Please try again later.'**
+  String convUnavailable(String name);
+
+  /// Shown when the daily limit is reached
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s conversations are used up. Please try again tomorrow.'**
+  String get convLimit;
+
+  /// Shown when microphone permission is denied
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is off for TravelBuddy. You can type to {name} instead, or allow the microphone in the phone\'s settings.'**
+  String convMicDenied(String name);
+
+  /// Hint in the text field for typing to the guide
+  ///
+  /// In en, this message translates to:
+  /// **'Type to {name}'**
+  String convTypeHint(String name);
+
+  /// Sends the typed message
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get convSend;
+
+  /// Label for the traveler's own words in the conversation
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get convYou;
+
+  /// Privacy note on the conversation page
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is an AI. What you say goes to Google\'s Gemini to be answered; TravelBuddy\'s server does not receive it.'**
+  String convPrivacy(String name);
 }
 
 class _AppLocalizationsDelegate

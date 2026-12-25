@@ -1379,5 +1379,101 @@
         "example": "Lina"
       }
     }
+  },
+  "convTalk": "Talk with {name}",
+  "@convTalk": {
+    "description": "Button and page title: a spoken conversation with the AI guide",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "convStart": "Start talking",
+  "@convStart": {
+    "description": "Starts the conversation"
+  },
+  "convEnd": "End conversation",
+  "@convEnd": {
+    "description": "Ends the conversation"
+  },
+  "convConnecting": "Connecting…",
+  "@convConnecting": {
+    "description": "Shown while the conversation starts"
+  },
+  "convListening": "Listening… speak whenever you like.",
+  "@convListening": {
+    "description": "Shown while the microphone is open for the traveler"
+  },
+  "convSpeaking": "{name} is speaking…",
+  "@convSpeaking": {
+    "description": "Shown while the guide speaks; the microphone is paused",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "convInterrupt": "Interrupt",
+  "@convInterrupt": {
+    "description": "Stops the guide mid-sentence so the traveler can speak"
+  },
+  "convEnded": "The conversation has ended.",
+  "@convEnded": {
+    "description": "Shown when the conversation is over"
+  },
+  "convUnavailable": "Talking with {name} is not available right now. Please try again later.",
+  "@convUnavailable": {
+    "description": "Shown when the server or the voice service cannot start a conversation",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "convLimit": "Today's conversations are used up. Please try again tomorrow.",
+  "@convLimit": {
+    "description": "Shown when the daily limit is reached"
+  },
+  "convMicDenied": "The microphone is off for TravelBuddy. You can type to {name} instead, or allow the microphone in the phone's settings.",
+  "@convMicDenied": {
+    "description": "Shown when microphone permission is denied",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "convTypeHint": "Type to {name}",
+  "@convTypeHint": {
+    "description": "Hint in the text field for typing to the guide",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
+  },
+  "convSend": "Send",
+  "@convSend": {
+    "description": "Sends the typed message"
+  },
+  "convYou": "You",
+  "@convYou": {
+    "description": "Label for the traveler's own words in the conversation"
+  },
+  "convPrivacy": "{name} is an AI. What you say goes to Google's Gemini to be answered; TravelBuddy's server does not receive it.",
+  "@convPrivacy": {
+    "description": "Privacy note on the conversation page",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Lina"
+      }
+    }
   }
 }

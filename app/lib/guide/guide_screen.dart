@@ -9,7 +9,7 @@ import '../theme/tb_theme.dart';
 import 'guide_face.dart';
 import 'guide_voice.dart';
 import '../core/action_registry.dart';
-import 'face_test_screen.dart';
+import 'conversation_screen.dart';
 import 'live_guide_voice.dart';
 import 'visemes.dart';
 import 'guide_profile.dart';
@@ -104,16 +104,24 @@ class _GuideScreenState extends State<GuideScreen> {
   bool _noVoice = false;
   bool _starting = false;
   bool _closed = false;
-  bool _faceTest = false;
+  // Talking with Lina is offered while the server has live conversation on;
+  // her video face joins it while the server has the face on.
+  bool _canTalk = false;
+  bool _withFace = false;
 
   @override
   void initState() {
     super.initState();
-    final available = faceTestAvailable;
-    if (available != null) {
+    final config = linaConfig;
+    if (config != null) {
       unawaited(
-        available().then((yes) {
-          if (yes && !_closed && mounted) setState(() => _faceTest = true);
+        config().then((c) {
+          if (!_closed && mounted && c.enabled) {
+            setState(() {
+              _canTalk = true;
+              _withFace = c.faceEnabled;
+            });
+          }
         }, onError: (Object _) {}),
       );
     }
@@ -416,18 +424,21 @@ class _GuideScreenState extends State<GuideScreen> {
               label: Text(_speaking ? l.guideStop : l.guideHear),
               onPressed: _speaking ? _stop : _hear,
             ),
-            if (_faceTest && faceTestWorker != null) ...[
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                key: const Key('guide-face-test'),
-                icon: const Icon(Icons.videocam_outlined),
-                label: Text(l.faceTestOpen(guideNameOf(context))),
+            if (_canTalk && linaServer != null) ...[
+              const SizedBox(height: TbSpace.gap),
+              FilledButton.tonalIcon(
+                key: const Key('guide-talk'),
+                icon: const Icon(Icons.mic_none),
+                label: Text(l.convTalk(guideNameOf(context))),
                 onPressed: () {
                   if (_speaking) unawaited(_stop());
                   unawaited(
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => FaceTestScreen(worker: faceTestWorker!),
+                        builder: (_) => ConversationScreen(
+                          worker: linaServer!,
+                          withFace: _withFace,
+                        ),
                       ),
                     ),
                   );

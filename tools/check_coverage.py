@@ -23,6 +23,9 @@ FILE_EXCEPTIONS: dict[str, str] = {
     "lib/conversation/voice_output.dart":
         "PhonePcmOutput drives the phone's speaker and the app's native audio-focus channel; LiveGuideVoice, which "
         "decides what plays and when, is tested with a fake output (test/guide/live_guide_voice_test.dart).",
+    "lib/conversation/mic_input.dart":
+        "PhoneMicInput drives the phone's microphone (record package); ConversationScreen, which decides what is "
+        "sent and when, is tested with a fake microphone (test/guide/conversation_screen_test.dart).",
 }
 
 

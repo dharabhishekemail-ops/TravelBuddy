@@ -275,5 +275,20 @@
   "faceTestUnavailable": "Wajah video sedang tidak tersedia. Coba lagi nanti.",
   "faceTestLimit": "Sesi wajah video hari ini sudah habis. Coba lagi besok.",
   "faceTestOffline": "Tidak ada koneksi. Periksa internet lalu coba lagi.",
-  "guideVoiceNote": "Saat online, {name} berbicara dengan suara AI yang alami; jika tidak, dengan suara ponsel Anda. Bercakap dua arah dengannya hadir di versi berikutnya."
+  "guideVoiceNote": "Saat online, {name} berbicara dengan suara AI yang alami; jika tidak, dengan suara ponsel Anda. Bercakap dua arah dengannya hadir di versi berikutnya.",
+  "convTalk": "Bicara dengan {name}",
+  "convStart": "Mulai bicara",
+  "convEnd": "Akhiri percakapan",
+  "convConnecting": "Menghubungkan…",
+  "convListening": "Saya mendengarkan… bicaralah kapan saja.",
+  "convSpeaking": "{name} sedang berbicara…",
+  "convInterrupt": "Sela",
+  "convEnded": "Percakapan telah berakhir.",
+  "convUnavailable": "Saat ini belum bisa bicara dengan {name}. Coba lagi nanti.",
+  "convLimit": "Percakapan hari ini sudah habis. Coba lagi besok.",
+  "convMicDenied": "Mikrofon dimatikan untuk TravelBuddy. Anda bisa mengetik ke {name}, atau izinkan mikrofon di pengaturan ponsel.",
+  "convTypeHint": "Ketik ke {name}",
+  "convSend": "Kirim",
+  "convYou": "Anda",
+  "convPrivacy": "{name} adalah AI. Ucapan Anda dikirim ke Gemini dari Google untuk dijawab; server TravelBuddy tidak menerimanya."
 }

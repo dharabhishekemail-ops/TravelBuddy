@@ -985,4 +985,61 @@ class AppLocalizationsId extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'Saat online, $name berbicara dengan suara AI yang alami; jika tidak, dengan suara ponsel Anda. Bercakap dua arah dengannya hadir di versi berikutnya.';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'Bicara dengan $name';
+  }
+
+  @override
+  String get convStart => 'Mulai bicara';
+
+  @override
+  String get convEnd => 'Akhiri percakapan';
+
+  @override
+  String get convConnecting => 'Menghubungkan…';
+
+  @override
+  String get convListening => 'Saya mendengarkan… bicaralah kapan saja.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name sedang berbicara…';
+  }
+
+  @override
+  String get convInterrupt => 'Sela';
+
+  @override
+  String get convEnded => 'Percakapan telah berakhir.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'Saat ini belum bisa bicara dengan $name. Coba lagi nanti.';
+  }
+
+  @override
+  String get convLimit => 'Percakapan hari ini sudah habis. Coba lagi besok.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'Mikrofon dimatikan untuk TravelBuddy. Anda bisa mengetik ke $name, atau izinkan mikrofon di pengaturan ponsel.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'Ketik ke $name';
+  }
+
+  @override
+  String get convSend => 'Kirim';
+
+  @override
+  String get convYou => 'Anda';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name adalah AI. Ucapan Anda dikirim ke Gemini dari Google untuk dijawab; server TravelBuddy tidak menerimanya.';
+  }
 }

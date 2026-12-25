@@ -986,4 +986,62 @@ class AppLocalizationsIt extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'Online, $name parla con una voce IA naturale, altrimenti con la voce del tuo telefono. La conversazione nei due sensi arriverà in una versione successiva.';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'Parla con $name';
+  }
+
+  @override
+  String get convStart => 'Inizia a parlare';
+
+  @override
+  String get convEnd => 'Termina la conversazione';
+
+  @override
+  String get convConnecting => 'Connessione…';
+
+  @override
+  String get convListening => 'Ti ascolto… parla quando vuoi.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name sta parlando…';
+  }
+
+  @override
+  String get convInterrupt => 'Interrompi';
+
+  @override
+  String get convEnded => 'La conversazione è terminata.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'Al momento non è possibile parlare con $name. Riprova più tardi.';
+  }
+
+  @override
+  String get convLimit =>
+      'Le conversazioni di oggi sono esaurite. Riprova domani.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'Il microfono è disattivato per TravelBuddy. Puoi scrivere a $name oppure consentire il microfono nelle impostazioni del telefono.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'Scrivi a $name';
+  }
+
+  @override
+  String get convSend => 'Invia';
+
+  @override
+  String get convYou => 'Tu';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name è un\'IA. Ciò che dici va a Gemini di Google per ricevere una risposta; il server di TravelBuddy non lo riceve.';
+  }
 }

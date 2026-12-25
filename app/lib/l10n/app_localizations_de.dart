@@ -989,4 +989,62 @@ class AppLocalizationsDe extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'Online spricht $name mit einer natürlichen KI-Stimme, sonst mit der Stimme deines Telefons. Ein Gespräch in beide Richtungen kommt in einer späteren Version.';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'Mit $name sprechen';
+  }
+
+  @override
+  String get convStart => 'Gespräch beginnen';
+
+  @override
+  String get convEnd => 'Gespräch beenden';
+
+  @override
+  String get convConnecting => 'Verbindung wird hergestellt…';
+
+  @override
+  String get convListening => 'Ich höre zu… sprich, wann du möchtest.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name spricht…';
+  }
+
+  @override
+  String get convInterrupt => 'Unterbrechen';
+
+  @override
+  String get convEnded => 'Das Gespräch ist beendet.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'Ein Gespräch mit $name ist gerade nicht möglich. Bitte versuche es später noch einmal.';
+  }
+
+  @override
+  String get convLimit =>
+      'Die Gespräche für heute sind aufgebraucht. Bitte versuche es morgen wieder.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'Das Mikrofon ist für TravelBuddy ausgeschaltet. Du kannst $name stattdessen schreiben oder das Mikrofon in den Einstellungen des Telefons erlauben.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'An $name schreiben';
+  }
+
+  @override
+  String get convSend => 'Senden';
+
+  @override
+  String get convYou => 'Du';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name ist eine KI. Was du sagst, geht an Gemini von Google, um beantwortet zu werden; der Server von TravelBuddy erhält es nicht.';
+  }
 }

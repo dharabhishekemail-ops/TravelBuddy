@@ -979,4 +979,61 @@ class AppLocalizationsTh extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'เมื่อออนไลน์ $name จะพูดด้วยเสียง AI ที่เป็นธรรมชาติ ถ้าไม่ออนไลน์จะใช้เสียงของโทรศัพท์ การคุยโต้ตอบกับเธอจะมาในเวอร์ชันถัดไป';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'คุยกับ $name';
+  }
+
+  @override
+  String get convStart => 'เริ่มพูด';
+
+  @override
+  String get convEnd => 'จบการสนทนา';
+
+  @override
+  String get convConnecting => 'กำลังเชื่อมต่อ…';
+
+  @override
+  String get convListening => 'กำลังฟัง… พูดได้ทุกเมื่อ';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name กำลังพูด…';
+  }
+
+  @override
+  String get convInterrupt => 'ขัดจังหวะ';
+
+  @override
+  String get convEnded => 'การสนทนาสิ้นสุดแล้ว';
+
+  @override
+  String convUnavailable(String name) {
+    return 'ตอนนี้ยังคุยกับ $name ไม่ได้ โปรดลองอีกครั้งภายหลัง';
+  }
+
+  @override
+  String get convLimit => 'ใช้การสนทนาของวันนี้ครบแล้ว โปรดลองอีกครั้งพรุ่งนี้';
+
+  @override
+  String convMicDenied(String name) {
+    return 'ไมโครโฟนของ TravelBuddy ปิดอยู่ คุณพิมพ์ถึง $name แทนได้ หรืออนุญาตไมโครโฟนในการตั้งค่าโทรศัพท์';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'พิมพ์ถึง $name';
+  }
+
+  @override
+  String get convSend => 'ส่ง';
+
+  @override
+  String get convYou => 'คุณ';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name เป็น AI สิ่งที่คุณพูดจะส่งไปยัง Gemini ของ Google เพื่อหาคำตอบ เซิร์ฟเวอร์ของ TravelBuddy ไม่ได้รับข้อมูลนั้น';
+  }
 }

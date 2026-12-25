@@ -947,4 +947,61 @@ class AppLocalizationsJa extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'オンラインのとき$nameは自然なAIの声で話し、オフラインのときはスマートフォンの声で話します。双方向の会話は今後のバージョンで対応します。';
   }
+
+  @override
+  String convTalk(String name) {
+    return '$nameと話す';
+  }
+
+  @override
+  String get convStart => '話しはじめる';
+
+  @override
+  String get convEnd => '会話を終える';
+
+  @override
+  String get convConnecting => '接続しています…';
+
+  @override
+  String get convListening => '聞いています… いつでも話してください。';
+
+  @override
+  String convSpeaking(String name) {
+    return '$nameが話しています…';
+  }
+
+  @override
+  String get convInterrupt => 'さえぎる';
+
+  @override
+  String get convEnded => '会話が終わりました。';
+
+  @override
+  String convUnavailable(String name) {
+    return '今は$nameと話せません。後でもう一度お試しください。';
+  }
+
+  @override
+  String get convLimit => '今日の会話は使い切りました。明日もう一度お試しください。';
+
+  @override
+  String convMicDenied(String name) {
+    return 'TravelBuddyのマイクがオフです。代わりに$nameに文字で伝えるか、スマートフォンの設定でマイクを許可してください。';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return '$nameに入力する';
+  }
+
+  @override
+  String get convSend => '送信';
+
+  @override
+  String get convYou => 'あなた';
+
+  @override
+  String convPrivacy(String name) {
+    return '$nameはAIです。あなたの言葉は回答のためにGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。';
+  }
 }

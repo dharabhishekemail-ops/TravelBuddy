@@ -4,7 +4,7 @@ import 'app.dart';
 import 'conversation/worker_client.dart';
 import 'conversation/live_session.dart';
 import 'conversation/voice_output.dart';
-import 'guide/face_test_screen.dart';
+import 'guide/conversation_screen.dart';
 import 'guide/guide_voice.dart';
 import 'guide/live_guide_voice.dart';
 import 'guide/guide_profile.dart';
@@ -22,10 +22,11 @@ Future<void> main() async {
   final medication = await MedicationBook.load();
   final childCards = await ChildCardBook.load();
   final guide = await GuideProfile.load();
-  // Lina's video face test (WP-28) is offered only while the server says so.
+  // Talking with Lina (WP-11) and her video face (WP-28) are offered only while
+  // the server says so.
   final worker = WorkerClient(Uri.parse(travelBuddyServer));
-  faceTestWorker = worker;
-  faceTestAvailable = () async => (await worker.config()).faceEnabled;
+  linaServer = worker;
+  linaConfig = worker.config;
   // Lina speaks on her own page with her live voice (WP-11), the phone's voice
   // standing in when the live voice is not available.
   liveGuideVoiceFor = (actions) => LiveGuideVoice(

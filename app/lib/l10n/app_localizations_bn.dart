@@ -982,4 +982,61 @@ class AppLocalizationsBn extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'অনলাইনে থাকলে $name স্বাভাবিক এআই কণ্ঠে কথা বলে, না থাকলে আপনার ফোনের কণ্ঠে। তার সঙ্গে দুই দিকে কথা বলার সুবিধা পরের সংস্করণে আসবে।';
   }
+
+  @override
+  String convTalk(String name) {
+    return '$name-এর সঙ্গে কথা বলুন';
+  }
+
+  @override
+  String get convStart => 'কথা বলা শুরু করুন';
+
+  @override
+  String get convEnd => 'কথোপকথন শেষ করুন';
+
+  @override
+  String get convConnecting => 'সংযোগ হচ্ছে…';
+
+  @override
+  String get convListening => 'শুনছি… যখন খুশি বলুন।';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name কথা বলছে…';
+  }
+
+  @override
+  String get convInterrupt => 'থামিয়ে দিন';
+
+  @override
+  String get convEnded => 'কথোপকথন শেষ হয়েছে।';
+
+  @override
+  String convUnavailable(String name) {
+    return '$name-এর সঙ্গে কথা বলা এখন সম্ভব নয়। পরে আবার চেষ্টা করুন।';
+  }
+
+  @override
+  String get convLimit => 'আজকের কথোপকথন শেষ। আগামীকাল আবার চেষ্টা করুন।';
+
+  @override
+  String convMicDenied(String name) {
+    return 'TravelBuddy-র জন্য মাইক্রোফোন বন্ধ। এর বদলে $name-কে লিখতে পারেন, অথবা ফোনের সেটিংসে মাইক্রোফোন চালু করুন।';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return '$name-কে লিখুন';
+  }
+
+  @override
+  String get convSend => 'পাঠান';
+
+  @override
+  String get convYou => 'আপনি';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name একটি এআই। আপনি যা বলেন তা উত্তর পেতে Google-এর Gemini-তে যায়; TravelBuddy-র সার্ভার তা পায় না।';
+  }
 }

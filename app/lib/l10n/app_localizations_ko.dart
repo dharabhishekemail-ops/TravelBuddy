@@ -952,4 +952,61 @@ class AppLocalizationsKo extends AppLocalizations {
   String guideVoiceNote(String name) {
     return '온라인일 때 $name은(는) 자연스러운 AI 목소리로, 오프라인일 때는 휴대폰 목소리로 말해요. 양방향 대화는 이후 버전에서 제공돼요.';
   }
+
+  @override
+  String convTalk(String name) {
+    return '$name와(과) 대화하기';
+  }
+
+  @override
+  String get convStart => '말하기 시작';
+
+  @override
+  String get convEnd => '대화 끝내기';
+
+  @override
+  String get convConnecting => '연결 중…';
+
+  @override
+  String get convListening => '듣고 있어요… 언제든 말씀하세요.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name이(가) 말하고 있어요…';
+  }
+
+  @override
+  String get convInterrupt => '끼어들기';
+
+  @override
+  String get convEnded => '대화가 끝났어요.';
+
+  @override
+  String convUnavailable(String name) {
+    return '지금은 $name와(과) 대화할 수 없어요. 나중에 다시 시도해 주세요.';
+  }
+
+  @override
+  String get convLimit => '오늘의 대화를 모두 사용했어요. 내일 다시 시도해 주세요.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'TravelBuddy의 마이크가 꺼져 있어요. 대신 $name에게 입력하거나 휴대폰 설정에서 마이크를 허용하세요.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return '$name에게 입력';
+  }
+
+  @override
+  String get convSend => '보내기';
+
+  @override
+  String get convYou => '나';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name은(는) AI예요. 말씀하신 내용은 답변을 위해 Google Gemini로 전송되며, TravelBuddy 서버는 받지 않아요.';
+  }
 }

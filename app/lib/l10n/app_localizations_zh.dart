@@ -939,6 +939,63 @@ class AppLocalizationsZh extends AppLocalizations {
   String guideVoiceNote(String name) {
     return '联网时，$name使用自然的 AI 声音说话，否则使用你手机的声音。与她双向对话将在以后的版本中推出。';
   }
+
+  @override
+  String convTalk(String name) {
+    return '和$name对话';
+  }
+
+  @override
+  String get convStart => '开始说话';
+
+  @override
+  String get convEnd => '结束对话';
+
+  @override
+  String get convConnecting => '正在连接…';
+
+  @override
+  String get convListening => '正在聆听…随时可以说话。';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name正在说话…';
+  }
+
+  @override
+  String get convInterrupt => '打断';
+
+  @override
+  String get convEnded => '对话已结束。';
+
+  @override
+  String convUnavailable(String name) {
+    return '现在无法与$name对话，请稍后再试。';
+  }
+
+  @override
+  String get convLimit => '今天的对话次数已用完，请明天再试。';
+
+  @override
+  String convMicDenied(String name) {
+    return 'TravelBuddy 的麦克风已关闭。你可以改为打字给$name，或在手机设置中允许使用麦克风。';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return '打字给$name';
+  }
+
+  @override
+  String get convSend => '发送';
+
+  @override
+  String get convYou => '你';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name是 AI。你说的话会发送到 Google 的 Gemini 以获得回答；TravelBuddy 的服务器不会收到。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1874,5 +1931,62 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String guideVoiceNote(String name) {
     return '連網時，$name使用自然的 AI 聲音說話，否則使用你手機的聲音。與她雙向對話將在之後的版本中推出。';
+  }
+
+  @override
+  String convTalk(String name) {
+    return '和$name對話';
+  }
+
+  @override
+  String get convStart => '開始說話';
+
+  @override
+  String get convEnd => '結束對話';
+
+  @override
+  String get convConnecting => '正在連線…';
+
+  @override
+  String get convListening => '正在聆聽…隨時可以說話。';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name正在說話…';
+  }
+
+  @override
+  String get convInterrupt => '打斷';
+
+  @override
+  String get convEnded => '對話已結束。';
+
+  @override
+  String convUnavailable(String name) {
+    return '目前無法與$name對話，請稍後再試。';
+  }
+
+  @override
+  String get convLimit => '今天的對話次數已用完，請明天再試。';
+
+  @override
+  String convMicDenied(String name) {
+    return 'TravelBuddy 的麥克風已關閉。你可以改為輸入文字給$name，或在手機設定中允許使用麥克風。';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return '輸入文字給$name';
+  }
+
+  @override
+  String get convSend => '傳送';
+
+  @override
+  String get convYou => '你';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name是 AI。你說的話會傳送到 Google 的 Gemini 以取得回答；TravelBuddy 的伺服器不會收到。';
   }
 }

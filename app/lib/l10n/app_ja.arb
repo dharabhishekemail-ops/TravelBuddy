@@ -275,5 +275,20 @@
   "faceTestUnavailable": "ビデオの顔は今は使えません。後でもう一度お試しください。",
   "faceTestLimit": "今日のビデオの顔のセッションは使い切りました。明日もう一度お試しください。",
   "faceTestOffline": "接続がありません。インターネットを確認して、もう一度お試しください。",
-  "guideVoiceNote": "オンラインのとき{name}は自然なAIの声で話し、オフラインのときはスマートフォンの声で話します。双方向の会話は今後のバージョンで対応します。"
+  "guideVoiceNote": "オンラインのとき{name}は自然なAIの声で話し、オフラインのときはスマートフォンの声で話します。双方向の会話は今後のバージョンで対応します。",
+  "convTalk": "{name}と話す",
+  "convStart": "話しはじめる",
+  "convEnd": "会話を終える",
+  "convConnecting": "接続しています…",
+  "convListening": "聞いています… いつでも話してください。",
+  "convSpeaking": "{name}が話しています…",
+  "convInterrupt": "さえぎる",
+  "convEnded": "会話が終わりました。",
+  "convUnavailable": "今は{name}と話せません。後でもう一度お試しください。",
+  "convLimit": "今日の会話は使い切りました。明日もう一度お試しください。",
+  "convMicDenied": "TravelBuddyのマイクがオフです。代わりに{name}に文字で伝えるか、スマートフォンの設定でマイクを許可してください。",
+  "convTypeHint": "{name}に入力する",
+  "convSend": "送信",
+  "convYou": "あなた",
+  "convPrivacy": "{name}はAIです。あなたの言葉は回答のためにGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。"
 }

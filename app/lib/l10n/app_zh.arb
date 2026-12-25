@@ -275,5 +275,20 @@
   "faceTestUnavailable": "视频面孔现在无法使用，请稍后再试。",
   "faceTestLimit": "今天的视频面孔次数已用完，请明天再试。",
   "faceTestOffline": "没有网络连接。请检查网络后重试。",
-  "guideVoiceNote": "联网时，{name}使用自然的 AI 声音说话，否则使用你手机的声音。与她双向对话将在以后的版本中推出。"
+  "guideVoiceNote": "联网时，{name}使用自然的 AI 声音说话，否则使用你手机的声音。与她双向对话将在以后的版本中推出。",
+  "convTalk": "和{name}对话",
+  "convStart": "开始说话",
+  "convEnd": "结束对话",
+  "convConnecting": "正在连接…",
+  "convListening": "正在聆听…随时可以说话。",
+  "convSpeaking": "{name}正在说话…",
+  "convInterrupt": "打断",
+  "convEnded": "对话已结束。",
+  "convUnavailable": "现在无法与{name}对话，请稍后再试。",
+  "convLimit": "今天的对话次数已用完，请明天再试。",
+  "convMicDenied": "TravelBuddy 的麦克风已关闭。你可以改为打字给{name}，或在手机设置中允许使用麦克风。",
+  "convTypeHint": "打字给{name}",
+  "convSend": "发送",
+  "convYou": "你",
+  "convPrivacy": "{name}是 AI。你说的话会发送到 Google 的 Gemini 以获得回答；TravelBuddy 的服务器不会收到。"
 }

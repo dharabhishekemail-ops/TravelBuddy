@@ -978,4 +978,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'تتحدث $name بصوت ذكاء اصطناعي طبيعي عندما تكون متصلًا بالإنترنت، وبصوت هاتفك في غير ذلك. أما التحدث معها في الاتجاهين فسيأتي في إصدار لاحق.';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'تحدّث مع $name';
+  }
+
+  @override
+  String get convStart => 'ابدأ الحديث';
+
+  @override
+  String get convEnd => 'إنهاء المحادثة';
+
+  @override
+  String get convConnecting => 'جارٍ الاتصال…';
+
+  @override
+  String get convListening => 'أستمع… تحدّث متى شئت.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name تتحدث…';
+  }
+
+  @override
+  String get convInterrupt => 'مقاطعة';
+
+  @override
+  String get convEnded => 'انتهت المحادثة.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'التحدث مع $name غير متاح الآن. يُرجى المحاولة لاحقًا.';
+  }
+
+  @override
+  String get convLimit => 'نفدت محادثات اليوم. يُرجى المحاولة غدًا.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'الميكروفون مغلق لتطبيق TravelBuddy. يمكنك الكتابة إلى $name بدلًا من ذلك، أو السماح بالميكروفون من إعدادات الهاتف.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'اكتب إلى $name';
+  }
+
+  @override
+  String get convSend => 'إرسال';
+
+  @override
+  String get convYou => 'أنت';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name ذكاء اصطناعي. ما تقوله يُرسل إلى Gemini من Google للرد عليك؛ ولا يتلقاه خادم TravelBuddy.';
+  }
 }

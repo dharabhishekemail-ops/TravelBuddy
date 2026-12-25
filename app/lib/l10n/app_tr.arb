@@ -275,5 +275,20 @@
   "faceTestUnavailable": "Video yüzü şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
   "faceTestLimit": "Bugünkü video yüzü oturumları bitti. Lütfen yarın tekrar dene.",
   "faceTestOffline": "Bağlantı yok. İnterneti kontrol edip tekrar dene.",
-  "guideVoiceNote": "{name} çevrimiçiyken doğal bir yapay zekâ sesiyle, değilken telefonunun sesiyle konuşur. Onunla karşılıklı konuşma sonraki bir sürümde gelecek."
+  "guideVoiceNote": "{name} çevrimiçiyken doğal bir yapay zekâ sesiyle, değilken telefonunun sesiyle konuşur. Onunla karşılıklı konuşma sonraki bir sürümde gelecek.",
+  "convTalk": "{name} ile konuş",
+  "convStart": "Konuşmaya başla",
+  "convEnd": "Sohbeti bitir",
+  "convConnecting": "Bağlanıyor…",
+  "convListening": "Dinliyorum… istediğin zaman konuş.",
+  "convSpeaking": "{name} konuşuyor…",
+  "convInterrupt": "Araya gir",
+  "convEnded": "Sohbet sona erdi.",
+  "convUnavailable": "Şu anda {name} ile konuşulamıyor. Lütfen daha sonra tekrar dene.",
+  "convLimit": "Bugünkü sohbetler bitti. Lütfen yarın tekrar dene.",
+  "convMicDenied": "TravelBuddy için mikrofon kapalı. Bunun yerine {name} adlı rehbere yazabilir veya telefon ayarlarından mikrofona izin verebilirsin.",
+  "convTypeHint": "{name} için yaz",
+  "convSend": "Gönder",
+  "convYou": "Sen",
+  "convPrivacy": "{name} bir yapay zekâdır. Söylediklerin yanıtlanmak üzere Google'ın Gemini hizmetine gider; TravelBuddy sunucusu bunları almaz."
 }

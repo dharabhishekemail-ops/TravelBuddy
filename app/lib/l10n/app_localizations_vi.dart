@@ -984,4 +984,62 @@ class AppLocalizationsVi extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'Khi có mạng, $name nói bằng giọng AI tự nhiên; khi không có, bằng giọng của điện thoại. Trò chuyện hai chiều với cô ấy sẽ có trong phiên bản sau.';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'Trò chuyện với $name';
+  }
+
+  @override
+  String get convStart => 'Bắt đầu nói';
+
+  @override
+  String get convEnd => 'Kết thúc trò chuyện';
+
+  @override
+  String get convConnecting => 'Đang kết nối…';
+
+  @override
+  String get convListening => 'Đang lắng nghe… bạn cứ nói bất cứ lúc nào.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name đang nói…';
+  }
+
+  @override
+  String get convInterrupt => 'Ngắt lời';
+
+  @override
+  String get convEnded => 'Cuộc trò chuyện đã kết thúc.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'Hiện không thể trò chuyện với $name. Vui lòng thử lại sau.';
+  }
+
+  @override
+  String get convLimit =>
+      'Đã dùng hết lượt trò chuyện hôm nay. Vui lòng thử lại vào ngày mai.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'Micrô đang tắt cho TravelBuddy. Bạn có thể nhắn cho $name, hoặc cho phép micrô trong cài đặt điện thoại.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'Nhắn cho $name';
+  }
+
+  @override
+  String get convSend => 'Gửi';
+
+  @override
+  String get convYou => 'Bạn';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name là AI. Lời bạn nói được gửi đến Gemini của Google để trả lời; máy chủ của TravelBuddy không nhận được.';
+  }
 }

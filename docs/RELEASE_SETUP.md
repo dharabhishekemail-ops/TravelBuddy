@@ -144,6 +144,9 @@ bundle ID (iOS).
   server's `FACE_ENABLED` is "true".  Before an App Store / Play submission either set it to "false" (the button
   disappears without an app release) or turn the test into the real feature: a page labelled "test" fails review
   guideline 2.1.  A paid Simli plan, its privacy-label and data-safety entries are part of that decision.
+* Talk with Lina uses the microphone (WP-11, 25-Dec-2026): App Store privacy label and Play data-safety form must
+  declare audio recorded while talking, sent to Google (Gemini) to answer, not stored by TravelBuddy's server; the
+  iPhone purpose text is in all 18 languages; Android's RECORD_AUDIO comes from the record package.
 * EU trader status in both consoles, or exclude EU countries from the first release.
 * Age rating questionnaires, data-safety forms, privacy policy URL (I draft; you publish on the GitHub Pages
   site), payout bank and tax forms (W-8BEN for the US, GST position for India).

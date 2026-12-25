@@ -983,4 +983,61 @@ class AppLocalizationsHi extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'ऑनलाइन होने पर $name स्वाभाविक एआई आवाज़ में बोलती है, वरना आपके फ़ोन की आवाज़ में। उससे दोनों तरफ़ बातचीत बाद के संस्करण में आएगी।';
   }
+
+  @override
+  String convTalk(String name) {
+    return '$name से बात करें';
+  }
+
+  @override
+  String get convStart => 'बात शुरू करें';
+
+  @override
+  String get convEnd => 'बातचीत समाप्त करें';
+
+  @override
+  String get convConnecting => 'कनेक्ट हो रहा है…';
+
+  @override
+  String get convListening => 'सुन रही हूँ… जब चाहें बोलें।';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name बोल रही है…';
+  }
+
+  @override
+  String get convInterrupt => 'बीच में रोकें';
+
+  @override
+  String get convEnded => 'बातचीत समाप्त हो गई।';
+
+  @override
+  String convUnavailable(String name) {
+    return 'अभी $name से बात नहीं हो सकती। कृपया बाद में फिर कोशिश करें।';
+  }
+
+  @override
+  String get convLimit => 'आज की बातचीत पूरी हो गई। कृपया कल फिर कोशिश करें।';
+
+  @override
+  String convMicDenied(String name) {
+    return 'TravelBuddy के लिए माइक्रोफ़ोन बंद है। आप $name को लिखकर बता सकते हैं, या फ़ोन की सेटिंग में माइक्रोफ़ोन चालू करें।';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return '$name को लिखें';
+  }
+
+  @override
+  String get convSend => 'भेजें';
+
+  @override
+  String get convYou => 'आप';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name एक एआई है। आप जो कहते हैं, वह जवाब के लिए Google के Gemini को जाता है; TravelBuddy के सर्वर को वह नहीं मिलता।';
+  }
 }

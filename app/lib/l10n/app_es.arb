@@ -275,5 +275,20 @@
   "faceTestUnavailable": "La cara en vídeo no está disponible ahora. Inténtalo más tarde.",
   "faceTestLimit": "Se han agotado las sesiones de cara en vídeo de hoy. Inténtalo mañana.",
   "faceTestOffline": "Sin conexión. Comprueba internet e inténtalo de nuevo.",
-  "guideVoiceNote": "Con conexión, {name} habla con una voz natural de IA; sin ella, con la voz de tu teléfono. Conversar con ella en ambos sentidos llegará en una versión posterior."
+  "guideVoiceNote": "Con conexión, {name} habla con una voz natural de IA; sin ella, con la voz de tu teléfono. Conversar con ella en ambos sentidos llegará en una versión posterior.",
+  "convTalk": "Habla con {name}",
+  "convStart": "Empezar a hablar",
+  "convEnd": "Terminar la conversación",
+  "convConnecting": "Conectando…",
+  "convListening": "Te escucho… habla cuando quieras.",
+  "convSpeaking": "{name} está hablando…",
+  "convInterrupt": "Interrumpir",
+  "convEnded": "La conversación ha terminado.",
+  "convUnavailable": "Ahora no es posible hablar con {name}. Inténtalo más tarde.",
+  "convLimit": "Se han agotado las conversaciones de hoy. Inténtalo mañana.",
+  "convMicDenied": "El micrófono está desactivado para TravelBuddy. Puedes escribir a {name} o permitir el micrófono en los ajustes del teléfono.",
+  "convTypeHint": "Escribe a {name}",
+  "convSend": "Enviar",
+  "convYou": "Tú",
+  "convPrivacy": "{name} es una IA. Lo que dices va a Gemini de Google para que te responda; el servidor de TravelBuddy no lo recibe."
 }

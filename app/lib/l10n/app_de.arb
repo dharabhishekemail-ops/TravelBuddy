@@ -275,5 +275,20 @@
   "faceTestUnavailable": "Das Videogesicht ist gerade nicht verfügbar. Bitte versuche es später noch einmal.",
   "faceTestLimit": "Die Videogesicht-Sitzungen für heute sind aufgebraucht. Bitte versuche es morgen wieder.",
   "faceTestOffline": "Keine Verbindung. Prüfe das Internet und versuche es erneut.",
-  "guideVoiceNote": "Online spricht {name} mit einer natürlichen KI-Stimme, sonst mit der Stimme deines Telefons. Ein Gespräch in beide Richtungen kommt in einer späteren Version."
+  "guideVoiceNote": "Online spricht {name} mit einer natürlichen KI-Stimme, sonst mit der Stimme deines Telefons. Ein Gespräch in beide Richtungen kommt in einer späteren Version.",
+  "convTalk": "Mit {name} sprechen",
+  "convStart": "Gespräch beginnen",
+  "convEnd": "Gespräch beenden",
+  "convConnecting": "Verbindung wird hergestellt…",
+  "convListening": "Ich höre zu… sprich, wann du möchtest.",
+  "convSpeaking": "{name} spricht…",
+  "convInterrupt": "Unterbrechen",
+  "convEnded": "Das Gespräch ist beendet.",
+  "convUnavailable": "Ein Gespräch mit {name} ist gerade nicht möglich. Bitte versuche es später noch einmal.",
+  "convLimit": "Die Gespräche für heute sind aufgebraucht. Bitte versuche es morgen wieder.",
+  "convMicDenied": "Das Mikrofon ist für TravelBuddy ausgeschaltet. Du kannst {name} stattdessen schreiben oder das Mikrofon in den Einstellungen des Telefons erlauben.",
+  "convTypeHint": "An {name} schreiben",
+  "convSend": "Senden",
+  "convYou": "Du",
+  "convPrivacy": "{name} ist eine KI. Was du sagst, geht an Gemini von Google, um beantwortet zu werden; der Server von TravelBuddy erhält es nicht."
 }

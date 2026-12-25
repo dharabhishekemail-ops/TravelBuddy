@@ -984,4 +984,62 @@ class AppLocalizationsPt extends AppLocalizations {
   String guideVoiceNote(String name) {
     return 'On-line, a $name fala com uma voz natural de IA; fora disso, com a voz do seu celular. Conversar com ela nos dois sentidos chega em uma versão futura.';
   }
+
+  @override
+  String convTalk(String name) {
+    return 'Converse com a $name';
+  }
+
+  @override
+  String get convStart => 'Começar a falar';
+
+  @override
+  String get convEnd => 'Encerrar a conversa';
+
+  @override
+  String get convConnecting => 'Conectando…';
+
+  @override
+  String get convListening => 'Estou ouvindo… fale quando quiser.';
+
+  @override
+  String convSpeaking(String name) {
+    return 'A $name está falando…';
+  }
+
+  @override
+  String get convInterrupt => 'Interromper';
+
+  @override
+  String get convEnded => 'A conversa terminou.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'Não é possível conversar com a $name agora. Tente novamente mais tarde.';
+  }
+
+  @override
+  String get convLimit =>
+      'As conversas de hoje acabaram. Tente novamente amanhã.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'O microfone está desativado para o TravelBuddy. Você pode digitar para a $name ou permitir o microfone nas configurações do celular.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return 'Digite para a $name';
+  }
+
+  @override
+  String get convSend => 'Enviar';
+
+  @override
+  String get convYou => 'Você';
+
+  @override
+  String convPrivacy(String name) {
+    return 'A $name é uma IA. O que você diz vai para o Gemini do Google para ser respondido; o servidor do TravelBuddy não recebe.';
+  }
 }

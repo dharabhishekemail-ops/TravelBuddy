@@ -1,0 +1,479 @@
+/// A spoken conversation with Lina (WP-11, WP-28; HUM-01, HUM-03): the
+/// traveler talks, Lina answers with her live voice, and her video face
+/// speaks it when the server allows the face (her drawn face otherwise).
+///
+/// Turn-taking: the microphone is paused while Lina speaks, so the phone's
+/// loudspeaker never feeds her own voice back to her (the phones' echo
+/// cancellers are not relied on yet; to be tried on real phones before voice
+/// barge-in).  "Interrupt" stops her at once and drops the rest of that
+/// answer.  With the microphone refused, the traveler can type to her
+/// instead (WP-11 acceptance; the App Store expects the feature to work
+/// without the permission).
+library;
+
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../conversation/face_session.dart';
+import '../conversation/live_session.dart';
+import '../conversation/livekit_face_room.dart';
+import '../conversation/mic_input.dart';
+import '../conversation/pcm_resampler.dart';
+import '../conversation/voice_output.dart';
+import '../conversation/worker_client.dart';
+import '../core/action_registry.dart';
+import '../l10n/app_localizations.dart';
+import '../theme/tb_layout.dart';
+import 'guide_face.dart';
+import 'guide_name.dart';
+import 'live_guide_voice.dart';
+import 'visemes.dart';
+
+/// The server and its switches; set by main().  Unset (tests, and before it
+/// is set) means the conversation is not offered.
+WorkerClient? linaServer;
+Future<LiveConfig> Function()? linaConfig;
+
+/// Lina's voice from Gemini Live arrives at this rate.
+const _voiceRate = 24000;
+
+/// How long after her last sound the microphone opens again.
+const _afterSpeech = Duration(milliseconds: 400);
+
+class ConversationScreen extends StatefulWidget {
+  const ConversationScreen({
+    super.key,
+    required this.worker,
+    this.withFace = false,
+    this.mic,
+    this.output,
+    this.room,
+    this.openFace,
+    this.connectLive,
+    this.clock,
+  });
+
+  final WorkerClient worker;
+
+  /// Lina's video face speaks her voice (the server's face switch is on).
+  final bool withFace;
+
+  /// Test seams; the app uses the phone's microphone and speaker, LiveKit,
+  /// Simli's socket and the Live API.
+  final MicInput? mic;
+  final PcmOutput? output;
+  final FaceRoom? room;
+  final Future<FaceLink> Function(Uri uri)? openFace;
+  final Future<LiveTransport> Function(String token)? connectLive;
+  final DateTime Function()? clock;
+
+  @override
+  State<ConversationScreen> createState() => _ConversationScreenState();
+}
+
+enum _Phase { idle, connecting, talking, ended }
+
+class _ConversationScreenState extends State<ConversationScreen> {
+  late final MicInput _mic = widget.mic ?? PhoneMicInput();
+  late final PcmOutput _output = widget.output ?? PhonePcmOutput();
+  late final FaceRoom? _room = widget.withFace
+      ? (widget.room ?? LiveKitFaceRoom())
+      : null;
+  late final DateTime Function() _clock = widget.clock ?? DateTime.now;
+  final _text = TextEditingController();
+
+  _Phase _phase = _Phase.idle;
+  FaceSession? _face;
+  LiveSession? _live;
+  StreamSubscription<Uint8List>? _micSub;
+  bool _micOn = false;
+  bool _micDenied = false;
+  bool _outputOpen = false;
+  Timer? _ticker;
+  bool _closed = false;
+
+  // Lina's speech: when the audio sent so far will have finished playing,
+  // whether her current answer is still arriving, and whether the rest of it
+  // is being dropped (interrupted).
+  DateTime _playEnd = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _answerArriving = false;
+  bool _dropAnswer = false;
+  PcmResampler? _toFace;
+  PcmResampler? _toSpeaker;
+
+  bool get _faceShown => _face?.status == FaceStatus.ready;
+
+  bool get _linaSpeaking =>
+      _answerArriving && !_dropAnswer ||
+      _clock().isBefore(_playEnd.add(_afterSpeech));
+
+  void _changed() {
+    if (!_closed && mounted) setState(() {});
+    final live = _live;
+    if (_phase == _Phase.talking && live != null) {
+      if (live.status == LiveStatus.ended) unawaited(_end());
+    }
+  }
+
+  Future<void> _start() async {
+    if (_phase == _Phase.connecting || _phase == _Phase.talking) return;
+    setState(() {
+      _phase = _Phase.connecting;
+      _micDenied = false;
+      _playEnd = DateTime.fromMillisecondsSinceEpoch(0);
+      _answerArriving = false;
+      _dropAnswer = false;
+    });
+    final language = liveLanguageFor(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    final actions = ActionScope.of(context);
+    bool allowed;
+    try {
+      allowed = await _mic.requestPermission();
+    } on Object {
+      allowed = false;
+    }
+    if (_closed) return;
+    _micDenied = !allowed;
+
+    // The face first, so it is on screen before Lina says anything.  If it
+    // does not come, she speaks through the phone instead.
+    final room = _room;
+    if (room != null) {
+      final face = _face = FaceSession(
+        tickets: widget.worker.faceTicket,
+        room: room,
+        open: widget.openFace,
+      )..addListener(_changed);
+      await face.start();
+      if (_closed) return;
+      if (face.status != FaceStatus.ready) {
+        face.removeListener(_changed);
+        face.dispose();
+        _face = null;
+      }
+    }
+    if (!_faceShown) await _openOutput();
+
+    final live = _live = LiveSession(
+      actions: actions,
+      worker: widget.worker,
+      connect: widget.connectLive,
+      language: language,
+      voice: linaVoice,
+      onAudio: _onAudio,
+      onInterrupted: _stopPlayback,
+      onTurnComplete: _onTurnComplete,
+    )..addListener(_changed);
+    await live.start();
+    if (_closed) return;
+    if (live.status != LiveStatus.ready) {
+      await _end();
+      return;
+    }
+    if (allowed) {
+      try {
+        final stream = await _mic.start();
+        _micSub = stream.listen(_onMic, onError: (Object _) {});
+        _micOn = true;
+      } on Object {
+        _micDenied = true;
+      }
+    }
+    if (_closed) return;
+    _ticker = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      if (!_closed && mounted) setState(() {});
+    });
+    setState(() => _phase = _Phase.talking);
+  }
+
+  Future<void> _openOutput() async {
+    if (_outputOpen) return;
+    try {
+      await _output.open(_voiceRate);
+      _outputOpen = true;
+    } on Object {
+      // No speaker: the captions still show her words.
+    }
+  }
+
+  void _onAudio(Uint8List pcm, String mimeType) {
+    if (_dropAnswer || pcm.isEmpty) return;
+    final wasSpeaking = _linaSpeaking;
+    _answerArriving = true;
+    // Show "speaking" and Interrupt at once, not at the next timer tick.
+    if (!wasSpeaking && !_closed && mounted) setState(() {});
+    final rate = PcmResampler.rateOf(mimeType) ?? _voiceRate;
+    final seconds = pcm.length ~/ 2 / rate;
+    final now = _clock();
+    final from = _playEnd.isAfter(now) ? _playEnd : now;
+    _playEnd = from.add(Duration(microseconds: (seconds * 1e6).round()));
+    final face = _face;
+    if (face != null && face.status == FaceStatus.ready) {
+      final r = _toFace;
+      final toFace = r != null && r.from == rate
+          ? r
+          : _toFace = PcmResampler(from: rate, to: 16000);
+      face.sendAudio(toFace.push(pcm));
+    } else if (_outputOpen) {
+      final r = _toSpeaker;
+      final toSpeaker = r != null && r.from == rate
+          ? r
+          : _toSpeaker = PcmResampler(from: rate, to: _voiceRate);
+      unawaited(_output.feed(toSpeaker.push(pcm)).catchError((Object _) {}));
+    }
+  }
+
+  void _onTurnComplete() {
+    _answerArriving = false;
+    _dropAnswer = false;
+  }
+
+  /// Stops what Lina is saying now (the server heard the traveler, or the
+  /// traveler tapped Interrupt).
+  void _stopPlayback() {
+    // Stopped, not fading out: the microphone may open at once.
+    _playEnd = _clock().subtract(_afterSpeech);
+    _toFace?.reset();
+    _toSpeaker?.reset();
+    final face = _face;
+    if (face != null && face.status == FaceStatus.ready) {
+      face.clear();
+    } else if (_outputOpen) {
+      _outputOpen = false;
+      unawaited(
+        _output
+            .close()
+            .then((_) => _phase == _Phase.talking ? _openOutput() : null)
+            .catchError((Object _) {}),
+      );
+    }
+  }
+
+  void _interrupt() {
+    _dropAnswer = _answerArriving;
+    _stopPlayback();
+    setState(() {});
+  }
+
+  void _onMic(Uint8List pcm) {
+    final live = _live;
+    if (live == null || live.status != LiveStatus.ready || _linaSpeaking) {
+      return;
+    }
+    live.sendAudio(pcm);
+  }
+
+  void _send() {
+    final text = _text.text.trim();
+    if (text.isEmpty) return;
+    _live?.sendText(text);
+    _text.clear();
+  }
+
+  Future<void> _end() async {
+    if (_phase == _Phase.ended || _phase == _Phase.idle) return;
+    _phase = _Phase.ended;
+    _ticker?.cancel();
+    _ticker = null;
+    final sub = _micSub;
+    _micSub = null;
+    unawaited(sub?.cancel());
+    if (_micOn) {
+      _micOn = false;
+      await _mic.stop().catchError((Object _) {});
+    }
+    await _live?.close();
+    await _face?.stop();
+    if (_outputOpen) {
+      _outputOpen = false;
+      await _output.close().catchError((Object _) {});
+    }
+    if (!_closed && mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    // Everything is stopped here, without waiting: each session is closed
+    // first and disposed only once its close has finished (closing still
+    // reports to listeners).
+    _closed = true;
+    _ticker?.cancel();
+    unawaited(_micSub?.cancel());
+    if (_micOn) unawaited(_mic.stop().catchError((Object _) {}));
+    final live = _live;
+    _live = null;
+    if (live != null) {
+      live.removeListener(_changed);
+      unawaited(live.close().whenComplete(live.dispose));
+    }
+    final face = _face;
+    _face = null;
+    if (face != null) {
+      face.removeListener(_changed);
+      unawaited(face.stop().whenComplete(face.dispose));
+    }
+    if (_outputOpen) unawaited(_output.close().catchError((Object _) {}));
+    _text.dispose();
+    super.dispose();
+  }
+
+  String? _status(AppLocalizations l, String name) {
+    final live = _live;
+    switch (_phase) {
+      case _Phase.idle:
+        return null;
+      case _Phase.connecting:
+        return l.convConnecting;
+      case _Phase.talking:
+        return _linaSpeaking ? l.convSpeaking(name) : l.convListening;
+      case _Phase.ended:
+        final refusal = live?.refusal ?? _face?.refusal;
+        if (live?.ended == LiveEnd.refused && refusal != null) {
+          return switch (refusal) {
+            LiveRefusal.dailyLimit ||
+            LiveRefusal.phoneLimit ||
+            LiveRefusal.networkLimit => l.convLimit,
+            LiveRefusal.offline => l.faceTestOffline,
+            _ => l.convUnavailable(name),
+          };
+        }
+        if (live?.ended == LiveEnd.lost) return l.convUnavailable(name);
+        return l.convEnded;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final name = guideNameOf(context);
+    final live = _live;
+    final talking = _phase == _Phase.talking;
+    final status = _status(l, name);
+    final room = _room;
+    final still = GuideFace(
+      key: const Key('conv-still'),
+      mouth: Viseme.rest,
+      talking: talking,
+    );
+    final muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return Scaffold(
+      appBar: AppBar(title: Text(l.convTalk(name))),
+      body: PageColumn(
+        child: ListView(
+          padding: kPagePadding,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: ColoredBox(
+                  color: theme.colorScheme.surfaceContainer,
+                  child: _faceShown && room is LiveKitFaceRoom
+                      ? FaceVideo(room: room, placeholder: still)
+                      : still,
+                ),
+              ),
+            ),
+            const SizedBox(height: TbSpace.gap),
+            if (status != null)
+              Text(
+                status,
+                key: const Key('conv-status'),
+                style: theme.textTheme.titleSmall,
+              ),
+            if (live != null && live.travelerCaption.isNotEmpty) ...[
+              const SizedBox(height: TbSpace.gap),
+              Text(l.convYou, style: muted),
+              Text(
+                live.travelerCaption,
+                key: const Key('conv-you'),
+                style: theme.textTheme.bodyLarge,
+              ),
+            ],
+            if (live != null && live.linaCaption.isNotEmpty) ...[
+              const SizedBox(height: TbSpace.gap),
+              Text(name, style: muted),
+              Text(
+                live.linaCaption,
+                key: const Key('conv-lina'),
+                style: theme.textTheme.titleMedium,
+                textScaler: headingScaler(context),
+              ),
+            ],
+            if (_micDenied && _phase != _Phase.idle) ...[
+              const SizedBox(height: TbSpace.gap),
+              Text(
+                l.convMicDenied(name),
+                key: const Key('conv-mic-denied'),
+                style: muted,
+              ),
+            ],
+            const SizedBox(height: TbSpace.section),
+            if (talking && _linaSpeaking)
+              Padding(
+                padding: const EdgeInsets.only(bottom: TbSpace.gap),
+                child: OutlinedButton.icon(
+                  key: const Key('conv-interrupt'),
+                  icon: const Icon(Icons.pan_tool_outlined),
+                  label: Text(l.convInterrupt),
+                  onPressed: _interrupt,
+                ),
+              ),
+            if (talking)
+              FilledButton.tonalIcon(
+                key: const Key('conv-end'),
+                icon: const Icon(Icons.call_end),
+                label: Text(l.convEnd),
+                onPressed: _end,
+              )
+            else
+              FilledButton.icon(
+                key: const Key('conv-start'),
+                icon: const Icon(Icons.mic_none),
+                label: Text(l.convStart),
+                onPressed: _phase == _Phase.connecting ? null : _start,
+              ),
+            if (talking) ...[
+              const SizedBox(height: TbSpace.gap),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      key: const Key('conv-text'),
+                      controller: _text,
+                      textInputAction: TextInputAction.send,
+                      onSubmitted: (_) => _send(),
+                      decoration: InputDecoration(
+                        hintText: l.convTypeHint(name),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filledTonal(
+                    key: const Key('conv-send'),
+                    tooltip: l.convSend,
+                    icon: const Icon(Icons.send),
+                    onPressed: _send,
+                  ),
+                ],
+              ),
+            ],
+            const SizedBox(height: TbSpace.section),
+            Text(
+              l.convPrivacy(name),
+              key: const Key('conv-privacy'),
+              style: muted,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

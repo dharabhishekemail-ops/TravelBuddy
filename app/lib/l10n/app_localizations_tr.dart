@@ -984,4 +984,61 @@ class AppLocalizationsTr extends AppLocalizations {
   String guideVoiceNote(String name) {
     return '$name çevrimiçiyken doğal bir yapay zekâ sesiyle, değilken telefonunun sesiyle konuşur. Onunla karşılıklı konuşma sonraki bir sürümde gelecek.';
   }
+
+  @override
+  String convTalk(String name) {
+    return '$name ile konuş';
+  }
+
+  @override
+  String get convStart => 'Konuşmaya başla';
+
+  @override
+  String get convEnd => 'Sohbeti bitir';
+
+  @override
+  String get convConnecting => 'Bağlanıyor…';
+
+  @override
+  String get convListening => 'Dinliyorum… istediğin zaman konuş.';
+
+  @override
+  String convSpeaking(String name) {
+    return '$name konuşuyor…';
+  }
+
+  @override
+  String get convInterrupt => 'Araya gir';
+
+  @override
+  String get convEnded => 'Sohbet sona erdi.';
+
+  @override
+  String convUnavailable(String name) {
+    return 'Şu anda $name ile konuşulamıyor. Lütfen daha sonra tekrar dene.';
+  }
+
+  @override
+  String get convLimit => 'Bugünkü sohbetler bitti. Lütfen yarın tekrar dene.';
+
+  @override
+  String convMicDenied(String name) {
+    return 'TravelBuddy için mikrofon kapalı. Bunun yerine $name adlı rehbere yazabilir veya telefon ayarlarından mikrofona izin verebilirsin.';
+  }
+
+  @override
+  String convTypeHint(String name) {
+    return '$name için yaz';
+  }
+
+  @override
+  String get convSend => 'Gönder';
+
+  @override
+  String get convYou => 'Sen';
+
+  @override
+  String convPrivacy(String name) {
+    return '$name bir yapay zekâdır. Söylediklerin yanıtlanmak üzere Google\'ın Gemini hizmetine gider; TravelBuddy sunucusu bunları almaz.';
+  }
 }
