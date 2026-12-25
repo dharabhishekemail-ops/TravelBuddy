@@ -57,7 +57,7 @@ Play Console account early enough for its 14-day closed test before the planned 
 | Item | Where described | Unblocks |
 |---|---|---|
 | ~~Lina's own video face~~ **Done 25-Dec-2026:** Simli made it from her portrait; `SIMLI_FACE_ID = cf841549-a72b-46fd-8c03-f363e61b0b89` in worker/wrangler.toml | RELEASE_SETUP.md D2 | - |
-| **Replace the Simli API key** (it was pasted into the chat on 25-Dec-2026): Simli > API keys > new key, delete the old; Cloudflare > travelbuddy > Variables and Secrets > `SIMLI_API_KEY` > paste the new one > Deploy | RELEASE_SETUP.md D2 | Key hygiene |
+| ~~Replace the Simli API key~~ **Done 25-Dec-2026:** Abhishek replaced it after it was pasted into the chat; the end-to-end check (Worker smoke test) passed with the new key | RELEASE_SETUP.md D2 | - |
 | **Simli billing safety:** Simli > Billing > **Pay-As-You-Go: Turn Off** (or a monthly limit), so the Hobby plan (USD 10 a month, 1,000 minutes, chosen by Abhishek 25-Dec-2026) can never charge per minute without a ceiling | - | No surprise charges |
 | Phone check of TestFlight build 5 / Android debug APK 78 (10 minutes): Lina's page > Hear (natural voice, British English in English; music lowered and restored), the video face test, and the polished screens, once with the iPhone's text size set larger; send screenshots of anything still off | RELEASE_SETUP.md, "How to get a build onto your phones" | WP-11, WP-28, WP-29 confirmation on real phones |
 | ~~Simli free plan and the `SIMLI_API_KEY` server secret~~ **Done 24/25-Dec-2026:** key in the Worker (`/health` "face": true); the end-to-end check (Actions > Worker > Run workflow, Smoke test) passes for Simli and Gemini Live | RELEASE_SETUP.md D2 | - |
