@@ -62,6 +62,8 @@ test('the shipped configuration: live voice and face on for testing, with the ag
     assert.match(toml, new RegExp(`^${cap} = "${n}"$`, 'm'), cap);
   }
   assert.doesNotMatch(toml, /SIMLI_API_KEY\s*=/);
+  // Lina's own face (Abhishek, 25-Dec-2026), not the preset.
+  assert.match(toml, /^SIMLI_FACE_ID = "cf841549-a72b-46fd-8c03-f363e61b0b89"$/m);
 });
 
 test('unknown routes and methods', async () => {

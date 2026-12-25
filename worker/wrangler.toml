@@ -32,7 +32,9 @@ FACE_ENABLED = "true"
 FACE_DAILY_SESSIONS = "6"
 FACE_INSTALL_DAILY_SESSIONS = "4"
 FACE_SESSION_SECONDS = "180"
-# SIMLI_FACE_ID: unset = Simli's preset Trinity-2 face, until Lina's own original face exists.
+# Lina's own face, made by Simli (Trinity-2) from her original portrait (app/assets/guide/guide1/rest.jpg), ready
+# 25-Dec-2026.  Not a secret.  Unset would mean Simli's preset face.
+SIMLI_FACE_ID = "cf841549-a72b-46fd-8c03-f363e61b0b89"
 
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]
