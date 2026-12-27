@@ -1185,4 +1185,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String walletDatesUntil(String date) {
     return 'Fino al $date';
   }
+
+  @override
+  String interpIntro(String name) {
+    return 'Parlate a turno, una frase alla volta. $name dice ciascuna nell\'altra lingua, ad alta voce e sullo schermo.';
+  }
+
+  @override
+  String get interpYouSpeak => 'Tu parli';
+
+  @override
+  String get interpTheySpeak => 'L\'altra persona parla';
+
+  @override
+  String get interpChoose => 'Scegli una lingua';
+
+  @override
+  String get interpSwap => 'Scambia le lingue';
+
+  @override
+  String get interpSame => 'Scegli due lingue diverse.';
+
+  @override
+  String get interpStart => 'Inizia a interpretare';
+
+  @override
+  String get interpHeard => 'Sentito';
+
+  @override
+  String get interpTranslation => 'Traduzione';
+
+  @override
+  String get interpTypeHint => 'Scrivi per tradurre';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name è un\'IA e può sbagliare: per questioni mediche, legali o di sicurezza, verifica con un professionista. Ciò che viene detto va a Gemini di Google per essere tradotto; il server di TravelBuddy non lo riceve.';
+  }
 }

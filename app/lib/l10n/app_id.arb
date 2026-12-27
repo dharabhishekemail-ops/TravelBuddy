@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "Foto masih disimpan, jadi item tidak dihapus. Coba Hapus lagi sebentar lagi.",
   "walletForHolder": "Untuk {name}",
   "walletDatesFrom": "Mulai {date}",
-  "walletDatesUntil": "Sampai {date}"
+  "walletDatesUntil": "Sampai {date}",
+  "interpIntro": "Bicaralah bergantian, satu kalimat setiap kali. {name} mengucapkan setiap kalimat dalam bahasa lain, dengan suara dan di layar.",
+  "interpYouSpeak": "Anda berbicara",
+  "interpTheySpeak": "Mereka berbicara",
+  "interpChoose": "Pilih bahasa",
+  "interpSwap": "Tukar bahasa",
+  "interpSame": "Pilih dua bahasa yang berbeda.",
+  "interpStart": "Mulai menerjemahkan",
+  "interpHeard": "Terdengar",
+  "interpTranslation": "Terjemahan",
+  "interpTypeHint": "Ketik untuk menerjemahkan",
+  "interpPrivacy": "{name} adalah AI dan bisa keliru: untuk urusan medis, hukum, atau keselamatan, pastikan dengan tenaga profesional. Yang diucapkan dikirim ke Gemini dari Google untuk diterjemahkan; server TravelBuddy tidak menerimanya."
 }

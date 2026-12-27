@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "Фото ещё сохраняется, поэтому элемент не удалён. Попробуйте удалить чуть позже.",
   "walletForHolder": "Для: {name}",
   "walletDatesFrom": "С {date}",
-  "walletDatesUntil": "До {date}"
+  "walletDatesUntil": "До {date}",
+  "interpIntro": "Говорите по очереди, по одной фразе. {name} произносит каждую на другом языке вслух и показывает на экране.",
+  "interpYouSpeak": "Вы говорите",
+  "interpTheySpeak": "Собеседник говорит",
+  "interpChoose": "Выберите язык",
+  "interpSwap": "Поменять языки",
+  "interpSame": "Выберите два разных языка.",
+  "interpStart": "Начать перевод",
+  "interpHeard": "Услышано",
+  "interpTranslation": "Перевод",
+  "interpTypeHint": "Введите текст для перевода",
+  "interpPrivacy": "{name} — это ИИ, и она может ошибаться: в медицинских, юридических и связанных с безопасностью вопросах уточните у специалиста. Сказанное отправляется в Gemini от Google для перевода; сервер TravelBuddy его не получает."
 }

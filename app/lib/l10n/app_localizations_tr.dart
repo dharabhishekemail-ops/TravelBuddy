@@ -1182,4 +1182,41 @@ class AppLocalizationsTr extends AppLocalizations {
   String walletDatesUntil(String date) {
     return '$date tarihine kadar';
   }
+
+  @override
+  String interpIntro(String name) {
+    return 'Sırayla, her seferinde bir cümle konuşun. $name her cümleyi diğer dilde sesli ve ekranda söyler.';
+  }
+
+  @override
+  String get interpYouSpeak => 'Siz konuşuyorsunuz';
+
+  @override
+  String get interpTheySpeak => 'Karşı taraf konuşuyor';
+
+  @override
+  String get interpChoose => 'Dil seçin';
+
+  @override
+  String get interpSwap => 'Dilleri değiştir';
+
+  @override
+  String get interpSame => 'İki farklı dil seçin.';
+
+  @override
+  String get interpStart => 'Çeviriye başla';
+
+  @override
+  String get interpHeard => 'Duyulan';
+
+  @override
+  String get interpTranslation => 'Çeviri';
+
+  @override
+  String get interpTypeHint => 'Çevirmek için yazın';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name bir yapay zekâdır ve hata yapabilir: tıbbi, hukuki veya güvenlikle ilgili konularda bir uzmana danışın. Söylenenler çevrilmek üzere Google\'ın Gemini\'sine gider; TravelBuddy\'nin sunucusu bunları almaz.';
+  }
 }

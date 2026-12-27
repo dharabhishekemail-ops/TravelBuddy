@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "ما زالت الصورة تُحفظ، لذا لم يُحذف العنصر. حاول الحذف مرة أخرى بعد قليل.",
   "walletForHolder": "لـ {name}",
   "walletDatesFrom": "من {date}",
-  "walletDatesUntil": "حتى {date}"
+  "walletDatesUntil": "حتى {date}",
+  "interpIntro": "تحدّثا بالتناوب، جملة واحدة في كل مرة. تقول {name} كل جملة باللغة الأخرى بصوت عالٍ وعلى الشاشة.",
+  "interpYouSpeak": "أنت تتحدث",
+  "interpTheySpeak": "هم يتحدثون",
+  "interpChoose": "اختر لغة",
+  "interpSwap": "تبديل اللغتين",
+  "interpSame": "اختر لغتين مختلفتين.",
+  "interpStart": "بدء الترجمة",
+  "interpHeard": "المسموع",
+  "interpTranslation": "الترجمة",
+  "interpTypeHint": "اكتب للترجمة",
+  "interpPrivacy": "{name} ذكاء اصطناعي وقد تخطئ: في الأمور الطبية أو القانونية أو المتعلقة بالسلامة، تحقّق من مختص. ما يُقال يُرسل إلى Gemini من Google لترجمته؛ ولا يتلقاه خادم TravelBuddy."
 }

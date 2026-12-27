@@ -113,12 +113,25 @@ async function liveToken(request, env, deps) {
 
   const { body, error } = await readJson(request);
   if (error) return error;
-  let picked;
-  try {
-    picked = pickTools(body.actions);
-  } catch (e) {
-    if (e instanceof SchemaError) return problem(400, 'bad-actions', e.message);
-    throw e;
+  // The Interpreter: two different languages, no app functions.
+  let interpret;
+  if (body.mode !== undefined) {
+    const langs = body.languages;
+    if (body.mode !== 'interpret') return problem(400, 'bad-mode', 'mode must be "interpret".');
+    if (!Array.isArray(langs) || langs.length !== 2 ||
+        !langs.every((l) => l !== undefined && checkLanguage(l)) || langs[0] === langs[1]) {
+      return problem(400, 'bad-language', 'languages must be two different BCP 47 tags.');
+    }
+    interpret = { mine: langs[0], theirs: langs[1] };
+  }
+  let picked = { tools: [], missing: [] };
+  if (!interpret) {
+    try {
+      picked = pickTools(body.actions);
+    } catch (e) {
+      if (e instanceof SchemaError) return problem(400, 'bad-actions', e.message);
+      throw e;
+    }
   }
   if (!checkLanguage(body.language)) return problem(400, 'bad-language', 'language must be a BCP 47 tag.');
   if (body.voice !== undefined && (typeof body.voice !== 'string' || !VOICE.test(body.voice))) {
@@ -139,7 +152,7 @@ async function liveToken(request, env, deps) {
   }
   if (!taken.ok) return refused(taken.key);
   const req = tokenRequest({ model: s.model, tools: picked.tools, language: body.language,
-    voice: body.voice }, now);
+    voice: body.voice, interpret }, now);
   try {
     const minted = await mintToken(env.GEMINI_API_KEY, req, deps.fetch);
     return json(200, {

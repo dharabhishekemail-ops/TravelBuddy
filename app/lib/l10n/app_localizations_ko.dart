@@ -1146,4 +1146,41 @@ class AppLocalizationsKo extends AppLocalizations {
   String walletDatesUntil(String date) {
     return '$date까지';
   }
+
+  @override
+  String interpIntro(String name) {
+    return '한 문장씩 번갈아 말하세요. $name이(가) 각 문장을 다른 언어로 소리 내어 말하고 화면에도 보여 줍니다.';
+  }
+
+  @override
+  String get interpYouSpeak => '내 언어';
+
+  @override
+  String get interpTheySpeak => '상대방 언어';
+
+  @override
+  String get interpChoose => '언어 선택';
+
+  @override
+  String get interpSwap => '언어 바꾸기';
+
+  @override
+  String get interpSame => '서로 다른 두 언어를 선택하세요.';
+
+  @override
+  String get interpStart => '통역 시작';
+
+  @override
+  String get interpHeard => '들은 내용';
+
+  @override
+  String get interpTranslation => '번역';
+
+  @override
+  String get interpTypeHint => '입력해서 번역';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name은(는) AI이며 실수할 수 있습니다. 의료, 법률, 안전 관련 사항은 전문가에게 확인하세요. 말한 내용은 번역을 위해 Google의 Gemini로 전송되며 TravelBuddy 서버는 받지 않습니다.';
+  }
 }

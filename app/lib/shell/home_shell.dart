@@ -13,6 +13,7 @@ import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
 import '../screens/settings_screen.dart';
 import '../trips/trip_book.dart';
+import '../guide/conversation_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../guide/guide_name.dart';
 import '../screens/companion_screen.dart';
@@ -146,9 +147,12 @@ class _HomeShellState extends State<HomeShell> {
         case AppScreen.walletItem:
           push(WalletItemView(itemId: id!));
         case AppScreen.interpreter:
-          // Not in the app until it is finished (App Store guideline 2.1
-          // refuses placeholder pages): Today instead.
-          _go(HomeTab.companion);
+          // The Interpreter needs the server (Lina's live voice).
+          if (linaServer case final server?) {
+            push(ConversationScreen(worker: server, interpreter: true));
+          } else {
+            _go(HomeTab.companion);
+          }
         case AppScreen.help:
           _go(HomeTab.help);
         case AppScreen.medicines:

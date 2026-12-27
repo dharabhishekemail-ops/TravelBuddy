@@ -1140,4 +1140,41 @@ class AppLocalizationsJa extends AppLocalizations {
   String walletDatesUntil(String date) {
     return '$dateまで';
   }
+
+  @override
+  String interpIntro(String name) {
+    return '一文ずつ交互に話してください。$nameがそれぞれを相手の言語で、声と画面で伝えます。';
+  }
+
+  @override
+  String get interpYouSpeak => 'あなたの言語';
+
+  @override
+  String get interpTheySpeak => '相手の言語';
+
+  @override
+  String get interpChoose => '言語を選ぶ';
+
+  @override
+  String get interpSwap => '言語を入れ替える';
+
+  @override
+  String get interpSame => '異なる2つの言語を選んでください。';
+
+  @override
+  String get interpStart => '通訳を始める';
+
+  @override
+  String get interpHeard => '聞き取った内容';
+
+  @override
+  String get interpTranslation => '翻訳';
+
+  @override
+  String get interpTypeHint => '入力して翻訳';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$nameはAIで、間違えることがあります。医療・法律・安全に関わることは専門家に確認してください。話した内容は翻訳のためGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。';
+  }
 }

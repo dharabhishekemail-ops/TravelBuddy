@@ -1669,5 +1669,59 @@
         "type": "String"
       }
     }
+  },
+  "interpIntro": "Talk in turn, one sentence at a time. {name} says each one in the other language, out loud and on the screen.",
+  "@interpIntro": {
+    "description": "Top of the Interpreter.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interpYouSpeak": "You speak",
+  "@interpYouSpeak": {
+    "description": "Label of the traveler's language."
+  },
+  "interpTheySpeak": "They speak",
+  "@interpTheySpeak": {
+    "description": "Label of the other person's language."
+  },
+  "interpChoose": "Choose a language",
+  "@interpChoose": {
+    "description": "Shown when no language is chosen yet."
+  },
+  "interpSwap": "Swap languages",
+  "@interpSwap": {
+    "description": "Tooltip of the button that swaps the two languages."
+  },
+  "interpSame": "Choose two different languages.",
+  "@interpSame": {
+    "description": "Shown when both languages are the same."
+  },
+  "interpStart": "Start interpreting",
+  "@interpStart": {
+    "description": "Button that starts the Interpreter."
+  },
+  "interpHeard": "Heard",
+  "@interpHeard": {
+    "description": "Label above what the interpreter heard."
+  },
+  "interpTranslation": "Translation",
+  "@interpTranslation": {
+    "description": "Label above the interpreter's translation."
+  },
+  "interpTypeHint": "Type to translate",
+  "@interpTypeHint": {
+    "description": "Hint of the text field in the Interpreter."
+  },
+  "interpPrivacy": "{name} is an AI and can make mistakes: for medical, legal or safety matters, confirm with a professional. What is said goes to Google's Gemini to be translated; TravelBuddy's server does not receive it.",
+  "@interpPrivacy": {
+    "description": "Privacy and accuracy note in the Interpreter.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

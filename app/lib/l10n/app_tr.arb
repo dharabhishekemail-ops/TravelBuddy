@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "Fotoğraf hâlâ kaydediliyor, bu yüzden öğe silinmedi. Biraz sonra tekrar silmeyi deneyin.",
   "walletForHolder": "{name} için",
   "walletDatesFrom": "{date} tarihinden itibaren",
-  "walletDatesUntil": "{date} tarihine kadar"
+  "walletDatesUntil": "{date} tarihine kadar",
+  "interpIntro": "Sırayla, her seferinde bir cümle konuşun. {name} her cümleyi diğer dilde sesli ve ekranda söyler.",
+  "interpYouSpeak": "Siz konuşuyorsunuz",
+  "interpTheySpeak": "Karşı taraf konuşuyor",
+  "interpChoose": "Dil seçin",
+  "interpSwap": "Dilleri değiştir",
+  "interpSame": "İki farklı dil seçin.",
+  "interpStart": "Çeviriye başla",
+  "interpHeard": "Duyulan",
+  "interpTranslation": "Çeviri",
+  "interpTypeHint": "Çevirmek için yazın",
+  "interpPrivacy": "{name} bir yapay zekâdır ve hata yapabilir: tıbbi, hukuki veya güvenlikle ilgili konularda bir uzmana danışın. Söylenenler çevrilmek üzere Google'ın Gemini'sine gider; TravelBuddy'nin sunucusu bunları almaz."
 }

@@ -463,6 +463,10 @@ class TripScope extends InheritedNotifier<TripBook> {
   const TripScope({super.key, required TripBook book, required super.child})
     : super(notifier: book);
 
+  /// Null where the app was built without trips (some tests).
+  static TripBook? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TripScope>()?.notifier;
+
   static TripBook of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<TripScope>();
     assert(scope != null, 'TripScope not found above this widget');

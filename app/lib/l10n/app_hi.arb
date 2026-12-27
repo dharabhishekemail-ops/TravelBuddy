@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "फ़ोटो अभी सहेजी जा रही है, इसलिए आइटम नहीं हटाया गया। थोड़ी देर में फिर से हटाएँ।",
   "walletForHolder": "{name} के लिए",
   "walletDatesFrom": "{date} से",
-  "walletDatesUntil": "{date} तक"
+  "walletDatesUntil": "{date} तक",
+  "interpIntro": "बारी-बारी से, एक बार में एक वाक्य बोलें। {name} हर वाक्य दूसरी भाषा में ज़ोर से और स्क्रीन पर कहती हैं।",
+  "interpYouSpeak": "आप बोलते हैं",
+  "interpTheySpeak": "वे बोलते हैं",
+  "interpChoose": "भाषा चुनें",
+  "interpSwap": "भाषाएँ बदलें",
+  "interpSame": "दो अलग भाषाएँ चुनें।",
+  "interpStart": "अनुवाद शुरू करें",
+  "interpHeard": "सुना गया",
+  "interpTranslation": "अनुवाद",
+  "interpTypeHint": "अनुवाद के लिए लिखें",
+  "interpPrivacy": "{name} एक एआई है और गलती कर सकती है: चिकित्सा, कानूनी या सुरक्षा से जुड़े मामलों में किसी विशेषज्ञ से पुष्टि करें। जो कहा जाता है वह अनुवाद के लिए Google के Gemini को जाता है; TravelBuddy का सर्वर उसे प्राप्त नहीं करता।"
 }

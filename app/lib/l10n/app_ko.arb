@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "사진을 아직 저장하는 중이라 항목이 삭제되지 않았습니다. 잠시 후 다시 삭제하세요.",
   "walletForHolder": "{name}님용",
   "walletDatesFrom": "{date}부터",
-  "walletDatesUntil": "{date}까지"
+  "walletDatesUntil": "{date}까지",
+  "interpIntro": "한 문장씩 번갈아 말하세요. {name}이(가) 각 문장을 다른 언어로 소리 내어 말하고 화면에도 보여 줍니다.",
+  "interpYouSpeak": "내 언어",
+  "interpTheySpeak": "상대방 언어",
+  "interpChoose": "언어 선택",
+  "interpSwap": "언어 바꾸기",
+  "interpSame": "서로 다른 두 언어를 선택하세요.",
+  "interpStart": "통역 시작",
+  "interpHeard": "들은 내용",
+  "interpTranslation": "번역",
+  "interpTypeHint": "입력해서 번역",
+  "interpPrivacy": "{name}은(는) AI이며 실수할 수 있습니다. 의료, 법률, 안전 관련 사항은 전문가에게 확인하세요. 말한 내용은 번역을 위해 Google의 Gemini로 전송되며 TravelBuddy 서버는 받지 않습니다."
 }

@@ -1180,4 +1180,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String walletDatesUntil(String date) {
     return 'Until $date';
   }
+
+  @override
+  String interpIntro(String name) {
+    return 'Talk in turn, one sentence at a time. $name says each one in the other language, out loud and on the screen.';
+  }
+
+  @override
+  String get interpYouSpeak => 'You speak';
+
+  @override
+  String get interpTheySpeak => 'They speak';
+
+  @override
+  String get interpChoose => 'Choose a language';
+
+  @override
+  String get interpSwap => 'Swap languages';
+
+  @override
+  String get interpSame => 'Choose two different languages.';
+
+  @override
+  String get interpStart => 'Start interpreting';
+
+  @override
+  String get interpHeard => 'Heard';
+
+  @override
+  String get interpTranslation => 'Translation';
+
+  @override
+  String get interpTypeHint => 'Type to translate';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name is an AI and can make mistakes: for medical, legal or safety matters, confirm with a professional. What is said goes to Google\'s Gemini to be translated; TravelBuddy\'s server does not receive it.';
+  }
 }

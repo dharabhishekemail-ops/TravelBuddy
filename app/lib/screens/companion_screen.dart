@@ -6,6 +6,7 @@ import '../guide/guide_screen.dart';
 import '../guide/visemes.dart';
 import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
+import '../guide/conversation_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../guide/guide_name.dart';
 import '../medication/medication_screens.dart';
@@ -164,6 +165,16 @@ class CompanionScreen extends StatelessWidget {
         const SizedBox(height: 18),
         Row(
           children: [
+            // The Interpreter needs the server (Lina's live voice).
+            if (linaServer case final server?) ...[
+              tile(
+                'open-interpreter',
+                Icons.translate,
+                l.screenInterpreter,
+                ConversationScreen(worker: server, interpreter: true),
+              ),
+              const SizedBox(width: 8),
+            ],
             tile(
               'today-medicine',
               Icons.medication_outlined,

@@ -2117,6 +2117,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Until {date}'**
   String walletDatesUntil(String date);
+
+  /// Top of the Interpreter.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk in turn, one sentence at a time. {name} says each one in the other language, out loud and on the screen.'**
+  String interpIntro(String name);
+
+  /// Label of the traveler's language.
+  ///
+  /// In en, this message translates to:
+  /// **'You speak'**
+  String get interpYouSpeak;
+
+  /// Label of the other person's language.
+  ///
+  /// In en, this message translates to:
+  /// **'They speak'**
+  String get interpTheySpeak;
+
+  /// Shown when no language is chosen yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a language'**
+  String get interpChoose;
+
+  /// Tooltip of the button that swaps the two languages.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap languages'**
+  String get interpSwap;
+
+  /// Shown when both languages are the same.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different languages.'**
+  String get interpSame;
+
+  /// Button that starts the Interpreter.
+  ///
+  /// In en, this message translates to:
+  /// **'Start interpreting'**
+  String get interpStart;
+
+  /// Label above what the interpreter heard.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard'**
+  String get interpHeard;
+
+  /// Label above the interpreter's translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get interpTranslation;
+
+  /// Hint of the text field in the Interpreter.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to translate'**
+  String get interpTypeHint;
+
+  /// Privacy and accuracy note in the Interpreter.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is an AI and can make mistakes: for medical, legal or safety matters, confirm with a professional. What is said goes to Google\'s Gemini to be translated; TravelBuddy\'s server does not receive it.'**
+  String interpPrivacy(String name);
 }
 
 class _AppLocalizationsDelegate

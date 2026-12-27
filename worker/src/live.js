@@ -5,6 +5,7 @@
 // reference, read 22-Dec-2026: with bidiGenerateContentSetup present and no fieldMask, the session setup is
 // taken entirely from the token.
 
+import { interpreterInstruction } from './interpret.js';
 import { LINA_INSTRUCTION } from './lina.js';
 
 export const AUTH_TOKENS_URL = 'https://generativelanguage.googleapis.com/v1beta/auth_tokens';
@@ -16,10 +17,14 @@ export const LAST_MS = 30 * 60 * 1000;
 
 const LANGUAGE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 
-export function tokenRequest({ model, tools, language, voice }, now = Date.now()) {
+/**
+ * The token request.  With `interpret` ({ mine, theirs }) the session interprets between two languages:
+ * the interpreter's instructions, no app functions, and no fixed speech language (it speaks both).
+ */
+export function tokenRequest({ model, tools, language, voice, interpret }, now = Date.now()) {
   const generationConfig = { responseModalities: ['AUDIO'] };
   const speechConfig = {};
-  if (language) speechConfig.languageCode = language;
+  if (language && !interpret) speechConfig.languageCode = language;
   if (voice) speechConfig.voiceConfig = { prebuiltVoiceConfig: { voiceName: voice } };
   if (Object.keys(speechConfig).length) generationConfig.speechConfig = speechConfig;
   return {
@@ -29,10 +34,16 @@ export function tokenRequest({ model, tools, language, voice }, now = Date.now()
     bidiGenerateContentSetup: {
       model: `models/${model}`,
       generationConfig,
-      systemInstruction: { parts: LINA_INSTRUCTION.map((text) => ({ text })) },
+      systemInstruction: {
+        parts: (interpret ? interpreterInstruction(interpret.mine, interpret.theirs) : LINA_INSTRUCTION)
+          .map((text) => ({ text })),
+      },
       // BLOCKING: Lina waits for each action's result before she speaks, so she never talks ahead of the
       // facts (on gemini-4-live functions are NON_BLOCKING by default; Live API tools guide, 23-Dec-2026).
-      tools: [{ functionDeclarations: tools.map((t) => ({ ...t, behavior: 'BLOCKING' })) }],
+      // The interpreter has none: it only interprets.
+      ...(interpret ? {} : {
+        tools: [{ functionDeclarations: tools.map((t) => ({ ...t, behavior: 'BLOCKING' })) }],
+      }),
       // Captions of both sides: what Lina says is shown as she says it (CON-02, HUM-03).
       inputAudioTranscription: {},
       outputAudioTranscription: {},

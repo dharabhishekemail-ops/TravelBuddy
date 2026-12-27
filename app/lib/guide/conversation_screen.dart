@@ -2,6 +2,10 @@
 /// traveler talks, Lina answers with her live voice, and her video face
 /// speaks it when the server allows the face (her drawn face otherwise).
 ///
+/// The same page is the Interpreter (WP-13, INT-01..05) with [interpreter]: two
+/// people talk in turn and Lina says each sentence in the other's language,
+/// with the server's interpreter instructions and no app actions, voice only.
+///
 /// Turn-taking: the microphone is paused while Lina speaks, so the phone's
 /// loudspeaker never feeds her own voice back to her (the phones' echo
 /// cancellers are not relied on yet; to be tried on real phones before voice
@@ -26,9 +30,12 @@ import '../conversation/voice_output.dart';
 import '../conversation/worker_client.dart';
 import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
+import '../registry/registry.dart';
 import '../theme/tb_layout.dart';
+import '../trips/trip_book.dart';
 import 'guide_face.dart';
 import 'guide_name.dart';
+import 'interpreter_languages.dart';
 import 'live_guide_voice.dart';
 import 'visemes.dart';
 
@@ -48,6 +55,7 @@ class ConversationScreen extends StatefulWidget {
     super.key,
     required this.worker,
     this.withFace = false,
+    this.interpreter = false,
     this.mic,
     this.output,
     this.room,
@@ -60,6 +68,9 @@ class ConversationScreen extends StatefulWidget {
 
   /// Lina's video face speaks her voice (the server's face switch is on).
   final bool withFace;
+
+  /// The Interpreter: voice only, never with the face.
+  final bool interpreter;
 
   /// Test seams; the app uses the phone's microphone and speaker, LiveKit,
   /// Simli's socket and the Live API.
@@ -79,7 +90,7 @@ enum _Phase { idle, connecting, talking, ended }
 class _ConversationScreenState extends State<ConversationScreen> {
   late final MicInput _mic = widget.mic ?? PhoneMicInput();
   late final PcmOutput _output = widget.output ?? PhonePcmOutput();
-  late final FaceRoom? _room = widget.withFace
+  late final FaceRoom? _room = widget.withFace && !widget.interpreter
       ? (widget.room ?? LiveKitFaceRoom())
       : null;
   late final DateTime Function() _clock = widget.clock ?? DateTime.now;
@@ -110,6 +121,46 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   bool get _faceShown => _face?.status == FaceStatus.ready;
 
+  // The Interpreter's two languages (codes of [interpreterLanguages]): the
+  // traveler's, from the app's language, and the other person's, from the
+  // active trip.
+  String? _mine;
+  String? _theirs;
+  bool _languagesSet = false;
+
+  bool get _languagesReady =>
+      _mine != null && _theirs != null && _mine != _theirs;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!widget.interpreter || _languagesSet) return;
+    _languagesSet = true;
+    _mine =
+        interpreterLanguageOf(
+          Localizations.localeOf(context).toLanguageTag(),
+        ) ??
+        'en';
+    final trip = TripScope.maybeOf(context)?.active;
+    String? theirs(String? tag) {
+      final code = interpreterLanguageOf(tag);
+      return code == _mine ? null : code;
+    }
+
+    _theirs = theirs(trip?.localLanguage);
+    if (_theirs == null && trip != null && trip.localLanguage == null) {
+      // A trip saved without a local language: its country's first one.
+      unawaited(
+        Registry.load().then((r) {
+          final first = r.country(trip.destination)?.languages.firstOrNull;
+          if (!_closed && mounted && _theirs == null && _phase == _Phase.idle) {
+            setState(() => _theirs = theirs(first));
+          }
+        }, onError: (Object _) {}),
+      );
+    }
+  }
+
   bool get _linaSpeaking =>
       _answerArriving && !_dropAnswer ||
       _clock().isBefore(_playEnd.add(_afterSpeech));
@@ -124,6 +175,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   Future<void> _start() async {
     if (_phase == _Phase.connecting || _phase == _Phase.talking) return;
+    if (widget.interpreter && !_languagesReady) return;
     setState(() {
       _phase = _Phase.connecting;
       _micDenied = false;
@@ -167,8 +219,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
       actions: actions,
       worker: widget.worker,
       connect: widget.connectLive,
-      language: language,
+      language: widget.interpreter ? null : language,
       voice: linaVoice,
+      interpret: widget.interpreter ? (_mine!, _theirs!) : null,
       onAudio: _onAudio,
       onInterrupted: _stopPlayback,
       onTurnComplete: _onTurnComplete,
@@ -392,11 +445,76 @@ class _ConversationScreenState extends State<ConversationScreen> {
     }
   }
 
+  /// The Interpreter's two languages, fixed while it runs.
+  Widget _languages(AppLocalizations l, ThemeData theme, String name) {
+    final busy = _phase == _Phase.connecting || _phase == _Phase.talking;
+    Widget picker(
+      String key,
+      String label,
+      String? value,
+      void Function(String?) set,
+    ) => KeyedSubtree(
+      key: Key(key),
+      child: DropdownButtonFormField<String>(
+        // Rebuilt when the value changes from outside (swap).
+        key: ValueKey(value),
+        initialValue: value,
+        isExpanded: true,
+        hint: Text(l.interpChoose),
+        decoration: InputDecoration(
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
+        items: [
+          for (final e in interpreterLanguages.entries)
+            DropdownMenuItem(
+              value: e.key,
+              child: Text(e.value, overflow: TextOverflow.ellipsis),
+            ),
+        ],
+        onChanged: busy ? null : (v) => setState(() => set(v)),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.interpIntro(name), style: theme.textTheme.bodyLarge),
+        const SizedBox(height: TbSpace.card),
+        picker('interp-mine', l.interpYouSpeak, _mine, (v) => _mine = v),
+        Center(
+          child: IconButton(
+            key: const Key('interp-swap'),
+            tooltip: l.interpSwap,
+            icon: const Icon(Icons.swap_vert),
+            onPressed: busy
+                ? null
+                : () => setState(() {
+                    final m = _mine;
+                    _mine = _theirs;
+                    _theirs = m;
+                  }),
+          ),
+        ),
+        picker('interp-theirs', l.interpTheySpeak, _theirs, (v) => _theirs = v),
+        if (_mine != null && _mine == _theirs)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              l.interpSame,
+              key: const Key('interp-same'),
+              style: TextStyle(color: theme.colorScheme.error),
+            ),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final name = guideNameOf(context);
+    final interpreter = widget.interpreter;
     final live = _live;
     final talking = _phase == _Phase.talking;
     final status = _status(l, name);
@@ -410,23 +528,28 @@ class _ConversationScreenState extends State<ConversationScreen> {
       color: theme.colorScheme.onSurfaceVariant,
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l.convTalk(name))),
+      appBar: AppBar(
+        title: Text(interpreter ? l.screenInterpreter : l.convTalk(name)),
+      ),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(28),
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: ColoredBox(
-                  color: theme.colorScheme.surfaceContainer,
-                  child: _faceShown && room is LiveKitFaceRoom
-                      ? FaceVideo(room: room, placeholder: still)
-                      : still,
+            if (interpreter)
+              _languages(l, theme, name)
+            else
+              ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: AspectRatio(
+                  aspectRatio: 1,
+                  child: ColoredBox(
+                    color: theme.colorScheme.surfaceContainer,
+                    child: _faceShown && room is LiveKitFaceRoom
+                        ? FaceVideo(room: room, placeholder: still)
+                        : still,
+                  ),
                 ),
               ),
-            ),
             const SizedBox(height: TbSpace.gap),
             if (status != null)
               Text(
@@ -436,7 +559,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
               ),
             if (live != null && live.travelerCaption.isNotEmpty) ...[
               const SizedBox(height: TbSpace.gap),
-              Text(l.convYou, style: muted),
+              Text(interpreter ? l.interpHeard : l.convYou, style: muted),
               Text(
                 live.travelerCaption,
                 key: const Key('conv-you'),
@@ -445,11 +568,14 @@ class _ConversationScreenState extends State<ConversationScreen> {
             ],
             if (live != null && live.linaCaption.isNotEmpty) ...[
               const SizedBox(height: TbSpace.gap),
-              Text(name, style: muted),
+              Text(interpreter ? l.interpTranslation : name, style: muted),
               Text(
                 live.linaCaption,
                 key: const Key('conv-lina'),
-                style: theme.textTheme.titleMedium,
+                // Large in the Interpreter, for the other person to read.
+                style: interpreter
+                    ? theme.textTheme.headlineSmall
+                    : theme.textTheme.titleMedium,
                 textScaler: headingScaler(context),
               ),
             ],
@@ -483,8 +609,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
               FilledButton.icon(
                 key: const Key('conv-start'),
                 icon: const Icon(Icons.mic_none),
-                label: Text(l.convStart),
-                onPressed: _phase == _Phase.connecting ? null : _start,
+                label: Text(interpreter ? l.interpStart : l.convStart),
+                onPressed:
+                    _phase == _Phase.connecting ||
+                        interpreter && !_languagesReady
+                    ? null
+                    : _start,
               ),
             if (talking) ...[
               const SizedBox(height: TbSpace.gap),
@@ -497,7 +627,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
                       textInputAction: TextInputAction.send,
                       onSubmitted: (_) => _send(),
                       decoration: InputDecoration(
-                        hintText: l.convTypeHint(name),
+                        hintText: interpreter
+                            ? l.interpTypeHint
+                            : l.convTypeHint(name),
                       ),
                     ),
                   ),
@@ -513,7 +645,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
             ],
             const SizedBox(height: TbSpace.section),
             Text(
-              l.convPrivacy(name),
+              interpreter ? l.interpPrivacy(name) : l.convPrivacy(name),
               key: const Key('conv-privacy'),
               style: muted,
             ),

@@ -84,6 +84,7 @@ class LiveSession extends ChangeNotifier {
     Future<LiveTransport> Function(String token)? connect,
     this.language,
     this.voice,
+    this.interpret,
     this.onAudio,
     this.onInterrupted,
     this.onTurnComplete,
@@ -94,6 +95,10 @@ class LiveSession extends ChangeNotifier {
   final Future<LiveTransport> Function(String token) _connect;
   final String? language;
   final String? voice;
+
+  /// Interprets between these two languages (the traveler's first) instead
+  /// of being Lina: the server's interpreter instructions, no actions.
+  final (String, String)? interpret;
 
   /// Lina's speech, 16-bit PCM as the Live API sends it.
   final void Function(Uint8List pcm, String mimeType)? onAudio;
@@ -135,9 +140,12 @@ class LiveSession extends ChangeNotifier {
     notifyListeners();
     try {
       _ticket = await worker.liveTicket(
-        actions: [for (final s in actions.specs) s.name],
+        actions: interpret == null
+            ? [for (final s in actions.specs) s.name]
+            : const [],
         language: language,
         voice: voice,
+        interpret: interpret,
       );
     } on WorkerRefused catch (e) {
       refusal = e.reason;

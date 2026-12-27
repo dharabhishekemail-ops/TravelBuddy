@@ -12,6 +12,7 @@ import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/core/presenter.dart';
+import 'package:travelbuddy/guide/conversation_screen.dart';
 import 'package:travelbuddy/guide/guide_profile.dart';
 import 'package:travelbuddy/guide/guide_profile_screen.dart';
 import 'package:travelbuddy/guide/guide_screen.dart';
@@ -30,6 +31,7 @@ import 'package:travelbuddy/wallet/wallet_book.dart';
 import 'package:travelbuddy/wallet/wallet_screens.dart';
 import 'package:travelbuddy/trips/trip_editor.dart';
 
+import '../conversation/fakes.dart';
 import '../helpers.dart';
 
 class NamePhotos implements PhotoStore {
@@ -154,9 +156,28 @@ void main() {
     }
     // Not in the app until it is finished (App Store 2.1): asking for it
     // shows Today instead of a placeholder.
+    // The Interpreter needs the server: without it, Today; with it, the
+    // Interpreter (never a placeholder, App Store 2.1).
     await present(tester, const Presentation(AppScreen.interpreter));
     expect(onTab(tester, CompanionScreen), isTrue, reason: 'interpreter');
     expect(find.text('This part arrives in a later test build.'), findsNothing);
+    expect(find.byKey(const Key('open-interpreter')), findsNothing);
+    linaServer = FakeWorker().client();
+    addTearDown(() => linaServer = null);
+    final interp = await present(
+      tester,
+      const Presentation(AppScreen.interpreter),
+    );
+    expect(interp, const Presentation(AppScreen.interpreter));
+    expect(
+      tester
+          .widget<ConversationScreen>(find.byType(ConversationScreen))
+          .interpreter,
+      isTrue,
+    );
+    Navigator.of(tester.element(find.byType(ConversationScreen))).pop();
+    await tester.pumpAndSettle();
+    linaServer = null;
 
     // Today and the trips list: the tab, with nothing on top.
     await present(tester, const Presentation(AppScreen.today));

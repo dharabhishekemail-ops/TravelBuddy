@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "ยังบันทึกรูปอยู่ จึงยังไม่ได้ลบรายการ ลองลบอีกครั้งในอีกสักครู่",
   "walletForHolder": "สำหรับ {name}",
   "walletDatesFrom": "ตั้งแต่ {date}",
-  "walletDatesUntil": "ถึง {date}"
+  "walletDatesUntil": "ถึง {date}",
+  "interpIntro": "พูดสลับกัน ทีละประโยค {name} จะพูดแต่ละประโยคเป็นอีกภาษาหนึ่ง ทั้งออกเสียงและแสดงบนหน้าจอ",
+  "interpYouSpeak": "คุณพูด",
+  "interpTheySpeak": "อีกฝ่ายพูด",
+  "interpChoose": "เลือกภาษา",
+  "interpSwap": "สลับภาษา",
+  "interpSame": "เลือกสองภาษาที่ต่างกัน",
+  "interpStart": "เริ่มแปล",
+  "interpHeard": "ที่ได้ยิน",
+  "interpTranslation": "คำแปล",
+  "interpTypeHint": "พิมพ์เพื่อแปล",
+  "interpPrivacy": "{name} เป็น AI และอาจผิดพลาดได้ ในเรื่องการแพทย์ กฎหมาย หรือความปลอดภัย โปรดยืนยันกับผู้เชี่ยวชาญ สิ่งที่พูดจะถูกส่งไปยัง Gemini ของ Google เพื่อแปล เซิร์ฟเวอร์ของ TravelBuddy ไม่ได้รับข้อมูลนั้น"
 }

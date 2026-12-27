@@ -231,13 +231,21 @@ class WorkerClient {
 
   /// A pass for one conversation.  [actions] are the names of the actions
   /// this app has (ActionRegistry.specs); the server supplies their text.
+  /// With [interpret] the session interprets between the two languages (BCP
+  /// 47 tags, the traveler's first) and calls no action.
   Future<LiveTicket> liveTicket({
     required List<String> actions,
     String? language,
     String? voice,
+    (String, String)? interpret,
   }) async {
     final json = await _authed('/v1/live/token', <String, Object?>{
-      'actions': actions,
+      if (interpret == null)
+        'actions': actions
+      else ...{
+        'mode': 'interpret',
+        'languages': [interpret.$1, interpret.$2],
+      },
       'language': ?language,
       'voice': ?voice,
     });

@@ -1183,4 +1183,41 @@ class AppLocalizationsVi extends AppLocalizations {
   String walletDatesUntil(String date) {
     return 'Đến $date';
   }
+
+  @override
+  String interpIntro(String name) {
+    return 'Nói lần lượt, mỗi lần một câu. $name nói từng câu bằng ngôn ngữ kia, thành tiếng và trên màn hình.';
+  }
+
+  @override
+  String get interpYouSpeak => 'Bạn nói';
+
+  @override
+  String get interpTheySpeak => 'Người kia nói';
+
+  @override
+  String get interpChoose => 'Chọn ngôn ngữ';
+
+  @override
+  String get interpSwap => 'Đổi ngôn ngữ';
+
+  @override
+  String get interpSame => 'Hãy chọn hai ngôn ngữ khác nhau.';
+
+  @override
+  String get interpStart => 'Bắt đầu phiên dịch';
+
+  @override
+  String get interpHeard => 'Đã nghe';
+
+  @override
+  String get interpTranslation => 'Bản dịch';
+
+  @override
+  String get interpTypeHint => 'Nhập để dịch';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name là AI và có thể nhầm lẫn: với vấn đề y tế, pháp lý hoặc an toàn, hãy xác nhận với chuyên gia. Những gì được nói sẽ gửi đến Gemini của Google để dịch; máy chủ của TravelBuddy không nhận được.';
+  }
 }

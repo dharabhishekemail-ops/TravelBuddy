@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "照片仍在保存，因此未删除该项目。请稍后再试一次。",
   "walletForHolder": "给{name}",
   "walletDatesFrom": "{date}起",
-  "walletDatesUntil": "至{date}"
+  "walletDatesUntil": "至{date}",
+  "interpIntro": "轮流说话，每次一句。{name}会把每句话用另一种语言说出来，并显示在屏幕上。",
+  "interpYouSpeak": "你说的语言",
+  "interpTheySpeak": "对方说的语言",
+  "interpChoose": "选择语言",
+  "interpSwap": "交换语言",
+  "interpSame": "请选择两种不同的语言。",
+  "interpStart": "开始口译",
+  "interpHeard": "听到的内容",
+  "interpTranslation": "译文",
+  "interpTypeHint": "输入文字翻译",
+  "interpPrivacy": "{name}是人工智能，可能出错：涉及医疗、法律或安全的事项，请向专业人士确认。所说的内容会发送到 Google 的 Gemini 进行翻译；TravelBuddy 的服务器不会收到。"
 }

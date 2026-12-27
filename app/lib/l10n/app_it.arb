@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "La foto è ancora in salvataggio, quindi l'elemento non è stato eliminato. Riprova tra un momento.",
   "walletForHolder": "Per {name}",
   "walletDatesFrom": "Dal {date}",
-  "walletDatesUntil": "Fino al {date}"
+  "walletDatesUntil": "Fino al {date}",
+  "interpIntro": "Parlate a turno, una frase alla volta. {name} dice ciascuna nell'altra lingua, ad alta voce e sullo schermo.",
+  "interpYouSpeak": "Tu parli",
+  "interpTheySpeak": "L'altra persona parla",
+  "interpChoose": "Scegli una lingua",
+  "interpSwap": "Scambia le lingue",
+  "interpSame": "Scegli due lingue diverse.",
+  "interpStart": "Inizia a interpretare",
+  "interpHeard": "Sentito",
+  "interpTranslation": "Traduzione",
+  "interpTypeHint": "Scrivi per tradurre",
+  "interpPrivacy": "{name} è un'IA e può sbagliare: per questioni mediche, legali o di sicurezza, verifica con un professionista. Ciò che viene detto va a Gemini di Google per essere tradotto; il server di TravelBuddy non lo riceve."
 }

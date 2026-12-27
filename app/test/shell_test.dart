@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/app.dart';
+import 'package:travelbuddy/guide/conversation_screen.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 
+import 'conversation/fakes.dart';
 import 'helpers.dart';
 
 void main() {
@@ -146,4 +148,31 @@ void main() {
       );
     },
   );
+
+  testWidgets('Today opens the Interpreter when the server is set up, '
+      'on a narrow phone at 2x text (INT-01)', (tester) async {
+    phoneSurface(tester, width: 320, height: 900);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    linaServer = FakeWorker().client();
+    addTearDown(() => linaServer = null);
+    await tester.pumpWidget(
+      TravelBuddyApp(
+        settings: await freshSettings(),
+        book: await currentBook(),
+        medication: await currentMedication(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await scrollAndTap(tester, const Key('open-interpreter'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(
+      tester
+          .widget<ConversationScreen>(find.byType(ConversationScreen))
+          .interpreter,
+      isTrue,
+    );
+    expect(find.byKey(const Key('interp-mine')), findsOneWidget);
+  });
 }

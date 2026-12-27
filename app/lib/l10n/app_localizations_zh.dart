@@ -1131,6 +1131,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String walletDatesUntil(String date) {
     return '至$date';
   }
+
+  @override
+  String interpIntro(String name) {
+    return '轮流说话，每次一句。$name会把每句话用另一种语言说出来，并显示在屏幕上。';
+  }
+
+  @override
+  String get interpYouSpeak => '你说的语言';
+
+  @override
+  String get interpTheySpeak => '对方说的语言';
+
+  @override
+  String get interpChoose => '选择语言';
+
+  @override
+  String get interpSwap => '交换语言';
+
+  @override
+  String get interpSame => '请选择两种不同的语言。';
+
+  @override
+  String get interpStart => '开始口译';
+
+  @override
+  String get interpHeard => '听到的内容';
+
+  @override
+  String get interpTranslation => '译文';
+
+  @override
+  String get interpTypeHint => '输入文字翻译';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name是人工智能，可能出错：涉及医疗、法律或安全的事项，请向专业人士确认。所说的内容会发送到 Google 的 Gemini 进行翻译；TravelBuddy 的服务器不会收到。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2258,5 +2295,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String walletDatesUntil(String date) {
     return '至$date';
+  }
+
+  @override
+  String interpIntro(String name) {
+    return '輪流說話，每次一句。$name會把每句話用另一種語言說出來，並顯示在螢幕上。';
+  }
+
+  @override
+  String get interpYouSpeak => '你說的語言';
+
+  @override
+  String get interpTheySpeak => '對方說的語言';
+
+  @override
+  String get interpChoose => '選擇語言';
+
+  @override
+  String get interpSwap => '交換語言';
+
+  @override
+  String get interpSame => '請選擇兩種不同的語言。';
+
+  @override
+  String get interpStart => '開始口譯';
+
+  @override
+  String get interpHeard => '聽到的內容';
+
+  @override
+  String get interpTranslation => '譯文';
+
+  @override
+  String get interpTypeHint => '輸入文字翻譯';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name是人工智慧，可能出錯：涉及醫療、法律或安全的事項，請向專業人士確認。所說的內容會傳送到 Google 的 Gemini 進行翻譯；TravelBuddy 的伺服器不會收到。';
   }
 }

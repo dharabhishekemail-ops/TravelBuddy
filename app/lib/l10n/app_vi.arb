@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "Ảnh vẫn đang được lưu nên mục chưa bị xóa. Hãy thử xóa lại sau giây lát.",
   "walletForHolder": "Dành cho {name}",
   "walletDatesFrom": "Từ {date}",
-  "walletDatesUntil": "Đến {date}"
+  "walletDatesUntil": "Đến {date}",
+  "interpIntro": "Nói lần lượt, mỗi lần một câu. {name} nói từng câu bằng ngôn ngữ kia, thành tiếng và trên màn hình.",
+  "interpYouSpeak": "Bạn nói",
+  "interpTheySpeak": "Người kia nói",
+  "interpChoose": "Chọn ngôn ngữ",
+  "interpSwap": "Đổi ngôn ngữ",
+  "interpSame": "Hãy chọn hai ngôn ngữ khác nhau.",
+  "interpStart": "Bắt đầu phiên dịch",
+  "interpHeard": "Đã nghe",
+  "interpTranslation": "Bản dịch",
+  "interpTypeHint": "Nhập để dịch",
+  "interpPrivacy": "{name} là AI và có thể nhầm lẫn: với vấn đề y tế, pháp lý hoặc an toàn, hãy xác nhận với chuyên gia. Những gì được nói sẽ gửi đến Gemini của Google để dịch; máy chủ của TravelBuddy không nhận được."
 }

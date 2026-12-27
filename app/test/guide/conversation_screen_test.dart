@@ -18,6 +18,7 @@ import 'package:travelbuddy/guide/conversation_screen.dart';
 import 'package:travelbuddy/guide/guide_screen.dart';
 import 'package:travelbuddy/guide/visemes.dart';
 import 'package:travelbuddy/guide/guide_face.dart';
+import 'package:travelbuddy/trips/trip_book.dart';
 
 import '../conversation/fakes.dart';
 import '../helpers.dart';
@@ -109,6 +110,9 @@ Future<Rig> show(
   FakeWorker? worker,
   FakeMic? mic,
   bool withFace = false,
+  bool interpreter = false,
+  TripBook? trips,
+  Locale locale = const Locale('en'),
 }) async {
   SharedPreferences.setMockInitialValues({'welcome.seen': true});
   phoneSurface(tester, height: 1600);
@@ -122,20 +126,24 @@ Future<Rig> show(
     FakeRoom(),
     Clock(),
   );
+  final screen = ConversationScreen(
+    worker: r.worker.client(),
+    withFace: withFace,
+    interpreter: interpreter,
+    mic: r.mic,
+    output: r.output,
+    room: r.room,
+    openFace: (_) async => r.link,
+    connectLive: (_) async => r.live,
+    clock: r.clock.call,
+  );
+  final t = trips;
   await tester.pumpWidget(
     localized(
+      locale: locale,
       ActionScope(
         registry: a,
-        child: ConversationScreen(
-          worker: r.worker.client(),
-          withFace: withFace,
-          mic: r.mic,
-          output: r.output,
-          room: r.room,
-          openFace: (_) async => r.link,
-          connectLive: (_) async => r.live,
-          clock: r.clock.call,
-        ),
+        child: t == null ? screen : TripScope(book: t, child: screen),
       ),
     ),
   );
@@ -461,4 +469,138 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+
+  group('the Interpreter (WP-13)', () {
+    Map<String, Object?> tokenBody(Rig r) => jsonDecode(
+      r.worker.calls.lastWhere((c) => c.$2.path == '/v1/live/token').$4!,
+    ) as Map<String, Object?>;
+
+    Future<TripBook> tripTo(
+      WidgetTester tester,
+      String destination, {
+      String? local,
+    }) async {
+      late TripBook book;
+      await tester.runAsync(() async {
+        book = await currentBook();
+        await book.createTrip(
+          title: 'Trip',
+          destination: destination,
+          localLanguage: local,
+        );
+      });
+      return book;
+    }
+
+    bool startEnabled(WidgetTester tester) =>
+        tester
+            .widget<ButtonStyleButton>(find.byKey(const Key('conv-start')))
+            .onPressed !=
+        null;
+
+    testWidgets('the app\'s and the trip\'s languages; an interpreting '
+        'session with no actions and no face', (tester) async {
+      final trips = await tripTo(tester, 'JP', local: 'ja');
+      final r = await show(
+        tester,
+        interpreter: true,
+        withFace: true,
+        trips: trips,
+      );
+      await tester.pump();
+      expect(find.text('Interpreter'), findsOneWidget);
+      expect(find.text('English'), findsOneWidget);
+      expect(find.text('日本語'), findsOneWidget);
+      expect(startEnabled(tester), isTrue);
+      await startTalking(tester, r);
+      final body = tokenBody(r);
+      expect(body['mode'], 'interpret');
+      expect(body['languages'], ['en', 'ja']);
+      expect(body.containsKey('actions'), isFalse);
+      expect(body.containsKey('language'), isFalse);
+      expect(
+        r.worker.calls.where((c) => c.$2.path == '/v1/face/token'),
+        isEmpty,
+        reason: 'the Interpreter is voice only',
+      );
+      expect(r.output.opens, [24000]);
+      r.live.server({
+        'serverContent': {
+          'inputTranscription': {'text': 'Where is the station?'},
+        },
+      });
+      r.live.server(voice(800, said: '駅はどこですか？'));
+      await settle(tester, r.clock, 1);
+      expect(find.text('Heard'), findsOneWidget);
+      expect(find.text('Translation'), findsOneWidget);
+      expect(find.text('駅はどこですか？'), findsOneWidget);
+      // The languages stay as they are while it runs.
+      expect(
+        tester
+            .widget<IconButton>(find.byKey(const Key('interp-swap')))
+            .onPressed,
+        isNull,
+      );
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('without a trip the other language is chosen; the same '
+        'language twice is refused; swap', (tester) async {
+      final r = await show(tester, interpreter: true);
+      await tester.pump();
+      expect(find.text('Choose a language'), findsOneWidget);
+      expect(startEnabled(tester), isFalse);
+      await tester.tap(find.byKey(const Key('interp-theirs')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Español').last);
+      await tester.pumpAndSettle();
+      expect(startEnabled(tester), isTrue);
+      await tester.tap(find.byKey(const Key('interp-swap')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('interp-theirs')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Español').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('interp-same')), findsOneWidget);
+      expect(startEnabled(tester), isFalse);
+      await tester.tap(find.byKey(const Key('interp-theirs')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('English').last);
+      await tester.pumpAndSettle();
+      await startTalking(tester, r);
+      expect(tokenBody(r)['languages'], ['es', 'en'], reason: 'swapped');
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a trip without a local language: its country\'s first', (
+      tester,
+    ) async {
+      useDiskRegistry();
+      final trips = await tripTo(tester, 'TH');
+      await show(tester, interpreter: true, trips: trips);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 500)),
+      );
+      await tester.pump();
+      expect(find.text('ไทย'), findsOneWidget);
+      expect(startEnabled(tester), isTrue);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('a narrow phone at 2x text: nothing overflows', (tester) async {
+      final trips = await tripTo(tester, 'JP', local: 'ja');
+      await show(tester, interpreter: true, trips: trips);
+      tester.view.physicalSize = const Size(320, 900);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
 }

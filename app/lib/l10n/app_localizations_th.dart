@@ -1177,4 +1177,41 @@ class AppLocalizationsTh extends AppLocalizations {
   String walletDatesUntil(String date) {
     return 'ถึง $date';
   }
+
+  @override
+  String interpIntro(String name) {
+    return 'พูดสลับกัน ทีละประโยค $name จะพูดแต่ละประโยคเป็นอีกภาษาหนึ่ง ทั้งออกเสียงและแสดงบนหน้าจอ';
+  }
+
+  @override
+  String get interpYouSpeak => 'คุณพูด';
+
+  @override
+  String get interpTheySpeak => 'อีกฝ่ายพูด';
+
+  @override
+  String get interpChoose => 'เลือกภาษา';
+
+  @override
+  String get interpSwap => 'สลับภาษา';
+
+  @override
+  String get interpSame => 'เลือกสองภาษาที่ต่างกัน';
+
+  @override
+  String get interpStart => 'เริ่มแปล';
+
+  @override
+  String get interpHeard => 'ที่ได้ยิน';
+
+  @override
+  String get interpTranslation => 'คำแปล';
+
+  @override
+  String get interpTypeHint => 'พิมพ์เพื่อแปล';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name เป็น AI และอาจผิดพลาดได้ ในเรื่องการแพทย์ กฎหมาย หรือความปลอดภัย โปรดยืนยันกับผู้เชี่ยวชาญ สิ่งที่พูดจะถูกส่งไปยัง Gemini ของ Google เพื่อแปล เซิร์ฟเวอร์ของ TravelBuddy ไม่ได้รับข้อมูลนั้น';
+  }
 }

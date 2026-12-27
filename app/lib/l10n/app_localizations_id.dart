@@ -1183,4 +1183,41 @@ class AppLocalizationsId extends AppLocalizations {
   String walletDatesUntil(String date) {
     return 'Sampai $date';
   }
+
+  @override
+  String interpIntro(String name) {
+    return 'Bicaralah bergantian, satu kalimat setiap kali. $name mengucapkan setiap kalimat dalam bahasa lain, dengan suara dan di layar.';
+  }
+
+  @override
+  String get interpYouSpeak => 'Anda berbicara';
+
+  @override
+  String get interpTheySpeak => 'Mereka berbicara';
+
+  @override
+  String get interpChoose => 'Pilih bahasa';
+
+  @override
+  String get interpSwap => 'Tukar bahasa';
+
+  @override
+  String get interpSame => 'Pilih dua bahasa yang berbeda.';
+
+  @override
+  String get interpStart => 'Mulai menerjemahkan';
+
+  @override
+  String get interpHeard => 'Terdengar';
+
+  @override
+  String get interpTranslation => 'Terjemahan';
+
+  @override
+  String get interpTypeHint => 'Ketik untuk menerjemahkan';
+
+  @override
+  String interpPrivacy(String name) {
+    return '$name adalah AI dan bisa keliru: untuk urusan medis, hukum, atau keselamatan, pastikan dengan tenaga profesional. Yang diucapkan dikirim ke Gemini dari Google untuk diterjemahkan; server TravelBuddy tidak menerimanya.';
+  }
 }

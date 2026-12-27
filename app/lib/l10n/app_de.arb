@@ -331,5 +331,16 @@
   "walletDeleteWaiting": "Das Foto wird noch gespeichert, daher wurde der Eintrag nicht gelöscht. Versuch es gleich noch einmal.",
   "walletForHolder": "Für {name}",
   "walletDatesFrom": "Ab {date}",
-  "walletDatesUntil": "Bis {date}"
+  "walletDatesUntil": "Bis {date}",
+  "interpIntro": "Sprecht abwechselnd, einen Satz nach dem anderen. {name} sagt jeden Satz in der anderen Sprache, laut und auf dem Bildschirm.",
+  "interpYouSpeak": "Du sprichst",
+  "interpTheySpeak": "Sie sprechen",
+  "interpChoose": "Sprache wählen",
+  "interpSwap": "Sprachen tauschen",
+  "interpSame": "Wähle zwei verschiedene Sprachen.",
+  "interpStart": "Dolmetschen starten",
+  "interpHeard": "Gehört",
+  "interpTranslation": "Übersetzung",
+  "interpTypeHint": "Zum Übersetzen tippen",
+  "interpPrivacy": "{name} ist eine KI und kann sich irren: Bei medizinischen, rechtlichen oder Sicherheitsfragen bestätige es mit einer Fachperson. Was gesagt wird, geht zur Übersetzung an Gemini von Google; der Server von TravelBuddy erhält es nicht."
 }
