@@ -848,13 +848,30 @@ Map<String, Object?> _itemFacts(WalletItem i, CalendarDate today) => {
   'status': i.statusOn(today).name,
 };
 
-/// Lowercase words of [s], for matching a spoken request.
-Set<String> _words(String s) => {
+/// Lowercase words of [s], for matching a spoken request.  Scripts written
+/// without spaces (Chinese, Japanese, Thai; Korean attaches particles) also
+/// give every pair of neighbouring characters, so 京都の切符 finds 東京から京都.
+Set<String> _words(String s) {
+  final out = <String>{};
   for (final w in s.toLowerCase().split(
-    RegExp(r'[^\p{L}\p{N}]+', unicode: true),
-  ))
-    if (w.length > 1) w,
-};
+    RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true),
+  )) {
+    if (w.length > 1) out.add(w);
+    if (_unspaced.hasMatch(w)) {
+      final c = w.runes.toList();
+      for (var i = 0; i + 1 < c.length; i++) {
+        out.add(String.fromCharCodes([c[i], c[i + 1]]));
+      }
+    }
+  }
+  return out;
+}
+
+final _unspaced = RegExp(
+  r'[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}'
+  r'\p{Script=Thai}\p{Script=Hangul}]',
+  unicode: true,
+);
 
 /// Wallet items are saved, marked or deleted only on the traveler's tap; Lina
 /// lists them and opens the one asked for (WAL-02, WAL-07).

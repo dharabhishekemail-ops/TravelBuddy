@@ -299,6 +299,19 @@ void main() {
         expect(res.facts['item'], containsPair('status', 'expired'));
       });
 
+      test('languages written without spaces still match', () async {
+        final (book, r) = await world();
+        await book.save(item('a', title: '東京から京都の新幹線'));
+        await book.save(item('b', title: 'ルーヴル美術館'));
+        await book.save(item('c', title: 'ตั๋วรถไฟไปเชียงใหม่'));
+        final ja = await r.perform('wallet.find', {'query': '京都の切符'});
+        expect(ja.show, const Presentation(AppScreen.walletItem, id: 'a'));
+        final th = await r.perform('wallet.find', {'query': 'ตั๋วรถไฟ'});
+        expect(th.show, const Presentation(AppScreen.walletItem, id: 'c'));
+        final de = await r.perform('wallet.find', {'query': 'Zugticket'});
+        expect(de.facts['found'], 0, reason: 'spaced scripts match words only');
+      });
+
       test('nothing matching opens the wallet', () async {
         final (book, r) = await world();
         await book.save(item('a', title: 'Train'));
