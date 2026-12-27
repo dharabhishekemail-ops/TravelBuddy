@@ -89,5 +89,37 @@ if (live.status === 200) {
   say(r.ok, 'Gemini Live', r.why);
 }
 
+// The Interpreter (WP-13): Google accepts the interpreter session (no app functions, no fixed speech
+// language) and interprets a typed English sentence; the Japanese caption is printed for a person to read.
+const interp = await post('/v1/live/token', it, { mode: 'interpret', languages: ['en', 'ja'], voice: 'Sulafat' });
+say(interp.status === 200, 'interpreter pass', interp.status === 200
+  ? `model=${interp.json.model} left=${interp.json.left}`
+  : `HTTP ${interp.status} ${interp.json.error}: ${interp.json.message}`);
+if (interp.status === 200) {
+  const u = new URL('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained');
+  u.searchParams.set('access_token', interp.json.token);
+  let ws;
+  let caption = '';
+  const r = await socket(u, {
+    onOpen: (w) => {
+      ws = w;
+      w.send(JSON.stringify({ setup: { model: `models/${interp.json.model}` } }));
+    },
+    onMessage: (text) => {
+      const m = safeJson(text);
+      if ('setupComplete' in m) {
+        ws.send(JSON.stringify({ realtimeInput: { text: 'Excuse me, where is the train station?' } }));
+        return null;
+      }
+      caption += m.serverContent?.outputTranscription?.text ?? '';
+      if (m.serverContent?.turnComplete) {
+        return { ok: caption.trim().length > 0, why: `interpreted as: ${caption.trim() || '(nothing)'}` };
+      }
+      return null;
+    },
+  });
+  say(r.ok, 'Gemini Live interpreter', r.why);
+}
+
 function safeJson(t) { try { return JSON.parse(t) ?? {}; } catch { return {}; } }
 process.exit(failed ? 1 : 0);
