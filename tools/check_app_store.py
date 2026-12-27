@@ -39,6 +39,33 @@ BLOCKED_PACKAGES = {
     "duix": "discretionary licence above 1,000 monthly users; closed iOS binaries; OpenUDID",
 }
 
+# Every direct dependency must be reviewed and listed here before it ships (Abhishek, 27-Dec-2026: libraries must
+# get the app into both stores without hurdles and be future proof).  Review: licence allows a paid store app, both
+# iOS and Android supported, maintained, no tracking or fingerprinting, privacy manifest or the code it calls declared
+# in ours, App Store and Play rules met.  The register with notes is docs/DEPENDENCIES.md.
+APPROVED_PACKAGES = {
+    "material_ui": "BSD-3-Clause, Flutter team",
+    "cupertino_icons": "MIT, Flutter team",
+    "intl": "BSD-3-Clause, Dart team",
+    "shared_preferences": "BSD-3-Clause, Flutter team; privacy manifest",
+    "url_launcher": "BSD-3-Clause, Flutter team; privacy manifest",
+    "timezone": "BSD-2-Clause, pure Dart",
+    "flutter_timezone": "Apache-2.0; privacy manifest",
+    "flutter_local_notifications": "BSD-3-Clause; privacy manifest",
+    "image_picker": "Apache-2.0 / BSD-3-Clause, Flutter team; privacy manifest",
+    "path_provider": "BSD-3-Clause, Flutter team",
+    "share_plus": "BSD-3-Clause, Flutter Community; privacy manifest",
+    "flutter_tts": "MIT; phone voice fallback; watch: no privacy manifest, old Kotlin setup",
+    "livekit_client": "Apache-2.0, LiveKit; Lina's video face; watch: no privacy manifest",
+    "flutter_pcm_sound": "Unlicense (public domain); Lina's voice player; watch: last release 2025-10, Android 33",
+    "record": "BSD-3-Clause; microphone for Talk with Lina; privacy manifest",
+}
+
+# Data the privacy manifest must declare while a package that collects it is used (NSPrivacyCollectedDataTypes).
+COLLECTED_BY = {
+    "record": ["NSPrivacyCollectedDataTypeAudioData", "NSPrivacyCollectedDataTypeOtherUserContent"],
+}
+
 # iOS language folders for the shipped interface languages (content/l10n/locales.json).
 IOS_FOLDERS = {"zh": "zh-Hans", "zh_Hant": "zh-Hant"}
 
@@ -72,6 +99,24 @@ def main() -> int:
             errors.append(f"PrivacyInfo.xcprivacy is not a valid plist: {exc}")
         if "PrivacyInfo.xcprivacy in Resources" not in pbx:
             errors.append("PrivacyInfo.xcprivacy is not in the Runner target's resources")
+
+    pubspec = (APP / "pubspec.yaml").read_text(encoding="utf-8")
+    deps_block = pubspec.split("\ndependencies:\n", 1)[1].split("\ndev_dependencies:", 1)[0]
+    direct = [d for d in re.findall(r"^  ([a-z0-9_]+):", deps_block, flags=re.M)
+              if d not in ("flutter", "flutter_localizations")]
+    for d in direct:
+        if d not in APPROVED_PACKAGES:
+            errors.append(f"dependency {d} is not reviewed: add it to APPROVED_PACKAGES and docs/DEPENDENCIES.md")
+
+    try:
+        declared = {e.get("NSPrivacyCollectedDataType") for e in
+                    plistlib.loads(manifest.read_bytes()).get("NSPrivacyCollectedDataTypes", [])}
+    except Exception:  # noqa: BLE001  (reported above)
+        declared = set()
+    for d in direct:
+        for kind in COLLECTED_BY.get(d, []):
+            if kind not in declared:
+                errors.append(f"{d} collects data: PrivacyInfo.xcprivacy must declare {kind}")
 
     if info.get("ITSAppUsesNonExemptEncryption") is not False:
         errors.append("Info.plist must declare ITSAppUsesNonExemptEncryption = false (HTTPS only)")
