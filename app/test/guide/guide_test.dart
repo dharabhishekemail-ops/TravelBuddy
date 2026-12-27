@@ -21,7 +21,6 @@ import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/kids/child_card_screens.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
-import 'package:travelbuddy/screens/interpreter_screen.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/theme/fonts.dart';
 import 'package:travelbuddy/theme/tb_theme.dart';
@@ -547,7 +546,6 @@ void main() {
         for (final (key, type) in [
           ('today-hear', GuideScreen),
           ('today-guide', GuideScreen),
-          ('open-interpreter', InterpreterScreen),
           ('today-medicine', MedicationListScreen),
           ('today-child-cards', ChildCardListScreen),
         ]) {
@@ -947,7 +945,7 @@ void main() {
       await tester.pumpAndSettle();
       final face = find.byType(GuideFace, skipOffstage: false);
       expect(TickerMode.valuesOf(tester.element(face)).enabled, isTrue);
-      await tester.tap(find.byKey(const Key('tab-wallet')));
+      await tester.tap(find.byKey(const Key('tab-trip')));
       await tester.pumpAndSettle();
       expect(TickerMode.valuesOf(tester.element(face)).enabled, isFalse);
     });

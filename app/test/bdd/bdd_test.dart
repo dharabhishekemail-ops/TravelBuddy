@@ -20,7 +20,6 @@ import 'package:travelbuddy/screens/companion_screen.dart';
 import 'package:travelbuddy/screens/help_screen.dart';
 import 'package:travelbuddy/screens/settings_screen.dart';
 import 'package:travelbuddy/screens/trip_screen.dart';
-import 'package:travelbuddy/screens/wallet_screen.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
@@ -78,7 +77,6 @@ const screens = <String, Type>{
   'Help': HelpScreen,
   'Settings': SettingsScreen,
   'Trips': TripScreen,
-  'Wallet': WalletScreen,
   'Medicines': MedicationListScreen,
   'country': CoverageCard,
 };
@@ -88,7 +86,6 @@ Type screenFor(AppScreen s) => switch (s) {
   AppScreen.help => HelpScreen,
   AppScreen.settings => SettingsScreen,
   AppScreen.trips || AppScreen.trip => TripScreen,
-  AppScreen.wallet => WalletScreen,
   AppScreen.medicines => MedicationListScreen,
   AppScreen.country => CoverageCard,
   _ => throw TestFailure('no screen mapping for $s'),
@@ -257,7 +254,6 @@ final steps = <StepDef>[
     const keys = {
       'Today': 'tab-companion',
       'Trips': 'tab-trip',
-      'Wallet': 'tab-wallet',
       'Help': 'tab-help',
     };
     await t.tap(find.byKey(Key(keys[a[0]]!)));

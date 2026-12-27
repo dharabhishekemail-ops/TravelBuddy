@@ -11,7 +11,6 @@ import '../guide/guide_name.dart';
 import '../medication/medication_screens.dart';
 import '../theme/tb_theme.dart';
 import '../trips/trip_book.dart';
-import 'interpreter_screen.dart';
 import 'trip_screen.dart';
 
 /// Today (direction B, "night, face to face"): the guide's face first, then
@@ -165,13 +164,6 @@ class CompanionScreen extends StatelessWidget {
         const SizedBox(height: 18),
         Row(
           children: [
-            tile(
-              'open-interpreter',
-              Icons.translate,
-              l.screenInterpreter,
-              const InterpreterScreen(),
-            ),
-            const SizedBox(width: 8),
             tile(
               'today-medicine',
               Icons.medication_outlined,

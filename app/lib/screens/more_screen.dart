@@ -5,10 +5,10 @@ import '../guide/guide_profile.dart';
 import '../guide/guide_profile_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../registry/coverage_screen.dart';
-import 'pass_screen.dart';
 import 'settings_screen.dart';
 
-/// Pass and offers, settings and coverage.
+/// Lina and you, settings and coverage.  (Pass and offers return when the
+/// trip pass is built: no placeholder pages, App Store guideline 2.1.)
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
@@ -28,13 +28,6 @@ class MoreScreen extends StatelessWidget {
             subtitle: Text(l.linaAndYouHint),
             onTap: () => open(const GuideProfileScreen()),
           ),
-        ListTile(
-          key: const Key('more-pass'),
-          leading: const Icon(Icons.confirmation_number_outlined),
-          title: Text(l.screenPassAndOffers),
-          subtitle: Text(l.purposePass),
-          onTap: () => open(const PassScreen()),
-        ),
         ListTile(
           key: const Key('more-coverage'),
           leading: const Icon(Icons.public),

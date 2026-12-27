@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/l10n/ui_locales.g.dart';
-import 'package:travelbuddy/screens/interpreter_screen.dart';
 import 'package:travelbuddy/trips/models.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
 
@@ -67,14 +66,7 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await visit('interpreter', () async {
-        await scrollAndTap(tester, const Key('open-interpreter'));
-        await tester.pumpAndSettle();
-        expect(find.byType(InterpreterScreen), findsOneWidget);
-      });
-      await back();
-
-      for (final tab in ['trip', 'wallet', 'help', 'more', 'companion']) {
+      for (final tab in ['trip', 'help', 'more', 'companion']) {
         await visit('tab $tab', () => tester.tap(find.byKey(Key('tab-$tab'))));
       }
 
@@ -88,8 +80,6 @@ void main() {
 
       await tester.tap(find.byKey(const Key('tab-more')));
       await tester.pumpAndSettle();
-      await visit('pass', () => scrollAndTap(tester, const Key('more-pass')));
-      await back();
       await visit(
         'settings',
         () => scrollAndTap(tester, const Key('more-settings')),

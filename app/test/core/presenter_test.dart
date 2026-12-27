@@ -20,10 +20,9 @@ import 'package:travelbuddy/kids/child_card_screens.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
+import 'package:travelbuddy/screens/companion_screen.dart';
 import 'package:travelbuddy/screens/help_screen.dart';
-import 'package:travelbuddy/screens/interpreter_screen.dart';
 import 'package:travelbuddy/screens/settings_screen.dart';
-import 'package:travelbuddy/screens/wallet_screen.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/trips/models.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
@@ -126,13 +125,11 @@ void main() {
     await tester.pumpAndSettle();
 
     final cases = <Presentation, Type>{
-      const Presentation(AppScreen.wallet): WalletScreen,
       const Presentation(AppScreen.help): HelpScreen,
       const Presentation(AppScreen.medicines): MedicationListScreen,
       Presentation(AppScreen.medicine, id: plan.id): MedicationReviewScreen,
       const Presentation(AppScreen.childCards): ChildCardListScreen,
       Presentation(AppScreen.childCard, id: card.id): ChildCardView,
-      const Presentation(AppScreen.interpreter): InterpreterScreen,
       const Presentation(AppScreen.guide): GuideScreen,
       const Presentation(AppScreen.guideProfile): GuideProfileScreen,
       const Presentation(AppScreen.settings): SettingsScreen,
@@ -141,6 +138,20 @@ void main() {
       final shown = await present(tester, p);
       expect(shown, p, reason: '${p.screen}');
       expect(onTab(tester, page), isTrue, reason: '${p.screen}');
+    }
+    // Hidden until finished (Features, App Store 2.1): asking for them shows
+    // Today instead of a placeholder.
+    for (final p in const [
+      Presentation(AppScreen.wallet),
+      Presentation(AppScreen.interpreter),
+    ]) {
+      await present(tester, p);
+      expect(onTab(tester, CompanionScreen), isTrue, reason: '${p.screen}');
+      expect(
+        find.text('This part arrives in a later test build.'),
+        findsNothing,
+        reason: '${p.screen}',
+      );
     }
 
     // Today and the trips list: the tab, with nothing on top.

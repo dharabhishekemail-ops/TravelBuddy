@@ -8,7 +8,7 @@ import 'helpers.dart';
 void main() {
   setUp(useDiskRegistry);
 
-  testWidgets('shell shows five tabs and the AI disclosure (CON-01)', (
+  testWidgets('shell shows its tabs and the AI disclosure (CON-01)', (
     tester,
   ) async {
     phoneSurface(tester);
@@ -20,9 +20,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    for (final k in ['companion', 'trip', 'wallet', 'help', 'more']) {
+    // Wallet is not in the app until it is finished (App Store 2.1): More
+    // takes its place in the tab bar, so no tab opens a placeholder.
+    for (final k in ['companion', 'trip', 'help', 'more']) {
       expect(find.byKey(Key('tab-$k')), findsOneWidget);
     }
+    expect(find.byKey(const Key('tab-wallet')), findsNothing);
+    expect(find.byKey(const Key('tab-guide')), findsOneWidget);
     expect(find.byKey(const Key('ai-disclosure')), findsOneWidget);
     expect(
       find.text('Your guide is an AI companion, not a person.'),

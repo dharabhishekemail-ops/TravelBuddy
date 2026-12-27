@@ -11,7 +11,6 @@ import '../kids/child_card_screens.dart';
 import '../medication/medication_book.dart';
 import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
-import '../screens/interpreter_screen.dart';
 import '../screens/settings_screen.dart';
 import '../trips/trip_book.dart';
 import '../l10n/app_localizations.dart';
@@ -20,7 +19,6 @@ import '../screens/companion_screen.dart';
 import '../screens/help_screen.dart';
 import '../screens/more_screen.dart';
 import '../screens/trip_screen.dart';
-import '../screens/wallet_screen.dart';
 import '../theme/tb_theme.dart';
 
 /// The top-level destinations (direction B, DESIGN.md): Today, Trips, the
@@ -142,8 +140,10 @@ class _HomeShellState extends State<HomeShell> {
           _go(HomeTab.companion);
         case AppScreen.trips || AppScreen.trip:
           _go(HomeTab.trip);
-        case AppScreen.wallet:
-          _go(HomeTab.wallet);
+        case AppScreen.wallet || AppScreen.interpreter:
+          // Not in the app until they are finished (App Store guideline 2.1
+          // refuses placeholder pages): Today instead.
+          _go(HomeTab.companion);
         case AppScreen.help:
           _go(HomeTab.help);
         case AppScreen.medicines:
@@ -154,8 +154,6 @@ class _HomeShellState extends State<HomeShell> {
           push(const ChildCardListScreen());
         case AppScreen.childCard:
           push(ChildCardView(cardId: id!));
-        case AppScreen.interpreter:
-          push(const InterpreterScreen());
         case AppScreen.guide:
           openGuide(context);
         case AppScreen.guideProfile:
@@ -183,17 +181,7 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       appBar: AppBar(
         title: Text(titles[_tab]!),
-        actions: [
-          IconButton(
-            key: const Key('tab-more'),
-            tooltip: l.navMore,
-            isSelected: _tab == HomeTab.more,
-            icon: const Icon(Icons.settings_outlined),
-            selectedIcon: const Icon(Icons.settings),
-            onPressed: () => _go(HomeTab.more),
-          ),
-          const SizedBox(width: 4),
-        ],
+        actions: [const SizedBox(width: 4)],
       ),
       body: PageColumn(
         child: IndexedStack(
@@ -202,7 +190,9 @@ class _HomeShellState extends State<HomeShell> {
             for (final (i, page) in <Widget>[
               CompanionScreen(onOpenTrips: () => _go(HomeTab.trip)),
               const TripScreen(),
-              const WalletScreen(),
+              // Wallet's slot (not in the app until it is finished), kept so
+              // the tabs' indexes stay stable.
+              const SizedBox.shrink(),
               const HelpScreen(),
               const MoreScreen(),
             ].indexed)
@@ -299,12 +289,7 @@ class _TabBar extends StatelessWidget {
                   ),
                 ),
               ),
-              item(
-                HomeTab.wallet,
-                'tab-wallet',
-                Icons.account_balance_wallet_outlined,
-                l.navWallet,
-              ),
+              item(HomeTab.more, 'tab-more', Icons.more_horiz, l.navMore),
               item(
                 HomeTab.help,
                 'tab-help',
