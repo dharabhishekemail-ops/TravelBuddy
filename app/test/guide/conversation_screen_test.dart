@@ -16,6 +16,8 @@ import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/app_actions.dart';
 import 'package:travelbuddy/guide/conversation_screen.dart';
 import 'package:travelbuddy/guide/guide_screen.dart';
+import 'package:travelbuddy/guide/visemes.dart';
+import 'package:travelbuddy/guide/guide_face.dart';
 
 import '../conversation/fakes.dart';
 import '../helpers.dart';
@@ -227,6 +229,57 @@ void main() {
       expect(r.output.closes, greaterThanOrEqualTo(1));
       expect(status(tester), 'The conversation has ended.');
       expect(find.byKey(const Key('conv-start')), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'voice only: the drawn mouth follows the loudness she is heard at',
+    (tester) async {
+      final r = await show(tester);
+      await startTalking(tester, r);
+      // 200 ms loud, 200 ms silent, 200 ms loud (24 kHz, 16-bit).
+      Uint8List tone(int ms, int amplitude) {
+        final b = ByteData(ms * 48);
+        for (var i = 0; i < ms * 24; i++) {
+          b.setInt16(i * 2, i.isEven ? amplitude : -amplitude, Endian.little);
+        }
+        return b.buffer.asUint8List();
+      }
+
+      final pcm = Uint8List.fromList([
+        ...tone(200, 16000),
+        ...tone(200, 0),
+        ...tone(200, 16000),
+      ]);
+      Viseme mouth() =>
+          tester.widget<GuideFace>(find.byKey(const Key('conv-still'))).mouth;
+      final start = r.clock.now;
+      r.live.server({
+        'serverContent': {
+          'modelTurn': {
+            'parts': [
+              {
+                'inlineData': {
+                  'mimeType': 'audio/pcm;rate=24000',
+                  'data': base64Encode(pcm),
+                },
+              },
+            ],
+          },
+        },
+      });
+      Future<Viseme> at(int ms) async {
+        r.clock.now = start.add(Duration(milliseconds: ms));
+        await tester.pump(const Duration(milliseconds: 40));
+        return mouth();
+      }
+
+      expect(await at(100), Viseme.open, reason: 'loud: open');
+      expect(await at(300), Viseme.rest, reason: 'a pause: closed');
+      expect(await at(500), Viseme.open, reason: 'loud again');
+      r.live.server(turnDone);
+      expect(await at(1200), Viseme.rest, reason: 'finished');
       await tester.pumpWidget(const SizedBox());
     },
   );

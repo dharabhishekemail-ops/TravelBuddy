@@ -12,6 +12,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -103,6 +104,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
   PcmResampler? _toFace;
   PcmResampler? _toSpeaker;
 
+  // The drawn face's mouth follows the loudness of the voice being played
+  // (voice-only mode): one level per 40 ms of audio, at the time it plays.
+  final List<({DateTime at, double level})> _levels = [];
+
   bool get _faceShown => _face?.status == FaceStatus.ready;
 
   bool get _linaSpeaking =>
@@ -184,7 +189,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
       }
     }
     if (_closed) return;
-    _ticker = Timer.periodic(const Duration(milliseconds: 100), (_) {
+    // 25 frames a second: the mouth moves in 40 ms steps.
+    _ticker = Timer.periodic(const Duration(milliseconds: 40), (_) {
       if (!_closed && mounted) setState(() {});
     });
     setState(() => _phase = _Phase.talking);
@@ -224,7 +230,46 @@ class _ConversationScreenState extends State<ConversationScreen> {
           ? r
           : _toSpeaker = PcmResampler(from: rate, to: _voiceRate);
       unawaited(_output.feed(toSpeaker.push(pcm)).catchError((Object _) {}));
+      _addLevels(pcm, rate, from);
     }
+  }
+
+  void _addLevels(Uint8List pcm, int rate, DateTime from) {
+    final data = ByteData.sublistView(pcm);
+    final step = (rate * 0.04).round() * 2; // bytes per 40 ms
+    for (var i = 0, n = 0; i + 1 < pcm.length; i += step, n++) {
+      final end = i + step < pcm.length ? i + step : pcm.length - 1;
+      var sum = 0.0;
+      var count = 0;
+      for (var j = i; j + 1 <= end; j += 2) {
+        final v = data.getInt16(j, Endian.little) / 32768;
+        sum += v * v;
+        count++;
+      }
+      final rms = count == 0 ? 0.0 : math.sqrt(sum / count);
+      _levels.add((at: from.add(Duration(milliseconds: 40 * n)), level: rms));
+    }
+    final old = _clock().subtract(const Duration(seconds: 2));
+    _levels.removeWhere((l) => l.at.isBefore(old));
+  }
+
+  /// The drawn mouth now: closed in pauses, more open the louder she is.
+  Viseme _mouthNow() {
+    if (MediaQuery.disableAnimationsOf(context)) return Viseme.rest;
+    final now = _clock();
+    double? level;
+    for (final l in _levels) {
+      if (!l.at.isAfter(now) &&
+          now.isBefore(l.at.add(const Duration(milliseconds: 40)))) {
+        level = l.level;
+      }
+    }
+    final v = level ?? 0;
+    if (v < 0.02) return Viseme.rest;
+    if (v < 0.06) return Viseme.closed;
+    if (v < 0.12) return Viseme.round;
+    if (v < 0.2) return Viseme.wide;
+    return Viseme.open;
   }
 
   void _onTurnComplete() {
@@ -235,6 +280,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   /// Stops what Lina is saying now (the server heard the traveler, or the
   /// traveler tapped Interrupt).
   void _stopPlayback() {
+    _levels.clear();
     // Stopped, not fading out: the microphone may open at once.
     _playEnd = _clock().subtract(_afterSpeech);
     _toFace?.reset();
@@ -357,7 +403,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final room = _room;
     final still = GuideFace(
       key: const Key('conv-still'),
-      mouth: Viseme.rest,
+      mouth: talking && !_faceShown ? _mouthNow() : Viseme.rest,
       talking: talking,
     );
     final muted = theme.textTheme.bodyMedium?.copyWith(
