@@ -1475,5 +1475,199 @@
         "example": "Lina"
       }
     }
+  },
+  "walletIntro": "Tickets, passes and bookings, kept on this phone. They open without internet.",
+  "@walletIntro": {
+    "description": "Top of the Wallet tab."
+  },
+  "walletAdd": "Add a ticket or pass",
+  "@walletAdd": {
+    "description": "Button that starts adding a wallet item."
+  },
+  "walletEmpty": "Nothing here yet. Add a photo of a ticket, pass or booking to keep it with you.",
+  "@walletEmpty": {
+    "description": "Wallet tab with no items."
+  },
+  "walletSectionReady": "Ready to use",
+  "@walletSectionReady": {
+    "description": "Wallet section: items valid today."
+  },
+  "walletSectionUpcoming": "Coming up",
+  "@walletSectionUpcoming": {
+    "description": "Wallet section: items valid from a later day."
+  },
+  "walletSectionPast": "Used or expired",
+  "@walletSectionPast": {
+    "description": "Wallet section: items marked used or past their last day."
+  },
+  "walletKindTicket": "Ticket",
+  "@walletKindTicket": {
+    "description": "Kind of wallet item."
+  },
+  "walletKindPass": "Pass",
+  "@walletKindPass": {
+    "description": "Kind of wallet item: a rail pass, museum pass, city card."
+  },
+  "walletKindBooking": "Booking",
+  "@walletKindBooking": {
+    "description": "Kind of wallet item: a hotel or tour booking."
+  },
+  "walletKindDocument": "Document",
+  "@walletKindDocument": {
+    "description": "Kind of wallet item: a visa, insurance letter."
+  },
+  "walletStatusValid": "Valid",
+  "@walletStatusValid": {
+    "description": "Status label of a wallet item valid today."
+  },
+  "walletStatusUpcoming": "Not valid yet",
+  "@walletStatusUpcoming": {
+    "description": "Status label of a wallet item valid from a later day."
+  },
+  "walletStatusExpired": "Expired",
+  "@walletStatusExpired": {
+    "description": "Status label of a wallet item past its last day."
+  },
+  "walletStatusUsed": "Used",
+  "@walletStatusUsed": {
+    "description": "Status label of a wallet item marked used."
+  },
+  "walletExpiredBanner": "Expired on {date}. Not valid any more.",
+  "@walletExpiredBanner": {
+    "description": "Warning above an expired item's photo.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletUpcomingBanner": "Valid from {date}.",
+  "@walletUpcomingBanner": {
+    "description": "Note above an item not valid yet.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletUsedBanner": "You marked this as used.",
+  "@walletUsedBanner": {
+    "description": "Note above an item marked used."
+  },
+  "walletMarkUsed": "Mark as used",
+  "@walletMarkUsed": {
+    "description": "Button on a wallet item."
+  },
+  "walletMarkNotUsed": "Mark as not used",
+  "@walletMarkNotUsed": {
+    "description": "Button on a wallet item marked used."
+  },
+  "walletEdit": "Edit",
+  "@walletEdit": {
+    "description": "Button that opens the editor of a wallet item."
+  },
+  "walletEditTitle": "Ticket or pass",
+  "@walletEditTitle": {
+    "description": "Title of the wallet item editor."
+  },
+  "walletFieldKind": "What it is",
+  "@walletFieldKind": {
+    "description": "Label of the kind choice in the editor."
+  },
+  "walletFieldTitle": "Name",
+  "@walletFieldTitle": {
+    "description": "Label of the item's name field."
+  },
+  "walletFieldTitleHint": "For example: Train Tokyo to Kyoto",
+  "@walletFieldTitleHint": {
+    "description": "Hint in the item's name field."
+  },
+  "walletFieldHolder": "Who it is for",
+  "@walletFieldHolder": {
+    "description": "Label of the holder field."
+  },
+  "walletFieldHolderHint": "Leave empty if it is yours",
+  "@walletFieldHolderHint": {
+    "description": "Hint in the holder field."
+  },
+  "walletFieldNotes": "Booking reference, seat, notes",
+  "@walletFieldNotes": {
+    "description": "Label of the notes field."
+  },
+  "walletDates": "Dates it can be used",
+  "@walletDates": {
+    "description": "Heading of the validity dates in the editor."
+  },
+  "walletDatesNone": "No dates set",
+  "@walletDatesNone": {
+    "description": "Shown when an item has no validity dates."
+  },
+  "walletDatesChoose": "Choose dates",
+  "@walletDatesChoose": {
+    "description": "Button that opens the date range picker."
+  },
+  "walletDatesClear": "Clear dates",
+  "@walletDatesClear": {
+    "description": "Button that removes the validity dates."
+  },
+  "walletNeedTitle": "Give it a name.",
+  "@walletNeedTitle": {
+    "description": "Error when saving an item without a name."
+  },
+  "walletPrivacy": "Stays on this phone only. The photo is kept exactly as taken.",
+  "@walletPrivacy": {
+    "description": "Privacy note in the editor."
+  },
+  "walletDeleteConfirm": "Delete {title} and its photo?",
+  "@walletDeleteConfirm": {
+    "description": "Delete confirmation.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "walletRecovered": "Some saved wallet items could not be read and were set aside on this phone. Check the list and add any that are missing.",
+  "@walletRecovered": {
+    "description": "Shown after unreadable wallet data was set aside."
+  },
+  "walletNoPhoto": "No photo",
+  "@walletNoPhoto": {
+    "description": "Shown in place of an item's photo when it has none."
+  },
+  "walletPhotoHint": "Pinch to zoom. If a scanner cannot read it, turn the screen brightness up.",
+  "@walletPhotoHint": {
+    "description": "Hint under an item's photo."
+  },
+  "walletDeleteWaiting": "The photo is still being saved, so the item was not deleted. Try Delete again in a moment.",
+  "@walletDeleteWaiting": {
+    "description": "Delete refused while a photo is copied in."
+  },
+  "walletForHolder": "For {name}",
+  "@walletForHolder": {
+    "description": "Who a wallet item is for, under its name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "walletDatesFrom": "From {date}",
+  "@walletDatesFrom": {
+    "description": "An item's dates when only the first day is known.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletDatesUntil": "Until {date}",
+  "@walletDatesUntil": {
+    "description": "An item's dates when only the last day is known.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

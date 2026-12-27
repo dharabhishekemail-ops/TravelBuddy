@@ -1041,4 +1041,145 @@ class AppLocalizationsTr extends AppLocalizations {
   String convPrivacy(String name) {
     return '$name bir yapay zekâdır. Söylediklerin yanıtlanmak üzere Google\'ın Gemini hizmetine gider; TravelBuddy sunucusu bunları almaz.';
   }
+
+  @override
+  String get walletIntro =>
+      'Biletler, kartlar ve rezervasyonlar bu telefonda saklanır. İnternet olmadan açılır.';
+
+  @override
+  String get walletAdd => 'Bilet veya kart ekle';
+
+  @override
+  String get walletEmpty =>
+      'Henüz bir şey yok. Yanınızda olsun diye bir bilet, kart veya rezervasyon fotoğrafı ekleyin.';
+
+  @override
+  String get walletSectionReady => 'Kullanıma hazır';
+
+  @override
+  String get walletSectionUpcoming => 'Yaklaşan';
+
+  @override
+  String get walletSectionPast => 'Kullanılmış veya süresi dolmuş';
+
+  @override
+  String get walletKindTicket => 'Bilet';
+
+  @override
+  String get walletKindPass => 'Kart';
+
+  @override
+  String get walletKindBooking => 'Rezervasyon';
+
+  @override
+  String get walletKindDocument => 'Belge';
+
+  @override
+  String get walletStatusValid => 'Geçerli';
+
+  @override
+  String get walletStatusUpcoming => 'Henüz geçerli değil';
+
+  @override
+  String get walletStatusExpired => 'Süresi doldu';
+
+  @override
+  String get walletStatusUsed => 'Kullanıldı';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return '$date tarihinde süresi doldu. Artık geçerli değil.';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return '$date tarihinden itibaren geçerli.';
+  }
+
+  @override
+  String get walletUsedBanner => 'Bunu kullanıldı olarak işaretlediniz.';
+
+  @override
+  String get walletMarkUsed => 'Kullanıldı olarak işaretle';
+
+  @override
+  String get walletMarkNotUsed => 'Kullanılmadı olarak işaretle';
+
+  @override
+  String get walletEdit => 'Düzenle';
+
+  @override
+  String get walletEditTitle => 'Bilet veya kart';
+
+  @override
+  String get walletFieldKind => 'Ne olduğu';
+
+  @override
+  String get walletFieldTitle => 'Ad';
+
+  @override
+  String get walletFieldTitleHint => 'Örneğin: Tokyo\'dan Kyoto\'ya tren';
+
+  @override
+  String get walletFieldHolder => 'Kimin için';
+
+  @override
+  String get walletFieldHolderHint => 'Sizinse boş bırakın';
+
+  @override
+  String get walletFieldNotes => 'Rezervasyon kodu, koltuk, notlar';
+
+  @override
+  String get walletDates => 'Kullanım tarihleri';
+
+  @override
+  String get walletDatesNone => 'Tarih yok';
+
+  @override
+  String get walletDatesChoose => 'Tarih seç';
+
+  @override
+  String get walletDatesClear => 'Tarihleri temizle';
+
+  @override
+  String get walletNeedTitle => 'Bir ad verin.';
+
+  @override
+  String get walletPrivacy =>
+      'Yalnızca bu telefonda kalır. Fotoğraf çekildiği gibi saklanır.';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return '$title ve fotoğrafı silinsin mi?';
+  }
+
+  @override
+  String get walletRecovered =>
+      'Kayıtlı bazı cüzdan öğeleri okunamadı ve bu telefonda ayrı tutuldu. Listeyi kontrol edip eksikleri ekleyin.';
+
+  @override
+  String get walletNoPhoto => 'Fotoğraf yok';
+
+  @override
+  String get walletPhotoHint =>
+      'Yakınlaştırmak için iki parmakla açın. Okuyucu okuyamazsa ekran parlaklığını artırın.';
+
+  @override
+  String get walletDeleteWaiting =>
+      'Fotoğraf hâlâ kaydediliyor, bu yüzden öğe silinmedi. Biraz sonra tekrar silmeyi deneyin.';
+
+  @override
+  String walletForHolder(String name) {
+    return '$name için';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return '$date tarihinden itibaren';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return '$date tarihine kadar';
+  }
 }

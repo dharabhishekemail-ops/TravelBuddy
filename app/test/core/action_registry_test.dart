@@ -487,19 +487,24 @@ void main() {
       'forget',
       'restore',
       'forgetAll',
+      // Child cards and the wallet (PhotoRecordBook).
+      'save',
+      'delete',
     ];
     const owners = {
       'core/app_actions.dart',
       'trips/trip_book.dart',
       'medication/medication_book.dart',
       'kids/child_card_book.dart',
+      'core/photo_record_book.dart',
+      'wallet/wallet_book.dart',
       'settings/app_settings.dart',
       'guide/guide_profile.dart',
     };
 
     test('screens change data only through actions', () {
       final pattern = RegExp(
-        r'\b(?:book|settings|medication|cards|profile|guide)\s*\.\s*'
+        r'\b(?:book|settings|medication|cards|profile|guide|wallet)\s*\.\s*'
         '(${mutators.join('|')})'
         r'\s*\(',
       );

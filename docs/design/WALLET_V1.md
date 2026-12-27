@@ -1,4 +1,4 @@
-# Wallet v1: the next work block (WP-17, written 27-Dec-2026)
+# Wallet v1 (WP-17): specified and built 27-Dec-2026
 
 Why now: the Wallet tab was a placeholder and is out of the app until it is real (Apple guideline 2.1, commit
 26cac2f).  This is the first version that can ship: on the phone only, offline, no partners, no OCR service.
@@ -48,3 +48,16 @@ three languages, about 20 new strings in 18 languages.
 ## Estimate
 
 One focused block of about 3 hours, then a TestFlight build and an Android build.
+
+## Built (27-Dec-2026)
+
+As specified, with these details settled while building:
+
+* The storage machinery moved out of the child-card book into `core/photo_record_book.dart`
+  (`PhotoRecordBook<T>`); the child cards and the wallet are thin subclasses.  The child-card tests ran unchanged.
+* An expired item is shown under Used or expired, with a red banner naming the date, an EXPIRED stripe across
+  the photo (also full screen), and no "Mark as used".  Expired wins over used.
+* `wallet.find` scores the request's words against title, holder, notes and kind; among equal matches a usable
+  item comes first; more than one usable match opens the wallet and returns them, so Lina asks which.
+* The action-only rule test now also guards `save` and `delete` (it did not before), and covers the wallet.
+* The date range picker sets both days; one day is a range of one.  Dates are the phone's calendar days.

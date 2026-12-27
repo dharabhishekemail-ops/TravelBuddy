@@ -1042,4 +1042,145 @@ class AppLocalizationsVi extends AppLocalizations {
   String convPrivacy(String name) {
     return '$name là AI. Lời bạn nói được gửi đến Gemini của Google để trả lời; máy chủ của TravelBuddy không nhận được.';
   }
+
+  @override
+  String get walletIntro =>
+      'Vé, thẻ và đặt chỗ, lưu trên điện thoại này. Mở được khi không có internet.';
+
+  @override
+  String get walletAdd => 'Thêm vé hoặc thẻ';
+
+  @override
+  String get walletEmpty =>
+      'Chưa có gì. Thêm ảnh vé, thẻ hoặc đặt chỗ để luôn mang theo.';
+
+  @override
+  String get walletSectionReady => 'Sẵn sàng dùng';
+
+  @override
+  String get walletSectionUpcoming => 'Sắp tới';
+
+  @override
+  String get walletSectionPast => 'Đã dùng hoặc hết hạn';
+
+  @override
+  String get walletKindTicket => 'Vé';
+
+  @override
+  String get walletKindPass => 'Thẻ';
+
+  @override
+  String get walletKindBooking => 'Đặt chỗ';
+
+  @override
+  String get walletKindDocument => 'Giấy tờ';
+
+  @override
+  String get walletStatusValid => 'Còn hiệu lực';
+
+  @override
+  String get walletStatusUpcoming => 'Chưa có hiệu lực';
+
+  @override
+  String get walletStatusExpired => 'Hết hạn';
+
+  @override
+  String get walletStatusUsed => 'Đã dùng';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return 'Hết hạn ngày $date. Không còn hiệu lực.';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return 'Có hiệu lực từ $date.';
+  }
+
+  @override
+  String get walletUsedBanner => 'Bạn đã đánh dấu là đã dùng.';
+
+  @override
+  String get walletMarkUsed => 'Đánh dấu đã dùng';
+
+  @override
+  String get walletMarkNotUsed => 'Đánh dấu chưa dùng';
+
+  @override
+  String get walletEdit => 'Sửa';
+
+  @override
+  String get walletEditTitle => 'Vé hoặc thẻ';
+
+  @override
+  String get walletFieldKind => 'Loại';
+
+  @override
+  String get walletFieldTitle => 'Tên';
+
+  @override
+  String get walletFieldTitleHint => 'Ví dụ: Tàu Tokyo đi Kyoto';
+
+  @override
+  String get walletFieldHolder => 'Dành cho ai';
+
+  @override
+  String get walletFieldHolderHint => 'Để trống nếu là của bạn';
+
+  @override
+  String get walletFieldNotes => 'Mã đặt chỗ, ghế, ghi chú';
+
+  @override
+  String get walletDates => 'Ngày sử dụng';
+
+  @override
+  String get walletDatesNone => 'Chưa đặt ngày';
+
+  @override
+  String get walletDatesChoose => 'Chọn ngày';
+
+  @override
+  String get walletDatesClear => 'Xóa ngày';
+
+  @override
+  String get walletNeedTitle => 'Hãy đặt tên.';
+
+  @override
+  String get walletPrivacy =>
+      'Chỉ lưu trên điện thoại này. Ảnh được giữ nguyên như lúc chụp.';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return 'Xóa $title và ảnh của nó?';
+  }
+
+  @override
+  String get walletRecovered =>
+      'Một số mục trong ví đã lưu không đọc được và được để riêng trên điện thoại này. Hãy xem danh sách và thêm những mục còn thiếu.';
+
+  @override
+  String get walletNoPhoto => 'Không có ảnh';
+
+  @override
+  String get walletPhotoHint =>
+      'Dùng hai ngón tay để phóng to. Nếu máy quét không đọc được, hãy tăng độ sáng màn hình.';
+
+  @override
+  String get walletDeleteWaiting =>
+      'Ảnh vẫn đang được lưu nên mục chưa bị xóa. Hãy thử xóa lại sau giây lát.';
+
+  @override
+  String walletForHolder(String name) {
+    return 'Dành cho $name';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return 'Từ $date';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return 'Đến $date';
+  }
 }

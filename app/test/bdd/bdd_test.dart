@@ -22,7 +22,10 @@ import 'package:travelbuddy/screens/settings_screen.dart';
 import 'package:travelbuddy/screens/trip_screen.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
+import 'package:travelbuddy/trips/models.dart' show CalendarDate;
 import 'package:travelbuddy/trips/trip_book.dart';
+import 'package:travelbuddy/wallet/wallet_book.dart';
+import 'package:travelbuddy/wallet/wallet_screens.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
@@ -52,10 +55,26 @@ class FakeLauncher extends Fake
   }
 }
 
+/// Wallet photos that are only names: the scenarios never read the files.
+class NoPhotos implements PhotoStore {
+  @override
+  Future<void> init() async {}
+  @override
+  String? fileFor(String name) => null;
+  @override
+  Future<String> keep(String sourcePath, String recordId) async =>
+      '$recordId.jpg';
+  @override
+  Future<void> remove(String name) async {}
+  @override
+  Future<void> sweep(bool Function(String) inUse, DateTime before) async {}
+}
+
 /// Everything one scenario knows.
 class World {
   late TripBook trips;
   late AppSettings settings;
+  late WalletBook wallet;
   late FakeLauncher launcher;
   Reply? reply;
   double textScale = 1;
@@ -77,6 +96,7 @@ const screens = <String, Type>{
   'Help': HelpScreen,
   'Settings': SettingsScreen,
   'Trips': TripScreen,
+  'Wallet': WalletScreen,
   'Medicines': MedicationListScreen,
   'country': CoverageCard,
 };
@@ -86,6 +106,8 @@ Type screenFor(AppScreen s) => switch (s) {
   AppScreen.help => HelpScreen,
   AppScreen.settings => SettingsScreen,
   AppScreen.trips || AppScreen.trip => TripScreen,
+  AppScreen.wallet => WalletScreen,
+  AppScreen.walletItem => WalletItemView,
   AppScreen.medicines => MedicationListScreen,
   AppScreen.country => CoverageCard,
   _ => throw TestFailure('no screen mapping for $s'),
@@ -101,6 +123,7 @@ Future<void> ensureApp(WidgetTester t) async {
       settings: w.settings,
       book: w.trips,
       medication: await currentMedication(),
+      wallet: w.wallet,
     ),
   );
   await t.pumpAndSettle();
@@ -226,6 +249,35 @@ final steps = <StepDef>[
     w.launcher.canCall = false;
   }),
   StepDef(RegExp(r'^the app is open$'), (t, a) async => ensureApp(t)),
+  StepDef(RegExp(r'^my museum pass expired yesterday$'), (t, a) async {
+    final today = walletToday();
+    final yesterday = CalendarDate.fromDateTime(
+      DateTime.utc(today.year, today.month, today.day - 1),
+    );
+    await w.wallet.save(
+      WalletItem(
+        id: w.wallet.newId(),
+        kind: WalletKind.pass,
+        title: 'Museum pass',
+        validUntil: yesterday,
+      ),
+    );
+  }),
+  StepDef(RegExp(r'^tickets for me, my mother and my son on the same train$'), (
+    t,
+    a,
+  ) async {
+    for (final holder in ['', 'Mother', 'Son']) {
+      await w.wallet.save(
+        WalletItem(
+          id: w.wallet.newId(),
+          kind: WalletKind.ticket,
+          title: 'Train to Kyoto',
+          holder: holder,
+        ),
+      );
+    }
+  }),
 
   // ------------------------------------------------------------- When
   StepDef(RegExp(r'^I ask Lina "(.+)"$'), (t, a) async {
@@ -254,6 +306,7 @@ final steps = <StepDef>[
     const keys = {
       'Today': 'tab-companion',
       'Trips': 'tab-trip',
+      'Wallet': 'tab-wallet',
       'Help': 'tab-help',
     };
     await t.tap(find.byKey(Key(keys[a[0]]!)));
@@ -377,6 +430,37 @@ final steps = <StepDef>[
   StepDef(RegExp(r'^the trip "(.+)" still exists$'), (t, a) async {
     expect(w.trips.trips.map((x) => x.title), contains(a[0]));
   }),
+  StepDef(RegExp(r'^the screen marks it EXPIRED with the date$'), (t, a) async {
+    await checkSync(t, w.reply!);
+    final view = find.byType(WalletItemView);
+    final item = w.wallet.items.single;
+    final date = MaterialLocalizations.of(t.element(view))
+        .formatMediumDate(item.validUntil!.toUtcDateTime());
+    final banner = find.byKey(const Key('wallet-banner-expired'));
+    expect(banner.hitTestable(), findsOneWidget);
+    expect(
+      find.descendant(of: banner, matching: find.textContaining(date)),
+      findsOneWidget,
+    );
+    expect(find.text('Valid'), findsNothing);
+  }),
+  StepDef(RegExp(r'^Lina says it has expired and does not say "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    expect(w.reply!.text.toLowerCase(), contains('expired'));
+    expect(w.reply!.text.toLowerCase(), isNot(contains(a[0].toLowerCase())));
+  }),
+  StepDef(RegExp(r'^her ticket is shown, with her name, not mine$'), (
+    t,
+    a,
+  ) async {
+    await checkSync(t, w.reply!);
+    final done = w.reply!.outcome! as ActionDone;
+    final id = done.record.result.show!.id!;
+    expect(w.wallet.item(id)!.holder, 'Mother');
+    await expectVisible(t, 'For Mother');
+  }),
   StepDef(RegExp(r'^the (\w+) screen is open$'), (t, a) async {
     expect(find.byType(screens[a[0]]!).hitTestable(), findsWidgets);
   }),
@@ -429,6 +513,7 @@ void main() {
       w = World()
         ..trips = await currentBook()
         ..settings = await currentSettings()
+        ..wallet = await WalletBook.load(photos: NoPhotos())
         ..launcher = FakeLauncher();
       UrlLauncherPlatform.instance = w.launcher;
     },

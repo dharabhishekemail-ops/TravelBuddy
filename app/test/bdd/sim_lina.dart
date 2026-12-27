@@ -165,6 +165,42 @@ class SimLina {
       );
     }
 
+    // A wallet item, by what the traveler calls it (WAL-02, WAL-07).
+    final show = m(r'^show (?:me )?(.+?)\??$');
+    if (show != null) {
+      final facts = await _call('wallet.find', {'query': show.group(1)}, keep);
+      final found = facts?['found'] as int? ?? 0;
+      if (found == 0) {
+        return Reply("I can't find that in your wallet.", outcome: last);
+      }
+      if (found > 1) {
+        final matches = (facts!['matches']! as List)
+            .cast<Map<String, Object?>>();
+        String who(Map<String, Object?> i) =>
+            '${i['title']}${'${i['holder']}'.isEmpty ? '' : ' for ${i['holder']}'}';
+        return Reply(
+          'Which one: ${matches.map(who).join(', or ')}?',
+          outcome: last,
+        );
+      }
+      final item = facts!['item']! as Map<String, Object?>;
+      final title = '${item['title']}';
+      final holder = '${item['holder']}';
+      return Reply(
+        switch (item['status']) {
+          'expired' => 'Your $title has expired; it is not valid any more.',
+          'used' => 'You marked your $title as used.',
+          'upcoming' => 'Your $title is not valid yet.',
+          _ =>
+            holder.isEmpty
+                ? 'Here is your $title.'
+                : 'Here is the $title for $holder.',
+        },
+        quoted: [title, if (holder.isNotEmpty) 'For $holder'],
+        outcome: last,
+      );
+    }
+
     final open = m(r'^open (settings|wallet|help|my medicines|my trips)$');
     if (open != null) {
       const screens = {

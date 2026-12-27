@@ -12,7 +12,10 @@
       "navWallet",
       "aboutVersion",
       "travelerName",
-      "factLive"
+      "factLive",
+      "walletKindTicket",
+      "walletKindPass",
+      "walletFieldTitle"
     ],
     "es": [
       "fieldCapital",
@@ -22,13 +25,19 @@
       "emergencyPolice",
       "emergencyAmbulance",
       "aboutVersion",
-      "tripDestination"
+      "tripDestination",
+      "walletKindPass",
+      "walletKindDocument"
     ],
     "it": [
-      "valueNo"
+      "valueNo",
+      "walletKindPass"
     ],
     "pt": [
       "fieldCapital"
+    ],
+    "id": [
+      "walletKindPass"
     ]
   },
   "locales": [

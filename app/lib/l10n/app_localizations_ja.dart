@@ -1004,4 +1004,140 @@ class AppLocalizationsJa extends AppLocalizations {
   String convPrivacy(String name) {
     return '$nameはAIです。あなたの言葉は回答のためにGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。';
   }
+
+  @override
+  String get walletIntro => 'チケット、パス、予約をこの端末に保管。インターネットなしで開けます。';
+
+  @override
+  String get walletAdd => 'チケットやパスを追加';
+
+  @override
+  String get walletEmpty => 'まだ何もありません。チケット、パス、予約の写真を追加すると持ち歩けます。';
+
+  @override
+  String get walletSectionReady => '使用可能';
+
+  @override
+  String get walletSectionUpcoming => 'これから';
+
+  @override
+  String get walletSectionPast => '使用済み・期限切れ';
+
+  @override
+  String get walletKindTicket => 'チケット';
+
+  @override
+  String get walletKindPass => 'パス';
+
+  @override
+  String get walletKindBooking => '予約';
+
+  @override
+  String get walletKindDocument => '書類';
+
+  @override
+  String get walletStatusValid => '有効';
+
+  @override
+  String get walletStatusUpcoming => 'まだ有効ではありません';
+
+  @override
+  String get walletStatusExpired => '期限切れ';
+
+  @override
+  String get walletStatusUsed => '使用済み';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return '$dateに期限切れ。もう有効ではありません。';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return '$dateから有効。';
+  }
+
+  @override
+  String get walletUsedBanner => '使用済みにしました。';
+
+  @override
+  String get walletMarkUsed => '使用済みにする';
+
+  @override
+  String get walletMarkNotUsed => '未使用に戻す';
+
+  @override
+  String get walletEdit => '編集';
+
+  @override
+  String get walletEditTitle => 'チケットまたはパス';
+
+  @override
+  String get walletFieldKind => '種類';
+
+  @override
+  String get walletFieldTitle => '名前';
+
+  @override
+  String get walletFieldTitleHint => '例：東京から京都の新幹線';
+
+  @override
+  String get walletFieldHolder => '誰のものか';
+
+  @override
+  String get walletFieldHolderHint => 'ご自身のものなら空欄のまま';
+
+  @override
+  String get walletFieldNotes => '予約番号、座席、メモ';
+
+  @override
+  String get walletDates => '使える日付';
+
+  @override
+  String get walletDatesNone => '日付なし';
+
+  @override
+  String get walletDatesChoose => '日付を選ぶ';
+
+  @override
+  String get walletDatesClear => '日付を消す';
+
+  @override
+  String get walletNeedTitle => '名前を入れてください。';
+
+  @override
+  String get walletPrivacy => 'この端末にのみ保存されます。写真は撮影したまま保管されます。';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return '$titleと写真を削除しますか？';
+  }
+
+  @override
+  String get walletRecovered =>
+      '保存したウォレットの項目の一部を読み込めず、この端末に別に保管しました。一覧を確認し、足りないものを追加してください。';
+
+  @override
+  String get walletNoPhoto => '写真なし';
+
+  @override
+  String get walletPhotoHint => '2本の指で拡大できます。読み取り機が読めないときは画面を明るくしてください。';
+
+  @override
+  String get walletDeleteWaiting => '写真の保存中のため削除されませんでした。少ししてからもう一度削除してください。';
+
+  @override
+  String walletForHolder(String name) {
+    return '$nameさん用';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return '$dateから';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return '$dateまで';
+  }
 }

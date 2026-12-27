@@ -1,7 +1,9 @@
 Feature: Wallet: tickets, passes, bookings, documents, and buying them
   Lina as inventory keeper: she knows what I carry, presents the right item at
   the right moment, and never shows an expired or someone else's ticket as
-  valid.  Wallet is not built yet (WP-17, WP-19, WP-33): all @pending.
+  valid.  Wallet v1 (WP-17, 27-Dec-2026) runs the expired-pass and family
+  scenarios; reading tickets (OCR), times of day and buying (WP-19, WP-33)
+  are still @pending.
 
   @pending @WAL-01 @ART-01 @ART-04 @ART-05
   Scenario: Import a ticket from a photo and confirm the important fields
@@ -17,14 +19,14 @@ Feature: Wallet: tickets, passes, bookings, documents, and buying them
     Then the screen opens today's 18:10 ticket full screen with its code
     And Lina names the same train, time, car and seat
 
-  @pending @WAL-03 @WAL-06 @DAT-02
+  @WAL-03 @WAL-06 @DAT-02
   Scenario: An expired pass is never presented as valid
     Given my museum pass expired yesterday
     When I ask Lina "Show my museum pass"
     Then the screen marks it EXPIRED with the date
     And Lina says it has expired and does not say "here is your pass"
 
-  @pending @WAL-07 @ACC-05
+  @WAL-07 @ACC-05
   Scenario: A family's tickets: each person sees their own
     Given tickets for me, my mother and my son on the same train
     When I ask Lina "Show my mother's ticket"

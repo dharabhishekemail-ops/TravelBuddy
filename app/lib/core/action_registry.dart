@@ -180,6 +180,9 @@ enum AppScreen {
   medicine,
   childCards,
   childCard,
+
+  /// One wallet item: the original, its details and its standing.
+  walletItem,
   interpreter,
   guide,
   guideProfile,

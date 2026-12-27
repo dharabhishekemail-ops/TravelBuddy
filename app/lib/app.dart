@@ -13,6 +13,7 @@ import 'screens/welcome_screen.dart';
 import 'shell/home_shell.dart';
 import 'theme/tb_theme.dart';
 import 'trips/trip_book.dart';
+import 'wallet/wallet_book.dart';
 
 /// The application root: localization, theme and accessibility settings.
 class TravelBuddyApp extends StatelessWidget {
@@ -22,6 +23,7 @@ class TravelBuddyApp extends StatelessWidget {
     required this.book,
     required this.medication,
     this.childCards,
+    this.wallet,
     this.guide,
     this.home,
   });
@@ -33,6 +35,10 @@ class TravelBuddyApp extends StatelessWidget {
   /// The child cards (KID-01).  Always given by the app; tests that do not
   /// open the cards may leave it out.
   final ChildCardBook? childCards;
+
+  /// The wallet (WAL-01).  Always given by the app; tests that do not open
+  /// it may leave it out.
+  final WalletBook? wallet;
 
   /// The traveler's own Lina (HUM-04).  Always given by the app; tests that
   /// do not use it may leave it out.
@@ -46,9 +52,11 @@ class TravelBuddyApp extends StatelessWidget {
   Widget _withChildCards(Widget child) {
     final cards = childCards;
     final profile = guide;
+    final w = wallet;
+    final withWallet = w == null ? child : WalletScope(book: w, child: child);
     final withCards = cards == null
-        ? child
-        : ChildCardScope(book: cards, child: child);
+        ? withWallet
+        : ChildCardScope(book: cards, child: withWallet);
     return profile == null
         ? withCards
         : GuideProfileScope(profile: profile, child: withCards);
@@ -68,6 +76,7 @@ class TravelBuddyApp extends StatelessWidget {
               medication: medication,
               settings: settings,
               childCards: childCards,
+              wallet: wallet,
               guide: guide,
               child: ListenableBuilder(
                 listenable: settings,
@@ -195,6 +204,7 @@ class _ActionHost extends StatefulWidget {
     required this.medication,
     required this.settings,
     required this.childCards,
+    required this.wallet,
     required this.guide,
     required this.child,
   });
@@ -203,6 +213,7 @@ class _ActionHost extends StatefulWidget {
   final MedicationBook medication;
   final AppSettings settings;
   final ChildCardBook? childCards;
+  final WalletBook? wallet;
   final GuideProfile? guide;
   final Widget child;
 
@@ -218,6 +229,7 @@ class _ActionHostState extends State<_ActionHost> {
     medication: widget.medication,
     settings: widget.settings,
     childCards: widget.childCards,
+    wallet: widget.wallet,
     guide: widget.guide,
   )..onShow = _presenter.show;
 
@@ -228,6 +240,7 @@ class _ActionHostState extends State<_ActionHost> {
         old.medication != widget.medication ||
         old.settings != widget.settings ||
         old.childCards != widget.childCards ||
+        old.wallet != widget.wallet ||
         old.guide != widget.guide) {
       _registry.dispose();
       _registry = _build();

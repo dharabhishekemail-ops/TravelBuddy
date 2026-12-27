@@ -1035,4 +1035,145 @@ class AppLocalizationsAr extends AppLocalizations {
   String convPrivacy(String name) {
     return '$name ذكاء اصطناعي. ما تقوله يُرسل إلى Gemini من Google للرد عليك؛ ولا يتلقاه خادم TravelBuddy.';
   }
+
+  @override
+  String get walletIntro =>
+      'تذاكر وتصاريح وحجوزات محفوظة على هذا الهاتف. تفتح دون إنترنت.';
+
+  @override
+  String get walletAdd => 'إضافة تذكرة أو تصريح';
+
+  @override
+  String get walletEmpty =>
+      'لا شيء هنا بعد. أضف صورة تذكرة أو تصريح أو حجز لتبقى معك.';
+
+  @override
+  String get walletSectionReady => 'جاهزة للاستخدام';
+
+  @override
+  String get walletSectionUpcoming => 'قادمة';
+
+  @override
+  String get walletSectionPast => 'مستخدمة أو منتهية';
+
+  @override
+  String get walletKindTicket => 'تذكرة';
+
+  @override
+  String get walletKindPass => 'تصريح';
+
+  @override
+  String get walletKindBooking => 'حجز';
+
+  @override
+  String get walletKindDocument => 'مستند';
+
+  @override
+  String get walletStatusValid => 'صالحة';
+
+  @override
+  String get walletStatusUpcoming => 'ليست صالحة بعد';
+
+  @override
+  String get walletStatusExpired => 'منتهية';
+
+  @override
+  String get walletStatusUsed => 'مستخدمة';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return 'انتهت في $date. لم تعد صالحة.';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return 'صالحة من $date.';
+  }
+
+  @override
+  String get walletUsedBanner => 'حددت هذا كمستخدم.';
+
+  @override
+  String get walletMarkUsed => 'تحديد كمستخدم';
+
+  @override
+  String get walletMarkNotUsed => 'تحديد كغير مستخدم';
+
+  @override
+  String get walletEdit => 'تعديل';
+
+  @override
+  String get walletEditTitle => 'تذكرة أو تصريح';
+
+  @override
+  String get walletFieldKind => 'ما هو';
+
+  @override
+  String get walletFieldTitle => 'الاسم';
+
+  @override
+  String get walletFieldTitleHint => 'مثال: قطار طوكيو إلى كيوتو';
+
+  @override
+  String get walletFieldHolder => 'لمن هو';
+
+  @override
+  String get walletFieldHolderHint => 'اتركه فارغًا إذا كان لك';
+
+  @override
+  String get walletFieldNotes => 'رقم الحجز، المقعد، ملاحظات';
+
+  @override
+  String get walletDates => 'تواريخ الاستخدام';
+
+  @override
+  String get walletDatesNone => 'لم تُحدد تواريخ';
+
+  @override
+  String get walletDatesChoose => 'اختيار التواريخ';
+
+  @override
+  String get walletDatesClear => 'مسح التواريخ';
+
+  @override
+  String get walletNeedTitle => 'أعطه اسمًا.';
+
+  @override
+  String get walletPrivacy =>
+      'يبقى على هذا الهاتف فقط. تُحفظ الصورة كما التُقطت تمامًا.';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return 'حذف $title وصورته؟';
+  }
+
+  @override
+  String get walletRecovered =>
+      'تعذّرت قراءة بعض عناصر المحفظة المحفوظة ووُضعت جانبًا على هذا الهاتف. راجع القائمة وأضف ما ينقص.';
+
+  @override
+  String get walletNoPhoto => 'لا توجد صورة';
+
+  @override
+  String get walletPhotoHint =>
+      'قرّب بإصبعين. إذا لم يستطع الماسح قراءتها، ارفع سطوع الشاشة.';
+
+  @override
+  String get walletDeleteWaiting =>
+      'ما زالت الصورة تُحفظ، لذا لم يُحذف العنصر. حاول الحذف مرة أخرى بعد قليل.';
+
+  @override
+  String walletForHolder(String name) {
+    return 'لـ $name';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return 'من $date';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return 'حتى $date';
+  }
 }

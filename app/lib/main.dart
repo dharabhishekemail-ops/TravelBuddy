@@ -13,6 +13,7 @@ import 'medication/medication_book.dart';
 import 'settings/app_settings.dart';
 import 'theme/fonts.dart';
 import 'trips/trip_book.dart';
+import 'wallet/wallet_book.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,6 +22,7 @@ Future<void> main() async {
   final book = await TripBook.load();
   final medication = await MedicationBook.load();
   final childCards = await ChildCardBook.load();
+  final wallet = await WalletBook.load();
   final guide = await GuideProfile.load();
   // Talking with Lina (WP-11) and her video face (WP-28) are offered only while
   // the server says so.
@@ -48,6 +50,7 @@ Future<void> main() async {
       book: book,
       medication: medication,
       childCards: childCards,
+      wallet: wallet,
       guide: guide,
     ),
   );

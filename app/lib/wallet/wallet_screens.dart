@@ -1,0 +1,1027 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/action_registry.dart';
+import '../kids/child_card_screens.dart' show PhotoPicker, pickWithImagePicker;
+import '../l10n/app_localizations.dart';
+import '../theme/tb_layout.dart';
+import '../theme/tb_theme.dart';
+import '../trips/models.dart';
+import '../widgets/run_safely.dart';
+import 'wallet_book.dart';
+
+/// Today's date on the phone; tests set it.
+CalendarDate Function() walletToday = () =>
+    CalendarDate.fromDateTime(DateTime.now());
+
+String _kindLabel(AppLocalizations l, WalletKind k) => switch (k) {
+  WalletKind.ticket => l.walletKindTicket,
+  WalletKind.pass => l.walletKindPass,
+  WalletKind.booking => l.walletKindBooking,
+  WalletKind.document => l.walletKindDocument,
+};
+
+IconData _kindIcon(WalletKind k) => switch (k) {
+  WalletKind.ticket => Icons.confirmation_number_outlined,
+  WalletKind.pass => Icons.card_membership_outlined,
+  WalletKind.booking => Icons.hotel_outlined,
+  WalletKind.document => Icons.description_outlined,
+};
+
+String _date(BuildContext context, CalendarDate d) =>
+    MaterialLocalizations.of(context).formatMediumDate(d.toUtcDateTime());
+
+/// The item's dates as one line, or null without dates.
+String? _dates(BuildContext context, WalletItem i) {
+  final from = i.validFrom;
+  final until = i.validUntil;
+  final l = AppLocalizations.of(context);
+  if (from == null && until == null) return null;
+  if (from == null) return l.walletDatesUntil(_date(context, until!));
+  if (until == null) return l.walletDatesFrom(_date(context, from));
+  if (from == until) return _date(context, from);
+  return l.tripDatesRange(_date(context, from), _date(context, until));
+}
+
+/// The status as a small coloured label (WAL-03, WAL-06).
+class _StatusChip extends StatelessWidget {
+  const _StatusChip(this.status);
+  final WalletStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = Theme.of(context).colorScheme;
+    final (label, bg, fg) = switch (status) {
+      WalletStatus.valid => (
+        l.walletStatusValid,
+        c.primaryContainer,
+        c.onPrimaryContainer,
+      ),
+      WalletStatus.upcoming => (
+        l.walletStatusUpcoming,
+        c.secondaryContainer,
+        c.onSecondaryContainer,
+      ),
+      WalletStatus.expired => (l.walletStatusExpired, c.error, c.onError),
+      WalletStatus.used => (
+        l.walletStatusUsed,
+        c.surfaceContainerHighest,
+        c.onSurfaceVariant,
+      ),
+    };
+    return Container(
+      key: const Key('wallet-status'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: weighted(
+          Theme.of(context).textTheme.labelMedium,
+          FontWeight.w600,
+        ).copyWith(color: fg),
+      ),
+    );
+  }
+}
+
+class _Thumb extends StatelessWidget {
+  const _Thumb({required this.path, required this.kind, required this.size});
+  final String? path;
+  final WalletKind kind;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).colorScheme;
+    final placeholder = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: c.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Icon(_kindIcon(kind), size: size * 0.5, color: c.onSurfaceVariant),
+    );
+    final p = path;
+    if (p == null) return placeholder;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.file(
+        File(p),
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        // A photo removed outside the app shows the placeholder.
+        errorBuilder: (_, _, _) => placeholder,
+      ),
+    );
+  }
+}
+
+/// The Wallet tab (WAL-01, WAL-06): what can be used now, what comes next,
+/// and what is used or expired, kept apart so an expired item is never taken
+/// for a valid one.
+class WalletScreen extends StatelessWidget {
+  const WalletScreen({super.key, this.picker = pickWithImagePicker});
+
+  final PhotoPicker picker;
+
+  void _open(BuildContext context, Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final book = WalletScope.maybeOf(context);
+    final theme = Theme.of(context);
+    if (book == null) return const SizedBox.shrink();
+    final today = walletToday();
+    final ready = <WalletItem>[];
+    final upcoming = <WalletItem>[];
+    final past = <WalletItem>[];
+    for (final i in book.items) {
+      switch (i.statusOn(today)) {
+        case WalletStatus.valid:
+          ready.add(i);
+        case WalletStatus.upcoming:
+          upcoming.add(i);
+        case WalletStatus.expired || WalletStatus.used:
+          past.add(i);
+      }
+    }
+    int byStart(WalletItem a, WalletItem b) =>
+        (a.validFrom ?? a.validUntil ?? today).compareTo(
+          b.validFrom ?? b.validUntil ?? today,
+        );
+    ready.sort(
+      (a, b) => (a.validUntil ?? const CalendarDate(9999, 12, 31)).compareTo(
+        b.validUntil ?? const CalendarDate(9999, 12, 31),
+      ),
+    );
+    upcoming.sort(byStart);
+    past.sort((a, b) => byStart(b, a));
+
+    Widget section(String key, String title, List<WalletItem> items) => Column(
+      key: Key('wallet-section-$key'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: TbSpace.section, bottom: 8),
+          child: Text(
+            title,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+        for (final i in items)
+          Card(
+            margin: const EdgeInsets.only(bottom: TbSpace.gap),
+            child: InkWell(
+              key: Key('wallet-item-${i.id}'),
+              borderRadius: BorderRadius.circular(12),
+              onTap: () =>
+                  _open(context, WalletItemView(itemId: i.id, picker: picker)),
+              child: Padding(
+                padding: const EdgeInsets.all(TbSpace.gap),
+                child: Row(
+                  children: [
+                    _Thumb(
+                      path: book.photoFile(i.photo),
+                      kind: i.kind,
+                      size: 56,
+                    ),
+                    const SizedBox(width: TbSpace.gap),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(i.title, style: theme.textTheme.titleMedium),
+                          if (i.holder.isNotEmpty)
+                            Text(l.walletForHolder(i.holder)),
+                          if (_dates(context, i) case final d?)
+                            Text(
+                              d,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          const SizedBox(height: 6),
+                          _StatusChip(i.statusOn(today)),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+
+    return ListView(
+      padding: kPagePadding.copyWith(bottom: 96),
+      children: [
+        Text(l.walletIntro, style: theme.textTheme.bodyLarge),
+        const SizedBox(height: TbSpace.card),
+        FilledButton.icon(
+          key: const Key('wallet-add'),
+          icon: const Icon(Icons.add_a_photo_outlined),
+          label: Text(l.walletAdd),
+          onPressed: () => _open(context, WalletEditorScreen(picker: picker)),
+        ),
+        if (book.recoveredFromCorruption || book.hasSetAside)
+          Card(
+            margin: const EdgeInsets.only(top: TbSpace.card),
+            color: theme.colorScheme.errorContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(TbSpace.gap),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l.walletRecovered, key: const Key('wallet-recovered')),
+                  if (book.hasSetAside)
+                    TextButton(
+                      key: const Key('wallet-discard-set-aside'),
+                      onPressed: () => runSafely(
+                        context,
+                        () =>
+                            ActionScope.of(context)
+                                .perform('wallet.discardSetAside', const {}),
+                      ),
+                      child: Text(l.setAsideDelete),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        if (book.items.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: TbSpace.section),
+            child: Column(
+              children: [
+                Icon(
+                  Icons.account_balance_wallet_outlined,
+                  size: 56,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(height: TbSpace.gap),
+                Text(
+                  l.walletEmpty,
+                  key: const Key('wallet-empty'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (ready.isNotEmpty) section('ready', l.walletSectionReady, ready),
+        if (upcoming.isNotEmpty)
+          section('upcoming', l.walletSectionUpcoming, upcoming),
+        if (past.isNotEmpty) section('past', l.walletSectionPast, past),
+      ],
+    );
+  }
+}
+
+/// One item: its standing first, then the original photo, ready to scan
+/// (WAL-03).  An expired item says so above and across the photo.
+class WalletItemView extends StatelessWidget {
+  const WalletItemView({
+    super.key,
+    required this.itemId,
+    this.picker = pickWithImagePicker,
+  });
+
+  final String itemId;
+  final PhotoPicker picker;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final book = WalletScope.of(context);
+    final item = book.item(itemId);
+    // Deleted (for example while its editor was being closed): an empty page
+    // the person can leave.
+    if (item == null) return Scaffold(appBar: AppBar());
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
+    final status = item.statusOn(walletToday());
+    final photo = book.photoFile(item.photo);
+    final banner = switch (status) {
+      WalletStatus.expired => (
+        l.walletExpiredBanner(_date(context, item.validUntil!)),
+        c.errorContainer,
+        c.onErrorContainer,
+        Icons.error_outline,
+      ),
+      WalletStatus.upcoming => (
+        l.walletUpcomingBanner(_date(context, item.validFrom!)),
+        c.secondaryContainer,
+        c.onSecondaryContainer,
+        Icons.schedule,
+      ),
+      WalletStatus.used => (
+        l.walletUsedBanner,
+        c.surfaceContainerHighest,
+        c.onSurfaceVariant,
+        Icons.check_circle_outline,
+      ),
+      WalletStatus.valid => null,
+    };
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(item.title),
+        actions: [
+          IconButton(
+            key: const Key('wallet-edit'),
+            tooltip: l.walletEdit,
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    WalletEditorScreen(itemId: item.id, picker: picker),
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: PageColumn(
+        child: ListView(
+          padding: kPagePadding,
+          children: [
+            if (banner case (final text, final bg, final fg, final icon))
+              Container(
+                key: Key('wallet-banner-${status.name}'),
+                margin: const EdgeInsets.only(bottom: TbSpace.card),
+                padding: const EdgeInsets.all(TbSpace.gap),
+                decoration: BoxDecoration(
+                  color: bg,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    Icon(icon, color: fg),
+                    const SizedBox(width: TbSpace.gap),
+                    Expanded(
+                      child: Text(
+                        text,
+                        style: theme.textTheme.bodyLarge?.copyWith(color: fg),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                _StatusChip(status),
+                Text(
+                  _kindLabel(l, item.kind),
+                  style: theme.textTheme.labelLarge,
+                ),
+              ],
+            ),
+            if (item.holder.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  l.walletForHolder(item.holder),
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            if (_dates(context, item) case final d?)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(d, key: const Key('wallet-dates')),
+              ),
+            const SizedBox(height: TbSpace.card),
+            if (photo == null)
+              Container(
+                height: 120,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: c.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(l.walletNoPhoto),
+              )
+            else ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Stack(
+                  children: [
+                    InkWell(
+                      key: const Key('wallet-photo'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => _FullPhoto(
+                            path: photo,
+                            expired: status == WalletStatus.expired,
+                          ),
+                        ),
+                      ),
+                      child: Image.file(
+                        File(photo),
+                        width: double.infinity,
+                        fit: BoxFit.fitWidth,
+                        errorBuilder: (_, _, _) => SizedBox(
+                          height: 120,
+                          child: Center(child: Text(l.walletNoPhoto)),
+                        ),
+                      ),
+                    ),
+                    if (status == WalletStatus.expired)
+                      const Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        child: _ExpiredStripe(),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  l.walletPhotoHint,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: c.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+            if (item.notes.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: TbSpace.card),
+                child: SelectableText(
+                  item.notes,
+                  key: const Key('wallet-notes-text'),
+                  style: theme.textTheme.bodyLarge,
+                ),
+              ),
+            // An expired item cannot be used, so it is not marked used.
+            if (status != WalletStatus.expired) ...[
+              const SizedBox(height: TbSpace.section),
+              OutlinedButton.icon(
+                key: const Key('wallet-mark-used'),
+                icon: Icon(item.used ? Icons.undo : Icons.check),
+                label: Text(item.used ? l.walletMarkNotUsed : l.walletMarkUsed),
+                onPressed: () => runSafely(
+                  context,
+                  () => ActionScope.of(context).perform('wallet.markUsed', {
+                    'itemId': item.id,
+                    'used': !item.used,
+                  }),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A red stripe across the top of an expired item's photo.
+class _ExpiredStripe extends StatelessWidget {
+  const _ExpiredStripe();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).colorScheme;
+    return Container(
+      key: const Key('wallet-expired-stripe'),
+      color: c.error.withValues(alpha: 0.92),
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+      child: Text(
+        AppLocalizations.of(context).walletStatusExpired.toUpperCase(),
+        textAlign: TextAlign.center,
+        style: weighted(
+          Theme.of(context).textTheme.titleMedium,
+          FontWeight.w800,
+        ).copyWith(color: c.onError, letterSpacing: 2),
+      ),
+    );
+  }
+}
+
+/// The original on a white page, to zoom and show to a scanner.
+class _FullPhoto extends StatelessWidget {
+  const _FullPhoto({required this.path, required this.expired});
+  final String path;
+  final bool expired;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.white,
+    appBar: AppBar(
+      backgroundColor: Colors.white,
+      foregroundColor: Colors.black,
+    ),
+    body: SafeArea(
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: InteractiveViewer(
+              key: const Key('wallet-photo-full'),
+              maxScale: 6,
+              child: Center(child: Image.file(File(path))),
+            ),
+          ),
+          if (expired)
+            const Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              child: _ExpiredStripe(),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Adds or changes an item: the photo first, then what it is and when it can
+/// be used, confirmed by the traveler (WAL-01, WAL-02).
+class WalletEditorScreen extends StatefulWidget {
+  const WalletEditorScreen({
+    super.key,
+    this.itemId,
+    this.picker = pickWithImagePicker,
+  });
+
+  final String? itemId;
+  final PhotoPicker picker;
+
+  @override
+  State<WalletEditorScreen> createState() => _WalletEditorScreenState();
+}
+
+class _WalletEditorScreenState extends State<WalletEditorScreen> {
+  final _title = TextEditingController();
+  final _holder = TextEditingController();
+  final _notes = TextEditingController();
+  late String _id;
+  WalletKind _kind = WalletKind.ticket;
+  CalendarDate? _from;
+  CalendarDate? _until;
+  String? _photo;
+
+  /// Photos picked in this editor that no saved item may use yet.
+  final Set<String> _picked = {};
+  String? _error;
+
+  /// A save or delete is being stored: back waits for it.
+  bool _storing = false;
+
+  /// A photo is being picked or copied in: the photo buttons wait.
+  bool _picking = false;
+
+  /// A picked photo is being copied in: Save and Delete wait.
+  bool _copying = false;
+
+  /// Completes when the photo being copied in is settled.
+  Future<void>? _copied;
+
+  /// A confirmed delete waits for that photo: back waits with it.
+  bool _deleteWaiting = false;
+
+  /// A save is running: it settles the picked photos itself when it ends.
+  bool _saving = false;
+  bool _saved = false;
+  bool _loaded = false;
+
+  /// Kept from set-up: dispose may not look up the widget tree.
+  WalletBook? _book;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loaded) return;
+    _loaded = true;
+    final book = _book = WalletScope.of(context);
+    final existing = widget.itemId == null ? null : book.item(widget.itemId!);
+    _id = existing?.id ?? book.newId();
+    if (existing != null) {
+      _title.text = existing.title;
+      _holder.text = existing.holder;
+      _notes.text = existing.notes;
+      _kind = existing.kind;
+      _from = existing.validFrom;
+      _until = existing.validUntil;
+      _photo = existing.photo;
+    }
+  }
+
+  @override
+  void dispose() {
+    // Photos picked but not saved are deleted, so nothing is left behind.
+    // A save still running settles its own photos when it ends.
+    if (!_saved && !_saving) {
+      for (final p in _picked) {
+        _book?.discardPhoto(p);
+      }
+    }
+    for (final c in [_title, _holder, _notes]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _pick(ImageSource source) async {
+    final book = WalletScope.of(context);
+    final failed = AppLocalizations.of(context).saveFailed;
+    // One picker at a time: a double tap would make the second one fail.
+    if (_picking) return;
+    setState(() => _picking = true);
+    try {
+      final path = await widget.picker(source);
+      // Closed, or the item is being stored meanwhile: too late for a photo.
+      if (path == null || !mounted || _storing || _saved) return;
+      // Save and Delete wait for the copy, so an item is never saved with
+      // the photo before it.
+      setState(() => _copying = true);
+      final copied = Completer<void>();
+      _copied = copied.future;
+      final String kept;
+      try {
+        kept = await book.keepPhoto(path, _id);
+      } finally {
+        // Settled (below) before a delete waiting for it goes on.
+        scheduleMicrotask(copied.complete);
+        _copied = null;
+      }
+      if (!mounted || _storing || _saved) {
+        // Closed, or stored without it, while the photo was being copied:
+        // nothing will save it.
+        unawaited(book.discardPhoto(kept));
+        return;
+      }
+      _picked.add(kept);
+      if (mounted) setState(() => _photo = kept);
+    } catch (_) {
+      // The picker or the copy failed (for example a photo not downloaded).
+      if (mounted) setState(() => _error = failed);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _picking = false;
+          _copying = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _pickDates() async {
+    if (_storing) return;
+    final now = DateTime.now();
+    final from = _from;
+    final until = _until;
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(now.year - 2),
+      lastDate: DateTime(now.year + 5, 12, 31),
+      initialDateRange: from == null || until == null
+          ? null
+          : DateTimeRange(
+              start: DateTime(from.year, from.month, from.day),
+              end: DateTime(until.year, until.month, until.day),
+            ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _from = CalendarDate.fromDateTime(picked.start);
+      _until = CalendarDate.fromDateTime(picked.end);
+    });
+  }
+
+  Future<void> _save() async {
+    if (_storing || _copying) return;
+    final l = AppLocalizations.of(context);
+    final book = WalletScope.of(context);
+    final actions = ActionScope.of(context);
+    final navigator = Navigator.of(context);
+    if (_title.text.trim().isEmpty) {
+      setState(() => _error = l.walletNeedTitle);
+      return;
+    }
+    setState(() {
+      _storing = true;
+      _error = null;
+    });
+    _saving = true;
+    try {
+      await actions.perform('wallet.save', {
+        'itemId': _id,
+        'kind': _kind.name,
+        'title': _title.text.trim(),
+        'holder': _holder.text.trim(),
+        'validFrom': _from?.toString(),
+        'validUntil': _until?.toString(),
+        'notes': _notes.text.trim(),
+        'photo': _photo,
+      });
+    } catch (_) {
+      _saving = false;
+      if (mounted) {
+        setState(() {
+          _storing = false;
+          _error = l.saveFailed;
+        });
+      } else {
+        // Closed while saving, and nothing was saved.
+        for (final p in _picked) {
+          unawaited(book.discardPhoto(p));
+        }
+      }
+      return;
+    }
+    _saved = true;
+    _saving = false;
+    // Photos picked here but replaced before saving are not needed.
+    for (final p in _picked) {
+      if (p != _photo) unawaited(book.discardPhoto(p));
+    }
+    // Already closed by the person: popping now would close another page.
+    if (!mounted) return;
+    if (widget.itemId == null) {
+      // A new item: show it, in place of the editor.
+      navigator.pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => WalletItemView(itemId: _id, picker: widget.picker),
+        ),
+      );
+    } else {
+      navigator.pop();
+    }
+  }
+
+  Future<void> _delete() async {
+    final l = AppLocalizations.of(context);
+    final book = WalletScope.of(context);
+    final actions = ActionScope.of(context);
+    final navigator = Navigator.of(context);
+    final item = book.item(_id);
+    if (item == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l.walletDeleteConfirm(item.title)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l.actionCancel),
+          ),
+          FilledButton(
+            key: const Key('wallet-confirm-delete'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l.actionDelete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted || _storing) return;
+    // A photo being copied in meanwhile is settled first; back waits too,
+    // so a confirmed delete is not dropped.
+    final copied = _copied;
+    if (copied != null) {
+      setState(() => _deleteWaiting = true);
+      var settled = true;
+      await copied.timeout(
+        const Duration(seconds: 10),
+        onTimeout: () => settled = false,
+      );
+      if (!mounted) return;
+      setState(() => _deleteWaiting = false);
+      if (!settled) {
+        setState(() => _error = l.walletDeleteWaiting);
+        return;
+      }
+      if (_storing) return;
+    }
+    setState(() => _storing = true);
+    try {
+      await actions.perform('wallet.delete', {'itemId': _id});
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _storing = false;
+          _error = l.saveFailed;
+        });
+      }
+      return;
+    }
+    // Already closed: popping now would close other pages.
+    if (!mounted) return;
+    // The item view below shows nothing for a deleted item; close both.
+    navigator
+      ..pop()
+      ..pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final book = WalletScope.of(context);
+    final theme = Theme.of(context);
+    final exists = book.item(_id) != null;
+    final busy = _storing || _picking;
+    InputDecoration field(String label, [String? hint]) => InputDecoration(
+      labelText: label,
+      hintText: hint,
+      border: const OutlineInputBorder(),
+    );
+    final from = _from;
+    final until = _until;
+    return PopScope(
+      canPop: !_storing && !_deleteWaiting,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l.walletEditTitle),
+          actions: [
+            if (exists)
+              IconButton(
+                key: const Key('wallet-delete'),
+                tooltip: l.actionDelete,
+                icon: const Icon(Icons.delete_outline),
+                onPressed: _storing || _copying ? null : _delete,
+              ),
+          ],
+        ),
+        body: PageColumn(
+          child: ListView(
+            padding: kPagePadding,
+            children: [
+              if (_storing || _deleteWaiting || _copying)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: TbSpace.gap),
+                  child: LinearProgressIndicator(key: Key('wallet-working')),
+                ),
+              Center(
+                child: _Thumb(
+                  path: book.photoFile(_photo),
+                  kind: _kind,
+                  size: 160,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    key: const Key('wallet-photo-take'),
+                    icon: const Icon(Icons.photo_camera_outlined),
+                    label: Text(l.childCardPhotoTake),
+                    onPressed: busy ? null : () => _pick(ImageSource.camera),
+                  ),
+                  TextButton.icon(
+                    key: const Key('wallet-photo-choose'),
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(l.childCardPhotoChoose),
+                    onPressed: busy ? null : () => _pick(ImageSource.gallery),
+                  ),
+                  if (_photo != null)
+                    TextButton.icon(
+                      key: const Key('wallet-photo-remove'),
+                      icon: const Icon(Icons.hide_image_outlined),
+                      label: Text(l.childCardPhotoRemove),
+                      onPressed: busy
+                          ? null
+                          : () => setState(() => _photo = null),
+                    ),
+                ],
+              ),
+              const SizedBox(height: TbSpace.card),
+              DropdownButtonFormField<WalletKind>(
+                key: const Key('wallet-kind'),
+                initialValue: _kind,
+                isExpanded: true,
+                decoration: field(l.walletFieldKind),
+                items: [
+                  for (final k in WalletKind.values)
+                    DropdownMenuItem(
+                      value: k,
+                      child: Row(
+                        children: [
+                          Icon(_kindIcon(k), size: 20),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              _kindLabel(l, k),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+                onChanged: busy
+                    ? null
+                    : (k) => setState(() => _kind = k ?? _kind),
+              ),
+              const SizedBox(height: TbSpace.gap),
+              TextField(
+                key: const Key('wallet-title'),
+                controller: _title,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: field(l.walletFieldTitle, l.walletFieldTitleHint),
+              ),
+              const SizedBox(height: TbSpace.gap),
+              TextField(
+                key: const Key('wallet-holder'),
+                controller: _holder,
+                textCapitalization: TextCapitalization.words,
+                decoration: field(l.walletFieldHolder, l.walletFieldHolderHint),
+              ),
+              const SizedBox(height: TbSpace.card),
+              Text(l.walletDates, style: theme.textTheme.titleSmall),
+              const SizedBox(height: 4),
+              Text(
+                from == null && until == null
+                    ? l.walletDatesNone
+                    : from == null
+                    ? l.walletDatesUntil(_date(context, until!))
+                    : until == null
+                    ? l.walletDatesFrom(_date(context, from))
+                    : l.tripDatesRange(
+                        _date(context, from),
+                        _date(context, until),
+                      ),
+                key: const Key('wallet-dates'),
+              ),
+              Wrap(
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    key: const Key('wallet-choose-dates'),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    icon: const Icon(Icons.date_range_outlined),
+                    label: Text(l.walletDatesChoose),
+                    onPressed: busy ? null : _pickDates,
+                  ),
+                  if (from != null || until != null)
+                    TextButton.icon(
+                      key: const Key('wallet-clear-dates'),
+                      icon: const Icon(Icons.clear),
+                      label: Text(l.walletDatesClear),
+                      onPressed: busy
+                          ? null
+                          : () => setState(() {
+                              _from = null;
+                              _until = null;
+                            }),
+                    ),
+                ],
+              ),
+              const SizedBox(height: TbSpace.gap),
+              TextField(
+                key: const Key('wallet-notes'),
+                controller: _notes,
+                minLines: 2,
+                maxLines: 5,
+                decoration: field(l.walletFieldNotes),
+              ),
+              const SizedBox(height: TbSpace.gap),
+              Text(
+                l.walletPrivacy,
+                key: const Key('wallet-privacy'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              if (_error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: TbSpace.gap),
+                  child: Text(
+                    _error!,
+                    key: const Key('wallet-error'),
+                    style: TextStyle(color: theme.colorScheme.error),
+                  ),
+                ),
+              const SizedBox(height: TbSpace.section),
+              FilledButton(
+                key: const Key('wallet-save'),
+                onPressed: _storing || _copying ? null : _save,
+                child: Text(l.actionSave),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

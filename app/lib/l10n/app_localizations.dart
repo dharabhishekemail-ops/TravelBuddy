@@ -1871,6 +1871,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} is an AI. What you say goes to Google\'s Gemini to be answered; TravelBuddy\'s server does not receive it.'**
   String convPrivacy(String name);
+
+  /// Top of the Wallet tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets, passes and bookings, kept on this phone. They open without internet.'**
+  String get walletIntro;
+
+  /// Button that starts adding a wallet item.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a ticket or pass'**
+  String get walletAdd;
+
+  /// Wallet tab with no items.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet. Add a photo of a ticket, pass or booking to keep it with you.'**
+  String get walletEmpty;
+
+  /// Wallet section: items valid today.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use'**
+  String get walletSectionReady;
+
+  /// Wallet section: items valid from a later day.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get walletSectionUpcoming;
+
+  /// Wallet section: items marked used or past their last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Used or expired'**
+  String get walletSectionPast;
+
+  /// Kind of wallet item.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket'**
+  String get walletKindTicket;
+
+  /// Kind of wallet item: a rail pass, museum pass, city card.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get walletKindPass;
+
+  /// Kind of wallet item: a hotel or tour booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get walletKindBooking;
+
+  /// Kind of wallet item: a visa, insurance letter.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get walletKindDocument;
+
+  /// Status label of a wallet item valid today.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid'**
+  String get walletStatusValid;
+
+  /// Status label of a wallet item valid from a later day.
+  ///
+  /// In en, this message translates to:
+  /// **'Not valid yet'**
+  String get walletStatusUpcoming;
+
+  /// Status label of a wallet item past its last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get walletStatusExpired;
+
+  /// Status label of a wallet item marked used.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get walletStatusUsed;
+
+  /// Warning above an expired item's photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired on {date}. Not valid any more.'**
+  String walletExpiredBanner(String date);
+
+  /// Note above an item not valid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid from {date}.'**
+  String walletUpcomingBanner(String date);
+
+  /// Note above an item marked used.
+  ///
+  /// In en, this message translates to:
+  /// **'You marked this as used.'**
+  String get walletUsedBanner;
+
+  /// Button on a wallet item.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as used'**
+  String get walletMarkUsed;
+
+  /// Button on a wallet item marked used.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not used'**
+  String get walletMarkNotUsed;
+
+  /// Button that opens the editor of a wallet item.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get walletEdit;
+
+  /// Title of the wallet item editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket or pass'**
+  String get walletEditTitle;
+
+  /// Label of the kind choice in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get walletFieldKind;
+
+  /// Label of the item's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get walletFieldTitle;
+
+  /// Hint in the item's name field.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Train Tokyo to Kyoto'**
+  String get walletFieldTitleHint;
+
+  /// Label of the holder field.
+  ///
+  /// In en, this message translates to:
+  /// **'Who it is for'**
+  String get walletFieldHolder;
+
+  /// Hint in the holder field.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty if it is yours'**
+  String get walletFieldHolderHint;
+
+  /// Label of the notes field.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking reference, seat, notes'**
+  String get walletFieldNotes;
+
+  /// Heading of the validity dates in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates it can be used'**
+  String get walletDates;
+
+  /// Shown when an item has no validity dates.
+  ///
+  /// In en, this message translates to:
+  /// **'No dates set'**
+  String get walletDatesNone;
+
+  /// Button that opens the date range picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose dates'**
+  String get walletDatesChoose;
+
+  /// Button that removes the validity dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear dates'**
+  String get walletDatesClear;
+
+  /// Error when saving an item without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get walletNeedTitle;
+
+  /// Privacy note in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays on this phone only. The photo is kept exactly as taken.'**
+  String get walletPrivacy;
+
+  /// Delete confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title} and its photo?'**
+  String walletDeleteConfirm(String title);
+
+  /// Shown after unreadable wallet data was set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Some saved wallet items could not be read and were set aside on this phone. Check the list and add any that are missing.'**
+  String get walletRecovered;
+
+  /// Shown in place of an item's photo when it has none.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get walletNoPhoto;
+
+  /// Hint under an item's photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch to zoom. If a scanner cannot read it, turn the screen brightness up.'**
+  String get walletPhotoHint;
+
+  /// Delete refused while a photo is copied in.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is still being saved, so the item was not deleted. Try Delete again in a moment.'**
+  String get walletDeleteWaiting;
+
+  /// Who a wallet item is for, under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String walletForHolder(String name);
+
+  /// An item's dates when only the first day is known.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String walletDatesFrom(String date);
+
+  /// An item's dates when only the last day is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String walletDatesUntil(String date);
 }
 
 class _AppLocalizationsDelegate

@@ -17,6 +17,7 @@ import '../registry/registry.dart';
 import '../settings/app_settings.dart';
 import '../trips/models.dart';
 import '../trips/trip_book.dart';
+import '../wallet/wallet_book.dart';
 import 'action_registry.dart';
 import 'stored_changes.dart';
 
@@ -25,6 +26,7 @@ ActionRegistry buildAppActions({
   required MedicationBook medication,
   required AppSettings settings,
   ChildCardBook? childCards,
+  WalletBook? wallet,
   GuideProfile? guide,
   DateTime Function()? clock,
 }) {
@@ -35,6 +37,14 @@ ActionRegistry buildAppActions({
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
   if (childCards != null) registry.registerAll(childCardActions(childCards));
+  if (wallet != null) {
+    registry.registerAll(
+      walletActions(
+        wallet,
+        today: () => CalendarDate.fromDateTime((clock ?? DateTime.now)()),
+      ),
+    );
+  }
   if (guide != null) registry.registerAll(guideActions(guide));
   return registry;
 }
@@ -818,6 +828,288 @@ List<AppAction> childCardActions(ChildCardBook book) => [
     },
   ),
 ];
+
+// ---------------------------------------------------------------- wallet
+
+const _itemId = ParamSpec(
+  'itemId',
+  ParamKind.text,
+  'The wallet item id, from wallet.list or wallet.find.',
+  required: true,
+);
+
+Map<String, Object?> _itemFacts(WalletItem i, CalendarDate today) => {
+  'id': i.id,
+  'kind': i.kind.name,
+  'title': i.title,
+  'holder': i.holder,
+  'validFrom': i.validFrom?.toString(),
+  'validUntil': i.validUntil?.toString(),
+  'status': i.statusOn(today).name,
+};
+
+/// Lowercase words of [s], for matching a spoken request.
+Set<String> _words(String s) => {
+  for (final w in s.toLowerCase().split(
+    RegExp(r'[^\p{L}\p{N}]+', unicode: true),
+  ))
+    if (w.length > 1) w,
+};
+
+/// Wallet items are saved, marked or deleted only on the traveler's tap; Lina
+/// lists them and opens the one asked for (WAL-02, WAL-07).
+List<AppAction> walletActions(
+  WalletBook book, {
+  CalendarDate Function()? today,
+}) {
+  CalendarDate now() =>
+      today?.call() ?? CalendarDate.fromDateTime(DateTime.now());
+  return [
+    AppAction(
+      const ActionSpec(
+        name: 'wallet.list',
+        description:
+            'Lists the tickets, passes, bookings and documents in the wallet, '
+            'with whether each is valid, upcoming, used or expired.',
+        risk: ActionRisk.look,
+      ),
+      (_) async {
+        final d = now();
+        return ActionResult(
+          facts: {
+            'items': [for (final i in book.items) _itemFacts(i, d)],
+          },
+          show: const Presentation(AppScreen.wallet),
+        );
+      },
+    ),
+    AppAction(
+      const ActionSpec(
+        name: 'wallet.find',
+        description:
+            'Finds the wallet item the traveler asks for ("my train ticket", '
+            '"Ana\'s museum pass") and opens it when exactly one matches.  '
+            'With several matches it opens the wallet and returns them, to '
+            'ask which; an expired item is opened only when asked for by '
+            'name and is reported as expired.',
+        risk: ActionRisk.look,
+        params: [
+          ParamSpec(
+            'query',
+            ParamKind.text,
+            'Words from the request: kind, title, place, holder.',
+            required: true,
+          ),
+        ],
+      ),
+      (a) async {
+        final d = now();
+        final asked = _words(a.need<String>('query'));
+        int score(WalletItem i) {
+          final have = _words(
+            '${i.title} ${i.holder} ${i.notes} ${i.kind.name}',
+          );
+          return asked.where(have.contains).length;
+        }
+
+        final scored = [
+          for (final i in book.items)
+            if (score(i) > 0) (item: i, score: score(i)),
+        ];
+        if (scored.isEmpty) {
+          return ActionResult(
+            facts: {'found': 0},
+            show: const Presentation(AppScreen.wallet),
+          );
+        }
+        final best = scored.map((s) => s.score).reduce((a, b) => a > b ? a : b);
+        var top = [
+          for (final s in scored)
+            if (s.score == best) s.item,
+        ];
+        // Among equally good matches, ones that can be used now come first.
+        final usable = [
+          for (final i in top)
+            if (i.statusOn(d) == WalletStatus.valid ||
+                i.statusOn(d) == WalletStatus.upcoming)
+              i,
+        ];
+        if (usable.isNotEmpty) top = usable;
+        if (top.length == 1) {
+          final i = top.single;
+          return ActionResult(
+            facts: {'found': 1, 'item': _itemFacts(i, d)},
+            show: Presentation(AppScreen.walletItem, id: i.id),
+          );
+        }
+        return ActionResult(
+          facts: {
+            'found': top.length,
+            'matches': [for (final i in top) _itemFacts(i, d)],
+          },
+          show: const Presentation(AppScreen.wallet),
+        );
+      },
+    ),
+    AppAction(
+      ActionSpec(
+        name: 'wallet.save',
+        description:
+            'Saves a wallet item.  Without itemId a new item is made and '
+            'title and kind are required; with itemId only the given fields '
+            'change (null clears a date).',
+        risk: ActionRisk.commit,
+        params: [
+          const ParamSpec('itemId', ParamKind.text, 'The item to change.'),
+          ParamSpec(
+            'kind',
+            ParamKind.choice,
+            'What it is.',
+            choices: [for (final k in WalletKind.values) k.name],
+          ),
+          const ParamSpec(
+            'title',
+            ParamKind.text,
+            'What it is for: "Shinkansen Tokyo-Kyoto", "Louvre entry".',
+            sensitive: true,
+          ),
+          const ParamSpec(
+            'holder',
+            ParamKind.text,
+            'Who it is for; empty for the traveler.',
+            sensitive: true,
+          ),
+          const ParamSpec(
+            'validFrom',
+            ParamKind.date,
+            'First day it can be used.',
+            nullable: true,
+          ),
+          const ParamSpec(
+            'validUntil',
+            ParamKind.date,
+            'Last day it can be used.',
+            nullable: true,
+          ),
+          const ParamSpec(
+            'notes',
+            ParamKind.text,
+            'Booking reference, seat, entry rules.',
+            sensitive: true,
+          ),
+          const ParamSpec(
+            'photo',
+            ParamKind.text,
+            'A kept photo\'s name (screens only).',
+            nullable: true,
+            sensitive: true,
+          ),
+        ],
+      ),
+      (a) async {
+        final given = a.get<String>('itemId');
+        final old = given == null ? null : book.item(given);
+        if (given != null && old == null) {
+          // The screens name the item they are making; a request to change
+          // an item that is not there is a mistake.
+          if (!a.has('title') || !a.has('kind')) {
+            throw ArgumentError.value(given, 'itemId', 'no such item');
+          }
+        }
+        final id = given ?? book.newId();
+        String text(String k, String? was) =>
+            a.has(k) ? (a.get<String>(k) ?? '') : (was ?? '');
+        CalendarDate? date(String k, CalendarDate? was) =>
+            a.has(k) ? _date(a.get<String>(k)) : was;
+        final kindName = a.get<String>('kind') ?? old?.kind.name;
+        if (kindName == null) {
+          throw ArgumentError.value(null, 'kind', 'required');
+        }
+        await book.save(
+          WalletItem(
+            id: id,
+            kind: WalletKind.values.byName(kindName),
+            title: text('title', old?.title),
+            holder: text('holder', old?.holder),
+            validFrom: date('validFrom', old?.validFrom),
+            validUntil: date('validUntil', old?.validUntil),
+            used: old?.used ?? false,
+            notes: text('notes', old?.notes),
+            photo: a.has('photo') ? a.get<String>('photo') : old?.photo,
+          ),
+        );
+        return ActionResult(
+          facts: {'id': id},
+          show: Presentation(AppScreen.walletItem, id: id),
+        );
+      },
+    ),
+    AppAction(
+      const ActionSpec(
+        name: 'wallet.markUsed',
+        description: 'Marks a wallet item as used, or not used.',
+        risk: ActionRisk.commit,
+        params: [
+          _itemId,
+          ParamSpec('used', ParamKind.flag, 'Used or not.', required: true),
+        ],
+      ),
+      (a) async {
+        final id = a.need<String>('itemId');
+        final old = book.item(id);
+        if (old == null) throw ArgumentError.value(id, 'itemId');
+        final used = a.need<bool>('used');
+        await book.save(
+          WalletItem(
+            id: old.id,
+            kind: old.kind,
+            title: old.title,
+            holder: old.holder,
+            validFrom: old.validFrom,
+            validUntil: old.validUntil,
+            used: used,
+            notes: old.notes,
+            photo: old.photo,
+          ),
+        );
+        return ActionResult(
+          facts: {'id': id, 'used': used},
+          show: Presentation(AppScreen.walletItem, id: id),
+        );
+      },
+    ),
+    AppAction(
+      const ActionSpec(
+        name: 'wallet.delete',
+        description: 'Deletes a wallet item, its photo and its backup copies.',
+        risk: ActionRisk.commit,
+        params: [_itemId],
+      ),
+      (a) async {
+        final id = a.need<String>('itemId');
+        if (book.item(id) == null) throw ArgumentError.value(id, 'itemId');
+        await book.delete(id);
+        return const ActionResult(
+          facts: {'deleted': true},
+          show: Presentation(AppScreen.wallet),
+        );
+      },
+    ),
+    AppAction(
+      const ActionSpec(
+        name: 'wallet.discardSetAside',
+        description:
+            'Deletes the copy of unreadable wallet data kept on the phone '
+            'after a recovery.',
+        risk: ActionRisk.commit,
+      ),
+      (_) async {
+        await book.discardSetAside();
+        return const ActionResult(show: Presentation(AppScreen.wallet));
+      },
+    ),
+  ];
+}
 
 // ---------------------------------------------------------------- Lina
 

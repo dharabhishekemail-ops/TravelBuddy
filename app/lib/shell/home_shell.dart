@@ -20,6 +20,7 @@ import '../screens/help_screen.dart';
 import '../screens/more_screen.dart';
 import '../screens/trip_screen.dart';
 import '../theme/tb_theme.dart';
+import '../wallet/wallet_screens.dart';
 
 /// The top-level destinations (direction B, DESIGN.md): Today, Trips, the
 /// guide in the middle, Wallet and Help; More sits behind the gear at the top.
@@ -140,8 +141,12 @@ class _HomeShellState extends State<HomeShell> {
           _go(HomeTab.companion);
         case AppScreen.trips || AppScreen.trip:
           _go(HomeTab.trip);
-        case AppScreen.wallet || AppScreen.interpreter:
-          // Not in the app until they are finished (App Store guideline 2.1
+        case AppScreen.wallet:
+          _go(HomeTab.wallet);
+        case AppScreen.walletItem:
+          push(WalletItemView(itemId: id!));
+        case AppScreen.interpreter:
+          // Not in the app until it is finished (App Store guideline 2.1
           // refuses placeholder pages): Today instead.
           _go(HomeTab.companion);
         case AppScreen.help:
@@ -181,7 +186,17 @@ class _HomeShellState extends State<HomeShell> {
     return Scaffold(
       appBar: AppBar(
         title: Text(titles[_tab]!),
-        actions: [const SizedBox(width: 4)],
+        actions: [
+          IconButton(
+            key: const Key('tab-more'),
+            tooltip: l.navMore,
+            isSelected: _tab == HomeTab.more,
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            onPressed: () => _go(HomeTab.more),
+          ),
+          const SizedBox(width: 4),
+        ],
       ),
       body: PageColumn(
         child: IndexedStack(
@@ -190,9 +205,7 @@ class _HomeShellState extends State<HomeShell> {
             for (final (i, page) in <Widget>[
               CompanionScreen(onOpenTrips: () => _go(HomeTab.trip)),
               const TripScreen(),
-              // Wallet's slot (not in the app until it is finished), kept so
-              // the tabs' indexes stay stable.
-              const SizedBox.shrink(),
+              const WalletScreen(),
               const HelpScreen(),
               const MoreScreen(),
             ].indexed)
@@ -289,7 +302,12 @@ class _TabBar extends StatelessWidget {
                   ),
                 ),
               ),
-              item(HomeTab.more, 'tab-more', Icons.more_horiz, l.navMore),
+              item(
+                HomeTab.wallet,
+                'tab-wallet',
+                Icons.account_balance_wallet_outlined,
+                l.navWallet,
+              ),
               item(
                 HomeTab.help,
                 'tab-help',

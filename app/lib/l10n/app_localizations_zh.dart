@@ -996,6 +996,141 @@ class AppLocalizationsZh extends AppLocalizations {
   String convPrivacy(String name) {
     return '$name是 AI。你说的话会发送到 Google 的 Gemini 以获得回答；TravelBuddy 的服务器不会收到。';
   }
+
+  @override
+  String get walletIntro => '车票、通票和预订都保存在这部手机上，无需联网即可打开。';
+
+  @override
+  String get walletAdd => '添加车票或通票';
+
+  @override
+  String get walletEmpty => '这里还没有内容。添加车票、通票或预订的照片，随身携带。';
+
+  @override
+  String get walletSectionReady => '可以使用';
+
+  @override
+  String get walletSectionUpcoming => '即将可用';
+
+  @override
+  String get walletSectionPast => '已使用或已过期';
+
+  @override
+  String get walletKindTicket => '车票';
+
+  @override
+  String get walletKindPass => '通票';
+
+  @override
+  String get walletKindBooking => '预订';
+
+  @override
+  String get walletKindDocument => '证件';
+
+  @override
+  String get walletStatusValid => '有效';
+
+  @override
+  String get walletStatusUpcoming => '尚未生效';
+
+  @override
+  String get walletStatusExpired => '已过期';
+
+  @override
+  String get walletStatusUsed => '已使用';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return '已于$date过期，不再有效。';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return '$date起有效。';
+  }
+
+  @override
+  String get walletUsedBanner => '你已标记为已使用。';
+
+  @override
+  String get walletMarkUsed => '标记为已使用';
+
+  @override
+  String get walletMarkNotUsed => '标记为未使用';
+
+  @override
+  String get walletEdit => '编辑';
+
+  @override
+  String get walletEditTitle => '车票或通票';
+
+  @override
+  String get walletFieldKind => '类型';
+
+  @override
+  String get walletFieldTitle => '名称';
+
+  @override
+  String get walletFieldTitleHint => '例如：东京到京都的火车';
+
+  @override
+  String get walletFieldHolder => '给谁用';
+
+  @override
+  String get walletFieldHolderHint => '如果是你自己的请留空';
+
+  @override
+  String get walletFieldNotes => '预订号、座位、备注';
+
+  @override
+  String get walletDates => '可用日期';
+
+  @override
+  String get walletDatesNone => '未设置日期';
+
+  @override
+  String get walletDatesChoose => '选择日期';
+
+  @override
+  String get walletDatesClear => '清除日期';
+
+  @override
+  String get walletNeedTitle => '请输入名称。';
+
+  @override
+  String get walletPrivacy => '只保存在这部手机上。照片按拍摄时原样保存。';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return '删除$title及其照片？';
+  }
+
+  @override
+  String get walletRecovered => '部分已保存的钱包项目无法读取，已另行保存在这部手机上。请检查列表并补上缺少的项目。';
+
+  @override
+  String get walletNoPhoto => '没有照片';
+
+  @override
+  String get walletPhotoHint => '双指张开可放大。如果扫描器读不出，请调高屏幕亮度。';
+
+  @override
+  String get walletDeleteWaiting => '照片仍在保存，因此未删除该项目。请稍后再试一次。';
+
+  @override
+  String walletForHolder(String name) {
+    return '给$name';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return '$date起';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return '至$date';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1988,5 +2123,140 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String convPrivacy(String name) {
     return '$name是 AI。你說的話會傳送到 Google 的 Gemini 以取得回答；TravelBuddy 的伺服器不會收到。';
+  }
+
+  @override
+  String get walletIntro => '車票、通行證和預訂都儲存在這支手機上，不需網路即可開啟。';
+
+  @override
+  String get walletAdd => '新增車票或通行證';
+
+  @override
+  String get walletEmpty => '這裡還沒有內容。新增車票、通行證或預訂的照片，隨身帶著。';
+
+  @override
+  String get walletSectionReady => '可以使用';
+
+  @override
+  String get walletSectionUpcoming => '即將可用';
+
+  @override
+  String get walletSectionPast => '已使用或已過期';
+
+  @override
+  String get walletKindTicket => '車票';
+
+  @override
+  String get walletKindPass => '通行證';
+
+  @override
+  String get walletKindBooking => '預訂';
+
+  @override
+  String get walletKindDocument => '文件';
+
+  @override
+  String get walletStatusValid => '有效';
+
+  @override
+  String get walletStatusUpcoming => '尚未生效';
+
+  @override
+  String get walletStatusExpired => '已過期';
+
+  @override
+  String get walletStatusUsed => '已使用';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return '已於$date過期，不再有效。';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return '$date起有效。';
+  }
+
+  @override
+  String get walletUsedBanner => '你已標記為已使用。';
+
+  @override
+  String get walletMarkUsed => '標記為已使用';
+
+  @override
+  String get walletMarkNotUsed => '標記為未使用';
+
+  @override
+  String get walletEdit => '編輯';
+
+  @override
+  String get walletEditTitle => '車票或通行證';
+
+  @override
+  String get walletFieldKind => '類型';
+
+  @override
+  String get walletFieldTitle => '名稱';
+
+  @override
+  String get walletFieldTitleHint => '例如：東京到京都的火車';
+
+  @override
+  String get walletFieldHolder => '給誰用';
+
+  @override
+  String get walletFieldHolderHint => '如果是你自己的請留空';
+
+  @override
+  String get walletFieldNotes => '預訂編號、座位、備註';
+
+  @override
+  String get walletDates => '可用日期';
+
+  @override
+  String get walletDatesNone => '未設定日期';
+
+  @override
+  String get walletDatesChoose => '選擇日期';
+
+  @override
+  String get walletDatesClear => '清除日期';
+
+  @override
+  String get walletNeedTitle => '請輸入名稱。';
+
+  @override
+  String get walletPrivacy => '只儲存在這支手機上。照片按拍攝時原樣保存。';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return '刪除$title及其照片？';
+  }
+
+  @override
+  String get walletRecovered => '部分已儲存的錢包項目無法讀取，已另外保存在這支手機上。請檢查清單並補上缺少的項目。';
+
+  @override
+  String get walletNoPhoto => '沒有照片';
+
+  @override
+  String get walletPhotoHint => '雙指張開可放大。如果掃描器讀不到，請調高螢幕亮度。';
+
+  @override
+  String get walletDeleteWaiting => '照片仍在儲存，因此未刪除該項目。請稍後再試一次。';
+
+  @override
+  String walletForHolder(String name) {
+    return '給$name';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return '$date起';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return '至$date';
   }
 }

@@ -1042,4 +1042,145 @@ class AppLocalizationsId extends AppLocalizations {
   String convPrivacy(String name) {
     return '$name adalah AI. Ucapan Anda dikirim ke Gemini dari Google untuk dijawab; server TravelBuddy tidak menerimanya.';
   }
+
+  @override
+  String get walletIntro =>
+      'Tiket, pass, dan pemesanan, tersimpan di ponsel ini. Terbuka tanpa internet.';
+
+  @override
+  String get walletAdd => 'Tambah tiket atau pass';
+
+  @override
+  String get walletEmpty =>
+      'Belum ada apa-apa. Tambahkan foto tiket, pass, atau pemesanan agar selalu bersama Anda.';
+
+  @override
+  String get walletSectionReady => 'Siap digunakan';
+
+  @override
+  String get walletSectionUpcoming => 'Akan datang';
+
+  @override
+  String get walletSectionPast => 'Sudah dipakai atau kedaluwarsa';
+
+  @override
+  String get walletKindTicket => 'Tiket';
+
+  @override
+  String get walletKindPass => 'Pass';
+
+  @override
+  String get walletKindBooking => 'Pemesanan';
+
+  @override
+  String get walletKindDocument => 'Dokumen';
+
+  @override
+  String get walletStatusValid => 'Berlaku';
+
+  @override
+  String get walletStatusUpcoming => 'Belum berlaku';
+
+  @override
+  String get walletStatusExpired => 'Kedaluwarsa';
+
+  @override
+  String get walletStatusUsed => 'Sudah dipakai';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return 'Kedaluwarsa pada $date. Tidak berlaku lagi.';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return 'Berlaku mulai $date.';
+  }
+
+  @override
+  String get walletUsedBanner => 'Anda menandai ini sudah dipakai.';
+
+  @override
+  String get walletMarkUsed => 'Tandai sudah dipakai';
+
+  @override
+  String get walletMarkNotUsed => 'Tandai belum dipakai';
+
+  @override
+  String get walletEdit => 'Ubah';
+
+  @override
+  String get walletEditTitle => 'Tiket atau pass';
+
+  @override
+  String get walletFieldKind => 'Jenisnya';
+
+  @override
+  String get walletFieldTitle => 'Nama';
+
+  @override
+  String get walletFieldTitleHint => 'Contoh: Kereta Tokyo ke Kyoto';
+
+  @override
+  String get walletFieldHolder => 'Untuk siapa';
+
+  @override
+  String get walletFieldHolderHint => 'Kosongkan jika milik Anda';
+
+  @override
+  String get walletFieldNotes => 'Kode pemesanan, kursi, catatan';
+
+  @override
+  String get walletDates => 'Tanggal berlaku';
+
+  @override
+  String get walletDatesNone => 'Belum ada tanggal';
+
+  @override
+  String get walletDatesChoose => 'Pilih tanggal';
+
+  @override
+  String get walletDatesClear => 'Hapus tanggal';
+
+  @override
+  String get walletNeedTitle => 'Beri nama.';
+
+  @override
+  String get walletPrivacy =>
+      'Hanya tersimpan di ponsel ini. Foto disimpan persis seperti saat diambil.';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return 'Hapus $title beserta fotonya?';
+  }
+
+  @override
+  String get walletRecovered =>
+      'Beberapa item dompet yang tersimpan tidak dapat dibaca dan disisihkan di ponsel ini. Periksa daftar dan tambahkan yang hilang.';
+
+  @override
+  String get walletNoPhoto => 'Tidak ada foto';
+
+  @override
+  String get walletPhotoHint =>
+      'Cubit untuk memperbesar. Jika pemindai tidak bisa membacanya, naikkan kecerahan layar.';
+
+  @override
+  String get walletDeleteWaiting =>
+      'Foto masih disimpan, jadi item tidak dihapus. Coba Hapus lagi sebentar lagi.';
+
+  @override
+  String walletForHolder(String name) {
+    return 'Untuk $name';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return 'Mulai $date';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return 'Sampai $date';
+  }
 }

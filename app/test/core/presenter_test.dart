@@ -26,6 +26,8 @@ import 'package:travelbuddy/screens/settings_screen.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/trips/models.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
+import 'package:travelbuddy/wallet/wallet_book.dart';
+import 'package:travelbuddy/wallet/wallet_screens.dart';
 import 'package:travelbuddy/trips/trip_editor.dart';
 
 import '../helpers.dart';
@@ -59,10 +61,11 @@ class SlowStore extends InMemorySharedPreferencesStore {
 }
 
 class World {
-  World(this.trips, this.medication, this.cards);
+  World(this.trips, this.medication, this.cards, this.wallet);
   final TripBook trips;
   final MedicationBook medication;
   final ChildCardBook? cards;
+  final WalletBook wallet;
 }
 
 Future<World> showApp(
@@ -77,6 +80,7 @@ Future<World> showApp(
     await currentBook(),
     await currentMedication(reminders),
     cards ? await ChildCardBook.load(photos: NamePhotos()) : null,
+    await WalletBook.load(photos: NamePhotos()),
   );
   await tester.pumpWidget(
     TravelBuddyApp(
@@ -84,6 +88,7 @@ Future<World> showApp(
       book: w.trips,
       medication: w.medication,
       childCards: w.cards,
+      wallet: w.wallet,
       guide: profile ? await GuideProfile.load() : null,
     ),
   );
@@ -122,9 +127,17 @@ void main() {
     await w.medication.savePlan(plan);
     final card = ChildCard(id: w.cards!.newId(), name: 'Ana', parentPhone: '1');
     await w.cards!.save(card);
+    final ticket = WalletItem(
+      id: w.wallet.newId(),
+      kind: WalletKind.ticket,
+      title: 'Train',
+    );
+    await w.wallet.save(ticket);
     await tester.pumpAndSettle();
 
     final cases = <Presentation, Type>{
+      const Presentation(AppScreen.wallet): WalletScreen,
+      Presentation(AppScreen.walletItem, id: ticket.id): WalletItemView,
       const Presentation(AppScreen.help): HelpScreen,
       const Presentation(AppScreen.medicines): MedicationListScreen,
       Presentation(AppScreen.medicine, id: plan.id): MedicationReviewScreen,
@@ -139,20 +152,11 @@ void main() {
       expect(shown, p, reason: '${p.screen}');
       expect(onTab(tester, page), isTrue, reason: '${p.screen}');
     }
-    // Hidden until finished (Features, App Store 2.1): asking for them shows
-    // Today instead of a placeholder.
-    for (final p in const [
-      Presentation(AppScreen.wallet),
-      Presentation(AppScreen.interpreter),
-    ]) {
-      await present(tester, p);
-      expect(onTab(tester, CompanionScreen), isTrue, reason: '${p.screen}');
-      expect(
-        find.text('This part arrives in a later test build.'),
-        findsNothing,
-        reason: '${p.screen}',
-      );
-    }
+    // Not in the app until it is finished (App Store 2.1): asking for it
+    // shows Today instead of a placeholder.
+    await present(tester, const Presentation(AppScreen.interpreter));
+    expect(onTab(tester, CompanionScreen), isTrue, reason: 'interpreter');
+    expect(find.text('This part arrives in a later test build.'), findsNothing);
 
     // Today and the trips list: the tab, with nothing on top.
     await present(tester, const Presentation(AppScreen.today));

@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/core/app_actions.dart';
 import 'package:travelbuddy/guide/guide_profile.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
+import 'package:travelbuddy/wallet/wallet_book.dart' show WalletBook;
 
 import '../helpers.dart';
 
@@ -39,6 +40,7 @@ void main() {
       medication: await currentMedication(),
       settings: await currentSettings(),
       childCards: await ChildCardBook.load(photos: _NoPhotos()),
+      wallet: await WalletBook.load(photos: _NoPhotos()),
       guide: await GuideProfile.load(),
     );
     final text =

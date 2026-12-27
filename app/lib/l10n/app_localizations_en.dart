@@ -1039,4 +1039,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String convPrivacy(String name) {
     return '$name is an AI. What you say goes to Google\'s Gemini to be answered; TravelBuddy\'s server does not receive it.';
   }
+
+  @override
+  String get walletIntro =>
+      'Tickets, passes and bookings, kept on this phone. They open without internet.';
+
+  @override
+  String get walletAdd => 'Add a ticket or pass';
+
+  @override
+  String get walletEmpty =>
+      'Nothing here yet. Add a photo of a ticket, pass or booking to keep it with you.';
+
+  @override
+  String get walletSectionReady => 'Ready to use';
+
+  @override
+  String get walletSectionUpcoming => 'Coming up';
+
+  @override
+  String get walletSectionPast => 'Used or expired';
+
+  @override
+  String get walletKindTicket => 'Ticket';
+
+  @override
+  String get walletKindPass => 'Pass';
+
+  @override
+  String get walletKindBooking => 'Booking';
+
+  @override
+  String get walletKindDocument => 'Document';
+
+  @override
+  String get walletStatusValid => 'Valid';
+
+  @override
+  String get walletStatusUpcoming => 'Not valid yet';
+
+  @override
+  String get walletStatusExpired => 'Expired';
+
+  @override
+  String get walletStatusUsed => 'Used';
+
+  @override
+  String walletExpiredBanner(String date) {
+    return 'Expired on $date. Not valid any more.';
+  }
+
+  @override
+  String walletUpcomingBanner(String date) {
+    return 'Valid from $date.';
+  }
+
+  @override
+  String get walletUsedBanner => 'You marked this as used.';
+
+  @override
+  String get walletMarkUsed => 'Mark as used';
+
+  @override
+  String get walletMarkNotUsed => 'Mark as not used';
+
+  @override
+  String get walletEdit => 'Edit';
+
+  @override
+  String get walletEditTitle => 'Ticket or pass';
+
+  @override
+  String get walletFieldKind => 'What it is';
+
+  @override
+  String get walletFieldTitle => 'Name';
+
+  @override
+  String get walletFieldTitleHint => 'For example: Train Tokyo to Kyoto';
+
+  @override
+  String get walletFieldHolder => 'Who it is for';
+
+  @override
+  String get walletFieldHolderHint => 'Leave empty if it is yours';
+
+  @override
+  String get walletFieldNotes => 'Booking reference, seat, notes';
+
+  @override
+  String get walletDates => 'Dates it can be used';
+
+  @override
+  String get walletDatesNone => 'No dates set';
+
+  @override
+  String get walletDatesChoose => 'Choose dates';
+
+  @override
+  String get walletDatesClear => 'Clear dates';
+
+  @override
+  String get walletNeedTitle => 'Give it a name.';
+
+  @override
+  String get walletPrivacy =>
+      'Stays on this phone only. The photo is kept exactly as taken.';
+
+  @override
+  String walletDeleteConfirm(String title) {
+    return 'Delete $title and its photo?';
+  }
+
+  @override
+  String get walletRecovered =>
+      'Some saved wallet items could not be read and were set aside on this phone. Check the list and add any that are missing.';
+
+  @override
+  String get walletNoPhoto => 'No photo';
+
+  @override
+  String get walletPhotoHint =>
+      'Pinch to zoom. If a scanner cannot read it, turn the screen brightness up.';
+
+  @override
+  String get walletDeleteWaiting =>
+      'The photo is still being saved, so the item was not deleted. Try Delete again in a moment.';
+
+  @override
+  String walletForHolder(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String walletDatesFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String walletDatesUntil(String date) {
+    return 'Until $date';
+  }
 }

@@ -17,6 +17,7 @@
             "medicine",
             "childCards",
             "childCard",
+            "walletItem",
             "interpreter",
             "guide",
             "guideProfile",
@@ -496,6 +497,130 @@
       "required": [
         "cardId"
       ]
+    }
+  },
+  {
+    "name": "wallet.list",
+    "description": "Lists the tickets, passes, bookings and documents in the wallet, with whether each is valid, upcoming, used or expired.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "wallet.find",
+    "description": "Finds the wallet item the traveler asks for (\"my train ticket\", \"Ana's museum pass\") and opens it when exactly one matches.  With several matches it opens the wallet and returns them, to ask which; an expired item is opened only when asked for by name and is reported as expired.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Words from the request: kind, title, place, holder."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "wallet.save",
+    "description": "Saves a wallet item.  Without itemId a new item is made and title and kind are required; with itemId only the given fields change (null clears a date). The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "description": "The item to change."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "ticket",
+            "pass",
+            "booking",
+            "document"
+          ],
+          "description": "What it is."
+        },
+        "title": {
+          "type": "string",
+          "description": "What it is for: \"Shinkansen Tokyo-Kyoto\", \"Louvre entry\"."
+        },
+        "holder": {
+          "type": "string",
+          "description": "Who it is for; empty for the traveler."
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "date",
+          "nullable": true,
+          "description": "First day it can be used."
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date",
+          "nullable": true,
+          "description": "Last day it can be used."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Booking reference, seat, entry rules."
+        },
+        "photo": {
+          "type": "string",
+          "nullable": true,
+          "description": "A kept photo's name (screens only)."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "wallet.markUsed",
+    "description": "Marks a wallet item as used, or not used. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "description": "The wallet item id, from wallet.list or wallet.find."
+        },
+        "used": {
+          "type": "boolean",
+          "description": "Used or not."
+        }
+      },
+      "required": [
+        "itemId",
+        "used"
+      ]
+    }
+  },
+  {
+    "name": "wallet.delete",
+    "description": "Deletes a wallet item, its photo and its backup copies. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "description": "The wallet item id, from wallet.list or wallet.find."
+        }
+      },
+      "required": [
+        "itemId"
+      ]
+    }
+  },
+  {
+    "name": "wallet.discardSetAside",
+    "description": "Deletes the copy of unreadable wallet data kept on the phone after a recovery. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
     }
   },
   {
