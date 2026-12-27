@@ -365,13 +365,19 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                                     : _travelerIds.remove(t.id),
                               ),
                             ),
-                          ActionChip(
-                            key: const Key('traveler-add'),
-                            avatar: const Icon(Icons.person_add_alt),
-                            label: Text(l.travelerAdd),
-                            onPressed: _addTraveler,
-                          ),
                         ],
+                      ),
+                      // A text button, not a chip: its label wraps instead of
+                      // being cut off at large text sizes.
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          key: const Key('traveler-add'),
+                          style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                          icon: const Icon(Icons.person_add_alt),
+                          label: Text(l.travelerAdd),
+                          onPressed: _addTraveler,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       DropdownButtonFormField<String>(

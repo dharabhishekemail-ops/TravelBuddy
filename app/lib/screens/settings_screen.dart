@@ -55,29 +55,27 @@ class SettingsScreen extends StatelessWidget {
               leading: const Icon(Icons.brightness_6_outlined),
               title: Text(l.settingsTheme),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: SegmentedButton<ThemeMode>(
-                key: const Key('settings-theme'),
-                segments: [
-                  ButtonSegment(
-                    value: ThemeMode.system,
-                    label: Text(l.themeSystem),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.light,
-                    label: Text(l.themeLight),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.dark,
-                    label: Text(l.themeDark),
-                  ),
-                ],
-                selected: {settings.themeMode},
-                onSelectionChanged: (s) =>
-                    actions.perform('settings.theme', {'mode': s.single.name}),
+            // A choice list, not a segmented control: it fits any width,
+            // text size and language ("Wie das Telefon" at 200 % did not).
+            for (final (mode, label) in [
+              (ThemeMode.system, l.themeSystem),
+              (ThemeMode.light, l.themeLight),
+              (ThemeMode.dark, l.themeDark),
+            ])
+              ListTile(
+                key: Key('settings-theme-${mode.name}'),
+                contentPadding: const EdgeInsetsDirectional.only(
+                  start: 76,
+                  end: 20,
+                ),
+                title: Text(label),
+                selected: settings.themeMode == mode,
+                trailing: settings.themeMode == mode
+                    ? const Icon(Icons.check)
+                    : null,
+                onTap: () =>
+                    actions.perform('settings.theme', {'mode': mode.name}),
               ),
-            ),
             const Divider(),
             ListTile(
               leading: const Icon(Icons.format_size),
