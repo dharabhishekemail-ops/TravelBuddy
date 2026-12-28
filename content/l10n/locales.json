@@ -15,11 +15,15 @@
       "factLive",
       "walletKindTicket",
       "walletKindPass",
-      "walletFieldTitle"
+      "walletFieldTitle",
+      "budgetOpen",
+      "budgetCardTotal"
     ],
     "es": [
       "fieldCapital",
-      "valueNo"
+      "valueNo",
+      "budgetSubtotal",
+      "budgetTotal"
     ],
     "fr": [
       "emergencyPolice",
@@ -27,17 +31,25 @@
       "aboutVersion",
       "tripDestination",
       "walletKindPass",
-      "walletKindDocument"
+      "walletKindDocument",
+      "budgetOpen",
+      "budgetTotal"
     ],
     "it": [
       "valueNo",
-      "walletKindPass"
+      "walletKindPass",
+      "budgetOpen",
+      "budgetCardTotal"
     ],
     "pt": [
-      "fieldCapital"
+      "fieldCapital",
+      "budgetSubtotal",
+      "budgetTotal"
     ],
     "id": [
-      "walletKindPass"
+      "walletKindPass",
+      "budgetSubtotal",
+      "budgetTotal"
     ]
   },
   "locales": [

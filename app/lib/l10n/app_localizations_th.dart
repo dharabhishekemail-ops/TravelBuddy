@@ -1227,4 +1227,95 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tripHandoffFailed => 'เปิดเว็บไซต์ไม่ได้ โปรดลองอีกครั้ง';
+
+  @override
+  String get budgetTitle => 'งบประมาณการเดินทาง';
+
+  @override
+  String get budgetOpen => 'งบประมาณ';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'งบประมาณ: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates => 'ตั้งงบแล้ว: เพิ่มวันที่เพื่อดูยอดรวม';
+
+  @override
+  String get budgetIntro =>
+      'ประมาณการของคุณเองในสกุลเงินเดียว TravelBuddy รวมให้อย่างแม่นยำ ราคาบนเว็บไซต์จองอาจแตกต่างกัน';
+
+  @override
+  String get budgetCurrency => 'สกุลเงิน';
+
+  @override
+  String get budgetFlights => 'ตั๋วเครื่องบิน ต่อคน';
+
+  @override
+  String get budgetStay => 'ที่พัก ต่อคืน';
+
+  @override
+  String get budgetTransport => 'การเดินทางในพื้นที่ ต่อคนต่อวัน';
+
+  @override
+  String get budgetFood => 'อาหาร ต่อคนต่อวัน';
+
+  @override
+  String get budgetActivities => 'กิจกรรมและบัตรเข้าชม รวม';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'เผื่อเหตุไม่คาดคิด: $percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count คน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count คืน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'ยอดรวมย่อย';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'เผื่อ $percent%';
+  }
+
+  @override
+  String get budgetTotal => 'ยอดรวม';
+
+  @override
+  String get budgetNeedDates => 'เพิ่มวันที่เดินทางเพื่อนับจำนวนคืนและวัน';
+
+  @override
+  String get budgetRemove => 'ลบงบประมาณ';
+
+  @override
+  String get budgetBadAmount => 'ใช้จำนวนเต็มไม่เกิน 100,000,000';
 }

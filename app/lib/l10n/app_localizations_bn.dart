@@ -1230,4 +1230,96 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tripHandoffFailed => 'সাইটটি খোলা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get budgetTitle => 'ভ্রমণের বাজেট';
+
+  @override
+  String get budgetOpen => 'বাজেট';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'বাজেট: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates => 'বাজেট ঠিক করা: মোট দেখতে তারিখ যোগ করুন';
+
+  @override
+  String get budgetIntro =>
+      'আপনার নিজের আনুমানিক হিসাব, একটি মুদ্রায়। TravelBuddy সেগুলো ঠিকঠাক যোগ করে; বুকিং সাইটে দাম আলাদা হতে পারে।';
+
+  @override
+  String get budgetCurrency => 'মুদ্রা';
+
+  @override
+  String get budgetFlights => 'ফ্লাইট, জনপ্রতি';
+
+  @override
+  String get budgetStay => 'থাকা, প্রতি রাত';
+
+  @override
+  String get budgetTransport => 'স্থানীয় যাতায়াত, জনপ্রতি প্রতিদিন';
+
+  @override
+  String get budgetFood => 'খাবার, জনপ্রতি প্রতিদিন';
+
+  @override
+  String get budgetActivities => 'কার্যকলাপ ও টিকিট, মোট';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'অপ্রত্যাশিত খরচের জন্য বাড়তি: $percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count রাত',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count দিন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'উপমোট';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'বাড়তি $percent%';
+  }
+
+  @override
+  String get budgetTotal => 'মোট';
+
+  @override
+  String get budgetNeedDates => 'রাত ও দিন গুনতে ভ্রমণের তারিখ যোগ করুন।';
+
+  @override
+  String get budgetRemove => 'বাজেট সরান';
+
+  @override
+  String get budgetBadAmount =>
+      '১০,০০,০০,০০০ পর্যন্ত পূর্ণসংখ্যা ব্যবহার করুন।';
 }

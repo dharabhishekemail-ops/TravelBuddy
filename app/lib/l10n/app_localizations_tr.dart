@@ -1232,4 +1232,96 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tripHandoffFailed => 'Site açılamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get budgetTitle => 'Gezi bütçesi';
+
+  @override
+  String get budgetOpen => 'Bütçe';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'Bütçe: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates => 'Bütçe belirlendi: toplam için tarih ekleyin';
+
+  @override
+  String get budgetIntro =>
+      'Kendi tahminleriniz, tek para biriminde. TravelBuddy bunları tam olarak toplar; rezervasyon sitelerindeki fiyatlar farklı olabilir.';
+
+  @override
+  String get budgetCurrency => 'Para birimi';
+
+  @override
+  String get budgetFlights => 'Uçuşlar, kişi başı';
+
+  @override
+  String get budgetStay => 'Konaklama, gecelik';
+
+  @override
+  String get budgetTransport => 'Yerel ulaşım, kişi başı günlük';
+
+  @override
+  String get budgetFood => 'Yemek, kişi başı günlük';
+
+  @override
+  String get budgetActivities => 'Etkinlikler ve biletler, toplam';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'Beklenmedik giderler için pay: %$percent';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kişi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'Ara toplam';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'Pay %$percent';
+  }
+
+  @override
+  String get budgetTotal => 'Toplam';
+
+  @override
+  String get budgetNeedDates =>
+      'Geceleri ve günleri saymak için gezi tarihlerini ekleyin.';
+
+  @override
+  String get budgetRemove => 'Bütçeyi kaldır';
+
+  @override
+  String get budgetBadAmount => '100.000.000\'a kadar tam sayılar kullanın.';
 }

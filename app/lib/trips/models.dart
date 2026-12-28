@@ -114,6 +114,7 @@ class Trip {
     this.travelerIds = const [],
     this.replyLanguage,
     this.localLanguage,
+    this.budget,
     this.revision = 1,
   });
 
@@ -137,6 +138,9 @@ class Trip {
   /// BCP 47 tag used with locals; null = the destination's first language.
   final String? localLanguage;
 
+  /// The traveler's budget for the trip (WP-39, AGT-02 planning part).
+  final TripBudget? budget;
+
   /// Increases on every saved change, so later stages can apply updates once.
   final int revision;
 
@@ -157,6 +161,7 @@ class Trip {
     List<String>? travelerIds,
     String? Function()? replyLanguage,
     String? Function()? localLanguage,
+    TripBudget? Function()? budget,
   }) => Trip(
     id: id,
     title: title ?? this.title,
@@ -167,6 +172,7 @@ class Trip {
     travelerIds: travelerIds ?? this.travelerIds,
     replyLanguage: replyLanguage == null ? this.replyLanguage : replyLanguage(),
     localLanguage: localLanguage == null ? this.localLanguage : localLanguage(),
+    budget: budget == null ? this.budget : budget(),
     revision: revision + 1,
   );
 
@@ -180,6 +186,8 @@ class Trip {
     'travelerIds': travelerIds,
     'replyLanguage': replyLanguage,
     'localLanguage': localLanguage,
+    // Only when set, so trips without one are stored exactly as before.
+    if (budget != null) 'budget': budget!.toJson(),
     'revision': revision,
   };
 
@@ -198,6 +206,162 @@ class Trip {
     ],
     replyLanguage: j['replyLanguage'] as String?,
     localLanguage: j['localLanguage'] as String?,
+    budget: switch (j['budget']) {
+      null => null,
+      final Map<Object?, Object?> b => TripBudget.fromJson(
+        b.cast<String, Object?>(),
+      ),
+      _ => throw const FormatException('bad budget'),
+    },
     revision: (j['revision'] as int?) ?? 1,
   );
+}
+
+/// The number of days [t] lasts, first and last included; null without
+/// dates.
+int? tripDays(Trip t) => t.hasDates
+    ? t.end!.toUtcDateTime().difference(t.start!.toUtcDateTime()).inDays + 1
+    : null;
+
+/// A trip's budget (WP-39 phase 1, AGT-02 planning part): the traveler's own
+/// estimates in one currency, whole units, so every sum is exact.  The app
+/// adds them up; Lina never does the arithmetic.
+class TripBudget {
+  const TripBudget({
+    required this.currency,
+    this.flightsPerPerson = 0,
+    this.stayPerNight = 0,
+    this.transportPerDay = 0,
+    this.foodPerDay = 0,
+    this.activities = 0,
+    this.marginPercent = 10,
+  });
+
+  /// ISO 4217 code, for example INR.
+  final String currency;
+  final int flightsPerPerson;
+  final int stayPerNight;
+
+  /// Per person per day.
+  final int transportPerDay;
+
+  /// Per person per day.
+  final int foodPerDay;
+
+  /// For the whole trip.
+  final int activities;
+
+  /// Added for the unexpected, 0-50.
+  final int marginPercent;
+
+  /// The largest amount one line takes: a typing slip, not a budget.
+  static const maxAmount = 100000000;
+  static final _code = RegExp(r'^[A-Z]{3}$');
+
+  /// Throws [FormatException] for a budget that may not be stored.
+  void check() {
+    if (!_code.hasMatch(currency)) throw const FormatException('currency');
+    for (final v in [
+      flightsPerPerson,
+      stayPerNight,
+      transportPerDay,
+      foodPerDay,
+      activities,
+    ]) {
+      if (v < 0 || v > maxAmount) throw const FormatException('amount');
+    }
+    if (marginPercent < 0 || marginPercent > 50) {
+      throw const FormatException('margin');
+    }
+  }
+
+  Map<String, Object?> toJson() => {
+    'currency': currency,
+    'flightsPerPerson': flightsPerPerson,
+    'stayPerNight': stayPerNight,
+    'transportPerDay': transportPerDay,
+    'foodPerDay': foodPerDay,
+    'activities': activities,
+    'marginPercent': marginPercent,
+  };
+
+  factory TripBudget.fromJson(Map<String, Object?> j) {
+    int n(String k) => (j[k] as int?) ?? 0;
+    final b = TripBudget(
+      currency: j['currency']! as String,
+      flightsPerPerson: n('flightsPerPerson'),
+      stayPerNight: n('stayPerNight'),
+      transportPerDay: n('transportPerDay'),
+      foodPerDay: n('foodPerDay'),
+      activities: n('activities'),
+      marginPercent: (j['marginPercent'] as int?) ?? 10,
+    );
+    b.check();
+    return b;
+  }
+
+  /// The breakdown for [days] days and [travelers] people (at least one).
+  /// Without dates ([days] null) the per-day and per-night lines cannot be
+  /// counted, so there is no total.
+  BudgetBreakdown breakdown({required int? days, required int travelers}) {
+    final people = travelers < 1 ? 1 : travelers;
+    final nights = days == null ? null : (days > 1 ? days - 1 : 0);
+    final lines = <BudgetLine>[
+      BudgetLine(BudgetItem.flights, flightsPerPerson, people: people),
+      BudgetLine(BudgetItem.stay, stayPerNight, nights: nights),
+      BudgetLine(
+        BudgetItem.transport,
+        transportPerDay,
+        people: people,
+        days: days,
+      ),
+      BudgetLine(BudgetItem.food, foodPerDay, people: people, days: days),
+      BudgetLine(BudgetItem.activities, activities),
+    ];
+    if (days == null) return BudgetBreakdown(lines, null, null, null);
+    final subtotal = lines.fold<int>(0, (s, l) => s + l.total!);
+    // Rounded up: a margin never comes out smaller than asked.
+    final margin = (subtotal * marginPercent + 99) ~/ 100;
+    return BudgetBreakdown(lines, subtotal, margin, subtotal + margin);
+  }
+}
+
+enum BudgetItem { flights, stay, transport, food, activities }
+
+/// One line: [amount] times the people, days or nights it counts.
+class BudgetLine {
+  const BudgetLine(
+    this.item,
+    this.amount, {
+    this.people,
+    this.days,
+    this.nights,
+  });
+
+  final BudgetItem item;
+  final int amount;
+  final int? people;
+  final int? days;
+  final int? nights;
+
+  bool get _countsDays =>
+      item == BudgetItem.transport || item == BudgetItem.food;
+
+  /// Null when the line needs days or nights that are not known.
+  int? get total {
+    if (_countsDays && days == null) return null;
+    if (item == BudgetItem.stay && nights == null) return null;
+    return amount *
+        (people ?? 1) *
+        (_countsDays ? days! : 1) *
+        (item == BudgetItem.stay ? nights! : 1);
+  }
+}
+
+class BudgetBreakdown {
+  const BudgetBreakdown(this.lines, this.subtotal, this.margin, this.total);
+  final List<BudgetLine> lines;
+  final int? subtotal;
+  final int? margin;
+  final int? total;
 }

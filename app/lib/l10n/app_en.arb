@@ -1739,5 +1739,119 @@
   "tripHandoffFailed": "Could not open the site. Please try again.",
   "@tripHandoffFailed": {
     "description": "Shown when the provider's site could not be opened."
+  },
+  "budgetTitle": "Trip budget",
+  "@budgetTitle": {
+    "description": "Title of the budget page."
+  },
+  "budgetOpen": "Budget",
+  "@budgetOpen": {
+    "description": "Button on a trip that opens its budget."
+  },
+  "budgetCardTotal": "Budget: {amount}",
+  "@budgetCardTotal": {
+    "description": "A trip's budget total on its card.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCardNoDates": "Budget set: add dates for the total",
+  "@budgetCardNoDates": {
+    "description": "On a trip card when the trip has a budget but no dates."
+  },
+  "budgetIntro": "Your own estimates, in one currency. TravelBuddy adds them up exactly; prices on booking sites can differ.",
+  "@budgetIntro": {
+    "description": "Top of the budget page."
+  },
+  "budgetCurrency": "Currency",
+  "@budgetCurrency": {
+    "description": "Label of the currency choice."
+  },
+  "budgetFlights": "Flights, per person",
+  "@budgetFlights": {
+    "description": "Budget field."
+  },
+  "budgetStay": "Stay, per night",
+  "@budgetStay": {
+    "description": "Budget field."
+  },
+  "budgetTransport": "Local transport, per person per day",
+  "@budgetTransport": {
+    "description": "Budget field."
+  },
+  "budgetFood": "Food, per person per day",
+  "@budgetFood": {
+    "description": "Budget field."
+  },
+  "budgetActivities": "Activities and tickets, in total",
+  "@budgetActivities": {
+    "description": "Budget field."
+  },
+  "budgetMargin": "Margin for the unexpected: {percent}%",
+  "@budgetMargin": {
+    "description": "Label of the margin slider.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetPeople": "{count, plural, =1{1 person} other{{count} people}}",
+  "@budgetPeople": {
+    "description": "How many people a budget line counts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetNights": "{count, plural, =1{1 night} other{{count} nights}}",
+  "@budgetNights": {
+    "description": "How many nights a budget line counts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@budgetDays": {
+    "description": "How many days a budget line counts.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetSubtotal": "Subtotal",
+  "@budgetSubtotal": {
+    "description": "Budget breakdown line."
+  },
+  "budgetMarginLine": "Margin {percent}%",
+  "@budgetMarginLine": {
+    "description": "Budget breakdown line.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetTotal": "Total",
+  "@budgetTotal": {
+    "description": "Budget breakdown total."
+  },
+  "budgetNeedDates": "Add the trip's dates to count the nights and days.",
+  "@budgetNeedDates": {
+    "description": "Shown when the trip has no dates."
+  },
+  "budgetRemove": "Remove budget",
+  "@budgetRemove": {
+    "description": "Button that removes the budget."
+  },
+  "budgetBadAmount": "Use whole numbers up to 100,000,000.",
+  "@budgetBadAmount": {
+    "description": "Error for an amount that is not a whole number or too large."
   }
 }

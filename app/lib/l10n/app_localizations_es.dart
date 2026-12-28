@@ -1237,4 +1237,100 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tripHandoffFailed =>
       'No se pudo abrir el sitio. Inténtalo de nuevo.';
+
+  @override
+  String get budgetTitle => 'Presupuesto del viaje';
+
+  @override
+  String get budgetOpen => 'Presupuesto';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'Presupuesto: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates =>
+      'Presupuesto fijado: añade fechas para ver el total';
+
+  @override
+  String get budgetIntro =>
+      'Tus propias estimaciones, en una moneda. TravelBuddy las suma con exactitud; los precios en los sitios de reserva pueden variar.';
+
+  @override
+  String get budgetCurrency => 'Moneda';
+
+  @override
+  String get budgetFlights => 'Vuelos, por persona';
+
+  @override
+  String get budgetStay => 'Alojamiento, por noche';
+
+  @override
+  String get budgetTransport => 'Transporte local, por persona y día';
+
+  @override
+  String get budgetFood => 'Comida, por persona y día';
+
+  @override
+  String get budgetActivities => 'Actividades y entradas, en total';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'Margen para imprevistos: $percent %';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas',
+      one: '1 persona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count noches',
+      one: '1 noche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'Subtotal';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'Margen $percent %';
+  }
+
+  @override
+  String get budgetTotal => 'Total';
+
+  @override
+  String get budgetNeedDates =>
+      'Añade las fechas del viaje para contar noches y días.';
+
+  @override
+  String get budgetRemove => 'Quitar presupuesto';
+
+  @override
+  String get budgetBadAmount => 'Usa números enteros hasta 100.000.000.';
 }

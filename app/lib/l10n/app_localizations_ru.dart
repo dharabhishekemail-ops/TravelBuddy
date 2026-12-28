@@ -1235,4 +1235,106 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tripHandoffFailed =>
       'Не удалось открыть сайт. Попробуйте ещё раз.';
+
+  @override
+  String get budgetTitle => 'Бюджет поездки';
+
+  @override
+  String get budgetOpen => 'Бюджет';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'Бюджет: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates =>
+      'Бюджет задан: добавьте даты, чтобы увидеть итог';
+
+  @override
+  String get budgetIntro =>
+      'Ваши собственные оценки в одной валюте. TravelBuddy точно их складывает; цены на сайтах бронирования могут отличаться.';
+
+  @override
+  String get budgetCurrency => 'Валюта';
+
+  @override
+  String get budgetFlights => 'Авиабилеты, на человека';
+
+  @override
+  String get budgetStay => 'Жильё, за ночь';
+
+  @override
+  String get budgetTransport => 'Местный транспорт, на человека в день';
+
+  @override
+  String get budgetFood => 'Еда, на человека в день';
+
+  @override
+  String get budgetActivities => 'Развлечения и билеты, всего';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'Запас на непредвиденное: $percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count человека',
+      many: '$count человек',
+      few: '$count человека',
+      one: '$count человек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ночи',
+      many: '$count ночей',
+      few: '$count ночи',
+      one: '$count ночь',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'Промежуточный итог';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'Запас $percent%';
+  }
+
+  @override
+  String get budgetTotal => 'Итого';
+
+  @override
+  String get budgetNeedDates =>
+      'Добавьте даты поездки, чтобы посчитать ночи и дни.';
+
+  @override
+  String get budgetRemove => 'Удалить бюджет';
+
+  @override
+  String get budgetBadAmount => 'Используйте целые числа до 100 000 000.';
 }

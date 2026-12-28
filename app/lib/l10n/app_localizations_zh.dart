@@ -1180,6 +1180,96 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tripHandoffFailed => '无法打开网站，请重试。';
+
+  @override
+  String get budgetTitle => '旅行预算';
+
+  @override
+  String get budgetOpen => '预算';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return '预算：$amount';
+  }
+
+  @override
+  String get budgetCardNoDates => '已设预算：添加日期即可查看总额';
+
+  @override
+  String get budgetIntro => '你自己的估算，使用一种货币。TravelBuddy 会精确相加；预订网站上的价格可能不同。';
+
+  @override
+  String get budgetCurrency => '货币';
+
+  @override
+  String get budgetFlights => '机票，每人';
+
+  @override
+  String get budgetStay => '住宿，每晚';
+
+  @override
+  String get budgetTransport => '当地交通，每人每天';
+
+  @override
+  String get budgetFood => '餐饮，每人每天';
+
+  @override
+  String get budgetActivities => '活动和门票，合计';
+
+  @override
+  String budgetMargin(int percent) {
+    return '预留应急：$percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 晚',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => '小计';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return '预留 $percent%';
+  }
+
+  @override
+  String get budgetTotal => '总计';
+
+  @override
+  String get budgetNeedDates => '添加旅行日期以计算晚数和天数。';
+
+  @override
+  String get budgetRemove => '删除预算';
+
+  @override
+  String get budgetBadAmount => '请使用不超过 100,000,000 的整数。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2357,4 +2447,94 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tripHandoffFailed => '無法開啟網站，請再試一次。';
+
+  @override
+  String get budgetTitle => '旅行預算';
+
+  @override
+  String get budgetOpen => '預算';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return '預算：$amount';
+  }
+
+  @override
+  String get budgetCardNoDates => '已設預算：加入日期即可查看總額';
+
+  @override
+  String get budgetIntro => '你自己的估算，使用一種貨幣。TravelBuddy 會精確相加；預訂網站上的價格可能不同。';
+
+  @override
+  String get budgetCurrency => '貨幣';
+
+  @override
+  String get budgetFlights => '機票，每人';
+
+  @override
+  String get budgetStay => '住宿，每晚';
+
+  @override
+  String get budgetTransport => '當地交通，每人每天';
+
+  @override
+  String get budgetFood => '餐飲，每人每天';
+
+  @override
+  String get budgetActivities => '活動和門票，合計';
+
+  @override
+  String budgetMargin(int percent) {
+    return '預留應急：$percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 晚',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => '小計';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return '預留 $percent%';
+  }
+
+  @override
+  String get budgetTotal => '總計';
+
+  @override
+  String get budgetNeedDates => '加入旅行日期以計算晚數和天數。';
+
+  @override
+  String get budgetRemove => '刪除預算';
+
+  @override
+  String get budgetBadAmount => '請使用不超過 100,000,000 的整數。';
 }

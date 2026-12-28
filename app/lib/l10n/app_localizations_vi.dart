@@ -1233,4 +1233,96 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tripHandoffFailed => 'Không mở được trang. Vui lòng thử lại.';
+
+  @override
+  String get budgetTitle => 'Ngân sách chuyến đi';
+
+  @override
+  String get budgetOpen => 'Ngân sách';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'Ngân sách: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates => 'Đã đặt ngân sách: thêm ngày để xem tổng';
+
+  @override
+  String get budgetIntro =>
+      'Ước tính của riêng bạn, bằng một loại tiền. TravelBuddy cộng chính xác; giá trên trang đặt chỗ có thể khác.';
+
+  @override
+  String get budgetCurrency => 'Loại tiền';
+
+  @override
+  String get budgetFlights => 'Vé máy bay, mỗi người';
+
+  @override
+  String get budgetStay => 'Chỗ ở, mỗi đêm';
+
+  @override
+  String get budgetTransport => 'Đi lại tại chỗ, mỗi người mỗi ngày';
+
+  @override
+  String get budgetFood => 'Ăn uống, mỗi người mỗi ngày';
+
+  @override
+  String get budgetActivities => 'Hoạt động và vé tham quan, tổng cộng';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'Dự phòng chi phí phát sinh: $percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count người',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count đêm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'Tạm tính';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'Dự phòng $percent%';
+  }
+
+  @override
+  String get budgetTotal => 'Tổng cộng';
+
+  @override
+  String get budgetNeedDates =>
+      'Thêm ngày của chuyến đi để đếm số đêm và số ngày.';
+
+  @override
+  String get budgetRemove => 'Xóa ngân sách';
+
+  @override
+  String get budgetBadAmount => 'Dùng số nguyên tối đa 100.000.000.';
 }

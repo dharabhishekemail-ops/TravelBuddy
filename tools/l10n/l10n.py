@@ -32,7 +32,18 @@ MANIFEST = ROOT / "content" / "l10n" / "locales.json"
 REVIEW_DIR = ROOT / "content" / "l10n" / "review"
 DART_OUT = ARB_DIR / "ui_locales.g.dart"
 
-PLACEHOLDER = re.compile(r"\{(\w+)\}")
+# A placeholder: an identifier in braces, "{name}", or the start of an ICU plural or select, "{count, plural,".
+# The text of a plural branch, "=2{...}" or "few{...}", follows a plural keyword and is not a placeholder, even
+# when it is one word (Arabic "=2{شخصان}"); text right before a placeholder can be any script
+# (Chinese "給{name}").
+_CANDIDATE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\s*[},]")
+_BRANCH_KEY = re.compile(r"(?:^|[\s,}])(?:zero|one|two|few|many|other|=\d+)\s*$")
+
+
+def placeholders(text: str) -> set[str]:
+    return {m.group(1) for m in _CANDIDATE.finditer(text) if not _BRANCH_KEY.search(text[: m.start()])}
+
+
 STATUSES = {"source", "machine", "reviewed"}
 
 
@@ -164,7 +175,7 @@ def check() -> int:
             if not isinstance(v, str) or not v.strip():
                 errors.append(f"{t}: empty value for {k}")
                 continue
-            if set(PLACEHOLDER.findall(v)) != set(PLACEHOLDER.findall(src[k])):
+            if placeholders(v) != placeholders(src[k]):
                 errors.append(f"{t}: placeholders of {k} differ from English: {v!r}")
             same_ok = allowed_same | set(m.get("identical_ok_by_locale", {}).get(t, []))
             if v == src[k] and k not in same_ok:

@@ -444,6 +444,7 @@ void main() {
         'trip.create',
         'trip.update',
         'trip.setActive',
+        'trip.budget',
         'guide.setName',
         'guide.setCallMe',
         'guide.setTone',

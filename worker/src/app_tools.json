@@ -126,6 +126,54 @@
     }
   },
   {
+    "name": "trip.budget",
+    "description": "Sets a trip's budget from amounts the traveler gives, in whole units of one currency: flights per person, stay per night, local transport and food per person per day, activities in total, and a margin in percent.  Only the given fields change; clear removes the budget.  The app adds it up: quote its total, never your own sum, and never invent a price.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code, e.g. INR."
+        },
+        "flightsPerPerson": {
+          "type": "number",
+          "description": "Flights per person."
+        },
+        "stayPerNight": {
+          "type": "number",
+          "description": "Stay per night."
+        },
+        "transportPerDay": {
+          "type": "number",
+          "description": "Local transport per person per day."
+        },
+        "foodPerDay": {
+          "type": "number",
+          "description": "Food per person per day."
+        },
+        "activities": {
+          "type": "number",
+          "description": "Activities, in total."
+        },
+        "marginPercent": {
+          "type": "number",
+          "description": "Margin, 0-50 percent."
+        },
+        "clear": {
+          "type": "boolean",
+          "description": "Remove the budget."
+        }
+      },
+      "required": [
+        "tripId"
+      ]
+    }
+  },
+  {
     "name": "trip.update",
     "description": "Changes a trip.  Only the given fields change; null clears one.",
     "parameters": {

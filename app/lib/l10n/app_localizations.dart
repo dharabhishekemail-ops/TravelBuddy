@@ -2207,6 +2207,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open the site. Please try again.'**
   String get tripHandoffFailed;
+
+  /// Title of the budget page.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip budget'**
+  String get budgetTitle;
+
+  /// Button on a trip that opens its budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get budgetOpen;
+
+  /// A trip's budget total on its card.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget: {amount}'**
+  String budgetCardTotal(String amount);
+
+  /// On a trip card when the trip has a budget but no dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget set: add dates for the total'**
+  String get budgetCardNoDates;
+
+  /// Top of the budget page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own estimates, in one currency. TravelBuddy adds them up exactly; prices on booking sites can differ.'**
+  String get budgetIntro;
+
+  /// Label of the currency choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get budgetCurrency;
+
+  /// Budget field.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights, per person'**
+  String get budgetFlights;
+
+  /// Budget field.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay, per night'**
+  String get budgetStay;
+
+  /// Budget field.
+  ///
+  /// In en, this message translates to:
+  /// **'Local transport, per person per day'**
+  String get budgetTransport;
+
+  /// Budget field.
+  ///
+  /// In en, this message translates to:
+  /// **'Food, per person per day'**
+  String get budgetFood;
+
+  /// Budget field.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities and tickets, in total'**
+  String get budgetActivities;
+
+  /// Label of the margin slider.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin for the unexpected: {percent}%'**
+  String budgetMargin(int percent);
+
+  /// How many people a budget line counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person} other{{count} people}}'**
+  String budgetPeople(int count);
+
+  /// How many nights a budget line counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 night} other{{count} nights}}'**
+  String budgetNights(int count);
+
+  /// How many days a budget line counts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String budgetDays(int count);
+
+  /// Budget breakdown line.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get budgetSubtotal;
+
+  /// Budget breakdown line.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin {percent}%'**
+  String budgetMarginLine(int percent);
+
+  /// Budget breakdown total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get budgetTotal;
+
+  /// Shown when the trip has no dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the trip\'s dates to count the nights and days.'**
+  String get budgetNeedDates;
+
+  /// Button that removes the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove budget'**
+  String get budgetRemove;
+
+  /// Error for an amount that is not a whole number or too large.
+  ///
+  /// In en, this message translates to:
+  /// **'Use whole numbers up to 100,000,000.'**
+  String get budgetBadAmount;
 }
 
 class _AppLocalizationsDelegate

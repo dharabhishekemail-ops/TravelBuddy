@@ -226,6 +226,13 @@ Map<String, Object?> _tripFacts(Trip t, Trip? active) => {
   'start': t.start?.toString(),
   'end': t.end?.toString(),
   'active': t.id == active?.id,
+  if (t.budget case final b?) ...{
+    'budgetCurrency': b.currency,
+    // Computed by the app; null until the trip has dates.
+    'budgetTotal': b
+        .breakdown(days: tripDays(t), travelers: t.travelerIds.length)
+        .total,
+  },
 };
 
 List<AppAction> tripActions(TripBook book) => [
@@ -335,6 +342,80 @@ List<AppAction> tripActions(TripBook book) => [
           if (before != null && book.trip(before) != null) {
             await book.setActive(before);
           }
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'trip.budget',
+      description:
+          'Sets a trip\'s budget from amounts the traveler gives, in whole '
+          'units of one currency: flights per person, stay per night, local '
+          'transport and food per person per day, activities in total, and a '
+          'margin in percent.  Only the given fields change; clear removes '
+          'the budget.  The app adds it up: quote its total, never your own '
+          'sum, and never invent a price.',
+      risk: ActionRisk.change,
+      params: [
+        _tripId,
+        ParamSpec('currency', ParamKind.text, 'ISO 4217 code, e.g. INR.'),
+        ParamSpec('flightsPerPerson', ParamKind.number, 'Flights per person.'),
+        ParamSpec('stayPerNight', ParamKind.number, 'Stay per night.'),
+        ParamSpec(
+          'transportPerDay',
+          ParamKind.number,
+          'Local transport per person per day.',
+        ),
+        ParamSpec('foodPerDay', ParamKind.number, 'Food per person per day.'),
+        ParamSpec('activities', ParamKind.number, 'Activities, in total.'),
+        ParamSpec('marginPercent', ParamKind.number, 'Margin, 0-50 percent.'),
+        ParamSpec('clear', ParamKind.flag, 'Remove the budget.'),
+      ],
+    ),
+    (a) async {
+      final old = book.trip(a.need<String>('tripId'));
+      if (old == null) throw ArgumentError.value(a.get('tripId'), 'tripId');
+      TripBudget? budget;
+      if (a.get<bool>('clear') != true) {
+        final was = old.budget;
+        final currency = a.get<String>('currency') ?? was?.currency;
+        if (currency == null) {
+          throw ArgumentError.value(null, 'currency', 'required');
+        }
+        int whole(String k, int? before, int fallback) {
+          final v = a.get<double>(k);
+          if (v == null) return before ?? fallback;
+          if (v != v.roundToDouble()) {
+            throw ArgumentError.value(v, k, 'whole units');
+          }
+          return v.toInt();
+        }
+
+        budget = TripBudget(
+          currency: currency.toUpperCase(),
+          flightsPerPerson: whole('flightsPerPerson', was?.flightsPerPerson, 0),
+          stayPerNight: whole('stayPerNight', was?.stayPerNight, 0),
+          transportPerDay: whole('transportPerDay', was?.transportPerDay, 0),
+          foodPerDay: whole('foodPerDay', was?.foodPerDay, 0),
+          activities: whole('activities', was?.activities, 0),
+          marginPercent: whole('marginPercent', was?.marginPercent, 10),
+        );
+        try {
+          budget.check();
+        } on FormatException catch (e) {
+          throw ArgumentError.value(budget.toJson(), 'budget', e.message);
+        }
+      }
+      final updated = await book.updateTrip(old.copyWith(budget: () => budget));
+      return ActionResult(
+        facts: _tripFacts(updated, book.active),
+        show: Presentation(AppScreen.trip, id: updated.id),
+        undoable: () => _same(book.trip(old.id), updated),
+        undo: () async {
+          if (!_same(book.trip(old.id), updated)) return false;
+          await book.updateTrip(old);
           return true;
         },
       );

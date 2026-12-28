@@ -1226,4 +1226,108 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tripHandoffFailed => 'تعذّر فتح الموقع. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get budgetTitle => 'ميزانية الرحلة';
+
+  @override
+  String get budgetOpen => 'الميزانية';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'الميزانية: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates =>
+      'الميزانية محددة: أضف التواريخ لرؤية الإجمالي';
+
+  @override
+  String get budgetIntro =>
+      'تقديراتك الخاصة بعملة واحدة. يجمعها TravelBuddy بدقة؛ وقد تختلف الأسعار في مواقع الحجز.';
+
+  @override
+  String get budgetCurrency => 'العملة';
+
+  @override
+  String get budgetFlights => 'الطيران، للشخص';
+
+  @override
+  String get budgetStay => 'الإقامة، لليلة';
+
+  @override
+  String get budgetTransport => 'المواصلات المحلية، للشخص في اليوم';
+
+  @override
+  String get budgetFood => 'الطعام، للشخص في اليوم';
+
+  @override
+  String get budgetActivities => 'الأنشطة والتذاكر، الإجمالي';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'هامش للطوارئ: $percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شخص',
+      many: '$count شخصًا',
+      few: '$count أشخاص',
+      two: 'شخصان',
+      one: 'شخص واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ليلة',
+      many: '$count ليلة',
+      few: '$count ليالٍ',
+      two: 'ليلتان',
+      one: 'ليلة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'المجموع الفرعي';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'هامش $percent%';
+  }
+
+  @override
+  String get budgetTotal => 'الإجمالي';
+
+  @override
+  String get budgetNeedDates => 'أضف تواريخ الرحلة لحساب الليالي والأيام.';
+
+  @override
+  String get budgetRemove => 'إزالة الميزانية';
+
+  @override
+  String get budgetBadAmount => 'استخدم أرقامًا صحيحة حتى 100,000,000.';
 }

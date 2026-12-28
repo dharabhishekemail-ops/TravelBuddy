@@ -1234,4 +1234,97 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get tripHandoffFailed =>
       'Situs tidak dapat dibuka. Silakan coba lagi.';
+
+  @override
+  String get budgetTitle => 'Anggaran perjalanan';
+
+  @override
+  String get budgetOpen => 'Anggaran';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return 'Anggaran: $amount';
+  }
+
+  @override
+  String get budgetCardNoDates =>
+      'Anggaran diatur: tambahkan tanggal untuk totalnya';
+
+  @override
+  String get budgetIntro =>
+      'Perkiraan Anda sendiri, dalam satu mata uang. TravelBuddy menjumlahkannya dengan tepat; harga di situs pemesanan bisa berbeda.';
+
+  @override
+  String get budgetCurrency => 'Mata uang';
+
+  @override
+  String get budgetFlights => 'Penerbangan, per orang';
+
+  @override
+  String get budgetStay => 'Penginapan, per malam';
+
+  @override
+  String get budgetTransport => 'Transportasi lokal, per orang per hari';
+
+  @override
+  String get budgetFood => 'Makan, per orang per hari';
+
+  @override
+  String get budgetActivities => 'Aktivitas dan tiket, total';
+
+  @override
+  String budgetMargin(int percent) {
+    return 'Cadangan untuk hal tak terduga: $percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orang',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malam',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => 'Subtotal';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return 'Cadangan $percent%';
+  }
+
+  @override
+  String get budgetTotal => 'Total';
+
+  @override
+  String get budgetNeedDates =>
+      'Tambahkan tanggal perjalanan untuk menghitung malam dan hari.';
+
+  @override
+  String get budgetRemove => 'Hapus anggaran';
+
+  @override
+  String get budgetBadAmount => 'Gunakan bilangan bulat hingga 100.000.000.';
 }

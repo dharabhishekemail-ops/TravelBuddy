@@ -1190,4 +1190,95 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tripHandoffFailed => 'サイトを開けませんでした。もう一度お試しください。';
+
+  @override
+  String get budgetTitle => '旅行の予算';
+
+  @override
+  String get budgetOpen => '予算';
+
+  @override
+  String budgetCardTotal(String amount) {
+    return '予算：$amount';
+  }
+
+  @override
+  String get budgetCardNoDates => '予算あり：日付を入れると合計が出ます';
+
+  @override
+  String get budgetIntro =>
+      'ご自身の見積もりを1つの通貨で。TravelBuddy が正確に合計します。予約サイトの料金とは異なる場合があります。';
+
+  @override
+  String get budgetCurrency => '通貨';
+
+  @override
+  String get budgetFlights => '航空券（1人あたり）';
+
+  @override
+  String get budgetStay => '宿泊（1泊あたり）';
+
+  @override
+  String get budgetTransport => '現地の交通（1人1日あたり）';
+
+  @override
+  String get budgetFood => '食事（1人1日あたり）';
+
+  @override
+  String get budgetActivities => 'アクティビティ・入場券（合計）';
+
+  @override
+  String budgetMargin(int percent) {
+    return '予備費：$percent%';
+  }
+
+  @override
+  String budgetPeople(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count泊',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String budgetDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get budgetSubtotal => '小計';
+
+  @override
+  String budgetMarginLine(int percent) {
+    return '予備費 $percent%';
+  }
+
+  @override
+  String get budgetTotal => '合計';
+
+  @override
+  String get budgetNeedDates => '泊数と日数を数えるには旅行の日付を入れてください。';
+
+  @override
+  String get budgetRemove => '予算を削除';
+
+  @override
+  String get budgetBadAmount => '1億までの整数で入力してください。';
 }
