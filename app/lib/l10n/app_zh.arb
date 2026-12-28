@@ -388,7 +388,21 @@
   "privacyPermissionsText": "麦克风、相机、照片和通知会在首次需要时请求。你可以随时更改。",
   "privacyOpenSettings": "打开手机设置",
   "privacyDelete": "全部删除",
-  "privacyDeleteText": "删除你的行程、钱包、儿童卡、药品及其提醒，以及{name}记住的内容。设置保留。",
+  "privacyDeleteText": "删除“只保存在这部手机上”下列出的所有内容，包括照片、提醒和备份副本。设置保留。",
   "privacyDeleteConfirm": "删除这部手机上的所有内容？此操作无法撤销。",
-  "privacyDeleted": "已全部删除。"
+  "privacyDeleted": "已全部删除。",
+  "rideTitle": "乘车记录",
+  "rideSubtitle": "乘坐出租车或网约车前：拍下车辆照片并记下车牌，可随时分享。",
+  "rideAdd": "记录一次乘车",
+  "rideEmpty": "还没有乘车记录。上车前，拍下车辆并记下车牌号。",
+  "ridePlate": "车牌号",
+  "rideCar": "车辆：颜色、车型、公司",
+  "rideDriver": "司机姓名（如有显示）",
+  "rideNeedPlate": "请输入车牌号。",
+  "rideShare": "分享给他人",
+  "rideShareText": "{time}乘车：车牌号 {plate}。",
+  "rideShareCar": "车辆：{car}。",
+  "rideShareDriver": "司机：{driver}。",
+  "rideKept": "在这部手机上保存 {days} 天后删除。只有点按分享时才会分享。",
+  "rideDeleteConfirm": "删除这条乘车记录及其照片？"
 }

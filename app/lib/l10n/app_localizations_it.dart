@@ -1405,9 +1405,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get privacyDelete => 'Elimina tutto';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Elimina i tuoi viaggi, il portafoglio, le schede bambini, i farmaci e i loro promemoria e ciò che ricorda $name. Le impostazioni restano.';
-  }
+  String get privacyDeleteText =>
+      'Elimina tutto ciò che è elencato sotto «Conservato solo su questo telefono», con foto, promemoria e copie di backup. Le impostazioni restano.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1415,4 +1414,56 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Tutto è stato eliminato.';
+
+  @override
+  String get rideTitle => 'Registro corse';
+
+  @override
+  String get rideSubtitle =>
+      'Prima di un taxi o di un\'auto NCC: foto e targa, pronte da condividere.';
+
+  @override
+  String get rideAdd => 'Registra una corsa';
+
+  @override
+  String get rideEmpty =>
+      'Nessuna corsa registrata. Prima di salire, fotografa l\'auto e annota la targa.';
+
+  @override
+  String get ridePlate => 'Targa';
+
+  @override
+  String get rideCar => 'Auto: colore, modello, compagnia';
+
+  @override
+  String get rideDriver => 'Nome dell\'autista, se indicato';
+
+  @override
+  String get rideNeedPlate => 'Inserisci la targa.';
+
+  @override
+  String get rideShare => 'Condividi con qualcuno';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Corsa alle $time: targa $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Auto: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Autista: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Conservato su questo telefono per $days giorni, poi eliminato. Condiviso solo quando tocchi Condividi.';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'Eliminare questa corsa e la sua foto?';
 }

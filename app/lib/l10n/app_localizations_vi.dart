@@ -1399,9 +1399,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get privacyDelete => 'Xóa tất cả';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Xóa chuyến đi, ví, thẻ trẻ em, thuốc và lời nhắc, cùng những gì $name ghi nhớ. Cài đặt vẫn giữ nguyên.';
-  }
+  String get privacyDeleteText =>
+      'Xóa mọi thứ được liệt kê dưới «Chỉ lưu trên điện thoại này», cùng ảnh, lời nhắc và bản sao lưu. Cài đặt vẫn giữ nguyên.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1409,4 +1408,56 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Đã xóa tất cả.';
+
+  @override
+  String get rideTitle => 'Ghi lại chuyến xe';
+
+  @override
+  String get rideSubtitle =>
+      'Trước khi lên taxi hoặc xe công nghệ: ảnh xe và biển số, sẵn sàng để chia sẻ.';
+
+  @override
+  String get rideAdd => 'Ghi lại chuyến xe';
+
+  @override
+  String get rideEmpty =>
+      'Chưa có chuyến nào. Trước khi lên xe, hãy chụp ảnh xe và ghi lại biển số.';
+
+  @override
+  String get ridePlate => 'Biển số';
+
+  @override
+  String get rideCar => 'Xe: màu, hãng, công ty';
+
+  @override
+  String get rideDriver => 'Tên tài xế, nếu có hiện';
+
+  @override
+  String get rideNeedPlate => 'Hãy nhập biển số.';
+
+  @override
+  String get rideShare => 'Chia sẻ với ai đó';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Chuyến xe lúc $time: biển số $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Xe: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Tài xế: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Lưu trên điện thoại này $days ngày rồi xóa. Chỉ chia sẻ khi bạn chạm Chia sẻ.';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'Xóa ghi chép chuyến xe này và ảnh của nó?';
 }

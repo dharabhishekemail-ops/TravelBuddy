@@ -1396,9 +1396,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get privacyDelete => 'সব মুছে ফেলুন';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'আপনার ভ্রমণ, ওয়ালেট, শিশু কার্ড, ওষুধ ও তার রিমাইন্ডার, এবং $name যা মনে রাখেন তা মুছে ফেলে। সেটিংস থেকে যায়।';
-  }
+  String get privacyDeleteText =>
+      '«শুধু এই ফোনে রাখা»-র অধীনে তালিকাভুক্ত সব কিছু, তার ছবি, রিমাইন্ডার ও ব্যাকআপ কপি সহ মুছে ফেলে। সেটিংস থেকে যায়।';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1406,4 +1405,56 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'সব মুছে ফেলা হয়েছে।';
+
+  @override
+  String get rideTitle => 'যাত্রার রেকর্ড';
+
+  @override
+  String get rideSubtitle =>
+      'ট্যাক্সি বা রাইড-হেলিং গাড়িতে ওঠার আগে: তার ছবি ও নম্বর প্লেট, শেয়ারের জন্য তৈরি।';
+
+  @override
+  String get rideAdd => 'একটি যাত্রা রেকর্ড করুন';
+
+  @override
+  String get rideEmpty =>
+      'কোনো যাত্রা রেকর্ড নেই। ওঠার আগে গাড়ির ছবি তুলুন এবং নম্বর প্লেট লিখে রাখুন।';
+
+  @override
+  String get ridePlate => 'নম্বর প্লেট';
+
+  @override
+  String get rideCar => 'গাড়ি: রং, মডেল, কোম্পানি';
+
+  @override
+  String get rideDriver => 'চালকের নাম, দেখানো থাকলে';
+
+  @override
+  String get rideNeedPlate => 'নম্বর প্লেট লিখুন।';
+
+  @override
+  String get rideShare => 'কারও সঙ্গে শেয়ার করুন';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return '$time-এ যাত্রা: নম্বর প্লেট $plate।';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'গাড়ি: $car।';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'চালক: $driver।';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'এই ফোনে $days দিন রাখা হয়, তারপর মুছে যায়। শুধু শেয়ার ট্যাপ করলে শেয়ার হয়।';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'এই যাত্রার রেকর্ড ও তার ছবি মুছবেন?';
 }

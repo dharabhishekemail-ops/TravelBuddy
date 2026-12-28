@@ -388,7 +388,21 @@
   "privacyPermissionsText": "Mikrofon, kamera, foto, dan notifikasi diminta saat pertama kali diperlukan. Anda bisa mengubahnya kapan saja.",
   "privacyOpenSettings": "Buka pengaturan ponsel",
   "privacyDelete": "Hapus semuanya",
-  "privacyDeleteText": "Menghapus perjalanan, dompet, kartu anak, obat dan pengingatnya, serta yang diingat {name}. Pengaturan tetap.",
+  "privacyDeleteText": "Menghapus semua yang tercantum di bawah «Hanya disimpan di ponsel ini», beserta foto, pengingat, dan salinan cadangannya. Pengaturan tetap.",
   "privacyDeleteConfirm": "Hapus semua yang ada di ponsel ini? Ini tidak dapat dibatalkan.",
-  "privacyDeleted": "Semuanya telah dihapus."
+  "privacyDeleted": "Semuanya telah dihapus.",
+  "rideTitle": "Catatan perjalanan",
+  "rideSubtitle": "Sebelum naik taksi atau ojek/taksi online: foto dan pelat nomornya, siap dibagikan.",
+  "rideAdd": "Catat perjalanan",
+  "rideEmpty": "Belum ada perjalanan tercatat. Sebelum naik, foto mobilnya dan catat pelat nomornya.",
+  "ridePlate": "Pelat nomor",
+  "rideCar": "Mobil: warna, merek, perusahaan",
+  "rideDriver": "Nama pengemudi, jika terlihat",
+  "rideNeedPlate": "Masukkan pelat nomor.",
+  "rideShare": "Bagikan ke seseorang",
+  "rideShareText": "Perjalanan pukul {time}: pelat nomor {plate}.",
+  "rideShareCar": "Mobil: {car}.",
+  "rideShareDriver": "Pengemudi: {driver}.",
+  "rideKept": "Disimpan di ponsel ini selama {days} hari, lalu dihapus. Dibagikan hanya saat Anda mengetuk Bagikan.",
+  "rideDeleteConfirm": "Hapus catatan perjalanan ini beserta fotonya?"
 }

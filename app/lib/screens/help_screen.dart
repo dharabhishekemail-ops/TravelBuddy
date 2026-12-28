@@ -7,6 +7,8 @@ import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
+import '../safety/ride_book.dart';
+import '../safety/ride_screens.dart';
 import '../registry/registry.dart';
 import '../theme/tb_theme.dart';
 import '../trips/trip_book.dart';
@@ -74,6 +76,16 @@ class _HelpScreenState extends State<HelpScreen> {
           subtitle: l.medSubtitle,
           onTap: () => _push(const MedicationListScreen()),
         ),
+        if (RideScope.maybeOf(context) != null) ...[
+          const SizedBox(height: 10),
+          _Tile(
+            key: const Key('help-rides'),
+            icon: Icons.local_taxi_outlined,
+            title: l.rideTitle,
+            subtitle: l.rideSubtitle,
+            onTap: () => _push(const RideListScreen()),
+          ),
+        ],
         if (ChildCardScope.maybeOf(context) != null) ...[
           const SizedBox(height: 10),
           _Tile(

@@ -1406,9 +1406,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get privacyDelete => 'Borrar todo';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Borra tus viajes, tu cartera, las tarjetas de niños, los medicamentos y sus recordatorios, y lo que $name recuerda. Los ajustes se mantienen.';
-  }
+  String get privacyDeleteText =>
+      'Borra todo lo que aparece en «Guardado solo en este teléfono», con sus fotos, recordatorios y copias de seguridad. Los ajustes se mantienen.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1416,4 +1415,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Todo está borrado.';
+
+  @override
+  String get rideTitle => 'Registros de trayectos';
+
+  @override
+  String get rideSubtitle =>
+      'Antes de subir a un taxi o VTC: su foto y su matrícula, listas para compartir.';
+
+  @override
+  String get rideAdd => 'Registrar un trayecto';
+
+  @override
+  String get rideEmpty =>
+      'No hay trayectos registrados. Antes de subir, fotografía el coche y anota su matrícula.';
+
+  @override
+  String get ridePlate => 'Matrícula';
+
+  @override
+  String get rideCar => 'Coche: color, marca, empresa';
+
+  @override
+  String get rideDriver => 'Nombre del conductor, si aparece';
+
+  @override
+  String get rideNeedPlate => 'Escribe la matrícula.';
+
+  @override
+  String get rideShare => 'Compartir con alguien';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Trayecto a las $time: matrícula $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Coche: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Conductor: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Se guarda en este teléfono $days días y luego se borra. Solo se comparte si tocas Compartir.';
+  }
+
+  @override
+  String get rideDeleteConfirm =>
+      '¿Borrar este registro de trayecto y su foto?';
 }

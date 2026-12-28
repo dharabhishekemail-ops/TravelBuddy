@@ -11,6 +11,8 @@ import 'package:travelbuddy/guide/conversation_screen.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/kids/child_card_screens.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
+import 'package:travelbuddy/safety/ride_book.dart';
+import 'package:travelbuddy/safety/ride_screens.dart';
 import 'package:travelbuddy/screens/help_screen.dart';
 import 'package:travelbuddy/screens/settings_screen.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
@@ -84,6 +86,7 @@ void main() {
           medication: await currentMedication(),
           childCards: await ChildCardBook.load(photos: NoPhotos()),
           wallet: wallet,
+          rides: await RideBook.load(photos: NoPhotos()),
           home: home(trip.id),
         ),
       );
@@ -176,6 +179,16 @@ void main() {
           interpreter: true,
         ),
       );
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('ride records and a new ride ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await show(tester, (_) => const RideListScreen());
+      await meetsAll(tester);
+      await tester.tap(find.byKey(const Key('ride-add')));
+      await tester.pumpAndSettle();
       await meetsAll(tester);
       handle.dispose();
     });

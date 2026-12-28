@@ -1949,14 +1949,9 @@
   "@privacyDelete": {
     "description": "Button and heading."
   },
-  "privacyDeleteText": "Deletes your trips, wallet, child cards, medicines and their reminders, and what {name} remembers. Settings stay.",
+  "privacyDeleteText": "Deletes everything listed under \"Kept only on this phone\", with its photos, reminders and backup copies. Settings stay.",
   "@privacyDeleteText": {
-    "description": "Explains Delete everything.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
+    "description": "Explains Delete everything."
   },
   "privacyDeleteConfirm": "Delete everything on this phone? This cannot be undone.",
   "@privacyDeleteConfirm": {
@@ -1965,5 +1960,84 @@
   "privacyDeleted": "Everything is deleted.",
   "@privacyDeleted": {
     "description": "Shown after Delete everything."
+  },
+  "rideTitle": "Ride records",
+  "@rideTitle": {
+    "description": "Title of the ride records page."
+  },
+  "rideSubtitle": "Before a taxi or ride-hail car: its photo and number plate, ready to share.",
+  "@rideSubtitle": {
+    "description": "Subtitle of the ride records entry."
+  },
+  "rideAdd": "Record a ride",
+  "@rideAdd": {
+    "description": "Button that starts a ride record."
+  },
+  "rideEmpty": "No rides recorded. Before you get in, photograph the car and note its number plate.",
+  "@rideEmpty": {
+    "description": "Ride records page with none."
+  },
+  "ridePlate": "Number plate",
+  "@ridePlate": {
+    "description": "Field label."
+  },
+  "rideCar": "Car: colour, make, company",
+  "@rideCar": {
+    "description": "Field label."
+  },
+  "rideDriver": "Driver's name, if shown",
+  "@rideDriver": {
+    "description": "Field label."
+  },
+  "rideNeedPlate": "Enter the number plate.",
+  "@rideNeedPlate": {
+    "description": "Error when saving without a plate."
+  },
+  "rideShare": "Share with someone",
+  "@rideShare": {
+    "description": "Button that shares the ride record through the phone's share sheet."
+  },
+  "rideShareText": "Ride at {time}: number plate {plate}.",
+  "@rideShareText": {
+    "description": "First line of the shared ride record.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "plate": {
+        "type": "String"
+      }
+    }
+  },
+  "rideShareCar": "Car: {car}.",
+  "@rideShareCar": {
+    "description": "Line of the shared ride record.",
+    "placeholders": {
+      "car": {
+        "type": "String"
+      }
+    }
+  },
+  "rideShareDriver": "Driver: {driver}.",
+  "@rideShareDriver": {
+    "description": "Line of the shared ride record.",
+    "placeholders": {
+      "driver": {
+        "type": "String"
+      }
+    }
+  },
+  "rideKept": "Kept on this phone for {days} days, then deleted. Shared only when you tap Share.",
+  "@rideKept": {
+    "description": "Privacy note on the ride record.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "rideDeleteConfirm": "Delete this ride record and its photo?",
+  "@rideDeleteConfirm": {
+    "description": "Delete confirmation."
   }
 }

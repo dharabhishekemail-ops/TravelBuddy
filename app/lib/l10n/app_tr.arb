@@ -388,7 +388,21 @@
   "privacyPermissionsText": "Mikrofon, kamera, fotoğraflar ve bildirimler ilk gerektiğinde istenir. İstediğiniz zaman değiştirebilirsiniz.",
   "privacyOpenSettings": "Telefon ayarlarını aç",
   "privacyDelete": "Her şeyi sil",
-  "privacyDeleteText": "Gezilerinizi, cüzdanınızı, çocuk kartlarını, ilaçları ve hatırlatıcılarını ve {name} adlı rehberin hatırladıklarını siler. Ayarlar kalır.",
+  "privacyDeleteText": "«Yalnızca bu telefonda saklanır» altında listelenen her şeyi fotoğrafları, hatırlatıcıları ve yedek kopyalarıyla siler. Ayarlar kalır.",
   "privacyDeleteConfirm": "Bu telefondaki her şey silinsin mi? Bu geri alınamaz.",
-  "privacyDeleted": "Her şey silindi."
+  "privacyDeleted": "Her şey silindi.",
+  "rideTitle": "Yolculuk kayıtları",
+  "rideSubtitle": "Taksiye veya araç çağırma aracına binmeden önce: fotoğrafı ve plakası, paylaşmaya hazır.",
+  "rideAdd": "Yolculuk kaydet",
+  "rideEmpty": "Kayıtlı yolculuk yok. Binmeden önce aracın fotoğrafını çekin ve plakasını not edin.",
+  "ridePlate": "Plaka",
+  "rideCar": "Araç: renk, marka, şirket",
+  "rideDriver": "Sürücünün adı, görünüyorsa",
+  "rideNeedPlate": "Plakayı girin.",
+  "rideShare": "Biriyle paylaş",
+  "rideShareText": "Saat {time} yolculuğu: plaka {plate}.",
+  "rideShareCar": "Araç: {car}.",
+  "rideShareDriver": "Sürücü: {driver}.",
+  "rideKept": "Bu telefonda {days} gün saklanır, sonra silinir. Yalnızca Paylaş'a dokunduğunuzda paylaşılır.",
+  "rideDeleteConfirm": "Bu yolculuk kaydı ve fotoğrafı silinsin mi?"
 }

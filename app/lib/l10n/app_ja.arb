@@ -388,7 +388,21 @@
   "privacyPermissionsText": "マイク、カメラ、写真、通知の許可は、初めて必要になったときに求めます。いつでも変更できます。",
   "privacyOpenSettings": "端末の設定を開く",
   "privacyDelete": "すべて削除",
-  "privacyDeleteText": "旅行、ウォレット、子どもカード、薬とそのリマインダー、そして{name}が覚えていることを削除します。設定は残ります。",
+  "privacyDeleteText": "「この端末にのみ保存」の一覧にあるものすべてを、写真・リマインダー・バックアップごと削除します。設定は残ります。",
   "privacyDeleteConfirm": "この端末のデータをすべて削除しますか？元に戻せません。",
-  "privacyDeleted": "すべて削除しました。"
+  "privacyDeleted": "すべて削除しました。",
+  "rideTitle": "乗車記録",
+  "rideSubtitle": "タクシーや配車サービスに乗る前に：車の写真とナンバーを記録し、すぐ共有できます。",
+  "rideAdd": "乗車を記録",
+  "rideEmpty": "乗車記録はまだありません。乗る前に車の写真を撮り、ナンバーを控えましょう。",
+  "ridePlate": "ナンバー",
+  "rideCar": "車：色・車種・会社",
+  "rideDriver": "運転手の名前（表示があれば）",
+  "rideNeedPlate": "ナンバーを入力してください。",
+  "rideShare": "誰かと共有",
+  "rideShareText": "{time}に乗車：ナンバー {plate}。",
+  "rideShareCar": "車：{car}。",
+  "rideShareDriver": "運転手：{driver}。",
+  "rideKept": "この端末に{days}日間保存された後、削除されます。共有をタップしたときだけ共有されます。",
+  "rideDeleteConfirm": "この乗車記録と写真を削除しますか？"
 }

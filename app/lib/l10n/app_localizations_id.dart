@@ -1402,9 +1402,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get privacyDelete => 'Hapus semuanya';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Menghapus perjalanan, dompet, kartu anak, obat dan pengingatnya, serta yang diingat $name. Pengaturan tetap.';
-  }
+  String get privacyDeleteText =>
+      'Menghapus semua yang tercantum di bawah «Hanya disimpan di ponsel ini», beserta foto, pengingat, dan salinan cadangannya. Pengaturan tetap.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1412,4 +1411,57 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Semuanya telah dihapus.';
+
+  @override
+  String get rideTitle => 'Catatan perjalanan';
+
+  @override
+  String get rideSubtitle =>
+      'Sebelum naik taksi atau ojek/taksi online: foto dan pelat nomornya, siap dibagikan.';
+
+  @override
+  String get rideAdd => 'Catat perjalanan';
+
+  @override
+  String get rideEmpty =>
+      'Belum ada perjalanan tercatat. Sebelum naik, foto mobilnya dan catat pelat nomornya.';
+
+  @override
+  String get ridePlate => 'Pelat nomor';
+
+  @override
+  String get rideCar => 'Mobil: warna, merek, perusahaan';
+
+  @override
+  String get rideDriver => 'Nama pengemudi, jika terlihat';
+
+  @override
+  String get rideNeedPlate => 'Masukkan pelat nomor.';
+
+  @override
+  String get rideShare => 'Bagikan ke seseorang';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Perjalanan pukul $time: pelat nomor $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Mobil: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Pengemudi: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Disimpan di ponsel ini selama $days hari, lalu dihapus. Dibagikan hanya saat Anda mengetuk Bagikan.';
+  }
+
+  @override
+  String get rideDeleteConfirm =>
+      'Hapus catatan perjalanan ini beserta fotonya?';
 }

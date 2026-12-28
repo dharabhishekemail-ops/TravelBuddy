@@ -14,6 +14,7 @@ import '../guide/guide_profile.dart';
 import '../kids/child_card_book.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_book.dart';
+import '../safety/ride_book.dart';
 import '../theme/tb_layout.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
@@ -74,6 +75,7 @@ class PrivacyScreen extends StatelessWidget {
     final trips = TripScope.of(context).trips.length;
     final wallet = WalletScope.maybeOf(context)?.items.length;
     final cards = ChildCardScope.maybeOf(context)?.cards.length;
+    final rides = RideScope.maybeOf(context)?.rides.length;
     final medicines = MedicationScope.of(context).plans.length;
     final memories = GuideProfileScope.maybeOf(context)?.memories.length;
     final muted = theme.textTheme.bodyMedium?.copyWith(
@@ -121,6 +123,7 @@ class PrivacyScreen extends StatelessWidget {
               wallet,
             ),
             count('cards', Icons.child_care, l.childCardsTitle, cards),
+            count('rides', Icons.local_taxi_outlined, l.rideTitle, rides),
             count(
               'medicines',
               Icons.medication_outlined,
@@ -155,7 +158,7 @@ class PrivacyScreen extends StatelessWidget {
               ),
             ),
             heading(l.privacyDelete),
-            Text(l.privacyDeleteText(name), style: muted),
+            Text(l.privacyDeleteText, style: muted),
             const SizedBox(height: 8),
             Align(
               alignment: AlignmentDirectional.centerStart,

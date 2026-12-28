@@ -1402,9 +1402,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get privacyDelete => 'حذف كل شيء';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'يحذف رحلاتك ومحفظتك وبطاقات الأطفال والأدوية وتذكيراتها وما تتذكره $name. وتبقى الإعدادات.';
-  }
+  String get privacyDeleteText =>
+      'يحذف كل ما هو مدرج تحت «محفوظ على هذا الهاتف فقط» مع صوره وتذكيراته ونسخه الاحتياطية. وتبقى الإعدادات.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1412,4 +1411,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'تم حذف كل شيء.';
+
+  @override
+  String get rideTitle => 'سجلات الرحلات';
+
+  @override
+  String get rideSubtitle =>
+      'قبل ركوب سيارة أجرة أو سيارة نقل: صورتها ورقم لوحتها، جاهزان للمشاركة.';
+
+  @override
+  String get rideAdd => 'تسجيل رحلة';
+
+  @override
+  String get rideEmpty =>
+      'لا توجد رحلات مسجّلة. قبل الركوب، صوّر السيارة ودوّن رقم لوحتها.';
+
+  @override
+  String get ridePlate => 'رقم اللوحة';
+
+  @override
+  String get rideCar => 'السيارة: اللون والطراز والشركة';
+
+  @override
+  String get rideDriver => 'اسم السائق إن كان ظاهرًا';
+
+  @override
+  String get rideNeedPlate => 'أدخل رقم اللوحة.';
+
+  @override
+  String get rideShare => 'مشاركة مع شخص';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'رحلة في $time: رقم اللوحة $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'السيارة: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'السائق: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'يُحفظ على هذا الهاتف لمدة $days يومًا ثم يُحذف. ولا يُشارك إلا عند النقر على «مشاركة».';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'حذف سجل الرحلة هذا وصورته؟';
 }

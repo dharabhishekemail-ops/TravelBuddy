@@ -1410,9 +1410,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyDelete => 'Alles löschen';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Löscht deine Reisen, dein Wallet, Kinderkarten, Medikamente mit ihren Erinnerungen und was $name sich merkt. Die Einstellungen bleiben.';
-  }
+  String get privacyDeleteText =>
+      'Löscht alles, was unter „Nur auf diesem Telefon gespeichert“ steht, mit Fotos, Erinnerungen und Sicherungskopien. Die Einstellungen bleiben.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1420,4 +1419,56 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Alles ist gelöscht.';
+
+  @override
+  String get rideTitle => 'Fahrtnachweise';
+
+  @override
+  String get rideSubtitle =>
+      'Vor einem Taxi oder Fahrdienst: Foto und Kennzeichen, bereit zum Teilen.';
+
+  @override
+  String get rideAdd => 'Fahrt festhalten';
+
+  @override
+  String get rideEmpty =>
+      'Noch keine Fahrten. Fotografiere vor dem Einsteigen das Auto und notiere das Kennzeichen.';
+
+  @override
+  String get ridePlate => 'Kennzeichen';
+
+  @override
+  String get rideCar => 'Auto: Farbe, Marke, Firma';
+
+  @override
+  String get rideDriver => 'Name des Fahrers, falls angezeigt';
+
+  @override
+  String get rideNeedPlate => 'Gib das Kennzeichen ein.';
+
+  @override
+  String get rideShare => 'Mit jemandem teilen';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Fahrt um $time: Kennzeichen $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Auto: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Fahrer: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Wird $days Tage auf diesem Telefon gespeichert und dann gelöscht. Geteilt wird nur, wenn du auf Teilen tippst.';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'Diesen Fahrtnachweis und sein Foto löschen?';
 }

@@ -1413,9 +1413,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get privacyDelete => 'Tout supprimer';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Supprime vos voyages, votre portefeuille, les cartes enfant, les médicaments et leurs rappels, et ce dont $name se souvient. Les réglages restent.';
-  }
+  String get privacyDeleteText =>
+      'Supprime tout ce qui est listé sous « Conservé uniquement sur ce téléphone », avec ses photos, rappels et copies de sauvegarde. Les réglages restent.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1423,4 +1422,56 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Tout est supprimé.';
+
+  @override
+  String get rideTitle => 'Trajets enregistrés';
+
+  @override
+  String get rideSubtitle =>
+      'Avant un taxi ou un VTC : sa photo et sa plaque, prêtes à partager.';
+
+  @override
+  String get rideAdd => 'Enregistrer un trajet';
+
+  @override
+  String get rideEmpty =>
+      'Aucun trajet enregistré. Avant de monter, photographiez la voiture et notez sa plaque.';
+
+  @override
+  String get ridePlate => 'Plaque d\'immatriculation';
+
+  @override
+  String get rideCar => 'Voiture : couleur, modèle, société';
+
+  @override
+  String get rideDriver => 'Nom du chauffeur, s\'il est affiché';
+
+  @override
+  String get rideNeedPlate => 'Saisissez la plaque d\'immatriculation.';
+
+  @override
+  String get rideShare => 'Partager avec quelqu\'un';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Trajet à $time : plaque $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Voiture : $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Chauffeur : $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Conservé sur ce téléphone pendant $days jours, puis supprimé. Partagé seulement quand vous appuyez sur Partager.';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'Supprimer ce trajet et sa photo ?';
 }

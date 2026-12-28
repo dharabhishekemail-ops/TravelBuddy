@@ -1398,9 +1398,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyDelete => 'Her şeyi sil';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Gezilerinizi, cüzdanınızı, çocuk kartlarını, ilaçları ve hatırlatıcılarını ve $name adlı rehberin hatırladıklarını siler. Ayarlar kalır.';
-  }
+  String get privacyDeleteText =>
+      '«Yalnızca bu telefonda saklanır» altında listelenen her şeyi fotoğrafları, hatırlatıcıları ve yedek kopyalarıyla siler. Ayarlar kalır.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1408,4 +1407,56 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Her şey silindi.';
+
+  @override
+  String get rideTitle => 'Yolculuk kayıtları';
+
+  @override
+  String get rideSubtitle =>
+      'Taksiye veya araç çağırma aracına binmeden önce: fotoğrafı ve plakası, paylaşmaya hazır.';
+
+  @override
+  String get rideAdd => 'Yolculuk kaydet';
+
+  @override
+  String get rideEmpty =>
+      'Kayıtlı yolculuk yok. Binmeden önce aracın fotoğrafını çekin ve plakasını not edin.';
+
+  @override
+  String get ridePlate => 'Plaka';
+
+  @override
+  String get rideCar => 'Araç: renk, marka, şirket';
+
+  @override
+  String get rideDriver => 'Sürücünün adı, görünüyorsa';
+
+  @override
+  String get rideNeedPlate => 'Plakayı girin.';
+
+  @override
+  String get rideShare => 'Biriyle paylaş';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Saat $time yolculuğu: plaka $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Araç: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Sürücü: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Bu telefonda $days gün saklanır, sonra silinir. Yalnızca Paylaş\'a dokunduğunuzda paylaşılır.';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'Bu yolculuk kaydı ve fotoğrafı silinsin mi?';
 }

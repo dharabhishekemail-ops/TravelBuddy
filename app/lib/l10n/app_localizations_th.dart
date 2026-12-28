@@ -1391,9 +1391,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get privacyDelete => 'ลบทั้งหมด';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'ลบทริป กระเป๋า บัตรเด็ก ยาและการแจ้งเตือน และสิ่งที่ $name จำไว้ การตั้งค่ายังคงอยู่';
-  }
+  String get privacyDeleteText =>
+      'ลบทุกอย่างที่อยู่ใต้ «เก็บไว้ในโทรศัพท์นี้เท่านั้น» พร้อมรูป การแจ้งเตือน และสำเนาสำรอง การตั้งค่ายังคงอยู่';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1401,4 +1400,56 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'ลบทั้งหมดแล้ว';
+
+  @override
+  String get rideTitle => 'บันทึกการเดินทาง';
+
+  @override
+  String get rideSubtitle =>
+      'ก่อนขึ้นแท็กซี่หรือรถเรียกผ่านแอป: รูปรถและป้ายทะเบียน พร้อมแชร์';
+
+  @override
+  String get rideAdd => 'บันทึกการเดินทาง';
+
+  @override
+  String get rideEmpty =>
+      'ยังไม่มีบันทึก ก่อนขึ้นรถ ให้ถ่ายรูปรถและจดป้ายทะเบียนไว้';
+
+  @override
+  String get ridePlate => 'ป้ายทะเบียน';
+
+  @override
+  String get rideCar => 'รถ: สี รุ่น บริษัท';
+
+  @override
+  String get rideDriver => 'ชื่อคนขับ ถ้ามีแสดง';
+
+  @override
+  String get rideNeedPlate => 'ใส่ป้ายทะเบียน';
+
+  @override
+  String get rideShare => 'แชร์ให้ใครสักคน';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'ขึ้นรถเวลา $time: ป้ายทะเบียน $plate';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'รถ: $car';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'คนขับ: $driver';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'เก็บไว้ในโทรศัพท์นี้ $days วัน แล้วลบทิ้ง แชร์เฉพาะเมื่อคุณแตะแชร์';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'ลบบันทึกการเดินทางนี้และรูปไหม';
 }

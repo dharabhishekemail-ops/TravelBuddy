@@ -1351,13 +1351,62 @@ class AppLocalizationsJa extends AppLocalizations {
   String get privacyDelete => 'すべて削除';
 
   @override
-  String privacyDeleteText(String name) {
-    return '旅行、ウォレット、子どもカード、薬とそのリマインダー、そして$nameが覚えていることを削除します。設定は残ります。';
-  }
+  String get privacyDeleteText =>
+      '「この端末にのみ保存」の一覧にあるものすべてを、写真・リマインダー・バックアップごと削除します。設定は残ります。';
 
   @override
   String get privacyDeleteConfirm => 'この端末のデータをすべて削除しますか？元に戻せません。';
 
   @override
   String get privacyDeleted => 'すべて削除しました。';
+
+  @override
+  String get rideTitle => '乗車記録';
+
+  @override
+  String get rideSubtitle => 'タクシーや配車サービスに乗る前に：車の写真とナンバーを記録し、すぐ共有できます。';
+
+  @override
+  String get rideAdd => '乗車を記録';
+
+  @override
+  String get rideEmpty => '乗車記録はまだありません。乗る前に車の写真を撮り、ナンバーを控えましょう。';
+
+  @override
+  String get ridePlate => 'ナンバー';
+
+  @override
+  String get rideCar => '車：色・車種・会社';
+
+  @override
+  String get rideDriver => '運転手の名前（表示があれば）';
+
+  @override
+  String get rideNeedPlate => 'ナンバーを入力してください。';
+
+  @override
+  String get rideShare => '誰かと共有';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return '$timeに乗車：ナンバー $plate。';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return '車：$car。';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return '運転手：$driver。';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'この端末に$days日間保存された後、削除されます。共有をタップしたときだけ共有されます。';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'この乗車記録と写真を削除しますか？';
 }

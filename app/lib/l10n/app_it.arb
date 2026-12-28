@@ -388,7 +388,21 @@
   "privacyPermissionsText": "Microfono, fotocamera, foto e notifiche vengono richiesti quando servono la prima volta. Puoi cambiarli in qualsiasi momento.",
   "privacyOpenSettings": "Apri le impostazioni del telefono",
   "privacyDelete": "Elimina tutto",
-  "privacyDeleteText": "Elimina i tuoi viaggi, il portafoglio, le schede bambini, i farmaci e i loro promemoria e ciò che ricorda {name}. Le impostazioni restano.",
+  "privacyDeleteText": "Elimina tutto ciò che è elencato sotto «Conservato solo su questo telefono», con foto, promemoria e copie di backup. Le impostazioni restano.",
   "privacyDeleteConfirm": "Eliminare tutto da questo telefono? Non si può annullare.",
-  "privacyDeleted": "Tutto è stato eliminato."
+  "privacyDeleted": "Tutto è stato eliminato.",
+  "rideTitle": "Registro corse",
+  "rideSubtitle": "Prima di un taxi o di un'auto NCC: foto e targa, pronte da condividere.",
+  "rideAdd": "Registra una corsa",
+  "rideEmpty": "Nessuna corsa registrata. Prima di salire, fotografa l'auto e annota la targa.",
+  "ridePlate": "Targa",
+  "rideCar": "Auto: colore, modello, compagnia",
+  "rideDriver": "Nome dell'autista, se indicato",
+  "rideNeedPlate": "Inserisci la targa.",
+  "rideShare": "Condividi con qualcuno",
+  "rideShareText": "Corsa alle {time}: targa {plate}.",
+  "rideShareCar": "Auto: {car}.",
+  "rideShareDriver": "Autista: {driver}.",
+  "rideKept": "Conservato su questo telefono per {days} giorni, poi eliminato. Condiviso solo quando tocchi Condividi.",
+  "rideDeleteConfirm": "Eliminare questa corsa e la sua foto?"
 }

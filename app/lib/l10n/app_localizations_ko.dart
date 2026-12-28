@@ -1358,13 +1358,63 @@ class AppLocalizationsKo extends AppLocalizations {
   String get privacyDelete => '모두 삭제';
 
   @override
-  String privacyDeleteText(String name) {
-    return '여행, 지갑, 어린이 카드, 약과 알림, 그리고 $name이(가) 기억하는 것을 삭제합니다. 설정은 남습니다.';
-  }
+  String get privacyDeleteText =>
+      '\'이 휴대폰에만 저장됨\' 아래에 나열된 모든 것을 사진, 알림, 백업 사본과 함께 삭제합니다. 설정은 남습니다.';
 
   @override
   String get privacyDeleteConfirm => '이 휴대폰의 모든 데이터를 삭제할까요? 되돌릴 수 없습니다.';
 
   @override
   String get privacyDeleted => '모두 삭제되었습니다.';
+
+  @override
+  String get rideTitle => '탑승 기록';
+
+  @override
+  String get rideSubtitle =>
+      '택시나 차량 호출 서비스를 타기 전에: 차량 사진과 번호판을 기록해 바로 공유할 수 있습니다.';
+
+  @override
+  String get rideAdd => '탑승 기록하기';
+
+  @override
+  String get rideEmpty => '탑승 기록이 없습니다. 타기 전에 차량 사진을 찍고 번호판을 적어 두세요.';
+
+  @override
+  String get ridePlate => '번호판';
+
+  @override
+  String get rideCar => '차량: 색상, 차종, 회사';
+
+  @override
+  String get rideDriver => '운전자 이름(표시된 경우)';
+
+  @override
+  String get rideNeedPlate => '번호판을 입력하세요.';
+
+  @override
+  String get rideShare => '다른 사람과 공유';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return '$time 탑승: 번호판 $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return '차량: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return '운전자: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return '이 휴대폰에 $days일 동안 보관된 후 삭제됩니다. 공유를 탭할 때만 공유됩니다.';
+  }
+
+  @override
+  String get rideDeleteConfirm => '이 탑승 기록과 사진을 삭제할까요?';
 }

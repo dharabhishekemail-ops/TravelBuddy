@@ -1412,9 +1412,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get privacyDelete => 'Удалить всё';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Удаляет поездки, кошелёк, детские карточки, лекарства и напоминания о них, а также то, что помнит $name. Настройки остаются.';
-  }
+  String get privacyDeleteText =>
+      'Удаляет всё, что перечислено в разделе «Хранится только на этом телефоне», вместе с фото, напоминаниями и резервными копиями. Настройки остаются.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1422,4 +1421,56 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Всё удалено.';
+
+  @override
+  String get rideTitle => 'Записи поездок';
+
+  @override
+  String get rideSubtitle =>
+      'Перед такси или машиной по вызову: её фото и номер, готовые к отправке.';
+
+  @override
+  String get rideAdd => 'Записать поездку';
+
+  @override
+  String get rideEmpty =>
+      'Записей поездок нет. Перед посадкой сфотографируйте машину и запишите её номер.';
+
+  @override
+  String get ridePlate => 'Номер машины';
+
+  @override
+  String get rideCar => 'Машина: цвет, марка, компания';
+
+  @override
+  String get rideDriver => 'Имя водителя, если указано';
+
+  @override
+  String get rideNeedPlate => 'Введите номер машины.';
+
+  @override
+  String get rideShare => 'Поделиться';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Поездка в $time: номер $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Машина: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Водитель: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Хранится на этом телефоне $days дней, затем удаляется. Отправляется, только когда вы нажимаете «Поделиться».';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'Удалить эту запись поездки и её фото?';
 }

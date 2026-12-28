@@ -388,7 +388,21 @@
   "privacyPermissionsText": "Le micro, l'appareil photo, les photos et les notifications sont demandés à la première utilisation. Vous pouvez les modifier à tout moment.",
   "privacyOpenSettings": "Ouvrir les réglages du téléphone",
   "privacyDelete": "Tout supprimer",
-  "privacyDeleteText": "Supprime vos voyages, votre portefeuille, les cartes enfant, les médicaments et leurs rappels, et ce dont {name} se souvient. Les réglages restent.",
+  "privacyDeleteText": "Supprime tout ce qui est listé sous « Conservé uniquement sur ce téléphone », avec ses photos, rappels et copies de sauvegarde. Les réglages restent.",
   "privacyDeleteConfirm": "Tout supprimer sur ce téléphone ? Cette action est irréversible.",
-  "privacyDeleted": "Tout est supprimé."
+  "privacyDeleted": "Tout est supprimé.",
+  "rideTitle": "Trajets enregistrés",
+  "rideSubtitle": "Avant un taxi ou un VTC : sa photo et sa plaque, prêtes à partager.",
+  "rideAdd": "Enregistrer un trajet",
+  "rideEmpty": "Aucun trajet enregistré. Avant de monter, photographiez la voiture et notez sa plaque.",
+  "ridePlate": "Plaque d'immatriculation",
+  "rideCar": "Voiture : couleur, modèle, société",
+  "rideDriver": "Nom du chauffeur, s'il est affiché",
+  "rideNeedPlate": "Saisissez la plaque d'immatriculation.",
+  "rideShare": "Partager avec quelqu'un",
+  "rideShareText": "Trajet à {time} : plaque {plate}.",
+  "rideShareCar": "Voiture : {car}.",
+  "rideShareDriver": "Chauffeur : {driver}.",
+  "rideKept": "Conservé sur ce téléphone pendant {days} jours, puis supprimé. Partagé seulement quand vous appuyez sur Partager.",
+  "rideDeleteConfirm": "Supprimer ce trajet et sa photo ?"
 }

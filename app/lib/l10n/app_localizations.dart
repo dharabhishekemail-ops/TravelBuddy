@@ -2457,8 +2457,8 @@ abstract class AppLocalizations {
   /// Explains Delete everything.
   ///
   /// In en, this message translates to:
-  /// **'Deletes your trips, wallet, child cards, medicines and their reminders, and what {name} remembers. Settings stay.'**
-  String privacyDeleteText(String name);
+  /// **'Deletes everything listed under \"Kept only on this phone\", with its photos, reminders and backup copies. Settings stay.'**
+  String get privacyDeleteText;
 
   /// Confirmation of Delete everything.
   ///
@@ -2471,6 +2471,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything is deleted.'**
   String get privacyDeleted;
+
+  /// Title of the ride records page.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride records'**
+  String get rideTitle;
+
+  /// Subtitle of the ride records entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Before a taxi or ride-hail car: its photo and number plate, ready to share.'**
+  String get rideSubtitle;
+
+  /// Button that starts a ride record.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a ride'**
+  String get rideAdd;
+
+  /// Ride records page with none.
+  ///
+  /// In en, this message translates to:
+  /// **'No rides recorded. Before you get in, photograph the car and note its number plate.'**
+  String get rideEmpty;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Number plate'**
+  String get ridePlate;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Car: colour, make, company'**
+  String get rideCar;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s name, if shown'**
+  String get rideDriver;
+
+  /// Error when saving without a plate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the number plate.'**
+  String get rideNeedPlate;
+
+  /// Button that shares the ride record through the phone's share sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with someone'**
+  String get rideShare;
+
+  /// First line of the shared ride record.
+  ///
+  /// In en, this message translates to:
+  /// **'Ride at {time}: number plate {plate}.'**
+  String rideShareText(String time, String plate);
+
+  /// Line of the shared ride record.
+  ///
+  /// In en, this message translates to:
+  /// **'Car: {car}.'**
+  String rideShareCar(String car);
+
+  /// Line of the shared ride record.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver: {driver}.'**
+  String rideShareDriver(String driver);
+
+  /// Privacy note on the ride record.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this phone for {days} days, then deleted. Shared only when you tap Share.'**
+  String rideKept(int days);
+
+  /// Delete confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this ride record and its photo?'**
+  String get rideDeleteConfirm;
 }
 
 class _AppLocalizationsDelegate

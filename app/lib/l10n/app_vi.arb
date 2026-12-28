@@ -388,7 +388,21 @@
   "privacyPermissionsText": "Micrô, máy ảnh, ảnh và thông báo được xin khi cần lần đầu. Bạn có thể thay đổi bất cứ lúc nào.",
   "privacyOpenSettings": "Mở cài đặt điện thoại",
   "privacyDelete": "Xóa tất cả",
-  "privacyDeleteText": "Xóa chuyến đi, ví, thẻ trẻ em, thuốc và lời nhắc, cùng những gì {name} ghi nhớ. Cài đặt vẫn giữ nguyên.",
+  "privacyDeleteText": "Xóa mọi thứ được liệt kê dưới «Chỉ lưu trên điện thoại này», cùng ảnh, lời nhắc và bản sao lưu. Cài đặt vẫn giữ nguyên.",
   "privacyDeleteConfirm": "Xóa mọi thứ trên điện thoại này? Không thể hoàn tác.",
-  "privacyDeleted": "Đã xóa tất cả."
+  "privacyDeleted": "Đã xóa tất cả.",
+  "rideTitle": "Ghi lại chuyến xe",
+  "rideSubtitle": "Trước khi lên taxi hoặc xe công nghệ: ảnh xe và biển số, sẵn sàng để chia sẻ.",
+  "rideAdd": "Ghi lại chuyến xe",
+  "rideEmpty": "Chưa có chuyến nào. Trước khi lên xe, hãy chụp ảnh xe và ghi lại biển số.",
+  "ridePlate": "Biển số",
+  "rideCar": "Xe: màu, hãng, công ty",
+  "rideDriver": "Tên tài xế, nếu có hiện",
+  "rideNeedPlate": "Hãy nhập biển số.",
+  "rideShare": "Chia sẻ với ai đó",
+  "rideShareText": "Chuyến xe lúc {time}: biển số {plate}.",
+  "rideShareCar": "Xe: {car}.",
+  "rideShareDriver": "Tài xế: {driver}.",
+  "rideKept": "Lưu trên điện thoại này {days} ngày rồi xóa. Chỉ chia sẻ khi bạn chạm Chia sẻ.",
+  "rideDeleteConfirm": "Xóa ghi chép chuyến xe này và ảnh của nó?"
 }

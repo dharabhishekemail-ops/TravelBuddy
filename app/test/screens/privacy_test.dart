@@ -14,6 +14,7 @@ import 'package:travelbuddy/guide/guide_profile.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
+import 'package:travelbuddy/safety/ride_book.dart';
 import 'package:travelbuddy/screens/privacy_screen.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/trips/models.dart';
@@ -44,10 +45,12 @@ class World {
   late MedicationBook medication;
   late ChildCardBook cards;
   late WalletBook wallet;
+  late RideBook rides;
   late GuideProfile guide;
   final reminders = FakeReminderPlatform()..asked = true;
   final cardPhotos = NamePhotos();
   final walletPhotos = NamePhotos();
+  final ridePhotos = NamePhotos();
 
   /// Every kind of data, a set-aside copy and the server's install code.
   static Future<World> make() async {
@@ -62,6 +65,15 @@ class World {
     w.medication = await currentMedication(w.reminders);
     w.cards = await ChildCardBook.load(photos: w.cardPhotos);
     w.wallet = await WalletBook.load(photos: w.walletPhotos);
+    w.rides = await RideBook.load(photos: w.ridePhotos);
+    await w.rides.save(
+      RideRecord(
+        id: w.rides.newId(),
+        plate: 'KA01AB1234',
+        at: DateTime.now().toUtc(),
+        photo: 'taxi.jpg',
+      ),
+    );
     w.guide = await GuideProfile.load();
     final mum = await w.trips.addTraveler(name: 'Mum');
     await w.trips.createTrip(
@@ -114,6 +126,7 @@ class World {
     medication: medication,
     childCards: cards,
     wallet: wallet,
+    rides: rides,
     guide: guide,
     home: const PrivacyScreen(),
   );
@@ -147,6 +160,7 @@ void main() {
     expect(countOf('trips'), '1');
     expect(countOf('wallet'), '1');
     expect(countOf('cards'), '1');
+    expect(countOf('rides'), '1');
     expect(countOf('medicines'), '1');
     expect(countOf('memories'), '1');
     expect(find.text('No advertising, no tracking, no analytics.'), findsOne);
@@ -157,6 +171,8 @@ void main() {
       find.byKey(const Key('privacy-open-settings')),
       200,
     );
+    await tester.ensureVisible(find.byKey(const Key('privacy-open-settings')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('privacy-open-settings')));
     await tester.pump();
     expect(opened, 1);
@@ -174,6 +190,8 @@ void main() {
       find.byKey(const Key('privacy-delete')),
       200,
     );
+    await tester.ensureVisible(find.byKey(const Key('privacy-delete')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('privacy-delete')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('privacy-confirm-delete')));
@@ -188,6 +206,8 @@ void main() {
     expect(w.cardPhotos.removed, contains('ana.jpg'));
     expect(w.wallet.items, isEmpty);
     expect(w.walletPhotos.removed, contains('train.jpg'));
+    expect(w.rides.rides, isEmpty);
+    expect(w.ridePhotos.removed, contains('taxi.jpg'));
     expect(w.guide.memories, isEmpty);
     expect(w.guide.callMe, isNull);
     final prefs = await SharedPreferences.getInstance();
@@ -214,6 +234,8 @@ void main() {
       find.byKey(const Key('privacy-delete')),
       200,
     );
+    await tester.ensureVisible(find.byKey(const Key('privacy-delete')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('privacy-delete')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel'));
@@ -253,5 +275,6 @@ List<AppAction> privacyActionsFor(World w) => privacyActions(
   medication: w.medication,
   childCards: w.cards,
   wallet: w.wallet,
+  rides: w.rides,
   guide: w.guide,
 );

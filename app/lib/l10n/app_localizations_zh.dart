@@ -1339,15 +1339,63 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyDelete => '全部删除';
 
   @override
-  String privacyDeleteText(String name) {
-    return '删除你的行程、钱包、儿童卡、药品及其提醒，以及$name记住的内容。设置保留。';
-  }
+  String get privacyDeleteText => '删除“只保存在这部手机上”下列出的所有内容，包括照片、提醒和备份副本。设置保留。';
 
   @override
   String get privacyDeleteConfirm => '删除这部手机上的所有内容？此操作无法撤销。';
 
   @override
   String get privacyDeleted => '已全部删除。';
+
+  @override
+  String get rideTitle => '乘车记录';
+
+  @override
+  String get rideSubtitle => '乘坐出租车或网约车前：拍下车辆照片并记下车牌，可随时分享。';
+
+  @override
+  String get rideAdd => '记录一次乘车';
+
+  @override
+  String get rideEmpty => '还没有乘车记录。上车前，拍下车辆并记下车牌号。';
+
+  @override
+  String get ridePlate => '车牌号';
+
+  @override
+  String get rideCar => '车辆：颜色、车型、公司';
+
+  @override
+  String get rideDriver => '司机姓名（如有显示）';
+
+  @override
+  String get rideNeedPlate => '请输入车牌号。';
+
+  @override
+  String get rideShare => '分享给他人';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return '$time乘车：车牌号 $plate。';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return '车辆：$car。';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return '司机：$driver。';
+  }
+
+  @override
+  String rideKept(int days) {
+    return '在这部手机上保存 $days 天后删除。只有点按分享时才会分享。';
+  }
+
+  @override
+  String get rideDeleteConfirm => '删除这条乘车记录及其照片？';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2684,13 +2732,61 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get privacyDelete => '全部刪除';
 
   @override
-  String privacyDeleteText(String name) {
-    return '刪除你的行程、錢包、兒童卡、藥品及其提醒，以及$name記住的內容。設定保留。';
-  }
+  String get privacyDeleteText => '刪除「只儲存在這支手機上」下列出的所有內容，包括照片、提醒和備份副本。設定保留。';
 
   @override
   String get privacyDeleteConfirm => '刪除這支手機上的所有內容？此操作無法復原。';
 
   @override
   String get privacyDeleted => '已全部刪除。';
+
+  @override
+  String get rideTitle => '乘車紀錄';
+
+  @override
+  String get rideSubtitle => '搭乘計程車或叫車服務前：拍下車輛照片並記下車牌，可隨時分享。';
+
+  @override
+  String get rideAdd => '記錄一次乘車';
+
+  @override
+  String get rideEmpty => '還沒有乘車紀錄。上車前，拍下車輛並記下車牌號碼。';
+
+  @override
+  String get ridePlate => '車牌號碼';
+
+  @override
+  String get rideCar => '車輛：顏色、車型、公司';
+
+  @override
+  String get rideDriver => '司機姓名（如有顯示）';
+
+  @override
+  String get rideNeedPlate => '請輸入車牌號碼。';
+
+  @override
+  String get rideShare => '分享給他人';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return '$time乘車：車牌號碼 $plate。';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return '車輛：$car。';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return '司機：$driver。';
+  }
+
+  @override
+  String rideKept(int days) {
+    return '在這支手機上保存 $days 天後刪除。只有點按分享時才會分享。';
+  }
+
+  @override
+  String get rideDeleteConfirm => '刪除這筆乘車紀錄及其照片？';
 }

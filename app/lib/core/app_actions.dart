@@ -16,6 +16,7 @@ import '../medication/medication.dart';
 import '../medication/medication_book.dart';
 import '../registry/coverage_screen.dart' show emergencyLines;
 import '../registry/registry.dart';
+import '../safety/ride_book.dart';
 import '../settings/app_settings.dart';
 import '../trips/booking_links.dart';
 import '../trips/models.dart';
@@ -30,6 +31,7 @@ ActionRegistry buildAppActions({
   required AppSettings settings,
   ChildCardBook? childCards,
   WalletBook? wallet,
+  RideBook? rides,
   GuideProfile? guide,
   DateTime Function()? clock,
 }) {
@@ -49,12 +51,14 @@ ActionRegistry buildAppActions({
     );
   }
   if (guide != null) registry.registerAll(guideActions(guide));
+  if (rides != null) registry.registerAll(rideActions(rides));
   registry.registerAll(
     privacyActions(
       trips: trips,
       medication: medication,
       childCards: childCards,
       wallet: wallet,
+      rides: rides,
       guide: guide,
     ),
   );
@@ -1270,6 +1274,104 @@ List<AppAction> walletActions(
   ];
 }
 
+// ---------------------------------------------------------------- rides
+
+/// WSF-02: ride records are saved and deleted only on the traveler's tap;
+/// Lina lists them and opens the page.
+List<AppAction> rideActions(RideBook book) => [
+  AppAction(
+    const ActionSpec(
+      name: 'ride.list',
+      description:
+          'Lists the ride records (taxi or ride-hail: number plate, car, '
+          'time), newest first, and opens the page where the traveler '
+          'records a ride before getting in.',
+      risk: ActionRisk.look,
+    ),
+    (_) async => ActionResult(
+      facts: {
+        'rides': [
+          for (final r in book.rides)
+            {
+              'id': r.id,
+              'plate': r.plate,
+              'car': r.car,
+              'at': r.at.toIso8601String(),
+            },
+        ],
+      },
+      show: const Presentation(AppScreen.rides),
+    ),
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'ride.save',
+      description:
+          'Saves a ride record (screens only: it needs the plate '
+          'the traveler confirmed).',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('rideId', ParamKind.text, 'The record.', required: true),
+        ParamSpec(
+          'plate',
+          ParamKind.text,
+          'Number plate.',
+          required: true,
+          sensitive: true,
+        ),
+        ParamSpec('car', ParamKind.text, 'Car.', sensitive: true),
+        ParamSpec('driver', ParamKind.text, 'Driver.', sensitive: true),
+        ParamSpec(
+          'photo',
+          ParamKind.text,
+          'A kept photo\'s name.',
+          nullable: true,
+          sensitive: true,
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.need<String>('rideId');
+      final plate = a.need<String>('plate').trim().toUpperCase();
+      if (plate.isEmpty) throw ArgumentError.value(plate, 'plate', 'required');
+      final old = book.ride(id);
+      await book.save(
+        RideRecord(
+          id: id,
+          plate: plate,
+          at: old?.at ?? DateTime.now().toUtc(),
+          car: (a.get<String>('car') ?? '').trim(),
+          driver: (a.get<String>('driver') ?? '').trim(),
+          photo: a.get<String>('photo'),
+        ),
+      );
+      return ActionResult(
+        facts: {'id': id},
+        show: Presentation(AppScreen.ride, id: id),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'ride.delete',
+      description: 'Deletes a ride record and its photo.',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('rideId', ParamKind.text, 'The record.', required: true),
+      ],
+    ),
+    (a) async {
+      final id = a.need<String>('rideId');
+      if (book.ride(id) == null) throw ArgumentError.value(id, 'rideId');
+      await book.delete(id);
+      return const ActionResult(
+        facts: {'deleted': true},
+        show: Presentation(AppScreen.rides),
+      );
+    },
+  ),
+];
+
 // ---------------------------------------------------------------- privacy
 
 /// PRV-02: delete everything kept on this phone, on the traveler's tap.
@@ -1279,6 +1381,7 @@ List<AppAction> privacyActions({
   required MedicationBook medication,
   ChildCardBook? childCards,
   WalletBook? wallet,
+  RideBook? rides,
   GuideProfile? guide,
 }) => [
   AppAction(
@@ -1286,7 +1389,8 @@ List<AppAction> privacyActions({
       name: 'privacy.deleteAll',
       description:
           'Deletes everything kept on this phone: trips and travelers, wallet '
-          'items and their photos, child cards, medicines and their '
+          'items, ride records and child cards with their photos, medicines '
+          'and their '
           'reminders, what Lina remembers and the names chosen for her and '
           'the traveler, and the random install code the server counts use '
           'by.  Settings stay.  It cannot be undone.',
@@ -1297,6 +1401,7 @@ List<AppAction> privacyActions({
       await medication.eraseAll();
       await wallet?.eraseAll();
       await childCards?.eraseAll();
+      await rides?.eraseAll();
       await guide?.eraseAll();
       await trips.eraseAll();
       // The server sees only this random code; a new one is made when Lina

@@ -1398,9 +1398,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyDelete => 'Delete everything';
 
   @override
-  String privacyDeleteText(String name) {
-    return 'Deletes your trips, wallet, child cards, medicines and their reminders, and what $name remembers. Settings stay.';
-  }
+  String get privacyDeleteText =>
+      'Deletes everything listed under \"Kept only on this phone\", with its photos, reminders and backup copies. Settings stay.';
 
   @override
   String get privacyDeleteConfirm =>
@@ -1408,4 +1407,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyDeleted => 'Everything is deleted.';
+
+  @override
+  String get rideTitle => 'Ride records';
+
+  @override
+  String get rideSubtitle =>
+      'Before a taxi or ride-hail car: its photo and number plate, ready to share.';
+
+  @override
+  String get rideAdd => 'Record a ride';
+
+  @override
+  String get rideEmpty =>
+      'No rides recorded. Before you get in, photograph the car and note its number plate.';
+
+  @override
+  String get ridePlate => 'Number plate';
+
+  @override
+  String get rideCar => 'Car: colour, make, company';
+
+  @override
+  String get rideDriver => 'Driver\'s name, if shown';
+
+  @override
+  String get rideNeedPlate => 'Enter the number plate.';
+
+  @override
+  String get rideShare => 'Share with someone';
+
+  @override
+  String rideShareText(String time, String plate) {
+    return 'Ride at $time: number plate $plate.';
+  }
+
+  @override
+  String rideShareCar(String car) {
+    return 'Car: $car.';
+  }
+
+  @override
+  String rideShareDriver(String driver) {
+    return 'Driver: $driver.';
+  }
+
+  @override
+  String rideKept(int days) {
+    return 'Kept on this phone for $days days, then deleted. Shared only when you tap Share.';
+  }
+
+  @override
+  String get rideDeleteConfirm => 'Delete this ride record and its photo?';
 }

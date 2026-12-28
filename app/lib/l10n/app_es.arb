@@ -388,7 +388,21 @@
   "privacyPermissionsText": "El micrófono, la cámara, las fotos y las notificaciones se piden cuando se necesitan por primera vez. Puedes cambiarlos en cualquier momento.",
   "privacyOpenSettings": "Abrir los ajustes del teléfono",
   "privacyDelete": "Borrar todo",
-  "privacyDeleteText": "Borra tus viajes, tu cartera, las tarjetas de niños, los medicamentos y sus recordatorios, y lo que {name} recuerda. Los ajustes se mantienen.",
+  "privacyDeleteText": "Borra todo lo que aparece en «Guardado solo en este teléfono», con sus fotos, recordatorios y copias de seguridad. Los ajustes se mantienen.",
   "privacyDeleteConfirm": "¿Borrar todo lo de este teléfono? No se puede deshacer.",
-  "privacyDeleted": "Todo está borrado."
+  "privacyDeleted": "Todo está borrado.",
+  "rideTitle": "Registros de trayectos",
+  "rideSubtitle": "Antes de subir a un taxi o VTC: su foto y su matrícula, listas para compartir.",
+  "rideAdd": "Registrar un trayecto",
+  "rideEmpty": "No hay trayectos registrados. Antes de subir, fotografía el coche y anota su matrícula.",
+  "ridePlate": "Matrícula",
+  "rideCar": "Coche: color, marca, empresa",
+  "rideDriver": "Nombre del conductor, si aparece",
+  "rideNeedPlate": "Escribe la matrícula.",
+  "rideShare": "Compartir con alguien",
+  "rideShareText": "Trayecto a las {time}: matrícula {plate}.",
+  "rideShareCar": "Coche: {car}.",
+  "rideShareDriver": "Conductor: {driver}.",
+  "rideKept": "Se guarda en este teléfono {days} días y luego se borra. Solo se comparte si tocas Compartir.",
+  "rideDeleteConfirm": "¿Borrar este registro de trayecto y su foto?"
 }

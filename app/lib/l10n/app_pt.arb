@@ -388,7 +388,21 @@
   "privacyPermissionsText": "Microfone, câmera, fotos e notificações são pedidos quando necessários pela primeira vez. Você pode mudá-los a qualquer momento.",
   "privacyOpenSettings": "Abrir os ajustes do telefone",
   "privacyDelete": "Apagar tudo",
-  "privacyDeleteText": "Apaga suas viagens, carteira, cartões de crianças, remédios e seus lembretes, e o que {name} lembra. Os ajustes ficam.",
+  "privacyDeleteText": "Apaga tudo o que aparece em «Guardado só neste telefone», com fotos, lembretes e cópias de segurança. Os ajustes ficam.",
   "privacyDeleteConfirm": "Apagar tudo deste telefone? Não é possível desfazer.",
-  "privacyDeleted": "Tudo foi apagado."
+  "privacyDeleted": "Tudo foi apagado.",
+  "rideTitle": "Registros de corridas",
+  "rideSubtitle": "Antes de entrar num táxi ou carro de aplicativo: foto e placa, prontas para compartilhar.",
+  "rideAdd": "Registrar uma corrida",
+  "rideEmpty": "Nenhuma corrida registrada. Antes de entrar, fotografe o carro e anote a placa.",
+  "ridePlate": "Placa",
+  "rideCar": "Carro: cor, modelo, empresa",
+  "rideDriver": "Nome do motorista, se aparecer",
+  "rideNeedPlate": "Digite a placa.",
+  "rideShare": "Compartilhar com alguém",
+  "rideShareText": "Corrida às {time}: placa {plate}.",
+  "rideShareCar": "Carro: {car}.",
+  "rideShareDriver": "Motorista: {driver}.",
+  "rideKept": "Fica neste telefone por {days} dias e depois é apagado. Só é compartilhado quando você toca em Compartilhar.",
+  "rideDeleteConfirm": "Apagar este registro de corrida e a foto?"
 }

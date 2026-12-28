@@ -183,6 +183,10 @@ enum AppScreen {
 
   /// One wallet item: the original, its details and its standing.
   walletItem,
+
+  /// Ride records (WSF-02), and one of them.
+  rides,
+  ride,
   interpreter,
   guide,
   guideProfile,
