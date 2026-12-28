@@ -24,3 +24,9 @@ Each item has Claude's recommendation first.  Nothing here has been done without
 | 6 | 27-Dec-2026 | **Play Console waits until the app passes our readiness bar** | Android keeps progressing beside iPhone (debug APK on the OnePlus, the signed bundle built by every manual Release Android run).  Expect Android's public release at least 14 days after the Play closed test starts (12 testers; it needs outside testers, so Gemini paid first, item 4) |
 | 1, 2, 9 | 27-Dec-2026 | **Order: Wallet v1, then the Interpreter on Lina's live voice, then travel agent phase 1 (estimate-and-link)** | Interpreter: online only, tested in several of the 18 languages before it counts as done.  Travel agent: prices labelled as estimates, "Book" opens the provider's own site |
 | 7 | 27-Dec-2026 | **Privacy policy at the very end** | Written from what the code does, published by Abhishek.  "The very end" still comes before the first outside tester or store submission: both stores need the link for those |
+
+## Open (28-Dec-2026)
+
+| # | Decision | Recommendation | Why |
+|---|---|---|---|
+| 10 | Lina's sourced price estimates (WP-39 phase 1, AGT-02): Google Search grounding in Lina's live session, so she can fill the trip budget with typical fares and nightly rates, each with its sources shown | **Yes, when Gemini moves to the paid tier (item 4)**, with the server's daily limits extended to searches | Google's pricing (read 24-Dec-2026): 5,000 grounded requests a month free across Gemini 3 and newer, then USD 14 per 1,000.  It is a running cost, so it waits for your yes; the budget page and the hand-off already work without it |
