@@ -1353,4 +1353,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'Нажмите «Говорить», когда будете готовы.';
+
+  @override
+  String get interpShowCard => 'Показать на весь экран';
 }

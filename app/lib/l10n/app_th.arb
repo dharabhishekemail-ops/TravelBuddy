@@ -372,5 +372,6 @@
   "convTapToTalkHint": "สำหรับที่ที่มีเสียงดัง: ไมโครโฟนจะบันทึกเฉพาะระหว่าง «พูด» และ «เสร็จ»",
   "convSpeak": "พูด",
   "convDone": "เสร็จ",
-  "convTapToSpeakStatus": "แตะ «พูด» เมื่อคุณพร้อม"
+  "convTapToSpeakStatus": "แตะ «พูด» เมื่อคุณพร้อม",
+  "interpShowCard": "แสดงเต็มหน้าจอ"
 }

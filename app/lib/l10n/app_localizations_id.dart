@@ -1343,4 +1343,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'Ketuk «Bicara» saat Anda siap.';
+
+  @override
+  String get interpShowCard => 'Tampilkan layar penuh';
 }

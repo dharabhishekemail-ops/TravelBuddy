@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Für laute Orte: Das Mikrofon nimmt nur zwischen „Sprechen“ und „Fertig“ auf.",
   "convSpeak": "Sprechen",
   "convDone": "Fertig",
-  "convTapToSpeakStatus": "Tippe auf „Sprechen“, wenn du bereit bist."
+  "convTapToSpeakStatus": "Tippe auf „Sprechen“, wenn du bereit bist.",
+  "interpShowCard": "Im Vollbild zeigen"
 }

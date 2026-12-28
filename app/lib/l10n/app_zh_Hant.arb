@@ -372,5 +372,6 @@
   "convTapToTalkHint": "適合嘈雜環境：麥克風只在「說話」和「完成」之間錄音。",
   "convSpeak": "說話",
   "convDone": "完成",
-  "convTapToSpeakStatus": "準備好後點按「說話」。"
+  "convTapToSpeakStatus": "準備好後點按「說話」。",
+  "interpShowCard": "全螢幕顯示"
 }

@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Per i luoghi rumorosi: il microfono registra solo tra «Parla» e «Fatto».",
   "convSpeak": "Parla",
   "convDone": "Fatto",
-  "convTapToSpeakStatus": "Tocca «Parla» quando sei pronto."
+  "convTapToSpeakStatus": "Tocca «Parla» quando sei pronto.",
+  "interpShowCard": "Mostra a schermo intero"
 }

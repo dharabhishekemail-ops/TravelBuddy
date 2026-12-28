@@ -1342,4 +1342,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'तैयार हों तो «बोलें» पर टैप करें।';
+
+  @override
+  String get interpShowCard => 'पूरी स्क्रीन पर दिखाएँ';
 }

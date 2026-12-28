@@ -372,3 +372,4 @@ convTapToTalkHint,Explains the Tap to talk switch.,For noisy places: the microph
 convSpeak,Button that starts recording in Tap to talk.,Speak,พูด,,
 convDone,Button that stops recording in Tap to talk.,Done,เสร็จ,,
 convTapToSpeakStatus,Status in Tap to talk while the microphone is off.,Tap Speak when you are ready.,แตะ «พูด» เมื่อคุณพร้อม,,
+interpShowCard,"Button that shows the last translation in large text, to show to the other person.",Show full screen,แสดงเต็มหน้าจอ,,

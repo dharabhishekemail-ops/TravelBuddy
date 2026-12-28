@@ -1340,4 +1340,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'Hazır olduğunuzda «Konuş»a dokunun.';
+
+  @override
+  String get interpShowCard => 'Tam ekran göster';
 }

@@ -1346,4 +1346,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'انقر «تحدّث» عندما تكون جاهزًا.';
+
+  @override
+  String get interpShowCard => 'عرض بملء الشاشة';
 }

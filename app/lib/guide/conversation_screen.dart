@@ -633,6 +633,27 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 textScaler: headingScaler(context),
               ),
             ],
+            // The bilingual card (INT-05): the last translation, large, to
+            // show to the other person; nothing is kept.
+            if (interpreter && live != null && live.linaCaption.isNotEmpty)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('interp-card'),
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  icon: const Icon(Icons.fullscreen),
+                  label: Text(l.interpShowCard),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      fullscreenDialog: true,
+                      builder: (_) => PhraseCard(
+                        translation: live.linaCaption,
+                        original: live.travelerCaption,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             if (_micDenied && _phase != _Phase.idle) ...[
               const SizedBox(height: TbSpace.gap),
               Text(
@@ -723,6 +744,54 @@ class _ConversationScreenState extends State<ConversationScreen> {
               style: muted,
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One translation, large, dark on white, for showing to the other person
+/// (INT-05).  Nothing is stored.
+class PhraseCard extends StatelessWidget {
+  const PhraseCard({super.key, required this.translation, this.original = ''});
+  final String translation;
+  final String original;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
+      ),
+      body: SafeArea(
+        child: PageColumn(
+          child: ListView(
+            padding: kPagePadding,
+            children: [
+              SelectableText(
+                translation,
+                key: const Key('phrase-translation'),
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  color: Colors.black,
+                ),
+              ),
+              if (original.isNotEmpty) ...[
+                const SizedBox(height: TbSpace.section),
+                const Divider(color: Colors.black26),
+                const SizedBox(height: TbSpace.gap),
+                SelectableText(
+                  original,
+                  key: const Key('phrase-original'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: Colors.black54,
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );

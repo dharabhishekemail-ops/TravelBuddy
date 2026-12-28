@@ -372,5 +372,6 @@
   "convTapToTalkHint": "কোলাহলপূর্ণ জায়গার জন্য: মাইক্রোফোন শুধু «বলুন» ও «শেষ»-এর মাঝে রেকর্ড করে।",
   "convSpeak": "বলুন",
   "convDone": "শেষ",
-  "convTapToSpeakStatus": "প্রস্তুত হলে «বলুন» ট্যাপ করুন।"
+  "convTapToSpeakStatus": "প্রস্তুত হলে «বলুন» ট্যাপ করুন।",
+  "interpShowCard": "পুরো স্ক্রিনে দেখান"
 }

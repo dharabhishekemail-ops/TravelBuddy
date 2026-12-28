@@ -372,5 +372,6 @@
   "convTapToTalkHint": "騒がしい場所向け：マイクは「話す」と「完了」の間だけ録音します。",
   "convSpeak": "話す",
   "convDone": "完了",
-  "convTapToSpeakStatus": "準備ができたら「話す」をタップしてください。"
+  "convTapToSpeakStatus": "準備ができたら「話す」をタップしてください。",
+  "interpShowCard": "全画面で見せる"
 }

@@ -2363,6 +2363,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap Speak when you are ready.'**
   String get convTapToSpeakStatus;
+
+  /// Button that shows the last translation in large text, to show to the other person.
+  ///
+  /// In en, this message translates to:
+  /// **'Show full screen'**
+  String get interpShowCard;
 }
 
 class _AppLocalizationsDelegate

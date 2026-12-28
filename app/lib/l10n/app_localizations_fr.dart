@@ -1354,4 +1354,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get convTapToSpeakStatus =>
       'Appuyez sur « Parler » quand vous êtes prêt.';
+
+  @override
+  String get interpShowCard => 'Afficher en plein écran';
 }

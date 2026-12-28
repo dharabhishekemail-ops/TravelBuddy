@@ -1873,5 +1873,9 @@
   "convTapToSpeakStatus": "Tap Speak when you are ready.",
   "@convTapToSpeakStatus": {
     "description": "Status in Tap to talk while the microphone is off."
+  },
+  "interpShowCard": "Show full screen",
+  "@interpShowCard": {
+    "description": "Button that shows the last translation in large text, to show to the other person."
   }
 }

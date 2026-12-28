@@ -372,5 +372,6 @@
   "convTapToTalkHint": "시끄러운 곳용: 마이크는 '말하기'와 '완료' 사이에만 녹음합니다.",
   "convSpeak": "말하기",
   "convDone": "완료",
-  "convTapToSpeakStatus": "준비되면 '말하기'를 탭하세요."
+  "convTapToSpeakStatus": "준비되면 '말하기'를 탭하세요.",
+  "interpShowCard": "전체 화면으로 보여 주기"
 }

@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Untuk tempat yang bising: mikrofon hanya merekam di antara «Bicara» dan «Selesai».",
   "convSpeak": "Bicara",
   "convDone": "Selesai",
-  "convTapToSpeakStatus": "Ketuk «Bicara» saat Anda siap."
+  "convTapToSpeakStatus": "Ketuk «Bicara» saat Anda siap.",
+  "interpShowCard": "Tampilkan layar penuh"
 }

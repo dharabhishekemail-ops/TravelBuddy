@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Para lugares barulhentos: o microfone só grava entre «Falar» e «Pronto».",
   "convSpeak": "Falar",
   "convDone": "Pronto",
-  "convTapToSpeakStatus": "Toque em «Falar» quando estiver pronto."
+  "convTapToSpeakStatus": "Toque em «Falar» quando estiver pronto.",
+  "interpShowCard": "Mostrar em tela cheia"
 }

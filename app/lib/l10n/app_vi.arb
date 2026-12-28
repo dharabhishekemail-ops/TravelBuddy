@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Cho nơi ồn ào: micrô chỉ ghi âm giữa «Nói» và «Xong».",
   "convSpeak": "Nói",
   "convDone": "Xong",
-  "convTapToSpeakStatus": "Chạm «Nói» khi bạn sẵn sàng."
+  "convTapToSpeakStatus": "Chạm «Nói» khi bạn sẵn sàng.",
+  "interpShowCard": "Hiện toàn màn hình"
 }

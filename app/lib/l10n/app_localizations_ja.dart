@@ -1296,4 +1296,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => '準備ができたら「話す」をタップしてください。';
+
+  @override
+  String get interpShowCard => '全画面で見せる';
 }

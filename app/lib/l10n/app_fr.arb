@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Pour les lieux bruyants : le micro n'enregistre qu'entre « Parler » et « Terminé ».",
   "convSpeak": "Parler",
   "convDone": "Terminé",
-  "convTapToSpeakStatus": "Appuyez sur « Parler » quand vous êtes prêt."
+  "convTapToSpeakStatus": "Appuyez sur « Parler » quand vous êtes prêt.",
+  "interpShowCard": "Afficher en plein écran"
 }

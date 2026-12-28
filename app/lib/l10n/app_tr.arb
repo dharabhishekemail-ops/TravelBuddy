@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Gürültülü yerler için: mikrofon yalnızca «Konuş» ile «Bitti» arasında kayıt yapar.",
   "convSpeak": "Konuş",
   "convDone": "Bitti",
-  "convTapToSpeakStatus": "Hazır olduğunuzda «Konuş»a dokunun."
+  "convTapToSpeakStatus": "Hazır olduğunuzda «Konuş»a dokunun.",
+  "interpShowCard": "Tam ekran göster"
 }

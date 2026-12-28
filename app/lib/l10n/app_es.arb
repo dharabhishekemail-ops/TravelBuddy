@@ -372,5 +372,6 @@
   "convTapToTalkHint": "Para lugares ruidosos: el micrófono solo graba entre «Hablar» y «Listo».",
   "convSpeak": "Hablar",
   "convDone": "Listo",
-  "convTapToSpeakStatus": "Toca «Hablar» cuando estés listo."
+  "convTapToSpeakStatus": "Toca «Hablar» cuando estés listo.",
+  "interpShowCard": "Mostrar a pantalla completa"
 }

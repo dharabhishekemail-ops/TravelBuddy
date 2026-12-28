@@ -1302,4 +1302,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => '준비되면 \'말하기\'를 탭하세요.';
+
+  @override
+  String get interpShowCard => '전체 화면으로 보여 주기';
 }

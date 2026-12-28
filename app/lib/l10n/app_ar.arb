@@ -372,5 +372,6 @@
   "convTapToTalkHint": "للأماكن المزدحمة: لا يسجّل الميكروفون إلا بين «تحدّث» و«تم».",
   "convSpeak": "تحدّث",
   "convDone": "تم",
-  "convTapToSpeakStatus": "انقر «تحدّث» عندما تكون جاهزًا."
+  "convTapToSpeakStatus": "انقر «تحدّث» عندما تكون جاهزًا.",
+  "interpShowCard": "عرض بملء الشاشة"
 }

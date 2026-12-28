@@ -1338,4 +1338,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'প্রস্তুত হলে «বলুন» ট্যাপ করুন।';
+
+  @override
+  String get interpShowCard => 'পুরো স্ক্রিনে দেখান';
 }

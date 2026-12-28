@@ -1349,4 +1349,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'Toca «Hablar» cuando estés listo.';
+
+  @override
+  String get interpShowCard => 'Mostrar a pantalla completa';
 }

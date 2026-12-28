@@ -1285,6 +1285,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => '准备好后点按“说话”。';
+
+  @override
+  String get interpShowCard => '全屏显示';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2567,4 +2570,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get convTapToSpeakStatus => '準備好後點按「說話」。';
+
+  @override
+  String get interpShowCard => '全螢幕顯示';
 }

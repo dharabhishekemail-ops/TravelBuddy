@@ -606,6 +606,25 @@ void main() {
       expect(find.text('Heard'), findsOneWidget);
       expect(find.text('Translation'), findsOneWidget);
       expect(find.text('駅はどこですか？'), findsOneWidget);
+      // The bilingual card: both texts, large, for showing (INT-05).
+      await tester.tap(find.byKey(const Key('interp-card')));
+      await settle(tester, r.clock, 20);
+      expect(
+        tester
+            .widget<SelectableText>(find.byKey(const Key('phrase-translation')))
+            .data,
+        '駅はどこですか？',
+      );
+      expect(
+        tester
+            .widget<SelectableText>(find.byKey(const Key('phrase-original')))
+            .data,
+        'Where is the station?',
+      );
+      Navigator.of(tester.element(find.byType(PhraseCard))).pop();
+      // The card's page slides away before the conversation can be tapped.
+      await settle(tester, r.clock, 50);
+      expect(find.byType(PhraseCard), findsNothing);
       // The languages stay as they are while it runs.
       expect(
         tester

@@ -1341,4 +1341,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get convTapToSpeakStatus => 'Chạm «Nói» khi bạn sẵn sàng.';
+
+  @override
+  String get interpShowCard => 'Hiện toàn màn hình';
 }
