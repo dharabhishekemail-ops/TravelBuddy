@@ -1357,4 +1357,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Afficher en plein écran';
+
+  @override
+  String get privacyTitle => 'Vos données et votre vie privée';
+
+  @override
+  String get privacySubtitle =>
+      'Ce qui reste sur ce téléphone, ce qui en sort, et comment le supprimer';
+
+  @override
+  String get privacyOnPhone => 'Conservé uniquement sur ce téléphone';
+
+  @override
+  String privacyMemories(String name) {
+    return 'Ce dont $name se souvient';
+  }
+
+  @override
+  String get privacyLeaves =>
+      'Ce qui quitte votre téléphone, seulement quand vous l\'utilisez';
+
+  @override
+  String privacyLina(String name) {
+    return 'Parler avec $name et l\'interprète : ce que vous dites est envoyé à Gemini de Google pour être répondu ou traduit. Le serveur de TravelBuddy ne le reçoit pas.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'Le visage vidéo de $name : seule la voix de $name est envoyée à Simli, qui anime son visage. Pas la vôtre.';
+  }
+
+  @override
+  String get privacyServer =>
+      'Le serveur de TravelBuddy : un code d\'installation aléatoire, pour compter l\'usage quotidien. Ni nom, ni voyage, ni paroles.';
+
+  @override
+  String get privacyBooking =>
+      'Chercher des vols et Chercher un hébergement : le lieu, les dates et le nombre de voyageurs sont envoyés au site du prestataire quand vous appuyez.';
+
+  @override
+  String get privacyNoTracking =>
+      'Pas de publicité, pas de pistage, pas d\'analyses.';
+
+  @override
+  String get privacyPermissions => 'Autorisations';
+
+  @override
+  String get privacyPermissionsText =>
+      'Le micro, l\'appareil photo, les photos et les notifications sont demandés à la première utilisation. Vous pouvez les modifier à tout moment.';
+
+  @override
+  String get privacyOpenSettings => 'Ouvrir les réglages du téléphone';
+
+  @override
+  String get privacyDelete => 'Tout supprimer';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Supprime vos voyages, votre portefeuille, les cartes enfant, les médicaments et leurs rappels, et ce dont $name se souvient. Les réglages restent.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Tout supprimer sur ce téléphone ? Cette action est irréversible.';
+
+  @override
+  String get privacyDeleted => 'Tout est supprimé.';
 }

@@ -268,6 +268,15 @@ class GuideProfile extends ChangeNotifier {
     notifyListeners();
   });
 
+  /// Lina forgets the traveler: her memories, the name she calls them and the
+  /// name and tone they chose for her (PRV-02: delete everything).
+  Future<void> eraseAll() async {
+    await setName(null);
+    await setCallMe(null);
+    await setTone(GuideTone.friendly);
+    await forgetAll();
+  }
+
   /// Forgets everything Lina remembers, set-aside copies included.  A copy
   /// the phone refuses to delete stays listed in the recovered notice, where
   /// it can be deleted again; the list itself is cleared either way.

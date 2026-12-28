@@ -1305,4 +1305,66 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get interpShowCard => '전체 화면으로 보여 주기';
+
+  @override
+  String get privacyTitle => '내 데이터와 개인정보';
+
+  @override
+  String get privacySubtitle => '이 휴대폰에 남는 것, 밖으로 나가는 것, 그리고 삭제';
+
+  @override
+  String get privacyOnPhone => '이 휴대폰에만 저장됨';
+
+  @override
+  String privacyMemories(String name) {
+    return '$name이(가) 기억하는 것';
+  }
+
+  @override
+  String get privacyLeaves => '사용할 때만 휴대폰 밖으로 나가는 것';
+
+  @override
+  String privacyLina(String name) {
+    return '$name와(과) 대화와 통역: 말한 내용은 답변이나 번역을 위해 Google의 Gemini로 전송됩니다. TravelBuddy 서버는 받지 않습니다.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return '$name의 영상 얼굴: $name 본인의 목소리만 Simli로 전송되어 얼굴을 움직입니다. 내 목소리는 전송되지 않습니다.';
+  }
+
+  @override
+  String get privacyServer =>
+      'TravelBuddy 서버: 하루 사용량을 세기 위한 무작위 설치 코드뿐입니다. 이름, 여행, 대화 내용은 없습니다.';
+
+  @override
+  String get privacyBooking =>
+      '항공편 찾기와 숙소 찾기: 탭하면 장소, 날짜, 여행자 수가 제공업체 사이트로 전송됩니다.';
+
+  @override
+  String get privacyNoTracking => '광고 없음, 추적 없음, 분석 없음.';
+
+  @override
+  String get privacyPermissions => '권한';
+
+  @override
+  String get privacyPermissionsText =>
+      '마이크, 카메라, 사진, 알림 권한은 처음 필요할 때 요청합니다. 언제든지 바꿀 수 있습니다.';
+
+  @override
+  String get privacyOpenSettings => '휴대폰 설정 열기';
+
+  @override
+  String get privacyDelete => '모두 삭제';
+
+  @override
+  String privacyDeleteText(String name) {
+    return '여행, 지갑, 어린이 카드, 약과 알림, 그리고 $name이(가) 기억하는 것을 삭제합니다. 설정은 남습니다.';
+  }
+
+  @override
+  String get privacyDeleteConfirm => '이 휴대폰의 모든 데이터를 삭제할까요? 되돌릴 수 없습니다.';
+
+  @override
+  String get privacyDeleted => '모두 삭제되었습니다.';
 }

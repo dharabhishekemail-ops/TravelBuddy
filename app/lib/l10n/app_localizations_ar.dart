@@ -1349,4 +1349,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get interpShowCard => 'عرض بملء الشاشة';
+
+  @override
+  String get privacyTitle => 'بياناتك وخصوصيتك';
+
+  @override
+  String get privacySubtitle => 'ما يبقى على هذا الهاتف، وما يغادره، وحذفه';
+
+  @override
+  String get privacyOnPhone => 'محفوظ على هذا الهاتف فقط';
+
+  @override
+  String privacyMemories(String name) {
+    return 'ما تتذكره $name';
+  }
+
+  @override
+  String get privacyLeaves => 'ما يغادر هاتفك، فقط عند استخدامه';
+
+  @override
+  String privacyLina(String name) {
+    return 'التحدث مع $name والمترجم: ما تقوله يُرسل إلى Gemini من Google للرد عليه أو ترجمته. ولا يتلقاه خادم TravelBuddy.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'الوجه المرئي لـ $name: يُرسل صوت $name فقط إلى Simli لتحريك وجهها. أما صوتك فلا.';
+  }
+
+  @override
+  String get privacyServer =>
+      'خادم TravelBuddy: رمز تثبيت عشوائي لحساب الاستخدام اليومي. لا اسم ولا رحلة ولا كلمات.';
+
+  @override
+  String get privacyBooking =>
+      'البحث عن رحلات طيران والبحث عن إقامة: يُرسل المكان والتواريخ وعدد المسافرين إلى موقع المزوّد عند النقر.';
+
+  @override
+  String get privacyNoTracking => 'لا إعلانات، ولا تتبّع، ولا تحليلات.';
+
+  @override
+  String get privacyPermissions => 'الأذونات';
+
+  @override
+  String get privacyPermissionsText =>
+      'يُطلب الميكروفون والكاميرا والصور والإشعارات عند الحاجة إليها أول مرة. ويمكنك تغييرها في أي وقت.';
+
+  @override
+  String get privacyOpenSettings => 'فتح إعدادات الهاتف';
+
+  @override
+  String get privacyDelete => 'حذف كل شيء';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'يحذف رحلاتك ومحفظتك وبطاقات الأطفال والأدوية وتذكيراتها وما تتذكره $name. وتبقى الإعدادات.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'حذف كل شيء على هذا الهاتف؟ لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get privacyDeleted => 'تم حذف كل شيء.';
 }

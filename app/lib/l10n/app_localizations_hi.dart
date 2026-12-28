@@ -1345,4 +1345,70 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get interpShowCard => 'पूरी स्क्रीन पर दिखाएँ';
+
+  @override
+  String get privacyTitle => 'आपका डेटा और गोपनीयता';
+
+  @override
+  String get privacySubtitle =>
+      'इस फ़ोन पर क्या रहता है, क्या बाहर जाता है, और उसे हटाना';
+
+  @override
+  String get privacyOnPhone => 'सिर्फ़ इसी फ़ोन पर रखा';
+
+  @override
+  String privacyMemories(String name) {
+    return '$name क्या याद रखती हैं';
+  }
+
+  @override
+  String get privacyLeaves =>
+      'आपके फ़ोन से क्या बाहर जाता है, सिर्फ़ जब आप इस्तेमाल करें';
+
+  @override
+  String privacyLina(String name) {
+    return '$name से बात और दुभाषिया: आप जो कहते हैं वह जवाब या अनुवाद के लिए Google के Gemini को जाता है। TravelBuddy का सर्वर उसे प्राप्त नहीं करता।';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return '$name का वीडियो चेहरा: सिर्फ़ $name की अपनी आवाज़ Simli को जाती है, जो उनका चेहरा हिलाता है। आपकी आवाज़ नहीं।';
+  }
+
+  @override
+  String get privacyServer =>
+      'TravelBuddy का सर्वर: रोज़ाना इस्तेमाल गिनने के लिए एक रैंडम इंस्टॉल कोड। कोई नाम, यात्रा या शब्द नहीं।';
+
+  @override
+  String get privacyBooking =>
+      'उड़ानें खोजें और ठहरने की जगह खोजें: टैप करने पर जगह, तारीखें और यात्रियों की संख्या प्रदाता की साइट पर जाती है।';
+
+  @override
+  String get privacyNoTracking =>
+      'कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं, कोई विश्लेषण नहीं।';
+
+  @override
+  String get privacyPermissions => 'अनुमतियाँ';
+
+  @override
+  String get privacyPermissionsText =>
+      'माइक्रोफ़ोन, कैमरा, फ़ोटो और सूचनाओं की अनुमति पहली बार ज़रूरत पड़ने पर माँगी जाती है। आप इन्हें कभी भी बदल सकते हैं।';
+
+  @override
+  String get privacyOpenSettings => 'फ़ोन की सेटिंग खोलें';
+
+  @override
+  String get privacyDelete => 'सब कुछ हटाएँ';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'आपकी यात्राएँ, वॉलेट, बच्चों के कार्ड, दवाएँ और उनके रिमाइंडर, और $name जो याद रखती हैं, सब हट जाता है। सेटिंग बनी रहती हैं।';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'इस फ़ोन पर सब कुछ हटाएँ? यह वापस नहीं होगा।';
+
+  @override
+  String get privacyDeleted => 'सब कुछ हटा दिया गया।';
 }

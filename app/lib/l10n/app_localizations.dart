@@ -2369,6 +2369,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show full screen'**
   String get interpShowCard;
+
+  /// Title of the data and privacy page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data and privacy'**
+  String get privacyTitle;
+
+  /// Subtitle of the page's row in More.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays on this phone, what leaves it, and deleting it'**
+  String get privacySubtitle;
+
+  /// Heading above the counts of stored data.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept only on this phone'**
+  String get privacyOnPhone;
+
+  /// Row: the guide's memories about the traveler.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} remembers'**
+  String privacyMemories(String name);
+
+  /// Heading above what is sent where.
+  ///
+  /// In en, this message translates to:
+  /// **'What leaves your phone, only when you use it'**
+  String get privacyLeaves;
+
+  /// What the conversation sends where.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk with {name} and the Interpreter: what you say goes to Google\'s Gemini to be answered or translated. TravelBuddy\'s server does not receive it.'**
+  String privacyLina(String name);
+
+  /// What the video face sends where.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s video face: only {name}\'s own voice goes to Simli, which moves her face. Your voice does not.'**
+  String privacyFace(String name);
+
+  /// What the app's own server receives.
+  ///
+  /// In en, this message translates to:
+  /// **'TravelBuddy\'s server: a random install code, to count daily use. No name, trip or words.'**
+  String get privacyServer;
+
+  /// What the booking links send.
+  ///
+  /// In en, this message translates to:
+  /// **'Find flights and Find stays: the place, dates and number of travelers go to the provider\'s site when you tap.'**
+  String get privacyBooking;
+
+  /// Statement on the data page.
+  ///
+  /// In en, this message translates to:
+  /// **'No advertising, no tracking, no analytics.'**
+  String get privacyNoTracking;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get privacyPermissions;
+
+  /// Explains permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone, camera, photos and notifications are asked for when first needed. You can change them at any time.'**
+  String get privacyPermissionsText;
+
+  /// Button that opens the app's page in the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get privacyOpenSettings;
+
+  /// Button and heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get privacyDelete;
+
+  /// Explains Delete everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes your trips, wallet, child cards, medicines and their reminders, and what {name} remembers. Settings stay.'**
+  String privacyDeleteText(String name);
+
+  /// Confirmation of Delete everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything on this phone? This cannot be undone.'**
+  String get privacyDeleteConfirm;
+
+  /// Shown after Delete everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is deleted.'**
+  String get privacyDeleted;
 }
 
 class _AppLocalizationsDelegate

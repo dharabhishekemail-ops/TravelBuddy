@@ -1288,6 +1288,66 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get interpShowCard => '全屏显示';
+
+  @override
+  String get privacyTitle => '你的数据和隐私';
+
+  @override
+  String get privacySubtitle => '哪些留在这部手机上、哪些会离开它，以及如何删除';
+
+  @override
+  String get privacyOnPhone => '只保存在这部手机上';
+
+  @override
+  String privacyMemories(String name) {
+    return '$name记住的内容';
+  }
+
+  @override
+  String get privacyLeaves => '只在你使用时才会离开手机的内容';
+
+  @override
+  String privacyLina(String name) {
+    return '与$name对话和口译：你说的话会发送到 Google 的 Gemini 进行回答或翻译。TravelBuddy 的服务器不会收到。';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return '$name的视频形象：只有$name自己的声音会发送到 Simli，用来驱动她的面部。你的声音不会。';
+  }
+
+  @override
+  String get privacyServer =>
+      'TravelBuddy 的服务器：一个随机安装码，用于统计每日使用次数。没有姓名、行程或对话内容。';
+
+  @override
+  String get privacyBooking => '查找航班和查找住宿：点按时，地点、日期和人数会发送到服务商的网站。';
+
+  @override
+  String get privacyNoTracking => '没有广告，没有跟踪，没有分析。';
+
+  @override
+  String get privacyPermissions => '权限';
+
+  @override
+  String get privacyPermissionsText => '麦克风、相机、照片和通知会在首次需要时请求。你可以随时更改。';
+
+  @override
+  String get privacyOpenSettings => '打开手机设置';
+
+  @override
+  String get privacyDelete => '全部删除';
+
+  @override
+  String privacyDeleteText(String name) {
+    return '删除你的行程、钱包、儿童卡、药品及其提醒，以及$name记住的内容。设置保留。';
+  }
+
+  @override
+  String get privacyDeleteConfirm => '删除这部手机上的所有内容？此操作无法撤销。';
+
+  @override
+  String get privacyDeleted => '已全部删除。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2573,4 +2633,64 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get interpShowCard => '全螢幕顯示';
+
+  @override
+  String get privacyTitle => '你的資料和隱私';
+
+  @override
+  String get privacySubtitle => '哪些留在這支手機上、哪些會離開它，以及如何刪除';
+
+  @override
+  String get privacyOnPhone => '只儲存在這支手機上';
+
+  @override
+  String privacyMemories(String name) {
+    return '$name記住的內容';
+  }
+
+  @override
+  String get privacyLeaves => '只在你使用時才會離開手機的內容';
+
+  @override
+  String privacyLina(String name) {
+    return '與$name對話和口譯：你說的話會傳送到 Google 的 Gemini 進行回答或翻譯。TravelBuddy 的伺服器不會收到。';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return '$name的視訊形象：只有$name自己的聲音會傳送到 Simli，用來驅動她的臉部。你的聲音不會。';
+  }
+
+  @override
+  String get privacyServer =>
+      'TravelBuddy 的伺服器：一個隨機安裝碼，用於統計每日使用次數。沒有姓名、行程或對話內容。';
+
+  @override
+  String get privacyBooking => '尋找航班和尋找住宿：點按時，地點、日期和人數會傳送到服務商的網站。';
+
+  @override
+  String get privacyNoTracking => '沒有廣告，沒有追蹤，沒有分析。';
+
+  @override
+  String get privacyPermissions => '權限';
+
+  @override
+  String get privacyPermissionsText => '麥克風、相機、照片和通知會在首次需要時請求。你可以隨時更改。';
+
+  @override
+  String get privacyOpenSettings => '開啟手機設定';
+
+  @override
+  String get privacyDelete => '全部刪除';
+
+  @override
+  String privacyDeleteText(String name) {
+    return '刪除你的行程、錢包、兒童卡、藥品及其提醒，以及$name記住的內容。設定保留。';
+  }
+
+  @override
+  String get privacyDeleteConfirm => '刪除這支手機上的所有內容？此操作無法復原。';
+
+  @override
+  String get privacyDeleted => '已全部刪除。';
 }

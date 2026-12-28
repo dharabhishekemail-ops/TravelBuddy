@@ -1352,4 +1352,68 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Mostrar a pantalla completa';
+
+  @override
+  String get privacyTitle => 'Tus datos y tu privacidad';
+
+  @override
+  String get privacySubtitle =>
+      'Qué se queda en este teléfono, qué sale de él y cómo borrarlo';
+
+  @override
+  String get privacyOnPhone => 'Guardado solo en este teléfono';
+
+  @override
+  String privacyMemories(String name) {
+    return 'Lo que $name recuerda';
+  }
+
+  @override
+  String get privacyLeaves => 'Lo que sale de tu teléfono, solo cuando lo usas';
+
+  @override
+  String privacyLina(String name) {
+    return 'Hablar con $name y el intérprete: lo que dices va a Gemini de Google para responder o traducir. El servidor de TravelBuddy no lo recibe.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'La cara en vídeo de $name: solo la voz de $name va a Simli, que mueve su cara. Tu voz no.';
+  }
+
+  @override
+  String get privacyServer =>
+      'El servidor de TravelBuddy: un código de instalación aleatorio para contar el uso diario. Ni nombre, ni viaje, ni palabras.';
+
+  @override
+  String get privacyBooking =>
+      'Buscar vuelos y Buscar alojamiento: el lugar, las fechas y el número de viajeros van al sitio del proveedor cuando tocas.';
+
+  @override
+  String get privacyNoTracking => 'Sin publicidad, sin rastreo, sin analítica.';
+
+  @override
+  String get privacyPermissions => 'Permisos';
+
+  @override
+  String get privacyPermissionsText =>
+      'El micrófono, la cámara, las fotos y las notificaciones se piden cuando se necesitan por primera vez. Puedes cambiarlos en cualquier momento.';
+
+  @override
+  String get privacyOpenSettings => 'Abrir los ajustes del teléfono';
+
+  @override
+  String get privacyDelete => 'Borrar todo';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Borra tus viajes, tu cartera, las tarjetas de niños, los medicamentos y sus recordatorios, y lo que $name recuerda. Los ajustes se mantienen.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      '¿Borrar todo lo de este teléfono? No se puede deshacer.';
+
+  @override
+  String get privacyDeleted => 'Todo está borrado.';
 }

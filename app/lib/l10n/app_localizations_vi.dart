@@ -1344,4 +1344,69 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Hiện toàn màn hình';
+
+  @override
+  String get privacyTitle => 'Dữ liệu và quyền riêng tư của bạn';
+
+  @override
+  String get privacySubtitle =>
+      'Những gì ở lại trên điện thoại này, những gì rời khỏi nó, và cách xóa';
+
+  @override
+  String get privacyOnPhone => 'Chỉ lưu trên điện thoại này';
+
+  @override
+  String privacyMemories(String name) {
+    return 'Những gì $name ghi nhớ';
+  }
+
+  @override
+  String get privacyLeaves => 'Những gì rời khỏi điện thoại, chỉ khi bạn dùng';
+
+  @override
+  String privacyLina(String name) {
+    return 'Trò chuyện với $name và Phiên dịch: những gì bạn nói được gửi đến Gemini của Google để trả lời hoặc dịch. Máy chủ của TravelBuddy không nhận được.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'Khuôn mặt video của $name: chỉ giọng của chính $name được gửi đến Simli để cử động khuôn mặt. Giọng của bạn thì không.';
+  }
+
+  @override
+  String get privacyServer =>
+      'Máy chủ của TravelBuddy: một mã cài đặt ngẫu nhiên để đếm lượt dùng hằng ngày. Không có tên, chuyến đi hay lời nói.';
+
+  @override
+  String get privacyBooking =>
+      'Tìm chuyến bay và Tìm chỗ ở: địa điểm, ngày và số người đi được gửi đến trang của nhà cung cấp khi bạn chạm.';
+
+  @override
+  String get privacyNoTracking =>
+      'Không quảng cáo, không theo dõi, không phân tích.';
+
+  @override
+  String get privacyPermissions => 'Quyền';
+
+  @override
+  String get privacyPermissionsText =>
+      'Micrô, máy ảnh, ảnh và thông báo được xin khi cần lần đầu. Bạn có thể thay đổi bất cứ lúc nào.';
+
+  @override
+  String get privacyOpenSettings => 'Mở cài đặt điện thoại';
+
+  @override
+  String get privacyDelete => 'Xóa tất cả';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Xóa chuyến đi, ví, thẻ trẻ em, thuốc và lời nhắc, cùng những gì $name ghi nhớ. Cài đặt vẫn giữ nguyên.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Xóa mọi thứ trên điện thoại này? Không thể hoàn tác.';
+
+  @override
+  String get privacyDeleted => 'Đã xóa tất cả.';
 }

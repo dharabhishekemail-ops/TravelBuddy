@@ -252,6 +252,20 @@ class TripBook extends ChangeNotifier {
   /// Erases every copy of unreadable data (PRV-02).
   /// Every copy is tried; if the phone refuses one, the rest still go and
   /// the error is passed on, and the notice stays.
+  /// Deletes every trip and traveler, every copy of unreadable data, and
+  /// the welcome's "seen" mark (PRV-02: delete everything).
+  Future<void> eraseAll() async {
+    await _change(() {
+      _trips.clear();
+      _travelers.clear();
+      _activeId = null;
+    });
+    await discardSetAside();
+    _welcomeSeenNow = false;
+    await removeStored(_prefs, welcomeKey);
+    notifyListeners();
+  }
+
   Future<void> discardSetAside() => _changes.run(() async {
     // One job in the change queue: a deletion's backup scrub can never
     // write a copy back after it was removed here.

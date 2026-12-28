@@ -1349,4 +1349,69 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Mostrar em tela cheia';
+
+  @override
+  String get privacyTitle => 'Seus dados e sua privacidade';
+
+  @override
+  String get privacySubtitle =>
+      'O que fica neste telefone, o que sai dele e como apagar';
+
+  @override
+  String get privacyOnPhone => 'Guardado só neste telefone';
+
+  @override
+  String privacyMemories(String name) {
+    return 'O que $name lembra';
+  }
+
+  @override
+  String get privacyLeaves => 'O que sai do seu telefone, só quando você usa';
+
+  @override
+  String privacyLina(String name) {
+    return 'Falar com $name e o Intérprete: o que você diz vai para o Gemini do Google para ser respondido ou traduzido. O servidor do TravelBuddy não recebe.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'O rosto em vídeo de $name: só a voz de $name vai para a Simli, que move o rosto dela. A sua voz não.';
+  }
+
+  @override
+  String get privacyServer =>
+      'O servidor do TravelBuddy: um código de instalação aleatório, para contar o uso diário. Sem nome, viagem ou palavras.';
+
+  @override
+  String get privacyBooking =>
+      'Procurar voos e Procurar hospedagem: o local, as datas e o número de viajantes vão para o site do fornecedor quando você toca.';
+
+  @override
+  String get privacyNoTracking =>
+      'Sem publicidade, sem rastreamento, sem análises.';
+
+  @override
+  String get privacyPermissions => 'Permissões';
+
+  @override
+  String get privacyPermissionsText =>
+      'Microfone, câmera, fotos e notificações são pedidos quando necessários pela primeira vez. Você pode mudá-los a qualquer momento.';
+
+  @override
+  String get privacyOpenSettings => 'Abrir os ajustes do telefone';
+
+  @override
+  String get privacyDelete => 'Apagar tudo';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Apaga suas viagens, carteira, cartões de crianças, remédios e seus lembretes, e o que $name lembra. Os ajustes ficam.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Apagar tudo deste telefone? Não é possível desfazer.';
+
+  @override
+  String get privacyDeleted => 'Tudo foi apagado.';
 }

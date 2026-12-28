@@ -1355,4 +1355,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Im Vollbild zeigen';
+
+  @override
+  String get privacyTitle => 'Deine Daten und Privatsphäre';
+
+  @override
+  String get privacySubtitle =>
+      'Was auf diesem Telefon bleibt, was es verlässt, und wie du es löschst';
+
+  @override
+  String get privacyOnPhone => 'Nur auf diesem Telefon gespeichert';
+
+  @override
+  String privacyMemories(String name) {
+    return 'Was $name sich merkt';
+  }
+
+  @override
+  String get privacyLeaves => 'Was dein Telefon verlässt, nur wenn du es nutzt';
+
+  @override
+  String privacyLina(String name) {
+    return 'Mit $name sprechen und der Dolmetscher: Was du sagst, geht an Gemini von Google, um beantwortet oder übersetzt zu werden. Der Server von TravelBuddy erhält es nicht.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'Das Videogesicht von $name: Nur die Stimme von $name geht an Simli, das ihr Gesicht bewegt. Deine Stimme nicht.';
+  }
+
+  @override
+  String get privacyServer =>
+      'Der Server von TravelBuddy: ein zufälliger Installationscode, um die tägliche Nutzung zu zählen. Kein Name, keine Reise, keine Worte.';
+
+  @override
+  String get privacyBooking =>
+      'Flüge suchen und Unterkünfte suchen: Ort, Daten und Anzahl der Reisenden gehen beim Tippen an die Website des Anbieters.';
+
+  @override
+  String get privacyNoTracking =>
+      'Keine Werbung, kein Tracking, keine Analysen.';
+
+  @override
+  String get privacyPermissions => 'Berechtigungen';
+
+  @override
+  String get privacyPermissionsText =>
+      'Mikrofon, Kamera, Fotos und Mitteilungen werden erst angefragt, wenn sie gebraucht werden. Du kannst sie jederzeit ändern.';
+
+  @override
+  String get privacyOpenSettings => 'Telefoneinstellungen öffnen';
+
+  @override
+  String get privacyDelete => 'Alles löschen';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Löscht deine Reisen, dein Wallet, Kinderkarten, Medikamente mit ihren Erinnerungen und was $name sich merkt. Die Einstellungen bleiben.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Alles auf diesem Telefon löschen? Das lässt sich nicht rückgängig machen.';
+
+  @override
+  String get privacyDeleted => 'Alles ist gelöscht.';
 }

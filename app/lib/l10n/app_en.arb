@@ -1877,5 +1877,93 @@
   "interpShowCard": "Show full screen",
   "@interpShowCard": {
     "description": "Button that shows the last translation in large text, to show to the other person."
+  },
+  "privacyTitle": "Your data and privacy",
+  "@privacyTitle": {
+    "description": "Title of the data and privacy page."
+  },
+  "privacySubtitle": "What stays on this phone, what leaves it, and deleting it",
+  "@privacySubtitle": {
+    "description": "Subtitle of the page's row in More."
+  },
+  "privacyOnPhone": "Kept only on this phone",
+  "@privacyOnPhone": {
+    "description": "Heading above the counts of stored data."
+  },
+  "privacyMemories": "What {name} remembers",
+  "@privacyMemories": {
+    "description": "Row: the guide's memories about the traveler.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLeaves": "What leaves your phone, only when you use it",
+  "@privacyLeaves": {
+    "description": "Heading above what is sent where."
+  },
+  "privacyLina": "Talk with {name} and the Interpreter: what you say goes to Google's Gemini to be answered or translated. TravelBuddy's server does not receive it.",
+  "@privacyLina": {
+    "description": "What the conversation sends where.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyFace": "{name}'s video face: only {name}'s own voice goes to Simli, which moves her face. Your voice does not.",
+  "@privacyFace": {
+    "description": "What the video face sends where.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyServer": "TravelBuddy's server: a random install code, to count daily use. No name, trip or words.",
+  "@privacyServer": {
+    "description": "What the app's own server receives."
+  },
+  "privacyBooking": "Find flights and Find stays: the place, dates and number of travelers go to the provider's site when you tap.",
+  "@privacyBooking": {
+    "description": "What the booking links send."
+  },
+  "privacyNoTracking": "No advertising, no tracking, no analytics.",
+  "@privacyNoTracking": {
+    "description": "Statement on the data page."
+  },
+  "privacyPermissions": "Permissions",
+  "@privacyPermissions": {
+    "description": "Heading."
+  },
+  "privacyPermissionsText": "The microphone, camera, photos and notifications are asked for when first needed. You can change them at any time.",
+  "@privacyPermissionsText": {
+    "description": "Explains permissions."
+  },
+  "privacyOpenSettings": "Open phone settings",
+  "@privacyOpenSettings": {
+    "description": "Button that opens the app's page in the phone's settings."
+  },
+  "privacyDelete": "Delete everything",
+  "@privacyDelete": {
+    "description": "Button and heading."
+  },
+  "privacyDeleteText": "Deletes your trips, wallet, child cards, medicines and their reminders, and what {name} remembers. Settings stay.",
+  "@privacyDeleteText": {
+    "description": "Explains Delete everything.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyDeleteConfirm": "Delete everything on this phone? This cannot be undone.",
+  "@privacyDeleteConfirm": {
+    "description": "Confirmation of Delete everything."
+  },
+  "privacyDeleted": "Everything is deleted.",
+  "@privacyDeleted": {
+    "description": "Shown after Delete everything."
   }
 }

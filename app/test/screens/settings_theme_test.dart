@@ -28,7 +28,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tab-more')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('more-settings')));
+    await scrollAndTap(tester, const Key('more-settings'));
     await tester.pumpAndSettle();
 
     Finder check(String mode) => find.descendant(

@@ -373,5 +373,22 @@
   "convSpeak": "Nói",
   "convDone": "Xong",
   "convTapToSpeakStatus": "Chạm «Nói» khi bạn sẵn sàng.",
-  "interpShowCard": "Hiện toàn màn hình"
+  "interpShowCard": "Hiện toàn màn hình",
+  "privacyTitle": "Dữ liệu và quyền riêng tư của bạn",
+  "privacySubtitle": "Những gì ở lại trên điện thoại này, những gì rời khỏi nó, và cách xóa",
+  "privacyOnPhone": "Chỉ lưu trên điện thoại này",
+  "privacyMemories": "Những gì {name} ghi nhớ",
+  "privacyLeaves": "Những gì rời khỏi điện thoại, chỉ khi bạn dùng",
+  "privacyLina": "Trò chuyện với {name} và Phiên dịch: những gì bạn nói được gửi đến Gemini của Google để trả lời hoặc dịch. Máy chủ của TravelBuddy không nhận được.",
+  "privacyFace": "Khuôn mặt video của {name}: chỉ giọng của chính {name} được gửi đến Simli để cử động khuôn mặt. Giọng của bạn thì không.",
+  "privacyServer": "Máy chủ của TravelBuddy: một mã cài đặt ngẫu nhiên để đếm lượt dùng hằng ngày. Không có tên, chuyến đi hay lời nói.",
+  "privacyBooking": "Tìm chuyến bay và Tìm chỗ ở: địa điểm, ngày và số người đi được gửi đến trang của nhà cung cấp khi bạn chạm.",
+  "privacyNoTracking": "Không quảng cáo, không theo dõi, không phân tích.",
+  "privacyPermissions": "Quyền",
+  "privacyPermissionsText": "Micrô, máy ảnh, ảnh và thông báo được xin khi cần lần đầu. Bạn có thể thay đổi bất cứ lúc nào.",
+  "privacyOpenSettings": "Mở cài đặt điện thoại",
+  "privacyDelete": "Xóa tất cả",
+  "privacyDeleteText": "Xóa chuyến đi, ví, thẻ trẻ em, thuốc và lời nhắc, cùng những gì {name} ghi nhớ. Cài đặt vẫn giữ nguyên.",
+  "privacyDeleteConfirm": "Xóa mọi thứ trên điện thoại này? Không thể hoàn tác.",
+  "privacyDeleted": "Đã xóa tất cả."
 }

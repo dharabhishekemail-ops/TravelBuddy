@@ -405,6 +405,15 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
     }
   }
 
+  /// Deletes every record, its photo and its backup copies, then every copy
+  /// of unreadable data (PRV-02: delete everything).
+  Future<void> eraseAll() async {
+    for (final id in [for (final r in _records) idOf(r)]) {
+      await delete(id);
+    }
+    await discardSetAside();
+  }
+
   /// Erases every copy of unreadable data (PRV-02).
   Future<void> discardSetAside() => _changes.run(() async {
     if (_pendingBackup != null) {

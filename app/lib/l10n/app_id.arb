@@ -373,5 +373,22 @@
   "convSpeak": "Bicara",
   "convDone": "Selesai",
   "convTapToSpeakStatus": "Ketuk «Bicara» saat Anda siap.",
-  "interpShowCard": "Tampilkan layar penuh"
+  "interpShowCard": "Tampilkan layar penuh",
+  "privacyTitle": "Data dan privasi Anda",
+  "privacySubtitle": "Apa yang tetap di ponsel ini, apa yang keluar, dan cara menghapusnya",
+  "privacyOnPhone": "Hanya disimpan di ponsel ini",
+  "privacyMemories": "Yang diingat {name}",
+  "privacyLeaves": "Yang keluar dari ponsel Anda, hanya saat Anda menggunakannya",
+  "privacyLina": "Bicara dengan {name} dan Penerjemah: yang Anda ucapkan dikirim ke Gemini dari Google untuk dijawab atau diterjemahkan. Server TravelBuddy tidak menerimanya.",
+  "privacyFace": "Wajah video {name}: hanya suara {name} sendiri yang dikirim ke Simli, yang menggerakkan wajahnya. Suara Anda tidak.",
+  "privacyServer": "Server TravelBuddy: kode instalasi acak untuk menghitung penggunaan harian. Tanpa nama, perjalanan, atau kata-kata.",
+  "privacyBooking": "Cari penerbangan dan Cari penginapan: tempat, tanggal, dan jumlah pelancong dikirim ke situs penyedia saat Anda mengetuk.",
+  "privacyNoTracking": "Tanpa iklan, tanpa pelacakan, tanpa analitik.",
+  "privacyPermissions": "Izin",
+  "privacyPermissionsText": "Mikrofon, kamera, foto, dan notifikasi diminta saat pertama kali diperlukan. Anda bisa mengubahnya kapan saja.",
+  "privacyOpenSettings": "Buka pengaturan ponsel",
+  "privacyDelete": "Hapus semuanya",
+  "privacyDeleteText": "Menghapus perjalanan, dompet, kartu anak, obat dan pengingatnya, serta yang diingat {name}. Pengaturan tetap.",
+  "privacyDeleteConfirm": "Hapus semua yang ada di ponsel ini? Ini tidak dapat dibatalkan.",
+  "privacyDeleted": "Semuanya telah dihapus."
 }

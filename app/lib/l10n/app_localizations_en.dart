@@ -1344,4 +1344,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Show full screen';
+
+  @override
+  String get privacyTitle => 'Your data and privacy';
+
+  @override
+  String get privacySubtitle =>
+      'What stays on this phone, what leaves it, and deleting it';
+
+  @override
+  String get privacyOnPhone => 'Kept only on this phone';
+
+  @override
+  String privacyMemories(String name) {
+    return 'What $name remembers';
+  }
+
+  @override
+  String get privacyLeaves => 'What leaves your phone, only when you use it';
+
+  @override
+  String privacyLina(String name) {
+    return 'Talk with $name and the Interpreter: what you say goes to Google\'s Gemini to be answered or translated. TravelBuddy\'s server does not receive it.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return '$name\'s video face: only $name\'s own voice goes to Simli, which moves her face. Your voice does not.';
+  }
+
+  @override
+  String get privacyServer =>
+      'TravelBuddy\'s server: a random install code, to count daily use. No name, trip or words.';
+
+  @override
+  String get privacyBooking =>
+      'Find flights and Find stays: the place, dates and number of travelers go to the provider\'s site when you tap.';
+
+  @override
+  String get privacyNoTracking => 'No advertising, no tracking, no analytics.';
+
+  @override
+  String get privacyPermissions => 'Permissions';
+
+  @override
+  String get privacyPermissionsText =>
+      'The microphone, camera, photos and notifications are asked for when first needed. You can change them at any time.';
+
+  @override
+  String get privacyOpenSettings => 'Open phone settings';
+
+  @override
+  String get privacyDelete => 'Delete everything';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Deletes your trips, wallet, child cards, medicines and their reminders, and what $name remembers. Settings stay.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Delete everything on this phone? This cannot be undone.';
+
+  @override
+  String get privacyDeleted => 'Everything is deleted.';
 }

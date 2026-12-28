@@ -373,5 +373,22 @@
   "convSpeak": "Hablar",
   "convDone": "Listo",
   "convTapToSpeakStatus": "Toca «Hablar» cuando estés listo.",
-  "interpShowCard": "Mostrar a pantalla completa"
+  "interpShowCard": "Mostrar a pantalla completa",
+  "privacyTitle": "Tus datos y tu privacidad",
+  "privacySubtitle": "Qué se queda en este teléfono, qué sale de él y cómo borrarlo",
+  "privacyOnPhone": "Guardado solo en este teléfono",
+  "privacyMemories": "Lo que {name} recuerda",
+  "privacyLeaves": "Lo que sale de tu teléfono, solo cuando lo usas",
+  "privacyLina": "Hablar con {name} y el intérprete: lo que dices va a Gemini de Google para responder o traducir. El servidor de TravelBuddy no lo recibe.",
+  "privacyFace": "La cara en vídeo de {name}: solo la voz de {name} va a Simli, que mueve su cara. Tu voz no.",
+  "privacyServer": "El servidor de TravelBuddy: un código de instalación aleatorio para contar el uso diario. Ni nombre, ni viaje, ni palabras.",
+  "privacyBooking": "Buscar vuelos y Buscar alojamiento: el lugar, las fechas y el número de viajeros van al sitio del proveedor cuando tocas.",
+  "privacyNoTracking": "Sin publicidad, sin rastreo, sin analítica.",
+  "privacyPermissions": "Permisos",
+  "privacyPermissionsText": "El micrófono, la cámara, las fotos y las notificaciones se piden cuando se necesitan por primera vez. Puedes cambiarlos en cualquier momento.",
+  "privacyOpenSettings": "Abrir los ajustes del teléfono",
+  "privacyDelete": "Borrar todo",
+  "privacyDeleteText": "Borra tus viajes, tu cartera, las tarjetas de niños, los medicamentos y sus recordatorios, y lo que {name} recuerda. Los ajustes se mantienen.",
+  "privacyDeleteConfirm": "¿Borrar todo lo de este teléfono? No se puede deshacer.",
+  "privacyDeleted": "Todo está borrado."
 }

@@ -81,6 +81,15 @@ class MedicationBook extends ChangeNotifier {
   /// Erases every copy of unreadable data (PRV-02).
   /// Every copy is tried; if the phone refuses one, the rest still go and
   /// the error is passed on, and the notice stays.
+  /// Deletes every plan with its history and reminders, and every copy of
+  /// unreadable data (PRV-02: delete everything).
+  Future<void> eraseAll() async {
+    for (final id in [for (final p in _plans) p.id]) {
+      await deletePlan(id);
+    }
+    await discardSetAside();
+  }
+
   Future<void> discardSetAside() => _changes.run(() async {
     // One job in the change queue: a deletion's backup scrub can never
     // write a copy back after it was removed here.

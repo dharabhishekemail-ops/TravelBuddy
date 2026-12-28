@@ -373,5 +373,22 @@
   "convSpeak": "Konuş",
   "convDone": "Bitti",
   "convTapToSpeakStatus": "Hazır olduğunuzda «Konuş»a dokunun.",
-  "interpShowCard": "Tam ekran göster"
+  "interpShowCard": "Tam ekran göster",
+  "privacyTitle": "Verileriniz ve gizliliğiniz",
+  "privacySubtitle": "Bu telefonda ne kalır, ne dışarı çıkar ve nasıl silinir",
+  "privacyOnPhone": "Yalnızca bu telefonda saklanır",
+  "privacyMemories": "{name} neleri hatırlıyor",
+  "privacyLeaves": "Telefonunuzdan yalnızca kullandığınızda çıkanlar",
+  "privacyLina": "{name} ile konuşma ve Tercüman: söyledikleriniz yanıtlanmak veya çevrilmek üzere Google'ın Gemini'sine gider. TravelBuddy'nin sunucusu bunları almaz.",
+  "privacyFace": "{name} adlı rehberin video yüzü: yalnızca {name} adlı rehberin kendi sesi, yüzünü hareket ettiren Simli'ye gider. Sizin sesiniz gitmez.",
+  "privacyServer": "TravelBuddy'nin sunucusu: günlük kullanımı saymak için rastgele bir kurulum kodu. Ad, gezi veya söz yok.",
+  "privacyBooking": "Uçuş ara ve Konaklama ara: dokunduğunuzda yer, tarihler ve yolcu sayısı sağlayıcının sitesine gider.",
+  "privacyNoTracking": "Reklam yok, izleme yok, analiz yok.",
+  "privacyPermissions": "İzinler",
+  "privacyPermissionsText": "Mikrofon, kamera, fotoğraflar ve bildirimler ilk gerektiğinde istenir. İstediğiniz zaman değiştirebilirsiniz.",
+  "privacyOpenSettings": "Telefon ayarlarını aç",
+  "privacyDelete": "Her şeyi sil",
+  "privacyDeleteText": "Gezilerinizi, cüzdanınızı, çocuk kartlarını, ilaçları ve hatırlatıcılarını ve {name} adlı rehberin hatırladıklarını siler. Ayarlar kalır.",
+  "privacyDeleteConfirm": "Bu telefondaki her şey silinsin mi? Bu geri alınamaz.",
+  "privacyDeleted": "Her şey silindi."
 }

@@ -1337,4 +1337,68 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get interpShowCard => 'แสดงเต็มหน้าจอ';
+
+  @override
+  String get privacyTitle => 'ข้อมูลและความเป็นส่วนตัวของคุณ';
+
+  @override
+  String get privacySubtitle =>
+      'สิ่งที่อยู่ในโทรศัพท์นี้ สิ่งที่ออกไปภายนอก และการลบ';
+
+  @override
+  String get privacyOnPhone => 'เก็บไว้ในโทรศัพท์นี้เท่านั้น';
+
+  @override
+  String privacyMemories(String name) {
+    return 'สิ่งที่ $name จำไว้';
+  }
+
+  @override
+  String get privacyLeaves => 'สิ่งที่ออกจากโทรศัพท์ของคุณ เฉพาะเมื่อคุณใช้งาน';
+
+  @override
+  String privacyLina(String name) {
+    return 'คุยกับ $name และล่าม: สิ่งที่คุณพูดจะส่งไปยัง Gemini ของ Google เพื่อตอบหรือแปล เซิร์ฟเวอร์ของ TravelBuddy ไม่ได้รับข้อมูลนั้น';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'ใบหน้าวิดีโอของ $name: มีเพียงเสียงของ $name เองที่ส่งไปยัง Simli เพื่อขยับใบหน้า เสียงของคุณไม่ได้ส่งไป';
+  }
+
+  @override
+  String get privacyServer =>
+      'เซิร์ฟเวอร์ของ TravelBuddy: รหัสการติดตั้งแบบสุ่มเพื่อนับการใช้งานรายวัน ไม่มีชื่อ ทริป หรือคำพูด';
+
+  @override
+  String get privacyBooking =>
+      'ค้นหาเที่ยวบินและค้นหาที่พัก: สถานที่ วันที่ และจำนวนผู้เดินทางจะส่งไปยังเว็บไซต์ของผู้ให้บริการเมื่อคุณแตะ';
+
+  @override
+  String get privacyNoTracking => 'ไม่มีโฆษณา ไม่มีการติดตาม ไม่มีการวิเคราะห์';
+
+  @override
+  String get privacyPermissions => 'สิทธิ์';
+
+  @override
+  String get privacyPermissionsText =>
+      'ไมโครโฟน กล้อง รูปภาพ และการแจ้งเตือน จะขอเมื่อจำเป็นครั้งแรก คุณเปลี่ยนได้ทุกเมื่อ';
+
+  @override
+  String get privacyOpenSettings => 'เปิดการตั้งค่าโทรศัพท์';
+
+  @override
+  String get privacyDelete => 'ลบทั้งหมด';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'ลบทริป กระเป๋า บัตรเด็ก ยาและการแจ้งเตือน และสิ่งที่ $name จำไว้ การตั้งค่ายังคงอยู่';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'ลบทุกอย่างในโทรศัพท์นี้หรือไม่ ไม่สามารถย้อนกลับได้';
+
+  @override
+  String get privacyDeleted => 'ลบทั้งหมดแล้ว';
 }

@@ -491,6 +491,8 @@ void main() {
       // Child cards and the wallet (PhotoRecordBook).
       'save',
       'delete',
+      // Delete everything (PRV-02).
+      'eraseAll',
     ];
     const owners = {
       'core/app_actions.dart',
@@ -505,7 +507,7 @@ void main() {
 
     test('screens change data only through actions', () {
       final pattern = RegExp(
-        r'\b(?:book|settings|medication|cards|profile|guide|wallet)\s*\.\s*'
+        r'\b(?:book|settings|medication|cards|profile|guide|wallet|trips|childCards)\s*\.\s*'
         '(${mutators.join('|')})'
         r'\s*\(',
       );

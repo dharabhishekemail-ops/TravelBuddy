@@ -1346,4 +1346,70 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Tampilkan layar penuh';
+
+  @override
+  String get privacyTitle => 'Data dan privasi Anda';
+
+  @override
+  String get privacySubtitle =>
+      'Apa yang tetap di ponsel ini, apa yang keluar, dan cara menghapusnya';
+
+  @override
+  String get privacyOnPhone => 'Hanya disimpan di ponsel ini';
+
+  @override
+  String privacyMemories(String name) {
+    return 'Yang diingat $name';
+  }
+
+  @override
+  String get privacyLeaves =>
+      'Yang keluar dari ponsel Anda, hanya saat Anda menggunakannya';
+
+  @override
+  String privacyLina(String name) {
+    return 'Bicara dengan $name dan Penerjemah: yang Anda ucapkan dikirim ke Gemini dari Google untuk dijawab atau diterjemahkan. Server TravelBuddy tidak menerimanya.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'Wajah video $name: hanya suara $name sendiri yang dikirim ke Simli, yang menggerakkan wajahnya. Suara Anda tidak.';
+  }
+
+  @override
+  String get privacyServer =>
+      'Server TravelBuddy: kode instalasi acak untuk menghitung penggunaan harian. Tanpa nama, perjalanan, atau kata-kata.';
+
+  @override
+  String get privacyBooking =>
+      'Cari penerbangan dan Cari penginapan: tempat, tanggal, dan jumlah pelancong dikirim ke situs penyedia saat Anda mengetuk.';
+
+  @override
+  String get privacyNoTracking =>
+      'Tanpa iklan, tanpa pelacakan, tanpa analitik.';
+
+  @override
+  String get privacyPermissions => 'Izin';
+
+  @override
+  String get privacyPermissionsText =>
+      'Mikrofon, kamera, foto, dan notifikasi diminta saat pertama kali diperlukan. Anda bisa mengubahnya kapan saja.';
+
+  @override
+  String get privacyOpenSettings => 'Buka pengaturan ponsel';
+
+  @override
+  String get privacyDelete => 'Hapus semuanya';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Menghapus perjalanan, dompet, kartu anak, obat dan pengingatnya, serta yang diingat $name. Pengaturan tetap.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Hapus semua yang ada di ponsel ini? Ini tidak dapat dibatalkan.';
+
+  @override
+  String get privacyDeleted => 'Semuanya telah dihapus.';
 }

@@ -373,5 +373,22 @@
   "convSpeak": "تحدّث",
   "convDone": "تم",
   "convTapToSpeakStatus": "انقر «تحدّث» عندما تكون جاهزًا.",
-  "interpShowCard": "عرض بملء الشاشة"
+  "interpShowCard": "عرض بملء الشاشة",
+  "privacyTitle": "بياناتك وخصوصيتك",
+  "privacySubtitle": "ما يبقى على هذا الهاتف، وما يغادره، وحذفه",
+  "privacyOnPhone": "محفوظ على هذا الهاتف فقط",
+  "privacyMemories": "ما تتذكره {name}",
+  "privacyLeaves": "ما يغادر هاتفك، فقط عند استخدامه",
+  "privacyLina": "التحدث مع {name} والمترجم: ما تقوله يُرسل إلى Gemini من Google للرد عليه أو ترجمته. ولا يتلقاه خادم TravelBuddy.",
+  "privacyFace": "الوجه المرئي لـ {name}: يُرسل صوت {name} فقط إلى Simli لتحريك وجهها. أما صوتك فلا.",
+  "privacyServer": "خادم TravelBuddy: رمز تثبيت عشوائي لحساب الاستخدام اليومي. لا اسم ولا رحلة ولا كلمات.",
+  "privacyBooking": "البحث عن رحلات طيران والبحث عن إقامة: يُرسل المكان والتواريخ وعدد المسافرين إلى موقع المزوّد عند النقر.",
+  "privacyNoTracking": "لا إعلانات، ولا تتبّع، ولا تحليلات.",
+  "privacyPermissions": "الأذونات",
+  "privacyPermissionsText": "يُطلب الميكروفون والكاميرا والصور والإشعارات عند الحاجة إليها أول مرة. ويمكنك تغييرها في أي وقت.",
+  "privacyOpenSettings": "فتح إعدادات الهاتف",
+  "privacyDelete": "حذف كل شيء",
+  "privacyDeleteText": "يحذف رحلاتك ومحفظتك وبطاقات الأطفال والأدوية وتذكيراتها وما تتذكره {name}. وتبقى الإعدادات.",
+  "privacyDeleteConfirm": "حذف كل شيء على هذا الهاتف؟ لا يمكن التراجع عن ذلك.",
+  "privacyDeleted": "تم حذف كل شيء."
 }

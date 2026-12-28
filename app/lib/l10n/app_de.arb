@@ -373,5 +373,22 @@
   "convSpeak": "Sprechen",
   "convDone": "Fertig",
   "convTapToSpeakStatus": "Tippe auf „Sprechen“, wenn du bereit bist.",
-  "interpShowCard": "Im Vollbild zeigen"
+  "interpShowCard": "Im Vollbild zeigen",
+  "privacyTitle": "Deine Daten und Privatsphäre",
+  "privacySubtitle": "Was auf diesem Telefon bleibt, was es verlässt, und wie du es löschst",
+  "privacyOnPhone": "Nur auf diesem Telefon gespeichert",
+  "privacyMemories": "Was {name} sich merkt",
+  "privacyLeaves": "Was dein Telefon verlässt, nur wenn du es nutzt",
+  "privacyLina": "Mit {name} sprechen und der Dolmetscher: Was du sagst, geht an Gemini von Google, um beantwortet oder übersetzt zu werden. Der Server von TravelBuddy erhält es nicht.",
+  "privacyFace": "Das Videogesicht von {name}: Nur die Stimme von {name} geht an Simli, das ihr Gesicht bewegt. Deine Stimme nicht.",
+  "privacyServer": "Der Server von TravelBuddy: ein zufälliger Installationscode, um die tägliche Nutzung zu zählen. Kein Name, keine Reise, keine Worte.",
+  "privacyBooking": "Flüge suchen und Unterkünfte suchen: Ort, Daten und Anzahl der Reisenden gehen beim Tippen an die Website des Anbieters.",
+  "privacyNoTracking": "Keine Werbung, kein Tracking, keine Analysen.",
+  "privacyPermissions": "Berechtigungen",
+  "privacyPermissionsText": "Mikrofon, Kamera, Fotos und Mitteilungen werden erst angefragt, wenn sie gebraucht werden. Du kannst sie jederzeit ändern.",
+  "privacyOpenSettings": "Telefoneinstellungen öffnen",
+  "privacyDelete": "Alles löschen",
+  "privacyDeleteText": "Löscht deine Reisen, dein Wallet, Kinderkarten, Medikamente mit ihren Erinnerungen und was {name} sich merkt. Die Einstellungen bleiben.",
+  "privacyDeleteConfirm": "Alles auf diesem Telefon löschen? Das lässt sich nicht rückgängig machen.",
+  "privacyDeleted": "Alles ist gelöscht."
 }

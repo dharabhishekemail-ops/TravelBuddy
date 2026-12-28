@@ -19,6 +19,18 @@ import UserNotifications
     // Lina's live voice (WP-11): lower other audio while she speaks and give it back afterwards.  The raw-audio
     // player (flutter_pcm_sound) sets a plain playback session and never releases it, which would leave the
     // traveler's music paused.
+    // Your data and privacy (WP-23): "Open phone settings" shows this app's page in Settings.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TravelBuddySettings") {
+      let channel = FlutterMethodChannel(
+        name: "travelbuddy/settings", binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        guard call.method == "open", let url = URL(string: UIApplication.openSettingsURLString) else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        UIApplication.shared.open(url, options: [:]) { opened in result(opened) }
+      }
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TravelBuddyAudioFocus") {
       let channel = FlutterMethodChannel(
         name: "travelbuddy/audio_focus", binaryMessenger: registrar.messenger())

@@ -373,5 +373,22 @@
   "convSpeak": "話す",
   "convDone": "完了",
   "convTapToSpeakStatus": "準備ができたら「話す」をタップしてください。",
-  "interpShowCard": "全画面で見せる"
+  "interpShowCard": "全画面で見せる",
+  "privacyTitle": "あなたのデータとプライバシー",
+  "privacySubtitle": "この端末に残るもの、外に出るもの、そして削除",
+  "privacyOnPhone": "この端末にのみ保存",
+  "privacyMemories": "{name}が覚えていること",
+  "privacyLeaves": "使うときだけ、端末の外に出るもの",
+  "privacyLina": "{name}との会話と通訳：話した内容は、返答や翻訳のためGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。",
+  "privacyFace": "{name}のビデオの顔：{name}自身の声だけがSimliに送られ、顔を動かします。あなたの声は送られません。",
+  "privacyServer": "TravelBuddyのサーバー：1日の利用回数を数えるためのランダムなインストールコードだけ。名前・旅行・会話は送られません。",
+  "privacyBooking": "航空券を探す・宿泊先を探す：タップしたときに、場所・日付・人数が提供元のサイトに送られます。",
+  "privacyNoTracking": "広告なし、トラッキングなし、分析なし。",
+  "privacyPermissions": "許可",
+  "privacyPermissionsText": "マイク、カメラ、写真、通知の許可は、初めて必要になったときに求めます。いつでも変更できます。",
+  "privacyOpenSettings": "端末の設定を開く",
+  "privacyDelete": "すべて削除",
+  "privacyDeleteText": "旅行、ウォレット、子どもカード、薬とそのリマインダー、そして{name}が覚えていることを削除します。設定は残ります。",
+  "privacyDeleteConfirm": "この端末のデータをすべて削除しますか？元に戻せません。",
+  "privacyDeleted": "すべて削除しました。"
 }

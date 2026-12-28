@@ -1341,4 +1341,69 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get interpShowCard => 'পুরো স্ক্রিনে দেখান';
+
+  @override
+  String get privacyTitle => 'আপনার ডেটা ও গোপনীয়তা';
+
+  @override
+  String get privacySubtitle =>
+      'এই ফোনে কী থাকে, কী বাইরে যায়, এবং তা মুছে ফেলা';
+
+  @override
+  String get privacyOnPhone => 'শুধু এই ফোনে রাখা';
+
+  @override
+  String privacyMemories(String name) {
+    return '$name যা মনে রাখেন';
+  }
+
+  @override
+  String get privacyLeaves => 'ব্যবহার করলে তবেই যা আপনার ফোন থেকে বাইরে যায়';
+
+  @override
+  String privacyLina(String name) {
+    return '$name-এর সঙ্গে কথা ও দোভাষী: আপনি যা বলেন তা উত্তর বা অনুবাদের জন্য Google-এর Gemini-তে যায়। TravelBuddy-র সার্ভার তা পায় না।';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return '$name-এর ভিডিও মুখ: শুধু $name-এর নিজের কণ্ঠ Simli-তে যায়, যা তাঁর মুখ নাড়ায়। আপনার কণ্ঠ যায় না।';
+  }
+
+  @override
+  String get privacyServer =>
+      'TravelBuddy-র সার্ভার: দৈনিক ব্যবহার গোনার জন্য একটি এলোমেলো ইনস্টল কোড। কোনো নাম, ভ্রমণ বা কথা নয়।';
+
+  @override
+  String get privacyBooking =>
+      'ফ্লাইট খুঁজুন ও থাকার জায়গা খুঁজুন: ট্যাপ করলে জায়গা, তারিখ ও যাত্রীর সংখ্যা প্রদানকারীর সাইটে যায়।';
+
+  @override
+  String get privacyNoTracking =>
+      'কোনো বিজ্ঞাপন নয়, ট্র্যাকিং নয়, বিশ্লেষণ নয়।';
+
+  @override
+  String get privacyPermissions => 'অনুমতি';
+
+  @override
+  String get privacyPermissionsText =>
+      'মাইক্রোফোন, ক্যামেরা, ছবি ও বিজ্ঞপ্তির অনুমতি প্রথম প্রয়োজনের সময় চাওয়া হয়। আপনি যেকোনো সময় এগুলো বদলাতে পারেন।';
+
+  @override
+  String get privacyOpenSettings => 'ফোনের সেটিংস খুলুন';
+
+  @override
+  String get privacyDelete => 'সব মুছে ফেলুন';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'আপনার ভ্রমণ, ওয়ালেট, শিশু কার্ড, ওষুধ ও তার রিমাইন্ডার, এবং $name যা মনে রাখেন তা মুছে ফেলে। সেটিংস থেকে যায়।';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'এই ফোনের সব মুছে ফেলবেন? এটি ফেরানো যাবে না।';
+
+  @override
+  String get privacyDeleted => 'সব মুছে ফেলা হয়েছে।';
 }

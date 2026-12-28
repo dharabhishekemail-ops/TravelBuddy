@@ -1343,4 +1343,69 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Tam ekran göster';
+
+  @override
+  String get privacyTitle => 'Verileriniz ve gizliliğiniz';
+
+  @override
+  String get privacySubtitle =>
+      'Bu telefonda ne kalır, ne dışarı çıkar ve nasıl silinir';
+
+  @override
+  String get privacyOnPhone => 'Yalnızca bu telefonda saklanır';
+
+  @override
+  String privacyMemories(String name) {
+    return '$name neleri hatırlıyor';
+  }
+
+  @override
+  String get privacyLeaves =>
+      'Telefonunuzdan yalnızca kullandığınızda çıkanlar';
+
+  @override
+  String privacyLina(String name) {
+    return '$name ile konuşma ve Tercüman: söyledikleriniz yanıtlanmak veya çevrilmek üzere Google\'ın Gemini\'sine gider. TravelBuddy\'nin sunucusu bunları almaz.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return '$name adlı rehberin video yüzü: yalnızca $name adlı rehberin kendi sesi, yüzünü hareket ettiren Simli\'ye gider. Sizin sesiniz gitmez.';
+  }
+
+  @override
+  String get privacyServer =>
+      'TravelBuddy\'nin sunucusu: günlük kullanımı saymak için rastgele bir kurulum kodu. Ad, gezi veya söz yok.';
+
+  @override
+  String get privacyBooking =>
+      'Uçuş ara ve Konaklama ara: dokunduğunuzda yer, tarihler ve yolcu sayısı sağlayıcının sitesine gider.';
+
+  @override
+  String get privacyNoTracking => 'Reklam yok, izleme yok, analiz yok.';
+
+  @override
+  String get privacyPermissions => 'İzinler';
+
+  @override
+  String get privacyPermissionsText =>
+      'Mikrofon, kamera, fotoğraflar ve bildirimler ilk gerektiğinde istenir. İstediğiniz zaman değiştirebilirsiniz.';
+
+  @override
+  String get privacyOpenSettings => 'Telefon ayarlarını aç';
+
+  @override
+  String get privacyDelete => 'Her şeyi sil';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Gezilerinizi, cüzdanınızı, çocuk kartlarını, ilaçları ve hatırlatıcılarını ve $name adlı rehberin hatırladıklarını siler. Ayarlar kalır.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Bu telefondaki her şey silinsin mi? Bu geri alınamaz.';
+
+  @override
+  String get privacyDeleted => 'Her şey silindi.';
 }

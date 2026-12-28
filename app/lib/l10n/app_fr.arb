@@ -373,5 +373,22 @@
   "convSpeak": "Parler",
   "convDone": "Terminé",
   "convTapToSpeakStatus": "Appuyez sur « Parler » quand vous êtes prêt.",
-  "interpShowCard": "Afficher en plein écran"
+  "interpShowCard": "Afficher en plein écran",
+  "privacyTitle": "Vos données et votre vie privée",
+  "privacySubtitle": "Ce qui reste sur ce téléphone, ce qui en sort, et comment le supprimer",
+  "privacyOnPhone": "Conservé uniquement sur ce téléphone",
+  "privacyMemories": "Ce dont {name} se souvient",
+  "privacyLeaves": "Ce qui quitte votre téléphone, seulement quand vous l'utilisez",
+  "privacyLina": "Parler avec {name} et l'interprète : ce que vous dites est envoyé à Gemini de Google pour être répondu ou traduit. Le serveur de TravelBuddy ne le reçoit pas.",
+  "privacyFace": "Le visage vidéo de {name} : seule la voix de {name} est envoyée à Simli, qui anime son visage. Pas la vôtre.",
+  "privacyServer": "Le serveur de TravelBuddy : un code d'installation aléatoire, pour compter l'usage quotidien. Ni nom, ni voyage, ni paroles.",
+  "privacyBooking": "Chercher des vols et Chercher un hébergement : le lieu, les dates et le nombre de voyageurs sont envoyés au site du prestataire quand vous appuyez.",
+  "privacyNoTracking": "Pas de publicité, pas de pistage, pas d'analyses.",
+  "privacyPermissions": "Autorisations",
+  "privacyPermissionsText": "Le micro, l'appareil photo, les photos et les notifications sont demandés à la première utilisation. Vous pouvez les modifier à tout moment.",
+  "privacyOpenSettings": "Ouvrir les réglages du téléphone",
+  "privacyDelete": "Tout supprimer",
+  "privacyDeleteText": "Supprime vos voyages, votre portefeuille, les cartes enfant, les médicaments et leurs rappels, et ce dont {name} se souvient. Les réglages restent.",
+  "privacyDeleteConfirm": "Tout supprimer sur ce téléphone ? Cette action est irréversible.",
+  "privacyDeleted": "Tout est supprimé."
 }

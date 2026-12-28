@@ -1356,4 +1356,70 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Показать на весь экран';
+
+  @override
+  String get privacyTitle => 'Ваши данные и конфиденциальность';
+
+  @override
+  String get privacySubtitle =>
+      'Что остаётся на этом телефоне, что уходит с него и как это удалить';
+
+  @override
+  String get privacyOnPhone => 'Хранится только на этом телефоне';
+
+  @override
+  String privacyMemories(String name) {
+    return 'Что помнит $name';
+  }
+
+  @override
+  String get privacyLeaves =>
+      'Что уходит с вашего телефона, только когда вы этим пользуетесь';
+
+  @override
+  String privacyLina(String name) {
+    return 'Разговор с $name и переводчик: сказанное отправляется в Gemini от Google для ответа или перевода. Сервер TravelBuddy его не получает.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'Видеолицо $name: в Simli уходит только собственный голос $name, чтобы двигать её лицо. Ваш голос — нет.';
+  }
+
+  @override
+  String get privacyServer =>
+      'Сервер TravelBuddy: случайный код установки для подсчёта ежедневного использования. Ни имени, ни поездок, ни слов.';
+
+  @override
+  String get privacyBooking =>
+      '«Найти авиабилеты» и «Найти жильё»: место, даты и число путешественников уходят на сайт поставщика, когда вы нажимаете.';
+
+  @override
+  String get privacyNoTracking =>
+      'Без рекламы, без отслеживания, без аналитики.';
+
+  @override
+  String get privacyPermissions => 'Разрешения';
+
+  @override
+  String get privacyPermissionsText =>
+      'Микрофон, камера, фото и уведомления запрашиваются, когда впервые нужны. Изменить их можно в любой момент.';
+
+  @override
+  String get privacyOpenSettings => 'Открыть настройки телефона';
+
+  @override
+  String get privacyDelete => 'Удалить всё';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Удаляет поездки, кошелёк, детские карточки, лекарства и напоминания о них, а также то, что помнит $name. Настройки остаются.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Удалить всё на этом телефоне? Это нельзя отменить.';
+
+  @override
+  String get privacyDeleted => 'Всё удалено.';
 }

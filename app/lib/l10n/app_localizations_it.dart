@@ -1350,4 +1350,69 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get interpShowCard => 'Mostra a schermo intero';
+
+  @override
+  String get privacyTitle => 'I tuoi dati e la tua privacy';
+
+  @override
+  String get privacySubtitle =>
+      'Cosa resta su questo telefono, cosa ne esce e come eliminarlo';
+
+  @override
+  String get privacyOnPhone => 'Conservato solo su questo telefono';
+
+  @override
+  String privacyMemories(String name) {
+    return 'Cosa ricorda $name';
+  }
+
+  @override
+  String get privacyLeaves => 'Cosa esce dal tuo telefono, solo quando lo usi';
+
+  @override
+  String privacyLina(String name) {
+    return 'Parla con $name e l\'Interprete: ciò che dici va a Gemini di Google per ricevere una risposta o essere tradotto. Il server di TravelBuddy non lo riceve.';
+  }
+
+  @override
+  String privacyFace(String name) {
+    return 'Il volto video di $name: solo la voce di $name va a Simli, che ne muove il volto. La tua voce no.';
+  }
+
+  @override
+  String get privacyServer =>
+      'Il server di TravelBuddy: un codice di installazione casuale, per contare l\'uso giornaliero. Nessun nome, viaggio o parola.';
+
+  @override
+  String get privacyBooking =>
+      'Cerca voli e Cerca alloggi: il luogo, le date e il numero di viaggiatori vanno al sito del fornitore quando tocchi.';
+
+  @override
+  String get privacyNoTracking =>
+      'Niente pubblicità, niente tracciamento, niente analisi.';
+
+  @override
+  String get privacyPermissions => 'Autorizzazioni';
+
+  @override
+  String get privacyPermissionsText =>
+      'Microfono, fotocamera, foto e notifiche vengono richiesti quando servono la prima volta. Puoi cambiarli in qualsiasi momento.';
+
+  @override
+  String get privacyOpenSettings => 'Apri le impostazioni del telefono';
+
+  @override
+  String get privacyDelete => 'Elimina tutto';
+
+  @override
+  String privacyDeleteText(String name) {
+    return 'Elimina i tuoi viaggi, il portafoglio, le schede bambini, i farmaci e i loro promemoria e ciò che ricorda $name. Le impostazioni restano.';
+  }
+
+  @override
+  String get privacyDeleteConfirm =>
+      'Eliminare tutto da questo telefono? Non si può annullare.';
+
+  @override
+  String get privacyDeleted => 'Tutto è stato eliminato.';
 }

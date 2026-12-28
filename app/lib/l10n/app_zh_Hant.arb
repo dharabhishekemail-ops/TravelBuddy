@@ -373,5 +373,22 @@
   "convSpeak": "說話",
   "convDone": "完成",
   "convTapToSpeakStatus": "準備好後點按「說話」。",
-  "interpShowCard": "全螢幕顯示"
+  "interpShowCard": "全螢幕顯示",
+  "privacyTitle": "你的資料和隱私",
+  "privacySubtitle": "哪些留在這支手機上、哪些會離開它，以及如何刪除",
+  "privacyOnPhone": "只儲存在這支手機上",
+  "privacyMemories": "{name}記住的內容",
+  "privacyLeaves": "只在你使用時才會離開手機的內容",
+  "privacyLina": "與{name}對話和口譯：你說的話會傳送到 Google 的 Gemini 進行回答或翻譯。TravelBuddy 的伺服器不會收到。",
+  "privacyFace": "{name}的視訊形象：只有{name}自己的聲音會傳送到 Simli，用來驅動她的臉部。你的聲音不會。",
+  "privacyServer": "TravelBuddy 的伺服器：一個隨機安裝碼，用於統計每日使用次數。沒有姓名、行程或對話內容。",
+  "privacyBooking": "尋找航班和尋找住宿：點按時，地點、日期和人數會傳送到服務商的網站。",
+  "privacyNoTracking": "沒有廣告，沒有追蹤，沒有分析。",
+  "privacyPermissions": "權限",
+  "privacyPermissionsText": "麥克風、相機、照片和通知會在首次需要時請求。你可以隨時更改。",
+  "privacyOpenSettings": "開啟手機設定",
+  "privacyDelete": "全部刪除",
+  "privacyDeleteText": "刪除你的行程、錢包、兒童卡、藥品及其提醒，以及{name}記住的內容。設定保留。",
+  "privacyDeleteConfirm": "刪除這支手機上的所有內容？此操作無法復原。",
+  "privacyDeleted": "已全部刪除。"
 }

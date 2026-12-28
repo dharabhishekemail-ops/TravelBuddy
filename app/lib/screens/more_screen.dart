@@ -5,6 +5,7 @@ import '../guide/guide_profile.dart';
 import '../guide/guide_profile_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../registry/coverage_screen.dart';
+import 'privacy_screen.dart';
 import 'settings_screen.dart';
 
 /// Lina and you, settings and coverage.  (Pass and offers return when the
@@ -28,6 +29,13 @@ class MoreScreen extends StatelessWidget {
             subtitle: Text(l.linaAndYouHint),
             onTap: () => open(const GuideProfileScreen()),
           ),
+        ListTile(
+          key: const Key('more-privacy'),
+          leading: const Icon(Icons.privacy_tip_outlined),
+          title: Text(l.privacyTitle),
+          subtitle: Text(l.privacySubtitle),
+          onTap: () => open(const PrivacyScreen()),
+        ),
         ListTile(
           key: const Key('more-coverage'),
           leading: const Icon(Icons.public),

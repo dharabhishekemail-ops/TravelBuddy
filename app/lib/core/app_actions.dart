@@ -6,7 +6,9 @@ library;
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../conversation/worker_client.dart';
 import '../guide/guide_profile.dart';
 import '../kids/child_card_book.dart';
 import '../l10n/ui_locales.g.dart';
@@ -47,6 +49,15 @@ ActionRegistry buildAppActions({
     );
   }
   if (guide != null) registry.registerAll(guideActions(guide));
+  registry.registerAll(
+    privacyActions(
+      trips: trips,
+      medication: medication,
+      childCards: childCards,
+      wallet: wallet,
+      guide: guide,
+    ),
+  );
   return registry;
 }
 
@@ -1258,6 +1269,47 @@ List<AppAction> walletActions(
     ),
   ];
 }
+
+// ---------------------------------------------------------------- privacy
+
+/// PRV-02: delete everything kept on this phone, on the traveler's tap.
+/// Settings (language, text size, theme) stay: they say nothing about them.
+List<AppAction> privacyActions({
+  required TripBook trips,
+  required MedicationBook medication,
+  ChildCardBook? childCards,
+  WalletBook? wallet,
+  GuideProfile? guide,
+}) => [
+  AppAction(
+    const ActionSpec(
+      name: 'privacy.deleteAll',
+      description:
+          'Deletes everything kept on this phone: trips and travelers, wallet '
+          'items and their photos, child cards, medicines and their '
+          'reminders, what Lina remembers and the names chosen for her and '
+          'the traveler, and the random install code the server counts use '
+          'by.  Settings stay.  It cannot be undone.',
+      risk: ActionRisk.commit,
+    ),
+    (_) async {
+      // Medicines first: their reminders are cancelled with them.
+      await medication.eraseAll();
+      await wallet?.eraseAll();
+      await childCards?.eraseAll();
+      await guide?.eraseAll();
+      await trips.eraseAll();
+      // The server sees only this random code; a new one is made when Lina
+      // is next asked for.
+      final prefs = await SharedPreferences.getInstance();
+      await removeStored(prefs, WorkerClient.installKey);
+      return const ActionResult(
+        facts: {'deleted': true},
+        show: Presentation(AppScreen.today),
+      );
+    },
+  ),
+];
 
 // ---------------------------------------------------------------- Lina
 
