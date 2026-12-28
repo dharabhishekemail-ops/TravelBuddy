@@ -1330,4 +1330,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'استخدم أرقامًا صحيحة حتى 100,000,000.';
+
+  @override
+  String get convTapToTalk => 'انقر للتحدث';
+
+  @override
+  String get convTapToTalkHint =>
+      'للأماكن المزدحمة: لا يسجّل الميكروفون إلا بين «تحدّث» و«تم».';
+
+  @override
+  String get convSpeak => 'تحدّث';
+
+  @override
+  String get convDone => 'تم';
+
+  @override
+  String get convTapToSpeakStatus => 'انقر «تحدّث» عندما تكون جاهزًا.';
 }

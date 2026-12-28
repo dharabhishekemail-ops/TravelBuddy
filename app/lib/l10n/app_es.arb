@@ -367,5 +367,10 @@
   "budgetTotal": "Total",
   "budgetNeedDates": "Añade las fechas del viaje para contar noches y días.",
   "budgetRemove": "Quitar presupuesto",
-  "budgetBadAmount": "Usa números enteros hasta 100.000.000."
+  "budgetBadAmount": "Usa números enteros hasta 100.000.000.",
+  "convTapToTalk": "Toca para hablar",
+  "convTapToTalkHint": "Para lugares ruidosos: el micrófono solo graba entre «Hablar» y «Listo».",
+  "convSpeak": "Hablar",
+  "convDone": "Listo",
+  "convTapToSpeakStatus": "Toca «Hablar» cuando estés listo."
 }

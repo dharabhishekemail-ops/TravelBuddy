@@ -1287,4 +1287,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get budgetBadAmount => '1억 이하의 정수를 입력하세요.';
+
+  @override
+  String get convTapToTalk => '탭해서 말하기';
+
+  @override
+  String get convTapToTalkHint => '시끄러운 곳용: 마이크는 \'말하기\'와 \'완료\' 사이에만 녹음합니다.';
+
+  @override
+  String get convSpeak => '말하기';
+
+  @override
+  String get convDone => '완료';
+
+  @override
+  String get convTapToSpeakStatus => '준비되면 \'말하기\'를 탭하세요.';
 }

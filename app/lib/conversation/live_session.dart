@@ -214,6 +214,15 @@ class LiveSession extends ChangeNotifier {
     });
   }
 
+  /// The traveler finished speaking (tap to talk): the microphone is off, so
+  /// the Live API answers without waiting for silence.
+  void endAudio() {
+    if (status != LiveStatus.ready) return;
+    _send({
+      'realtimeInput': {'audioStreamEnd': true},
+    });
+  }
+
   Future<void> close() async {
     if (status == LiveStatus.ended) return;
     _closing = true;

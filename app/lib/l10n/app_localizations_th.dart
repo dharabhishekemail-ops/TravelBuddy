@@ -1318,4 +1318,20 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'ใช้จำนวนเต็มไม่เกิน 100,000,000';
+
+  @override
+  String get convTapToTalk => 'แตะเพื่อพูด';
+
+  @override
+  String get convTapToTalkHint =>
+      'สำหรับที่ที่มีเสียงดัง: ไมโครโฟนจะบันทึกเฉพาะระหว่าง «พูด» และ «เสร็จ»';
+
+  @override
+  String get convSpeak => 'พูด';
+
+  @override
+  String get convDone => 'เสร็จ';
+
+  @override
+  String get convTapToSpeakStatus => 'แตะ «พูด» เมื่อคุณพร้อม';
 }

@@ -367,5 +367,10 @@
   "budgetTotal": "總計",
   "budgetNeedDates": "加入旅行日期以計算晚數和天數。",
   "budgetRemove": "刪除預算",
-  "budgetBadAmount": "請使用不超過 100,000,000 的整數。"
+  "budgetBadAmount": "請使用不超過 100,000,000 的整數。",
+  "convTapToTalk": "點按說話",
+  "convTapToTalkHint": "適合嘈雜環境：麥克風只在「說話」和「完成」之間錄音。",
+  "convSpeak": "說話",
+  "convDone": "完成",
+  "convTapToSpeakStatus": "準備好後點按「說話」。"
 }

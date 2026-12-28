@@ -1330,4 +1330,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'Use números inteiros até 100.000.000.';
+
+  @override
+  String get convTapToTalk => 'Toque para falar';
+
+  @override
+  String get convTapToTalkHint =>
+      'Para lugares barulhentos: o microfone só grava entre «Falar» e «Pronto».';
+
+  @override
+  String get convSpeak => 'Falar';
+
+  @override
+  String get convDone => 'Pronto';
+
+  @override
+  String get convTapToSpeakStatus => 'Toque em «Falar» quando estiver pronto.';
 }

@@ -1270,6 +1270,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get budgetBadAmount => '请使用不超过 100,000,000 的整数。';
+
+  @override
+  String get convTapToTalk => '点按说话';
+
+  @override
+  String get convTapToTalkHint => '适合嘈杂环境：麦克风只在“说话”和“完成”之间录音。';
+
+  @override
+  String get convSpeak => '说话';
+
+  @override
+  String get convDone => '完成';
+
+  @override
+  String get convTapToSpeakStatus => '准备好后点按“说话”。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2537,4 +2552,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get budgetBadAmount => '請使用不超過 100,000,000 的整數。';
+
+  @override
+  String get convTapToTalk => '點按說話';
+
+  @override
+  String get convTapToTalkHint => '適合嘈雜環境：麥克風只在「說話」和「完成」之間錄音。';
+
+  @override
+  String get convSpeak => '說話';
+
+  @override
+  String get convDone => '完成';
+
+  @override
+  String get convTapToSpeakStatus => '準備好後點按「說話」。';
 }

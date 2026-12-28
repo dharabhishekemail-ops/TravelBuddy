@@ -1853,5 +1853,25 @@
   "budgetBadAmount": "Use whole numbers up to 100,000,000.",
   "@budgetBadAmount": {
     "description": "Error for an amount that is not a whole number or too large."
+  },
+  "convTapToTalk": "Tap to talk",
+  "@convTapToTalk": {
+    "description": "Switch: the microphone listens only after Speak is tapped."
+  },
+  "convTapToTalkHint": "For noisy places: the microphone records only between Speak and Done.",
+  "@convTapToTalkHint": {
+    "description": "Explains the Tap to talk switch."
+  },
+  "convSpeak": "Speak",
+  "@convSpeak": {
+    "description": "Button that starts recording in Tap to talk."
+  },
+  "convDone": "Done",
+  "@convDone": {
+    "description": "Button that stops recording in Tap to talk."
+  },
+  "convTapToSpeakStatus": "Tap Speak when you are ready.",
+  "@convTapToSpeakStatus": {
+    "description": "Status in Tap to talk while the microphone is off."
   }
 }

@@ -367,5 +367,10 @@
   "budgetTotal": "الإجمالي",
   "budgetNeedDates": "أضف تواريخ الرحلة لحساب الليالي والأيام.",
   "budgetRemove": "إزالة الميزانية",
-  "budgetBadAmount": "استخدم أرقامًا صحيحة حتى 100,000,000."
+  "budgetBadAmount": "استخدم أرقامًا صحيحة حتى 100,000,000.",
+  "convTapToTalk": "انقر للتحدث",
+  "convTapToTalkHint": "للأماكن المزدحمة: لا يسجّل الميكروفون إلا بين «تحدّث» و«تم».",
+  "convSpeak": "تحدّث",
+  "convDone": "تم",
+  "convTapToSpeakStatus": "انقر «تحدّث» عندما تكون جاهزًا."
 }

@@ -101,6 +101,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
   LiveSession? _live;
   StreamSubscription<Uint8List>? _micSub;
   bool _micOn = false;
+
+  // Tap to talk (INT-01 press-to-speak; noisy places): the microphone records
+  // only between Speak and Done, so the phone's microphone light is true.
+  bool _tapToTalk = false;
+  bool _speakingNow = false;
+  bool _micAllowed = false;
   bool _micDenied = false;
   bool _outputOpen = false;
   Timer? _ticker;
@@ -232,15 +238,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
       await _end();
       return;
     }
-    if (allowed) {
-      try {
-        final stream = await _mic.start();
-        _micSub = stream.listen(_onMic, onError: (Object _) {});
-        _micOn = true;
-      } on Object {
-        _micDenied = true;
-      }
-    }
+    _micAllowed = allowed;
+    _speakingNow = false;
+    if (allowed && !_tapToTalk) await _startMic();
     if (_closed) return;
     // 25 frames a second: the mouth moves in 40 ms steps.
     _ticker = Timer.periodic(const Duration(milliseconds: 40), (_) {
@@ -358,6 +358,62 @@ class _ConversationScreenState extends State<ConversationScreen> {
     setState(() {});
   }
 
+  Future<bool> _startMic() async {
+    if (_micOn) return true;
+    try {
+      final stream = await _mic.start();
+      _micSub = stream.listen(_onMic, onError: (Object _) {});
+      _micOn = true;
+      return true;
+    } on Object {
+      _micDenied = true;
+      return false;
+    }
+  }
+
+  Future<void> _stopMic() async {
+    final sub = _micSub;
+    _micSub = null;
+    unawaited(sub?.cancel());
+    if (_micOn) {
+      _micOn = false;
+      await _mic.stop().catchError((Object _) {});
+    }
+  }
+
+  /// Speak, then Done: the microphone records only in between.
+  Future<void> _toggleSpeak() async {
+    if (_phase != _Phase.talking || !_micAllowed) return;
+    if (!_speakingNow) {
+      if (_linaSpeaking) _interrupt();
+      if (!await _startMic()) {
+        if (!_closed && mounted) setState(() {});
+        return;
+      }
+      if (!_closed && mounted) setState(() => _speakingNow = true);
+    } else {
+      setState(() => _speakingNow = false);
+      await _stopMic();
+      // The turn is over: Lina answers without waiting for silence.
+      _live?.endAudio();
+    }
+  }
+
+  Future<void> _setTapToTalk(bool on) async {
+    setState(() {
+      _tapToTalk = on;
+      _speakingNow = false;
+    });
+    if (_phase != _Phase.talking || !_micAllowed) return;
+    if (on) {
+      await _stopMic();
+      _live?.endAudio();
+    } else {
+      await _startMic();
+    }
+    if (!_closed && mounted) setState(() {});
+  }
+
   void _onMic(Uint8List pcm) {
     final live = _live;
     if (live == null || live.status != LiveStatus.ready || _linaSpeaking) {
@@ -378,13 +434,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
     _phase = _Phase.ended;
     _ticker?.cancel();
     _ticker = null;
-    final sub = _micSub;
-    _micSub = null;
-    unawaited(sub?.cancel());
-    if (_micOn) {
-      _micOn = false;
-      await _mic.stop().catchError((Object _) {});
-    }
+    _speakingNow = false;
+    await _stopMic();
     await _live?.close();
     await _face?.stop();
     if (_outputOpen) {
@@ -428,7 +479,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
       case _Phase.connecting:
         return l.convConnecting;
       case _Phase.talking:
-        return _linaSpeaking ? l.convSpeaking(name) : l.convListening;
+        if (_linaSpeaking) return l.convSpeaking(name);
+        return _tapToTalk && !_speakingNow && _micAllowed
+            ? l.convTapToSpeakStatus
+            : l.convListening;
       case _Phase.ended:
         final refusal = live?.refusal ?? _face?.refusal;
         if (live?.ended == LiveEnd.refused && refusal != null) {
@@ -588,6 +642,25 @@ class _ConversationScreenState extends State<ConversationScreen> {
               ),
             ],
             const SizedBox(height: TbSpace.section),
+            if (!(talking && !_micAllowed))
+              SwitchListTile(
+                key: const Key('conv-tap-mode'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.convTapToTalk),
+                subtitle: Text(l.convTapToTalkHint),
+                value: _tapToTalk,
+                onChanged: _setTapToTalk,
+              ),
+            if (talking && _tapToTalk && _micAllowed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: TbSpace.gap),
+                child: FilledButton.icon(
+                  key: const Key('conv-speak'),
+                  icon: Icon(_speakingNow ? Icons.stop : Icons.mic),
+                  label: Text(_speakingNow ? l.convDone : l.convSpeak),
+                  onPressed: _toggleSpeak,
+                ),
+              ),
             if (talking && _linaSpeaking)
               Padding(
                 padding: const EdgeInsets.only(bottom: TbSpace.gap),

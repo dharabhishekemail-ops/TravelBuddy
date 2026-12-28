@@ -1327,4 +1327,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'Gunakan bilangan bulat hingga 100.000.000.';
+
+  @override
+  String get convTapToTalk => 'Ketuk untuk bicara';
+
+  @override
+  String get convTapToTalkHint =>
+      'Untuk tempat yang bising: mikrofon hanya merekam di antara «Bicara» dan «Selesai».';
+
+  @override
+  String get convSpeak => 'Bicara';
+
+  @override
+  String get convDone => 'Selesai';
+
+  @override
+  String get convTapToSpeakStatus => 'Ketuk «Bicara» saat Anda siap.';
 }

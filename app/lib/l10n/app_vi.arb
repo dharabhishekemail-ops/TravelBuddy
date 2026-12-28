@@ -367,5 +367,10 @@
   "budgetTotal": "Tổng cộng",
   "budgetNeedDates": "Thêm ngày của chuyến đi để đếm số đêm và số ngày.",
   "budgetRemove": "Xóa ngân sách",
-  "budgetBadAmount": "Dùng số nguyên tối đa 100.000.000."
+  "budgetBadAmount": "Dùng số nguyên tối đa 100.000.000.",
+  "convTapToTalk": "Chạm để nói",
+  "convTapToTalkHint": "Cho nơi ồn ào: micrô chỉ ghi âm giữa «Nói» và «Xong».",
+  "convSpeak": "Nói",
+  "convDone": "Xong",
+  "convTapToSpeakStatus": "Chạm «Nói» khi bạn sẵn sàng."
 }

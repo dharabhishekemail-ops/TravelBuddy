@@ -367,5 +367,10 @@
   "budgetTotal": "합계",
   "budgetNeedDates": "박 수와 일 수를 세려면 여행 날짜를 추가하세요.",
   "budgetRemove": "예산 삭제",
-  "budgetBadAmount": "1억 이하의 정수를 입력하세요."
+  "budgetBadAmount": "1억 이하의 정수를 입력하세요.",
+  "convTapToTalk": "탭해서 말하기",
+  "convTapToTalkHint": "시끄러운 곳용: 마이크는 '말하기'와 '완료' 사이에만 녹음합니다.",
+  "convSpeak": "말하기",
+  "convDone": "완료",
+  "convTapToSpeakStatus": "준비되면 '말하기'를 탭하세요."
 }

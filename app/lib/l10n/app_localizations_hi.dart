@@ -1326,4 +1326,20 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get budgetBadAmount => '10,00,00,000 तक पूर्ण संख्याएँ इस्तेमाल करें।';
+
+  @override
+  String get convTapToTalk => 'बोलने के लिए टैप करें';
+
+  @override
+  String get convTapToTalkHint =>
+      'शोर वाली जगहों के लिए: माइक्रोफ़ोन सिर्फ़ «बोलें» और «हो गया» के बीच रिकॉर्ड करता है।';
+
+  @override
+  String get convSpeak => 'बोलें';
+
+  @override
+  String get convDone => 'हो गया';
+
+  @override
+  String get convTapToSpeakStatus => 'तैयार हों तो «बोलें» पर टैप करें।';
 }

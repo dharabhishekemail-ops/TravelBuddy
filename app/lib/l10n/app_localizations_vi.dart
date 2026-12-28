@@ -1325,4 +1325,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'Dùng số nguyên tối đa 100.000.000.';
+
+  @override
+  String get convTapToTalk => 'Chạm để nói';
+
+  @override
+  String get convTapToTalkHint =>
+      'Cho nơi ồn ào: micrô chỉ ghi âm giữa «Nói» và «Xong».';
+
+  @override
+  String get convSpeak => 'Nói';
+
+  @override
+  String get convDone => 'Xong';
+
+  @override
+  String get convTapToSpeakStatus => 'Chạm «Nói» khi bạn sẵn sàng.';
 }

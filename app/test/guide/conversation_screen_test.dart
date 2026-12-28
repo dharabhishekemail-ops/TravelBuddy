@@ -470,6 +470,78 @@ void main() {
     },
   );
 
+  group('tap to talk (INT-01 press-to-speak)', () {
+    bool streamEnded(Rig r) => r.live.sent.any(
+      (m) => (m['realtimeInput'] as Map?)?['audioStreamEnd'] == true,
+    );
+
+    testWidgets('the microphone records only between Speak and Done', (
+      tester,
+    ) async {
+      final r = await show(tester);
+      await tester.tap(find.byKey(const Key('conv-tap-mode')));
+      await tester.pump();
+      await startTalking(tester, r);
+      expect(r.mic.started, isFalse, reason: 'nothing recorded before Speak');
+      expect(status(tester), 'Tap Speak when you are ready.');
+      await tester.tap(find.byKey(const Key('conv-speak')));
+      await settle(tester, r.clock, 2);
+      expect(r.mic.started, isTrue);
+      expect(find.text('Done'), findsOneWidget);
+      expect(status(tester), 'Listening… speak whenever you like.');
+      r.mic.speak(640);
+      await settle(tester, r.clock, 1);
+      expect(r.audioSent, 1);
+      await tester.tap(find.byKey(const Key('conv-speak')));
+      await settle(tester, r.clock, 2);
+      expect(r.mic.stops, 1, reason: 'the microphone is off after Done');
+      expect(streamEnded(r), isTrue, reason: 'Lina answers at once');
+      expect(find.text('Speak'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('switched on while talking, the microphone stops; off, it '
+        'listens again', (tester) async {
+      final r = await show(tester);
+      await startTalking(tester, r);
+      expect(r.mic.started, isTrue);
+      await tester.ensureVisible(find.byKey(const Key('conv-tap-mode')));
+      await tester.tap(find.byKey(const Key('conv-tap-mode')));
+      await settle(tester, r.clock, 2);
+      expect(r.mic.stops, 1);
+      expect(streamEnded(r), isTrue);
+      await tester.tap(find.byKey(const Key('conv-tap-mode')));
+      await settle(tester, r.clock, 2);
+      r.mic.speak(640);
+      await settle(tester, r.clock, 1);
+      expect(r.audioSent, 1, reason: 'open microphone again');
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Speak while she talks stops her first', (tester) async {
+      final r = await show(tester);
+      await tester.tap(find.byKey(const Key('conv-tap-mode')));
+      await tester.pump();
+      await startTalking(tester, r);
+      r.live.server(voice(2000, said: 'A long answer.'));
+      await settle(tester, r.clock, 1);
+      expect(status(tester), 'Lina is speaking…');
+      await tester.tap(find.byKey(const Key('conv-speak')));
+      await settle(tester, r.clock, 2);
+      expect(r.output.closes, greaterThanOrEqualTo(1), reason: 'stopped');
+      r.mic.speak(640);
+      await settle(tester, r.clock, 1);
+      expect(r.audioSent, 1, reason: 'the traveler is heard at once');
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   group('the Interpreter (WP-13)', () {
     Map<String, Object?> tokenBody(Rig r) => jsonDecode(
       r.worker.calls.lastWhere((c) => c.$2.path == '/v1/live/token').$4!,

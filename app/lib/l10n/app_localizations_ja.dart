@@ -1281,4 +1281,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get budgetBadAmount => '1億までの整数で入力してください。';
+
+  @override
+  String get convTapToTalk => 'タップして話す';
+
+  @override
+  String get convTapToTalkHint => '騒がしい場所向け：マイクは「話す」と「完了」の間だけ録音します。';
+
+  @override
+  String get convSpeak => '話す';
+
+  @override
+  String get convDone => '完了';
+
+  @override
+  String get convTapToSpeakStatus => '準備ができたら「話す」をタップしてください。';
 }

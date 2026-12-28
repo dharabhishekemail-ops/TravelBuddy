@@ -367,5 +367,10 @@
   "budgetTotal": "ยอดรวม",
   "budgetNeedDates": "เพิ่มวันที่เดินทางเพื่อนับจำนวนคืนและวัน",
   "budgetRemove": "ลบงบประมาณ",
-  "budgetBadAmount": "ใช้จำนวนเต็มไม่เกิน 100,000,000"
+  "budgetBadAmount": "ใช้จำนวนเต็มไม่เกิน 100,000,000",
+  "convTapToTalk": "แตะเพื่อพูด",
+  "convTapToTalkHint": "สำหรับที่ที่มีเสียงดัง: ไมโครโฟนจะบันทึกเฉพาะระหว่าง «พูด» และ «เสร็จ»",
+  "convSpeak": "พูด",
+  "convDone": "เสร็จ",
+  "convTapToSpeakStatus": "แตะ «พูด» เมื่อคุณพร้อม"
 }

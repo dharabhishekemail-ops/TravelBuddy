@@ -367,5 +367,10 @@
   "budgetTotal": "合計",
   "budgetNeedDates": "泊数と日数を数えるには旅行の日付を入れてください。",
   "budgetRemove": "予算を削除",
-  "budgetBadAmount": "1億までの整数で入力してください。"
+  "budgetBadAmount": "1億までの整数で入力してください。",
+  "convTapToTalk": "タップして話す",
+  "convTapToTalkHint": "騒がしい場所向け：マイクは「話す」と「完了」の間だけ録音します。",
+  "convSpeak": "話す",
+  "convDone": "完了",
+  "convTapToSpeakStatus": "準備ができたら「話す」をタップしてください。"
 }

@@ -1322,4 +1322,20 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get budgetBadAmount =>
       '১০,০০,০০,০০০ পর্যন্ত পূর্ণসংখ্যা ব্যবহার করুন।';
+
+  @override
+  String get convTapToTalk => 'কথা বলতে ট্যাপ করুন';
+
+  @override
+  String get convTapToTalkHint =>
+      'কোলাহলপূর্ণ জায়গার জন্য: মাইক্রোফোন শুধু «বলুন» ও «শেষ»-এর মাঝে রেকর্ড করে।';
+
+  @override
+  String get convSpeak => 'বলুন';
+
+  @override
+  String get convDone => 'শেষ';
+
+  @override
+  String get convTapToSpeakStatus => 'প্রস্তুত হলে «বলুন» ট্যাপ করুন।';
 }

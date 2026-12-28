@@ -367,5 +367,10 @@
   "budgetTotal": "Toplam",
   "budgetNeedDates": "Geceleri ve günleri saymak için gezi tarihlerini ekleyin.",
   "budgetRemove": "Bütçeyi kaldır",
-  "budgetBadAmount": "100.000.000'a kadar tam sayılar kullanın."
+  "budgetBadAmount": "100.000.000'a kadar tam sayılar kullanın.",
+  "convTapToTalk": "Konuşmak için dokunun",
+  "convTapToTalkHint": "Gürültülü yerler için: mikrofon yalnızca «Konuş» ile «Bitti» arasında kayıt yapar.",
+  "convSpeak": "Konuş",
+  "convDone": "Bitti",
+  "convTapToSpeakStatus": "Hazır olduğunuzda «Konuş»a dokunun."
 }

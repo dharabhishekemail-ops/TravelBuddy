@@ -1335,4 +1335,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'Verwende ganze Zahlen bis 100.000.000.';
+
+  @override
+  String get convTapToTalk => 'Zum Sprechen tippen';
+
+  @override
+  String get convTapToTalkHint =>
+      'Für laute Orte: Das Mikrofon nimmt nur zwischen „Sprechen“ und „Fertig“ auf.';
+
+  @override
+  String get convSpeak => 'Sprechen';
+
+  @override
+  String get convDone => 'Fertig';
+
+  @override
+  String get convTapToSpeakStatus =>
+      'Tippe auf „Sprechen“, wenn du bereit bist.';
 }

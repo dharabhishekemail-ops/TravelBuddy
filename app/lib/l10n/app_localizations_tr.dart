@@ -1324,4 +1324,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get budgetBadAmount => '100.000.000\'a kadar tam sayılar kullanın.';
+
+  @override
+  String get convTapToTalk => 'Konuşmak için dokunun';
+
+  @override
+  String get convTapToTalkHint =>
+      'Gürültülü yerler için: mikrofon yalnızca «Konuş» ile «Bitti» arasında kayıt yapar.';
+
+  @override
+  String get convSpeak => 'Konuş';
+
+  @override
+  String get convDone => 'Bitti';
+
+  @override
+  String get convTapToSpeakStatus => 'Hazır olduğunuzda «Konuş»a dokunun.';
 }

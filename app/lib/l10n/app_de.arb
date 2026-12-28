@@ -367,5 +367,10 @@
   "budgetTotal": "Summe",
   "budgetNeedDates": "Füge die Reisedaten hinzu, um Nächte und Tage zu zählen.",
   "budgetRemove": "Budget entfernen",
-  "budgetBadAmount": "Verwende ganze Zahlen bis 100.000.000."
+  "budgetBadAmount": "Verwende ganze Zahlen bis 100.000.000.",
+  "convTapToTalk": "Zum Sprechen tippen",
+  "convTapToTalkHint": "Für laute Orte: Das Mikrofon nimmt nur zwischen „Sprechen“ und „Fertig“ auf.",
+  "convSpeak": "Sprechen",
+  "convDone": "Fertig",
+  "convTapToSpeakStatus": "Tippe auf „Sprechen“, wenn du bereit bist."
 }

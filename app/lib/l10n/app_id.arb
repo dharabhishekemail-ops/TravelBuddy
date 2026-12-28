@@ -367,5 +367,10 @@
   "budgetTotal": "Total",
   "budgetNeedDates": "Tambahkan tanggal perjalanan untuk menghitung malam dan hari.",
   "budgetRemove": "Hapus anggaran",
-  "budgetBadAmount": "Gunakan bilangan bulat hingga 100.000.000."
+  "budgetBadAmount": "Gunakan bilangan bulat hingga 100.000.000.",
+  "convTapToTalk": "Ketuk untuk bicara",
+  "convTapToTalkHint": "Untuk tempat yang bising: mikrofon hanya merekam di antara «Bicara» dan «Selesai».",
+  "convSpeak": "Bicara",
+  "convDone": "Selesai",
+  "convTapToSpeakStatus": "Ketuk «Bicara» saat Anda siap."
 }

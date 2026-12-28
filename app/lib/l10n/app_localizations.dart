@@ -2333,6 +2333,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use whole numbers up to 100,000,000.'**
   String get budgetBadAmount;
+
+  /// Switch: the microphone listens only after Speak is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to talk'**
+  String get convTapToTalk;
+
+  /// Explains the Tap to talk switch.
+  ///
+  /// In en, this message translates to:
+  /// **'For noisy places: the microphone records only between Speak and Done.'**
+  String get convTapToTalkHint;
+
+  /// Button that starts recording in Tap to talk.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get convSpeak;
+
+  /// Button that stops recording in Tap to talk.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get convDone;
+
+  /// Status in Tap to talk while the microphone is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Speak when you are ready.'**
+  String get convTapToSpeakStatus;
 }
 
 class _AppLocalizationsDelegate

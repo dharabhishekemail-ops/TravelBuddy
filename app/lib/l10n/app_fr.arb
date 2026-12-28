@@ -367,5 +367,10 @@
   "budgetTotal": "Total",
   "budgetNeedDates": "Ajoutez les dates du voyage pour compter les nuits et les jours.",
   "budgetRemove": "Supprimer le budget",
-  "budgetBadAmount": "Utilisez des nombres entiers jusqu'à 100 000 000."
+  "budgetBadAmount": "Utilisez des nombres entiers jusqu'à 100 000 000.",
+  "convTapToTalk": "Appuyer pour parler",
+  "convTapToTalkHint": "Pour les lieux bruyants : le micro n'enregistre qu'entre « Parler » et « Terminé ».",
+  "convSpeak": "Parler",
+  "convDone": "Terminé",
+  "convTapToSpeakStatus": "Appuyez sur « Parler » quand vous êtes prêt."
 }

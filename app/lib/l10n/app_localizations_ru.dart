@@ -1337,4 +1337,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'Используйте целые числа до 100 000 000.';
+
+  @override
+  String get convTapToTalk => 'Нажмите, чтобы говорить';
+
+  @override
+  String get convTapToTalkHint =>
+      'Для шумных мест: микрофон записывает только между «Говорить» и «Готово».';
+
+  @override
+  String get convSpeak => 'Говорить';
+
+  @override
+  String get convDone => 'Готово';
+
+  @override
+  String get convTapToSpeakStatus => 'Нажмите «Говорить», когда будете готовы.';
 }

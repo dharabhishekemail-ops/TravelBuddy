@@ -1325,4 +1325,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetBadAmount => 'Use whole numbers up to 100,000,000.';
+
+  @override
+  String get convTapToTalk => 'Tap to talk';
+
+  @override
+  String get convTapToTalkHint =>
+      'For noisy places: the microphone records only between Speak and Done.';
+
+  @override
+  String get convSpeak => 'Speak';
+
+  @override
+  String get convDone => 'Done';
+
+  @override
+  String get convTapToSpeakStatus => 'Tap Speak when you are ready.';
 }
