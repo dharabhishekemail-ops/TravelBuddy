@@ -342,5 +342,9 @@
   "interpHeard": "Đã nghe",
   "interpTranslation": "Bản dịch",
   "interpTypeHint": "Nhập để dịch",
-  "interpPrivacy": "{name} là AI và có thể nhầm lẫn: với vấn đề y tế, pháp lý hoặc an toàn, hãy xác nhận với chuyên gia. Những gì được nói sẽ gửi đến Gemini của Google để dịch; máy chủ của TravelBuddy không nhận được."
+  "interpPrivacy": "{name} là AI và có thể nhầm lẫn: với vấn đề y tế, pháp lý hoặc an toàn, hãy xác nhận với chuyên gia. Những gì được nói sẽ gửi đến Gemini của Google để dịch; máy chủ của TravelBuddy không nhận được.",
+  "tripFindFlights": "Tìm chuyến bay",
+  "tripFindStays": "Tìm chỗ ở",
+  "tripHandoffNote": "Mở trang của chính nhà cung cấp. Giá, đặt chỗ và thanh toán là của họ; TravelBuddy không tham gia vào việc đặt chỗ.",
+  "tripHandoffFailed": "Không mở được trang. Vui lòng thử lại."
 }

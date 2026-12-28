@@ -1220,4 +1220,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name là AI và có thể nhầm lẫn: với vấn đề y tế, pháp lý hoặc an toàn, hãy xác nhận với chuyên gia. Những gì được nói sẽ gửi đến Gemini của Google để dịch; máy chủ của TravelBuddy không nhận được.';
   }
+
+  @override
+  String get tripFindFlights => 'Tìm chuyến bay';
+
+  @override
+  String get tripFindStays => 'Tìm chỗ ở';
+
+  @override
+  String get tripHandoffNote =>
+      'Mở trang của chính nhà cung cấp. Giá, đặt chỗ và thanh toán là của họ; TravelBuddy không tham gia vào việc đặt chỗ.';
+
+  @override
+  String get tripHandoffFailed => 'Không mở được trang. Vui lòng thử lại.';
 }

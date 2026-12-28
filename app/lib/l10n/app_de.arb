@@ -342,5 +342,9 @@
   "interpHeard": "Gehört",
   "interpTranslation": "Übersetzung",
   "interpTypeHint": "Zum Übersetzen tippen",
-  "interpPrivacy": "{name} ist eine KI und kann sich irren: Bei medizinischen, rechtlichen oder Sicherheitsfragen bestätige es mit einer Fachperson. Was gesagt wird, geht zur Übersetzung an Gemini von Google; der Server von TravelBuddy erhält es nicht."
+  "interpPrivacy": "{name} ist eine KI und kann sich irren: Bei medizinischen, rechtlichen oder Sicherheitsfragen bestätige es mit einer Fachperson. Was gesagt wird, geht zur Übersetzung an Gemini von Google; der Server von TravelBuddy erhält es nicht.",
+  "tripFindFlights": "Flüge suchen",
+  "tripFindStays": "Unterkünfte suchen",
+  "tripHandoffNote": "Öffnet die Website des Anbieters. Preise, Buchung und Bezahlung liegen dort; TravelBuddy ist nicht Teil der Buchung.",
+  "tripHandoffFailed": "Die Website konnte nicht geöffnet werden. Bitte versuch es erneut."
 }

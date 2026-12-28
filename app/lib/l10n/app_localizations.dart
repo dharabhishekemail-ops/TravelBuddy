@@ -2183,6 +2183,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} is an AI and can make mistakes: for medical, legal or safety matters, confirm with a professional. What is said goes to Google\'s Gemini to be translated; TravelBuddy\'s server does not receive it.'**
   String interpPrivacy(String name);
+
+  /// Button on a trip that opens Google Flights with the trip filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Find flights'**
+  String get tripFindFlights;
+
+  /// Button on a trip that opens Booking.com with the trip filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Find stays'**
+  String get tripFindStays;
+
+  /// Note under the Find flights and Find stays buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the provider\'s own site. Prices, booking and payment are theirs; TravelBuddy is not part of the booking.'**
+  String get tripHandoffNote;
+
+  /// Shown when the provider's site could not be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the site. Please try again.'**
+  String get tripHandoffFailed;
 }
 
 class _AppLocalizationsDelegate

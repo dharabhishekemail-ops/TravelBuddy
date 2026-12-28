@@ -312,6 +312,26 @@ final steps = <StepDef>[
     await t.tap(find.byKey(Key(keys[a[0]]!)));
     await t.pumpAndSettle();
   }),
+  StepDef(RegExp(r'^I tap Find (stays|flights) on the trip "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    final trip = w.trips.trips.firstWhere((x) => x.title == a[1]);
+    final key = Key('trip-${a[0]}-${trip.id}');
+    await t.ensureVisible(find.byKey(key));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(key));
+    // The country's name comes from the registry, read from disk.
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^Booking\.com opens searching for "(.+)"$'), (t, a) async {
+    final url = Uri.parse(w.launcher.opened.last);
+    expect(url.host, 'www.booking.com');
+    expect(url.queryParameters['ss'], a[0]);
+  }),
   StepDef(RegExp(r'^I tap the call button for (\S+)$'), (t, a) async {
     await scrollAndTap(t, Key('help-call-${a[0]}'));
     await t.pumpAndSettle();

@@ -1221,4 +1221,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name — это ИИ, и она может ошибаться: в медицинских, юридических и связанных с безопасностью вопросах уточните у специалиста. Сказанное отправляется в Gemini от Google для перевода; сервер TravelBuddy его не получает.';
   }
+
+  @override
+  String get tripFindFlights => 'Найти авиабилеты';
+
+  @override
+  String get tripFindStays => 'Найти жильё';
+
+  @override
+  String get tripHandoffNote =>
+      'Открывает сайт самого поставщика. Цены, бронирование и оплата — у него; TravelBuddy в бронировании не участвует.';
+
+  @override
+  String get tripHandoffFailed =>
+      'Не удалось открыть сайт. Попробуйте ещё раз.';
 }

@@ -342,3 +342,7 @@ interpHeard,Label above what the interpreter heard.,Heard,ที่ได้ย�
 interpTranslation,Label above the interpreter's translation.,Translation,คำแปล,,
 interpTypeHint,Hint of the text field in the Interpreter.,Type to translate,พิมพ์เพื่อแปล,,
 interpPrivacy,Privacy and accuracy note in the Interpreter.,"{name} is an AI and can make mistakes: for medical, legal or safety matters, confirm with a professional. What is said goes to Google's Gemini to be translated; TravelBuddy's server does not receive it.",{name} เป็น AI และอาจผิดพลาดได้ ในเรื่องการแพทย์ กฎหมาย หรือความปลอดภัย โปรดยืนยันกับผู้เชี่ยวชาญ สิ่งที่พูดจะถูกส่งไปยัง Gemini ของ Google เพื่อแปล เซิร์ฟเวอร์ของ TravelBuddy ไม่ได้รับข้อมูลนั้น,,
+tripFindFlights,Button on a trip that opens Google Flights with the trip filled in.,Find flights,ค้นหาเที่ยวบิน,,
+tripFindStays,Button on a trip that opens Booking.com with the trip filled in.,Find stays,ค้นหาที่พัก,,
+tripHandoffNote,Note under the Find flights and Find stays buttons.,"Opens the provider's own site. Prices, booking and payment are theirs; TravelBuddy is not part of the booking.",เปิดเว็บไซต์ของผู้ให้บริการเอง ราคา การจอง และการชำระเงินเป็นของผู้ให้บริการ TravelBuddy ไม่ได้เป็นส่วนหนึ่งของการจอง,,
+tripHandoffFailed,Shown when the provider's site could not be opened.,Could not open the site. Please try again.,เปิดเว็บไซต์ไม่ได้ โปรดลองอีกครั้ง,,

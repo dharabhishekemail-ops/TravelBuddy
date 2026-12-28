@@ -1219,4 +1219,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name bir yapay zekâdır ve hata yapabilir: tıbbi, hukuki veya güvenlikle ilgili konularda bir uzmana danışın. Söylenenler çevrilmek üzere Google\'ın Gemini\'sine gider; TravelBuddy\'nin sunucusu bunları almaz.';
   }
+
+  @override
+  String get tripFindFlights => 'Uçuş ara';
+
+  @override
+  String get tripFindStays => 'Konaklama ara';
+
+  @override
+  String get tripHandoffNote =>
+      'Sağlayıcının kendi sitesini açar. Fiyatlar, rezervasyon ve ödeme onlara aittir; TravelBuddy rezervasyonun parçası değildir.';
+
+  @override
+  String get tripHandoffFailed => 'Site açılamadı. Lütfen tekrar deneyin.';
 }

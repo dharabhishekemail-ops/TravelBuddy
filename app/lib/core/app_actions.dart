@@ -15,6 +15,7 @@ import '../medication/medication_book.dart';
 import '../registry/coverage_screen.dart' show emergencyLines;
 import '../registry/registry.dart';
 import '../settings/app_settings.dart';
+import '../trips/booking_links.dart';
 import '../trips/models.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
@@ -228,6 +229,55 @@ Map<String, Object?> _tripFacts(Trip t, Trip? active) => {
 };
 
 List<AppAction> tripActions(TripBook book) => [
+  AppAction(
+    const ActionSpec(
+      name: 'trip.bookingLinks',
+      description:
+          'Shows a trip (the active one when no tripId) with its Find flights '
+          'and Find stays buttons, which open Google Flights and Booking.com '
+          'with the trip filled in when the traveler taps them.  Prices, '
+          'booking and payment are on those sites; never quote a price.',
+      risk: ActionRisk.look,
+      params: [
+        ParamSpec(
+          'tripId',
+          ParamKind.text,
+          'The trip; the active one if not given.',
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.get<String>('tripId');
+      final trip = id == null ? book.active : book.trip(id);
+      if (trip == null) {
+        return const ActionResult(
+          facts: {'found': false, 'reason': 'no such trip or no active trip'},
+          show: Presentation(AppScreen.trips),
+        );
+      }
+      String? country;
+      try {
+        country = (await Registry.load()).country(trip.destination)?.name;
+      } on Object {
+        country = null;
+      }
+      return ActionResult(
+        facts: {
+          'found': true,
+          'tripId': trip.id,
+          'title': trip.title,
+          'searchesFor': bookingPlace(trip, country),
+          'start': trip.start?.toString(),
+          'end': trip.end?.toString(),
+          'travelers': trip.travelerIds.length,
+          'flightsSite': 'Google Flights',
+          'staysSite': 'Booking.com',
+          'opens': 'only when the traveler taps the button',
+        },
+        show: Presentation(AppScreen.trip, id: trip.id),
+      );
+    },
+  ),
   AppAction(
     const ActionSpec(
       name: 'trip.list',

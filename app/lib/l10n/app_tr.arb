@@ -342,5 +342,9 @@
   "interpHeard": "Duyulan",
   "interpTranslation": "Çeviri",
   "interpTypeHint": "Çevirmek için yazın",
-  "interpPrivacy": "{name} bir yapay zekâdır ve hata yapabilir: tıbbi, hukuki veya güvenlikle ilgili konularda bir uzmana danışın. Söylenenler çevrilmek üzere Google'ın Gemini'sine gider; TravelBuddy'nin sunucusu bunları almaz."
+  "interpPrivacy": "{name} bir yapay zekâdır ve hata yapabilir: tıbbi, hukuki veya güvenlikle ilgili konularda bir uzmana danışın. Söylenenler çevrilmek üzere Google'ın Gemini'sine gider; TravelBuddy'nin sunucusu bunları almaz.",
+  "tripFindFlights": "Uçuş ara",
+  "tripFindStays": "Konaklama ara",
+  "tripHandoffNote": "Sağlayıcının kendi sitesini açar. Fiyatlar, rezervasyon ve ödeme onlara aittir; TravelBuddy rezervasyonun parçası değildir.",
+  "tripHandoffFailed": "Site açılamadı. Lütfen tekrar deneyin."
 }

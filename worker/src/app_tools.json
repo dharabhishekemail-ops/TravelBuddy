@@ -51,6 +51,20 @@
     }
   },
   {
+    "name": "trip.bookingLinks",
+    "description": "Shows a trip (the active one when no tripId) with its Find flights and Find stays buttons, which open Google Flights and Booking.com with the trip filled in when the traveler taps them.  Prices, booking and payment are on those sites; never quote a price.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip; the active one if not given."
+        }
+      },
+      "required": []
+    }
+  },
+  {
     "name": "trip.list",
     "description": "Lists the traveler's trips and which one is active.",
     "parameters": {

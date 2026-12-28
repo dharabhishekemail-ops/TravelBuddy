@@ -1218,4 +1218,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name एक एआई है और गलती कर सकती है: चिकित्सा, कानूनी या सुरक्षा से जुड़े मामलों में किसी विशेषज्ञ से पुष्टि करें। जो कहा जाता है वह अनुवाद के लिए Google के Gemini को जाता है; TravelBuddy का सर्वर उसे प्राप्त नहीं करता।';
   }
+
+  @override
+  String get tripFindFlights => 'उड़ानें खोजें';
+
+  @override
+  String get tripFindStays => 'ठहरने की जगह खोजें';
+
+  @override
+  String get tripHandoffNote =>
+      'प्रदाता की अपनी साइट खुलती है। कीमतें, बुकिंग और भुगतान उनके हैं; TravelBuddy बुकिंग का हिस्सा नहीं है।';
+
+  @override
+  String get tripHandoffFailed => 'साइट नहीं खुल सकी। कृपया फिर से कोशिश करें।';
 }

@@ -1168,6 +1168,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name是人工智能，可能出错：涉及医疗、法律或安全的事项，请向专业人士确认。所说的内容会发送到 Google 的 Gemini 进行翻译；TravelBuddy 的服务器不会收到。';
   }
+
+  @override
+  String get tripFindFlights => '查找航班';
+
+  @override
+  String get tripFindStays => '查找住宿';
+
+  @override
+  String get tripHandoffNote => '将打开服务商自己的网站。价格、预订和付款均由对方负责；TravelBuddy 不参与预订。';
+
+  @override
+  String get tripHandoffFailed => '无法打开网站，请重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2333,4 +2345,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String interpPrivacy(String name) {
     return '$name是人工智慧，可能出錯：涉及醫療、法律或安全的事項，請向專業人士確認。所說的內容會傳送到 Google 的 Gemini 進行翻譯；TravelBuddy 的伺服器不會收到。';
   }
+
+  @override
+  String get tripFindFlights => '尋找航班';
+
+  @override
+  String get tripFindStays => '尋找住宿';
+
+  @override
+  String get tripHandoffNote => '將開啟服務商自己的網站。價格、預訂和付款均由對方負責；TravelBuddy 不參與預訂。';
+
+  @override
+  String get tripHandoffFailed => '無法開啟網站，請再試一次。';
 }

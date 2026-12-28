@@ -1723,5 +1723,21 @@
         "type": "String"
       }
     }
+  },
+  "tripFindFlights": "Find flights",
+  "@tripFindFlights": {
+    "description": "Button on a trip that opens Google Flights with the trip filled in."
+  },
+  "tripFindStays": "Find stays",
+  "@tripFindStays": {
+    "description": "Button on a trip that opens Booking.com with the trip filled in."
+  },
+  "tripHandoffNote": "Opens the provider's own site. Prices, booking and payment are theirs; TravelBuddy is not part of the booking.",
+  "@tripHandoffNote": {
+    "description": "Note under the Find flights and Find stays buttons."
+  },
+  "tripHandoffFailed": "Could not open the site. Please try again.",
+  "@tripHandoffFailed": {
+    "description": "Shown when the provider's site could not be opened."
   }
 }

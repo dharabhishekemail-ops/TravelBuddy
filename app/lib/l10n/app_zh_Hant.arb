@@ -342,5 +342,9 @@
   "interpHeard": "聽到的內容",
   "interpTranslation": "譯文",
   "interpTypeHint": "輸入文字翻譯",
-  "interpPrivacy": "{name}是人工智慧，可能出錯：涉及醫療、法律或安全的事項，請向專業人士確認。所說的內容會傳送到 Google 的 Gemini 進行翻譯；TravelBuddy 的伺服器不會收到。"
+  "interpPrivacy": "{name}是人工智慧，可能出錯：涉及醫療、法律或安全的事項，請向專業人士確認。所說的內容會傳送到 Google 的 Gemini 進行翻譯；TravelBuddy 的伺服器不會收到。",
+  "tripFindFlights": "尋找航班",
+  "tripFindStays": "尋找住宿",
+  "tripHandoffNote": "將開啟服務商自己的網站。價格、預訂和付款均由對方負責；TravelBuddy 不參與預訂。",
+  "tripHandoffFailed": "無法開啟網站，請再試一次。"
 }

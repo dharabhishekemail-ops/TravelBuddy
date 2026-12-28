@@ -342,5 +342,9 @@
   "interpHeard": "Escuchado",
   "interpTranslation": "Traducción",
   "interpTypeHint": "Escribe para traducir",
-  "interpPrivacy": "{name} es una IA y puede equivocarse: en temas médicos, legales o de seguridad, confírmalo con un profesional. Lo que se dice va a Gemini de Google para traducirse; el servidor de TravelBuddy no lo recibe."
+  "interpPrivacy": "{name} es una IA y puede equivocarse: en temas médicos, legales o de seguridad, confírmalo con un profesional. Lo que se dice va a Gemini de Google para traducirse; el servidor de TravelBuddy no lo recibe.",
+  "tripFindFlights": "Buscar vuelos",
+  "tripFindStays": "Buscar alojamiento",
+  "tripHandoffNote": "Abre el sitio del propio proveedor. Los precios, la reserva y el pago son suyos; TravelBuddy no forma parte de la reserva.",
+  "tripHandoffFailed": "No se pudo abrir el sitio. Inténtalo de nuevo."
 }

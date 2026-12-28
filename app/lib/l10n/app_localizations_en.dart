@@ -1217,4 +1217,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name is an AI and can make mistakes: for medical, legal or safety matters, confirm with a professional. What is said goes to Google\'s Gemini to be translated; TravelBuddy\'s server does not receive it.';
   }
+
+  @override
+  String get tripFindFlights => 'Find flights';
+
+  @override
+  String get tripFindStays => 'Find stays';
+
+  @override
+  String get tripHandoffNote =>
+      'Opens the provider\'s own site. Prices, booking and payment are theirs; TravelBuddy is not part of the booking.';
+
+  @override
+  String get tripHandoffFailed => 'Could not open the site. Please try again.';
 }

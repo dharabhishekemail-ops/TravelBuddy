@@ -342,3 +342,7 @@ interpHeard,Label above what the interpreter heard.,Heard,শোনা হয়
 interpTranslation,Label above the interpreter's translation.,Translation,অনুবাদ,,
 interpTypeHint,Hint of the text field in the Interpreter.,Type to translate,অনুবাদের জন্য লিখুন,,
 interpPrivacy,Privacy and accuracy note in the Interpreter.,"{name} is an AI and can make mistakes: for medical, legal or safety matters, confirm with a professional. What is said goes to Google's Gemini to be translated; TravelBuddy's server does not receive it.","{name} একটি এআই এবং ভুল করতে পারেন: চিকিৎসা, আইনি বা নিরাপত্তার বিষয়ে একজন পেশাদারের সঙ্গে নিশ্চিত হোন। যা বলা হয় তা অনুবাদের জন্য Google-এর Gemini-তে যায়; TravelBuddy-র সার্ভার তা পায় না।",,
+tripFindFlights,Button on a trip that opens Google Flights with the trip filled in.,Find flights,ফ্লাইট খুঁজুন,,
+tripFindStays,Button on a trip that opens Booking.com with the trip filled in.,Find stays,থাকার জায়গা খুঁজুন,,
+tripHandoffNote,Note under the Find flights and Find stays buttons.,"Opens the provider's own site. Prices, booking and payment are theirs; TravelBuddy is not part of the booking.","প্রদানকারীর নিজের সাইট খোলে। দাম, বুকিং ও পেমেন্ট তাঁদের; TravelBuddy বুকিংয়ের অংশ নয়।",,
+tripHandoffFailed,Shown when the provider's site could not be opened.,Could not open the site. Please try again.,সাইটটি খোলা যায়নি। আবার চেষ্টা করুন।,,

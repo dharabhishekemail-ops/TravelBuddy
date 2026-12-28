@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
+import '../registry/registry.dart';
+import '../trips/booking_links.dart';
 import '../trips/models.dart';
 import '../trips/traveler_names.dart';
 import '../trips/trip_book.dart';
@@ -120,6 +123,43 @@ class _RecoveredBanner extends StatelessWidget {
   }
 }
 
+/// Opens a provider's site outside the app; tests replace it.
+Future<bool> Function(Uri uri) openBookingLink = (uri) =>
+    launchUrl(uri, mode: LaunchMode.externalApplication);
+
+/// Opens [kind]'s provider with [trip] filled in, on the traveler's tap.
+Future<void> openBooking(
+  BuildContext context,
+  Trip trip,
+  BookingKind kind,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final failed = AppLocalizations.of(context).tripHandoffFailed;
+  final language = Localizations.localeOf(context).toLanguageTag();
+  final travelers = trip.travelerIds.length;
+  var opened = false;
+  try {
+    String? country;
+    try {
+      country = (await Registry.load()).country(trip.destination)?.name;
+    } on Object {
+      // Without the registry the country code is searched for.
+    }
+    final links = bookingLinks(
+      trip,
+      where: bookingPlace(trip, country),
+      travelers: travelers,
+      language: language,
+    );
+    opened = await openBookingLink(
+      kind == BookingKind.flights ? links.flights : links.stays,
+    );
+  } on Object {
+    opened = false;
+  }
+  if (!opened) messenger.showSnackBar(SnackBar(content: Text(failed)));
+}
+
 class _TripCard extends StatefulWidget {
   const _TripCard({required this.trip, required this.isActive});
   final Trip trip;
@@ -232,6 +272,37 @@ class _TripCardState extends State<_TripCard> {
                   style: TextStyle(color: theme.colorScheme.error),
                 ),
               ),
+            // Hand-off (WP-39 phase 1): the provider's own site, on a tap.
+            const SizedBox(height: TbSpace.gap),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  key: Key('trip-flights-${trip.id}'),
+                  icon: const Icon(Icons.flight_outlined),
+                  label: Text(l.tripFindFlights),
+                  onPressed: () =>
+                      openBooking(context, trip, BookingKind.flights),
+                ),
+                OutlinedButton.icon(
+                  key: Key('trip-stays-${trip.id}'),
+                  icon: const Icon(Icons.hotel_outlined),
+                  label: Text(l.tripFindStays),
+                  onPressed: () =>
+                      openBooking(context, trip, BookingKind.stays),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                l.tripHandoffNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
             const SizedBox(height: 4),
             Wrap(
               spacing: 16,

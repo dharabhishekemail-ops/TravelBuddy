@@ -1183,4 +1183,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name은(는) AI이며 실수할 수 있습니다. 의료, 법률, 안전 관련 사항은 전문가에게 확인하세요. 말한 내용은 번역을 위해 Google의 Gemini로 전송되며 TravelBuddy 서버는 받지 않습니다.';
   }
+
+  @override
+  String get tripFindFlights => '항공편 찾기';
+
+  @override
+  String get tripFindStays => '숙소 찾기';
+
+  @override
+  String get tripHandoffNote =>
+      '제공업체의 사이트가 열립니다. 가격, 예약, 결제는 해당 업체에서 이루어지며 TravelBuddy는 예약에 관여하지 않습니다.';
+
+  @override
+  String get tripHandoffFailed => '사이트를 열지 못했습니다. 다시 시도하세요.';
 }

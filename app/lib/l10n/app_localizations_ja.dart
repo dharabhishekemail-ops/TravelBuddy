@@ -1177,4 +1177,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$nameはAIで、間違えることがあります。医療・法律・安全に関わることは専門家に確認してください。話した内容は翻訳のためGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。';
   }
+
+  @override
+  String get tripFindFlights => '航空券を探す';
+
+  @override
+  String get tripFindStays => '宿泊先を探す';
+
+  @override
+  String get tripHandoffNote =>
+      '提供元のサイトが開きます。料金・予約・支払いは提供元で行われ、TravelBuddy は予約に関与しません。';
+
+  @override
+  String get tripHandoffFailed => 'サイトを開けませんでした。もう一度お試しください。';
 }

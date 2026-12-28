@@ -1213,4 +1213,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name ذكاء اصطناعي وقد تخطئ: في الأمور الطبية أو القانونية أو المتعلقة بالسلامة، تحقّق من مختص. ما يُقال يُرسل إلى Gemini من Google لترجمته؛ ولا يتلقاه خادم TravelBuddy.';
   }
+
+  @override
+  String get tripFindFlights => 'البحث عن رحلات طيران';
+
+  @override
+  String get tripFindStays => 'البحث عن إقامة';
+
+  @override
+  String get tripHandoffNote =>
+      'يفتح موقع المزوّد نفسه. الأسعار والحجز والدفع لديه؛ وTravelBuddy ليس طرفًا في الحجز.';
+
+  @override
+  String get tripHandoffFailed => 'تعذّر فتح الموقع. يُرجى المحاولة مرة أخرى.';
 }

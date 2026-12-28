@@ -28,6 +28,11 @@ What waits for an authorizing provider: live, bookable quotes (the stricter part
 (AGT-04 in-app), provider offers (OFR-01/02 with provider data; the catalogue itself can start, empty).
 Income in phase 1: Lina's talk-time packs; affiliate links can replace plain links later without other change.
 
+Built 28-Dec-2026 (step 4, the hand-off): `app/lib/trips/booking_links.dart` makes the links (Google Flights'
+`q` sentence with `hl`; Booking.com `ss`, `checkin`, `checkout`, `group_adults`, `no_rooms`), the trip card opens
+them on a tap, and Lina's `trip.bookingLinks` is a look action that never returns a link or a price.  Affiliate
+parameters can be added in that one file once a programme accepts us.
+
 ## 1. Providers, from their own documentation (read 25-Dec-2026)
 
 | Need | Provider | What its docs say | Use |

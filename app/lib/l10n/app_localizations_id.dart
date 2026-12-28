@@ -1220,4 +1220,18 @@ class AppLocalizationsId extends AppLocalizations {
   String interpPrivacy(String name) {
     return '$name adalah AI dan bisa keliru: untuk urusan medis, hukum, atau keselamatan, pastikan dengan tenaga profesional. Yang diucapkan dikirim ke Gemini dari Google untuk diterjemahkan; server TravelBuddy tidak menerimanya.';
   }
+
+  @override
+  String get tripFindFlights => 'Cari penerbangan';
+
+  @override
+  String get tripFindStays => 'Cari penginapan';
+
+  @override
+  String get tripHandoffNote =>
+      'Membuka situs penyedia itu sendiri. Harga, pemesanan, dan pembayaran ada di sana; TravelBuddy bukan bagian dari pemesanan.';
+
+  @override
+  String get tripHandoffFailed =>
+      'Situs tidak dapat dibuka. Silakan coba lagi.';
 }

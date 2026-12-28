@@ -2,7 +2,16 @@ Feature: Lina as travel agent: plan, choose, book, and offers without app releas
   Lina plans the whole trip within my budget, shows how she planned it, lets me
   choose, and books only what I confirm with a tap.  Every price is a live quote
   from a named provider; offers are data the server adds without an app release.
-  Requirements v1.4 (AGT, OFR), WP-39.  Not built yet: all @pending.
+  Requirements v1.4 (AGT, OFR), WP-39.  Phase 1 (estimate and link) runs the
+  trip's hand-off; the rest is @pending.
+
+  @AGT-04
+  Scenario: A trip hands off to the provider's own site with the trip filled in
+    Given a trip to Japan called "Spring"
+    When I open the Trips tab
+    And I tap Find stays on the trip "Spring"
+    Then Booking.com opens searching for "Japan"
+    And I see "TravelBuddy is not part of the booking"
 
   @pending @AGT-01 @HUM-03
   Scenario: The trip brief is built by conversation and shown as it grows

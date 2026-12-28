@@ -342,5 +342,9 @@
   "interpHeard": "聞き取った内容",
   "interpTranslation": "翻訳",
   "interpTypeHint": "入力して翻訳",
-  "interpPrivacy": "{name}はAIで、間違えることがあります。医療・法律・安全に関わることは専門家に確認してください。話した内容は翻訳のためGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。"
+  "interpPrivacy": "{name}はAIで、間違えることがあります。医療・法律・安全に関わることは専門家に確認してください。話した内容は翻訳のためGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。",
+  "tripFindFlights": "航空券を探す",
+  "tripFindStays": "宿泊先を探す",
+  "tripHandoffNote": "提供元のサイトが開きます。料金・予約・支払いは提供元で行われ、TravelBuddy は予約に関与しません。",
+  "tripHandoffFailed": "サイトを開けませんでした。もう一度お試しください。"
 }
