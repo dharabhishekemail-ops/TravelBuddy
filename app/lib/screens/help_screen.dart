@@ -56,7 +56,9 @@ class _HelpScreenState extends State<HelpScreen> {
           child: TextButton.icon(
             key: const Key('help-emergency-numbers'),
             style: TextButton.styleFrom(
-              foregroundColor: TbColors.link,
+              // The theme's primary: readable on light and dark (the light
+              // blue link colour was 1.7:1 on the light theme).
+              foregroundColor: Theme.of(context).colorScheme.primary,
               minimumSize: const Size(44, 48),
             ),
             icon: const Icon(Icons.public),

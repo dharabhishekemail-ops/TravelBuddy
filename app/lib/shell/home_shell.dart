@@ -349,7 +349,9 @@ class _TabItem extends StatelessWidget {
     final on = emergency
         ? (dark ? const Color(0xFFFF9A9A) : TbColors.emergency)
         : theme.colorScheme.onSurface;
-    final color = selected ? on : theme.colorScheme.outline;
+    // Text colour for the unselected tabs, not the border colour: WCAG 4.5:1
+    // in light and dark (test/accessibility_test.dart).
+    final color = selected ? on : theme.colorScheme.onSurfaceVariant;
     return Semantics(
       selected: selected,
       button: true,
