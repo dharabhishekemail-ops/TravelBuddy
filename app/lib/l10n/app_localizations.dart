@@ -1776,10 +1776,10 @@ abstract class AppLocalizations {
   /// **'No connection. Check the internet and try again.'**
   String get faceTestOffline;
 
-  /// Note under the guide's Hear button: which voice is used, and that two-way conversation is not there yet
+  /// Note under the guide's Hear button: which voice is used
   ///
   /// In en, this message translates to:
-  /// **'{name} speaks with a natural AI voice when you are online, and with your phone\'s voice otherwise. Talking with her both ways comes in a later version.'**
+  /// **'{name} speaks with a natural AI voice when you are online, and with your phone\'s voice otherwise.'**
   String guideVoiceNote(String name);
 
   /// Button and page title: a spoken conversation with the AI guide

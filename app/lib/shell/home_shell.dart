@@ -14,6 +14,7 @@ import '../registry/coverage_screen.dart';
 import '../screens/settings_screen.dart';
 import '../trips/trip_book.dart';
 import '../guide/conversation_screen.dart';
+import '../guide/lina_call.dart';
 import '../l10n/app_localizations.dart';
 import '../guide/guide_name.dart';
 import '../screens/companion_screen.dart';
@@ -157,7 +158,7 @@ class _HomeShellState extends State<HomeShell> {
         case AppScreen.interpreter:
           // The Interpreter needs the server (Lina's live voice).
           if (linaServer case final server?) {
-            push(ConversationScreen(worker: server, interpreter: true));
+            openConversation(context, worker: server, interpreter: true);
           } else {
             _go(HomeTab.companion);
           }

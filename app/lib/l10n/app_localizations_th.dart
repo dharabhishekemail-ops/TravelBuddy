@@ -977,7 +977,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return 'เมื่อออนไลน์ $name จะพูดด้วยเสียง AI ที่เป็นธรรมชาติ ถ้าไม่ออนไลน์จะใช้เสียงของโทรศัพท์ การคุยโต้ตอบกับเธอจะมาในเวอร์ชันถัดไป';
+    return 'เมื่อออนไลน์ $name จะพูดด้วยเสียง AI ที่เป็นธรรมชาติ ถ้าไม่ออนไลน์จะใช้เสียงของโทรศัพท์';
   }
 
   @override

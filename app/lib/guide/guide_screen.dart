@@ -10,6 +10,7 @@ import 'guide_face.dart';
 import 'guide_voice.dart';
 import '../core/action_registry.dart';
 import 'conversation_screen.dart';
+import 'lina_call.dart';
 import 'live_guide_voice.dart';
 import 'visemes.dart';
 import 'guide_profile.dart';
@@ -432,15 +433,11 @@ class _GuideScreenState extends State<GuideScreen> {
                 label: Text(l.convTalk(guideNameOf(context))),
                 onPressed: () {
                   if (_speaking) unawaited(_stop());
-                  unawaited(
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => ConversationScreen(
-                          worker: linaServer!,
-                          withFace: _withFace,
-                        ),
-                      ),
-                    ),
+                  // Across screens: it goes on while Lina shows a screen.
+                  openConversation(
+                    context,
+                    worker: linaServer!,
+                    withFace: _withFace,
                   );
                 },
               ),

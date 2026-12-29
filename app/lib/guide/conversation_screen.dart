@@ -62,9 +62,19 @@ class ConversationScreen extends StatefulWidget {
     this.openFace,
     this.connectLive,
     this.clock,
+    this.onTalkingChanged,
+    this.onSpeakingChanged,
+    this.onMinimize,
   });
 
   final WorkerClient worker;
+
+  /// Across screens (LinaCall): told when the live session starts and ends,
+  /// and when Lina's voice starts and stops playing; [onMinimize] makes the
+  /// conversation small while it goes on (the page's back arrow).
+  final ValueChanged<bool>? onTalkingChanged;
+  final ValueChanged<bool>? onSpeakingChanged;
+  final VoidCallback? onMinimize;
 
   /// Lina's video face speaks her voice (the server's face switch is on).
   final bool withFace;
@@ -563,6 +573,22 @@ class _ConversationScreenState extends State<ConversationScreen> {
     );
   }
 
+  bool? _toldTalking;
+  bool? _toldSpeaking;
+
+  /// Tells LinaCall, after this frame, what changed.
+  void _publish(bool talking, bool speaking) {
+    if (talking == _toldTalking && speaking == _toldSpeaking) return;
+    final t = talking != _toldTalking;
+    final sp = speaking != _toldSpeaking;
+    _toldTalking = talking;
+    _toldSpeaking = speaking;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (t) widget.onTalkingChanged?.call(talking);
+      if (sp) widget.onSpeakingChanged?.call(speaking);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -573,6 +599,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final talking = _phase == _Phase.talking;
     final status = _status(l, name);
     final room = _room;
+    _publish(talking, talking && _linaSpeaking);
     final still = GuideFace(
       key: const Key('conv-still'),
       mouth: talking && !_faceShown ? _mouthNow() : Viseme.rest,
@@ -583,6 +610,15 @@ class _ConversationScreenState extends State<ConversationScreen> {
     );
     return Scaffold(
       appBar: AppBar(
+        // Across screens the arrow makes the conversation small; it goes on.
+        leading: widget.onMinimize == null
+            ? null
+            : IconButton(
+                key: const Key('conv-minimize'),
+                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                icon: const BackButtonIcon(),
+                onPressed: widget.onMinimize,
+              ),
         title: PageTitle(interpreter ? l.screenInterpreter : l.convTalk(name)),
       ),
       body: PageColumn(

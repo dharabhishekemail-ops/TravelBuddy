@@ -945,7 +945,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return 'オンラインのとき$nameは自然なAIの声で話し、オフラインのときはスマートフォンの声で話します。双方向の会話は今後のバージョンで対応します。';
+    return 'オンラインのとき$nameは自然なAIの声で話し、オフラインのときはスマートフォンの声で話します。';
   }
 
   @override

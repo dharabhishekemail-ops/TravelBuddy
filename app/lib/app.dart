@@ -13,6 +13,7 @@ import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
 import 'screens/welcome_screen.dart';
 import 'shell/home_shell.dart';
+import 'guide/lina_call.dart';
 import 'theme/tb_layout.dart';
 import 'theme/tb_theme.dart';
 import 'trips/trip_book.dart';
@@ -151,7 +152,10 @@ class TravelBuddyApp extends StatelessWidget {
                               style: withIcon(theme.textButtonTheme.style),
                             ),
                           ),
-                          child: child!,
+                          child: LinaCallLayer(
+                            call: LinaCallScope.maybeOf(context)!,
+                            child: child!,
+                          ),
                         ),
                       ),
                     );
@@ -300,16 +304,23 @@ class _ActionHostState extends State<_ActionHost> {
   /// What the screen shows follows action results (UX-01).
   final Presenter _presenter = Presenter();
 
+  /// A conversation with Lina that lasts across screens.
+  final LinaCall _call = LinaCall();
+
   @override
   void dispose() {
     _registry.dispose();
     _presenter.dispose();
+    _call.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) => ActionScope(
     registry: _registry,
-    child: PresenterScope(presenter: _presenter, child: widget.child),
+    child: PresenterScope(
+      presenter: _presenter,
+      child: LinaCallScope(call: _call, child: widget.child),
+    ),
   );
 }

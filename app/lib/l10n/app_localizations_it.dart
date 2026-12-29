@@ -984,7 +984,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return 'Online, $name parla con una voce IA naturale, altrimenti con la voce del tuo telefono. La conversazione nei due sensi arriverà in una versione successiva.';
+    return 'Online, $name parla con una voce IA naturale, altrimenti con la voce del tuo telefono.';
   }
 
   @override

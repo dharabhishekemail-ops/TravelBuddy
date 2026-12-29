@@ -980,7 +980,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return 'অনলাইনে থাকলে $name স্বাভাবিক এআই কণ্ঠে কথা বলে, না থাকলে আপনার ফোনের কণ্ঠে। তার সঙ্গে দুই দিকে কথা বলার সুবিধা পরের সংস্করণে আসবে।';
+    return 'অনলাইনে থাকলে $name স্বাভাবিক এআই কণ্ঠে কথা বলে, না থাকলে আপনার ফোনের কণ্ঠে।';
   }
 
   @override

@@ -982,7 +982,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return 'On-line, a $name fala com uma voz natural de IA; fora disso, com a voz do seu celular. Conversar com ela nos dois sentidos chega em uma versão futura.';
+    return 'On-line, a $name fala com uma voz natural de IA; fora disso, com a voz do seu celular.';
   }
 
   @override

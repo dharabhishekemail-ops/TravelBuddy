@@ -180,7 +180,8 @@ void main() {
       String shown() =>
           (tester.widget<Image>(find.byType(Image)).image as AssetImage)
               .assetName;
-      expect(shown(), 'assets/guide/guide1/open.jpg');
+      // No mouth pictures: the portrait stays at rest while she speaks.
+      expect(shown(), 'assets/guide/guide1/rest.jpg');
       // Within the first blink window the eyes close, then open again.
       await tester.pump(const Duration(seconds: 5, milliseconds: 1));
       await tester.pump(const Duration(milliseconds: 150));
@@ -223,18 +224,29 @@ void main() {
       expect(total, lessThan(700 * 1024));
     });
 
-    testWidgets('the guide blinks only at rest and shows each picture', (
+    testWidgets('the guide blinks; no mouth pictures, a voice level instead', (
       tester,
     ) async {
       String shown() =>
           (tester.widget<Image>(find.byType(Image)).image as AssetImage)
               .assetName;
+      // A still portrait never swaps mouth pictures (horrible lip-sync,
+      // 29-Dec-2026); while talking, the voice level shows on it instead.
+      double opacity() => tester
+          .widget<AnimatedOpacity>(find.byKey(const Key('guide-voice-level')))
+          .opacity;
       for (final v in Viseme.values) {
         await tester.pumpWidget(
-          localized(GuideFace(mouth: v, random: Random(1))),
+          localized(GuideFace(mouth: v, talking: true, random: Random(1))),
         );
-        expect(shown(), 'assets/guide/guide1/${v.name}.jpg');
+        expect(shown(), 'assets/guide/guide1/rest.jpg');
+        expect(opacity(), v == Viseme.rest ? 0 : 1, reason: '$v');
       }
+      // Not talking (Today): no voice mark at all.
+      await tester.pumpWidget(
+        localized(GuideFace(mouth: Viseme.open, random: Random(1))),
+      );
+      expect(find.byKey(const Key('guide-voice-level')), findsNothing);
       await tester.pumpWidget(
         localized(GuideFace(mouth: Viseme.rest, random: Random(1))),
       );

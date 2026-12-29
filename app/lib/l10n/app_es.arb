@@ -275,7 +275,7 @@
   "faceTestUnavailable": "La cara en vídeo no está disponible ahora. Inténtalo más tarde.",
   "faceTestLimit": "Se han agotado las sesiones de cara en vídeo de hoy. Inténtalo mañana.",
   "faceTestOffline": "Sin conexión. Comprueba internet e inténtalo de nuevo.",
-  "guideVoiceNote": "Con conexión, {name} habla con una voz natural de IA; sin ella, con la voz de tu teléfono. Conversar con ella en ambos sentidos llegará en una versión posterior.",
+  "guideVoiceNote": "Con conexión, {name} habla con una voz natural de IA; sin ella, con la voz de tu teléfono.",
   "convTalk": "Habla con {name}",
   "convStart": "Empezar a hablar",
   "convEnd": "Terminar la conversación",

@@ -41,7 +41,8 @@ class PhotoAppearance extends GuideAppearance {
 
   @override
   void precache(BuildContext context, {required bool talking}) {
-    for (final a in talking ? assets : stillAssets) {
+    // Only the resting face and its blink are shown (no mouth pictures).
+    for (final a in stillAssets) {
       precacheImage(AssetImage(a), context, onError: (_, _) {});
     }
   }
@@ -153,9 +154,82 @@ class _GuideFaceState extends State<GuideFace> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.appearance.build(
-    context,
-    _still ? Viseme.rest : widget.mouth,
-    _eyesClosed,
-  );
+  Widget build(BuildContext context) {
+    // No mouth pictures swapped in turn: a still portrait cannot lip-sync,
+    // and Abhishek judged it horrible (24-Dec and 29-Dec-2026).  Only Lina's
+    // video face moves her lips.  While her voice plays, a small sound-level
+    // mark on the picture says so, honestly.
+    final face = widget.appearance.build(context, Viseme.rest, _eyesClosed);
+    final level = _still ? 0 : _levelOf(widget.mouth);
+    if (!widget.talking) return face;
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        face,
+        PositionedDirectional(
+          bottom: 14,
+          start: 0,
+          end: 0,
+          child: Center(child: _VoiceLevel(level: level)),
+        ),
+      ],
+    );
+  }
+
+  /// How loud the voice is now, 0 (silent) to 4, from the mouth shape the
+  /// speech timing asks for.
+  static int _levelOf(Viseme v) => switch (v) {
+    Viseme.rest => 0,
+    Viseme.closed => 1,
+    Viseme.round => 2,
+    Viseme.wide => 3,
+    Viseme.open || Viseme.teeth => 4,
+  };
+}
+
+/// Five gold bars that rise with Lina's voice; hidden while she is silent.
+class _VoiceLevel extends StatelessWidget {
+  const _VoiceLevel({required this.level});
+  final int level;
+
+  @override
+  Widget build(BuildContext context) {
+    const heights = [
+      [4.0, 4.0, 4.0, 4.0, 4.0],
+      [6.0, 9.0, 12.0, 9.0, 6.0],
+      [8.0, 13.0, 17.0, 13.0, 8.0],
+      [10.0, 16.0, 22.0, 16.0, 10.0],
+      [12.0, 20.0, 26.0, 20.0, 12.0],
+    ];
+    return AnimatedOpacity(
+      key: const Key('guide-voice-level'),
+      opacity: level == 0 ? 0 : 1,
+      duration: const Duration(milliseconds: 200),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xB30F1014),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            for (final (i, h) in heights[level].indexed) ...[
+              if (i > 0) const SizedBox(width: 4),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 90),
+                width: 4,
+                height: h,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE9B872),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
 }

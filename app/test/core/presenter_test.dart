@@ -175,8 +175,11 @@ void main() {
           .interpreter,
       isTrue,
     );
-    Navigator.of(tester.element(find.byType(ConversationScreen))).pop();
+    // It lives above the app's pages (across screens): its back arrow
+    // closes it when no conversation is running.
+    await tester.tap(find.byKey(const Key('conv-minimize')));
     await tester.pumpAndSettle();
+    expect(find.byType(ConversationScreen), findsNothing);
     linaServer = null;
 
     // Today and the trips list: the tab, with nothing on top.

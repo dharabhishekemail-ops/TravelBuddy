@@ -982,7 +982,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return '$name çevrimiçiyken doğal bir yapay zekâ sesiyle, değilken telefonunun sesiyle konuşur. Onunla karşılıklı konuşma sonraki bir sürümde gelecek.';
+    return '$name çevrimiçiyken doğal bir yapay zekâ sesiyle, değilken telefonunun sesiyle konuşur.';
   }
 
   @override

@@ -937,7 +937,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return '联网时，$name使用自然的 AI 声音说话，否则使用你手机的声音。与她双向对话将在以后的版本中推出。';
+    return '联网时，$name使用自然的 AI 声音说话，否则使用你手机的声音。';
   }
 
   @override
@@ -2514,7 +2514,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String guideVoiceNote(String name) {
-    return '連網時，$name使用自然的 AI 聲音說話，否則使用你手機的聲音。與她雙向對話將在之後的版本中推出。';
+    return '連網時，$name使用自然的 AI 聲音說話，否則使用你手機的聲音。';
   }
 
   @override

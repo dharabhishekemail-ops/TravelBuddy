@@ -979,7 +979,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return '$name speaks with a natural AI voice when you are online, and with your phone\'s voice otherwise. Talking with her both ways comes in a later version.';
+    return '$name speaks with a natural AI voice when you are online, and with your phone\'s voice otherwise.';
   }
 
   @override

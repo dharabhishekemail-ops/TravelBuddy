@@ -7,6 +7,7 @@ import '../guide/visemes.dart';
 import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../guide/conversation_screen.dart';
+import '../guide/lina_call.dart';
 import '../l10n/app_localizations.dart';
 import '../guide/guide_name.dart';
 import '../medication/medication_screens.dart';
@@ -192,8 +193,11 @@ class CompanionScreen extends StatelessWidget {
                 key: const Key('open-interpreter'),
                 icon: Icons.translate,
                 title: l.screenInterpreter,
-                onTap: () =>
-                    push(ConversationScreen(worker: server, interpreter: true)),
+                onTap: () => openConversation(
+                  context,
+                  worker: server,
+                  interpreter: true,
+                ),
               ),
             TbRow(
               key: const Key('today-medicine'),

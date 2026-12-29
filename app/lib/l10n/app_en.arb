@@ -1370,9 +1370,9 @@
   "@faceTestOffline": {
     "description": "Shown when the phone is offline"
   },
-  "guideVoiceNote": "{name} speaks with a natural AI voice when you are online, and with your phone's voice otherwise. Talking with her both ways comes in a later version.",
+  "guideVoiceNote": "{name} speaks with a natural AI voice when you are online, and with your phone's voice otherwise.",
   "@guideVoiceNote": {
-    "description": "Note under the guide's Hear button: which voice is used, and that two-way conversation is not there yet",
+    "description": "Note under the guide's Hear button: which voice is used",
     "placeholders": {
       "name": {
         "type": "String",

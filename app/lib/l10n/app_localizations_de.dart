@@ -987,7 +987,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return 'Online spricht $name mit einer natürlichen KI-Stimme, sonst mit der Stimme deines Telefons. Ein Gespräch in beide Richtungen kommt in einer späteren Version.';
+    return 'Online spricht $name mit einer natürlichen KI-Stimme, sonst mit der Stimme deines Telefons.';
   }
 
   @override

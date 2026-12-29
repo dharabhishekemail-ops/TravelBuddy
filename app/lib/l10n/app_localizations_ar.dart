@@ -976,7 +976,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String guideVoiceNote(String name) {
-    return 'تتحدث $name بصوت ذكاء اصطناعي طبيعي عندما تكون متصلًا بالإنترنت، وبصوت هاتفك في غير ذلك. أما التحدث معها في الاتجاهين فسيأتي في إصدار لاحق.';
+    return 'تتحدث $name بصوت ذكاء اصطناعي طبيعي عندما تكون متصلًا بالإنترنت، وبصوت هاتفك في غير ذلك.';
   }
 
   @override
