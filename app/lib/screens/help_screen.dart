@@ -310,7 +310,7 @@ class _CallButton extends StatelessWidget {
           const Icon(Icons.call),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
+            child: FitWordsText(
               label,
               style: theme.textTheme.titleMedium?.copyWith(color: Colors.white),
             ),

@@ -583,7 +583,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     );
     return Scaffold(
       appBar: AppBar(
-        title: Text(interpreter ? l.screenInterpreter : l.convTalk(name)),
+        title: PageTitle(interpreter ? l.screenInterpreter : l.convTalk(name)),
       ),
       body: PageColumn(
         child: ListView(

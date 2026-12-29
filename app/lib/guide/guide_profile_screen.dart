@@ -29,7 +29,7 @@ class GuideProfileScreen extends StatelessWidget {
     final full = profile.memories.length >= GuideProfile.maxMemories;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.linaAndYou(name))),
+      appBar: AppBar(title: PageTitle(l.linaAndYou(name))),
       body: PageColumn(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),

@@ -341,7 +341,7 @@ class WalletItemView extends StatelessWidget {
     };
     return Scaffold(
       appBar: AppBar(
-        title: Text(item.title),
+        title: PageTitle(item.title),
         actions: [
           IconButton(
             key: const Key('wallet-edit'),
@@ -850,7 +850,7 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
       canPop: !_storing && !_deleteWaiting,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l.walletEditTitle),
+          title: PageTitle(l.walletEditTitle),
           actions: [
             if (exists)
               IconButton(

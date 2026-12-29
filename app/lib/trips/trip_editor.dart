@@ -236,7 +236,7 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
           excluding: _busy,
           child: Scaffold(
             appBar: AppBar(
-              title: Text(widget.tripId == null ? l.tripNew : l.tripEdit),
+              title: PageTitle(widget.tripId == null ? l.tripNew : l.tripEdit),
               actions: [
                 if (widget.tripId != null)
                   IconButton(

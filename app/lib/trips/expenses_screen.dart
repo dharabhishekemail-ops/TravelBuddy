@@ -464,7 +464,7 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
       ..sort();
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.costEditTitle),
+        title: PageTitle(l.costEditTitle),
         actions: [
           if (widget.expenseId != null)
             IconButton(

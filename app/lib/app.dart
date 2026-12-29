@@ -13,6 +13,7 @@ import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
 import 'screens/welcome_screen.dart';
 import 'shell/home_shell.dart';
+import 'theme/tb_layout.dart';
 import 'theme/tb_theme.dart';
 import 'trips/trip_book.dart';
 import 'wallet/wallet_book.dart';
@@ -124,15 +125,34 @@ class TravelBuddyApp extends StatelessWidget {
                           1.0,
                           3.0,
                         );
+                    final scaler = TbTextScaler(scale);
+                    // Button icons grow with their labels.
+                    final theme = Theme.of(context);
+                    final icon = WidgetStatePropertyAll(scaler.scale(18));
+                    ButtonStyle withIcon(ButtonStyle? s) =>
+                        (s ?? const ButtonStyle()).copyWith(iconSize: icon);
                     return _ReminderTextsSync(
                       medication: medication,
                       child: MediaQuery(
                         data: mq.copyWith(
-                          textScaler: TextScaler.linear(scale),
+                          textScaler: scaler,
                           disableAnimations:
                               mq.disableAnimations || settings.reduceMotion,
                         ),
-                        child: child!,
+                        child: Theme(
+                          data: theme.copyWith(
+                            filledButtonTheme: FilledButtonThemeData(
+                              style: withIcon(theme.filledButtonTheme.style),
+                            ),
+                            outlinedButtonTheme: OutlinedButtonThemeData(
+                              style: withIcon(theme.outlinedButtonTheme.style),
+                            ),
+                            textButtonTheme: TextButtonThemeData(
+                              style: withIcon(theme.textButtonTheme.style),
+                            ),
+                          ),
+                          child: child!,
+                        ),
                       ),
                     );
                   },

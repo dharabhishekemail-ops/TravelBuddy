@@ -197,7 +197,7 @@ class _HomeShellState extends State<HomeShell> {
     };
     return Scaffold(
       appBar: AppBar(
-        title: Text(titles[_tab]!),
+        title: PageTitle(titles[_tab]!),
         actions: [
           IconButton(
             key: const Key('tab-more'),

@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/tb_layout.dart';
-
 /// A label (with an optional quieter line under it) and a value such as an
 /// amount.  Side by side when both fit cleanly; otherwise the value goes
 /// under the label, so nothing is broken into scraps at large text sizes or
@@ -129,18 +127,4 @@ class ValueRow extends StatelessWidget {
       },
     );
   }
-}
-
-/// A page title that never cuts off: at the app's heading size, shrunk a
-/// little to fit when a long title meets a narrow phone.
-class PageTitle extends StatelessWidget {
-  const PageTitle(this.text, {super.key});
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => FittedBox(
-    fit: BoxFit.scaleDown,
-    alignment: AlignmentDirectional.centerStart,
-    child: Text(text, textScaler: headingScaler(context)),
-  );
 }

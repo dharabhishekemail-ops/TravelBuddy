@@ -96,7 +96,7 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     final now = widget.clock().toUtc();
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.medTitle)),
+      appBar: AppBar(title: PageTitle(l.medTitle)),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('med-add'),
         icon: const Icon(Icons.add),
@@ -626,7 +626,7 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
           excluding: _busy,
           child: Scaffold(
             appBar: AppBar(
-              title: Text(l.medTitle),
+              title: PageTitle(l.medTitle),
               actions: [
                 if (widget.planId != null)
                   IconButton(
@@ -890,7 +890,7 @@ class _MedicationReviewScreenState extends State<MedicationReviewScreen> {
       style: theme.textTheme.titleMedium,
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l.medReview)),
+      appBar: AppBar(title: PageTitle(l.medReview)),
       body: PageColumn(
         child: ListView(
           padding: const EdgeInsets.all(16),

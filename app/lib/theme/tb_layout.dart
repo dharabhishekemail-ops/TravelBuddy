@@ -28,6 +28,46 @@ const kPagePadding = EdgeInsets.fromLTRB(
   TbSpace.section + 8,
 );
 
+/// The app's text scaling (PRV-04), as the phones do at large sizes (iOS
+/// Dynamic Type; Android 14's nonlinear font scaling): everyday text grows
+/// fully, larger text grows by less, and order is always kept - a heading
+/// stays larger than the body text under it at every setting.  The extra
+/// size is what 12 pt text would gain plus a third of the setting on the
+/// points above 12.  With [factor] 2: 14 pt becomes 26.6 pt, 16 pt 29.3 pt,
+/// 22 pt 37.3 pt, 28 pt 45.3 pt.  At [factor] 1 nothing changes.
+class TbTextScaler extends TextScaler {
+  const TbTextScaler(this.factor);
+
+  /// The text size the person chose (phone times app setting).
+  final double factor;
+
+  static const _full = 12.0;
+  static const _rest = 1 / 3;
+
+  @override
+  double scale(double fontSize) {
+    if (factor <= 1) return fontSize * factor;
+    final grows = fontSize <= _full
+        ? fontSize
+        : _full + (fontSize - _full) * _rest;
+    return fontSize + (factor - 1) * grows;
+  }
+
+  @override
+  // ignore: deprecated_member_use
+  double get textScaleFactor => factor;
+
+  @override
+  bool operator ==(Object other) =>
+      other is TbTextScaler && other.factor == factor;
+
+  @override
+  int get hashCode => factor.hashCode;
+
+  @override
+  String toString() => 'TbTextScaler($factor)';
+}
+
 /// Large headings follow the phone's text size but grow at most 1.4 times,
 /// as large titles do in the phones' own apps; body text keeps the full scale
 /// (accessibility).  Without this a 2x text setting made the trip name and
@@ -53,5 +93,62 @@ class PageColumn extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
       child: child,
     ),
+  );
+}
+
+/// A page title that never cuts off: at the app's heading size, shrunk a
+/// little to fit when a long title meets a narrow phone.
+class PageTitle extends StatelessWidget {
+  const PageTitle(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: Text(text, textScaler: headingScaler(context)),
+  );
+}
+
+/// Text that wraps between words and never inside one ("Rettungsdienst" must
+/// not become "Rettungs / dienst" on an emergency button).  When its longest
+/// word is wider than the space, the text shrinks just enough for that word
+/// to fit (to half its size at most); otherwise it is drawn at its normal
+/// size.
+class FitWordsText extends StatelessWidget {
+  const FitWordsText(this.text, {super.key, this.style});
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final base = DefaultTextStyle.of(context).style.merge(style);
+      final scaler = MediaQuery.textScalerOf(context);
+      final size = scaler.scale(base.fontSize ?? 14);
+      var widest = 0.0;
+      for (final word in text.split(RegExp(r'\s+'))) {
+        final painter = TextPainter(
+          text: TextSpan(
+            text: word,
+            style: base.copyWith(fontSize: size),
+          ),
+          textDirection: Directionality.of(context),
+          maxLines: 1,
+        )..layout();
+        if (painter.width > widest) widest = painter.width;
+      }
+      // A few pixels to spare: line breaking rounds differently from a
+      // single measured word.
+      final room = box.maxWidth - 4;
+      final fit = widest > room && widest > 0
+          ? (room / widest).clamp(0.5, 1.0)
+          : 1.0;
+      return Text(
+        text,
+        style: base.copyWith(fontSize: size * fit),
+        textScaler: TextScaler.noScaling,
+      );
+    },
   );
 }

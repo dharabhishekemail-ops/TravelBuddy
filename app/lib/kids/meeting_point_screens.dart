@@ -303,7 +303,7 @@ class _MeetingPointEditorScreenState extends State<MeetingPointEditorScreen> {
       MeetingDuration.tomorrow => l.meetUntilTomorrow,
     };
     return Scaffold(
-      appBar: AppBar(title: Text(l.meetTitle)),
+      appBar: AppBar(title: PageTitle(l.meetTitle)),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,

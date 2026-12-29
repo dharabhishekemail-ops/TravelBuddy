@@ -297,7 +297,7 @@ class _GuideScreenState extends State<GuideScreen> {
     final highlight = _speaking && _wordEnd > _wordStart;
     return Scaffold(
       appBar: AppBar(
-        title: Text(guideNameOf(context)),
+        title: PageTitle(guideNameOf(context)),
         actions: [
           if (GuideProfileScope.maybeOf(context) != null)
             IconButton(

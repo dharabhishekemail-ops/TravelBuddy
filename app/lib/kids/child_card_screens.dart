@@ -106,7 +106,7 @@ class ChildCardListScreen extends StatelessWidget {
     final book = ChildCardScope.of(context);
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.childCardsTitle)),
+      appBar: AppBar(title: PageTitle(l.childCardsTitle)),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('child-add'),
         icon: const Icon(Icons.add),
@@ -340,7 +340,7 @@ class _ChildCardViewState extends State<ChildCardView> {
     final local = cardLocaleFor(localTag);
     return Scaffold(
       appBar: AppBar(
-        title: Text(card.name),
+        title: PageTitle(card.name),
         actions: [
           IconButton(
             key: const Key('child-edit'),
@@ -785,7 +785,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
       canPop: !_storing && !_deleteWaiting,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l.childCardEditTitle),
+          title: PageTitle(l.childCardEditTitle),
           actions: [
             if (exists)
               IconButton(

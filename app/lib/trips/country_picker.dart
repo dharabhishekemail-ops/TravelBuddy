@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../registry/registry.dart';
+import '../theme/tb_layout.dart';
 
 /// Picks a destination from the coverage registry; returns its ISO code.
 class CountryPickerScreen extends StatefulWidget {
@@ -20,7 +21,7 @@ class _CountryPickerScreenState extends State<CountryPickerScreen> {
     final l = AppLocalizations.of(context);
     final results = widget.registry.search(_query);
     return Scaffold(
-      appBar: AppBar(title: Text(l.tripDestinationPick)),
+      appBar: AppBar(title: PageTitle(l.tripDestinationPick)),
       body: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(

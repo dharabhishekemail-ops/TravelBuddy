@@ -26,7 +26,7 @@ class SettingsScreen extends StatelessWidget {
       orElse: () => kUiLocales.first,
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l.screenSettings)),
+      appBar: AppBar(title: PageTitle(l.screenSettings)),
       body: PageColumn(
         child: ListView(
           children: [

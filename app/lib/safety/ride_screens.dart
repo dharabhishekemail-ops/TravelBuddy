@@ -99,7 +99,7 @@ class RideListScreen extends StatelessWidget {
     final book = RideScope.of(context);
     final rides = book.rides;
     return Scaffold(
-      appBar: AppBar(title: Text(l.rideTitle)),
+      appBar: AppBar(title: PageTitle(l.rideTitle)),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,
@@ -235,7 +235,7 @@ class _RideViewState extends State<RideView> {
     final photo = book.photoFile(r.photo);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.rideTitle),
+        title: PageTitle(l.rideTitle),
         actions: [
           IconButton(
             key: const Key('ride-delete'),
@@ -407,7 +407,7 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
     InputDecoration field(String label) =>
         InputDecoration(labelText: label, border: const OutlineInputBorder());
     return Scaffold(
-      appBar: AppBar(title: Text(l.rideAdd)),
+      appBar: AppBar(title: PageTitle(l.rideAdd)),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,

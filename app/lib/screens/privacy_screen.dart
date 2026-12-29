@@ -106,7 +106,7 @@ class PrivacyScreen extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l.privacyTitle)),
+      appBar: AppBar(title: PageTitle(l.privacyTitle)),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,

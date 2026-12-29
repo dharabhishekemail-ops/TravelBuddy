@@ -27,7 +27,7 @@ class _CoverageScreenState extends State<CoverageScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l.coverageTitle)),
+      appBar: AppBar(title: PageTitle(l.coverageTitle)),
       body: PageColumn(
         child: FutureBuilder<Registry>(
           future: _registry,
@@ -155,7 +155,7 @@ class CoverageCard extends StatelessWidget {
         .join(', ');
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(c.name)),
+      appBar: AppBar(title: PageTitle(c.name)),
       body: PageColumn(
         child: ListView(
           padding: const EdgeInsets.all(16),
