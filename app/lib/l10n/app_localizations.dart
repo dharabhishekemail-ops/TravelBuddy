@@ -2861,6 +2861,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove this expense?'**
   String get costDeleteConfirm;
+
+  /// Under a person's name: they are owed the amount beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'Gets back'**
+  String get costGetsBackShort;
+
+  /// Under a person's name: they owe the amount beside it.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes'**
+  String get costOwesShort;
 }
 
 class _AppLocalizationsDelegate

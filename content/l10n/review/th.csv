@@ -455,3 +455,5 @@ costNeedTitle,Error.,Say what it was.,ระบุว่าจ่ายค่า
 costBadAmount,Error.,Enter an amount such as 12.50.,ใส่จำนวนเงิน เช่น 12.50,,
 costNeedSplit,Error.,Choose who shares it.,เลือกว่าใครหารด้วย,,
 costDeleteConfirm,Delete confirmation.,Remove this expense?,ลบค่าใช้จ่ายนี้ไหม,,
+costGetsBackShort,Under a person's name: they are owed the amount beside it.,Gets back,ได้คืน,,
+costOwesShort,Under a person's name: they owe the amount beside it.,Owes,ค้างจ่าย,,

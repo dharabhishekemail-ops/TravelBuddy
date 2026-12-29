@@ -1571,6 +1571,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => '删除这笔花费？';
+
+  @override
+  String get costGetsBackShort => '可收回';
+
+  @override
+  String get costOwesShort => '欠款';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3139,4 +3145,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get costDeleteConfirm => '刪除這筆花費？';
+
+  @override
+  String get costGetsBackShort => '可收回';
+
+  @override
+  String get costOwesShort => '欠款';
 }

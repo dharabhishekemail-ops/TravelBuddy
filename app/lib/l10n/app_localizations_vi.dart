@@ -1637,4 +1637,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Xóa khoản chi này?';
+
+  @override
+  String get costGetsBackShort => 'Nhận lại';
+
+  @override
+  String get costOwesShort => 'Còn nợ';
 }

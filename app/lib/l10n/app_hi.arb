@@ -455,5 +455,7 @@
   "costNeedTitle": "बताएँ कि क्या था।",
   "costBadAmount": "12.50 जैसी राशि डालें।",
   "costNeedSplit": "चुनें कि किनमें बँटेगा।",
-  "costDeleteConfirm": "यह ख़र्च हटाएँ?"
+  "costDeleteConfirm": "यह ख़र्च हटाएँ?",
+  "costGetsBackShort": "वापस मिलेगा",
+  "costOwesShort": "देना है"
 }

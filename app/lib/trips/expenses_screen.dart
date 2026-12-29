@@ -10,7 +10,8 @@ import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
 import '../widgets/run_safely.dart';
-import 'budget_screen.dart' show AmountText, budgetCurrencies;
+import '../widgets/value_row.dart';
+import 'budget_screen.dart' show budgetCurrencies;
 import 'costs.dart';
 import 'models.dart';
 import 'traveler_names.dart';
@@ -109,20 +110,8 @@ class ExpensesScreen extends StatelessWidget {
               .total
         : null;
 
-    Widget row(String left, String right, {TextStyle? style}) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(child: Text(left, style: style)),
-          const SizedBox(width: TbSpace.gap),
-          AmountText(right, style: style),
-        ],
-      ),
-    );
-
     return Scaffold(
-      appBar: AppBar(title: Text(l.costTitle)),
+      appBar: AppBar(title: PageTitle(l.costTitle)),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,
@@ -180,11 +169,29 @@ class ExpensesScreen extends StatelessWidget {
                       const Divider(height: TbSpace.section),
                       Text(l.costPeople, style: theme.textTheme.titleSmall),
                       for (final p in people)
-                        row(_person(l, book, p), switch (summary.balance(p)) {
-                          > 0 => l.costGetsBack(money(summary.balance(p))),
-                          < 0 => l.costOwes(money(-summary.balance(p))),
-                          _ => l.costEven,
-                        }),
+                        ValueRow(
+                          key: Key('cost-person-$p'),
+                          label: _person(l, book, p),
+                          detail: switch (summary.balance(p)) {
+                            > 0 => l.costGetsBackShort,
+                            < 0 => l.costOwesShort,
+                            _ => l.costEven,
+                          },
+                          value: summary.balance(p) == 0
+                              ? '—'
+                              : money(summary.balance(p).abs()),
+                          valueStyle:
+                              weighted(
+                                theme.textTheme.titleMedium,
+                                FontWeight.w600,
+                              ).copyWith(
+                                color: summary.balance(p) < 0
+                                    ? theme.colorScheme.error
+                                    : summary.balance(p) > 0
+                                    ? theme.colorScheme.primary
+                                    : null,
+                              ),
+                        ),
                       const Divider(height: TbSpace.section),
                       Text(l.costSettle, style: theme.textTheme.titleSmall),
                       const SizedBox(height: 4),
@@ -221,18 +228,19 @@ class ExpensesScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          row(
-                            e.title,
-                            formatMinor(e.amount, e.currency, locale),
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          Text(
-                            [
+                          ValueRow(
+                            label: e.title,
+                            labelStyle: theme.textTheme.titleMedium,
+                            detail: [
                               MaterialLocalizations.of(context)
                                   .formatMediumDate(e.date.toUtcDateTime()),
                               '${l.costPaidBy}: ${_person(l, book, e.paidBy)}',
                             ].join(' · '),
-                            style: muted,
+                            value: formatMinor(e.amount, e.currency, locale),
+                            valueStyle: weighted(
+                              theme.textTheme.titleMedium,
+                              FontWeight.w600,
+                            ),
                           ),
                           if (e.currency != costs.currency) ...[
                             Text(

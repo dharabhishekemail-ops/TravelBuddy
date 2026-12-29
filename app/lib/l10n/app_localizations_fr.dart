@@ -1652,4 +1652,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Supprimer cette dépense ?';
+
+  @override
+  String get costGetsBackShort => 'Récupère';
+
+  @override
+  String get costOwesShort => 'Doit';
 }

@@ -455,5 +455,7 @@
   "costNeedTitle": "请填写用途。",
   "costBadAmount": "请输入金额，例如 12.50。",
   "costNeedSplit": "请选择分摊人。",
-  "costDeleteConfirm": "删除这笔花费？"
+  "costDeleteConfirm": "删除这笔花费？",
+  "costGetsBackShort": "可收回",
+  "costOwesShort": "欠款"
 }

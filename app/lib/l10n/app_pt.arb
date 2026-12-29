@@ -455,5 +455,7 @@
   "costNeedTitle": "Diga o que foi.",
   "costBadAmount": "Informe um valor como 12,50.",
   "costNeedSplit": "Escolha quem divide.",
-  "costDeleteConfirm": "Remover esta despesa?"
+  "costDeleteConfirm": "Remover esta despesa?",
+  "costGetsBackShort": "Recebe",
+  "costOwesShort": "Deve"
 }

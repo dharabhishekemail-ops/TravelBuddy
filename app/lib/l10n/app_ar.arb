@@ -455,5 +455,7 @@
   "costNeedTitle": "اذكر ما هو.",
   "costBadAmount": "أدخل مبلغًا مثل 12.50.",
   "costNeedSplit": "اختر من يتقاسمه.",
-  "costDeleteConfirm": "إزالة هذا المصروف؟"
+  "costDeleteConfirm": "إزالة هذا المصروف؟",
+  "costGetsBackShort": "يستردّ",
+  "costOwesShort": "عليه"
 }

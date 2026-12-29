@@ -455,5 +455,7 @@
   "costNeedTitle": "請填寫用途。",
   "costBadAmount": "請輸入金額，例如 12.50。",
   "costNeedSplit": "請選擇分攤人。",
-  "costDeleteConfirm": "刪除這筆花費？"
+  "costDeleteConfirm": "刪除這筆花費？",
+  "costGetsBackShort": "可收回",
+  "costOwesShort": "欠款"
 }

@@ -2307,5 +2307,13 @@
   "costDeleteConfirm": "Remove this expense?",
   "@costDeleteConfirm": {
     "description": "Delete confirmation."
+  },
+  "costGetsBackShort": "Gets back",
+  "@costGetsBackShort": {
+    "description": "Under a person's name: they are owed the amount beside it."
+  },
+  "costOwesShort": "Owes",
+  "@costOwesShort": {
+    "description": "Under a person's name: they owe the amount beside it."
   }
 }

@@ -266,8 +266,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.text(r'$150 × 6 nights'), findsOneWidget);
-        await tester.ensureVisible(find.byKey(const Key('budget-save')));
-        await tester.tap(find.byKey(const Key('budget-save')));
+        await scrollAndTap(tester, const Key('budget-save'));
         await tester.pumpAndSettle();
         expect(find.byType(BudgetScreen), findsNothing);
         expect(find.text(r'Budget: $1,980'), findsOneWidget);
@@ -290,8 +289,33 @@ void main() {
       expect(tester.takeException(), isNull);
       await open(tester);
       await tester.enterText(find.byKey(const Key('budget-flights')), '123456');
+      // At 2x text the food field starts below the fold: scroll to it.
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('budget-food')),
+        200,
+        // The page's list, not a text field's own scroller.
+        scrollable: find
+            .descendant(
+              of: find.byType(BudgetScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await tester.enterText(find.byKey(const Key('budget-food')), '2500');
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      // The breakdown at the end, too.
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('budget-total')),
+        200,
+        // The page's list, not a text field's own scroller.
+        scrollable: find
+            .descendant(
+              of: find.byType(BudgetScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(tester.takeException(), isNull);
     });
   });

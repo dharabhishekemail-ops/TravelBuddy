@@ -1641,4 +1641,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Hapus pengeluaran ini?';
+
+  @override
+  String get costGetsBackShort => 'Mendapat kembali';
+
+  @override
+  String get costOwesShort => 'Berutang';
 }

@@ -1594,4 +1594,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => '이 경비를 삭제할까요?';
+
+  @override
+  String get costGetsBackShort => '돌려받음';
+
+  @override
+  String get costOwesShort => '줘야 함';
 }

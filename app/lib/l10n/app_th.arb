@@ -455,5 +455,7 @@
   "costNeedTitle": "ระบุว่าจ่ายค่าอะไร",
   "costBadAmount": "ใส่จำนวนเงิน เช่น 12.50",
   "costNeedSplit": "เลือกว่าใครหารด้วย",
-  "costDeleteConfirm": "ลบค่าใช้จ่ายนี้ไหม"
+  "costDeleteConfirm": "ลบค่าใช้จ่ายนี้ไหม",
+  "costGetsBackShort": "ได้คืน",
+  "costOwesShort": "ค้างจ่าย"
 }

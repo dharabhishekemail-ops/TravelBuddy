@@ -1649,4 +1649,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Diese Ausgabe entfernen?';
+
+  @override
+  String get costGetsBackShort => 'Bekommt zurück';
+
+  @override
+  String get costOwesShort => 'Schuldet';
 }

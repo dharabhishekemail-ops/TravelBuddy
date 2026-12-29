@@ -455,5 +455,7 @@
   "costNeedTitle": "Gib an, wofür.",
   "costBadAmount": "Gib einen Betrag wie 12,50 ein.",
   "costNeedSplit": "Wähle, wer teilt.",
-  "costDeleteConfirm": "Diese Ausgabe entfernen?"
+  "costDeleteConfirm": "Diese Ausgabe entfernen?",
+  "costGetsBackShort": "Bekommt zurück",
+  "costOwesShort": "Schuldet"
 }

@@ -1634,4 +1634,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'এই খরচ সরাবেন?';
+
+  @override
+  String get costGetsBackShort => 'ফেরত পাবেন';
+
+  @override
+  String get costOwesShort => 'দেবেন';
 }

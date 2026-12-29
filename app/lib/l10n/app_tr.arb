@@ -455,5 +455,7 @@
   "costNeedTitle": "Ne için olduğunu yazın.",
   "costBadAmount": "12,50 gibi bir tutar girin.",
   "costNeedSplit": "Kimlerin paylaşacağını seçin.",
-  "costDeleteConfirm": "Bu gider kaldırılsın mı?"
+  "costDeleteConfirm": "Bu gider kaldırılsın mı?",
+  "costGetsBackShort": "Geri alacak",
+  "costOwesShort": "Borçlu"
 }

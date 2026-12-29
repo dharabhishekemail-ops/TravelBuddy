@@ -455,3 +455,5 @@ costNeedTitle,Error.,Say what it was.,बताएँ कि क्या था
 costBadAmount,Error.,Enter an amount such as 12.50.,12.50 जैसी राशि डालें।,,
 costNeedSplit,Error.,Choose who shares it.,चुनें कि किनमें बँटेगा।,,
 costDeleteConfirm,Delete confirmation.,Remove this expense?,यह ख़र्च हटाएँ?,,
+costGetsBackShort,Under a person's name: they are owed the amount beside it.,Gets back,वापस मिलेगा,,
+costOwesShort,Under a person's name: they owe the amount beside it.,Owes,देना है,,

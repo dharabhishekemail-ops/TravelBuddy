@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import '../registry/registry.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
+import '../widgets/value_row.dart';
 import 'models.dart';
 import 'trip_book.dart';
 
@@ -223,28 +224,19 @@ class _BudgetScreenState extends State<BudgetScreen> {
       String? detail,
       String amount, {
       bool big = false,
+      bool? stacked,
     }) {
       final style = big
           ? weighted(theme.textTheme.titleLarge, FontWeight.w700)
           : theme.textTheme.bodyLarge;
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(label, style: style),
-                  if (detail != null) Text(detail, style: muted),
-                ],
-              ),
-            ),
-            const SizedBox(width: TbSpace.gap),
-            AmountText(amount, style: style),
-          ],
-        ),
+      return ValueRow(
+        label: label,
+        detail: detail,
+        value: amount,
+        labelStyle: style,
+        valueStyle: big ? style : weighted(style, FontWeight.w600),
+        detailStyle: muted,
+        stacked: stacked,
       );
     }
 
@@ -262,7 +254,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.budgetTitle)),
+      appBar: AppBar(title: PageTitle(l.budgetTitle)),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,
@@ -292,16 +284,24 @@ class _BudgetScreenState extends State<BudgetScreen> {
             ),
             for (final i in BudgetItem.values) ...[
               const SizedBox(height: TbSpace.gap),
-              TextField(
-                key: Key('budget-${i.name}'),
-                controller: _fields[i],
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                onChanged: (_) => setState(() {}),
-                decoration: InputDecoration(
-                  labelText: _label(l, i),
-                  border: const OutlineInputBorder(),
-                  errorText: _amount(i) == null ? l.budgetBadAmount : null,
+              // The label above its field: it wraps in any language at any
+              // size instead of being cut off as a floating label.
+              Text(_label(l, i), style: theme.textTheme.titleSmall),
+              const SizedBox(height: 6),
+              Semantics(
+                label: _label(l, i),
+                child: TextField(
+                  key: Key('budget-${i.name}'),
+                  controller: _fields[i],
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    hintText: '0',
+                    suffixText: _currency,
+                    border: const OutlineInputBorder(),
+                    errorText: _amount(i) == null ? l.budgetBadAmount : null,
+                  ),
                 ),
               ),
             ],
@@ -329,37 +329,61 @@ class _BudgetScreenState extends State<BudgetScreen> {
                 key: const Key('budget-breakdown'),
                 child: Padding(
                   padding: const EdgeInsets.all(TbSpace.card),
-                  child: Column(
-                    children: [
-                      for (final line in breakdown.lines)
-                        row(
-                          _label(l, line.item),
-                          formula(line),
-                          line.total == null ? '—' : money(line.total!),
+                  // The item lines decide together: all side by side, or all
+                  // stacked, so the card reads as one table.
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final lineStyle = theme.textTheme.bodyLarge;
+                      final allFit = breakdown.lines.every(
+                        (line) => ValueRow.fits(
+                          context,
+                          box.maxWidth,
+                          label: _label(l, line.item),
+                          detail: formula(line),
+                          value: line.total == null ? '—' : money(line.total!),
+                          labelStyle: lineStyle,
+                          valueStyle: weighted(lineStyle, FontWeight.w600),
+                          detailStyle: muted,
                         ),
-                      if (breakdown.total != null) ...[
-                        const Divider(),
-                        row(l.budgetSubtotal, null, money(breakdown.subtotal!)),
-                        row(
-                          l.budgetMarginLine(budget!.marginPercent),
-                          null,
-                          money(breakdown.margin!),
-                        ),
-                        const Divider(),
-                        Semantics(
-                          container: true,
-                          child: KeyedSubtree(
-                            key: const Key('budget-total'),
-                            child: row(
-                              l.budgetTotal,
-                              null,
-                              money(breakdown.total!),
-                              big: true,
+                      );
+                      return Column(
+                        children: [
+                          for (final line in breakdown.lines)
+                            row(
+                              _label(l, line.item),
+                              formula(line),
+                              line.total == null ? '—' : money(line.total!),
+                              stacked: !allFit,
                             ),
-                          ),
-                        ),
-                      ],
-                    ],
+                          if (breakdown.total != null) ...[
+                            const Divider(),
+                            row(
+                              l.budgetSubtotal,
+                              null,
+                              money(breakdown.subtotal!),
+                            ),
+                            row(
+                              l.budgetMarginLine(budget!.marginPercent),
+                              null,
+                              money(breakdown.margin!),
+                            ),
+                            const Divider(),
+                            Semantics(
+                              container: true,
+                              child: KeyedSubtree(
+                                key: const Key('budget-total'),
+                                child: row(
+                                  l.budgetTotal,
+                                  null,
+                                  money(breakdown.total!),
+                                  big: true,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      );
+                    },
                   ),
                 ),
               ),
@@ -380,21 +404,4 @@ class _BudgetScreenState extends State<BudgetScreen> {
       ),
     );
   }
-}
-
-/// An amount at the end of a row: its natural width, but never more than
-/// half the screen, where it wraps instead of overflowing (long languages at
-/// large text sizes).  The label beside it takes the rest.
-class AmountText extends StatelessWidget {
-  const AmountText(this.text, {super.key, this.style});
-  final String text;
-  final TextStyle? style;
-
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(
-      maxWidth: MediaQuery.sizeOf(context).width * 0.45,
-    ),
-    child: Text(text, style: style, textAlign: TextAlign.end),
-  );
 }

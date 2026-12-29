@@ -1629,4 +1629,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'ลบค่าใช้จ่ายนี้ไหม';
+
+  @override
+  String get costGetsBackShort => 'ได้คืน';
+
+  @override
+  String get costOwesShort => 'ค้างจ่าย';
 }

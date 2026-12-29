@@ -455,5 +455,7 @@
   "costNeedTitle": "Hãy nói chi cho gì.",
   "costBadAmount": "Nhập số tiền như 12.50.",
   "costNeedSplit": "Chọn những người cùng chia.",
-  "costDeleteConfirm": "Xóa khoản chi này?"
+  "costDeleteConfirm": "Xóa khoản chi này?",
+  "costGetsBackShort": "Nhận lại",
+  "costOwesShort": "Còn nợ"
 }

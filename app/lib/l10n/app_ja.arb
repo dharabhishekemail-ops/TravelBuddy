@@ -455,5 +455,7 @@
   "costNeedTitle": "内容を入れてください。",
   "costBadAmount": "12.50 のように金額を入れてください。",
   "costNeedSplit": "割る人を選んでください。",
-  "costDeleteConfirm": "この費用を削除しますか？"
+  "costDeleteConfirm": "この費用を削除しますか？",
+  "costGetsBackShort": "受け取る",
+  "costOwesShort": "支払う"
 }

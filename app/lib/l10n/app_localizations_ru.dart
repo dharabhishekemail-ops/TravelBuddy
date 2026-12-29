@@ -1650,4 +1650,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Удалить этот расход?';
+
+  @override
+  String get costGetsBackShort => 'Получит';
+
+  @override
+  String get costOwesShort => 'Должен';
 }

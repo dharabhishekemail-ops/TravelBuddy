@@ -455,5 +455,7 @@
   "costNeedTitle": "Sebutkan untuk apa.",
   "costBadAmount": "Masukkan jumlah seperti 12.50.",
   "costNeedSplit": "Pilih siapa yang ikut membagi.",
-  "costDeleteConfirm": "Hapus pengeluaran ini?"
+  "costDeleteConfirm": "Hapus pengeluaran ini?",
+  "costGetsBackShort": "Mendapat kembali",
+  "costOwesShort": "Berutang"
 }

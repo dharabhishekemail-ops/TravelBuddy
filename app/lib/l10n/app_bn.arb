@@ -455,5 +455,7 @@
   "costNeedTitle": "কী ছিল লিখুন।",
   "costBadAmount": "যেমন 12.50 এর মতো পরিমাণ লিখুন।",
   "costNeedSplit": "কারা ভাগ করবেন বেছে নিন।",
-  "costDeleteConfirm": "এই খরচ সরাবেন?"
+  "costDeleteConfirm": "এই খরচ সরাবেন?",
+  "costGetsBackShort": "ফেরত পাবেন",
+  "costOwesShort": "দেবেন"
 }

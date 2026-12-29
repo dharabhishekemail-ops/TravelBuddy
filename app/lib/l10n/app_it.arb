@@ -455,5 +455,7 @@
   "costNeedTitle": "Indica che cos'era.",
   "costBadAmount": "Inserisci un importo come 12,50.",
   "costNeedSplit": "Scegli chi la divide.",
-  "costDeleteConfirm": "Rimuovere questa spesa?"
+  "costDeleteConfirm": "Rimuovere questa spesa?",
+  "costGetsBackShort": "Riceve",
+  "costOwesShort": "Deve"
 }

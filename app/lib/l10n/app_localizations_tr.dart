@@ -1636,4 +1636,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Bu gider kaldırılsın mı?';
+
+  @override
+  String get costGetsBackShort => 'Geri alacak';
+
+  @override
+  String get costOwesShort => 'Borçlu';
 }

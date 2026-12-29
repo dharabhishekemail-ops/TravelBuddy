@@ -1640,4 +1640,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'إزالة هذا المصروف؟';
+
+  @override
+  String get costGetsBackShort => 'يستردّ';
+
+  @override
+  String get costOwesShort => 'عليه';
 }

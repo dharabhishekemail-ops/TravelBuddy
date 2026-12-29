@@ -1637,4 +1637,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Remove this expense?';
+
+  @override
+  String get costGetsBackShort => 'Gets back';
+
+  @override
+  String get costOwesShort => 'Owes';
 }

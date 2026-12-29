@@ -1643,4 +1643,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'Remover esta despesa?';
+
+  @override
+  String get costGetsBackShort => 'Recebe';
+
+  @override
+  String get costOwesShort => 'Deve';
 }

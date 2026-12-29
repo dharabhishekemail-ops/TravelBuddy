@@ -1586,4 +1586,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'この費用を削除しますか？';
+
+  @override
+  String get costGetsBackShort => '受け取る';
+
+  @override
+  String get costOwesShort => '支払う';
 }

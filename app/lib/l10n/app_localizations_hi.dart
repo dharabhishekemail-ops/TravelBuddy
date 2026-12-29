@@ -1639,4 +1639,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get costDeleteConfirm => 'यह ख़र्च हटाएँ?';
+
+  @override
+  String get costGetsBackShort => 'वापस मिलेगा';
+
+  @override
+  String get costOwesShort => 'देना है';
 }

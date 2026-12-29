@@ -455,5 +455,7 @@
   "costNeedTitle": "Укажите, что это было.",
   "costBadAmount": "Введите сумму, например 12,50.",
   "costNeedSplit": "Выберите, кто делит.",
-  "costDeleteConfirm": "Удалить этот расход?"
+  "costDeleteConfirm": "Удалить этот расход?",
+  "costGetsBackShort": "Получит",
+  "costOwesShort": "Должен"
 }
