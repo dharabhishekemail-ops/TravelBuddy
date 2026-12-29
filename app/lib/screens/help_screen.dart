@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/tb_layout.dart';
+import '../core/action_registry.dart';
+import '../core/presenter.dart';
 import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
@@ -12,6 +14,7 @@ import '../safety/ride_screens.dart';
 import '../registry/registry.dart';
 import '../theme/tb_theme.dart';
 import '../trips/trip_book.dart';
+import '../widgets/tb_rows.dart';
 
 /// Help (SAF-01, direction B): the emergency numbers of the active trip's
 /// country come first, from the bundled registry, offline and without a pass;
@@ -58,8 +61,7 @@ class _HelpScreenState extends State<HelpScreen> {
           child: TextButton.icon(
             key: const Key('help-emergency-numbers'),
             style: TextButton.styleFrom(
-              // The theme's primary: readable on light and dark (the light
-              // blue link colour was 1.7:1 on the light theme).
+              // The theme's primary: readable on light and dark.
               foregroundColor: Theme.of(context).colorScheme.primary,
               minimumSize: const Size(44, 48),
             ),
@@ -68,41 +70,43 @@ class _HelpScreenState extends State<HelpScreen> {
             onPressed: () => _push(const CoverageScreen()),
           ),
         ),
-        const SizedBox(height: 16),
-        _Tile(
-          key: const Key('help-medication'),
-          icon: Icons.medication_outlined,
-          title: l.medTitle,
-          subtitle: l.medSubtitle,
-          onTap: () => _push(const MedicationListScreen()),
+        const SizedBox(height: TbSpace.section),
+        TbRowGroup(
+          children: [
+            TbRow(
+              key: const Key('help-medication'),
+              icon: Icons.medication_outlined,
+              title: l.medTitle,
+              subtitle: l.medSubtitle,
+              onTap: () => _push(const MedicationListScreen()),
+            ),
+            if (RideScope.maybeOf(context) != null)
+              TbRow(
+                key: const Key('help-rides'),
+                icon: Icons.local_taxi_outlined,
+                title: l.rideTitle,
+                subtitle: l.rideSubtitle,
+                onTap: () => _push(const RideListScreen()),
+              ),
+            if (ChildCardScope.maybeOf(context) != null)
+              TbRow(
+                key: const Key('help-child-cards'),
+                icon: Icons.child_care,
+                title: l.childCardsTitle,
+                subtitle: l.childCardsSubtitle,
+                onTap: () => _push(const ChildCardListScreen()),
+              ),
+          ],
         ),
-        if (RideScope.maybeOf(context) != null) ...[
-          const SizedBox(height: 10),
-          _Tile(
-            key: const Key('help-rides'),
-            icon: Icons.local_taxi_outlined,
-            title: l.rideTitle,
-            subtitle: l.rideSubtitle,
-            onTap: () => _push(const RideListScreen()),
-          ),
-        ],
-        if (ChildCardScope.maybeOf(context) != null) ...[
-          const SizedBox(height: 10),
-          _Tile(
-            key: const Key('help-child-cards'),
-            icon: Icons.child_care,
-            title: l.childCardsTitle,
-            subtitle: l.childCardsSubtitle,
-            onTap: () => _push(const ChildCardListScreen()),
-          ),
-        ],
       ],
     );
   }
 }
 
-/// The red card: the active trip's emergency numbers, or why there are none.
-class _EmergencyCard extends StatelessWidget {
+/// The active trip's emergency numbers, or why there are none: the title,
+/// one red button per number (with its alternatives), and the country's
+/// other numbers and the source one tap further.
+class _EmergencyCard extends StatefulWidget {
   const _EmergencyCard({
     required this.registry,
     required this.failed,
@@ -113,6 +117,19 @@ class _EmergencyCard extends StatelessWidget {
   final bool failed;
   final Future<bool> Function(Uri uri) openDialer;
 
+  @override
+  State<_EmergencyCard> createState() => _EmergencyCardState();
+}
+
+class _EmergencyCardState extends State<_EmergencyCard> {
+  bool _details = false;
+
+  /// The presenter request the details were last opened for.
+  int _openedFor = -1;
+
+  Registry? get registry => widget.registry;
+  bool get failed => widget.failed;
+
   /// Opens the dialer.  A device that cannot (a tablet, a phone without a
   /// dialer) says so with the number, instead of a tap that does nothing.
   Future<void> _call(BuildContext context, String dial, String shown) async {
@@ -120,7 +137,7 @@ class _EmergencyCard extends StatelessWidget {
     final cannot = AppLocalizations.of(context).helpCannotCall(shown);
     bool opened;
     try {
-      opened = await openDialer(Uri(scheme: 'tel', path: dial));
+      opened = await widget.openDialer(Uri(scheme: 'tel', path: dial));
     } catch (_) {
       opened = false;
     }
@@ -138,41 +155,33 @@ class _EmergencyCard extends StatelessWidget {
     final destination = TripScope.of(context).active?.destination;
     final country = destination == null ? null : registry?.country(destination);
     final em = country?.emergency;
-    final body = theme.textTheme.bodyMedium?.copyWith(
-      color: TbColors.emergencyText,
-    );
+    // When Lina brings up Help, everything she may quote is on screen
+    // (UX-01): the other numbers open with it.
+    final presenter = PresenterScope.maybeOf(context);
+    if (presenter != null &&
+        presenter.shown?.screen == AppScreen.help &&
+        presenter.sequence != _openedFor) {
+      _openedFor = presenter.sequence;
+      _details = true;
+    }
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final body = theme.textTheme.bodyMedium;
+    final small = theme.textTheme.bodySmall?.copyWith(color: muted);
 
     final children = <Widget>[
-      Row(
-        children: [
-          const Icon(Icons.sos, color: TbColors.emergencyText),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              country == null
-                  ? l.emergencyTitle
-                  : l.helpEmergencyIn(country.name),
-              key: const Key('help-emergency-title'),
-              textScaler: headingScaler(context),
-              style: weighted(
-                theme.textTheme.titleLarge?.copyWith(
-                  color: TbColors.emergencyText,
-                ),
-                FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
+      Semantics(
+        header: true,
+        child: Text(
+          country == null ? l.emergencyTitle : l.helpEmergencyIn(country.name),
+          key: const Key('help-emergency-title'),
+          style: theme.textTheme.headlineMedium,
+        ),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: 16),
     ];
 
     if (registry == null && !failed) {
-      children.add(
-        const Center(
-          child: CircularProgressIndicator(color: TbColors.emergencyText),
-        ),
-      );
+      children.add(const Center(child: CircularProgressIndicator()));
     } else if (failed) {
       children.add(Text(l.coverageLoadError, style: body));
     } else if (country == null) {
@@ -197,7 +206,7 @@ class _EmergencyCard extends StatelessWidget {
       for (final line in emergencyLines(em)) {
         children.add(
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -210,13 +219,11 @@ class _EmergencyCard extends StatelessWidget {
                 ),
                 if (line.also.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsetsDirectional.only(start: 4, top: 4),
+                    padding: const EdgeInsetsDirectional.only(start: 8, top: 6),
                     child: Text(
                       l.helpAlsoNumbers(line.also.join(' / ')),
                       key: Key('help-also-${line.dial}'),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: TbColors.emergencyText,
-                      ),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: muted),
                     ),
                   ),
               ],
@@ -224,56 +231,53 @@ class _EmergencyCard extends StatelessWidget {
           ),
         );
       }
+      children.add(
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 8, top: 2),
+          child: Text(
+            '${l.helpDialerNote} ${em.status == 'reviewed' ? l.emergencyReviewed : l.emergencyUnreviewed(em.retrieved ?? l.valueUnknown)}',
+            key: const Key('emergency-status'),
+            style: small,
+          ),
+        ),
+      );
+      // The country's other numbers (often long, from the source): one tap
+      // away, never in the way of a call.
       if (em.notes != null) {
         children.add(
-          Text(
-            em.notes!,
-            key: const Key('help-emergency-notes'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: TbColors.emergencyText,
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('help-more-details'),
+              onPressed: () => setState(() => _details = !_details),
+              icon: Icon(_details ? Icons.expand_less : Icons.expand_more),
+              label: Text(l.helpMoreDetails),
             ),
           ),
         );
       }
-      children.add(
-        Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(
-            em.status == 'reviewed'
-                ? l.emergencyReviewed
-                : l.emergencyUnreviewed(em.retrieved ?? l.valueUnknown),
-            key: const Key('emergency-status'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: TbColors.emergencyText,
+      if (_details && em.notes != null) {
+        children.add(
+          Container(
+            padding: const EdgeInsets.all(TbSpace.card),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainer,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Text(
+              em.notes!,
+              key: const Key('help-emergency-notes'),
+              style: body,
             ),
           ),
-        ),
-      );
-      children.add(
-        Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(
-            l.helpDialerNote,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: TbColors.emergencyText,
-            ),
-          ),
-        ),
-      );
+        );
+      }
     }
 
-    return Container(
+    return Column(
       key: const Key('help-emergency-card'),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: TbColors.emergencyTint,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: TbColors.emergency.withValues(alpha: 0.6)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: children,
-      ),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
     );
   }
 }
@@ -300,15 +304,23 @@ class _CallButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: TbColors.emergency,
         foregroundColor: Colors.white,
-        minimumSize: const Size.fromHeight(56),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        minimumSize: const Size.fromHeight(76),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
       onPressed: onPressed,
       child: Row(
         children: [
-          const Icon(Icons.call),
-          const SizedBox(width: 12),
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.16),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.call, color: Colors.white),
+          ),
+          const SizedBox(width: 14),
           Expanded(
             child: FitWordsText(
               label,
@@ -319,72 +331,12 @@ class _CallButton extends StatelessWidget {
           Text(
             number,
             textDirection: TextDirection.ltr,
-            textScaler: headingScaler(context),
             style: weighted(
-              theme.textTheme.headlineSmall?.copyWith(color: Colors.white),
-              FontWeight.w700,
+              theme.textTheme.headlineMedium?.copyWith(color: Colors.white),
+              FontWeight.w600,
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// A raised tile in direction B: icon, title, one line of what it is for.
-class _Tile extends StatelessWidget {
-  const _Tile({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: TbColors.raised,
-      borderRadius: BorderRadius.circular(16),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Icon(icon, color: TbColors.text),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: TbColors.text,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: TbColors.textMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right, color: TbColors.textMuted),
-            ],
-          ),
-        ),
       ),
     );
   }

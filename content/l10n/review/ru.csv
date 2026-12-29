@@ -457,3 +457,4 @@ costNeedSplit,Error.,Choose who shares it.,"Выберите, кто делит.
 costDeleteConfirm,Delete confirmation.,Remove this expense?,Удалить этот расход?,,
 costGetsBackShort,Under a person's name: they are owed the amount beside it.,Gets back,Получит,,
 costOwesShort,Under a person's name: they owe the amount beside it.,Owes,Должен,,
+helpMoreDetails,"Help screen: a toggle under the emergency call buttons that shows the country's other emergency numbers (coast guard, roadside help ...). Keep it short.",More numbers,Другие номера,,

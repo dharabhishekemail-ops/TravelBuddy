@@ -457,5 +457,6 @@
   "costNeedSplit": "Elige quién lo comparte.",
   "costDeleteConfirm": "¿Quitar este gasto?",
   "costGetsBackShort": "Recupera",
-  "costOwesShort": "Debe"
+  "costOwesShort": "Debe",
+  "helpMoreDetails": "Más números"
 }

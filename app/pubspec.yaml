@@ -83,7 +83,7 @@ flutter:
   assets:
     - assets/registry/registry.json
     - assets/fonts/Inter-OFL.txt
-    - assets/fonts/PlusJakartaSans-OFL.txt
+    - assets/fonts/Fraunces-OFL.txt
     # The guide's pictures (WP-28): docs/design/GUIDE_PORTRAIT_RECORD.md.
     - assets/guide/guide1/
 
@@ -94,9 +94,9 @@ flutter:
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Variable.ttf
-    - family: PlusJakartaSans
+    - family: Fraunces
       fonts:
-        - asset: assets/fonts/PlusJakartaSans-Variable.ttf
+        - asset: assets/fonts/Fraunces-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -14,6 +14,7 @@ import '../trips/trip_book.dart';
 import '../trips/trip_editor.dart';
 import '../core/action_registry.dart';
 import '../core/presenter.dart';
+import '../widgets/tb_rows.dart';
 
 /// The traveler's trips (ACC-01, ACC-04, ACC-05).  Routes and the next step
 /// arrive in WP-15.
@@ -213,125 +214,119 @@ class _TripCardState extends State<_TripCard> {
         .map((t) => travelerName(l, t))
         .join(', ');
     final overlaps = book.overlapping(trip);
+    void push(Widget screen) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => screen));
+    Widget divider() => Divider(
+      height: 1,
+      indent: TbSpace.card,
+      endIndent: TbSpace.card,
+      color: theme.colorScheme.outlineVariant,
+    );
     return Card(
       key: Key('trip-card-${trip.id}'),
-      color: isActive ? theme.colorScheme.primaryContainer : null,
+      clipBehavior: Clip.antiAlias,
+      margin: const EdgeInsets.only(bottom: TbSpace.gap),
       shape: marked
           ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(22),
               side: BorderSide(color: theme.colorScheme.primary, width: 2),
             )
           : null,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          TbSpace.card,
-          TbSpace.card,
-          TbSpace.card,
-          4,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // A small label, the trip's name as the heading, the details
-            // quieter: one clear hierarchy.
-            if (isActive)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text(
-                  l.tripActive,
-                  key: const Key('trip-active-label'),
-                  style: theme.textTheme.labelMedium?.copyWith(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // A small label, the trip's name as the heading, the details
+          // quieter: one clear hierarchy (direction B).
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (isActive)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      l.tripActive,
+                      key: const Key('trip-active-label'),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                Text(
+                  trip.title,
+                  style: isActive
+                      ? theme.textTheme.headlineMedium
+                      : theme.textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  people.isEmpty ? dates : '$dates · $people',
+                  style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
-                    letterSpacing: 0.3,
                   ),
                 ),
-              ),
-            Text(
-              trip.title,
-              style: theme.textTheme.titleLarge,
-              textScaler: headingScaler(context),
+                if (overlaps.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      l.tripOverlapWarning(overlaps.first.title),
+                      key: Key('trip-overlap-${trip.id}'),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
+                  ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              dates,
-              style: theme.textTheme.bodyMedium?.copyWith(
+          ),
+          // Hand-off (WP-39 phase 1): the provider's own site, on a tap.
+          divider(),
+          TbRow(
+            key: Key('trip-flights-${trip.id}'),
+            icon: Icons.flight_outlined,
+            title: l.tripFindFlights,
+            onTap: () => openBooking(context, trip, BookingKind.flights),
+          ),
+          divider(),
+          TbRow(
+            key: Key('trip-stays-${trip.id}'),
+            icon: Icons.hotel_outlined,
+            title: l.tripFindStays,
+            onTap: () => openBooking(context, trip, BookingKind.stays),
+          ),
+          divider(),
+          TbRow(
+            key: Key('trip-costs-${trip.id}'),
+            icon: Icons.receipt_long_outlined,
+            title: costSummary(context, trip) ?? l.costOpen,
+            onTap: () => push(ExpensesScreen(tripId: trip.id)),
+          ),
+          divider(),
+          TbRow(
+            key: Key('trip-budget-${trip.id}'),
+            icon: Icons.savings_outlined,
+            title: budgetSummary(context, trip) ?? l.budgetOpen,
+            onTap: () => push(BudgetScreen(tripId: trip.id)),
+          ),
+          divider(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 4),
+            child: Text(
+              l.tripHandoffNote,
+              style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-            if (people.isNotEmpty)
-              Text(
-                people,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            if (overlaps.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  l.tripOverlapWarning(overlaps.first.title),
-                  key: Key('trip-overlap-${trip.id}'),
-                  style: TextStyle(color: theme.colorScheme.error),
-                ),
-              ),
-            // Hand-off (WP-39 phase 1): the provider's own site, on a tap.
-            const SizedBox(height: TbSpace.gap),
-            Wrap(
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+            child: Wrap(
               spacing: 8,
-              runSpacing: 8,
-              children: [
-                OutlinedButton.icon(
-                  key: Key('trip-flights-${trip.id}'),
-                  icon: const Icon(Icons.flight_outlined),
-                  label: Text(l.tripFindFlights),
-                  onPressed: () =>
-                      openBooking(context, trip, BookingKind.flights),
-                ),
-                OutlinedButton.icon(
-                  key: Key('trip-stays-${trip.id}'),
-                  icon: const Icon(Icons.hotel_outlined),
-                  label: Text(l.tripFindStays),
-                  onPressed: () =>
-                      openBooking(context, trip, BookingKind.stays),
-                ),
-                OutlinedButton.icon(
-                  key: Key('trip-costs-${trip.id}'),
-                  icon: const Icon(Icons.receipt_long_outlined),
-                  label: Text(costSummary(context, trip) ?? l.costOpen),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => ExpensesScreen(tripId: trip.id),
-                    ),
-                  ),
-                ),
-                OutlinedButton.icon(
-                  key: Key('trip-budget-${trip.id}'),
-                  icon: const Icon(Icons.savings_outlined),
-                  label: Text(budgetSummary(context, trip) ?? l.budgetOpen),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => BudgetScreen(tripId: trip.id),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                l.tripHandoffNote,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-            const SizedBox(height: 4),
-            Wrap(
-              spacing: 16,
               children: [
                 TextButton.icon(
                   key: Key('trip-edit-${trip.id}'),
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
                   icon: const Icon(Icons.edit_outlined),
                   label: Text(l.tripEdit),
                   onPressed: () =>
@@ -340,7 +335,6 @@ class _TripCardState extends State<_TripCard> {
                 if (!isActive)
                   TextButton.icon(
                     key: Key('trip-activate-${trip.id}'),
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     icon: const Icon(Icons.check_circle_outline),
                     label: Text(l.tripMakeActive),
                     onPressed: () => runSafely(
@@ -352,8 +346,8 @@ class _TripCardState extends State<_TripCard> {
                   ),
               ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

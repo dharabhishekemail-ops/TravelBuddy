@@ -1655,4 +1655,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Schuldet';
+
+  @override
+  String get helpMoreDetails => 'Weitere Nummern';
 }

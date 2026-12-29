@@ -457,5 +457,6 @@
   "costNeedSplit": "اختر من يتقاسمه.",
   "costDeleteConfirm": "إزالة هذا المصروف؟",
   "costGetsBackShort": "يستردّ",
-  "costOwesShort": "عليه"
+  "costOwesShort": "عليه",
+  "helpMoreDetails": "أرقام أخرى"
 }

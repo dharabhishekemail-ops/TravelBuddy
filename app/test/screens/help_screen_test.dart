@@ -90,7 +90,12 @@ void main() {
     expect(buttonText(tester, '110'), 'Police 110');
     // Ambulance and fire share 119 in Japan: one button names both.
     expect(buttonText(tester, '119'), 'Ambulance · Fire 119');
+    // The source is always shown; the other numbers are one tap away.
     expect(find.byKey(const Key('emergency-status')), findsOne);
+    expect(find.byKey(const Key('help-emergency-notes')), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('help-more-details')));
+    await tester.tap(find.byKey(const Key('help-more-details')));
+    await tester.pumpAndSettle();
     // A note cut by the source extraction ends visibly, never mid-number.
     final notes = tester.widget<Text>(
       find.byKey(const Key('help-emergency-notes')),
@@ -127,6 +132,9 @@ void main() {
     expect(buttonText(tester, '112'), 'All services 112');
     expect(buttonText(tester, '119'), 'Ambulance · Fire 119');
     expect(find.byKey(const Key('help-call-110')), findsNothing);
+    // No other numbers: no toggle for them.
+    expect(find.byKey(const Key('help-more-details')), findsNothing);
+    expect(find.byKey(const Key('emergency-status')), findsOne);
     expect(find.byKey(const Key('help-emergency-notes')), findsNothing);
   });
 

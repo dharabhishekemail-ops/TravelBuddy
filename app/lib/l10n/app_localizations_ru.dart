@@ -1656,4 +1656,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Должен';
+
+  @override
+  String get helpMoreDetails => 'Другие номера';
 }

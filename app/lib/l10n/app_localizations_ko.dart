@@ -1600,4 +1600,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get costOwesShort => '줘야 함';
+
+  @override
+  String get helpMoreDetails => '다른 번호';
 }

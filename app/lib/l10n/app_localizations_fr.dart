@@ -1658,4 +1658,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Doit';
+
+  @override
+  String get helpMoreDetails => 'Autres numéros';
 }

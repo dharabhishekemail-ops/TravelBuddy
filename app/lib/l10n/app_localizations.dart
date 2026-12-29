@@ -2873,6 +2873,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owes'**
   String get costOwesShort;
+
+  /// Help screen: a toggle under the emergency call buttons that shows the country's other emergency numbers (coast guard, roadside help ...). Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'More numbers'**
+  String get helpMoreDetails;
 }
 
 class _AppLocalizationsDelegate

@@ -1645,4 +1645,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get costOwesShort => 'देना है';
+
+  @override
+  String get helpMoreDetails => 'और नंबर';
 }

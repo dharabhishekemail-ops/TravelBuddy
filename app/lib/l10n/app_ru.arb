@@ -457,5 +457,6 @@
   "costNeedSplit": "Выберите, кто делит.",
   "costDeleteConfirm": "Удалить этот расход?",
   "costGetsBackShort": "Получит",
-  "costOwesShort": "Должен"
+  "costOwesShort": "Должен",
+  "helpMoreDetails": "Другие номера"
 }

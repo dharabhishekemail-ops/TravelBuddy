@@ -1642,4 +1642,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Borçlu';
+
+  @override
+  String get helpMoreDetails => 'Diğer numaralar';
 }

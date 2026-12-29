@@ -457,5 +457,6 @@
   "costNeedSplit": "चुनें कि किनमें बँटेगा।",
   "costDeleteConfirm": "यह ख़र्च हटाएँ?",
   "costGetsBackShort": "वापस मिलेगा",
-  "costOwesShort": "देना है"
+  "costOwesShort": "देना है",
+  "helpMoreDetails": "और नंबर"
 }

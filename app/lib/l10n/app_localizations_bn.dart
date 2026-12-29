@@ -1640,4 +1640,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get costOwesShort => 'দেবেন';
+
+  @override
+  String get helpMoreDetails => 'আরও নম্বর';
 }

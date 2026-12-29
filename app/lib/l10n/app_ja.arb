@@ -457,5 +457,6 @@
   "costNeedSplit": "割る人を選んでください。",
   "costDeleteConfirm": "この費用を削除しますか？",
   "costGetsBackShort": "受け取る",
-  "costOwesShort": "支払う"
+  "costOwesShort": "支払う",
+  "helpMoreDetails": "その他の番号"
 }

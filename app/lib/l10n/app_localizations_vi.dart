@@ -1643,4 +1643,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Còn nợ';
+
+  @override
+  String get helpMoreDetails => 'Số khác';
 }

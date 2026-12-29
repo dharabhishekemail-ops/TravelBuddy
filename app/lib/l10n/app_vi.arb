@@ -457,5 +457,6 @@
   "costNeedSplit": "Chọn những người cùng chia.",
   "costDeleteConfirm": "Xóa khoản chi này?",
   "costGetsBackShort": "Nhận lại",
-  "costOwesShort": "Còn nợ"
+  "costOwesShort": "Còn nợ",
+  "helpMoreDetails": "Số khác"
 }

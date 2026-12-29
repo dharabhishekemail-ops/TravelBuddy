@@ -457,5 +457,6 @@
   "costNeedSplit": "나눌 사람을 선택하세요.",
   "costDeleteConfirm": "이 경비를 삭제할까요?",
   "costGetsBackShort": "돌려받음",
-  "costOwesShort": "줘야 함"
+  "costOwesShort": "줘야 함",
+  "helpMoreDetails": "다른 번호"
 }

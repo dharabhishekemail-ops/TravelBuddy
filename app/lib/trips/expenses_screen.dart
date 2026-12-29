@@ -16,6 +16,7 @@ import 'costs.dart';
 import 'models.dart';
 import 'traveler_names.dart';
 import 'trip_book.dart';
+import '../widgets/tb_rows.dart';
 
 /// [minor] units of [currency], in the app's language.
 String formatMinor(int minor, String currency, String localeTag) {
@@ -110,93 +111,134 @@ class ExpensesScreen extends StatelessWidget {
               .total
         : null;
 
+    IconData kindIcon(ExpenseKind k) => switch (k) {
+      ExpenseKind.flights => Icons.flight_outlined,
+      ExpenseKind.stay => Icons.hotel_outlined,
+      ExpenseKind.transport => Icons.train_outlined,
+      ExpenseKind.food => Icons.restaurant_outlined,
+      ExpenseKind.activities => Icons.local_activity_outlined,
+      ExpenseKind.other => Icons.receipt_long_outlined,
+    };
+    final empty = summary == null || expenses.isEmpty;
+    Widget divider() => Divider(
+      height: 1,
+      indent: TbSpace.card,
+      endIndent: TbSpace.card,
+      color: theme.colorScheme.outlineVariant,
+    );
+
     return Scaffold(
       appBar: AppBar(title: PageTitle(l.costTitle)),
+      // The one action stays in reach however long the list is.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(TbSpace.page, 8, TbSpace.page, 12),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: const Key('cost-add'),
+                  icon: const Icon(Icons.add),
+                  label: Text(l.costAdd),
+                  onPressed: () => _edit(context),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
       body: PageColumn(
         child: ListView(
           padding: kPagePadding,
           children: [
-            Text(trip.title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 4),
-            Text(l.costIntro, style: muted),
-            const SizedBox(height: TbSpace.card),
-            FilledButton.icon(
-              key: const Key('cost-add'),
-              icon: const Icon(Icons.add),
-              label: Text(l.costAdd),
-              onPressed: () => _edit(context),
-            ),
-            if (summary == null || expenses.isEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: TbSpace.section),
-                child: Text(
-                  l.costEmpty,
-                  key: const Key('cost-empty'),
-                  textAlign: TextAlign.center,
-                  style: muted,
+            Text(trip.title, style: muted),
+            if (empty) ...[
+              const SizedBox(height: TbSpace.section),
+              Text(
+                l.costEmpty,
+                key: const Key('cost-empty'),
+                style: theme.textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 8),
+              Text(l.costIntro, style: muted),
+            ] else ...[
+              // The total, large: the one number the page is about.
+              const SizedBox(height: TbSpace.gap),
+              Text(l.costTotal, style: muted),
+              const SizedBox(height: 2),
+              Text(
+                money(summary.total),
+                key: const Key('cost-total'),
+                style: theme.textTheme.displaySmall?.copyWith(
+                  fontFeatures: const [FontFeature.tabularFigures()],
                 ),
-              )
-            else ...[
-              const SizedBox(height: TbSpace.card),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                [
+                  if (budgetTotal != null)
+                    l.costOfBudget(
+                      formatMoneyWhole(budgetTotal, costs!.currency, locale),
+                    ),
+                  l.costSettleIn(costs!.currency),
+                ].join(' · '),
+                style: muted,
+              ),
+              const SizedBox(height: TbSpace.section),
+              TbSectionLabel(l.costPeople),
               Card(
                 key: const Key('cost-summary'),
+                margin: EdgeInsets.zero,
                 child: Padding(
-                  padding: const EdgeInsets.all(TbSpace.card),
+                  padding: const EdgeInsets.fromLTRB(
+                    TbSpace.card,
+                    8,
+                    TbSpace.card,
+                    TbSpace.card,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l.costTotal, style: muted),
-                      Text(
-                        money(summary.total),
-                        key: const Key('cost-total'),
-                        style: weighted(
-                          theme.textTheme.headlineSmall,
-                          FontWeight.w700,
-                        ),
-                      ),
-                      if (budgetTotal != null)
-                        Text(
-                          l.costOfBudget(
-                            formatMoneyWhole(
-                              budgetTotal,
-                              costs!.currency,
-                              locale,
-                            ),
-                          ),
-                          style: muted,
-                        ),
-                      Text(l.costSettleIn(costs!.currency), style: muted),
-                      const Divider(height: TbSpace.section),
-                      Text(l.costPeople, style: theme.textTheme.titleSmall),
                       for (final p in people)
-                        ValueRow(
-                          key: Key('cost-person-$p'),
-                          label: _person(l, book, p),
-                          detail: switch (summary.balance(p)) {
-                            > 0 => l.costGetsBackShort,
-                            < 0 => l.costOwesShort,
-                            _ => l.costEven,
-                          },
-                          value: summary.balance(p) == 0
-                              ? '—'
-                              : money(summary.balance(p).abs()),
-                          valueStyle:
-                              weighted(
-                                theme.textTheme.titleMedium,
-                                FontWeight.w600,
-                              ).copyWith(
-                                color: summary.balance(p) < 0
-                                    ? theme.colorScheme.error
-                                    : summary.balance(p) > 0
-                                    ? theme.colorScheme.primary
-                                    : null,
-                              ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: ValueRow(
+                            key: Key('cost-person-$p'),
+                            label: _person(l, book, p),
+                            labelStyle: theme.textTheme.titleMedium,
+                            detail: switch (summary.balance(p)) {
+                              > 0 => l.costGetsBackShort,
+                              < 0 => l.costOwesShort,
+                              _ => l.costEven,
+                            },
+                            value: summary.balance(p) == 0
+                                ? '—'
+                                : money(summary.balance(p).abs()),
+                            valueStyle:
+                                weighted(
+                                  theme.textTheme.titleLarge,
+                                  FontWeight.w500,
+                                ).copyWith(
+                                  color: summary.balance(p) < 0
+                                      ? theme.colorScheme.error
+                                      : summary.balance(p) > 0
+                                      ? theme.colorScheme.primary
+                                      : null,
+                                ),
+                          ),
                         ),
                       const Divider(height: TbSpace.section),
-                      Text(l.costSettle, style: theme.textTheme.titleSmall),
-                      const SizedBox(height: 4),
+                      Text(l.costSettle, style: muted),
+                      const SizedBox(height: 6),
                       if (summary.transfers.isEmpty)
-                        Text(l.costAllSettled, key: const Key('cost-even'))
+                        Text(
+                          l.costAllSettled,
+                          key: const Key('cost-even'),
+                          style: theme.textTheme.titleMedium,
+                        )
                       else
                         for (final t in summary.transfers)
                           Padding(
@@ -208,62 +250,107 @@ class ExpensesScreen extends StatelessWidget {
                                 money(t.amount),
                               ),
                               key: Key('cost-pay-${t.from}-${t.to}'),
-                              style: theme.textTheme.bodyLarge,
+                              style: theme.textTheme.titleMedium,
                             ),
                           ),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: TbSpace.gap),
-              for (final e in expenses)
-                Card(
-                  margin: const EdgeInsets.only(bottom: TbSpace.gap),
-                  child: InkWell(
-                    key: Key('cost-item-${e.id}'),
-                    borderRadius: BorderRadius.circular(12),
-                    onTap: () => _edit(context, e.id),
-                    child: Padding(
-                      padding: const EdgeInsets.all(TbSpace.gap),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ValueRow(
-                            label: e.title,
-                            labelStyle: theme.textTheme.titleMedium,
-                            detail: [
-                              MaterialLocalizations.of(context)
-                                  .formatMediumDate(e.date.toUtcDateTime()),
-                              '${l.costPaidBy}: ${_person(l, book, e.paidBy)}',
-                            ].join(' · '),
-                            value: formatMinor(e.amount, e.currency, locale),
-                            valueStyle: weighted(
-                              theme.textTheme.titleMedium,
-                              FontWeight.w600,
-                            ),
+              const SizedBox(height: TbSpace.section),
+              TbSectionLabel(l.costOpen),
+              Material(
+                color: theme.colorScheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(22),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (n, e) in expenses.indexed) ...[
+                      if (n > 0) divider(),
+                      InkWell(
+                        key: Key('cost-item-${e.id}'),
+                        onTap: () => _edit(context, e.id),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: TbSpace.card,
+                            vertical: 14,
                           ),
-                          if (e.currency != costs.currency) ...[
-                            Text(
-                              '= ${money(e.baseAmount)}  (1 ${e.currency} = ${e.rate} ${costs.currency})',
-                              style: muted,
-                            ),
-                            if (e.rateOn != null)
-                              Text(
-                                l.costRateNote(
-                                  MaterialLocalizations.of(
-                                    context,
-                                  ).formatMediumDate(e.rateOn!.toUtcDateTime()),
-                                ),
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: theme.colorScheme.onSurfaceVariant,
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 2),
+                                child: Icon(
+                                  kindIcon(e.kind),
+                                  color: theme.colorScheme.primary,
                                 ),
                               ),
-                          ],
-                        ],
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    ValueRow(
+                                      label: e.title,
+                                      labelStyle: theme.textTheme.titleMedium,
+                                      detail: [
+                                        MaterialLocalizations.of(context)
+                                            .formatMediumDate(
+                                              e.date.toUtcDateTime(),
+                                            ),
+                                        '${l.costPaidBy}: ${_person(l, book, e.paidBy)}',
+                                      ].join(' · '),
+                                      value: formatMinor(
+                                        e.amount,
+                                        e.currency,
+                                        locale,
+                                      ),
+                                      valueStyle: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                            fontFeatures: const [
+                                              FontFeature.tabularFigures(),
+                                            ],
+                                          ),
+                                    ),
+                                    if (e.currency != costs.currency) ...[
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '= ${money(e.baseAmount)}  (1 ${e.currency} = ${e.rate} ${costs.currency})',
+                                        style: theme.textTheme.bodySmall
+                                            ?.copyWith(
+                                              color: theme
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                            ),
+                                      ),
+                                      if (e.rateOn != null)
+                                        Text(
+                                          l.costRateNote(
+                                            MaterialLocalizations.of(context)
+                                                .formatMediumDate(
+                                                  e.rateOn!.toUtcDateTime(),
+                                                ),
+                                          ),
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                                color: theme
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
+                                        ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
+                    ],
+                  ],
                 ),
+              ),
             ],
           ],
         ),

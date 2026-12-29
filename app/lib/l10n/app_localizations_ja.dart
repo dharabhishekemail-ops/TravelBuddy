@@ -1592,4 +1592,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get costOwesShort => '支払う';
+
+  @override
+  String get helpMoreDetails => 'その他の番号';
 }

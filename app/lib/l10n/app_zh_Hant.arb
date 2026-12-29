@@ -457,5 +457,6 @@
   "costNeedSplit": "請選擇分攤人。",
   "costDeleteConfirm": "刪除這筆花費？",
   "costGetsBackShort": "可收回",
-  "costOwesShort": "欠款"
+  "costOwesShort": "欠款",
+  "helpMoreDetails": "更多號碼"
 }

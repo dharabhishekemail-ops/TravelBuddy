@@ -1643,4 +1643,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Owes';
+
+  @override
+  String get helpMoreDetails => 'More numbers';
 }

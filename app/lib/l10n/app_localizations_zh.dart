@@ -1577,6 +1577,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get costOwesShort => '欠款';
+
+  @override
+  String get helpMoreDetails => '更多号码';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3151,4 +3154,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get costOwesShort => '欠款';
+
+  @override
+  String get helpMoreDetails => '更多號碼';
 }

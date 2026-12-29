@@ -457,5 +457,6 @@
   "costNeedSplit": "Wähle, wer teilt.",
   "costDeleteConfirm": "Diese Ausgabe entfernen?",
   "costGetsBackShort": "Bekommt zurück",
-  "costOwesShort": "Schuldet"
+  "costOwesShort": "Schuldet",
+  "helpMoreDetails": "Weitere Nummern"
 }

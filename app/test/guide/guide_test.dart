@@ -582,10 +582,7 @@ void main() {
       );
       final reloaded = await AppSettings.load();
       expect(reloaded.themeMode, ThemeMode.light);
-      expect(
-        tbLightTheme().textTheme.headlineMedium?.fontFamily,
-        'PlusJakartaSans',
-      );
+      expect(tbLightTheme().textTheme.headlineMedium?.fontFamily, 'Fraunces');
       expect(tbDarkTheme().textTheme.bodyMedium?.fontFamily, 'Inter');
     });
 
@@ -596,7 +593,7 @@ void main() {
       await for (final entry in LicenseRegistry.licenses) {
         names.addAll(entry.packages);
       }
-      expect(names, containsAll(['Inter', 'Plus Jakarta Sans']));
+      expect(names, containsAll(['Inter', 'Fraunces']));
     });
   });
 

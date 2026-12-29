@@ -457,5 +457,6 @@
   "costNeedSplit": "เลือกว่าใครหารด้วย",
   "costDeleteConfirm": "ลบค่าใช้จ่ายนี้ไหม",
   "costGetsBackShort": "ได้คืน",
-  "costOwesShort": "ค้างจ่าย"
+  "costOwesShort": "ค้างจ่าย",
+  "helpMoreDetails": "หมายเลขอื่น"
 }

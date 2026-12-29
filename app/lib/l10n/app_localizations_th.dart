@@ -1635,4 +1635,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get costOwesShort => 'ค้างจ่าย';
+
+  @override
+  String get helpMoreDetails => 'หมายเลขอื่น';
 }

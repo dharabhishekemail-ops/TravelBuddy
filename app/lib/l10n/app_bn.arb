@@ -457,5 +457,6 @@
   "costNeedSplit": "কারা ভাগ করবেন বেছে নিন।",
   "costDeleteConfirm": "এই খরচ সরাবেন?",
   "costGetsBackShort": "ফেরত পাবেন",
-  "costOwesShort": "দেবেন"
+  "costOwesShort": "দেবেন",
+  "helpMoreDetails": "আরও নম্বর"
 }

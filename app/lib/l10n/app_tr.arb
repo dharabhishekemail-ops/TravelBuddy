@@ -457,5 +457,6 @@
   "costNeedSplit": "Kimlerin paylaşacağını seçin.",
   "costDeleteConfirm": "Bu gider kaldırılsın mı?",
   "costGetsBackShort": "Geri alacak",
-  "costOwesShort": "Borçlu"
+  "costOwesShort": "Borçlu",
+  "helpMoreDetails": "Diğer numaralar"
 }

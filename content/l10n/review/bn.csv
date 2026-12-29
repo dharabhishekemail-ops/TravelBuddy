@@ -457,3 +457,4 @@ costNeedSplit,Error.,Choose who shares it.,কারা ভাগ করবে�
 costDeleteConfirm,Delete confirmation.,Remove this expense?,এই খরচ সরাবেন?,,
 costGetsBackShort,Under a person's name: they are owed the amount beside it.,Gets back,ফেরত পাবেন,,
 costOwesShort,Under a person's name: they owe the amount beside it.,Owes,দেবেন,,
+helpMoreDetails,"Help screen: a toggle under the emergency call buttons that shows the country's other emergency numbers (coast guard, roadside help ...). Keep it short.",More numbers,আরও নম্বর,,

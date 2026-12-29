@@ -457,5 +457,6 @@
   "costNeedSplit": "Pilih siapa yang ikut membagi.",
   "costDeleteConfirm": "Hapus pengeluaran ini?",
   "costGetsBackShort": "Mendapat kembali",
-  "costOwesShort": "Berutang"
+  "costOwesShort": "Berutang",
+  "helpMoreDetails": "Nomor lain"
 }

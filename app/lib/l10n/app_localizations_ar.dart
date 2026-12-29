@@ -1646,4 +1646,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get costOwesShort => 'عليه';
+
+  @override
+  String get helpMoreDetails => 'أرقام أخرى';
 }

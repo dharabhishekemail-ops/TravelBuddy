@@ -1649,4 +1649,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Deve';
+
+  @override
+  String get helpMoreDetails => 'Mais números';
 }

@@ -1647,4 +1647,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get costOwesShort => 'Berutang';
+
+  @override
+  String get helpMoreDetails => 'Nomor lain';
 }

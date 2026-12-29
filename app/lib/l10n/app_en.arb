@@ -2315,5 +2315,9 @@
   "costOwesShort": "Owes",
   "@costOwesShort": {
     "description": "Under a person's name: they owe the amount beside it."
+  },
+  "helpMoreDetails": "More numbers",
+  "@helpMoreDetails": {
+    "description": "Help screen: a toggle under the emergency call buttons that shows the country's other emergency numbers (coast guard, roadside help ...). Keep it short."
   }
 }

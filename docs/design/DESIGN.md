@@ -5,6 +5,31 @@ https://claude.ai/artifact/DH6Smr6RZAXrcVtMVAh7dq (six screens: guide home, ask 
 trip, help and SOS, the guide's look and voice).  The app's current screens are functional prototypes with
 default styling; they are rebuilt to this direction screen by screen once Abhishek approves it (WP-29, UXQ-01).
 
+## Refinement (29-Dec-2026): "Calm dark, premium"
+
+After the first rebuild Abhishek judged the screens "not award winning".  Two directions were drawn on the
+design canvas https://claude.ai/artifact/HPXHa6m3qz1HAy1pjxtT3U (A light and editorial, B calm dark and
+premium; Today, Trip, Help, Shared costs each) and he chose **B**.  It keeps direction B's idea (dark, the
+guide's face first) and replaces its palette and type.  These tokens are in `app/lib/theme/tb_theme.dart`.
+
+| Token | Value | Use |
+|---|---|---|
+| night | `#0F1014` | app background (warm near-black) |
+| raised / raised-2 | `#1A1C22` / `#22252C` | cards, row groups, the floating tab bar / inputs, pressed |
+| line | `#2A2D35` | thin dividers between rows |
+| text / text-muted | `#F4EFE6` / `#A3A8B4` | ivory primary text / secondary text |
+| gold | `#E9B872`, text `#14151A` on it | the one accent: the main button per screen, the Talk button, links, the active tab |
+| live | `#7FD6A4` | the guide's live dot, money owed to you |
+| emergency | `#C2352B` fill, white text | the emergency call buttons only |
+| light variant | ground `#F7F3EC`, ink `#14151A`, muted `#5B5F68`, bronze `#8C5B14` | chosen in Settings |
+| type | Fraunces (serif, weight 500, upright, optical size = font size) for headings; Inter 400-600 for everything else; scripts Fraunces lacks fall back to Inter, then the phone's fonts | |
+| radii | 28 (hero), 22 (cards and row groups), 24 (call buttons), pill buttons, 36 (tab bar) | |
+
+Layout rules: no explanatory paragraphs on a page (a line, or nothing); quiet rows with thin dividers instead of
+many boxes (`app/lib/widgets/tb_rows.dart`); one gold action per screen; large numbers in the serif; long or
+secondary details one tap away, except what Lina may quote when she opens the screen (it opens with her).
+Text grows nonlinearly with the phone's text size (`TbTextScaler`), so headings stay larger than body text.
+
 ## Decision (14-Dec-2026)
 
 Abhishek chose **direction B, "Night, face to face"** of three home-screen directions (canvas page
@@ -12,7 +37,7 @@ Abhishek chose **direction B, "Night, face to face"** of three home-screen direc
 top of the home screen like a video call, with what she says in large type below and one clear next step.
 Every screen follows it (canvas page "Direction B").  The light first draft is superseded.
 
-### Direction B tokens (these replace the light tokens below where they differ)
+### Direction B tokens, first version (replaced by the 29-Dec refinement above)
 
 | Token | Value | Use |
 |---|---|---|

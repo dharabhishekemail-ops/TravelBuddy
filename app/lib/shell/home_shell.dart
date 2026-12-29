@@ -266,16 +266,21 @@ class _TabBar extends StatelessWidget {
             onTap: () => onSelect(tab),
           ),
         );
-    return Material(
+    // A floating bar (direction B): raised, rounded, over the page colour.
+    return ColoredBox(
       color: theme.scaffoldBackgroundColor,
       child: SafeArea(
         top: false,
+        minimum: const EdgeInsets.only(bottom: 8),
         child: Container(
+          margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
           decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: theme.dividerTheme.color!)),
+            color: theme.colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(36),
+            border: Border.all(color: theme.colorScheme.outlineVariant),
           ),
-          padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
-          height: 74,
+          padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
+          height: 72,
           child: Row(
             children: [
               item(
@@ -293,7 +298,7 @@ class _TabBar extends StatelessWidget {
                     child: Material(
                       color: TbColors.voice,
                       shape: const CircleBorder(),
-                      elevation: 4,
+                      elevation: 0,
                       child: InkWell(
                         key: const Key('tab-guide'),
                         customBorder: const CircleBorder(),
@@ -302,10 +307,10 @@ class _TabBar extends StatelessWidget {
                           button: true,
                           label: l.navTalk(guideNameOf(context)),
                           child: const SizedBox.square(
-                            dimension: 56,
+                            dimension: 54,
                             child: Icon(
                               Icons.record_voice_over_outlined,
-                              color: Colors.white,
+                              color: TbColors.onGold,
                             ),
                           ),
                         ),
@@ -356,7 +361,7 @@ class _TabItem extends StatelessWidget {
     final dark = theme.brightness == Brightness.dark;
     final on = emergency
         ? (dark ? const Color(0xFFFF9A9A) : TbColors.emergency)
-        : theme.colorScheme.onSurface;
+        : theme.colorScheme.primary;
     // Text colour for the unselected tabs, not the border colour: WCAG 4.5:1
     // in light and dark (test/accessibility_test.dart).
     final color = selected ? on : theme.colorScheme.onSurfaceVariant;
