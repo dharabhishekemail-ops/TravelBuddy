@@ -16,6 +16,15 @@ Scenarios are plain English in `app/test/bdd/features/*.feature`; `app/test/bdd/
 CI runs all three on every push.  A step without a definition fails its scenario, so nothing passes by being
 only partly checked; `@pending` scenarios are skipped and counted as pending, never as passed.
 
+## Cross-border journeys (29-Dec-2026)
+
+`app/test_journeys/journey_test.dart` plays simulated travellers (Dhaka to Moscow, São Paulo to Tokyo, a family from
+Lima to Tokyo, Cairo to Paris in Arabic, phones in languages the app does not speak, a 78-year-old at the largest
+text) through every built use case of the real app with the bundled open data, and records PASS, GAP, FAIL or PHONE
+for each step.  `tools/journeys/report.py` turns the results and the 119-requirement catalogue into
+`docs/testing/JOURNEYS_<date>.md`.  CI runs them on every push and fails on any FAIL; gaps are listed, not failed.
+Add a step there whenever a feature is built.
+
 ## The rules every scenario checks
 
 1. **Sync (HUM-03).**  Lina acts only through the app's actions.  "Lina and the screen agree" fails unless the

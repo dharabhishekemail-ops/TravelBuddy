@@ -143,8 +143,14 @@ Future<void> openBooking(
   var opened = false;
   try {
     String? country;
+    String? currency = trip.budget?.currency ?? trip.costs?.currency;
     try {
-      country = (await Registry.load()).country(trip.destination)?.name;
+      final registry = await Registry.load();
+      country = registry.country(trip.destination)?.name;
+      currency ??= homeCurrency(
+        WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag(),
+        registry,
+      );
     } on Object {
       // Without the registry the country code is searched for.
     }
@@ -153,6 +159,7 @@ Future<void> openBooking(
       where: bookingPlace(trip, country),
       travelers: travelers,
       language: language,
+      currency: currency,
     );
     opened = await openBookingLink(
       kind == BookingKind.flights ? links.flights : links.stays,

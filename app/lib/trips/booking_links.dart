@@ -17,12 +17,17 @@ enum BookingKind { flights, stays }
 
 /// The two links for [trip].  [where] is the place to search for (the trip's
 /// place, else its country's name); [travelers] how many people go;
-/// [language] the app's language (BCP 47) for the provider's pages.
+/// [language] the app's language (BCP 47) for the provider's pages;
+/// [currency] the traveler's own currency (ISO 4217) for the prices, so a
+/// traveler from Dhaka sees taka, not the site's guess (journey simulation,
+/// 29-Dec-2026; `curr`, `selected_currency` and `lang` are the sites' public
+/// URL parameters, to be checked on the phones with the rest).
 ({Uri flights, Uri stays}) bookingLinks(
   Trip trip, {
   required String where,
   required int travelers,
   String? language,
+  String? currency,
 }) {
   final start = trip.start;
   final end = trip.end;
@@ -35,6 +40,7 @@ enum BookingKind { flights, stays }
   final flights = Uri.https('www.google.com', '/travel/flights', {
     'q': q.toString(),
     'hl': ?hl,
+    'curr': ?currency,
   });
   // A stay needs at least one night: a one-day trip checks out the next day.
   final checkout = start != null && end != null && end == start
@@ -50,6 +56,8 @@ enum BookingKind { flights, stays }
     },
     'group_adults': '${travelers < 1 ? 1 : travelers}',
     'no_rooms': '1',
+    'lang': ?hl,
+    'selected_currency': ?currency,
   });
   return (flights: flights, stays: stays);
 }

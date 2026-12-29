@@ -593,7 +593,7 @@ void main() {
       await for (final entry in LicenseRegistry.licenses) {
         names.addAll(entry.packages);
       }
-      expect(names, containsAll(['Inter', 'Fraunces']));
+      expect(names, containsAll(['Inter', 'Fraunces', 'Unicode CLDR']));
     });
   });
 

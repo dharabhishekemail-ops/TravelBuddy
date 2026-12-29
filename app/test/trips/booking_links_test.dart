@@ -50,7 +50,22 @@ void main() {
         'checkout': '2027-04-18',
         'group_adults': '2',
         'no_rooms': '1',
+        'lang': 'ja',
       });
+    });
+
+    test('prices in the traveller\'s own currency on both sites', () {
+      final l = bookingLinks(
+        trip(),
+        where: 'Moscow',
+        travelers: 2,
+        language: 'bn-BD',
+        currency: 'BDT',
+      );
+      expect(l.flights.queryParameters['curr'], 'BDT');
+      expect(l.flights.queryParameters['hl'], 'bn');
+      expect(l.stays.queryParameters['selected_currency'], 'BDT');
+      expect(l.stays.queryParameters['lang'], 'bn');
     });
 
     test('no dates: no dates sent; nobody listed still counts one', () {

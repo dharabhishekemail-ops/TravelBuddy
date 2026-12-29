@@ -112,7 +112,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Who travels; the traveler alone if not given."
+          "description": "Who travels, by traveler id; \"self\" is the traveler. The traveler alone if not given."
         },
         "replyLanguage": {
           "type": "string",
@@ -315,7 +315,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Who travels; the traveler alone if not given."
+          "description": "Who travels, by traveler id; \"self\" is the traveler. The traveler alone if not given."
         },
         "replyLanguage": {
           "type": "string",

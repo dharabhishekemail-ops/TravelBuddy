@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+
+import 'dart:ui' show Locale;
+
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 /// The coverage registry (GLB-01, GLB-03, GLB-04): every country and territory,
@@ -94,14 +97,30 @@ class Registry {
   List<Country> search(String query) {
     final q = query.trim().toLowerCase();
     if (q.isEmpty) return countries;
-    return countries
-        .where(
-          (c) =>
-              c.name.toLowerCase().contains(q) ||
-              c.iso2.toLowerCase() == q ||
-              c.nativeNames.values.any((n) => n.toLowerCase().contains(q)),
-        )
-        .toList(growable: false);
+    // Any language the traveller types in: the English and native names,
+    // the name in every interface language, and the cities (CLDR).
+    // An exact name or city first ("UK" is the United Kingdom, not
+    // Ukraine), then names that start with the words typed, names that
+    // contain them, and last the countries found only by a city.
+    bool has(String n) => n.toLowerCase().contains(q);
+    bool starts(String n) => n.toLowerCase().startsWith(q);
+    bool same(String n) => n.toLowerCase() == q;
+    int rank(Country c) {
+      final names = [c.name, ...c.nativeNames.values, ...c.names.values];
+      if (c.iso2.toLowerCase() == q || names.any(same) || c.cities.any(same)) {
+        return 0;
+      }
+      if (names.any(starts)) return 1;
+      if (names.any(has)) return 2;
+      if (c.cities.any(has)) return 3;
+      return 4;
+    }
+
+    final buckets = [for (var i = 0; i < 5; i++) <Country>[]];
+    for (final c in countries) {
+      buckets[rank(c)].add(c);
+    }
+    return [for (final b in buckets.take(4)) ...b];
   }
 }
 
@@ -139,6 +158,8 @@ class Country {
     required this.reviewedOn,
     required this.verifiedOn,
     required this.notes,
+    this.names = const {},
+    this.cities = const [],
   });
 
   final String iso2;
@@ -166,6 +187,23 @@ class Country {
   final String? reviewedOn;
   final String? verifiedOn;
   final String? notes;
+
+  /// The country's name in each interface language where it differs from
+  /// [name] (Unicode CLDR): keys 'bn', 'pt', 'zh', 'zh-Hant' ...
+  final Map<String, String> names;
+
+  /// Cities a traveller may type, in any interface language (CLDR's
+  /// time-zone cities and the capitals): "Tokyo", "Tóquio", "東京" ...
+  final List<String> cities;
+
+  /// The name to show in [locale]'s language; English [name] otherwise.
+  String nameIn(Locale locale) {
+    final hant =
+        locale.languageCode == 'zh' &&
+        (locale.scriptCode == 'Hant' ||
+            const {'TW', 'HK', 'MO'}.contains(locale.countryCode));
+    return names[hant ? 'zh-Hant' : locale.languageCode] ?? name;
+  }
 
   factory Country.fromJson(Map<String, dynamic> j) {
     final stores = j['stores'] as Map<String, dynamic>;
@@ -198,6 +236,8 @@ class Country {
       reviewedOn: (layer['reviewed'] as Map?)?['on'] as String?,
       verifiedOn: (layer['verified'] as Map?)?['on'] as String?,
       notes: j['notes'] as String?,
+      names: ((j['names'] as Map?) ?? const {}).cast<String, String>(),
+      cities: ((j['cities'] as List?) ?? const []).cast<String>(),
     );
   }
 }

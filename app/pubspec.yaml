@@ -82,6 +82,7 @@ flutter:
 
   assets:
     - assets/registry/registry.json
+    - assets/registry/CLDR_LICENSE.txt
     - assets/fonts/Inter-OFL.txt
     - assets/fonts/Fraunces-OFL.txt
     # The guide's pictures (WP-28): docs/design/GUIDE_PORTRAIT_RECORD.md.

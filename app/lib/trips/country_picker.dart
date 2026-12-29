@@ -45,7 +45,7 @@ class _CountryPickerScreenState extends State<CountryPickerScreen> {
               final c = results[i];
               return ListTile(
                 key: Key('country-${c.iso2}'),
-                title: Text(c.name),
+                title: Text(c.nameIn(Localizations.localeOf(context))),
                 subtitle: Text(c.subregion.isEmpty ? c.region : c.subregion),
                 onTap: () => Navigator.of(context).pop(c.iso2),
               );

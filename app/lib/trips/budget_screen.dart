@@ -38,9 +38,33 @@ String formatMoney(int amount, String currency, String localeTag) {
   return '$currency $amount';
 }
 
+/// The currency of the phone's country ([deviceLocale]'s region), from the
+/// registry; null when the locale names no country.
+String? homeCurrency(String? deviceLocale, Registry registry) {
+  final region = deviceLocale
+      ?.split(RegExp('[-_]'))
+      .skip(1)
+      .where((p) => RegExp(r'^[A-Za-z]{2}$').hasMatch(p))
+      .firstOrNull;
+  if (region == null) return null;
+  return registry.country(region.toUpperCase())?.currencies.firstOrNull?.code;
+}
+
 /// The currency a new budget starts in: the phone's region's, else the
 /// destination's, else US dollars.
-String defaultBudgetCurrency({String? deviceLocale, String? destination}) {
+String defaultBudgetCurrency({
+  String? deviceLocale,
+  String? destination,
+  Registry? registry,
+}) {
+  // The phone's region names the traveler's home currency (bn-BD: BDT,
+  // es-PE: PEN, en-NG: NGN).  The registry knows every country's currency;
+  // intl only guesses from the language for regions it lacks (es-PE gave
+  // EUR, en-NG USD, sw-KE TZS: journey simulation, 29-Dec-2026).
+  if (registry != null) {
+    final code = homeCurrency(deviceLocale, registry);
+    if (code != null) return code;
+  }
   if (deviceLocale != null && deviceLocale.contains(RegExp('[-_]'))) {
     try {
       final code = NumberFormat.simpleCurrency(
@@ -119,6 +143,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
               deviceLocale: WidgetsBinding.instance.platformDispatcher.locale
                   .toLanguageTag(),
               destination: code,
+              registry: r,
             );
           }
         });

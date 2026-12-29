@@ -304,6 +304,16 @@ class TripBook extends ChangeNotifier {
     return me;
   }
 
+  /// Lina names the traveler "self": on first use the traveler has no id
+  /// yet, so "a trip for me and my wife" could not include them (journey
+  /// simulation, 29-Dec-2026).  Other ids pass through unchanged.
+  List<String>? resolveTravelers(List<String>? ids) => ids == null
+      ? null
+      : [
+          for (final id in ids)
+            if (id == 'self') _selfInMemory().id else id,
+        ];
+
   static String _norm(String? s) => (s ?? '').trim().toLowerCase();
 
   /// Adds a companion.  Two travelers with the same name must differ by label,
@@ -387,7 +397,11 @@ class TripBook extends ChangeNotifier {
       place: (place ?? '').trim().isEmpty ? null : place!.trim(),
       start: start,
       end: end,
-      travelerIds: travelerIds ?? [me.id],
+      // Nobody listed (Lina may send an empty list): the traveler alone,
+      // never a trip with no one on it (journey simulation, 29-Dec-2026).
+      travelerIds: (travelerIds == null || travelerIds.isEmpty)
+          ? [me.id]
+          : travelerIds,
       replyLanguage: replyLanguage,
       localLanguage: localLanguage,
     );
@@ -400,6 +414,15 @@ class TripBook extends ChangeNotifier {
   Future<Trip> updateTrip(Trip updated) => _change(() {
     final i = _trips.indexWhere((t) => t.id == updated.id);
     if (i < 0) throw ArgumentError.value(updated.id, 'id', 'unknown trip');
+    // An edit may not leave a trip with nobody on it.  Only edits: a trip
+    // stored that way earlier still loads (never set aside for it).
+    if (updated.travelerIds.isEmpty) {
+      throw ArgumentError.value(
+        updated.travelerIds,
+        'travelerIds',
+        'a trip needs at least one traveler',
+      );
+    }
     final fixed = updated.title == _trips[i].title
         ? updated
         : Trip.fromJson({

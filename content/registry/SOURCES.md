@@ -11,6 +11,8 @@
 | `raw/emergency_numbers.csv` | [Wikipedia, List of emergency telephone numbers](https://en.wikipedia.org/wiki/List_of_emergency_telephone_numbers) | CC BY-SA 4.0 | 2026-12-06 | Parsed from wikitext; cells that are prose moved to notes; every record is `sourced-unreviewed` until a reviewer checks the destination's official source (SAF-01, GLB-04) |
 | `raw/apple_app_store.json` | [Apple, Availability of Apple Media Services](https://support.apple.com/en-us/118205) | Apple support content | 2026-12-06 | Countries with "App Store" listed; six added by hand where the page layout broke the parser |
 | `raw/google_play.json` | [Google Play Console Help, Supported locations for developer and merchant registration](https://support.google.com/googleplay/android-developer/answer/9306917) | Google help content | 2026-12-06 | Developer and merchant registration and payout currency. The list of countries where users can buy paid apps is loaded dynamically on Google's page and was not captured; the field is null until imported |
+| `raw/zone.tab` | IANA Time Zone Database as shipped in the build container | Public domain | 2026-12-29 | One country per zone: which country a time-zone city belongs to |
+| `raw/cldr_names.json`, `raw/CLDR_LICENSE.txt` | [Unicode CLDR 49.0.0](https://github.com/unicode-org/cldr-json) (`cldr-localenames-full` territories, `cldr-dates-full` exemplar cities), fetched by `tools/registry/fetch_cldr_names.py` | Unicode License v3 (notice shown on the app's licence page) | 2026-12-29 | Country names in the 18 interface languages and about 420 cities in each script, so a traveller finds the destination in their own language or by its city, and sees its name in their language |
 | `capabilities.json` | Vendor documentation for Apple Speech, Android speech recognition, Google text-to-speech, ML Kit text recognition v2, Gemini API | Compiled | 2026-12-06 | `compiled-unverified` until a device test marks a language verified (GLB-03) |
 | `overrides.json` | Hand-maintained | - | - | Aliases, layer records, transit notes, emergency fixes with their own source line |
 
@@ -18,7 +20,8 @@
 
 Country and territory data adapted from mledoze/countries, licensed under the Open Database License (ODbL)
 v1.0.  Emergency number data adapted from Wikipedia's "List of emergency telephone numbers", licensed under
-CC BY-SA 4.0.  Time zone data from the IANA Time Zone Database.
+CC BY-SA 4.0.  Time zone data from the IANA Time Zone Database.  Country and city names from the Unicode Common Locale Data
+Repository (CLDR), under the Unicode License v3.
 
 ## Review process (GLB-04)
 

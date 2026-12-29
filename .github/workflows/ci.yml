@@ -107,6 +107,10 @@ jobs:
       - name: Coverage floor (90% overall, 75% per file)
         working-directory: .
         run: python3 -I tools/check_coverage.py
+      - name: Cross-border journeys (simulated travellers, real app, open data)
+        run: |
+          flutter test test_journeys --reporter expanded
+          python3 -I ../tools/journeys/report.py --check
 
       - name: Build debug APK
         run: flutter build apk --debug --build-number ${{ github.run_number }}

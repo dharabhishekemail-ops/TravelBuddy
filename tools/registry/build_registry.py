@@ -5,6 +5,9 @@ Inputs (all under content/registry/):
   raw/countries_slim.json     every country and territory (ISO 3166-1, UN M49 numeric), names, currencies,
                               official languages, calling code, region; derived from mledoze/countries (ODbL)
   raw/zone1970.tab            IANA time zones per country (tzdata)
+  raw/zone.tab                IANA zones with exactly one country each (tzdata), for city names
+  raw/cldr_names.json         country and city names in the interface languages (Unicode CLDR,
+                              tools/registry/fetch_cldr_names.py)
   raw/emergency_numbers.csv   police / ambulance / fire / general numbers per country (Wikipedia, see SOURCES.md)
   raw/apple_app_store.json    countries where Apple's App Store is available (Apple support page)
   raw/google_play.json        Google Play developer and merchant registration table (Google support page)
@@ -68,6 +71,22 @@ def main() -> int:
 
     def match(name: str) -> str | None:
         return index.get(norm(name))
+
+    # ---- names in the interface languages and city names (Unicode CLDR) -------------------------------
+    cldr = load_json(RAW / "cldr_names.json")
+    city_cc: dict[str, str] = {}
+    with open(RAW / "zone.tab", encoding="utf-8") as fh:
+        for line in fh:
+            if not line.startswith("#"):
+                parts = line.rstrip("\n").split("\t")
+                city_cc[parts[2]] = parts[0]
+    cities_by_cc: dict[str, set[str]] = {}
+    for zone, cc in city_cc.items():
+        names = cities_by_cc.setdefault(cc, set())
+        names.add(zone.rsplit("/", 1)[-1].replace("_", " "))
+        for loc_cities in cldr["cities"].values():
+            if zone in loc_cities:
+                names.add(loc_cities[zone])
 
     # ---- time zones -----------------------------------------------------------------------------------
     tz_by_cc: dict[str, list[str]] = {}
@@ -231,6 +250,19 @@ def main() -> int:
                 "independent": c["independent"],
                 "un_member": c["unMember"],
                 "capital": c["capital"],
+                # How the country is called in each interface language, where it differs from "name".
+                "names": {
+                    loc: t[iso2]
+                    for loc, t in sorted(cldr["territories"].items())
+                    if iso2 in t and t[iso2] != c["name"]
+                },
+                # Cities a traveller may type, in any interface language: CLDR's time-zone cities and capitals,
+                # and CLDR's short and variant country names ("UK").
+                "cities": sorted(
+                    cities_by_cc.get(iso2, set())
+                    | set(c["capital"])
+                    | {n for loc in cldr.get("aliases", {}).values() for n in loc.get(iso2, [])}
+                ),
                 "calling_code": c["idd"] or None,
                 "currencies": ovr.get("currency_fixes", {}).get(iso2)
                 or [{"code": k, "name": v} for k, v in sorted(c["currencies"].items())],

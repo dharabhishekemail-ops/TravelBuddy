@@ -93,7 +93,8 @@ void main() {
         'coverage',
         () => scrollAndTap(tester, const Key('more-coverage')),
       );
-      for (final country in ['Aruba', 'Japan']) {
+      // Searched in English, listed in the interface language (CLDR).
+      for (final (country, iso) in [('Aruba', 'AW'), ('Japan', 'JP')]) {
         await tester.enterText(
           find.byKey(const Key('coverage-search')),
           country,
@@ -101,7 +102,7 @@ void main() {
         await tester.pumpAndSettle();
         await visit(
           '$country card',
-          () => tester.tap(find.widgetWithText(ListTile, country)),
+          () => tester.tap(find.byKey(Key('coverage-country-$iso'))),
         );
         if (country != 'Japan') await back();
       }

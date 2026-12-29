@@ -218,7 +218,8 @@ const _tripFields = [
   ParamSpec(
     'travelerIds',
     ParamKind.textList,
-    'Who travels; the traveler alone if not given.',
+    'Who travels, by traveler id; "self" is the traveler. The traveler '
+        'alone if not given.',
   ),
   ParamSpec(
     'replyLanguage',
@@ -376,7 +377,7 @@ List<AppAction> tripActions(TripBook book) => [
         place: a.get<String>('place'),
         start: _date(a.get<String>('start')),
         end: _date(a.get<String>('end')),
-        travelerIds: a.get<List<String>>('travelerIds'),
+        travelerIds: book.resolveTravelers(a.get<List<String>>('travelerIds')),
         replyLanguage: a.get<String>('replyLanguage'),
         localLanguage: a.get<String>('localLanguage'),
       );
@@ -719,7 +720,9 @@ List<AppAction> tripActions(TripBook book) => [
           place: keepOr('place'),
           start: a.has('start') ? () => _date(a.get<String>('start')) : null,
           end: a.has('end') ? () => _date(a.get<String>('end')) : null,
-          travelerIds: a.get<List<String>>('travelerIds'),
+          travelerIds: book.resolveTravelers(
+            a.get<List<String>>('travelerIds'),
+          ),
           replyLanguage: keepOr('replyLanguage'),
           localLanguage: keepOr('localLanguage'),
         ),

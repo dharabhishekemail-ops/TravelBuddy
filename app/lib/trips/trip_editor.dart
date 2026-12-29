@@ -64,7 +64,9 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
   }
 
   String _title(Registry reg) {
-    final country = reg.country(_destination!)?.name ?? _destination!;
+    final country =
+        reg.country(_destination!)?.nameIn(Localizations.localeOf(context)) ??
+        _destination!;
     final place = _place.text.trim();
     return place.isEmpty ? country : '$place, $country';
   }
@@ -276,7 +278,10 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                       OutlinedButton.icon(
                         key: const Key('trip-destination'),
                         icon: const Icon(Icons.public),
-                        label: Text(country?.name ?? l.tripDestinationPick),
+                        label: Text(
+                          country?.nameIn(Localizations.localeOf(context)) ??
+                              l.tripDestinationPick,
+                        ),
                         onPressed: () async {
                           final iso2 = await Navigator.of(context).push<String>(
                             MaterialPageRoute(

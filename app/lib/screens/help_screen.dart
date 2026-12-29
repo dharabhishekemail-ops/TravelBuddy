@@ -172,7 +172,11 @@ class _EmergencyCardState extends State<_EmergencyCard> {
       Semantics(
         header: true,
         child: Text(
-          country == null ? l.emergencyTitle : l.helpEmergencyIn(country.name),
+          country == null
+              ? l.emergencyTitle
+              : l.helpEmergencyIn(
+                  country.nameIn(Localizations.localeOf(context)),
+                ),
           key: const Key('help-emergency-title'),
           style: theme.textTheme.headlineMedium,
         ),

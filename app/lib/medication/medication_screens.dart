@@ -36,7 +36,11 @@ Future<_PreviewPlace?> _previewPlace(BuildContext context) async {
   final reg = await Registry.load();
   final c = reg.country(trip.destination);
   if (c == null || c.timezones.length != 1) return null;
-  return _PreviewPlace(c.timezones.single, c.name);
+  if (!context.mounted) return null;
+  return _PreviewPlace(
+    c.timezones.single,
+    c.nameIn(Localizations.localeOf(context)),
+  );
 }
 
 /// The list of plans and the doses of the next 24 hours (MED-02, MED-03).

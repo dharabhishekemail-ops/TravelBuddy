@@ -74,7 +74,8 @@ class _CoverageScreenState extends State<CoverageScreen> {
                   itemBuilder: (context, i) {
                     final c = results[i];
                     return ListTile(
-                      title: Text(c.name),
+                      key: Key('coverage-country-${c.iso2}'),
+                      title: Text(c.nameIn(Localizations.localeOf(context))),
                       subtitle: Text(layerLabel(l, c.layer)),
                       leading: _LayerIcon(c.layer),
                       onTap: () => Navigator.of(context).push(
@@ -155,7 +156,9 @@ class CoverageCard extends StatelessWidget {
         .join(', ');
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: PageTitle(c.name)),
+      appBar: AppBar(
+        title: PageTitle(c.nameIn(Localizations.localeOf(context))),
+      ),
       body: PageColumn(
         child: ListView(
           padding: const EdgeInsets.all(16),
