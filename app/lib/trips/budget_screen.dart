@@ -242,7 +242,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
               ),
             ),
             const SizedBox(width: TbSpace.gap),
-            Text(amount, style: style, textAlign: TextAlign.end),
+            AmountText(amount, style: style),
           ],
         ),
       );
@@ -380,4 +380,21 @@ class _BudgetScreenState extends State<BudgetScreen> {
       ),
     );
   }
+}
+
+/// An amount at the end of a row: its natural width, but never more than
+/// half the screen, where it wraps instead of overflowing (long languages at
+/// large text sizes).  The label beside it takes the rest.
+class AmountText extends StatelessWidget {
+  const AmountText(this.text, {super.key, this.style});
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(
+      maxWidth: MediaQuery.sizeOf(context).width * 0.45,
+    ),
+    child: Text(text, style: style, textAlign: TextAlign.end),
+  );
 }

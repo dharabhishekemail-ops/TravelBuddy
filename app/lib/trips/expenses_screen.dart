@@ -10,7 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
 import '../widgets/run_safely.dart';
-import 'budget_screen.dart' show budgetCurrencies;
+import 'budget_screen.dart' show AmountText, budgetCurrencies;
 import 'costs.dart';
 import 'models.dart';
 import 'traveler_names.dart';
@@ -116,7 +116,7 @@ class ExpensesScreen extends StatelessWidget {
         children: [
           Expanded(child: Text(left, style: style)),
           const SizedBox(width: TbSpace.gap),
-          Text(right, style: style, textAlign: TextAlign.end),
+          AmountText(right, style: style),
         ],
       ),
     );

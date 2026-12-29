@@ -238,8 +238,35 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final id = await show(tester, width: 320);
       expect(tester.takeException(), isNull);
+      // Real numbers on the page: long balances must wrap, not overflow.
+      final book = TripScope.of(tester.element(find.byType(TripScreen)));
+      final t = book.trip(id)!;
+      await tester.runAsync(
+        () => book.updateTrip(
+          t.copyWith(
+            costs: () => TripCosts(
+              currency: 'INR',
+              expenses: [
+                TripExpense(
+                  id: 'e1',
+                  title: 'Ryokan for the whole family, two nights',
+                  kind: ExpenseKind.stay,
+                  amount: 123456789,
+                  currency: 'INR',
+                  baseAmount: 123456789,
+                  paidBy: t.travelerIds.first,
+                  splitAmong: t.travelerIds,
+                  date: const CalendarDate(2027, 4, 12),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
       await scrollAndTap(tester, Key('trip-costs-$id'));
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
       await tester.tap(find.byKey(const Key('cost-add')));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
