@@ -2113,5 +2113,199 @@
         "type": "String"
       }
     }
+  },
+  "costTitle": "Shared costs",
+  "@costTitle": {
+    "description": "Title of the shared costs page."
+  },
+  "costOpen": "Expenses",
+  "@costOpen": {
+    "description": "Button on a trip that opens its shared costs."
+  },
+  "costCardTotal": "Spent: {amount}",
+  "@costCardTotal": {
+    "description": "Trip card button with the total spent.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costIntro": "What the group spends, shared equally by the people you choose. TravelBuddy adds it up exactly and shows who owes whom.",
+  "@costIntro": {
+    "description": "Top of the shared costs page."
+  },
+  "costAdd": "Add an expense",
+  "@costAdd": {
+    "description": "Button."
+  },
+  "costEmpty": "No expenses yet.",
+  "@costEmpty": {
+    "description": "Shared costs page with none."
+  },
+  "costTotal": "Total spent",
+  "@costTotal": {
+    "description": "Summary label."
+  },
+  "costOfBudget": "of a {amount} budget",
+  "@costOfBudget": {
+    "description": "Beside the total, when the trip has a budget in the same currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costSettleIn": "Settled in {currency}",
+  "@costSettleIn": {
+    "description": "Which currency the group settles in.",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "costPeople": "Who paid, who owes",
+  "@costPeople": {
+    "description": "Heading."
+  },
+  "costGetsBack": "Gets back {amount}",
+  "@costGetsBack": {
+    "description": "A person's balance.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costOwes": "Owes {amount}",
+  "@costOwes": {
+    "description": "A person's balance.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costEven": "Even",
+  "@costEven": {
+    "description": "A person who neither owes nor is owed."
+  },
+  "costSettle": "To settle up",
+  "@costSettle": {
+    "description": "Heading of the payments that settle everyone."
+  },
+  "costPays": "{from} pays {to} {amount}",
+  "@costPays": {
+    "description": "One settling payment.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costAllSettled": "Everyone is even.",
+  "@costAllSettled": {
+    "description": "Shown when no payment is needed."
+  },
+  "costEditTitle": "Expense",
+  "@costEditTitle": {
+    "description": "Title of the expense editor."
+  },
+  "costWhat": "What it was",
+  "@costWhat": {
+    "description": "Field label."
+  },
+  "costAmount": "Amount",
+  "@costAmount": {
+    "description": "Field label."
+  },
+  "costRate": "1 {from} in {to}",
+  "@costRate": {
+    "description": "Label of the exchange rate field.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "costRateNote": "Rate entered by you on {date}.",
+  "@costRateNote": {
+    "description": "Source of an exchange rate.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "costRateNeeded": "Enter the rate for {currency}.",
+  "@costRateNeeded": {
+    "description": "Error when a foreign expense has no rate.",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "costPaidBy": "Paid by",
+  "@costPaidBy": {
+    "description": "Field label."
+  },
+  "costSplit": "Shared by",
+  "@costSplit": {
+    "description": "Field label."
+  },
+  "costKind": "Kind",
+  "@costKind": {
+    "description": "Field label."
+  },
+  "costKindFlights": "Flights",
+  "@costKindFlights": {
+    "description": "Expense kind."
+  },
+  "costKindStay": "Stay",
+  "@costKindStay": {
+    "description": "Expense kind."
+  },
+  "costKindTransport": "Transport",
+  "@costKindTransport": {
+    "description": "Expense kind."
+  },
+  "costKindFood": "Food",
+  "@costKindFood": {
+    "description": "Expense kind."
+  },
+  "costKindActivities": "Activities",
+  "@costKindActivities": {
+    "description": "Expense kind."
+  },
+  "costKindOther": "Other",
+  "@costKindOther": {
+    "description": "Expense kind."
+  },
+  "costNeedTitle": "Say what it was.",
+  "@costNeedTitle": {
+    "description": "Error."
+  },
+  "costBadAmount": "Enter an amount such as 12.50.",
+  "@costBadAmount": {
+    "description": "Error."
+  },
+  "costNeedSplit": "Choose who shares it.",
+  "@costNeedSplit": {
+    "description": "Error."
+  },
+  "costDeleteConfirm": "Remove this expense?",
+  "@costDeleteConfirm": {
+    "description": "Delete confirmation."
   }
 }

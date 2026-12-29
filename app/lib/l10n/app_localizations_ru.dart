@@ -1526,4 +1526,128 @@ class AppLocalizationsRu extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'Место встречи: $place';
   }
+
+  @override
+  String get costTitle => 'Общие расходы';
+
+  @override
+  String get costOpen => 'Расходы';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'Потрачено: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'Расходы группы поровну между теми, кого вы выберете. TravelBuddy точно всё считает и показывает, кто кому должен.';
+
+  @override
+  String get costAdd => 'Добавить расход';
+
+  @override
+  String get costEmpty => 'Расходов пока нет.';
+
+  @override
+  String get costTotal => 'Всего потрачено';
+
+  @override
+  String costOfBudget(String amount) {
+    return 'из бюджета $amount';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return 'Расчёт в $currency';
+  }
+
+  @override
+  String get costPeople => 'Кто платил, кто должен';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'Получит $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'Должен $amount';
+  }
+
+  @override
+  String get costEven => 'В расчёте';
+
+  @override
+  String get costSettle => 'Чтобы рассчитаться';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from платит $to $amount';
+  }
+
+  @override
+  String get costAllSettled => 'Все в расчёте.';
+
+  @override
+  String get costEditTitle => 'Расход';
+
+  @override
+  String get costWhat => 'Что это было';
+
+  @override
+  String get costAmount => 'Сумма';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from в $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'Курс введён вами $date.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return 'Введите курс для $currency.';
+  }
+
+  @override
+  String get costPaidBy => 'Платил';
+
+  @override
+  String get costSplit => 'Делят';
+
+  @override
+  String get costKind => 'Вид';
+
+  @override
+  String get costKindFlights => 'Авиабилеты';
+
+  @override
+  String get costKindStay => 'Жильё';
+
+  @override
+  String get costKindTransport => 'Транспорт';
+
+  @override
+  String get costKindFood => 'Еда';
+
+  @override
+  String get costKindActivities => 'Развлечения';
+
+  @override
+  String get costKindOther => 'Другое';
+
+  @override
+  String get costNeedTitle => 'Укажите, что это было.';
+
+  @override
+  String get costBadAmount => 'Введите сумму, например 12,50.';
+
+  @override
+  String get costNeedSplit => 'Выберите, кто делит.';
+
+  @override
+  String get costDeleteConfirm => 'Удалить этот расход?';
 }

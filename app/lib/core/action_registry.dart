@@ -184,6 +184,9 @@ enum AppScreen {
   /// One wallet item: the original, its details and its standing.
   walletItem,
 
+  /// A trip's shared costs (GRP-02).
+  expenses,
+
   /// Ride records (WSF-02), and one of them.
   rides,
   ride,

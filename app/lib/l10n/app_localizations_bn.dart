@@ -1510,4 +1510,128 @@ class AppLocalizationsBn extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'মিলনস্থল: $place';
   }
+
+  @override
+  String get costTitle => 'ভাগের খরচ';
+
+  @override
+  String get costOpen => 'খরচ';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'খরচ হয়েছে: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'দলের খরচ, আপনার বেছে নেওয়া লোকদের মধ্যে সমানভাগে। TravelBuddy ঠিকঠাক যোগ করে এবং কে কাকে কত দেবেন দেখায়।';
+
+  @override
+  String get costAdd => 'খরচ যোগ করুন';
+
+  @override
+  String get costEmpty => 'এখনও কোনো খরচ নেই।';
+
+  @override
+  String get costTotal => 'মোট খরচ';
+
+  @override
+  String costOfBudget(String amount) {
+    return '$amount বাজেটের মধ্যে';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return '$currency-এ মেটানো হবে';
+  }
+
+  @override
+  String get costPeople => 'কে দিয়েছেন, কে দেবেন';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'ফেরত পাবেন $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'দেবেন $amount';
+  }
+
+  @override
+  String get costEven => 'সমান';
+
+  @override
+  String get costSettle => 'মেটাতে';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from $to-কে $amount দেবেন';
+  }
+
+  @override
+  String get costAllSettled => 'সবাই সমান।';
+
+  @override
+  String get costEditTitle => 'খরচ';
+
+  @override
+  String get costWhat => 'কী ছিল';
+
+  @override
+  String get costAmount => 'পরিমাণ';
+
+  @override
+  String costRate(String from, String to) {
+    return '$to-এ 1 $from';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'আপনার দেওয়া হার, $date।';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return '$currency-এর হার লিখুন।';
+  }
+
+  @override
+  String get costPaidBy => 'কে দিয়েছেন';
+
+  @override
+  String get costSplit => 'কারা ভাগ করবেন';
+
+  @override
+  String get costKind => 'ধরন';
+
+  @override
+  String get costKindFlights => 'ফ্লাইট';
+
+  @override
+  String get costKindStay => 'থাকা';
+
+  @override
+  String get costKindTransport => 'যাতায়াত';
+
+  @override
+  String get costKindFood => 'খাবার';
+
+  @override
+  String get costKindActivities => 'কার্যকলাপ';
+
+  @override
+  String get costKindOther => 'অন্যান্য';
+
+  @override
+  String get costNeedTitle => 'কী ছিল লিখুন।';
+
+  @override
+  String get costBadAmount => 'যেমন 12.50 এর মতো পরিমাণ লিখুন।';
+
+  @override
+  String get costNeedSplit => 'কারা ভাগ করবেন বেছে নিন।';
+
+  @override
+  String get costDeleteConfirm => 'এই খরচ সরাবেন?';
 }

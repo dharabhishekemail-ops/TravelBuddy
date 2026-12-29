@@ -115,6 +115,7 @@ class Trip {
     this.replyLanguage,
     this.localLanguage,
     this.budget,
+    this.costs,
     this.revision = 1,
   });
 
@@ -141,6 +142,9 @@ class Trip {
   /// The traveler's budget for the trip (WP-39, AGT-02 planning part).
   final TripBudget? budget;
 
+  /// Shared costs (GRP-02).
+  final TripCosts? costs;
+
   /// Increases on every saved change, so later stages can apply updates once.
   final int revision;
 
@@ -162,6 +166,7 @@ class Trip {
     String? Function()? replyLanguage,
     String? Function()? localLanguage,
     TripBudget? Function()? budget,
+    TripCosts? Function()? costs,
   }) => Trip(
     id: id,
     title: title ?? this.title,
@@ -173,6 +178,7 @@ class Trip {
     replyLanguage: replyLanguage == null ? this.replyLanguage : replyLanguage(),
     localLanguage: localLanguage == null ? this.localLanguage : localLanguage(),
     budget: budget == null ? this.budget : budget(),
+    costs: costs == null ? this.costs : costs(),
     revision: revision + 1,
   );
 
@@ -188,6 +194,7 @@ class Trip {
     'localLanguage': localLanguage,
     // Only when set, so trips without one are stored exactly as before.
     if (budget != null) 'budget': budget!.toJson(),
+    if (costs != null) 'costs': costs!.toJson(),
     'revision': revision,
   };
 
@@ -212,6 +219,13 @@ class Trip {
         b.cast<String, Object?>(),
       ),
       _ => throw const FormatException('bad budget'),
+    },
+    costs: switch (j['costs']) {
+      null => null,
+      final Map<Object?, Object?> c => TripCosts.fromJson(
+        c.cast<String, Object?>(),
+      ),
+      _ => throw const FormatException('bad costs'),
     },
     revision: (j['revision'] as int?) ?? 1,
   );
@@ -364,4 +378,130 @@ class BudgetBreakdown {
   final int? subtotal;
   final int? margin;
   final int? total;
+}
+
+/// A trip's shared costs (GRP-02): every expense with its amount converted
+/// once into [currency], the one the group settles in.
+class TripCosts {
+  const TripCosts({required this.currency, this.expenses = const []});
+
+  /// ISO 4217: what the group settles in.
+  final String currency;
+  final List<TripExpense> expenses;
+
+  static final _code = RegExp(r'^[A-Z]{3}$');
+
+  Map<String, Object?> toJson() => {
+    'currency': currency,
+    'expenses': [for (final e in expenses) e.toJson()],
+  };
+
+  factory TripCosts.fromJson(Map<String, Object?> j) {
+    final currency = j['currency']! as String;
+    if (!_code.hasMatch(currency)) throw const FormatException('currency');
+    return TripCosts(
+      currency: currency,
+      expenses: [
+        for (final e in (j['expenses'] as List?) ?? const [])
+          TripExpense.fromJson((e as Map).cast<String, Object?>()),
+      ],
+    );
+  }
+}
+
+/// What an expense was for (the budget's lines, and anything else).
+enum ExpenseKind { flights, stay, transport, food, activities, other }
+
+/// One expense: paid by one person, shared equally by [splitAmong].
+class TripExpense {
+  const TripExpense({
+    required this.id,
+    required this.title,
+    required this.kind,
+    required this.amount,
+    required this.currency,
+    required this.baseAmount,
+    required this.paidBy,
+    required this.splitAmong,
+    required this.date,
+    this.rate,
+    this.rateOn,
+  });
+
+  final String id;
+  final String title;
+  final ExpenseKind kind;
+
+  /// Minor units of [currency], as paid.
+  final int amount;
+  final String currency;
+
+  /// Minor units of the trip's settle currency: converted once, at [rate].
+  final int baseAmount;
+
+  /// One unit of [currency] in the settle currency, as the traveler entered
+  /// it ("91.50"), and the day they entered it; null in the settle currency.
+  final String? rate;
+  final CalendarDate? rateOn;
+
+  final String paidBy;
+  final List<String> splitAmong;
+  final CalendarDate date;
+
+  static const maxMinor = 1000000000000;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'title': title,
+    'kind': kind.name,
+    'amount': amount,
+    'currency': currency,
+    'baseAmount': baseAmount,
+    'rate': rate,
+    'rateOn': rateOn?.toString(),
+    'paidBy': paidBy,
+    'splitAmong': splitAmong,
+    'date': date.toString(),
+  };
+
+  factory TripExpense.fromJson(Map<String, Object?> j) {
+    final e = TripExpense(
+      id: j['id']! as String,
+      title: j['title']! as String,
+      kind: ExpenseKind.values.byName(j['kind']! as String),
+      amount: j['amount']! as int,
+      currency: j['currency']! as String,
+      baseAmount: j['baseAmount']! as int,
+      rate: j['rate'] as String?,
+      rateOn: switch (j['rateOn']) {
+        final String s => CalendarDate.parse(s),
+        _ => null,
+      },
+      paidBy: j['paidBy']! as String,
+      splitAmong: [
+        for (final p in (j['splitAmong'] as List?) ?? const []) p as String,
+      ],
+      date: CalendarDate.parse(j['date']! as String),
+    );
+    e.check();
+    return e;
+  }
+
+  /// Throws [FormatException] for an expense that may not be stored.
+  void check() {
+    if (title.trim().isEmpty) throw const FormatException('title');
+    if (amount <= 0 ||
+        amount > maxMinor ||
+        baseAmount < 0 ||
+        baseAmount > maxMinor) {
+      throw const FormatException('amount');
+    }
+    if (!RegExp(r'^[A-Z]{3}$').hasMatch(currency)) {
+      throw const FormatException('currency');
+    }
+    if (splitAmong.isEmpty || splitAmong.toSet().length != splitAmong.length) {
+      throw const FormatException('split');
+    }
+    if (paidBy.isEmpty) throw const FormatException('paidBy');
+  }
 }

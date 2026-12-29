@@ -1517,4 +1517,128 @@ class AppLocalizationsId extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'Titik temu: $place';
   }
+
+  @override
+  String get costTitle => 'Biaya bersama';
+
+  @override
+  String get costOpen => 'Pengeluaran';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'Terpakai: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'Pengeluaran kelompok, dibagi rata di antara orang yang Anda pilih. TravelBuddy menjumlahkannya dengan tepat dan menunjukkan siapa berutang kepada siapa.';
+
+  @override
+  String get costAdd => 'Tambah pengeluaran';
+
+  @override
+  String get costEmpty => 'Belum ada pengeluaran.';
+
+  @override
+  String get costTotal => 'Total terpakai';
+
+  @override
+  String costOfBudget(String amount) {
+    return 'dari anggaran $amount';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return 'Diselesaikan dalam $currency';
+  }
+
+  @override
+  String get costPeople => 'Siapa membayar, siapa berutang';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'Mendapat kembali $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'Berutang $amount';
+  }
+
+  @override
+  String get costEven => 'Impas';
+
+  @override
+  String get costSettle => 'Untuk melunasi';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from membayar $to $amount';
+  }
+
+  @override
+  String get costAllSettled => 'Semua sudah impas.';
+
+  @override
+  String get costEditTitle => 'Pengeluaran';
+
+  @override
+  String get costWhat => 'Untuk apa';
+
+  @override
+  String get costAmount => 'Jumlah';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from dalam $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'Kurs dimasukkan oleh Anda pada $date.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return 'Masukkan kurs untuk $currency.';
+  }
+
+  @override
+  String get costPaidBy => 'Dibayar oleh';
+
+  @override
+  String get costSplit => 'Dibagi oleh';
+
+  @override
+  String get costKind => 'Jenis';
+
+  @override
+  String get costKindFlights => 'Penerbangan';
+
+  @override
+  String get costKindStay => 'Penginapan';
+
+  @override
+  String get costKindTransport => 'Transportasi';
+
+  @override
+  String get costKindFood => 'Makan';
+
+  @override
+  String get costKindActivities => 'Aktivitas';
+
+  @override
+  String get costKindOther => 'Lainnya';
+
+  @override
+  String get costNeedTitle => 'Sebutkan untuk apa.';
+
+  @override
+  String get costBadAmount => 'Masukkan jumlah seperti 12.50.';
+
+  @override
+  String get costNeedSplit => 'Pilih siapa yang ikut membagi.';
+
+  @override
+  String get costDeleteConfirm => 'Hapus pengeluaran ini?';
 }

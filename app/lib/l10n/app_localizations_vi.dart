@@ -1513,4 +1513,128 @@ class AppLocalizationsVi extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'Điểm hẹn: $place';
   }
+
+  @override
+  String get costTitle => 'Chi phí chung';
+
+  @override
+  String get costOpen => 'Chi phí';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'Đã chi: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'Khoản nhóm chi tiêu, chia đều cho những người bạn chọn. TravelBuddy cộng chính xác và cho thấy ai nợ ai.';
+
+  @override
+  String get costAdd => 'Thêm khoản chi';
+
+  @override
+  String get costEmpty => 'Chưa có khoản chi nào.';
+
+  @override
+  String get costTotal => 'Tổng đã chi';
+
+  @override
+  String costOfBudget(String amount) {
+    return 'trong ngân sách $amount';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return 'Thanh toán bằng $currency';
+  }
+
+  @override
+  String get costPeople => 'Ai đã trả, ai còn nợ';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'Nhận lại $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'Nợ $amount';
+  }
+
+  @override
+  String get costEven => 'Đã cân bằng';
+
+  @override
+  String get costSettle => 'Để thanh toán';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from trả $to $amount';
+  }
+
+  @override
+  String get costAllSettled => 'Mọi người đã cân bằng.';
+
+  @override
+  String get costEditTitle => 'Khoản chi';
+
+  @override
+  String get costWhat => 'Chi cho gì';
+
+  @override
+  String get costAmount => 'Số tiền';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from bằng bao nhiêu $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'Tỷ giá bạn nhập ngày $date.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return 'Nhập tỷ giá cho $currency.';
+  }
+
+  @override
+  String get costPaidBy => 'Người trả';
+
+  @override
+  String get costSplit => 'Chia cho';
+
+  @override
+  String get costKind => 'Loại';
+
+  @override
+  String get costKindFlights => 'Vé máy bay';
+
+  @override
+  String get costKindStay => 'Chỗ ở';
+
+  @override
+  String get costKindTransport => 'Đi lại';
+
+  @override
+  String get costKindFood => 'Ăn uống';
+
+  @override
+  String get costKindActivities => 'Hoạt động';
+
+  @override
+  String get costKindOther => 'Khác';
+
+  @override
+  String get costNeedTitle => 'Hãy nói chi cho gì.';
+
+  @override
+  String get costBadAmount => 'Nhập số tiền như 12.50.';
+
+  @override
+  String get costNeedSplit => 'Chọn những người cùng chia.';
+
+  @override
+  String get costDeleteConfirm => 'Xóa khoản chi này?';
 }

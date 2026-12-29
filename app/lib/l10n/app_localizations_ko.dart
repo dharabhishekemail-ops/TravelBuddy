@@ -1470,4 +1470,128 @@ class AppLocalizationsKo extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return '만남의 장소: $place';
   }
+
+  @override
+  String get costTitle => '공동 경비';
+
+  @override
+  String get costOpen => '경비';
+
+  @override
+  String costCardTotal(String amount) {
+    return '지출: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      '그룹이 쓴 돈을 선택한 사람끼리 똑같이 나눕니다. TravelBuddy가 정확히 계산하고 누가 누구에게 얼마를 줘야 하는지 보여 줍니다.';
+
+  @override
+  String get costAdd => '경비 추가';
+
+  @override
+  String get costEmpty => '아직 경비가 없습니다.';
+
+  @override
+  String get costTotal => '총 지출';
+
+  @override
+  String costOfBudget(String amount) {
+    return '예산 $amount 중';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return '$currency로 정산';
+  }
+
+  @override
+  String get costPeople => '누가 냈고 누가 줘야 하나';
+
+  @override
+  String costGetsBack(String amount) {
+    return '$amount 돌려받음';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return '$amount 줘야 함';
+  }
+
+  @override
+  String get costEven => '정산 완료';
+
+  @override
+  String get costSettle => '정산하려면';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from이(가) $to에게 $amount 지급';
+  }
+
+  @override
+  String get costAllSettled => '모두 정산되었습니다.';
+
+  @override
+  String get costEditTitle => '경비';
+
+  @override
+  String get costWhat => '내용';
+
+  @override
+  String get costAmount => '금액';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from = ? $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return '$date에 직접 입력한 환율.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return '$currency 환율을 입력하세요.';
+  }
+
+  @override
+  String get costPaidBy => '낸 사람';
+
+  @override
+  String get costSplit => '나눌 사람';
+
+  @override
+  String get costKind => '종류';
+
+  @override
+  String get costKindFlights => '항공권';
+
+  @override
+  String get costKindStay => '숙소';
+
+  @override
+  String get costKindTransport => '교통';
+
+  @override
+  String get costKindFood => '식비';
+
+  @override
+  String get costKindActivities => '활동';
+
+  @override
+  String get costKindOther => '기타';
+
+  @override
+  String get costNeedTitle => '내용을 입력하세요.';
+
+  @override
+  String get costBadAmount => '12.50처럼 금액을 입력하세요.';
+
+  @override
+  String get costNeedSplit => '나눌 사람을 선택하세요.';
+
+  @override
+  String get costDeleteConfirm => '이 경비를 삭제할까요?';
 }

@@ -7,6 +7,7 @@ import '../widgets/run_safely.dart';
 import '../registry/registry.dart';
 import '../trips/booking_links.dart';
 import '../trips/budget_screen.dart';
+import '../trips/expenses_screen.dart';
 import '../trips/models.dart';
 import '../trips/traveler_names.dart';
 import '../trips/trip_book.dart';
@@ -292,6 +293,16 @@ class _TripCardState extends State<_TripCard> {
                   label: Text(l.tripFindStays),
                   onPressed: () =>
                       openBooking(context, trip, BookingKind.stays),
+                ),
+                OutlinedButton.icon(
+                  key: Key('trip-costs-${trip.id}'),
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  label: Text(costSummary(context, trip) ?? l.costOpen),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ExpensesScreen(tripId: trip.id),
+                    ),
+                  ),
                 ),
                 OutlinedButton.icon(
                   key: Key('trip-budget-${trip.id}'),

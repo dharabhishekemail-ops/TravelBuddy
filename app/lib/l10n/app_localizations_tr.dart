@@ -1512,4 +1512,128 @@ class AppLocalizationsTr extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'Buluşma noktası: $place';
   }
+
+  @override
+  String get costTitle => 'Ortak giderler';
+
+  @override
+  String get costOpen => 'Giderler';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'Harcanan: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'Grubun harcadığı, seçtiğiniz kişiler arasında eşit bölünür. TravelBuddy tam olarak toplar ve kimin kime borçlu olduğunu gösterir.';
+
+  @override
+  String get costAdd => 'Gider ekle';
+
+  @override
+  String get costEmpty => 'Henüz gider yok.';
+
+  @override
+  String get costTotal => 'Toplam harcanan';
+
+  @override
+  String costOfBudget(String amount) {
+    return '$amount bütçenin';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return '$currency ile hesaplaşılır';
+  }
+
+  @override
+  String get costPeople => 'Kim ödedi, kim borçlu';
+
+  @override
+  String costGetsBack(String amount) {
+    return '$amount geri alacak';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return '$amount borçlu';
+  }
+
+  @override
+  String get costEven => 'Ödeşik';
+
+  @override
+  String get costSettle => 'Hesaplaşmak için';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from, $to kişisine $amount öder';
+  }
+
+  @override
+  String get costAllSettled => 'Herkes ödeşik.';
+
+  @override
+  String get costEditTitle => 'Gider';
+
+  @override
+  String get costWhat => 'Ne içindi';
+
+  @override
+  String get costAmount => 'Tutar';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from kaç $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'Kuru $date tarihinde siz girdiniz.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return '$currency için kuru girin.';
+  }
+
+  @override
+  String get costPaidBy => 'Ödeyen';
+
+  @override
+  String get costSplit => 'Paylaşanlar';
+
+  @override
+  String get costKind => 'Tür';
+
+  @override
+  String get costKindFlights => 'Uçuşlar';
+
+  @override
+  String get costKindStay => 'Konaklama';
+
+  @override
+  String get costKindTransport => 'Ulaşım';
+
+  @override
+  String get costKindFood => 'Yemek';
+
+  @override
+  String get costKindActivities => 'Etkinlikler';
+
+  @override
+  String get costKindOther => 'Diğer';
+
+  @override
+  String get costNeedTitle => 'Ne için olduğunu yazın.';
+
+  @override
+  String get costBadAmount => '12,50 gibi bir tutar girin.';
+
+  @override
+  String get costNeedSplit => 'Kimlerin paylaşacağını seçin.';
+
+  @override
+  String get costDeleteConfirm => 'Bu gider kaldırılsın mı?';
 }

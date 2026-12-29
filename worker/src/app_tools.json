@@ -18,6 +18,7 @@
             "childCards",
             "childCard",
             "walletItem",
+            "expenses",
             "rides",
             "ride",
             "interpreter",
@@ -173,6 +174,105 @@
       "required": [
         "tripId"
       ]
+    }
+  },
+  {
+    "name": "expense.save",
+    "description": "Adds or changes a shared expense of a trip (GRP-02).  amount is text in the currency's units (\"2400\", \"12.50\").  An expense in a currency other than the trip's settle currency needs rate: one unit of it in the settle currency, as the traveler gives it; never invent a rate.  paidBy defaults to the traveler, splitAmong to everyone on the trip.  The app does all the arithmetic.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list."
+        },
+        "expenseId": {
+          "type": "string",
+          "description": "The expense to change."
+        },
+        "title": {
+          "type": "string",
+          "description": "What it was."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "flights",
+            "stay",
+            "transport",
+            "food",
+            "activities",
+            "other"
+          ],
+          "description": "What kind."
+        },
+        "amount": {
+          "type": "string",
+          "description": "Amount, e.g. \"2400\" or \"12.50\"."
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 code of the amount."
+        },
+        "rate": {
+          "type": "string",
+          "description": "One unit in the settle currency."
+        },
+        "paidBy": {
+          "type": "string",
+          "description": "Traveler id of who paid."
+        },
+        "splitAmong": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Traveler ids who share it equally."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The day; today if not given."
+        }
+      },
+      "required": [
+        "tripId"
+      ]
+    }
+  },
+  {
+    "name": "expense.delete",
+    "description": "Removes a shared expense from a trip.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list."
+        },
+        "expenseId": {
+          "type": "string",
+          "description": "The expense."
+        }
+      },
+      "required": [
+        "tripId",
+        "expenseId"
+      ]
+    }
+  },
+  {
+    "name": "expense.summary",
+    "description": "Shows a trip's shared costs: the total, what each person paid and owes, and the payments that settle everyone, all computed by the app in the settle currency's minor units (with its digits).  Quote these numbers; never compute your own.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip; the active one if not given."
+        }
+      },
+      "required": []
     }
   },
   {

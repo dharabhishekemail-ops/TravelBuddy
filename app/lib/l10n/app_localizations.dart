@@ -2651,6 +2651,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meeting point: {place}'**
   String childCardMeetingPoint(String place);
+
+  /// Title of the shared costs page.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared costs'**
+  String get costTitle;
+
+  /// Button on a trip that opens its shared costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get costOpen;
+
+  /// Trip card button with the total spent.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent: {amount}'**
+  String costCardTotal(String amount);
+
+  /// Top of the shared costs page.
+  ///
+  /// In en, this message translates to:
+  /// **'What the group spends, shared equally by the people you choose. TravelBuddy adds it up exactly and shows who owes whom.'**
+  String get costIntro;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an expense'**
+  String get costAdd;
+
+  /// Shared costs page with none.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet.'**
+  String get costEmpty;
+
+  /// Summary label.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get costTotal;
+
+  /// Beside the total, when the trip has a budget in the same currency.
+  ///
+  /// In en, this message translates to:
+  /// **'of a {amount} budget'**
+  String costOfBudget(String amount);
+
+  /// Which currency the group settles in.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled in {currency}'**
+  String costSettleIn(String currency);
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Who paid, who owes'**
+  String get costPeople;
+
+  /// A person's balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Gets back {amount}'**
+  String costGetsBack(String amount);
+
+  /// A person's balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes {amount}'**
+  String costOwes(String amount);
+
+  /// A person who neither owes nor is owed.
+  ///
+  /// In en, this message translates to:
+  /// **'Even'**
+  String get costEven;
+
+  /// Heading of the payments that settle everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'To settle up'**
+  String get costSettle;
+
+  /// One settling payment.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} pays {to} {amount}'**
+  String costPays(String from, String to, String amount);
+
+  /// Shown when no payment is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is even.'**
+  String get costAllSettled;
+
+  /// Title of the expense editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get costEditTitle;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'What it was'**
+  String get costWhat;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get costAmount;
+
+  /// Label of the exchange rate field.
+  ///
+  /// In en, this message translates to:
+  /// **'1 {from} in {to}'**
+  String costRate(String from, String to);
+
+  /// Source of an exchange rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate entered by you on {date}.'**
+  String costRateNote(String date);
+
+  /// Error when a foreign expense has no rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the rate for {currency}.'**
+  String costRateNeeded(String currency);
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get costPaidBy;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by'**
+  String get costSplit;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get costKind;
+
+  /// Expense kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights'**
+  String get costKindFlights;
+
+  /// Expense kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get costKindStay;
+
+  /// Expense kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get costKindTransport;
+
+  /// Expense kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get costKindFood;
+
+  /// Expense kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get costKindActivities;
+
+  /// Expense kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get costKindOther;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what it was.'**
+  String get costNeedTitle;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount such as 12.50.'**
+  String get costBadAmount;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who shares it.'**
+  String get costNeedSplit;
+
+  /// Delete confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this expense?'**
+  String get costDeleteConfirm;
 }
 
 class _AppLocalizationsDelegate

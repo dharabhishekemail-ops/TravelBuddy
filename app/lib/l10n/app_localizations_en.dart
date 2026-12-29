@@ -1513,4 +1513,128 @@ class AppLocalizationsEn extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'Meeting point: $place';
   }
+
+  @override
+  String get costTitle => 'Shared costs';
+
+  @override
+  String get costOpen => 'Expenses';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'Spent: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'What the group spends, shared equally by the people you choose. TravelBuddy adds it up exactly and shows who owes whom.';
+
+  @override
+  String get costAdd => 'Add an expense';
+
+  @override
+  String get costEmpty => 'No expenses yet.';
+
+  @override
+  String get costTotal => 'Total spent';
+
+  @override
+  String costOfBudget(String amount) {
+    return 'of a $amount budget';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return 'Settled in $currency';
+  }
+
+  @override
+  String get costPeople => 'Who paid, who owes';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'Gets back $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'Owes $amount';
+  }
+
+  @override
+  String get costEven => 'Even';
+
+  @override
+  String get costSettle => 'To settle up';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from pays $to $amount';
+  }
+
+  @override
+  String get costAllSettled => 'Everyone is even.';
+
+  @override
+  String get costEditTitle => 'Expense';
+
+  @override
+  String get costWhat => 'What it was';
+
+  @override
+  String get costAmount => 'Amount';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from in $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'Rate entered by you on $date.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return 'Enter the rate for $currency.';
+  }
+
+  @override
+  String get costPaidBy => 'Paid by';
+
+  @override
+  String get costSplit => 'Shared by';
+
+  @override
+  String get costKind => 'Kind';
+
+  @override
+  String get costKindFlights => 'Flights';
+
+  @override
+  String get costKindStay => 'Stay';
+
+  @override
+  String get costKindTransport => 'Transport';
+
+  @override
+  String get costKindFood => 'Food';
+
+  @override
+  String get costKindActivities => 'Activities';
+
+  @override
+  String get costKindOther => 'Other';
+
+  @override
+  String get costNeedTitle => 'Say what it was.';
+
+  @override
+  String get costBadAmount => 'Enter an amount such as 12.50.';
+
+  @override
+  String get costNeedSplit => 'Choose who shares it.';
+
+  @override
+  String get costDeleteConfirm => 'Remove this expense?';
 }

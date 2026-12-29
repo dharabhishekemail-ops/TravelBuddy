@@ -17,7 +17,8 @@
       "walletKindPass",
       "walletFieldTitle",
       "budgetOpen",
-      "budgetCardTotal"
+      "budgetCardTotal",
+      "costRate"
     ],
     "es": [
       "fieldCapital",
@@ -39,7 +40,8 @@
       "valueNo",
       "walletKindPass",
       "budgetOpen",
-      "budgetCardTotal"
+      "budgetCardTotal",
+      "costRate"
     ],
     "pt": [
       "fieldCapital",

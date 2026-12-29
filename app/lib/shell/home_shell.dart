@@ -21,6 +21,7 @@ import '../screens/help_screen.dart';
 import '../screens/more_screen.dart';
 import '../screens/trip_screen.dart';
 import '../safety/ride_screens.dart';
+import '../trips/expenses_screen.dart';
 import '../theme/tb_theme.dart';
 import '../wallet/wallet_screens.dart';
 
@@ -147,6 +148,8 @@ class _HomeShellState extends State<HomeShell> {
           _go(HomeTab.wallet);
         case AppScreen.walletItem:
           push(WalletItemView(itemId: id!));
+        case AppScreen.expenses:
+          push(ExpensesScreen(tripId: id!));
         case AppScreen.rides:
           push(const RideListScreen());
         case AppScreen.ride:

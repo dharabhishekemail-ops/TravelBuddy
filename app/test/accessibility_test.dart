@@ -20,6 +20,7 @@ import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/screens/privacy_screen.dart';
 import 'package:travelbuddy/screens/trip_screen.dart';
 import 'package:travelbuddy/trips/budget_screen.dart';
+import 'package:travelbuddy/trips/expenses_screen.dart';
 import 'package:travelbuddy/trips/models.dart';
 import 'package:travelbuddy/wallet/wallet_book.dart';
 import 'package:travelbuddy/wallet/wallet_screens.dart';
@@ -190,6 +191,16 @@ void main() {
       await show(tester, (_) => const RideListScreen());
       await meetsAll(tester);
       await tester.tap(find.byKey(const Key('ride-add')));
+      await tester.pumpAndSettle();
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('shared costs and a new expense ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await show(tester, (id) => ExpensesScreen(tripId: id));
+      await meetsAll(tester);
+      await tester.tap(find.byKey(const Key('cost-add')));
       await tester.pumpAndSettle();
       await meetsAll(tester);
       handle.dispose();

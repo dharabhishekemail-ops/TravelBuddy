@@ -1516,4 +1516,128 @@ class AppLocalizationsAr extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'نقطة الالتقاء: $place';
   }
+
+  @override
+  String get costTitle => 'التكاليف المشتركة';
+
+  @override
+  String get costOpen => 'المصاريف';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'المُنفق: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'ما تنفقه المجموعة، مقسومًا بالتساوي بين من تختارهم. يجمعه TravelBuddy بدقة ويوضح من يدين لمن.';
+
+  @override
+  String get costAdd => 'إضافة مصروف';
+
+  @override
+  String get costEmpty => 'لا مصاريف بعد.';
+
+  @override
+  String get costTotal => 'إجمالي المُنفق';
+
+  @override
+  String costOfBudget(String amount) {
+    return 'من ميزانية $amount';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return 'التسوية بعملة $currency';
+  }
+
+  @override
+  String get costPeople => 'من دفع ومن عليه';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'يستردّ $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'عليه $amount';
+  }
+
+  @override
+  String get costEven => 'متعادل';
+
+  @override
+  String get costSettle => 'للتسوية';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from يدفع لـ $to مبلغ $amount';
+  }
+
+  @override
+  String get costAllSettled => 'الجميع متعادلون.';
+
+  @override
+  String get costEditTitle => 'مصروف';
+
+  @override
+  String get costWhat => 'ما هو';
+
+  @override
+  String get costAmount => 'المبلغ';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from بعملة $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'سعر أدخلته في $date.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return 'أدخل سعر الصرف لـ $currency.';
+  }
+
+  @override
+  String get costPaidBy => 'دفعه';
+
+  @override
+  String get costSplit => 'يتقاسمه';
+
+  @override
+  String get costKind => 'النوع';
+
+  @override
+  String get costKindFlights => 'طيران';
+
+  @override
+  String get costKindStay => 'إقامة';
+
+  @override
+  String get costKindTransport => 'مواصلات';
+
+  @override
+  String get costKindFood => 'طعام';
+
+  @override
+  String get costKindActivities => 'أنشطة';
+
+  @override
+  String get costKindOther => 'أخرى';
+
+  @override
+  String get costNeedTitle => 'اذكر ما هو.';
+
+  @override
+  String get costBadAmount => 'أدخل مبلغًا مثل 12.50.';
+
+  @override
+  String get costNeedSplit => 'اختر من يتقاسمه.';
+
+  @override
+  String get costDeleteConfirm => 'إزالة هذا المصروف؟';
 }

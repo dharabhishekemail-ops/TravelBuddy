@@ -1525,4 +1525,128 @@ class AppLocalizationsDe extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'Treffpunkt: $place';
   }
+
+  @override
+  String get costTitle => 'Gemeinsame Kosten';
+
+  @override
+  String get costOpen => 'Ausgaben';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'Ausgegeben: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'Was die Gruppe ausgibt, zu gleichen Teilen unter den gewählten Personen. TravelBuddy rechnet genau und zeigt, wer wem was schuldet.';
+
+  @override
+  String get costAdd => 'Ausgabe hinzufügen';
+
+  @override
+  String get costEmpty => 'Noch keine Ausgaben.';
+
+  @override
+  String get costTotal => 'Insgesamt ausgegeben';
+
+  @override
+  String costOfBudget(String amount) {
+    return 'von $amount Budget';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return 'Abgerechnet in $currency';
+  }
+
+  @override
+  String get costPeople => 'Wer zahlte, wer schuldet';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'Bekommt $amount zurück';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'Schuldet $amount';
+  }
+
+  @override
+  String get costEven => 'Ausgeglichen';
+
+  @override
+  String get costSettle => 'Zum Ausgleich';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from zahlt $to $amount';
+  }
+
+  @override
+  String get costAllSettled => 'Alle sind ausgeglichen.';
+
+  @override
+  String get costEditTitle => 'Ausgabe';
+
+  @override
+  String get costWhat => 'Wofür';
+
+  @override
+  String get costAmount => 'Betrag';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from in $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'Kurs von dir eingegeben am $date.';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return 'Gib den Kurs für $currency ein.';
+  }
+
+  @override
+  String get costPaidBy => 'Bezahlt von';
+
+  @override
+  String get costSplit => 'Geteilt von';
+
+  @override
+  String get costKind => 'Art';
+
+  @override
+  String get costKindFlights => 'Flüge';
+
+  @override
+  String get costKindStay => 'Unterkunft';
+
+  @override
+  String get costKindTransport => 'Verkehr';
+
+  @override
+  String get costKindFood => 'Essen';
+
+  @override
+  String get costKindActivities => 'Aktivitäten';
+
+  @override
+  String get costKindOther => 'Sonstiges';
+
+  @override
+  String get costNeedTitle => 'Gib an, wofür.';
+
+  @override
+  String get costBadAmount => 'Gib einen Betrag wie 12,50 ein.';
+
+  @override
+  String get costNeedSplit => 'Wähle, wer teilt.';
+
+  @override
+  String get costDeleteConfirm => 'Diese Ausgabe entfernen?';
 }

@@ -1462,4 +1462,128 @@ class AppLocalizationsJa extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return '待ち合わせ場所：$place';
   }
+
+  @override
+  String get costTitle => '共有の費用';
+
+  @override
+  String get costOpen => '費用';
+
+  @override
+  String costCardTotal(String amount) {
+    return '支出：$amount';
+  }
+
+  @override
+  String get costIntro =>
+      'グループの支出を、選んだ人で均等に割ります。TravelBuddy が正確に計算し、誰が誰にいくら払うかを示します。';
+
+  @override
+  String get costAdd => '費用を追加';
+
+  @override
+  String get costEmpty => 'まだ費用はありません。';
+
+  @override
+  String get costTotal => '支出の合計';
+
+  @override
+  String costOfBudget(String amount) {
+    return '予算 $amount のうち';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return '$currencyで精算';
+  }
+
+  @override
+  String get costPeople => '誰が払い、誰が払うか';
+
+  @override
+  String costGetsBack(String amount) {
+    return '$amount 受け取る';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return '$amount 支払う';
+  }
+
+  @override
+  String get costEven => '精算済み';
+
+  @override
+  String get costSettle => '精算するには';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$fromが$toに$amountを払う';
+  }
+
+  @override
+  String get costAllSettled => '全員精算済みです。';
+
+  @override
+  String get costEditTitle => '費用';
+
+  @override
+  String get costWhat => '内容';
+
+  @override
+  String get costAmount => '金額';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from = ? $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return '$dateにあなたが入力したレート。';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return '$currencyのレートを入力してください。';
+  }
+
+  @override
+  String get costPaidBy => '支払った人';
+
+  @override
+  String get costSplit => '割る人';
+
+  @override
+  String get costKind => '種類';
+
+  @override
+  String get costKindFlights => '航空券';
+
+  @override
+  String get costKindStay => '宿泊';
+
+  @override
+  String get costKindTransport => '交通';
+
+  @override
+  String get costKindFood => '食事';
+
+  @override
+  String get costKindActivities => 'アクティビティ';
+
+  @override
+  String get costKindOther => 'その他';
+
+  @override
+  String get costNeedTitle => '内容を入れてください。';
+
+  @override
+  String get costBadAmount => '12.50 のように金額を入れてください。';
+
+  @override
+  String get costNeedSplit => '割る人を選んでください。';
+
+  @override
+  String get costDeleteConfirm => 'この費用を削除しますか？';
 }

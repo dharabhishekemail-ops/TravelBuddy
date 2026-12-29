@@ -20,6 +20,7 @@ import '../registry/registry.dart';
 import '../safety/ride_book.dart';
 import '../settings/app_settings.dart';
 import '../trips/booking_links.dart';
+import '../trips/costs.dart';
 import '../trips/models.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
@@ -235,6 +236,39 @@ const _tripFields = [
 
 CalendarDate? _date(String? s) => s == null ? null : CalendarDate.parse(s);
 
+/// A trip's shared costs as facts for Lina: computed here, never by her.
+Map<String, Object?> _costFacts(TripBook book, Trip t) {
+  final costs = t.costs;
+  if (costs == null) return {'found': true, 'tripId': t.id, 'expenses': 0};
+  String name(String id) {
+    final p = book.traveler(id);
+    if (p == null) return 'someone removed';
+    return p.isSelf ? 'the traveler' : (p.name ?? p.label ?? 'a companion');
+  }
+
+  final s = summarize(costs, t.travelerIds);
+  return {
+    'found': true,
+    'tripId': t.id,
+    'currency': costs.currency,
+    'minorDigits': minorDigits(costs.currency),
+    'expenses': costs.expenses.length,
+    'totalMinor': s.total,
+    'people': [
+      for (final p in {...t.travelerIds, ...s.paid.keys, ...s.share.keys})
+        {
+          'name': name(p),
+          'paidMinor': s.paid[p] ?? 0,
+          'shareMinor': s.share[p] ?? 0,
+        },
+    ],
+    'settle': [
+      for (final x in s.transfers)
+        {'from': name(x.from), 'to': name(x.to), 'amountMinor': x.amount},
+    ],
+  };
+}
+
 /// The trip is still exactly as an action left it.
 bool _same(Trip? now, Trip then) =>
     now != null && jsonEncode(now.toJson()) == jsonEncode(then.toJson());
@@ -439,6 +473,225 @@ List<AppAction> tripActions(TripBook book) => [
           await book.updateTrip(old);
           return true;
         },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'expense.save',
+      description:
+          'Adds or changes a shared expense of a trip (GRP-02).  amount is '
+          'text in the currency\'s units ("2400", "12.50").  An expense in a '
+          'currency other than the trip\'s settle currency needs rate: one '
+          'unit of it in the settle currency, as the traveler gives it; never '
+          'invent a rate.  paidBy defaults to the traveler, splitAmong to '
+          'everyone on the trip.  The app does all the arithmetic.',
+      risk: ActionRisk.change,
+      params: [
+        _tripId,
+        ParamSpec('expenseId', ParamKind.text, 'The expense to change.'),
+        ParamSpec('title', ParamKind.text, 'What it was.', sensitive: true),
+        ParamSpec(
+          'kind',
+          ParamKind.choice,
+          'What kind.',
+          choices: [
+            'flights',
+            'stay',
+            'transport',
+            'food',
+            'activities',
+            'other',
+          ],
+        ),
+        ParamSpec('amount', ParamKind.text, 'Amount, e.g. "2400" or "12.50".'),
+        ParamSpec('currency', ParamKind.text, 'ISO 4217 code of the amount.'),
+        ParamSpec('rate', ParamKind.text, 'One unit in the settle currency.'),
+        ParamSpec('paidBy', ParamKind.text, 'Traveler id of who paid.'),
+        ParamSpec(
+          'splitAmong',
+          ParamKind.textList,
+          'Traveler ids who share it equally.',
+        ),
+        ParamSpec('date', ParamKind.date, 'The day; today if not given.'),
+      ],
+    ),
+    (a) async {
+      final trip = book.trip(a.need<String>('tripId'));
+      if (trip == null) throw ArgumentError.value(a.get('tripId'), 'tripId');
+      final costs = trip.costs;
+      final givenId = a.get<String>('expenseId');
+      final old = givenId == null
+          ? null
+          : costs?.expenses.where((e) => e.id == givenId).firstOrNull;
+      if (givenId != null && old == null) {
+        throw ArgumentError.value(givenId, 'expenseId', 'no such expense');
+      }
+      final currency = (a.get<String>('currency') ?? old?.currency ?? '')
+          .toUpperCase();
+      if (!RegExp(r'^[A-Z]{3}$').hasMatch(currency)) {
+        throw ArgumentError.value(currency, 'currency', 'ISO 4217 code');
+      }
+      // The settle currency: the trip's, else its budget's, else this one.
+      final settle = costs?.currency ?? trip.budget?.currency ?? currency;
+      final digits = minorDigits(currency);
+      final amountText = a.get<String>('amount');
+      final amount = amountText == null
+          ? old?.amount
+          : parseMinor(amountText, digits);
+      if (amount == null || amount <= 0) {
+        throw ArgumentError.value(amountText, 'amount', 'a positive amount');
+      }
+      String? rateText;
+      CalendarDate? rateOn;
+      int base;
+      if (currency == settle) {
+        base = amount;
+      } else {
+        rateText =
+            a.get<String>('rate') ??
+            (old?.currency == currency ? old?.rate : null);
+        final rate = rateText == null ? null : parseRate(rateText);
+        if (rate == null) {
+          throw ArgumentError.value(rateText, 'rate', 'needed for $currency');
+        }
+        rateOn = a.has('rate') || old?.rateOn == null
+            ? CalendarDate.fromDateTime(DateTime.now())
+            : old!.rateOn;
+        base = convertMinor(amount, digits, rate, minorDigits(settle));
+      }
+      final self = book.self?.id;
+      final paidBy = a.get<String>('paidBy') ?? old?.paidBy ?? self;
+      final split =
+          a.get<List<String>>('splitAmong') ??
+          old?.splitAmong ??
+          (trip.travelerIds.isEmpty ? [?self] : trip.travelerIds);
+      for (final id in [?paidBy, ...split]) {
+        if (book.traveler(id) == null) {
+          throw ArgumentError.value(id, 'traveler', 'unknown traveler');
+        }
+      }
+      if (paidBy == null) throw ArgumentError.value(null, 'paidBy');
+      final title = (a.get<String>('title') ?? old?.title ?? '').trim();
+      final kindName = a.get<String>('kind') ?? old?.kind.name ?? 'other';
+      final expense = TripExpense(
+        id:
+            old?.id ??
+            'exp-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}',
+        title: title,
+        kind: ExpenseKind.values.byName(kindName),
+        amount: amount,
+        currency: currency,
+        baseAmount: base,
+        rate: rateText,
+        rateOn: rateOn,
+        paidBy: paidBy,
+        splitAmong: [
+          ...{...split},
+        ],
+        date: a.has('date')
+            ? _date(a.get<String>('date')) ??
+                  CalendarDate.fromDateTime(DateTime.now())
+            : old?.date ?? CalendarDate.fromDateTime(DateTime.now()),
+      );
+      try {
+        expense.check();
+      } on FormatException catch (e) {
+        throw ArgumentError.value(expense.toJson(), 'expense', e.message);
+      }
+      final list = [
+        for (final e in costs?.expenses ?? const <TripExpense>[])
+          if (e.id != expense.id) e,
+        expense,
+      ];
+      final updated = await book.updateTrip(
+        trip.copyWith(
+          costs: () => TripCosts(currency: settle, expenses: list),
+        ),
+      );
+      return ActionResult(
+        facts: _costFacts(book, updated),
+        show: Presentation(AppScreen.expenses, id: updated.id),
+        undoable: () => _same(book.trip(trip.id), updated),
+        undo: () async {
+          if (!_same(book.trip(trip.id), updated)) return false;
+          await book.updateTrip(trip);
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'expense.delete',
+      description: 'Removes a shared expense from a trip.',
+      risk: ActionRisk.change,
+      params: [
+        _tripId,
+        ParamSpec('expenseId', ParamKind.text, 'The expense.', required: true),
+      ],
+    ),
+    (a) async {
+      final trip = book.trip(a.need<String>('tripId'));
+      final id = a.need<String>('expenseId');
+      final costs = trip?.costs;
+      if (trip == null ||
+          costs == null ||
+          costs.expenses.every((e) => e.id != id)) {
+        throw ArgumentError.value(id, 'expenseId', 'no such expense');
+      }
+      final updated = await book.updateTrip(
+        trip.copyWith(
+          costs: () => TripCosts(
+            currency: costs.currency,
+            expenses: [
+              for (final e in costs.expenses)
+                if (e.id != id) e,
+            ],
+          ),
+        ),
+      );
+      return ActionResult(
+        facts: _costFacts(book, updated),
+        show: Presentation(AppScreen.expenses, id: updated.id),
+        undoable: () => _same(book.trip(trip.id), updated),
+        undo: () async {
+          if (!_same(book.trip(trip.id), updated)) return false;
+          await book.updateTrip(trip);
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'expense.summary',
+      description:
+          'Shows a trip\'s shared costs: the total, what each person paid and '
+          'owes, and the payments that settle everyone, all computed by the '
+          'app in the settle currency\'s minor units (with its digits).  '
+          'Quote these numbers; never compute your own.',
+      risk: ActionRisk.look,
+      params: [
+        ParamSpec(
+          'tripId',
+          ParamKind.text,
+          'The trip; the active one if not given.',
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.get<String>('tripId');
+      final trip = id == null ? book.active : book.trip(id);
+      if (trip == null) {
+        return const ActionResult(
+          facts: {'found': false},
+          show: Presentation(AppScreen.trips),
+        );
+      }
+      return ActionResult(
+        facts: _costFacts(book, trip),
+        show: Presentation(AppScreen.expenses, id: trip.id),
       );
     },
   ),

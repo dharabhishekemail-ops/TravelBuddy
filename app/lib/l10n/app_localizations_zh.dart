@@ -1448,6 +1448,129 @@ class AppLocalizationsZh extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return '集合点：$place';
   }
+
+  @override
+  String get costTitle => '共同花费';
+
+  @override
+  String get costOpen => '花费';
+
+  @override
+  String costCardTotal(String amount) {
+    return '已花：$amount';
+  }
+
+  @override
+  String get costIntro => '团队的花费，在你选择的人之间平均分摊。TravelBuddy 会精确计算，并显示谁欠谁多少。';
+
+  @override
+  String get costAdd => '添加一笔花费';
+
+  @override
+  String get costEmpty => '还没有花费。';
+
+  @override
+  String get costTotal => '总花费';
+
+  @override
+  String costOfBudget(String amount) {
+    return '预算 $amount 中';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return '以 $currency 结算';
+  }
+
+  @override
+  String get costPeople => '谁付了，谁欠钱';
+
+  @override
+  String costGetsBack(String amount) {
+    return '可收回 $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return '欠 $amount';
+  }
+
+  @override
+  String get costEven => '已结清';
+
+  @override
+  String get costSettle => '结清方式';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from 付给 $to $amount';
+  }
+
+  @override
+  String get costAllSettled => '大家都已结清。';
+
+  @override
+  String get costEditTitle => '花费';
+
+  @override
+  String get costWhat => '用途';
+
+  @override
+  String get costAmount => '金额';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from 合多少 $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return '汇率由你在 $date 输入。';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return '请输入 $currency 的汇率。';
+  }
+
+  @override
+  String get costPaidBy => '付款人';
+
+  @override
+  String get costSplit => '分摊人';
+
+  @override
+  String get costKind => '类型';
+
+  @override
+  String get costKindFlights => '机票';
+
+  @override
+  String get costKindStay => '住宿';
+
+  @override
+  String get costKindTransport => '交通';
+
+  @override
+  String get costKindFood => '餐饮';
+
+  @override
+  String get costKindActivities => '活动';
+
+  @override
+  String get costKindOther => '其他';
+
+  @override
+  String get costNeedTitle => '请填写用途。';
+
+  @override
+  String get costBadAmount => '请输入金额，例如 12.50。';
+
+  @override
+  String get costNeedSplit => '请选择分摊人。';
+
+  @override
+  String get costDeleteConfirm => '删除这笔花费？';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2893,4 +3016,127 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String childCardMeetingPoint(String place) {
     return '集合點：$place';
   }
+
+  @override
+  String get costTitle => '共同花費';
+
+  @override
+  String get costOpen => '花費';
+
+  @override
+  String costCardTotal(String amount) {
+    return '已花：$amount';
+  }
+
+  @override
+  String get costIntro => '團隊的花費，在你選擇的人之間平均分攤。TravelBuddy 會精確計算，並顯示誰欠誰多少。';
+
+  @override
+  String get costAdd => '新增一筆花費';
+
+  @override
+  String get costEmpty => '還沒有花費。';
+
+  @override
+  String get costTotal => '總花費';
+
+  @override
+  String costOfBudget(String amount) {
+    return '預算 $amount 中';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return '以 $currency 結算';
+  }
+
+  @override
+  String get costPeople => '誰付了，誰欠錢';
+
+  @override
+  String costGetsBack(String amount) {
+    return '可收回 $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return '欠 $amount';
+  }
+
+  @override
+  String get costEven => '已結清';
+
+  @override
+  String get costSettle => '結清方式';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from 付給 $to $amount';
+  }
+
+  @override
+  String get costAllSettled => '大家都已結清。';
+
+  @override
+  String get costEditTitle => '花費';
+
+  @override
+  String get costWhat => '用途';
+
+  @override
+  String get costAmount => '金額';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from 合多少 $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return '匯率由你在 $date 輸入。';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return '請輸入 $currency 的匯率。';
+  }
+
+  @override
+  String get costPaidBy => '付款人';
+
+  @override
+  String get costSplit => '分攤人';
+
+  @override
+  String get costKind => '類型';
+
+  @override
+  String get costKindFlights => '機票';
+
+  @override
+  String get costKindStay => '住宿';
+
+  @override
+  String get costKindTransport => '交通';
+
+  @override
+  String get costKindFood => '餐飲';
+
+  @override
+  String get costKindActivities => '活動';
+
+  @override
+  String get costKindOther => '其他';
+
+  @override
+  String get costNeedTitle => '請填寫用途。';
+
+  @override
+  String get costBadAmount => '請輸入金額，例如 12.50。';
+
+  @override
+  String get costNeedSplit => '請選擇分攤人。';
+
+  @override
+  String get costDeleteConfirm => '刪除這筆花費？';
 }

@@ -1505,4 +1505,128 @@ class AppLocalizationsTh extends AppLocalizations {
   String childCardMeetingPoint(String place) {
     return 'จุดนัดพบ: $place';
   }
+
+  @override
+  String get costTitle => 'ค่าใช้จ่ายร่วม';
+
+  @override
+  String get costOpen => 'ค่าใช้จ่าย';
+
+  @override
+  String costCardTotal(String amount) {
+    return 'ใช้ไป: $amount';
+  }
+
+  @override
+  String get costIntro =>
+      'ค่าใช้จ่ายของกลุ่ม หารเท่ากันระหว่างคนที่คุณเลือก TravelBuddy รวมให้อย่างแม่นยำและแสดงว่าใครต้องจ่ายใคร';
+
+  @override
+  String get costAdd => 'เพิ่มค่าใช้จ่าย';
+
+  @override
+  String get costEmpty => 'ยังไม่มีค่าใช้จ่าย';
+
+  @override
+  String get costTotal => 'รวมที่ใช้ไป';
+
+  @override
+  String costOfBudget(String amount) {
+    return 'จากงบ $amount';
+  }
+
+  @override
+  String costSettleIn(String currency) {
+    return 'ชำระเป็น $currency';
+  }
+
+  @override
+  String get costPeople => 'ใครจ่าย ใครค้าง';
+
+  @override
+  String costGetsBack(String amount) {
+    return 'ได้คืน $amount';
+  }
+
+  @override
+  String costOwes(String amount) {
+    return 'ค้างจ่าย $amount';
+  }
+
+  @override
+  String get costEven => 'เท่ากันแล้ว';
+
+  @override
+  String get costSettle => 'เพื่อเคลียร์';
+
+  @override
+  String costPays(String from, String to, String amount) {
+    return '$from จ่ายให้ $to $amount';
+  }
+
+  @override
+  String get costAllSettled => 'ทุกคนเท่ากันแล้ว';
+
+  @override
+  String get costEditTitle => 'ค่าใช้จ่าย';
+
+  @override
+  String get costWhat => 'จ่ายค่าอะไร';
+
+  @override
+  String get costAmount => 'จำนวนเงิน';
+
+  @override
+  String costRate(String from, String to) {
+    return '1 $from เป็น $to';
+  }
+
+  @override
+  String costRateNote(String date) {
+    return 'อัตราที่คุณใส่เมื่อ $date';
+  }
+
+  @override
+  String costRateNeeded(String currency) {
+    return 'ใส่อัตราแลกเปลี่ยนของ $currency';
+  }
+
+  @override
+  String get costPaidBy => 'จ่ายโดย';
+
+  @override
+  String get costSplit => 'หารกันโดย';
+
+  @override
+  String get costKind => 'ประเภท';
+
+  @override
+  String get costKindFlights => 'ตั๋วเครื่องบิน';
+
+  @override
+  String get costKindStay => 'ที่พัก';
+
+  @override
+  String get costKindTransport => 'การเดินทาง';
+
+  @override
+  String get costKindFood => 'อาหาร';
+
+  @override
+  String get costKindActivities => 'กิจกรรม';
+
+  @override
+  String get costKindOther => 'อื่น ๆ';
+
+  @override
+  String get costNeedTitle => 'ระบุว่าจ่ายค่าอะไร';
+
+  @override
+  String get costBadAmount => 'ใส่จำนวนเงิน เช่น 12.50';
+
+  @override
+  String get costNeedSplit => 'เลือกว่าใครหารด้วย';
+
+  @override
+  String get costDeleteConfirm => 'ลบค่าใช้จ่ายนี้ไหม';
 }
