@@ -1473,4 +1473,57 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'Удалить эту запись поездки и её фото?';
+
+  @override
+  String get meetTitle => 'Место встречи';
+
+  @override
+  String get meetHint =>
+      'В людном месте выберите, где встретиться, если потеряетесь. Каждая детская карточка показывает его, пока оно действует.';
+
+  @override
+  String get meetSet => 'Выбрать место встречи';
+
+  @override
+  String get meetChange => 'Изменить';
+
+  @override
+  String get meetRemove => 'Убрать';
+
+  @override
+  String get meetPlace => 'Где встречаемся';
+
+  @override
+  String get meetPlaceHint => 'Например: под большими часами в главном зале';
+
+  @override
+  String get meetNote => 'Как его найти (необязательно)';
+
+  @override
+  String get meetUntil => 'Показывать до';
+
+  @override
+  String get meetUntil2h => 'Через 2 часа';
+
+  @override
+  String get meetUntil4h => 'Через 4 часа';
+
+  @override
+  String get meetUntilToday => 'До конца дня';
+
+  @override
+  String get meetUntilTomorrow => 'До конца завтрашнего дня';
+
+  @override
+  String get meetNeedPlace => 'Укажите, где встречаетесь.';
+
+  @override
+  String meetActive(String time) {
+    return 'До $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'Место встречи: $place';
+  }
 }

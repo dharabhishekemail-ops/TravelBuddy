@@ -16,6 +16,8 @@ import '../registry/registry.dart';
 import '../trips/trip_book.dart';
 import '../widgets/run_safely.dart';
 import 'child_card_book.dart';
+import 'meeting_point_book.dart';
+import 'meeting_point_screens.dart';
 import '../theme/tb_theme.dart';
 import '../core/action_registry.dart';
 
@@ -125,6 +127,7 @@ class ChildCardListScreen extends StatelessWidget {
                 child: Text(l.childCardsSubtitle),
               ),
             ),
+            MeetingPointCard(picker: picker),
             if (book.recoveredFromCorruption || book.hasSetAside)
               Card(
                 color: theme.colorScheme.errorContainer,
@@ -402,6 +405,10 @@ class ChildCardFace extends StatelessWidget {
     final theme = Theme.of(context);
     final english = lookupAppLocalizations(const Locale('en'));
     final loc = local;
+    // The meeting point while it lasts (KID-02): whoever helps the child
+    // knows where to bring them.
+    final points = MeetingPointScope.maybeOf(context);
+    final meeting = points?.current;
     return Material(
       color: theme.colorScheme.surface,
       shape: RoundedRectangleBorder(
@@ -426,6 +433,7 @@ class ChildCardFace extends StatelessWidget {
                 card: card,
                 l: lookupAppLocalizations(loc.locale),
                 rtl: Bidi.isRtlLanguage(loc.locale.languageCode),
+                meeting: meeting,
               ),
               const Divider(height: 24),
             ],
@@ -434,7 +442,28 @@ class ChildCardFace extends StatelessWidget {
               card: card,
               l: english,
               rtl: false,
+              meeting: meeting,
             ),
+            if (meeting != null) ...[
+              if (meeting.note.trim().isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    meeting.note.trim(),
+                    key: const Key('child-face-meeting-note'),
+                  ),
+                ),
+              if (meeting.photo != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Center(
+                    child: _Photo(
+                      path: points!.photoFile(meeting.photo),
+                      size: 120,
+                    ),
+                  ),
+                ),
+            ],
           ],
         ),
       ),
@@ -448,11 +477,13 @@ class _Block extends StatelessWidget {
     required this.card,
     required this.l,
     required this.rtl,
+    this.meeting,
   });
 
   final ChildCard card;
   final AppLocalizations l;
   final bool rtl;
+  final MeetingPoint? meeting;
 
   @override
   Widget build(BuildContext context) {
@@ -475,6 +506,11 @@ class _Block extends StatelessWidget {
           ),
           if (card.stay.trim().isNotEmpty)
             Text(l.childCardStay(card.stay.trim())),
+          if (meeting case final m?)
+            Text(
+              l.childCardMeetingPoint(m.place.trim()),
+              style: weighted(t.titleMedium, FontWeight.bold),
+            ),
         ],
       ),
     );

@@ -404,5 +404,21 @@
   "rideShareCar": "車：{car}。",
   "rideShareDriver": "運転手：{driver}。",
   "rideKept": "この端末に{days}日間保存された後、削除されます。共有をタップしたときだけ共有されます。",
-  "rideDeleteConfirm": "この乗車記録と写真を削除しますか？"
+  "rideDeleteConfirm": "この乗車記録と写真を削除しますか？",
+  "meetTitle": "待ち合わせ場所",
+  "meetHint": "混雑した場所では、はぐれたときの待ち合わせ場所を決めましょう。終わるまで、すべての子どもカードに表示されます。",
+  "meetSet": "待ち合わせ場所を決める",
+  "meetChange": "変更",
+  "meetRemove": "削除",
+  "meetPlace": "待ち合わせる場所",
+  "meetPlaceHint": "例：メインホールの大時計の下",
+  "meetNote": "見つけ方（任意）",
+  "meetUntil": "表示する期間",
+  "meetUntil2h": "今から2時間",
+  "meetUntil4h": "今から4時間",
+  "meetUntilToday": "今日の終わりまで",
+  "meetUntilTomorrow": "明日の終わりまで",
+  "meetNeedPlace": "待ち合わせる場所を入れてください。",
+  "meetActive": "{time}まで",
+  "childCardMeetingPoint": "待ち合わせ場所：{place}"
 }

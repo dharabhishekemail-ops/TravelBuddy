@@ -1462,4 +1462,57 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'यह सवारी रिकॉर्ड और उसकी फ़ोटो हटाएँ?';
+
+  @override
+  String get meetTitle => 'मिलने की जगह';
+
+  @override
+  String get meetHint =>
+      'भीड़ वाली जगह पर, बिछड़ जाने पर मिलने की जगह चुनें। ख़त्म होने तक हर बच्चे के कार्ड पर यह दिखती है।';
+
+  @override
+  String get meetSet => 'मिलने की जगह तय करें';
+
+  @override
+  String get meetChange => 'बदलें';
+
+  @override
+  String get meetRemove => 'हटाएँ';
+
+  @override
+  String get meetPlace => 'कहाँ मिलना है';
+
+  @override
+  String get meetPlaceHint => 'उदाहरण: मुख्य हॉल की बड़ी घड़ी के नीचे';
+
+  @override
+  String get meetNote => 'कैसे ढूँढें (वैकल्पिक)';
+
+  @override
+  String get meetUntil => 'कब तक दिखेगी';
+
+  @override
+  String get meetUntil2h => 'अब से 2 घंटे';
+
+  @override
+  String get meetUntil4h => 'अब से 4 घंटे';
+
+  @override
+  String get meetUntilToday => 'आज के अंत तक';
+
+  @override
+  String get meetUntilTomorrow => 'कल के अंत तक';
+
+  @override
+  String get meetNeedPlace => 'बताएँ कि कहाँ मिलना है।';
+
+  @override
+  String meetActive(String time) {
+    return '$time तक';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'मिलने की जगह: $place';
+  }
 }

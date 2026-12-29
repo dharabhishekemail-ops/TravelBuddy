@@ -404,5 +404,21 @@
   "rideShareCar": "Araç: {car}.",
   "rideShareDriver": "Sürücü: {driver}.",
   "rideKept": "Bu telefonda {days} gün saklanır, sonra silinir. Yalnızca Paylaş'a dokunduğunuzda paylaşılır.",
-  "rideDeleteConfirm": "Bu yolculuk kaydı ve fotoğrafı silinsin mi?"
+  "rideDeleteConfirm": "Bu yolculuk kaydı ve fotoğrafı silinsin mi?",
+  "meetTitle": "Buluşma noktası",
+  "meetHint": "Kalabalık bir yerde, ayrılırsanız buluşacağınız yeri seçin. Bitene kadar her çocuk kartında gösterilir.",
+  "meetSet": "Buluşma noktası belirle",
+  "meetChange": "Değiştir",
+  "meetRemove": "Kaldır",
+  "meetPlace": "Nerede buluşulacak",
+  "meetPlaceHint": "Örneğin: ana salondaki büyük saatin altında",
+  "meetNote": "Nasıl bulunur (isteğe bağlı)",
+  "meetUntil": "Gösterileceği süre",
+  "meetUntil2h": "Şu andan 2 saat",
+  "meetUntil4h": "Şu andan 4 saat",
+  "meetUntilToday": "Bugünün sonu",
+  "meetUntilTomorrow": "Yarının sonu",
+  "meetNeedPlace": "Nerede buluşacağınızı yazın.",
+  "meetActive": "{time} saatine kadar",
+  "childCardMeetingPoint": "Buluşma noktası: {place}"
 }

@@ -1471,4 +1471,58 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'Diesen Fahrtnachweis und sein Foto löschen?';
+
+  @override
+  String get meetTitle => 'Treffpunkt';
+
+  @override
+  String get meetHint =>
+      'An einem belebten Ort einen Treffpunkt für den Fall wählen, dass ihr euch verliert. Jede Kinderkarte zeigt ihn, bis er endet.';
+
+  @override
+  String get meetSet => 'Treffpunkt festlegen';
+
+  @override
+  String get meetChange => 'Ändern';
+
+  @override
+  String get meetRemove => 'Entfernen';
+
+  @override
+  String get meetPlace => 'Wo ihr euch trefft';
+
+  @override
+  String get meetPlaceHint =>
+      'Zum Beispiel: unter der großen Uhr in der Haupthalle';
+
+  @override
+  String get meetNote => 'So findet man ihn (optional)';
+
+  @override
+  String get meetUntil => 'Angezeigt bis';
+
+  @override
+  String get meetUntil2h => 'In 2 Stunden';
+
+  @override
+  String get meetUntil4h => 'In 4 Stunden';
+
+  @override
+  String get meetUntilToday => 'Heute Abend';
+
+  @override
+  String get meetUntilTomorrow => 'Morgen Abend';
+
+  @override
+  String get meetNeedPlace => 'Gib an, wo ihr euch trefft.';
+
+  @override
+  String meetActive(String time) {
+    return 'Bis $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'Treffpunkt: $place';
+  }
 }

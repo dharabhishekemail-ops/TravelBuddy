@@ -404,5 +404,21 @@
   "rideShareCar": "Mobil: {car}.",
   "rideShareDriver": "Pengemudi: {driver}.",
   "rideKept": "Disimpan di ponsel ini selama {days} hari, lalu dihapus. Dibagikan hanya saat Anda mengetuk Bagikan.",
-  "rideDeleteConfirm": "Hapus catatan perjalanan ini beserta fotonya?"
+  "rideDeleteConfirm": "Hapus catatan perjalanan ini beserta fotonya?",
+  "meetTitle": "Titik temu",
+  "meetHint": "Di tempat ramai, pilih tempat bertemu jika kalian terpisah. Setiap kartu anak menampilkannya sampai berakhir.",
+  "meetSet": "Tetapkan titik temu",
+  "meetChange": "Ubah",
+  "meetRemove": "Hapus",
+  "meetPlace": "Tempat bertemu",
+  "meetPlaceHint": "Contoh: di bawah jam besar di aula utama",
+  "meetNote": "Cara menemukannya (opsional)",
+  "meetUntil": "Ditampilkan sampai",
+  "meetUntil2h": "2 jam dari sekarang",
+  "meetUntil4h": "4 jam dari sekarang",
+  "meetUntilToday": "Akhir hari ini",
+  "meetUntilTomorrow": "Akhir hari esok",
+  "meetNeedPlace": "Sebutkan tempat bertemu.",
+  "meetActive": "Sampai {time}",
+  "childCardMeetingPoint": "Titik temu: {place}"
 }

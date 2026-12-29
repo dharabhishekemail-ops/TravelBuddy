@@ -12,6 +12,7 @@ import '../core/action_registry.dart';
 import '../guide/guide_name.dart';
 import '../guide/guide_profile.dart';
 import '../kids/child_card_book.dart';
+import '../kids/meeting_point_book.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_book.dart';
 import '../safety/ride_book.dart';
@@ -76,6 +77,7 @@ class PrivacyScreen extends StatelessWidget {
     final wallet = WalletScope.maybeOf(context)?.items.length;
     final cards = ChildCardScope.maybeOf(context)?.cards.length;
     final rides = RideScope.maybeOf(context)?.rides.length;
+    final meeting = MeetingPointScope.maybeOf(context)?.records.length;
     final medicines = MedicationScope.of(context).plans.length;
     final memories = GuideProfileScope.maybeOf(context)?.memories.length;
     final muted = theme.textTheme.bodyMedium?.copyWith(
@@ -124,6 +126,7 @@ class PrivacyScreen extends StatelessWidget {
             ),
             count('cards', Icons.child_care, l.childCardsTitle, cards),
             count('rides', Icons.local_taxi_outlined, l.rideTitle, rides),
+            count('meeting', Icons.place_outlined, l.meetTitle, meeting),
             count(
               'medicines',
               Icons.medication_outlined,

@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../conversation/worker_client.dart';
 import '../guide/guide_profile.dart';
 import '../kids/child_card_book.dart';
+import '../kids/meeting_point_book.dart';
 import '../l10n/ui_locales.g.dart';
 import '../medication/medication.dart';
 import '../medication/medication_book.dart';
@@ -32,6 +33,7 @@ ActionRegistry buildAppActions({
   ChildCardBook? childCards,
   WalletBook? wallet,
   RideBook? rides,
+  MeetingPointBook? meetingPoints,
   GuideProfile? guide,
   DateTime Function()? clock,
 }) {
@@ -52,6 +54,9 @@ ActionRegistry buildAppActions({
   }
   if (guide != null) registry.registerAll(guideActions(guide));
   if (rides != null) registry.registerAll(rideActions(rides));
+  if (meetingPoints != null) {
+    registry.registerAll(meetingPointActions(meetingPoints));
+  }
   registry.registerAll(
     privacyActions(
       trips: trips,
@@ -59,6 +64,7 @@ ActionRegistry buildAppActions({
       childCards: childCards,
       wallet: wallet,
       rides: rides,
+      meetingPoints: meetingPoints,
       guide: guide,
     ),
   );
@@ -1372,6 +1378,105 @@ List<AppAction> rideActions(RideBook book) => [
   ),
 ];
 
+// ---------------------------------------------------------------- meeting point
+
+/// KID-02: the parent sets or removes the meeting point with a tap; Lina can
+/// say where it is and open the child cards.
+List<AppAction> meetingPointActions(MeetingPointBook book) => [
+  AppAction(
+    const ActionSpec(
+      name: 'meetingPoint.show',
+      description:
+          'Says the current meeting point (where the family meets if a child '
+          'gets separated) and until when, and opens the child cards, which '
+          'show it.  Use it to explain the meeting point simply to a child.',
+      risk: ActionRisk.look,
+    ),
+    (_) async {
+      final p = book.current;
+      return ActionResult(
+        facts: p == null
+            ? const {'set': false}
+            : {
+                'set': true,
+                'place': p.place,
+                'note': p.note,
+                'until': p.until.toIso8601String(),
+              },
+        show: const Presentation(AppScreen.childCards),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'meetingPoint.set',
+      description:
+          'Sets the meeting point (screens only: the parent picks '
+          'the place and how long it lasts).',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec('pointId', ParamKind.text, 'The point.', required: true),
+        ParamSpec(
+          'place',
+          ParamKind.text,
+          'Where to meet.',
+          required: true,
+          sensitive: true,
+        ),
+        ParamSpec('note', ParamKind.text, 'How to find it.', sensitive: true),
+        ParamSpec(
+          'until',
+          ParamKind.text,
+          'When it ends, ISO 8601 with time zone.',
+          required: true,
+        ),
+        ParamSpec(
+          'photo',
+          ParamKind.text,
+          'A kept photo\'s name.',
+          nullable: true,
+          sensitive: true,
+        ),
+      ],
+    ),
+    (a) async {
+      final place = a.need<String>('place').trim();
+      if (place.isEmpty) throw ArgumentError.value(place, 'place', 'required');
+      final until = DateTime.tryParse(a.need<String>('until'));
+      if (until == null || !until.isAfter(DateTime.now())) {
+        throw ArgumentError.value(a.get('until'), 'until', 'a future time');
+      }
+      await book.replaceWith(
+        MeetingPoint(
+          id: a.need<String>('pointId'),
+          place: place,
+          note: (a.get<String>('note') ?? '').trim(),
+          until: until.toUtc(),
+          photo: a.get<String>('photo'),
+        ),
+      );
+      return const ActionResult(
+        facts: {'set': true},
+        show: Presentation(AppScreen.childCards),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'meetingPoint.clear',
+      description: 'Removes the meeting point and its photo.',
+      risk: ActionRisk.commit,
+    ),
+    (_) async {
+      await book.eraseAll();
+      return const ActionResult(
+        facts: {'set': false},
+        show: Presentation(AppScreen.childCards),
+      );
+    },
+  ),
+];
+
 // ---------------------------------------------------------------- privacy
 
 /// PRV-02: delete everything kept on this phone, on the traveler's tap.
@@ -1382,6 +1487,7 @@ List<AppAction> privacyActions({
   ChildCardBook? childCards,
   WalletBook? wallet,
   RideBook? rides,
+  MeetingPointBook? meetingPoints,
   GuideProfile? guide,
 }) => [
   AppAction(
@@ -1402,6 +1508,7 @@ List<AppAction> privacyActions({
       await wallet?.eraseAll();
       await childCards?.eraseAll();
       await rides?.eraseAll();
+      await meetingPoints?.eraseAll();
       await guide?.eraseAll();
       await trips.eraseAll();
       // The server sees only this random code; a new one is made when Lina

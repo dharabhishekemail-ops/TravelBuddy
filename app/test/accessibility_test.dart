@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/guide/conversation_screen.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
+import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/kids/child_card_screens.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
@@ -87,6 +88,7 @@ void main() {
           childCards: await ChildCardBook.load(photos: NoPhotos()),
           wallet: wallet,
           rides: await RideBook.load(photos: NoPhotos()),
+          meetingPoints: await MeetingPointBook.load(photos: NoPhotos()),
           home: home(trip.id),
         ),
       );

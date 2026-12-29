@@ -404,5 +404,21 @@
   "rideShareCar": "รถ: {car}",
   "rideShareDriver": "คนขับ: {driver}",
   "rideKept": "เก็บไว้ในโทรศัพท์นี้ {days} วัน แล้วลบทิ้ง แชร์เฉพาะเมื่อคุณแตะแชร์",
-  "rideDeleteConfirm": "ลบบันทึกการเดินทางนี้และรูปไหม"
+  "rideDeleteConfirm": "ลบบันทึกการเดินทางนี้และรูปไหม",
+  "meetTitle": "จุดนัดพบ",
+  "meetHint": "ในที่ที่คนพลุกพล่าน เลือกจุดนัดพบไว้เผื่อพลัดหลงกัน บัตรเด็กทุกใบจะแสดงจุดนี้จนกว่าจะหมดเวลา",
+  "meetSet": "ตั้งจุดนัดพบ",
+  "meetChange": "เปลี่ยน",
+  "meetRemove": "ลบ",
+  "meetPlace": "นัดพบที่ไหน",
+  "meetPlaceHint": "เช่น ใต้นาฬิกาใหญ่ในห้องโถงหลัก",
+  "meetNote": "วิธีหา (ไม่บังคับ)",
+  "meetUntil": "แสดงจนถึง",
+  "meetUntil2h": "อีก 2 ชั่วโมง",
+  "meetUntil4h": "อีก 4 ชั่วโมง",
+  "meetUntilToday": "สิ้นวันนี้",
+  "meetUntilTomorrow": "สิ้นวันพรุ่งนี้",
+  "meetNeedPlace": "ระบุว่านัดพบที่ไหน",
+  "meetActive": "จนถึง {time}",
+  "childCardMeetingPoint": "จุดนัดพบ: {place}"
 }

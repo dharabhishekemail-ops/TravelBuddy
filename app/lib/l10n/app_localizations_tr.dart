@@ -1459,4 +1459,57 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'Bu yolculuk kaydı ve fotoğrafı silinsin mi?';
+
+  @override
+  String get meetTitle => 'Buluşma noktası';
+
+  @override
+  String get meetHint =>
+      'Kalabalık bir yerde, ayrılırsanız buluşacağınız yeri seçin. Bitene kadar her çocuk kartında gösterilir.';
+
+  @override
+  String get meetSet => 'Buluşma noktası belirle';
+
+  @override
+  String get meetChange => 'Değiştir';
+
+  @override
+  String get meetRemove => 'Kaldır';
+
+  @override
+  String get meetPlace => 'Nerede buluşulacak';
+
+  @override
+  String get meetPlaceHint => 'Örneğin: ana salondaki büyük saatin altında';
+
+  @override
+  String get meetNote => 'Nasıl bulunur (isteğe bağlı)';
+
+  @override
+  String get meetUntil => 'Gösterileceği süre';
+
+  @override
+  String get meetUntil2h => 'Şu andan 2 saat';
+
+  @override
+  String get meetUntil4h => 'Şu andan 4 saat';
+
+  @override
+  String get meetUntilToday => 'Bugünün sonu';
+
+  @override
+  String get meetUntilTomorrow => 'Yarının sonu';
+
+  @override
+  String get meetNeedPlace => 'Nerede buluşacağınızı yazın.';
+
+  @override
+  String meetActive(String time) {
+    return '$time saatine kadar';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'Buluşma noktası: $place';
+  }
 }

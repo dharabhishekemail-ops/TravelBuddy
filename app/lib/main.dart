@@ -9,6 +9,7 @@ import 'guide/guide_voice.dart';
 import 'guide/live_guide_voice.dart';
 import 'guide/guide_profile.dart';
 import 'kids/child_card_book.dart';
+import 'kids/meeting_point_book.dart';
 import 'medication/medication_book.dart';
 import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
@@ -25,6 +26,7 @@ Future<void> main() async {
   final childCards = await ChildCardBook.load();
   final wallet = await WalletBook.load();
   final rides = await RideBook.load();
+  final meetingPoints = await MeetingPointBook.load();
   final guide = await GuideProfile.load();
   // Talking with Lina (WP-11) and her video face (WP-28) are offered only while
   // the server says so.
@@ -54,6 +56,7 @@ Future<void> main() async {
       childCards: childCards,
       wallet: wallet,
       rides: rides,
+      meetingPoints: meetingPoints,
       guide: guide,
     ),
   );

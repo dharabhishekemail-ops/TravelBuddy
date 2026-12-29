@@ -1417,4 +1417,57 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => '이 탑승 기록과 사진을 삭제할까요?';
+
+  @override
+  String get meetTitle => '만남의 장소';
+
+  @override
+  String get meetHint =>
+      '붐비는 곳에서는 서로 떨어졌을 때 만날 곳을 정하세요. 끝날 때까지 모든 어린이 카드에 표시됩니다.';
+
+  @override
+  String get meetSet => '만남의 장소 정하기';
+
+  @override
+  String get meetChange => '변경';
+
+  @override
+  String get meetRemove => '삭제';
+
+  @override
+  String get meetPlace => '만날 곳';
+
+  @override
+  String get meetPlaceHint => '예: 중앙 홀의 큰 시계 아래';
+
+  @override
+  String get meetNote => '찾는 방법(선택)';
+
+  @override
+  String get meetUntil => '표시 기간';
+
+  @override
+  String get meetUntil2h => '지금부터 2시간';
+
+  @override
+  String get meetUntil4h => '지금부터 4시간';
+
+  @override
+  String get meetUntilToday => '오늘 하루 끝까지';
+
+  @override
+  String get meetUntilTomorrow => '내일 하루 끝까지';
+
+  @override
+  String get meetNeedPlace => '만날 곳을 입력하세요.';
+
+  @override
+  String meetActive(String time) {
+    return '$time까지';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return '만남의 장소: $place';
+  }
 }

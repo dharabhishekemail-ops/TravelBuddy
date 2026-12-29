@@ -404,5 +404,21 @@
   "rideShareCar": "车辆：{car}。",
   "rideShareDriver": "司机：{driver}。",
   "rideKept": "在这部手机上保存 {days} 天后删除。只有点按分享时才会分享。",
-  "rideDeleteConfirm": "删除这条乘车记录及其照片？"
+  "rideDeleteConfirm": "删除这条乘车记录及其照片？",
+  "meetTitle": "集合点",
+  "meetHint": "在人多的地方，约好走散后在哪里会合。在结束前，每张儿童卡都会显示它。",
+  "meetSet": "设置集合点",
+  "meetChange": "更改",
+  "meetRemove": "删除",
+  "meetPlace": "在哪里会合",
+  "meetPlaceHint": "例如：大厅的大钟下面",
+  "meetNote": "怎么找到（可选）",
+  "meetUntil": "显示到",
+  "meetUntil2h": "2 小时后",
+  "meetUntil4h": "4 小时后",
+  "meetUntilToday": "今天结束时",
+  "meetUntilTomorrow": "明天结束时",
+  "meetNeedPlace": "请填写在哪里会合。",
+  "meetActive": "至 {time}",
+  "childCardMeetingPoint": "集合点：{place}"
 }

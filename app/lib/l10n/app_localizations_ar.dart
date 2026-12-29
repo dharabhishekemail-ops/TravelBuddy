@@ -1463,4 +1463,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'حذف سجل الرحلة هذا وصورته؟';
+
+  @override
+  String get meetTitle => 'نقطة الالتقاء';
+
+  @override
+  String get meetHint =>
+      'في مكان مزدحم، اختر مكانًا للالتقاء إذا افترقتم. تظهره كل بطاقة طفل حتى ينتهي.';
+
+  @override
+  String get meetSet => 'تحديد نقطة التقاء';
+
+  @override
+  String get meetChange => 'تغيير';
+
+  @override
+  String get meetRemove => 'إزالة';
+
+  @override
+  String get meetPlace => 'مكان الالتقاء';
+
+  @override
+  String get meetPlaceHint => 'مثال: تحت الساعة الكبيرة في القاعة الرئيسية';
+
+  @override
+  String get meetNote => 'كيفية الوصول إليه (اختياري)';
+
+  @override
+  String get meetUntil => 'يظهر حتى';
+
+  @override
+  String get meetUntil2h => 'بعد ساعتين';
+
+  @override
+  String get meetUntil4h => 'بعد 4 ساعات';
+
+  @override
+  String get meetUntilToday => 'نهاية اليوم';
+
+  @override
+  String get meetUntilTomorrow => 'نهاية الغد';
+
+  @override
+  String get meetNeedPlace => 'حدّد مكان الالتقاء.';
+
+  @override
+  String meetActive(String time) {
+    return 'حتى $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'نقطة الالتقاء: $place';
+  }
 }

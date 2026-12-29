@@ -5,6 +5,7 @@ import 'core/app_actions.dart';
 import 'core/presenter.dart';
 import 'guide/guide_profile.dart';
 import 'kids/child_card_book.dart';
+import 'kids/meeting_point_book.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/ui_locales.g.dart';
 import 'medication/medication_book.dart';
@@ -26,6 +27,7 @@ class TravelBuddyApp extends StatelessWidget {
     this.childCards,
     this.wallet,
     this.rides,
+    this.meetingPoints,
     this.guide,
     this.home,
   });
@@ -45,6 +47,9 @@ class TravelBuddyApp extends StatelessWidget {
   /// Ride records (WSF-02).  Always given by the app; tests may leave it out.
   final RideBook? rides;
 
+  /// The meeting point (KID-02).  Always given by the app.
+  final MeetingPointBook? meetingPoints;
+
   /// The traveler's own Lina (HUM-04).  Always given by the app; tests that
   /// do not use it may leave it out.
   final GuideProfile? guide;
@@ -58,8 +63,14 @@ class TravelBuddyApp extends StatelessWidget {
     final cards = childCards;
     final profile = guide;
     final w = wallet;
+    final m = meetingPoints;
+    final withMeeting = m == null
+        ? child
+        : MeetingPointScope(book: m, child: child);
     final r = rides;
-    final withRides = r == null ? child : RideScope(book: r, child: child);
+    final withRides = r == null
+        ? withMeeting
+        : RideScope(book: r, child: withMeeting);
     final withWallet = w == null
         ? withRides
         : WalletScope(book: w, child: withRides);
@@ -87,6 +98,7 @@ class TravelBuddyApp extends StatelessWidget {
               childCards: childCards,
               wallet: wallet,
               rides: rides,
+              meetingPoints: meetingPoints,
               guide: guide,
               child: ListenableBuilder(
                 listenable: settings,
@@ -216,6 +228,7 @@ class _ActionHost extends StatefulWidget {
     required this.childCards,
     required this.wallet,
     required this.rides,
+    required this.meetingPoints,
     required this.guide,
     required this.child,
   });
@@ -226,6 +239,7 @@ class _ActionHost extends StatefulWidget {
   final ChildCardBook? childCards;
   final WalletBook? wallet;
   final RideBook? rides;
+  final MeetingPointBook? meetingPoints;
   final GuideProfile? guide;
   final Widget child;
 
@@ -243,6 +257,7 @@ class _ActionHostState extends State<_ActionHost> {
     childCards: widget.childCards,
     wallet: widget.wallet,
     rides: widget.rides,
+    meetingPoints: widget.meetingPoints,
     guide: widget.guide,
   )..onShow = _presenter.show;
 
@@ -255,6 +270,7 @@ class _ActionHostState extends State<_ActionHost> {
         old.childCards != widget.childCards ||
         old.wallet != widget.wallet ||
         old.rides != widget.rides ||
+        old.meetingPoints != widget.meetingPoints ||
         old.guide != widget.guide) {
       _registry.dispose();
       _registry = _build();

@@ -1459,4 +1459,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'Delete this ride record and its photo?';
+
+  @override
+  String get meetTitle => 'Meeting point';
+
+  @override
+  String get meetHint =>
+      'At a busy place, pick a spot to meet if you get separated. Every child card shows it until it ends.';
+
+  @override
+  String get meetSet => 'Set a meeting point';
+
+  @override
+  String get meetChange => 'Change';
+
+  @override
+  String get meetRemove => 'Remove';
+
+  @override
+  String get meetPlace => 'Where to meet';
+
+  @override
+  String get meetPlaceHint =>
+      'For example: under the big clock in the main hall';
+
+  @override
+  String get meetNote => 'How to find it (optional)';
+
+  @override
+  String get meetUntil => 'Shown until';
+
+  @override
+  String get meetUntil2h => '2 hours from now';
+
+  @override
+  String get meetUntil4h => '4 hours from now';
+
+  @override
+  String get meetUntilToday => 'The end of today';
+
+  @override
+  String get meetUntilTomorrow => 'The end of tomorrow';
+
+  @override
+  String get meetNeedPlace => 'Say where to meet.';
+
+  @override
+  String meetActive(String time) {
+    return 'Until $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'Meeting point: $place';
+  }
 }

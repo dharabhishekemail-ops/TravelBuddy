@@ -404,5 +404,21 @@
   "rideShareCar": "कार: {car}।",
   "rideShareDriver": "ड्राइवर: {driver}।",
   "rideKept": "इस फ़ोन पर {days} दिन रखा जाता है, फिर हटा दिया जाता है। सिर्फ़ शेयर पर टैप करने पर ही शेयर होता है।",
-  "rideDeleteConfirm": "यह सवारी रिकॉर्ड और उसकी फ़ोटो हटाएँ?"
+  "rideDeleteConfirm": "यह सवारी रिकॉर्ड और उसकी फ़ोटो हटाएँ?",
+  "meetTitle": "मिलने की जगह",
+  "meetHint": "भीड़ वाली जगह पर, बिछड़ जाने पर मिलने की जगह चुनें। ख़त्म होने तक हर बच्चे के कार्ड पर यह दिखती है।",
+  "meetSet": "मिलने की जगह तय करें",
+  "meetChange": "बदलें",
+  "meetRemove": "हटाएँ",
+  "meetPlace": "कहाँ मिलना है",
+  "meetPlaceHint": "उदाहरण: मुख्य हॉल की बड़ी घड़ी के नीचे",
+  "meetNote": "कैसे ढूँढें (वैकल्पिक)",
+  "meetUntil": "कब तक दिखेगी",
+  "meetUntil2h": "अब से 2 घंटे",
+  "meetUntil4h": "अब से 4 घंटे",
+  "meetUntilToday": "आज के अंत तक",
+  "meetUntilTomorrow": "कल के अंत तक",
+  "meetNeedPlace": "बताएँ कि कहाँ मिलना है।",
+  "meetActive": "{time} तक",
+  "childCardMeetingPoint": "मिलने की जगह: {place}"
 }

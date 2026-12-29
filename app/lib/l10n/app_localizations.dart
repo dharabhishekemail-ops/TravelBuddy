@@ -2555,6 +2555,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this ride record and its photo?'**
   String get rideDeleteConfirm;
+
+  /// Heading of the meeting point card.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get meetTitle;
+
+  /// Explains meeting points.
+  ///
+  /// In en, this message translates to:
+  /// **'At a busy place, pick a spot to meet if you get separated. Every child card shows it until it ends.'**
+  String get meetHint;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a meeting point'**
+  String get meetSet;
+
+  /// Button that changes the meeting point.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get meetChange;
+
+  /// Button that removes the meeting point.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get meetRemove;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to meet'**
+  String get meetPlace;
+
+  /// Field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: under the big clock in the main hall'**
+  String get meetPlaceHint;
+
+  /// Field label.
+  ///
+  /// In en, this message translates to:
+  /// **'How to find it (optional)'**
+  String get meetNote;
+
+  /// Label of the duration choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown until'**
+  String get meetUntil;
+
+  /// Duration choice.
+  ///
+  /// In en, this message translates to:
+  /// **'2 hours from now'**
+  String get meetUntil2h;
+
+  /// Duration choice.
+  ///
+  /// In en, this message translates to:
+  /// **'4 hours from now'**
+  String get meetUntil4h;
+
+  /// Duration choice.
+  ///
+  /// In en, this message translates to:
+  /// **'The end of today'**
+  String get meetUntilToday;
+
+  /// Duration choice.
+  ///
+  /// In en, this message translates to:
+  /// **'The end of tomorrow'**
+  String get meetUntilTomorrow;
+
+  /// Error when saving without a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Say where to meet.'**
+  String get meetNeedPlace;
+
+  /// When the meeting point ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}'**
+  String meetActive(String time);
+
+  /// Line on the child card shown to a stranger.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point: {place}'**
+  String childCardMeetingPoint(String place);
 }
 
 class _AppLocalizationsDelegate

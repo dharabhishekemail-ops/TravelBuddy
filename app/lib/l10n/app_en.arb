@@ -2039,5 +2039,79 @@
   "rideDeleteConfirm": "Delete this ride record and its photo?",
   "@rideDeleteConfirm": {
     "description": "Delete confirmation."
+  },
+  "meetTitle": "Meeting point",
+  "@meetTitle": {
+    "description": "Heading of the meeting point card."
+  },
+  "meetHint": "At a busy place, pick a spot to meet if you get separated. Every child card shows it until it ends.",
+  "@meetHint": {
+    "description": "Explains meeting points."
+  },
+  "meetSet": "Set a meeting point",
+  "@meetSet": {
+    "description": "Button."
+  },
+  "meetChange": "Change",
+  "@meetChange": {
+    "description": "Button that changes the meeting point."
+  },
+  "meetRemove": "Remove",
+  "@meetRemove": {
+    "description": "Button that removes the meeting point."
+  },
+  "meetPlace": "Where to meet",
+  "@meetPlace": {
+    "description": "Field label."
+  },
+  "meetPlaceHint": "For example: under the big clock in the main hall",
+  "@meetPlaceHint": {
+    "description": "Field hint."
+  },
+  "meetNote": "How to find it (optional)",
+  "@meetNote": {
+    "description": "Field label."
+  },
+  "meetUntil": "Shown until",
+  "@meetUntil": {
+    "description": "Label of the duration choice."
+  },
+  "meetUntil2h": "2 hours from now",
+  "@meetUntil2h": {
+    "description": "Duration choice."
+  },
+  "meetUntil4h": "4 hours from now",
+  "@meetUntil4h": {
+    "description": "Duration choice."
+  },
+  "meetUntilToday": "The end of today",
+  "@meetUntilToday": {
+    "description": "Duration choice."
+  },
+  "meetUntilTomorrow": "The end of tomorrow",
+  "@meetUntilTomorrow": {
+    "description": "Duration choice."
+  },
+  "meetNeedPlace": "Say where to meet.",
+  "@meetNeedPlace": {
+    "description": "Error when saving without a place."
+  },
+  "meetActive": "Until {time}",
+  "@meetActive": {
+    "description": "When the meeting point ends.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "childCardMeetingPoint": "Meeting point: {place}",
+  "@childCardMeetingPoint": {
+    "description": "Line on the child card shown to a stranger.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

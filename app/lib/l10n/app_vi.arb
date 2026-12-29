@@ -404,5 +404,21 @@
   "rideShareCar": "Xe: {car}.",
   "rideShareDriver": "Tài xế: {driver}.",
   "rideKept": "Lưu trên điện thoại này {days} ngày rồi xóa. Chỉ chia sẻ khi bạn chạm Chia sẻ.",
-  "rideDeleteConfirm": "Xóa ghi chép chuyến xe này và ảnh của nó?"
+  "rideDeleteConfirm": "Xóa ghi chép chuyến xe này và ảnh của nó?",
+  "meetTitle": "Điểm hẹn",
+  "meetHint": "Ở nơi đông người, hãy chọn chỗ gặp nhau nếu bị lạc. Mọi thẻ trẻ em đều hiện điểm hẹn cho đến khi hết hạn.",
+  "meetSet": "Đặt điểm hẹn",
+  "meetChange": "Đổi",
+  "meetRemove": "Bỏ",
+  "meetPlace": "Gặp nhau ở đâu",
+  "meetPlaceHint": "Ví dụ: dưới chiếc đồng hồ lớn ở sảnh chính",
+  "meetNote": "Cách tìm (không bắt buộc)",
+  "meetUntil": "Hiển thị đến",
+  "meetUntil2h": "2 giờ nữa",
+  "meetUntil4h": "4 giờ nữa",
+  "meetUntilToday": "Hết hôm nay",
+  "meetUntilTomorrow": "Hết ngày mai",
+  "meetNeedPlace": "Hãy nói nơi gặp nhau.",
+  "meetActive": "Đến {time}",
+  "childCardMeetingPoint": "Điểm hẹn: {place}"
 }

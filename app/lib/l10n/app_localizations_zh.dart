@@ -1396,6 +1396,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => '删除这条乘车记录及其照片？';
+
+  @override
+  String get meetTitle => '集合点';
+
+  @override
+  String get meetHint => '在人多的地方，约好走散后在哪里会合。在结束前，每张儿童卡都会显示它。';
+
+  @override
+  String get meetSet => '设置集合点';
+
+  @override
+  String get meetChange => '更改';
+
+  @override
+  String get meetRemove => '删除';
+
+  @override
+  String get meetPlace => '在哪里会合';
+
+  @override
+  String get meetPlaceHint => '例如：大厅的大钟下面';
+
+  @override
+  String get meetNote => '怎么找到（可选）';
+
+  @override
+  String get meetUntil => '显示到';
+
+  @override
+  String get meetUntil2h => '2 小时后';
+
+  @override
+  String get meetUntil4h => '4 小时后';
+
+  @override
+  String get meetUntilToday => '今天结束时';
+
+  @override
+  String get meetUntilTomorrow => '明天结束时';
+
+  @override
+  String get meetNeedPlace => '请填写在哪里会合。';
+
+  @override
+  String meetActive(String time) {
+    return '至 $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return '集合点：$place';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2789,4 +2841,56 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get rideDeleteConfirm => '刪除這筆乘車紀錄及其照片？';
+
+  @override
+  String get meetTitle => '集合點';
+
+  @override
+  String get meetHint => '在人多的地方，約好走散後在哪裡會合。在結束前，每張兒童卡都會顯示它。';
+
+  @override
+  String get meetSet => '設定集合點';
+
+  @override
+  String get meetChange => '變更';
+
+  @override
+  String get meetRemove => '移除';
+
+  @override
+  String get meetPlace => '在哪裡會合';
+
+  @override
+  String get meetPlaceHint => '例如：大廳的大鐘下面';
+
+  @override
+  String get meetNote => '怎麼找到（選填）';
+
+  @override
+  String get meetUntil => '顯示到';
+
+  @override
+  String get meetUntil2h => '2 小時後';
+
+  @override
+  String get meetUntil4h => '4 小時後';
+
+  @override
+  String get meetUntilToday => '今天結束時';
+
+  @override
+  String get meetUntilTomorrow => '明天結束時';
+
+  @override
+  String get meetNeedPlace => '請填寫在哪裡會合。';
+
+  @override
+  String meetActive(String time) {
+    return '至 $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return '集合點：$place';
+  }
 }

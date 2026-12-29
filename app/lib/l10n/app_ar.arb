@@ -404,5 +404,21 @@
   "rideShareCar": "السيارة: {car}.",
   "rideShareDriver": "السائق: {driver}.",
   "rideKept": "يُحفظ على هذا الهاتف لمدة {days} يومًا ثم يُحذف. ولا يُشارك إلا عند النقر على «مشاركة».",
-  "rideDeleteConfirm": "حذف سجل الرحلة هذا وصورته؟"
+  "rideDeleteConfirm": "حذف سجل الرحلة هذا وصورته؟",
+  "meetTitle": "نقطة الالتقاء",
+  "meetHint": "في مكان مزدحم، اختر مكانًا للالتقاء إذا افترقتم. تظهره كل بطاقة طفل حتى ينتهي.",
+  "meetSet": "تحديد نقطة التقاء",
+  "meetChange": "تغيير",
+  "meetRemove": "إزالة",
+  "meetPlace": "مكان الالتقاء",
+  "meetPlaceHint": "مثال: تحت الساعة الكبيرة في القاعة الرئيسية",
+  "meetNote": "كيفية الوصول إليه (اختياري)",
+  "meetUntil": "يظهر حتى",
+  "meetUntil2h": "بعد ساعتين",
+  "meetUntil4h": "بعد 4 ساعات",
+  "meetUntilToday": "نهاية اليوم",
+  "meetUntilTomorrow": "نهاية الغد",
+  "meetNeedPlace": "حدّد مكان الالتقاء.",
+  "meetActive": "حتى {time}",
+  "childCardMeetingPoint": "نقطة الالتقاء: {place}"
 }

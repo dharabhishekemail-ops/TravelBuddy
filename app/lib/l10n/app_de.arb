@@ -404,5 +404,21 @@
   "rideShareCar": "Auto: {car}.",
   "rideShareDriver": "Fahrer: {driver}.",
   "rideKept": "Wird {days} Tage auf diesem Telefon gespeichert und dann gelöscht. Geteilt wird nur, wenn du auf Teilen tippst.",
-  "rideDeleteConfirm": "Diesen Fahrtnachweis und sein Foto löschen?"
+  "rideDeleteConfirm": "Diesen Fahrtnachweis und sein Foto löschen?",
+  "meetTitle": "Treffpunkt",
+  "meetHint": "An einem belebten Ort einen Treffpunkt für den Fall wählen, dass ihr euch verliert. Jede Kinderkarte zeigt ihn, bis er endet.",
+  "meetSet": "Treffpunkt festlegen",
+  "meetChange": "Ändern",
+  "meetRemove": "Entfernen",
+  "meetPlace": "Wo ihr euch trefft",
+  "meetPlaceHint": "Zum Beispiel: unter der großen Uhr in der Haupthalle",
+  "meetNote": "So findet man ihn (optional)",
+  "meetUntil": "Angezeigt bis",
+  "meetUntil2h": "In 2 Stunden",
+  "meetUntil4h": "In 4 Stunden",
+  "meetUntilToday": "Heute Abend",
+  "meetUntilTomorrow": "Morgen Abend",
+  "meetNeedPlace": "Gib an, wo ihr euch trefft.",
+  "meetActive": "Bis {time}",
+  "childCardMeetingPoint": "Treffpunkt: {place}"
 }

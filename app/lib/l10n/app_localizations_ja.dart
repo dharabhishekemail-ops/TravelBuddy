@@ -1409,4 +1409,57 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'この乗車記録と写真を削除しますか？';
+
+  @override
+  String get meetTitle => '待ち合わせ場所';
+
+  @override
+  String get meetHint =>
+      '混雑した場所では、はぐれたときの待ち合わせ場所を決めましょう。終わるまで、すべての子どもカードに表示されます。';
+
+  @override
+  String get meetSet => '待ち合わせ場所を決める';
+
+  @override
+  String get meetChange => '変更';
+
+  @override
+  String get meetRemove => '削除';
+
+  @override
+  String get meetPlace => '待ち合わせる場所';
+
+  @override
+  String get meetPlaceHint => '例：メインホールの大時計の下';
+
+  @override
+  String get meetNote => '見つけ方（任意）';
+
+  @override
+  String get meetUntil => '表示する期間';
+
+  @override
+  String get meetUntil2h => '今から2時間';
+
+  @override
+  String get meetUntil4h => '今から4時間';
+
+  @override
+  String get meetUntilToday => '今日の終わりまで';
+
+  @override
+  String get meetUntilTomorrow => '明日の終わりまで';
+
+  @override
+  String get meetNeedPlace => '待ち合わせる場所を入れてください。';
+
+  @override
+  String meetActive(String time) {
+    return '$timeまで';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return '待ち合わせ場所：$place';
+  }
 }

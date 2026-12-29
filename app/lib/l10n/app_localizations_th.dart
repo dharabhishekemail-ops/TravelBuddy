@@ -1452,4 +1452,57 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'ลบบันทึกการเดินทางนี้และรูปไหม';
+
+  @override
+  String get meetTitle => 'จุดนัดพบ';
+
+  @override
+  String get meetHint =>
+      'ในที่ที่คนพลุกพล่าน เลือกจุดนัดพบไว้เผื่อพลัดหลงกัน บัตรเด็กทุกใบจะแสดงจุดนี้จนกว่าจะหมดเวลา';
+
+  @override
+  String get meetSet => 'ตั้งจุดนัดพบ';
+
+  @override
+  String get meetChange => 'เปลี่ยน';
+
+  @override
+  String get meetRemove => 'ลบ';
+
+  @override
+  String get meetPlace => 'นัดพบที่ไหน';
+
+  @override
+  String get meetPlaceHint => 'เช่น ใต้นาฬิกาใหญ่ในห้องโถงหลัก';
+
+  @override
+  String get meetNote => 'วิธีหา (ไม่บังคับ)';
+
+  @override
+  String get meetUntil => 'แสดงจนถึง';
+
+  @override
+  String get meetUntil2h => 'อีก 2 ชั่วโมง';
+
+  @override
+  String get meetUntil4h => 'อีก 4 ชั่วโมง';
+
+  @override
+  String get meetUntilToday => 'สิ้นวันนี้';
+
+  @override
+  String get meetUntilTomorrow => 'สิ้นวันพรุ่งนี้';
+
+  @override
+  String get meetNeedPlace => 'ระบุว่านัดพบที่ไหน';
+
+  @override
+  String meetActive(String time) {
+    return 'จนถึง $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'จุดนัดพบ: $place';
+  }
 }

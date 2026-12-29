@@ -1460,4 +1460,57 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rideDeleteConfirm => 'Xóa ghi chép chuyến xe này và ảnh của nó?';
+
+  @override
+  String get meetTitle => 'Điểm hẹn';
+
+  @override
+  String get meetHint =>
+      'Ở nơi đông người, hãy chọn chỗ gặp nhau nếu bị lạc. Mọi thẻ trẻ em đều hiện điểm hẹn cho đến khi hết hạn.';
+
+  @override
+  String get meetSet => 'Đặt điểm hẹn';
+
+  @override
+  String get meetChange => 'Đổi';
+
+  @override
+  String get meetRemove => 'Bỏ';
+
+  @override
+  String get meetPlace => 'Gặp nhau ở đâu';
+
+  @override
+  String get meetPlaceHint => 'Ví dụ: dưới chiếc đồng hồ lớn ở sảnh chính';
+
+  @override
+  String get meetNote => 'Cách tìm (không bắt buộc)';
+
+  @override
+  String get meetUntil => 'Hiển thị đến';
+
+  @override
+  String get meetUntil2h => '2 giờ nữa';
+
+  @override
+  String get meetUntil4h => '4 giờ nữa';
+
+  @override
+  String get meetUntilToday => 'Hết hôm nay';
+
+  @override
+  String get meetUntilTomorrow => 'Hết ngày mai';
+
+  @override
+  String get meetNeedPlace => 'Hãy nói nơi gặp nhau.';
+
+  @override
+  String meetActive(String time) {
+    return 'Đến $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'Điểm hẹn: $place';
+  }
 }

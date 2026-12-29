@@ -12,6 +12,7 @@ import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/core/app_actions.dart';
 import 'package:travelbuddy/guide/guide_profile.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
+import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
@@ -46,6 +47,7 @@ class World {
   late ChildCardBook cards;
   late WalletBook wallet;
   late RideBook rides;
+  late MeetingPointBook meeting;
   late GuideProfile guide;
   final reminders = FakeReminderPlatform()..asked = true;
   final cardPhotos = NamePhotos();
@@ -66,6 +68,14 @@ class World {
     w.cards = await ChildCardBook.load(photos: w.cardPhotos);
     w.wallet = await WalletBook.load(photos: w.walletPhotos);
     w.rides = await RideBook.load(photos: w.ridePhotos);
+    w.meeting = await MeetingPointBook.load(photos: NamePhotos());
+    await w.meeting.replaceWith(
+      MeetingPoint(
+        id: w.meeting.newId(),
+        place: 'Big clock',
+        until: DateTime.now().toUtc().add(const Duration(hours: 2)),
+      ),
+    );
     await w.rides.save(
       RideRecord(
         id: w.rides.newId(),
@@ -127,6 +137,7 @@ class World {
     childCards: cards,
     wallet: wallet,
     rides: rides,
+    meetingPoints: meeting,
     guide: guide,
     home: const PrivacyScreen(),
   );
@@ -161,10 +172,12 @@ void main() {
     expect(countOf('wallet'), '1');
     expect(countOf('cards'), '1');
     expect(countOf('rides'), '1');
+    expect(countOf('meeting'), '1');
     expect(countOf('medicines'), '1');
     expect(countOf('memories'), '1');
     expect(find.text('No advertising, no tracking, no analytics.'), findsOne);
     for (final k in ['lina', 'face', 'server', 'booking']) {
+      await tester.scrollUntilVisible(find.byKey(Key('privacy-sent-$k')), 200);
       expect(find.byKey(Key('privacy-sent-$k')), findsOneWidget, reason: k);
     }
     await tester.scrollUntilVisible(
@@ -207,6 +220,7 @@ void main() {
     expect(w.wallet.items, isEmpty);
     expect(w.walletPhotos.removed, contains('train.jpg'));
     expect(w.rides.rides, isEmpty);
+    expect(w.meeting.records, isEmpty);
     expect(w.ridePhotos.removed, contains('taxi.jpg'));
     expect(w.guide.memories, isEmpty);
     expect(w.guide.callMe, isNull);
@@ -276,5 +290,6 @@ List<AppAction> privacyActionsFor(World w) => privacyActions(
   childCards: w.cards,
   wallet: w.wallet,
   rides: w.rides,
+  meetingPoints: w.meeting,
   guide: w.guide,
 );

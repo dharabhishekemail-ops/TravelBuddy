@@ -404,5 +404,21 @@
   "rideShareCar": "Coche: {car}.",
   "rideShareDriver": "Conductor: {driver}.",
   "rideKept": "Se guarda en este teléfono {days} días y luego se borra. Solo se comparte si tocas Compartir.",
-  "rideDeleteConfirm": "¿Borrar este registro de trayecto y su foto?"
+  "rideDeleteConfirm": "¿Borrar este registro de trayecto y su foto?",
+  "meetTitle": "Punto de encuentro",
+  "meetHint": "En un lugar concurrido, elige dónde reuniros si os separáis. Todas las tarjetas de niños lo muestran hasta que termina.",
+  "meetSet": "Fijar un punto de encuentro",
+  "meetChange": "Cambiar",
+  "meetRemove": "Quitar",
+  "meetPlace": "Dónde reunirse",
+  "meetPlaceHint": "Por ejemplo: bajo el reloj grande del vestíbulo principal",
+  "meetNote": "Cómo encontrarlo (opcional)",
+  "meetUntil": "Se muestra hasta",
+  "meetUntil2h": "Dentro de 2 horas",
+  "meetUntil4h": "Dentro de 4 horas",
+  "meetUntilToday": "El final de hoy",
+  "meetUntilTomorrow": "El final de mañana",
+  "meetNeedPlace": "Indica dónde reuniros.",
+  "meetActive": "Hasta las {time}",
+  "childCardMeetingPoint": "Punto de encuentro: {place}"
 }

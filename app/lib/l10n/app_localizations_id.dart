@@ -1464,4 +1464,57 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get rideDeleteConfirm =>
       'Hapus catatan perjalanan ini beserta fotonya?';
+
+  @override
+  String get meetTitle => 'Titik temu';
+
+  @override
+  String get meetHint =>
+      'Di tempat ramai, pilih tempat bertemu jika kalian terpisah. Setiap kartu anak menampilkannya sampai berakhir.';
+
+  @override
+  String get meetSet => 'Tetapkan titik temu';
+
+  @override
+  String get meetChange => 'Ubah';
+
+  @override
+  String get meetRemove => 'Hapus';
+
+  @override
+  String get meetPlace => 'Tempat bertemu';
+
+  @override
+  String get meetPlaceHint => 'Contoh: di bawah jam besar di aula utama';
+
+  @override
+  String get meetNote => 'Cara menemukannya (opsional)';
+
+  @override
+  String get meetUntil => 'Ditampilkan sampai';
+
+  @override
+  String get meetUntil2h => '2 jam dari sekarang';
+
+  @override
+  String get meetUntil4h => '4 jam dari sekarang';
+
+  @override
+  String get meetUntilToday => 'Akhir hari ini';
+
+  @override
+  String get meetUntilTomorrow => 'Akhir hari esok';
+
+  @override
+  String get meetNeedPlace => 'Sebutkan tempat bertemu.';
+
+  @override
+  String meetActive(String time) {
+    return 'Sampai $time';
+  }
+
+  @override
+  String childCardMeetingPoint(String place) {
+    return 'Titik temu: $place';
+  }
 }
