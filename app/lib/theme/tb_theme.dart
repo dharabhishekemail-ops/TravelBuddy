@@ -160,6 +160,17 @@ ThemeData _build(ColorScheme scheme, Color ground, Color muted) {
       ),
     ),
     dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
+    // Floating "Add" buttons are the page's one main action: the accent.
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: scheme.primary,
+      foregroundColor: scheme.onPrimary,
+      elevation: 0,
+      focusElevation: 0,
+      hoverElevation: 0,
+      highlightElevation: 0,
+      extendedTextStyle: text.labelLarge,
+      shape: pill,
+    ),
     // The range picker's header takes titleLarge by default; at the serif's
     // 22 pt "Start date - End date" overflows a narrow phone.
     datePickerTheme: DatePickerThemeData(
