@@ -29,104 +29,110 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppBar(title: PageTitle(l.screenSettings)),
       body: PageColumn(
         child: ListView(
+          padding: kPagePadding,
           children: [
-            ListTile(
-              key: const Key('settings-language'),
-              leading: const Icon(Icons.language),
-              title: Text(l.settingsLanguage),
-              subtitle: Text(
-                settings.localeTag == null
-                    ? '${l.settingsLanguageSystem} (${currentUi.nativeName})'
-                    : currentUi.nativeName,
+            _Group([
+              ListTile(
+                key: const Key('settings-language'),
+                leading: const Icon(Icons.language),
+                title: Text(l.settingsLanguage),
+                subtitle: Text(
+                  settings.localeTag == null
+                      ? '${l.settingsLanguageSystem} (${currentUi.nativeName})'
+                      : currentUi.nativeName,
+                ),
+                onTap: () => _pickLanguage(context, settings),
               ),
-              onTap: () => _pickLanguage(context, settings),
-            ),
-            if (currentUi.isMachineTranslated)
+              if (currentUi.isMachineTranslated)
+                Padding(
+                  key: const Key('translation-notice'),
+                  padding: const EdgeInsetsDirectional.fromSTEB(56, 0, 16, 12),
+                  child: Text(
+                    l.translationNotice,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+            ]),
+            _Group([
+              ListTile(
+                leading: const Icon(Icons.brightness_6_outlined),
+                title: Text(l.settingsTheme),
+              ),
+              // A choice list, not a segmented control: it fits any width,
+              // text size and language ("Wie das Telefon" at 200 % did not).
+              for (final (mode, label) in [
+                (ThemeMode.system, l.themeSystem),
+                (ThemeMode.light, l.themeLight),
+                (ThemeMode.dark, l.themeDark),
+              ])
+                ListTile(
+                  key: Key('settings-theme-${mode.name}'),
+                  contentPadding: const EdgeInsetsDirectional.only(
+                    start: 56,
+                    end: 16,
+                  ),
+                  title: Text(label),
+                  selected: settings.themeMode == mode,
+                  trailing: settings.themeMode == mode
+                      ? const Icon(Icons.check)
+                      : null,
+                  onTap: () =>
+                      actions.perform('settings.theme', {'mode': mode.name}),
+                ),
+            ]),
+            _Group([
+              ListTile(
+                leading: const Icon(Icons.format_size),
+                title: Text(l.settingsTextSize),
+                trailing: Text(
+                  l.textSizeValue((settings.textScale * 100).round()),
+                  key: const Key('settings-text-size-value'),
+                ),
+              ),
+              Slider(
+                key: const Key('settings-text-size'),
+                value: settings.textScale,
+                min: AppSettings.minTextScale,
+                max: AppSettings.maxTextScale,
+                divisions: 10,
+                label: l.textSizeValue((settings.textScale * 100).round()),
+                onChanged: (v) =>
+                    actions.perform('settings.textSize', {'scale': v}),
+              ),
+              SwitchListTile(
+                key: const Key('settings-reduce-motion'),
+                secondary: const Icon(Icons.motion_photos_off_outlined),
+                title: Text(l.settingsReduceMotion),
+                subtitle: Text(l.settingsReduceMotionHint),
+                value: settings.reduceMotion,
+                onChanged: (v) =>
+                    actions.perform('settings.reduceMotion', {'on': v}),
+              ),
+            ]),
+            _Group([
+              ListTile(
+                leading: const Icon(Icons.info_outline),
+                title: Text(l.settingsAbout),
+                subtitle: Text(l.aboutVersion(appVersion)),
+              ),
               Padding(
-                key: const Key('translation-notice'),
-                padding: const EdgeInsets.fromLTRB(76, 0, 20, 8),
+                padding: const EdgeInsetsDirectional.fromSTEB(56, 0, 16, 12),
                 child: Text(
-                  l.translationNotice,
+                  l.aboutData,
+                  key: const Key('about-data'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.brightness_6_outlined),
-              title: Text(l.settingsTheme),
-            ),
-            // A choice list, not a segmented control: it fits any width,
-            // text size and language ("Wie das Telefon" at 200 % did not).
-            for (final (mode, label) in [
-              (ThemeMode.system, l.themeSystem),
-              (ThemeMode.light, l.themeLight),
-              (ThemeMode.dark, l.themeDark),
-            ])
               ListTile(
-                key: Key('settings-theme-${mode.name}'),
-                contentPadding: const EdgeInsetsDirectional.only(
-                  start: 76,
-                  end: 20,
+                leading: const Icon(Icons.description_outlined),
+                title: Text(l.aboutLicences),
+                onTap: () => showLicensePage(
+                  context: context,
+                  applicationName: l.appTitle,
+                  applicationVersion: appVersion,
                 ),
-                title: Text(label),
-                selected: settings.themeMode == mode,
-                trailing: settings.themeMode == mode
-                    ? const Icon(Icons.check)
-                    : null,
-                onTap: () =>
-                    actions.perform('settings.theme', {'mode': mode.name}),
               ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.format_size),
-              title: Text(l.settingsTextSize),
-              trailing: Text(
-                l.textSizeValue((settings.textScale * 100).round()),
-                key: const Key('settings-text-size-value'),
-              ),
-            ),
-            Slider(
-              key: const Key('settings-text-size'),
-              value: settings.textScale,
-              min: AppSettings.minTextScale,
-              max: AppSettings.maxTextScale,
-              divisions: 10,
-              label: l.textSizeValue((settings.textScale * 100).round()),
-              onChanged: (v) =>
-                  actions.perform('settings.textSize', {'scale': v}),
-            ),
-            SwitchListTile(
-              key: const Key('settings-reduce-motion'),
-              secondary: const Icon(Icons.motion_photos_off_outlined),
-              title: Text(l.settingsReduceMotion),
-              subtitle: Text(l.settingsReduceMotionHint),
-              value: settings.reduceMotion,
-              onChanged: (v) =>
-                  actions.perform('settings.reduceMotion', {'on': v}),
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.info_outline),
-              title: Text(l.settingsAbout),
-              subtitle: Text(l.aboutVersion(appVersion)),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(76, 0, 20, 8),
-              child: Text(
-                l.aboutData,
-                key: const Key('about-data'),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.description_outlined),
-              title: Text(l.aboutLicences),
-              onTap: () => showLicensePage(
-                context: context,
-                applicationName: l.appTitle,
-                applicationVersion: appVersion,
-              ),
-            ),
+            ]),
           ],
         ),
       ),
@@ -170,4 +176,31 @@ class SettingsScreen extends StatelessWidget {
       'tag': picked.isEmpty ? 'system' : picked,
     });
   }
+}
+
+/// A card of settings (direction B): rounded, raised, rows inside it.
+class _Group extends StatelessWidget {
+  const _Group(this.children);
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: TbSpace.gap),
+    child: Material(
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(22),
+      clipBehavior: Clip.antiAlias,
+      child: ListTileTheme.merge(
+        contentPadding: const EdgeInsets.symmetric(horizontal: TbSpace.card),
+        shape: const RoundedRectangleBorder(),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: children,
+          ),
+        ),
+      ),
+    ),
+  );
 }

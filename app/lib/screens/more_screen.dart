@@ -7,6 +7,8 @@ import '../l10n/app_localizations.dart';
 import '../registry/coverage_screen.dart';
 import 'privacy_screen.dart';
 import 'settings_screen.dart';
+import '../theme/tb_layout.dart';
+import '../widgets/tb_rows.dart';
 
 /// Lina and you, settings and coverage.  (Pass and offers return when the
 /// trip pass is built: no placeholder pages, App Store guideline 2.1.)
@@ -20,34 +22,44 @@ class MoreScreen extends StatelessWidget {
         Navigator.of(context)
             .push(MaterialPageRoute<void>(builder: (_) => page));
     return ListView(
+      padding: kPagePadding,
       children: [
-        if (GuideProfileScope.maybeOf(context) != null)
-          ListTile(
-            key: const Key('more-lina'),
-            leading: const Icon(Icons.face_retouching_natural_outlined),
-            title: Text(l.linaAndYou(guideNameOf(context))),
-            subtitle: Text(l.linaAndYouHint),
-            onTap: () => open(const GuideProfileScreen()),
-          ),
-        ListTile(
-          key: const Key('more-privacy'),
-          leading: const Icon(Icons.privacy_tip_outlined),
-          title: Text(l.privacyTitle),
-          subtitle: Text(l.privacySubtitle),
-          onTap: () => open(const PrivacyScreen()),
+        TbRowGroup(
+          children: [
+            if (GuideProfileScope.maybeOf(context) != null)
+              TbRow(
+                key: const Key('more-lina'),
+                icon: Icons.face_retouching_natural_outlined,
+                title: l.linaAndYou(guideNameOf(context)),
+                subtitle: l.linaAndYouHint,
+                onTap: () => open(const GuideProfileScreen()),
+              ),
+            TbRow(
+              key: const Key('more-privacy'),
+              icon: Icons.privacy_tip_outlined,
+              title: l.privacyTitle,
+              subtitle: l.privacySubtitle,
+              onTap: () => open(const PrivacyScreen()),
+            ),
+            TbRow(
+              key: const Key('more-coverage'),
+              icon: Icons.public,
+              title: l.coverageTitle,
+              subtitle: l.coverageSubtitle,
+              onTap: () => open(const CoverageScreen()),
+            ),
+          ],
         ),
-        ListTile(
-          key: const Key('more-coverage'),
-          leading: const Icon(Icons.public),
-          title: Text(l.coverageTitle),
-          subtitle: Text(l.coverageSubtitle),
-          onTap: () => open(const CoverageScreen()),
-        ),
-        ListTile(
-          key: const Key('more-settings'),
-          leading: const Icon(Icons.settings_outlined),
-          title: Text(l.screenSettings),
-          onTap: () => open(const SettingsScreen()),
+        const SizedBox(height: TbSpace.gap),
+        TbRowGroup(
+          children: [
+            TbRow(
+              key: const Key('more-settings'),
+              icon: Icons.settings_outlined,
+              title: l.screenSettings,
+              onTap: () => open(const SettingsScreen()),
+            ),
+          ],
         ),
       ],
     );

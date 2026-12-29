@@ -104,8 +104,10 @@ class RideListScreen extends StatelessWidget {
         child: ListView(
           padding: kPagePadding,
           children: [
-            Text(l.rideSubtitle, style: theme.textTheme.bodyLarge),
-            const SizedBox(height: TbSpace.card),
+            if (rides.isEmpty) ...[
+              Text(l.rideSubtitle, style: theme.textTheme.headlineSmall),
+              const SizedBox(height: TbSpace.card),
+            ],
             FilledButton.icon(
               key: const Key('ride-add'),
               icon: const Icon(Icons.add_a_photo_outlined),

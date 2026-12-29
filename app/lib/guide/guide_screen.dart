@@ -426,7 +426,7 @@ class _GuideScreenState extends State<GuideScreen> {
             ),
             if (_canTalk && linaServer != null) ...[
               const SizedBox(height: TbSpace.gap),
-              FilledButton.tonalIcon(
+              OutlinedButton.icon(
                 key: const Key('guide-talk'),
                 icon: const Icon(Icons.mic_none),
                 label: Text(l.convTalk(guideNameOf(context))),

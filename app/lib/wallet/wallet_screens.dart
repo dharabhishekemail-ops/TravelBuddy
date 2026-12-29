@@ -230,8 +230,12 @@ class WalletScreen extends StatelessWidget {
     return ListView(
       padding: kPagePadding.copyWith(bottom: 96),
       children: [
-        Text(l.walletIntro, style: theme.textTheme.bodyLarge),
-        const SizedBox(height: TbSpace.card),
+        // What the Wallet is for, only while it is empty: a page that
+        // explains itself every time is noise (direction B).
+        if (book.items.isEmpty) ...[
+          Text(l.walletIntro, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: TbSpace.card),
+        ],
         FilledButton.icon(
           key: const Key('wallet-add'),
           icon: const Icon(Icons.add_a_photo_outlined),
