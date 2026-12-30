@@ -25,6 +25,12 @@ for each step.  `tools/journeys/report.py` turns the results and the 119-require
 `docs/testing/JOURNEYS_<date>.md`.  CI runs them on every push and fails on any FAIL; gaps are listed, not failed.
 Add a step there whenever a feature is built.
 
+`app/test/bdd/features/traveller_workflows.feature` (30-Dec-2026) plays the same people **through the screens**: every
+step a tap, typed word or something a person sees, from a fresh install to Delete everything, on a small phone, a phone
+and a tablet, in Bengali, Portuguese, Arabic, Korean and English.  The runner loads the app's real fonts (Inter,
+Fraunces), so "nothing is cut off" means cut off on a phone; the test font draws every letter as a full square.
+Status 30-Dec: 43 scenarios run, 37 of 119 requirements covered by running scenarios.
+
 ## The rules every scenario checks
 
 1. **Sync (HUM-03).**  Lina acts only through the app's actions.  "Lina and the screen agree" fails unless the
