@@ -458,5 +458,6 @@
   "costDeleteConfirm": "এই খরচ সরাবেন?",
   "costGetsBackShort": "ফেরত পাবেন",
   "costOwesShort": "দেবেন",
-  "helpMoreDetails": "আরও নম্বর"
+  "helpMoreDetails": "আরও নম্বর",
+  "linaDidChange": "{name} এই পরিবর্তনটি করেছে।"
 }

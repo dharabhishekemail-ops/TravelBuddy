@@ -1648,4 +1648,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'और नंबर';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name ने यह बदलाव किया।';
+  }
 }

@@ -458,5 +458,6 @@
   "costDeleteConfirm": "Supprimer cette dépense ?",
   "costGetsBackShort": "Récupère",
   "costOwesShort": "Doit",
-  "helpMoreDetails": "Autres numéros"
+  "helpMoreDetails": "Autres numéros",
+  "linaDidChange": "{name} a fait cette modification."
 }

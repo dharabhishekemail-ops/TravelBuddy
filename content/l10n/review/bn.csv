@@ -458,3 +458,4 @@ costDeleteConfirm,Delete confirmation.,Remove this expense?,এই খরচ স
 costGetsBackShort,Under a person's name: they are owed the amount beside it.,Gets back,ফেরত পাবেন,,
 costOwesShort,Under a person's name: they owe the amount beside it.,Owes,দেবেন,,
 helpMoreDetails,"Help screen: a toggle under the emergency call buttons that shows the country's other emergency numbers (coast guard, roadside help ...). Keep it short.",More numbers,আরও নম্বর,,
+linaDidChange,"Short bar at the bottom after the AI guide changed something in the app (a trip, budget, expense, ticket ...), with an Undo button next to it. {name} is the guide's name.",{name} made this change.,{name} এই পরিবর্তনটি করেছে।,,

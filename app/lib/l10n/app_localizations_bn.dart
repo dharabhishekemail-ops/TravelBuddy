@@ -1643,4 +1643,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'আরও নম্বর';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name এই পরিবর্তনটি করেছে।';
+  }
 }

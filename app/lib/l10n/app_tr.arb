@@ -458,5 +458,6 @@
   "costDeleteConfirm": "Bu gider kaldırılsın mı?",
   "costGetsBackShort": "Geri alacak",
   "costOwesShort": "Borçlu",
-  "helpMoreDetails": "Diğer numaralar"
+  "helpMoreDetails": "Diğer numaralar",
+  "linaDidChange": "{name} bu değişikliği yaptı."
 }

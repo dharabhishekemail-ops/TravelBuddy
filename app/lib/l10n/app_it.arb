@@ -458,5 +458,6 @@
   "costDeleteConfirm": "Rimuovere questa spesa?",
   "costGetsBackShort": "Riceve",
   "costOwesShort": "Deve",
-  "helpMoreDetails": "Altri numeri"
+  "helpMoreDetails": "Altri numeri",
+  "linaDidChange": "{name} ha fatto questa modifica."
 }

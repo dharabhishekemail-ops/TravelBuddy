@@ -458,5 +458,6 @@
   "costDeleteConfirm": "Hapus pengeluaran ini?",
   "costGetsBackShort": "Mendapat kembali",
   "costOwesShort": "Berutang",
-  "helpMoreDetails": "Nomor lain"
+  "helpMoreDetails": "Nomor lain",
+  "linaDidChange": "{name} membuat perubahan ini."
 }

@@ -1650,4 +1650,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'Nomor lain';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name membuat perubahan ini.';
+  }
 }

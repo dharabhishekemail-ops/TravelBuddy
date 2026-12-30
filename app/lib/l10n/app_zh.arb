@@ -458,5 +458,6 @@
   "costDeleteConfirm": "删除这笔花费？",
   "costGetsBackShort": "可收回",
   "costOwesShort": "欠款",
-  "helpMoreDetails": "更多号码"
+  "helpMoreDetails": "更多号码",
+  "linaDidChange": "{name}做了这项更改。"
 }

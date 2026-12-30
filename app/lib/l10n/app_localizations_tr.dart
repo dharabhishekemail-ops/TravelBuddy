@@ -1645,4 +1645,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'Diğer numaralar';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name bu değişikliği yaptı.';
+  }
 }

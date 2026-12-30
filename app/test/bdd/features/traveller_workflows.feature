@@ -123,3 +123,36 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
     When I add the ticket "Shinkansen" valid today
     And I tap Delete everything and confirm
     Then nothing of mine is left on the phone
+
+  @HUM-03 @DAT-04 @AGT-02
+  Scenario: What Lina changes can be undone in one tap
+    Given a trip to JP called "Tokyo"
+    And the app is open
+    When Lina's action sets a budget of 9000 a night in JPY
+    Then the trip has a budget
+    And I see "Lina made this change."
+    When I tap Undo
+    Then the trip has no budget
+
+  @ACC-05 @UX-01
+  Scenario: Two trips: I choose which one is active, and Today follows
+    Given a trip to JP called "Kyoto"
+    And a trip to IT called "Rome"
+    And the app is open
+    Then Today leads with the trip "Rome"
+    When I make the trip "Kyoto" active from the Trips screen
+    Then Today leads with the trip "Kyoto"
+
+  @INT-01 @INT-02 @GLB-03
+  Scenario Outline: The interpreter opens with my language and the destination's
+    Given my phone is set to "<phone>"
+    And a trip to <iso> called "<trip>"
+    And the app is open
+    When I open the interpreter
+    Then I speak "<mine>" and they speak "<theirs>"
+
+    Examples:
+      | phone | iso | trip   | mine | theirs |
+      | bn-BD | RU  | Moscow | bn   | ru     |
+      | pt-BR | JP  | Tokyo  | pt   | ja     |
+      | ar-EG | FR  | Paris  | ar   | fr     |

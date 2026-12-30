@@ -458,5 +458,6 @@
   "costDeleteConfirm": "ลบค่าใช้จ่ายนี้ไหม",
   "costGetsBackShort": "ได้คืน",
   "costOwesShort": "ค้างจ่าย",
-  "helpMoreDetails": "หมายเลขอื่น"
+  "helpMoreDetails": "หมายเลขอื่น",
+  "linaDidChange": "{name} เปลี่ยนสิ่งนี้แล้ว"
 }

@@ -458,5 +458,6 @@
   "costDeleteConfirm": "Удалить этот расход?",
   "costGetsBackShort": "Получит",
   "costOwesShort": "Должен",
-  "helpMoreDetails": "Другие номера"
+  "helpMoreDetails": "Другие номера",
+  "linaDidChange": "{name} внесла это изменение."
 }

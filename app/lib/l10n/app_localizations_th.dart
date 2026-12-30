@@ -1638,4 +1638,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'หมายเลขอื่น';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name เปลี่ยนสิ่งนี้แล้ว';
+  }
 }

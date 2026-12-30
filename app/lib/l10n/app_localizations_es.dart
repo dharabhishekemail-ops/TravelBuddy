@@ -1655,4 +1655,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'Más números';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name hizo este cambio.';
+  }
 }

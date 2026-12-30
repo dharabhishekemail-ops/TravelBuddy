@@ -1659,4 +1659,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'Другие номера';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name внесла это изменение.';
+  }
 }

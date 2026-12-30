@@ -1646,4 +1646,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'More numbers';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name made this change.';
+  }
 }

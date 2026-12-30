@@ -1603,4 +1603,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helpMoreDetails => '다른 번호';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name이(가) 이렇게 바꿨어요.';
+  }
 }

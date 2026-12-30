@@ -2319,5 +2319,14 @@
   "helpMoreDetails": "More numbers",
   "@helpMoreDetails": {
     "description": "Help screen: a toggle under the emergency call buttons that shows the country's other emergency numbers (coast guard, roadside help ...). Keep it short."
+  },
+  "linaDidChange": "{name} made this change.",
+  "@linaDidChange": {
+    "description": "Short bar at the bottom after the AI guide changed something in the app (a trip, budget, expense, ticket ...), with an Undo button next to it. {name} is the guide's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

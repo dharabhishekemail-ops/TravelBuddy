@@ -458,5 +458,6 @@
   "costDeleteConfirm": "Xóa khoản chi này?",
   "costGetsBackShort": "Nhận lại",
   "costOwesShort": "Còn nợ",
-  "helpMoreDetails": "Số khác"
+  "helpMoreDetails": "Số khác",
+  "linaDidChange": "{name} đã thực hiện thay đổi này."
 }

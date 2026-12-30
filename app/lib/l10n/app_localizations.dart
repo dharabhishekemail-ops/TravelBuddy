@@ -2879,6 +2879,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More numbers'**
   String get helpMoreDetails;
+
+  /// Short bar at the bottom after the AI guide changed something in the app (a trip, budget, expense, ticket ...), with an Undo button next to it. {name} is the guide's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} made this change.'**
+  String linaDidChange(String name);
 }
 
 class _AppLocalizationsDelegate

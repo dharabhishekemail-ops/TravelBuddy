@@ -458,5 +458,6 @@
   "costDeleteConfirm": "Diese Ausgabe entfernen?",
   "costGetsBackShort": "Bekommt zurück",
   "costOwesShort": "Schuldet",
-  "helpMoreDetails": "Weitere Nummern"
+  "helpMoreDetails": "Weitere Nummern",
+  "linaDidChange": "{name} hat das geändert."
 }

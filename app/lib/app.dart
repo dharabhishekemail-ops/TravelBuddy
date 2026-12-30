@@ -13,6 +13,7 @@ import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
 import 'screens/welcome_screen.dart';
 import 'shell/home_shell.dart';
+import 'core/lina_undo.dart';
 import 'guide/lina_call.dart';
 import 'theme/tb_layout.dart';
 import 'theme/tb_theme.dart';
@@ -152,9 +153,11 @@ class TravelBuddyApp extends StatelessWidget {
                               style: withIcon(theme.textButtonTheme.style),
                             ),
                           ),
-                          child: LinaCallLayer(
-                            call: LinaCallScope.maybeOf(context)!,
-                            child: child!,
+                          child: LinaUndo(
+                            child: LinaCallLayer(
+                              call: LinaCallScope.maybeOf(context)!,
+                              child: child!,
+                            ),
                           ),
                         ),
                       ),

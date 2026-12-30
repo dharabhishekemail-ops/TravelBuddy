@@ -1580,6 +1580,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get helpMoreDetails => '更多号码';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name做了这项更改。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3157,4 +3162,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get helpMoreDetails => '更多號碼';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name做了這項更改。';
+  }
 }

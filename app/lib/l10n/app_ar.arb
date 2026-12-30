@@ -458,5 +458,6 @@
   "costDeleteConfirm": "إزالة هذا المصروف؟",
   "costGetsBackShort": "يستردّ",
   "costOwesShort": "عليه",
-  "helpMoreDetails": "أرقام أخرى"
+  "helpMoreDetails": "أرقام أخرى",
+  "linaDidChange": "أجرت {name} هذا التغيير."
 }

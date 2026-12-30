@@ -458,5 +458,6 @@
   "costDeleteConfirm": "이 경비를 삭제할까요?",
   "costGetsBackShort": "돌려받음",
   "costOwesShort": "줘야 함",
-  "helpMoreDetails": "다른 번호"
+  "helpMoreDetails": "다른 번호",
+  "linaDidChange": "{name}이(가) 이렇게 바꿨어요."
 }

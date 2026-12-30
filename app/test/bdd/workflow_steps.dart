@@ -78,6 +78,69 @@ const _devices = {
 };
 
 final workflowSteps = <StepDef>[
+  StepDef(
+    RegExp(r"^Lina's action sets a budget of (\d+) a night in (\w{3})$"),
+    (t, a) async {
+      await actions(t).invoke('trip.budget', {
+        'tripId': w.trips.active!.id,
+        'currency': a[1],
+        'stayPerNight': int.parse(a[0]),
+      }, origin: ActionOrigin.model);
+      await t.pumpAndSettle();
+    },
+  ),
+  StepDef(RegExp(r'^the trip has a budget$'), (t, a) async {
+    expect(w.trips.active!.budget, isNotNull);
+  }),
+  StepDef(RegExp(r'^the trip has no budget$'), (t, a) async {
+    expect(w.trips.active!.budget, isNull);
+  }),
+  StepDef(RegExp(r'^I tap Undo$'), (t, a) async {
+    await t.tap(find.byKey(const Key('lina-undo')));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^Today leads with the trip "(.+)"$'), (t, a) async {
+    await t.tap(find.byKey(const Key('tab-companion')));
+    await t.pumpAndSettle();
+    expect(t.widget<Text>(find.byKey(const Key('companion-trip'))).data, a[0]);
+  }),
+  StepDef(RegExp(r'^I make the trip "(.+)" active from the Trips screen$'), (
+    t,
+    a,
+  ) async {
+    await t.tap(find.byKey(const Key('tab-trip')));
+    await t.pumpAndSettle();
+    final trip = w.trips.trips.firstWhere((x) => x.title == a[0]);
+    await _tap(t, Key('trip-activate-${trip.id}'));
+  }),
+  StepDef(RegExp(r'^I open the interpreter$'), (t, a) async {
+    openConversation(
+      shell(t),
+      worker: FakeWorker().client(),
+      interpreter: true,
+    );
+    await t.pumpAndSettle();
+    await _files(t);
+  }),
+  StepDef(RegExp(r'^I speak "(.+)" and they speak "(.+)"$'), (t, a) async {
+    for (final (key, code) in [
+      ('interp-mine', a[0]),
+      ('interp-theirs', a[1]),
+    ]) {
+      expect(
+        find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.byWidgetPredicate(
+            (x) =>
+                x is DropdownButtonFormField<String> &&
+                (x.key as ValueKey?)?.value == code,
+          ),
+        ),
+        findsOneWidget,
+        reason: '$key should be $code',
+      );
+    }
+  }),
   // ------------------------------------------- activated pending scenarios
   StepDef(RegExp(r'^four friends share a dinner of 12,000 yen paid by me$'), (
     t,

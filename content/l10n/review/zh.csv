@@ -458,3 +458,4 @@ costDeleteConfirm,Delete confirmation.,Remove this expense?,删除这笔花费�
 costGetsBackShort,Under a person's name: they are owed the amount beside it.,Gets back,可收回,,
 costOwesShort,Under a person's name: they owe the amount beside it.,Owes,欠款,,
 helpMoreDetails,"Help screen: a toggle under the emergency call buttons that shows the country's other emergency numbers (coast guard, roadside help ...). Keep it short.",More numbers,更多号码,,
+linaDidChange,"Short bar at the bottom after the AI guide changed something in the app (a trip, budget, expense, ticket ...), with an Undo button next to it. {name} is the guide's name.",{name} made this change.,{name}做了这项更改。,,

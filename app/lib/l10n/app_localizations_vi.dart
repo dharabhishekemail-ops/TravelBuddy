@@ -1646,4 +1646,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get helpMoreDetails => 'Số khác';
+
+  @override
+  String linaDidChange(String name) {
+    return '$name đã thực hiện thay đổi này.';
+  }
 }
