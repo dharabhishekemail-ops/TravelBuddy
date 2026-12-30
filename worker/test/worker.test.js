@@ -35,7 +35,7 @@ test('health says what is configured, never a secret', async () => {
 });
 
 test('live conversation is off unless explicitly on, and caps default to none', async () => {
-  assert.deepEqual(settings({}), { liveEnabled: false, model: 'gemini-4-live', dailyCap: 0, installCap: 0,
+  assert.deepEqual(settings({}), { liveEnabled: false, model: 'gemini-4-live', search: false, dailyCap: 0, installCap: 0,
     ipTokenCap: 0, ipInstallCap: 0, faceEnabled: false, faceDailyCap: 0, faceInstallCap: 0, faceSeconds: 0 });
   for (const value of [undefined, '', 'yes', 'TRUE', 'false']) {
     const res = await askToken(env({ LIVE_ENABLED: value }), fakeGoogle());
