@@ -123,6 +123,12 @@ class LiveSession extends ChangeNotifier {
   String linaCaption = '';
   String travelerCaption = '';
 
+  /// When Lina searched Google for this turn: the pages her answer used and
+  /// the searches she ran.  Google's terms ask that answers from a search are
+  /// shown with its search suggestions (at most five), unchanged.
+  List<({String title, Uri uri})> sources = const [];
+  List<String> searchQueries = const [];
+
   /// Action calls Lina made in this conversation, latest last.
   final List<ActionOutcome> outcomes = [];
 
@@ -266,7 +272,11 @@ class LiveSession extends ChangeNotifier {
       _turnDone = false;
       linaCaption = '';
       travelerCaption = '';
+      sources = const [];
+      searchQueries = const [];
     }
+    final grounding = (c['groundingMetadata'] as Map?)?.cast<String, Object?>();
+    if (grounding != null) _onGrounding(grounding);
     if (heard != null && heard.isNotEmpty) {
       travelerCaption += heard;
       notifyListeners();
@@ -293,6 +303,30 @@ class LiveSession extends ChangeNotifier {
   }
 
   bool _turnDone = false;
+
+  /// Reads where an answer came from: Google's grounding metadata (field
+  /// names as in the Gemini API: groundingChunks[].web.uri/title,
+  /// webSearchQueries).  Only https pages are kept.
+  void _onGrounding(Map<String, Object?> g) {
+    final found = [...sources];
+    for (final chunk in (g['groundingChunks'] as List?) ?? const []) {
+      final web = ((chunk as Map?)?['web'] as Map?)?.cast<String, Object?>();
+      final uri = Uri.tryParse('${web?['uri'] ?? ''}');
+      if (uri == null || uri.scheme != 'https') continue;
+      if (found.any((s) => s.uri == uri)) continue;
+      final title = '${web?['title'] ?? ''}'.trim();
+      found.add((title: title.isEmpty ? uri.host : title, uri: uri));
+    }
+    final queries = [
+      ...searchQueries,
+      for (final q in (g['webSearchQueries'] as List?) ?? const [])
+        if (q is String && q.trim().isNotEmpty && !searchQueries.contains(q))
+          q.trim(),
+    ];
+    sources = found.take(8).toList();
+    searchQueries = queries.take(5).toList();
+    notifyListeners();
+  }
 
   Future<void> _onToolCall(Map<String, Object?> call) async {
     final calls = (call['functionCalls'] as List?) ?? const [];

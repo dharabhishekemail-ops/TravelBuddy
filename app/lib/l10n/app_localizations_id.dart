@@ -1655,4 +1655,39 @@ class AppLocalizationsId extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name membuat perubahan ini.';
   }
+
+  @override
+  String get tripPlan => 'Rencana';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'Cara ke sana';
+
+  @override
+  String planDay(int n) {
+    return 'Hari $n';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return 'Dicari oleh $name pada $date. Tempat, jam, dan harga bisa berubah: periksa sebelum memesan atau pergi.';
+  }
+
+  @override
+  String get planSources => 'Sumber';
+
+  @override
+  String get convSearchSuggestions => 'Saran penelusuran dari Google';
+
+  @override
+  String get planRemove => 'Hapus rencana';
 }

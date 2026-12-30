@@ -479,6 +479,91 @@ List<AppAction> tripActions(TripBook book) => [
   ),
   AppAction(
     const ActionSpec(
+      name: 'trip.setPlan',
+      description:
+          'Saves the day-by-day plan you researched with the traveler on a '
+          'trip, so it is on the trip screen: a short summary, how to get '
+          'there, one text per day in order, and the web pages the facts '
+          'came from.  Replaces the trip\'s plan; clear removes it.  Write '
+          'what you said, in the traveler\'s language.',
+      risk: ActionRisk.change,
+      params: [
+        _tripId,
+        ParamSpec('summary', ParamKind.text, 'One or two sentences.'),
+        ParamSpec(
+          'gettingThere',
+          ParamKind.text,
+          'How to get there: modes, rough times and costs.',
+        ),
+        ParamSpec(
+          'days',
+          ParamKind.textList,
+          'One text per day, first day first: places, times, tips.',
+        ),
+        ParamSpec('sources', ParamKind.textList, 'https links used.'),
+        ParamSpec('clear', ParamKind.flag, 'Remove the plan.'),
+      ],
+    ),
+    (a) async {
+      final old = book.trip(a.need<String>('tripId'));
+      if (old == null) throw ArgumentError.value(a.get('tripId'), 'tripId');
+      TripPlan? plan;
+      if (a.get<bool>('clear') != true) {
+        String clip(String? t) {
+          final v = (t ?? '').trim();
+          return v.length > TripPlan.maxText
+              ? v.substring(0, TripPlan.maxText)
+              : v;
+        }
+
+        final days = [
+          for (final d in a.get<List<String>>('days') ?? const <String>[])
+            if (d.trim().isNotEmpty) clip(d),
+        ];
+        final summary = clip(a.get<String>('summary'));
+        if (days.isEmpty && summary.isEmpty) {
+          throw ArgumentError.value(
+            null,
+            'days',
+            'a plan needs a day or a summary',
+          );
+        }
+        if (days.length > TripPlan.maxDays) {
+          throw ArgumentError.value(days.length, 'days', 'at most 30');
+        }
+        plan = TripPlan(
+          summary: summary,
+          gettingThere: clip(a.get<String>('gettingThere')),
+          days: days,
+          // Only web links: nothing else is opened from the plan.
+          sources: [
+            for (final u in a.get<List<String>>('sources') ?? const <String>[])
+              if (Uri.tryParse(u.trim())?.scheme == 'https') u.trim(),
+          ].take(10).toList(),
+          madeAt: a.now,
+        );
+      }
+      final updated = await book.updateTrip(old.copyWith(plan: () => plan));
+      return ActionResult(
+        facts: {
+          ..._tripFacts(updated, book.active),
+          'planDays': plan?.days.length ?? 0,
+        },
+        // The plan opens, so the traveler sees what Lina just said.
+        show: plan == null
+            ? Presentation(AppScreen.trip, id: updated.id)
+            : Presentation(AppScreen.tripPlan, id: updated.id),
+        undoable: () => _same(book.trip(old.id), updated),
+        undo: () async {
+          if (!_same(book.trip(old.id), updated)) return false;
+          await book.updateTrip(old);
+          return true;
+        },
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
       name: 'expense.save',
       description:
           'Adds or changes a shared expense of a trip (GRP-02).  amount is '

@@ -18,13 +18,15 @@
       "walletFieldTitle",
       "budgetOpen",
       "budgetCardTotal",
-      "costRate"
+      "costRate",
+      "tripPlan"
     ],
     "es": [
       "fieldCapital",
       "valueNo",
       "budgetSubtotal",
-      "budgetTotal"
+      "budgetTotal",
+      "tripPlan"
     ],
     "fr": [
       "emergencyPolice",
@@ -34,7 +36,8 @@
       "walletKindPass",
       "walletKindDocument",
       "budgetOpen",
-      "budgetTotal"
+      "budgetTotal",
+      "planSources"
     ],
     "it": [
       "valueNo",
@@ -52,6 +55,9 @@
       "walletKindPass",
       "budgetSubtotal",
       "budgetTotal"
+    ],
+    "tr": [
+      "tripPlan"
     ]
   },
   "locales": [

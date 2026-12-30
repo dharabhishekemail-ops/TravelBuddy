@@ -459,5 +459,13 @@
   "costGetsBackShort": "受け取る",
   "costOwesShort": "支払う",
   "helpMoreDetails": "その他の番号",
-  "linaDidChange": "{name}がこの変更をしました。"
+  "linaDidChange": "{name}がこの変更をしました。",
+  "tripPlan": "プラン",
+  "tripPlanDays": "{count, plural, other{{count}日間}}",
+  "planGettingThere": "アクセス",
+  "planDay": "{n}日目",
+  "planNote": "{name}が{date}に調べました。場所・時間・料金は変わることがあります。予約や外出の前にご確認ください。",
+  "planSources": "情報源",
+  "convSearchSuggestions": "Google の検索候補",
+  "planRemove": "プランを削除"
 }

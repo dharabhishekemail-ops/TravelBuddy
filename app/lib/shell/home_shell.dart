@@ -25,6 +25,7 @@ import '../safety/ride_screens.dart';
 import '../trips/expenses_screen.dart';
 import '../theme/tb_theme.dart';
 import '../wallet/wallet_screens.dart';
+import '../trips/plan_screen.dart';
 
 /// The top-level destinations (direction B, DESIGN.md): Today, Trips, the
 /// guide in the middle, Wallet and Help; More sits behind the gear at the top.
@@ -149,6 +150,13 @@ class _HomeShellState extends State<HomeShell> {
           _go(HomeTab.wallet);
         case AppScreen.walletItem:
           push(WalletItemView(itemId: id!));
+        case AppScreen.tripPlan:
+          // A trip without a plan (or an unknown one) shows the trips.
+          if (id != null && TripScope.of(context).trip(id)?.plan != null) {
+            push(TripPlanScreen(tripId: id));
+          } else {
+            _go(HomeTab.trip);
+          }
         case AppScreen.expenses:
           push(ExpensesScreen(tripId: id!));
         case AppScreen.rides:

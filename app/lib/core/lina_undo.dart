@@ -58,25 +58,45 @@ class _LinaUndoState extends State<LinaUndo> {
       ..showSnackBar(
         SnackBar(
           key: const Key('lina-undo-bar'),
-          content: Text(l.linaDidChange(guideNameOf(context))),
           duration: const Duration(seconds: 8),
-          action: SnackBarAction(
-            key: const Key('lina-undo'),
-            label: l.actionUndo,
-            onPressed: () async {
-              if (!record.canUndo) {
-                messenger.showSnackBar(
-                  SnackBar(content: Text(l.undoChangedSince)),
-                );
-                return;
-              }
-              final back = await _registry!
-                  .undo(record)
-                  .catchError((Object _) => false);
-              if (!back) {
-                messenger.showSnackBar(SnackBar(content: Text(l.saveFailed)));
-              }
-            },
+          // The message and the button both wrap: Flutter's own snack-bar
+          // action is one line, and "Undo" in Bengali at large text ran off
+          // the screen (journey simulation, 30-Dec-2026).
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.linaDidChange(guideNameOf(context))),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: const Key('lina-undo'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context)
+                        .colorScheme
+                        .inversePrimary,
+                  ),
+                  onPressed: () async {
+                    messenger.hideCurrentSnackBar();
+                    if (!record.canUndo) {
+                      messenger.showSnackBar(
+                        SnackBar(content: Text(l.undoChangedSince)),
+                      );
+                      return;
+                    }
+                    final back = await _registry!
+                        .undo(record)
+                        .catchError((Object _) => false);
+                    if (!back) {
+                      messenger.showSnackBar(
+                        SnackBar(content: Text(l.saveFailed)),
+                      );
+                    }
+                  },
+                  child: Text(l.actionUndo, textAlign: TextAlign.end),
+                ),
+              ),
+            ],
           ),
         ),
       );

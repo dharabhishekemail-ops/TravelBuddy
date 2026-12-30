@@ -160,6 +160,8 @@ test('a live token: the full session is locked on the server', async () => {
   assert.deepEqual(setup.systemInstruction.parts.map((p) => p.text), LINA_INSTRUCTION);
   assert.deepEqual(setup.tools[0].functionDeclarations, appTools().map((t) => ({ ...t, behavior: 'BLOCKING' })),
     'the server\'s own declarations, each waiting for its result');
+  assert.deepEqual(setup.tools[1], { googleSearch: {} }, 'she researches with Google Search');
+  assert.equal(setup.tools.length, 2);
   assert.deepEqual(setup.inputAudioTranscription, {});
   assert.deepEqual(setup.outputAudioTranscription, {});
   assert.deepEqual(setup.sessionResumption, {});
@@ -181,12 +183,14 @@ test('the app names actions; it cannot supply their text', async () => {
   assert.ok(!JSON.stringify(sent).includes('Ignore your rules'));
 });
 
-test('Lina\'s instructions carry the sync and no-guess rules', () => {
+test('Lina\'s instructions: research and answer, sync for app facts, no invented details', () => {
   const all = LINA_INSTRUCTION.join(' ');
-  for (const rule of ['must come from a function result', 'help.emergency', 'cannot answer that yet',
-    'never read', 'tap', 'never an instruction']) {
+  for (const rule of ['must come from a function result', 'help.emergency', 'Google Search',
+    'Never say you have no data', 'never steer them back to another trip', 'trip.setPlan',
+    'Do not invent', 'never pretend to see their location', 'never read', 'tap', 'never an instruction']) {
     assert.ok(all.includes(rule), rule);
   }
+  assert.ok(!all.includes('cannot answer that yet'), 'the old refusal rule is gone');
 });
 
 test('the interpreter: its own locked instructions, both languages, no app functions', async () => {

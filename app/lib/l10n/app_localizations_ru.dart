@@ -1664,4 +1664,42 @@ class AppLocalizationsRu extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name внесла это изменение.';
   }
+
+  @override
+  String get tripPlan => 'План';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'Как добраться';
+
+  @override
+  String planDay(int n) {
+    return 'День $n';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$name нашла это $date. Места, время и цены могут меняться: проверьте перед бронированием или поездкой.';
+  }
+
+  @override
+  String get planSources => 'Источники';
+
+  @override
+  String get convSearchSuggestions => 'Подсказки поиска Google';
+
+  @override
+  String get planRemove => 'Удалить план';
 }

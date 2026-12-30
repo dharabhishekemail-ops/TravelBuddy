@@ -79,6 +79,56 @@ const _devices = {
 
 final workflowSteps = <StepDef>[
   StepDef(
+    RegExp(
+      r'^Lina makes a trip to Pondicherry and saves a 3-day plan with how to get there from Kolkata$',
+    ),
+    (t, a) async {
+      await ensureApp(t);
+      final made = await actions(t).invoke('trip.create', {
+        'title': 'পন্ডিচেরি',
+        'destination': 'IN',
+        'place': 'Puducherry',
+        'start': '2027-02-12',
+        'end': '2027-02-14',
+      }, origin: ActionOrigin.model);
+      expect(made, isA<ActionDone>());
+      final id = w.trips.active!.id;
+      final saved = await actions(t).invoke('trip.setPlan', {
+        'tripId': id,
+        'summary': 'সমুদ্র, ফরাসি কোয়ার্টার আর অরোভিলে তিনটি সহজ দিন।',
+        'gettingThere': 'কলকাতা থেকে চেন্নাই বিমানে প্রায় ২ ঘণ্টা ১৫ মিনিট, তারপর সড়কপথে প্রায় ৩ ঘণ্টা।',
+        'days': [
+          'প্রমেনাড বিচে সূর্যোদয়, ফরাসি কোয়ার্টারে হাঁটা।',
+          'অরোভিল ও মাতৃমন্দির দর্শন, প্যারাডাইস বিচ।',
+          'শ্রী অরবিন্দ আশ্রম, তারপর ফেরা।',
+        ],
+        'sources': ['https://www.incredibleindia.gov.in/'],
+      }, origin: ActionOrigin.model);
+      expect(saved, isA<ActionDone>());
+      await t.pumpAndSettle();
+    },
+  ),
+  StepDef(
+    RegExp(r'^the plan opens with 3 days, how to get there and its sources$'),
+    (t, a) async {
+      expect(find.byType(TripPlanScreen).hitTestable(), findsOneWidget);
+      await _show(t, const Key('plan-getting-there'));
+      for (var i = 1; i <= 3; i++) {
+        await _show(t, Key('plan-day-$i'));
+      }
+      await _show(t, const Key('plan-source-0'));
+      await _show(t, const Key('plan-note'));
+    },
+  ),
+  StepDef(RegExp(r'^the trip card shows a 3-day plan$'), (t, a) async {
+    Navigator.of(t.element(find.byType(TripPlanScreen))).pop();
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('tab-trip')));
+    await t.pumpAndSettle();
+    await _show(t, Key('trip-plan-${w.trips.active!.id}'));
+    expect(w.trips.active!.plan!.days, hasLength(3));
+  }),
+  StepDef(
     RegExp(r"^Lina's action sets a budget of (\d+) a night in (\w{3})$"),
     (t, a) async {
       await actions(t).invoke('trip.budget', {

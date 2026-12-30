@@ -459,5 +459,13 @@
   "costGetsBackShort": "Nhận lại",
   "costOwesShort": "Còn nợ",
   "helpMoreDetails": "Số khác",
-  "linaDidChange": "{name} đã thực hiện thay đổi này."
+  "linaDidChange": "{name} đã thực hiện thay đổi này.",
+  "tripPlan": "Lịch trình",
+  "tripPlanDays": "{count, plural, other{{count} ngày}}",
+  "planGettingThere": "Cách đến",
+  "planDay": "Ngày {n}",
+  "planNote": "{name} đã tìm hiểu vào {date}. Địa điểm, giờ và giá có thể thay đổi: hãy kiểm tra trước khi đặt hoặc đi.",
+  "planSources": "Nguồn",
+  "convSearchSuggestions": "Gợi ý tìm kiếm từ Google",
+  "planRemove": "Xóa lịch trình"
 }

@@ -459,5 +459,13 @@
   "costGetsBackShort": "可收回",
   "costOwesShort": "欠款",
   "helpMoreDetails": "更多號碼",
-  "linaDidChange": "{name}做了這項更改。"
+  "linaDidChange": "{name}做了這項更改。",
+  "tripPlan": "行程",
+  "tripPlanDays": "{count, plural, other{{count} 天}}",
+  "planGettingThere": "如何前往",
+  "planDay": "第 {n} 天",
+  "planNote": "由{name}於{date}查找。地點、時間和價格可能變動：預訂或出發前請核實。",
+  "planSources": "來源",
+  "convSearchSuggestions": "Google 搜尋建議",
+  "planRemove": "刪除行程"
 }

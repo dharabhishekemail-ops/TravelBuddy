@@ -1651,4 +1651,39 @@ class AppLocalizationsVi extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name đã thực hiện thay đổi này.';
   }
+
+  @override
+  String get tripPlan => 'Lịch trình';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'Cách đến';
+
+  @override
+  String planDay(int n) {
+    return 'Ngày $n';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$name đã tìm hiểu vào $date. Địa điểm, giờ và giá có thể thay đổi: hãy kiểm tra trước khi đặt hoặc đi.';
+  }
+
+  @override
+  String get planSources => 'Nguồn';
+
+  @override
+  String get convSearchSuggestions => 'Gợi ý tìm kiếm từ Google';
+
+  @override
+  String get planRemove => 'Xóa lịch trình';
 }

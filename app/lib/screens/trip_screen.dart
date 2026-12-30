@@ -15,6 +15,7 @@ import '../trips/trip_editor.dart';
 import '../core/action_registry.dart';
 import '../core/presenter.dart';
 import '../widgets/tb_rows.dart';
+import '../trips/plan_screen.dart';
 
 /// The traveler's trips (ACC-01, ACC-04, ACC-05).  Routes and the next step
 /// arrive in WP-15.
@@ -311,6 +312,18 @@ class _TripCardState extends State<_TripCard> {
             onTap: () => push(ExpensesScreen(tripId: trip.id)),
           ),
           divider(),
+          if (trip.plan case final plan?) ...[
+            TbRow(
+              key: Key('trip-plan-${trip.id}'),
+              icon: Icons.map_outlined,
+              title: l.tripPlan,
+              subtitle: plan.days.isEmpty
+                  ? plan.summary
+                  : l.tripPlanDays(plan.days.length),
+              onTap: () => push(TripPlanScreen(tripId: trip.id)),
+            ),
+            divider(),
+          ],
           TbRow(
             key: Key('trip-budget-${trip.id}'),
             icon: Icons.savings_outlined,

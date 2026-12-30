@@ -459,5 +459,13 @@
   "costGetsBackShort": "Получит",
   "costOwesShort": "Должен",
   "helpMoreDetails": "Другие номера",
-  "linaDidChange": "{name} внесла это изменение."
+  "linaDidChange": "{name} внесла это изменение.",
+  "tripPlan": "План",
+  "tripPlanDays": "{count, plural, one{{count} день} few{{count} дня} many{{count} дней} other{{count} дня}}",
+  "planGettingThere": "Как добраться",
+  "planDay": "День {n}",
+  "planNote": "{name} нашла это {date}. Места, время и цены могут меняться: проверьте перед бронированием или поездкой.",
+  "planSources": "Источники",
+  "convSearchSuggestions": "Подсказки поиска Google",
+  "planRemove": "Удалить план"
 }

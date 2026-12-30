@@ -116,6 +116,7 @@ class Trip {
     this.localLanguage,
     this.budget,
     this.costs,
+    this.plan,
     this.revision = 1,
   });
 
@@ -145,6 +146,9 @@ class Trip {
   /// Shared costs (GRP-02).
   final TripCosts? costs;
 
+  /// The day-by-day plan Lina researched with the traveler (AGT-01, AGT-02).
+  final TripPlan? plan;
+
   /// Increases on every saved change, so later stages can apply updates once.
   final int revision;
 
@@ -167,6 +171,7 @@ class Trip {
     String? Function()? localLanguage,
     TripBudget? Function()? budget,
     TripCosts? Function()? costs,
+    TripPlan? Function()? plan,
   }) => Trip(
     id: id,
     title: title ?? this.title,
@@ -179,6 +184,7 @@ class Trip {
     localLanguage: localLanguage == null ? this.localLanguage : localLanguage(),
     budget: budget == null ? this.budget : budget(),
     costs: costs == null ? this.costs : costs(),
+    plan: plan == null ? this.plan : plan(),
     revision: revision + 1,
   );
 
@@ -195,6 +201,7 @@ class Trip {
     // Only when set, so trips without one are stored exactly as before.
     if (budget != null) 'budget': budget!.toJson(),
     if (costs != null) 'costs': costs!.toJson(),
+    if (plan != null) 'plan': plan!.toJson(),
     'revision': revision,
   };
 
@@ -226,6 +233,13 @@ class Trip {
         c.cast<String, Object?>(),
       ),
       _ => throw const FormatException('bad costs'),
+    },
+    plan: switch (j['plan']) {
+      null => null,
+      final Map<Object?, Object?> p => TripPlan.fromJson(
+        p.cast<String, Object?>(),
+      ),
+      _ => throw const FormatException('bad plan'),
     },
     revision: (j['revision'] as int?) ?? 1,
   );
@@ -504,4 +518,48 @@ class TripExpense {
     }
     if (paidBy.isEmpty) throw const FormatException('paidBy');
   }
+}
+
+/// A trip's plan as Lina researched it with the traveler (AGT-01, AGT-02):
+/// a short summary, how to get there, one entry per day, and where the facts
+/// came from, with the time it was made.  The traveler sees exactly what she
+/// says (HUM-03); places, routes and times are from her search, so the plan
+/// says when it was made and to check bookings and opening hours.
+class TripPlan {
+  TripPlan({
+    required this.summary,
+    required this.days,
+    this.gettingThere = '',
+    this.sources = const [],
+    required this.madeAt,
+  });
+
+  static const maxDays = 30;
+  static const maxText = 2000;
+
+  final String summary;
+  final String gettingThere;
+
+  /// One text per day, in order ("Day 1" is the first).
+  final List<String> days;
+
+  /// Web pages the facts came from (https links).
+  final List<String> sources;
+  final DateTime madeAt;
+
+  Map<String, Object?> toJson() => {
+    'summary': summary,
+    'gettingThere': gettingThere,
+    'days': days,
+    'sources': sources,
+    'madeAt': madeAt.toUtc().toIso8601String(),
+  };
+
+  factory TripPlan.fromJson(Map<String, Object?> j) => TripPlan(
+    summary: (j['summary'] as String?) ?? '',
+    gettingThere: (j['gettingThere'] as String?) ?? '',
+    days: [for (final d in (j['days'] as List?) ?? const []) d as String],
+    sources: [for (final x in (j['sources'] as List?) ?? const []) x as String],
+    madeAt: DateTime.parse(j['madeAt']! as String),
+  );
 }

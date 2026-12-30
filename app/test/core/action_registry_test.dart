@@ -445,6 +445,7 @@ void main() {
         'trip.update',
         'trip.setActive',
         'trip.budget',
+        'trip.setPlan',
         'expense.save',
         'expense.delete',
         'guide.setName',

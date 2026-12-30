@@ -1585,6 +1585,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name做了这项更改。';
   }
+
+  @override
+  String get tripPlan => '行程';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => '如何前往';
+
+  @override
+  String planDay(int n) {
+    return '第 $n 天';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '由$name于$date查找。地点、时间和价格可能变化：预订或出发前请核实。';
+  }
+
+  @override
+  String get planSources => '来源';
+
+  @override
+  String get convSearchSuggestions => 'Google 搜索建议';
+
+  @override
+  String get planRemove => '删除行程';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3167,4 +3202,39 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String linaDidChange(String name) {
     return '$name做了這項更改。';
   }
+
+  @override
+  String get tripPlan => '行程';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => '如何前往';
+
+  @override
+  String planDay(int n) {
+    return '第 $n 天';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '由$name於$date查找。地點、時間和價格可能變動：預訂或出發前請核實。';
+  }
+
+  @override
+  String get planSources => '來源';
+
+  @override
+  String get convSearchSuggestions => 'Google 搜尋建議';
+
+  @override
+  String get planRemove => '刪除行程';
 }

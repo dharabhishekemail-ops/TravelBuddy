@@ -459,5 +459,13 @@
   "costGetsBackShort": "वापस मिलेगा",
   "costOwesShort": "देना है",
   "helpMoreDetails": "और नंबर",
-  "linaDidChange": "{name} ने यह बदलाव किया।"
+  "linaDidChange": "{name} ने यह बदलाव किया।",
+  "tripPlan": "योजना",
+  "tripPlanDays": "{count, plural, =1{1 दिन} other{{count} दिन}}",
+  "planGettingThere": "कैसे पहुँचें",
+  "planDay": "दिन {n}",
+  "planNote": "{name} ने {date} को खोजा। जगहें, समय और दाम बदल सकते हैं: बुकिंग या जाने से पहले जाँच लें।",
+  "planSources": "स्रोत",
+  "convSearchSuggestions": "Google के खोज सुझाव",
+  "planRemove": "योजना हटाएँ"
 }

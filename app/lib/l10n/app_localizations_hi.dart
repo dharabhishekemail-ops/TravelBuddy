@@ -1653,4 +1653,40 @@ class AppLocalizationsHi extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name ने यह बदलाव किया।';
   }
+
+  @override
+  String get tripPlan => 'योजना';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'कैसे पहुँचें';
+
+  @override
+  String planDay(int n) {
+    return 'दिन $n';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$name ने $date को खोजा। जगहें, समय और दाम बदल सकते हैं: बुकिंग या जाने से पहले जाँच लें।';
+  }
+
+  @override
+  String get planSources => 'स्रोत';
+
+  @override
+  String get convSearchSuggestions => 'Google के खोज सुझाव';
+
+  @override
+  String get planRemove => 'योजना हटाएँ';
 }

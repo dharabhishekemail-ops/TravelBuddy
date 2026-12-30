@@ -1643,4 +1643,39 @@ class AppLocalizationsTh extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name เปลี่ยนสิ่งนี้แล้ว';
   }
+
+  @override
+  String get tripPlan => 'แผนการเดินทาง';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'วิธีเดินทาง';
+
+  @override
+  String planDay(int n) {
+    return 'วันที่ $n';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$name ค้นหาเมื่อ $date สถานที่ เวลา และราคาอาจเปลี่ยนแปลง โปรดตรวจสอบก่อนจองหรือออกเดินทาง';
+  }
+
+  @override
+  String get planSources => 'แหล่งที่มา';
+
+  @override
+  String get convSearchSuggestions => 'คำแนะนำการค้นหาจาก Google';
+
+  @override
+  String get planRemove => 'ลบแผน';
 }

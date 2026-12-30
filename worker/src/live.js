@@ -41,8 +41,14 @@ export function tokenRequest({ model, tools, language, voice, interpret }, now =
       // BLOCKING: Lina waits for each action's result before she speaks, so she never talks ahead of the
       // facts (on gemini-4-live functions are NON_BLOCKING by default; Live API tools guide, 23-Dec-2026).
       // The interpreter has none: it only interprets.
+      // Google Search lets her research places, routes, hours and prices (30-Dec-2026; Live API tools guide:
+      // "You can combine multiple tools within the Live API").  Free tier: supported at no charge; paid tier:
+      // 5,000 searches a month free, then USD 14 per 1,000 (pricing page, read 30-Dec-2026).
       ...(interpret ? {} : {
-        tools: [{ functionDeclarations: tools.map((t) => ({ ...t, behavior: 'BLOCKING' })) }],
+        tools: [
+          { functionDeclarations: tools.map((t) => ({ ...t, behavior: 'BLOCKING' })) },
+          { googleSearch: {} },
+        ],
       }),
       // Captions of both sides: what Lina says is shown as she says it (CON-02, HUM-03).
       inputAudioTranscription: {},

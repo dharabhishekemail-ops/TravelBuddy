@@ -459,5 +459,13 @@
   "costGetsBackShort": "Mendapat kembali",
   "costOwesShort": "Berutang",
   "helpMoreDetails": "Nomor lain",
-  "linaDidChange": "{name} membuat perubahan ini."
+  "linaDidChange": "{name} membuat perubahan ini.",
+  "tripPlan": "Rencana",
+  "tripPlanDays": "{count, plural, other{{count} hari}}",
+  "planGettingThere": "Cara ke sana",
+  "planDay": "Hari {n}",
+  "planNote": "Dicari oleh {name} pada {date}. Tempat, jam, dan harga bisa berubah: periksa sebelum memesan atau pergi.",
+  "planSources": "Sumber",
+  "convSearchSuggestions": "Saran penelusuran dari Google",
+  "planRemove": "Hapus rencana"
 }

@@ -19,6 +19,7 @@
             "childCard",
             "walletItem",
             "expenses",
+            "tripPlan",
             "rides",
             "ride",
             "interpreter",
@@ -169,6 +170,48 @@
         "clear": {
           "type": "boolean",
           "description": "Remove the budget."
+        }
+      },
+      "required": [
+        "tripId"
+      ]
+    }
+  },
+  {
+    "name": "trip.setPlan",
+    "description": "Saves the day-by-day plan you researched with the traveler on a trip, so it is on the trip screen: a short summary, how to get there, one text per day in order, and the web pages the facts came from.  Replaces the trip's plan; clear removes it.  Write what you said, in the traveler's language.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list."
+        },
+        "summary": {
+          "type": "string",
+          "description": "One or two sentences."
+        },
+        "gettingThere": {
+          "type": "string",
+          "description": "How to get there: modes, rough times and costs."
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "One text per day, first day first: places, times, tips."
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "https links used."
+        },
+        "clear": {
+          "type": "boolean",
+          "description": "Remove the plan."
         }
       },
       "required": [

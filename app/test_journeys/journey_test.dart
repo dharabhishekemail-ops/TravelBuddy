@@ -41,6 +41,7 @@ import 'package:travelbuddy/trips/booking_links.dart';
 import 'package:travelbuddy/trips/budget_screen.dart';
 import 'package:travelbuddy/trips/costs.dart';
 import 'package:travelbuddy/trips/models.dart';
+import 'package:travelbuddy/trips/plan_screen.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
 import 'package:travelbuddy/wallet/wallet_book.dart';
 
@@ -596,6 +597,34 @@ void main() {
           '${trip.title}: $people traveller(s) (expected $wantPeople), local '
               'language ${trip.localLanguage}',
         );
+      });
+
+      // 3b. Lina researches and saves a plan; it opens on screen (AGT-01).
+      await guard('plan', ['AGT-01', 'AGT-02', 'HUM-03'], () async {
+        final o = await actions().invoke('trip.setPlan', {
+          'tripId': trip.id,
+          'summary': '${t.place}: three easy days.',
+          'gettingThere':
+              'From ${home.capital.firstOrNull ?? home.name} by air.',
+          'days': ['${t.place} centre', 'A day trip', 'Markets and home'],
+          'sources': ['https://en.wikipedia.org/wiki/${t.place}'],
+        }, origin: ActionOrigin.model);
+        await tester.pumpAndSettle();
+        final shown = find
+            .byType(TripPlanScreen)
+            .hitTestable()
+            .evaluate()
+            .isNotEmpty;
+        rec(
+          'plan',
+          ['AGT-01', 'AGT-02', 'HUM-03'],
+          o is ActionDone && shown ? 'pass' : 'fail',
+          o is ActionDone
+              ? 'Lina saved a 3-day plan for ${t.place}; the plan screen ${shown ? 'opened' : 'did NOT open'}'
+              : 'the plan was refused: $o',
+        );
+        Navigator.of(ctx()).popUntil((r) => r.isFirst);
+        await tester.pumpAndSettle();
       });
 
       // 4. Today shows the trip.

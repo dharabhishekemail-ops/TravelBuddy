@@ -2885,6 +2885,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} made this change.'**
   String linaDidChange(String name);
+
+  /// Row on the trip card that opens the day-by-day plan the AI guide researched.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get tripPlan;
+
+  /// Under 'Plan': how many days the plan has.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String tripPlanDays(int count);
+
+  /// Heading on the plan screen: how to travel to the destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting there'**
+  String get planGettingThere;
+
+  /// Heading of one day of the plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n}'**
+  String planDay(int n);
+
+  /// Small note on the plan screen. {name} is the AI guide, {date} a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Researched by {name} on {date}. Places, times and prices can change: check before you book or go.'**
+  String planNote(String name, String date);
+
+  /// Heading above the web pages a plan or an answer came from.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get planSources;
+
+  /// Heading above Google Search suggestions shown with the guide's answer (required by Google when it searched).
+  ///
+  /// In en, this message translates to:
+  /// **'Search suggestions from Google'**
+  String get convSearchSuggestions;
+
+  /// Button on the plan screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove plan'**
+  String get planRemove;
 }
 
 class _AppLocalizationsDelegate

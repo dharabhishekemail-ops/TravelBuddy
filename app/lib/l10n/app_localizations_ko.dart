@@ -1608,4 +1608,39 @@ class AppLocalizationsKo extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name이(가) 이렇게 바꿨어요.';
   }
+
+  @override
+  String get tripPlan => '일정';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => '가는 방법';
+
+  @override
+  String planDay(int n) {
+    return '$n일차';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$name이(가) $date에 찾아봤어요. 장소·시간·가격은 바뀔 수 있으니 예약하거나 가기 전에 확인하세요.';
+  }
+
+  @override
+  String get planSources => '출처';
+
+  @override
+  String get convSearchSuggestions => 'Google 검색 추천';
+
+  @override
+  String get planRemove => '일정 삭제';
 }

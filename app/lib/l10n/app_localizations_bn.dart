@@ -1648,4 +1648,40 @@ class AppLocalizationsBn extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name এই পরিবর্তনটি করেছে।';
   }
+
+  @override
+  String get tripPlan => 'পরিকল্পনা';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count দিন',
+      one: '১ দিন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'কীভাবে যাবেন';
+
+  @override
+  String planDay(int n) {
+    return 'দিন $n';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$date তারিখে $name খুঁজে দেখেছে। জায়গা, সময় ও দাম বদলাতে পারে: বুকিং বা যাওয়ার আগে যাচাই করুন।';
+  }
+
+  @override
+  String get planSources => 'সূত্র';
+
+  @override
+  String get convSearchSuggestions => 'Google-এর সার্চ পরামর্শ';
+
+  @override
+  String get planRemove => 'পরিকল্পনা সরান';
 }

@@ -1654,4 +1654,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String linaDidChange(String name) {
     return 'أجرت $name هذا التغيير.';
   }
+
+  @override
+  String get tripPlan => 'الخطة';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'الوصول';
+
+  @override
+  String planDay(int n) {
+    return 'اليوم $n';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return 'بحثت $name في $date. قد تتغير الأماكن والمواعيد والأسعار: تحقّق قبل الحجز أو الذهاب.';
+  }
+
+  @override
+  String get planSources => 'المصادر';
+
+  @override
+  String get convSearchSuggestions => 'اقتراحات البحث من Google';
+
+  @override
+  String get planRemove => 'إزالة الخطة';
 }

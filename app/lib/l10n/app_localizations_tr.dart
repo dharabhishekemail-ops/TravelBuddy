@@ -1650,4 +1650,39 @@ class AppLocalizationsTr extends AppLocalizations {
   String linaDidChange(String name) {
     return '$name bu değişikliği yaptı.';
   }
+
+  @override
+  String get tripPlan => 'Plan';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'Nasıl gidilir';
+
+  @override
+  String planDay(int n) {
+    return '$n. gün';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$name $date tarihinde araştırdı. Yerler, saatler ve fiyatlar değişebilir: rezervasyondan veya gitmeden önce kontrol edin.';
+  }
+
+  @override
+  String get planSources => 'Kaynaklar';
+
+  @override
+  String get convSearchSuggestions => 'Google arama önerileri';
+
+  @override
+  String get planRemove => 'Planı kaldır';
 }

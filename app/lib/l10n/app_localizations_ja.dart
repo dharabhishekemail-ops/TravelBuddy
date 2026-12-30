@@ -1600,4 +1600,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String linaDidChange(String name) {
     return '$nameがこの変更をしました。';
   }
+
+  @override
+  String get tripPlan => 'プラン';
+
+  @override
+  String tripPlanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日間',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planGettingThere => 'アクセス';
+
+  @override
+  String planDay(int n) {
+    return '$n日目';
+  }
+
+  @override
+  String planNote(String name, String date) {
+    return '$nameが$dateに調べました。場所・時間・料金は変わることがあります。予約や外出の前にご確認ください。';
+  }
+
+  @override
+  String get planSources => '情報源';
+
+  @override
+  String get convSearchSuggestions => 'Google の検索候補';
+
+  @override
+  String get planRemove => 'プランを削除';
 }

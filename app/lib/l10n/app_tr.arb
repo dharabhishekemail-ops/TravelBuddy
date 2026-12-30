@@ -459,5 +459,13 @@
   "costGetsBackShort": "Geri alacak",
   "costOwesShort": "Borçlu",
   "helpMoreDetails": "Diğer numaralar",
-  "linaDidChange": "{name} bu değişikliği yaptı."
+  "linaDidChange": "{name} bu değişikliği yaptı.",
+  "tripPlan": "Plan",
+  "tripPlanDays": "{count, plural, other{{count} gün}}",
+  "planGettingThere": "Nasıl gidilir",
+  "planDay": "{n}. gün",
+  "planNote": "{name} {date} tarihinde araştırdı. Yerler, saatler ve fiyatlar değişebilir: rezervasyondan veya gitmeden önce kontrol edin.",
+  "planSources": "Kaynaklar",
+  "convSearchSuggestions": "Google arama önerileri",
+  "planRemove": "Planı kaldır"
 }

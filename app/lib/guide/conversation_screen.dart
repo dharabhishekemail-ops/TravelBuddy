@@ -38,6 +38,7 @@ import 'guide_name.dart';
 import 'interpreter_languages.dart';
 import 'live_guide_voice.dart';
 import 'visemes.dart';
+import '../trips/plan_screen.dart' show openPlanSource;
 
 /// The server and its switches; set by main().  Unset (tests, and before it
 /// is set) means the conversation is not offered.
@@ -667,6 +668,51 @@ class _ConversationScreenState extends State<ConversationScreen> {
                     ? theme.textTheme.headlineSmall
                     : theme.textTheme.titleMedium,
                 textScaler: headingScaler(context),
+              ),
+            ],
+            // Where her answer came from when she searched: Google's search
+            // suggestions (its terms: shown with the answer, unchanged, at
+            // most five; a tap opens Google Search, nothing in between) and
+            // the pages used.
+            if (!interpreter &&
+                live != null &&
+                live.searchQueries.isNotEmpty) ...[
+              const SizedBox(height: TbSpace.gap),
+              Text(l.convSearchSuggestions, style: muted),
+              const SizedBox(height: 6),
+              Wrap(
+                key: const Key('conv-search-suggestions'),
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final q in live.searchQueries.take(5))
+                    ActionChip(
+                      avatar: const Icon(Icons.search, size: 18),
+                      label: Text(q),
+                      onPressed: () => openPlanSource(
+                        Uri.https('www.google.com', '/search', {'q': q}),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+            if (!interpreter && live != null && live.sources.isNotEmpty) ...[
+              const SizedBox(height: TbSpace.gap),
+              Text(l.planSources, style: muted),
+              Wrap(
+                key: const Key('conv-sources'),
+                spacing: 4,
+                children: [
+                  for (final src in live.sources)
+                    TextButton(
+                      onPressed: () => openPlanSource(src.uri),
+                      child: Text(
+                        src.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
               ),
             ],
             // The bilingual card (INT-05): the last translation, large, to

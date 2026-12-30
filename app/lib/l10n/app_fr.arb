@@ -459,5 +459,13 @@
   "costGetsBackShort": "Récupère",
   "costOwesShort": "Doit",
   "helpMoreDetails": "Autres numéros",
-  "linaDidChange": "{name} a fait cette modification."
+  "linaDidChange": "{name} a fait cette modification.",
+  "tripPlan": "Programme",
+  "tripPlanDays": "{count, plural, =1{1 jour} other{{count} jours}}",
+  "planGettingThere": "Comment y aller",
+  "planDay": "Jour {n}",
+  "planNote": "Recherché par {name} le {date}. Lieux, horaires et prix peuvent changer : vérifiez avant de réserver ou d'y aller.",
+  "planSources": "Sources",
+  "convSearchSuggestions": "Suggestions de recherche Google",
+  "planRemove": "Supprimer le programme"
 }

@@ -459,5 +459,13 @@
   "costGetsBackShort": "يستردّ",
   "costOwesShort": "عليه",
   "helpMoreDetails": "أرقام أخرى",
-  "linaDidChange": "أجرت {name} هذا التغيير."
+  "linaDidChange": "أجرت {name} هذا التغيير.",
+  "tripPlan": "الخطة",
+  "tripPlanDays": "{count, plural, =1{يوم واحد} =2{يومان} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
+  "planGettingThere": "الوصول",
+  "planDay": "اليوم {n}",
+  "planNote": "بحثت {name} في {date}. قد تتغير الأماكن والمواعيد والأسعار: تحقّق قبل الحجز أو الذهاب.",
+  "planSources": "المصادر",
+  "convSearchSuggestions": "اقتراحات البحث من Google",
+  "planRemove": "إزالة الخطة"
 }

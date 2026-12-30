@@ -156,3 +156,12 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
       | bn-BD | RU  | Moscow | bn   | ru     |
       | pt-BR | JP  | Tokyo  | pt   | ja     |
       | ar-EG | FR  | Paris  | ar   | fr     |
+
+  @AGT-01 @AGT-02 @HUM-03
+  Scenario: "Plan my trip to Pondicherry": Lina makes the trip and the plan is in the app
+    Given my phone is set to "bn-BD"
+    And the app is open
+    When Lina makes a trip to Pondicherry and saves a 3-day plan with how to get there from Kolkata
+    Then the plan opens with 3 days, how to get there and its sources
+    And the trip card shows a 3-day plan
+    And nothing on the screen is cut off

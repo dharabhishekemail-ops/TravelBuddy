@@ -459,5 +459,13 @@
   "costGetsBackShort": "ได้คืน",
   "costOwesShort": "ค้างจ่าย",
   "helpMoreDetails": "หมายเลขอื่น",
-  "linaDidChange": "{name} เปลี่ยนสิ่งนี้แล้ว"
+  "linaDidChange": "{name} เปลี่ยนสิ่งนี้แล้ว",
+  "tripPlan": "แผนการเดินทาง",
+  "tripPlanDays": "{count, plural, other{{count} วัน}}",
+  "planGettingThere": "วิธีเดินทาง",
+  "planDay": "วันที่ {n}",
+  "planNote": "{name} ค้นหาเมื่อ {date} สถานที่ เวลา และราคาอาจเปลี่ยนแปลง โปรดตรวจสอบก่อนจองหรือออกเดินทาง",
+  "planSources": "แหล่งที่มา",
+  "convSearchSuggestions": "คำแนะนำการค้นหาจาก Google",
+  "planRemove": "ลบแผน"
 }

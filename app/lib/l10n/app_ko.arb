@@ -459,5 +459,13 @@
   "costGetsBackShort": "돌려받음",
   "costOwesShort": "줘야 함",
   "helpMoreDetails": "다른 번호",
-  "linaDidChange": "{name}이(가) 이렇게 바꿨어요."
+  "linaDidChange": "{name}이(가) 이렇게 바꿨어요.",
+  "tripPlan": "일정",
+  "tripPlanDays": "{count, plural, other{{count}일}}",
+  "planGettingThere": "가는 방법",
+  "planDay": "{n}일차",
+  "planNote": "{name}이(가) {date}에 찾아봤어요. 장소·시간·가격은 바뀔 수 있으니 예약하거나 가기 전에 확인하세요.",
+  "planSources": "출처",
+  "convSearchSuggestions": "Google 검색 추천",
+  "planRemove": "일정 삭제"
 }

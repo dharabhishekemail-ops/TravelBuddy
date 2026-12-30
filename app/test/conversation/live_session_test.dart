@@ -349,4 +349,64 @@ void main() {
     await pumpUntil(() => r.session.status == LiveStatus.ended);
     expect(r.session.ended, LiveEnd.lost);
   });
+
+  test('when Lina searched, the pages and Google\'s suggestions are kept for '
+      'the turn, https only, at most five suggestions', () async {
+    final r = await rig();
+    await started(r);
+    r.t.server({
+      'serverContent': {
+        'outputTranscription': {'text': 'Pondicherry has lovely beaches.'},
+        'groundingMetadata': {
+          'webSearchQueries': [
+            'places to visit in Pondicherry',
+            'Kolkata to Pondicherry train',
+            'a',
+            'b',
+            'c',
+            'd',
+          ],
+          'groundingChunks': [
+            {
+              'web': {
+                'uri': 'https://www.incredibleindia.gov.in/x',
+                'title': 'Incredible India',
+              },
+            },
+            {
+              'web': {'uri': 'http://insecure.example/', 'title': 'No'},
+            },
+            {
+              'web': {'uri': 'https://tourism.py.gov.in/', 'title': ''},
+            },
+            {
+              'web': {
+                'uri': 'https://www.incredibleindia.gov.in/x',
+                'title': 'Again',
+              },
+            },
+          ],
+        },
+      },
+    });
+    await pumpUntil(() => r.session.sources.isNotEmpty);
+    expect(r.session.searchQueries, hasLength(5));
+    expect(r.session.searchQueries.first, 'places to visit in Pondicherry');
+    expect(r.session.sources.map((x) => x.title), [
+      'Incredible India',
+      'tourism.py.gov.in',
+    ]);
+    // A new turn starts clean.
+    r.t.server({
+      'serverContent': {'turnComplete': true},
+    });
+    r.t.server({
+      'serverContent': {
+        'inputTranscription': {'text': 'Thanks!'},
+      },
+    });
+    await pumpUntil(() => r.session.travelerCaption == 'Thanks!');
+    expect(r.session.sources, isEmpty);
+    expect(r.session.searchQueries, isEmpty);
+  });
 }

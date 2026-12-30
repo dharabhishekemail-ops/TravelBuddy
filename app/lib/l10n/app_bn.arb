@@ -459,5 +459,13 @@
   "costGetsBackShort": "ফেরত পাবেন",
   "costOwesShort": "দেবেন",
   "helpMoreDetails": "আরও নম্বর",
-  "linaDidChange": "{name} এই পরিবর্তনটি করেছে।"
+  "linaDidChange": "{name} এই পরিবর্তনটি করেছে।",
+  "tripPlan": "পরিকল্পনা",
+  "tripPlanDays": "{count, plural, =1{১ দিন} other{{count} দিন}}",
+  "planGettingThere": "কীভাবে যাবেন",
+  "planDay": "দিন {n}",
+  "planNote": "{date} তারিখে {name} খুঁজে দেখেছে। জায়গা, সময় ও দাম বদলাতে পারে: বুকিং বা যাওয়ার আগে যাচাই করুন।",
+  "planSources": "সূত্র",
+  "convSearchSuggestions": "Google-এর সার্চ পরামর্শ",
+  "planRemove": "পরিকল্পনা সরান"
 }

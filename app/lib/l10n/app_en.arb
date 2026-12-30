@@ -2328,5 +2328,55 @@
         "type": "String"
       }
     }
+  },
+  "tripPlan": "Plan",
+  "@tripPlan": {
+    "description": "Row on the trip card that opens the day-by-day plan the AI guide researched."
+  },
+  "tripPlanDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@tripPlanDays": {
+    "description": "Under 'Plan': how many days the plan has.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planGettingThere": "Getting there",
+  "@planGettingThere": {
+    "description": "Heading on the plan screen: how to travel to the destination."
+  },
+  "planDay": "Day {n}",
+  "@planDay": {
+    "description": "Heading of one day of the plan.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "planNote": "Researched by {name} on {date}. Places, times and prices can change: check before you book or go.",
+  "@planNote": {
+    "description": "Small note on the plan screen. {name} is the AI guide, {date} a date.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planSources": "Sources",
+  "@planSources": {
+    "description": "Heading above the web pages a plan or an answer came from."
+  },
+  "convSearchSuggestions": "Search suggestions from Google",
+  "@convSearchSuggestions": {
+    "description": "Heading above Google Search suggestions shown with the guide's answer (required by Google when it searched)."
+  },
+  "planRemove": "Remove plan",
+  "@planRemove": {
+    "description": "Button on the plan screen."
   }
 }

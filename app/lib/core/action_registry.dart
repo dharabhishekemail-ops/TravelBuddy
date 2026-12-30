@@ -187,6 +187,9 @@ enum AppScreen {
   /// A trip's shared costs (GRP-02).
   expenses,
 
+  /// The plan Lina researched for a trip (AGT-01, AGT-02).
+  tripPlan,
+
   /// Ride records (WSF-02), and one of them.
   rides,
   ride,
