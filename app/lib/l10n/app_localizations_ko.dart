@@ -1643,4 +1643,49 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get planRemove => '일정 삭제';
+
+  @override
+  String get hereTitle => '현재 위치';
+
+  @override
+  String get hereSubtitle => '현재 위치와 지도 링크, 기사님께 보여 주거나 공유';
+
+  @override
+  String hereWithin(int meters) {
+    return '약 ${meters}m 이내';
+  }
+
+  @override
+  String hereAt(String time) {
+    return '$time에 찾음';
+  }
+
+  @override
+  String get hereOpenMaps => '지도에서 열기';
+
+  @override
+  String get hereShare => '공유';
+
+  @override
+  String get hereUpdate => '다시 찾기';
+
+  @override
+  String get hereOff => '이 휴대폰의 위치가 꺼져 있어요. 위치를 보려면 켜 주세요.';
+
+  @override
+  String get hereDenied => 'TravelBuddy가 위치를 사용할 수 없어요. 휴대폰 설정에서 허용할 수 있어요.';
+
+  @override
+  String get hereFailed => '위치를 찾지 못했어요. 가능하면 야외에서 다시 시도하세요.';
+
+  @override
+  String get hereOpenSettings => '설정 열기';
+
+  @override
+  String get hereFinding => '위치를 찾는 중…';
+
+  @override
+  String privacyLocation(String name) {
+    return '현재 위치: 사용자나 $name이(가) 물을 때만 질문과 함께 Google Gemini로 보내지며, 서버에 저장되지 않아요.';
+  }
 }

@@ -2,3 +2,4 @@
 "NSCameraUsageDescription" = "เพื่อถ่ายรูปสำหรับบัตรเด็ก";
 "NSPhotoLibraryUsageDescription" = "เพื่อเลือกรูปสำหรับบัตรเด็ก";
 "NSMicrophoneUsageDescription" = "เพื่อให้คุณพูดคุยกับลีนา ไกด์ AI ของคุณ";
+"NSLocationWhenInUseUsageDescription" = "เพื่อให้ลินารู้ว่าคุณอยู่ที่ไหนเมื่อคุณถามเรื่องที่อยู่ใกล้ๆ เฉพาะขณะใช้แอปเท่านั้น";

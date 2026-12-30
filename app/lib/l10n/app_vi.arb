@@ -467,5 +467,18 @@
   "planNote": "{name} đã tìm hiểu vào {date}. Địa điểm, giờ và giá có thể thay đổi: hãy kiểm tra trước khi đặt hoặc đi.",
   "planSources": "Nguồn",
   "convSearchSuggestions": "Gợi ý tìm kiếm từ Google",
-  "planRemove": "Xóa lịch trình"
+  "planRemove": "Xóa lịch trình",
+  "hereTitle": "Bạn đang ở đâu",
+  "hereSubtitle": "Vị trí của bạn và liên kết bản đồ, để đưa tài xế xem hoặc chia sẻ",
+  "hereWithin": "Sai số khoảng {meters} m",
+  "hereAt": "Tìm thấy lúc {time}",
+  "hereOpenMaps": "Mở trong Bản đồ",
+  "hereShare": "Chia sẻ",
+  "hereUpdate": "Tìm lại",
+  "hereOff": "Định vị trên điện thoại này đang tắt. Hãy bật để xem bạn đang ở đâu.",
+  "hereDenied": "TravelBuddy không được dùng vị trí của bạn. Bạn có thể cho phép trong cài đặt điện thoại.",
+  "hereFailed": "Không tìm thấy vị trí của bạn. Hãy thử lại, tốt nhất ở nơi thoáng.",
+  "hereOpenSettings": "Mở cài đặt",
+  "hereFinding": "Đang tìm vị trí của bạn…",
+  "privacyLocation": "Vị trí của bạn: chỉ khi bạn hoặc {name} hỏi, được gửi cùng câu hỏi tới Gemini của Google; không bao giờ lưu trên máy chủ."
 }

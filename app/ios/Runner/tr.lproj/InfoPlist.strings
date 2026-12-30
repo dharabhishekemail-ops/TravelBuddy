@@ -2,3 +2,4 @@
 "NSCameraUsageDescription" = "Çocuk kartı için fotoğraf çekmek amacıyla.";
 "NSPhotoLibraryUsageDescription" = "Çocuk kartı için fotoğraf seçmek amacıyla.";
 "NSMicrophoneUsageDescription" = "Yapay zekâ rehberiniz Lina ile konuşabilmeniz için.";
+"NSLocationWhenInUseUsageDescription" = "Yakındaki bir şeyi sorduğunuzda Lina'nın nerede olduğunuzu bilmesi için. Yalnızca uygulamayı kullanırken.";

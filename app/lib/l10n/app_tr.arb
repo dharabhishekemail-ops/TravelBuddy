@@ -467,5 +467,18 @@
   "planNote": "{name} {date} tarihinde araştırdı. Yerler, saatler ve fiyatlar değişebilir: rezervasyondan veya gitmeden önce kontrol edin.",
   "planSources": "Kaynaklar",
   "convSearchSuggestions": "Google arama önerileri",
-  "planRemove": "Planı kaldır"
+  "planRemove": "Planı kaldır",
+  "hereTitle": "Neredesiniz",
+  "hereSubtitle": "Yeriniz ve bir harita bağlantısı; şoföre göstermek veya paylaşmak için",
+  "hereWithin": "Yaklaşık {meters} m hassasiyetle",
+  "hereAt": "{time} itibarıyla bulundu",
+  "hereOpenMaps": "Haritalar'da aç",
+  "hereShare": "Paylaş",
+  "hereUpdate": "Tekrar bul",
+  "hereOff": "Bu telefonda konum kapalı. Nerede olduğunuzu görmek için açın.",
+  "hereDenied": "TravelBuddy konumunuzu kullanamıyor. Telefon ayarlarından izin verebilirsiniz.",
+  "hereFailed": "Konumunuz bulunamadı. Tekrar deneyin, mümkünse açık alanda.",
+  "hereOpenSettings": "Ayarları aç",
+  "hereFinding": "Nerede olduğunuz bulunuyor…",
+  "privacyLocation": "Neredesiniz: yalnızca siz veya {name} sorduğunda, sorunuzla birlikte Google'ın Gemini'sine gönderilir; hiçbir sunucuda saklanmaz."
 }

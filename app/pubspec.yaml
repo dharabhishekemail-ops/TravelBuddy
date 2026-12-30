@@ -50,6 +50,8 @@ dependencies:
   livekit_client: ^2.16.0
   flutter_pcm_sound: ^3.3.3
   record: ^7.2.0
+  geolocator: ^14.0.1
+  geocoding: ^5.1.0
 
 dev_dependencies:
   flutter_test:

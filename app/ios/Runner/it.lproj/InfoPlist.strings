@@ -2,3 +2,4 @@
 "NSCameraUsageDescription" = "Per scattare una foto per una scheda bambino.";
 "NSPhotoLibraryUsageDescription" = "Per scegliere una foto per una scheda bambino.";
 "NSMicrophoneUsageDescription" = "Per parlare con Lina, la tua guida IA.";
+"NSLocationWhenInUseUsageDescription" = "Perché Lina sappia dove sei quando le chiedi qualcosa nelle vicinanze. Solo mentre usi l'app.";

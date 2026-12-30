@@ -2,3 +2,4 @@
 "NSCameraUsageDescription" = "Untuk mengambil foto bagi kartu anak.";
 "NSPhotoLibraryUsageDescription" = "Untuk memilih foto bagi kartu anak.";
 "NSMicrophoneUsageDescription" = "Agar Anda dapat berbicara dengan Lina, pemandu AI Anda.";
+"NSLocationWhenInUseUsageDescription" = "Agar Lina tahu di mana Anda saat bertanya tentang sesuatu di dekat Anda. Hanya saat Anda memakai aplikasi.";

@@ -467,5 +467,18 @@
   "planNote": "Dicari oleh {name} pada {date}. Tempat, jam, dan harga bisa berubah: periksa sebelum memesan atau pergi.",
   "planSources": "Sumber",
   "convSearchSuggestions": "Saran penelusuran dari Google",
-  "planRemove": "Hapus rencana"
+  "planRemove": "Hapus rencana",
+  "hereTitle": "Lokasi Anda",
+  "hereSubtitle": "Tempat Anda dan tautan peta, untuk ditunjukkan ke sopir atau dibagikan",
+  "hereWithin": "Akurat sekitar {meters} m",
+  "hereAt": "Ditemukan pukul {time}",
+  "hereOpenMaps": "Buka di Peta",
+  "hereShare": "Bagikan",
+  "hereUpdate": "Cari lagi",
+  "hereOff": "Lokasi di ponsel ini mati. Nyalakan untuk melihat posisi Anda.",
+  "hereDenied": "TravelBuddy tidak boleh memakai lokasi Anda. Anda bisa mengizinkannya di pengaturan ponsel.",
+  "hereFailed": "Lokasi Anda tidak ditemukan. Coba lagi, sebaiknya di tempat terbuka.",
+  "hereOpenSettings": "Buka pengaturan",
+  "hereFinding": "Mencari lokasi Anda…",
+  "privacyLocation": "Lokasi Anda: hanya saat Anda atau {name} bertanya, dikirim bersama pertanyaan ke Gemini dari Google; tidak pernah disimpan di server."
 }

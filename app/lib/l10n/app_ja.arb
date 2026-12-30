@@ -467,5 +467,18 @@
   "planNote": "{name}が{date}に調べました。場所・時間・料金は変わることがあります。予約や外出の前にご確認ください。",
   "planSources": "情報源",
   "convSearchSuggestions": "Google の検索候補",
-  "planRemove": "プランを削除"
+  "planRemove": "プランを削除",
+  "hereTitle": "現在地",
+  "hereSubtitle": "現在地と地図リンク。運転手に見せたり共有したり",
+  "hereWithin": "誤差 約{meters} m",
+  "hereAt": "{time} に取得",
+  "hereOpenMaps": "マップで開く",
+  "hereShare": "共有",
+  "hereUpdate": "もう一度探す",
+  "hereOff": "この端末の位置情報がオフです。現在地を見るにはオンにしてください。",
+  "hereDenied": "TravelBuddy は位置情報を使えません。端末の設定で許可できます。",
+  "hereFailed": "現在地が見つかりませんでした。できれば屋外でもう一度お試しください。",
+  "hereOpenSettings": "設定を開く",
+  "hereFinding": "現在地を探しています…",
+  "privacyLocation": "現在地：あなたか{name}が尋ねたときだけ、質問と一緒に Google の Gemini に送られます。サーバーには保存されません。"
 }

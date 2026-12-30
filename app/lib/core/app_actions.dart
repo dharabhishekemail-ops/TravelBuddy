@@ -26,6 +26,7 @@ import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
 import 'action_registry.dart';
 import 'stored_changes.dart';
+import '../location/here.dart';
 
 ActionRegistry buildAppActions({
   required TripBook trips,
@@ -37,9 +38,11 @@ ActionRegistry buildAppActions({
   MeetingPointBook? meetingPoints,
   GuideProfile? guide,
   DateTime Function()? clock,
+  Locale Function()? locale,
 }) {
   final registry = ActionRegistry(clock: clock)
     ..registerAll(appActions())
+    ..registerAll(locationActions(locale ?? () => const Locale('en')))
     ..registerAll(helpActions(trips))
     ..registerAll(tripActions(trips))
     ..registerAll(medicationActions(medication))

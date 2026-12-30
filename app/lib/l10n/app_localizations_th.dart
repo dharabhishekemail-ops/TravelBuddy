@@ -1678,4 +1678,53 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get planRemove => 'ลบแผน';
+
+  @override
+  String get hereTitle => 'ตำแหน่งของคุณ';
+
+  @override
+  String get hereSubtitle =>
+      'สถานที่ของคุณและลิงก์แผนที่ ไว้ให้คนขับดูหรือแชร์';
+
+  @override
+  String hereWithin(int meters) {
+    return 'คลาดเคลื่อนประมาณ $meters ม.';
+  }
+
+  @override
+  String hereAt(String time) {
+    return 'พบเมื่อ $time';
+  }
+
+  @override
+  String get hereOpenMaps => 'เปิดในแผนที่';
+
+  @override
+  String get hereShare => 'แชร์';
+
+  @override
+  String get hereUpdate => 'ค้นหาอีกครั้ง';
+
+  @override
+  String get hereOff =>
+      'บริการตำแหน่งในโทรศัพท์นี้ปิดอยู่ เปิดเพื่อดูว่าคุณอยู่ที่ไหน';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy ใช้ตำแหน่งของคุณไม่ได้ คุณอนุญาตได้ในการตั้งค่าโทรศัพท์';
+
+  @override
+  String get hereFailed =>
+      'หาตำแหน่งของคุณไม่พบ ลองอีกครั้ง ถ้าได้ให้อยู่ในที่โล่ง';
+
+  @override
+  String get hereOpenSettings => 'เปิดการตั้งค่า';
+
+  @override
+  String get hereFinding => 'กำลังหาตำแหน่งของคุณ…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'ตำแหน่งของคุณ: เฉพาะเมื่อคุณหรือ$nameถาม จะส่งไปพร้อมคำถามให้ Gemini ของ Google และไม่เก็บไว้บนเซิร์ฟเวอร์';
+  }
 }

@@ -286,6 +286,10 @@ class _ActionHostState extends State<_ActionHost> {
     rides: widget.rides,
     meetingPoints: widget.meetingPoints,
     guide: widget.guide,
+    // Place names in the app's language (location.here).
+    locale: () =>
+        widget.settings.locale ??
+        WidgetsBinding.instance.platformDispatcher.locale,
   )..onShow = _presenter.show;
 
   @override

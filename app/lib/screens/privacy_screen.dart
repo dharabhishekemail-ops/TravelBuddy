@@ -146,6 +146,7 @@ class PrivacyScreen extends StatelessWidget {
               Icons.face_retouching_natural_outlined,
               l.privacyFace(name),
             ),
+            sent('location', Icons.my_location, l.privacyLocation(name)),
             sent('server', Icons.dns_outlined, l.privacyServer),
             sent('booking', Icons.open_in_new, l.privacyBooking),
             heading(l.privacyPermissions),

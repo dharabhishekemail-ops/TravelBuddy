@@ -31,6 +31,8 @@ when a library that collects data is used without the matching declaration in th
 | livekit_client (+ flutter_webrtc, livekit_ffi) | Apache-2.0 | Lina's video face (Simli's media room) | no privacy manifest (not on Apple's list); camera and microphone purpose texts (WebRTC contains that code) | flutter_webrtc uses the old Kotlin Gradle plugin: same as above |
 | flutter_pcm_sound | Unlicense | plays Lina's live voice | no privacy manifest (not on Apple's list); builds against Android 33 (raised by the app's Gradle file) | last release 2025-10: replace with a maintained player if it is not updated |
 | record | BSD-3 | microphone for Talk with Lina | privacy manifest; microphone purpose text; RECORD_AUDIO on Android; audio declared in our manifest | - |
+| geolocator | MIT (Baseflow) | where the traveler is, only when they or Lina ask (30-Dec-2026) | privacy manifest; when-in-use location purpose text in 18 languages; ACCESS_COARSE/FINE_LOCATION on Android; precise location declared in our manifest; never in the background | - |
+| geocoding | MIT (Baseflow) | the phone's own geocoder turns a position into a place name (no key, no cost) | privacy manifest | - |
 
 ## Evidence
 

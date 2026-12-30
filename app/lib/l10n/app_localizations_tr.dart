@@ -1685,4 +1685,53 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get planRemove => 'Planı kaldır';
+
+  @override
+  String get hereTitle => 'Neredesiniz';
+
+  @override
+  String get hereSubtitle =>
+      'Yeriniz ve bir harita bağlantısı; şoföre göstermek veya paylaşmak için';
+
+  @override
+  String hereWithin(int meters) {
+    return 'Yaklaşık $meters m hassasiyetle';
+  }
+
+  @override
+  String hereAt(String time) {
+    return '$time itibarıyla bulundu';
+  }
+
+  @override
+  String get hereOpenMaps => 'Haritalar\'da aç';
+
+  @override
+  String get hereShare => 'Paylaş';
+
+  @override
+  String get hereUpdate => 'Tekrar bul';
+
+  @override
+  String get hereOff =>
+      'Bu telefonda konum kapalı. Nerede olduğunuzu görmek için açın.';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy konumunuzu kullanamıyor. Telefon ayarlarından izin verebilirsiniz.';
+
+  @override
+  String get hereFailed =>
+      'Konumunuz bulunamadı. Tekrar deneyin, mümkünse açık alanda.';
+
+  @override
+  String get hereOpenSettings => 'Ayarları aç';
+
+  @override
+  String get hereFinding => 'Nerede olduğunuz bulunuyor…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'Neredesiniz: yalnızca siz veya $name sorduğunda, sorunuzla birlikte Google\'ın Gemini\'sine gönderilir; hiçbir sunucuda saklanmaz.';
+  }
 }

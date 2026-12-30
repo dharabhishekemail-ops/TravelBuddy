@@ -165,3 +165,21 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
     Then the plan opens with 3 days, how to get there and its sources
     And the trip card shows a 3-day plan
     And nothing on the screen is cut off
+
+  @HUM-02 @LOC-04 @ACC-03 @DAT-06
+  Scenario: "Nearest kiosk? I am in Dum Dum metro station": Lina checks where I am first
+    Given my phone is set to "bn-BD"
+    And my phone is at Dum Dum, Kolkata
+    And the app is open
+    When Lina's action looks up where I am
+    Then Lina is told "Dum Dum, Kolkata, West Bengal, India" within about 100 m
+    And the screen shows where I am with a map link
+    And nothing on the screen is cut off
+
+  @ACC-03 @DAT-06
+  Scenario: Location refused: Lina is told to ask, and the screen says how to allow it
+    Given my phone does not allow TravelBuddy its location
+    And the app is open
+    When Lina's action looks up where I am
+    Then Lina is told to ask where I am
+    And the screen says location is not allowed, with a way to the phone's settings

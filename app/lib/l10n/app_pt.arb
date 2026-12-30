@@ -467,5 +467,18 @@
   "planNote": "Pesquisado por {name} em {date}. Lugares, horários e preços podem mudar: confira antes de reservar ou ir.",
   "planSources": "Fontes",
   "convSearchSuggestions": "Sugestões de pesquisa do Google",
-  "planRemove": "Remover roteiro"
+  "planRemove": "Remover roteiro",
+  "hereTitle": "Onde você está",
+  "hereSubtitle": "Seu local e um link de mapa, para mostrar ao motorista ou compartilhar",
+  "hereWithin": "Com precisão de cerca de {meters} m",
+  "hereAt": "Encontrado às {time}",
+  "hereOpenMaps": "Abrir no Mapas",
+  "hereShare": "Compartilhar",
+  "hereUpdate": "Localizar de novo",
+  "hereOff": "A localização está desativada neste celular. Ative-a para ver onde você está.",
+  "hereDenied": "O TravelBuddy não pode usar sua localização. Você pode permitir nos ajustes do celular.",
+  "hereFailed": "Não foi possível encontrar sua localização. Tente de novo, de preferência ao ar livre.",
+  "hereOpenSettings": "Abrir ajustes",
+  "hereFinding": "Procurando onde você está…",
+  "privacyLocation": "Onde você está: só quando você ou a {name} pedirem, enviado com sua pergunta ao Gemini do Google; nunca guardado em servidor."
 }

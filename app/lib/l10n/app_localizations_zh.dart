@@ -1620,6 +1620,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get planRemove => '删除行程';
+
+  @override
+  String get hereTitle => '你在哪里';
+
+  @override
+  String get hereSubtitle => '你的位置和地图链接，可给司机看或分享';
+
+  @override
+  String hereWithin(int meters) {
+    return '误差约 $meters 米';
+  }
+
+  @override
+  String hereAt(String time) {
+    return '于 $time 定位';
+  }
+
+  @override
+  String get hereOpenMaps => '在地图中打开';
+
+  @override
+  String get hereShare => '分享';
+
+  @override
+  String get hereUpdate => '重新定位';
+
+  @override
+  String get hereOff => '这台手机的定位已关闭。打开定位即可查看你在哪里。';
+
+  @override
+  String get hereDenied => 'TravelBuddy 无法使用你的位置。你可以在手机设置中允许。';
+
+  @override
+  String get hereFailed => '未能找到你的位置。请重试，最好在户外。';
+
+  @override
+  String get hereOpenSettings => '打开设置';
+
+  @override
+  String get hereFinding => '正在定位…';
+
+  @override
+  String privacyLocation(String name) {
+    return '你的位置：仅在你或$name询问时随问题发送给 Google 的 Gemini；不保存在服务器上。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3237,4 +3282,49 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get planRemove => '刪除行程';
+
+  @override
+  String get hereTitle => '你在哪裡';
+
+  @override
+  String get hereSubtitle => '你的位置和地圖連結，可給司機看或分享';
+
+  @override
+  String hereWithin(int meters) {
+    return '誤差約 $meters 公尺';
+  }
+
+  @override
+  String hereAt(String time) {
+    return '於 $time 定位';
+  }
+
+  @override
+  String get hereOpenMaps => '在地圖中開啟';
+
+  @override
+  String get hereShare => '分享';
+
+  @override
+  String get hereUpdate => '重新定位';
+
+  @override
+  String get hereOff => '這支手機的定位已關閉。開啟定位即可查看你在哪裡。';
+
+  @override
+  String get hereDenied => 'TravelBuddy 無法使用你的位置。你可以在手機設定中允許。';
+
+  @override
+  String get hereFailed => '找不到你的位置。請重試，最好在戶外。';
+
+  @override
+  String get hereOpenSettings => '開啟設定';
+
+  @override
+  String get hereFinding => '正在定位…';
+
+  @override
+  String privacyLocation(String name) {
+    return '你的位置：僅在你或$name詢問時隨問題傳送給 Google 的 Gemini；不會保存在伺服器上。';
+  }
 }

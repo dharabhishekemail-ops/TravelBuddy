@@ -26,7 +26,8 @@
             "guide",
             "guideProfile",
             "settings",
-            "country"
+            "country",
+            "here"
           ],
           "description": "The screen to open."
         },
@@ -38,6 +39,15 @@
       "required": [
         "screen"
       ]
+    }
+  },
+  {
+    "name": "location.here",
+    "description": "Where the traveler is now, from the phone's location (asks their permission the first time).  Use it when an answer depends on where they are: the nearest kiosk, exit, toilet, pharmacy, how to get somewhere from here.  Gives a place name and a position rounded to about 100 m, and opens a screen showing it.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
     }
   },
   {

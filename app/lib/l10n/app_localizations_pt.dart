@@ -1693,4 +1693,53 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get planRemove => 'Remover roteiro';
+
+  @override
+  String get hereTitle => 'Onde você está';
+
+  @override
+  String get hereSubtitle =>
+      'Seu local e um link de mapa, para mostrar ao motorista ou compartilhar';
+
+  @override
+  String hereWithin(int meters) {
+    return 'Com precisão de cerca de $meters m';
+  }
+
+  @override
+  String hereAt(String time) {
+    return 'Encontrado às $time';
+  }
+
+  @override
+  String get hereOpenMaps => 'Abrir no Mapas';
+
+  @override
+  String get hereShare => 'Compartilhar';
+
+  @override
+  String get hereUpdate => 'Localizar de novo';
+
+  @override
+  String get hereOff =>
+      'A localização está desativada neste celular. Ative-a para ver onde você está.';
+
+  @override
+  String get hereDenied =>
+      'O TravelBuddy não pode usar sua localização. Você pode permitir nos ajustes do celular.';
+
+  @override
+  String get hereFailed =>
+      'Não foi possível encontrar sua localização. Tente de novo, de preferência ao ar livre.';
+
+  @override
+  String get hereOpenSettings => 'Abrir ajustes';
+
+  @override
+  String get hereFinding => 'Procurando onde você está…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'Onde você está: só quando você ou a $name pedirem, enviado com sua pergunta ao Gemini do Google; nunca guardado em servidor.';
+  }
 }

@@ -1684,4 +1684,52 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get planRemove => 'পরিকল্পনা সরান';
+
+  @override
+  String get hereTitle => 'আপনি কোথায়';
+
+  @override
+  String get hereSubtitle =>
+      'আপনার জায়গা ও মানচিত্রের লিংক, চালককে দেখাতে বা শেয়ার করতে';
+
+  @override
+  String hereWithin(int meters) {
+    return 'প্রায় $meters মি.-এর মধ্যে';
+  }
+
+  @override
+  String hereAt(String time) {
+    return '$time-এ পাওয়া গেছে';
+  }
+
+  @override
+  String get hereOpenMaps => 'মানচিত্রে খুলুন';
+
+  @override
+  String get hereShare => 'শেয়ার';
+
+  @override
+  String get hereUpdate => 'আবার খুঁজুন';
+
+  @override
+  String get hereOff => 'এই ফোনে লোকেশন বন্ধ। আপনি কোথায় দেখতে চালু করুন।';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy আপনার লোকেশন ব্যবহার করতে পারে না। ফোনের সেটিংসে অনুমতি দিতে পারেন।';
+
+  @override
+  String get hereFailed =>
+      'আপনার লোকেশন পাওয়া যায়নি। আবার চেষ্টা করুন, সম্ভব হলে খোলা জায়গায়।';
+
+  @override
+  String get hereOpenSettings => 'সেটিংস খুলুন';
+
+  @override
+  String get hereFinding => 'আপনি কোথায় খুঁজছি…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'আপনি কোথায়: শুধু আপনি বা $name জিজ্ঞেস করলে, প্রশ্নের সঙ্গে Google-এর Gemini-তে পাঠানো হয়; কোনো সার্ভারে রাখা হয় না।';
+  }
 }

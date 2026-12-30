@@ -59,11 +59,16 @@ APPROVED_PACKAGES = {
     "livekit_client": "Apache-2.0, LiveKit; Lina's video face; watch: no privacy manifest",
     "flutter_pcm_sound": "Unlicense (public domain); Lina's voice player; watch: last release 2025-10, Android 33",
     "record": "BSD-3-Clause; microphone for Talk with Lina; privacy manifest",
+    "geolocator": "MIT, Baseflow; where the traveler is, only when they or Lina ask (when in use); privacy manifest",
+    "geocoding": "MIT, Baseflow; the phone's own geocoder (no key, no cost) turns a position into a place name; "
+    "privacy manifest",
 }
 
 # Data the privacy manifest must declare while a package that collects it is used (NSPrivacyCollectedDataTypes).
 COLLECTED_BY = {
     "record": ["NSPrivacyCollectedDataTypeAudioData", "NSPrivacyCollectedDataTypeOtherUserContent"],
+    # The place is sent to Lina's model when the traveler's question needs it (never in the background).
+    "geolocator": ["NSPrivacyCollectedDataTypePreciseLocation"],
 }
 
 # iOS language folders for the shipped interface languages (content/l10n/locales.json).

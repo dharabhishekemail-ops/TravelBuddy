@@ -1686,4 +1686,53 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get planRemove => 'Xóa lịch trình';
+
+  @override
+  String get hereTitle => 'Bạn đang ở đâu';
+
+  @override
+  String get hereSubtitle =>
+      'Vị trí của bạn và liên kết bản đồ, để đưa tài xế xem hoặc chia sẻ';
+
+  @override
+  String hereWithin(int meters) {
+    return 'Sai số khoảng $meters m';
+  }
+
+  @override
+  String hereAt(String time) {
+    return 'Tìm thấy lúc $time';
+  }
+
+  @override
+  String get hereOpenMaps => 'Mở trong Bản đồ';
+
+  @override
+  String get hereShare => 'Chia sẻ';
+
+  @override
+  String get hereUpdate => 'Tìm lại';
+
+  @override
+  String get hereOff =>
+      'Định vị trên điện thoại này đang tắt. Hãy bật để xem bạn đang ở đâu.';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy không được dùng vị trí của bạn. Bạn có thể cho phép trong cài đặt điện thoại.';
+
+  @override
+  String get hereFailed =>
+      'Không tìm thấy vị trí của bạn. Hãy thử lại, tốt nhất ở nơi thoáng.';
+
+  @override
+  String get hereOpenSettings => 'Mở cài đặt';
+
+  @override
+  String get hereFinding => 'Đang tìm vị trí của bạn…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'Vị trí của bạn: chỉ khi bạn hoặc $name hỏi, được gửi cùng câu hỏi tới Gemini của Google; không bao giờ lưu trên máy chủ.';
+  }
 }

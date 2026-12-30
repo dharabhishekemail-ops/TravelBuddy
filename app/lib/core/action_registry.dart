@@ -200,6 +200,9 @@ enum AppScreen {
 
   /// One country's coverage card: emergency numbers, languages, time zones.
   country,
+
+  /// Where the traveler is now (location.here).
+  here,
 }
 
 /// What the screen shows for a result: Lina's words describe this.

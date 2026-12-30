@@ -467,5 +467,18 @@
   "planNote": "由{name}於{date}查找。地點、時間和價格可能變動：預訂或出發前請核實。",
   "planSources": "來源",
   "convSearchSuggestions": "Google 搜尋建議",
-  "planRemove": "刪除行程"
+  "planRemove": "刪除行程",
+  "hereTitle": "你在哪裡",
+  "hereSubtitle": "你的位置和地圖連結，可給司機看或分享",
+  "hereWithin": "誤差約 {meters} 公尺",
+  "hereAt": "於 {time} 定位",
+  "hereOpenMaps": "在地圖中開啟",
+  "hereShare": "分享",
+  "hereUpdate": "重新定位",
+  "hereOff": "這支手機的定位已關閉。開啟定位即可查看你在哪裡。",
+  "hereDenied": "TravelBuddy 無法使用你的位置。你可以在手機設定中允許。",
+  "hereFailed": "找不到你的位置。請重試，最好在戶外。",
+  "hereOpenSettings": "開啟設定",
+  "hereFinding": "正在定位…",
+  "privacyLocation": "你的位置：僅在你或{name}詢問時隨問題傳送給 Google 的 Gemini；不會保存在伺服器上。"
 }

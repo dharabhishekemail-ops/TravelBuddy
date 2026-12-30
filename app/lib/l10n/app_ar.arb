@@ -467,5 +467,18 @@
   "planNote": "بحثت {name} في {date}. قد تتغير الأماكن والمواعيد والأسعار: تحقّق قبل الحجز أو الذهاب.",
   "planSources": "المصادر",
   "convSearchSuggestions": "اقتراحات البحث من Google",
-  "planRemove": "إزالة الخطة"
+  "planRemove": "إزالة الخطة",
+  "hereTitle": "موقعك",
+  "hereSubtitle": "مكانك ورابط خريطة، لتريه للسائق أو تشاركه",
+  "hereWithin": "بدقة نحو {meters} م",
+  "hereAt": "حُدّد في {time}",
+  "hereOpenMaps": "فتح في الخرائط",
+  "hereShare": "مشاركة",
+  "hereUpdate": "تحديد موقعي مجددًا",
+  "hereOff": "خدمة الموقع متوقفة في هذا الهاتف. شغّلها لترى أين أنت.",
+  "hereDenied": "لا يمكن لـ TravelBuddy استخدام موقعك. يمكنك السماح بذلك من إعدادات الهاتف.",
+  "hereFailed": "تعذّر العثور على موقعك. حاول مجددًا، ويفضَّل في مكان مفتوح.",
+  "hereOpenSettings": "فتح الإعدادات",
+  "hereFinding": "جارٍ تحديد موقعك…",
+  "privacyLocation": "موقعك: فقط عندما تسأل أنت أو {name}، يُرسل مع سؤالك إلى Gemini من Google، ولا يُحفظ على أي خادم."
 }

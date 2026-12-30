@@ -1702,4 +1702,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get planRemove => 'Удалить план';
+
+  @override
+  String get hereTitle => 'Где вы';
+
+  @override
+  String get hereSubtitle =>
+      'Ваше место и ссылка на карту — показать водителю или поделиться';
+
+  @override
+  String hereWithin(int meters) {
+    return 'Точность около $meters м';
+  }
+
+  @override
+  String hereAt(String time) {
+    return 'Найдено в $time';
+  }
+
+  @override
+  String get hereOpenMaps => 'Открыть в Картах';
+
+  @override
+  String get hereShare => 'Поделиться';
+
+  @override
+  String get hereUpdate => 'Найти снова';
+
+  @override
+  String get hereOff =>
+      'На телефоне выключена геолокация. Включите её, чтобы увидеть, где вы.';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy не может использовать ваше местоположение. Разрешите это в настройках телефона.';
+
+  @override
+  String get hereFailed =>
+      'Не удалось определить местоположение. Попробуйте ещё раз, лучше на открытом месте.';
+
+  @override
+  String get hereOpenSettings => 'Открыть настройки';
+
+  @override
+  String get hereFinding => 'Определяем, где вы…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'Где вы: только когда спрашиваете вы или $name, отправляется вместе с вопросом в Gemini от Google; на сервере не хранится.';
+  }
 }

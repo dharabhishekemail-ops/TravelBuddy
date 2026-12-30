@@ -1690,4 +1690,53 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get planRemove => 'Hapus rencana';
+
+  @override
+  String get hereTitle => 'Lokasi Anda';
+
+  @override
+  String get hereSubtitle =>
+      'Tempat Anda dan tautan peta, untuk ditunjukkan ke sopir atau dibagikan';
+
+  @override
+  String hereWithin(int meters) {
+    return 'Akurat sekitar $meters m';
+  }
+
+  @override
+  String hereAt(String time) {
+    return 'Ditemukan pukul $time';
+  }
+
+  @override
+  String get hereOpenMaps => 'Buka di Peta';
+
+  @override
+  String get hereShare => 'Bagikan';
+
+  @override
+  String get hereUpdate => 'Cari lagi';
+
+  @override
+  String get hereOff =>
+      'Lokasi di ponsel ini mati. Nyalakan untuk melihat posisi Anda.';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy tidak boleh memakai lokasi Anda. Anda bisa mengizinkannya di pengaturan ponsel.';
+
+  @override
+  String get hereFailed =>
+      'Lokasi Anda tidak ditemukan. Coba lagi, sebaiknya di tempat terbuka.';
+
+  @override
+  String get hereOpenSettings => 'Buka pengaturan';
+
+  @override
+  String get hereFinding => 'Mencari lokasi Anda…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'Lokasi Anda: hanya saat Anda atau $name bertanya, dikirim bersama pertanyaan ke Gemini dari Google; tidak pernah disimpan di server.';
+  }
 }

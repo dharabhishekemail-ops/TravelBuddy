@@ -1693,4 +1693,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planRemove => 'إزالة الخطة';
+
+  @override
+  String get hereTitle => 'موقعك';
+
+  @override
+  String get hereSubtitle => 'مكانك ورابط خريطة، لتريه للسائق أو تشاركه';
+
+  @override
+  String hereWithin(int meters) {
+    return 'بدقة نحو $meters م';
+  }
+
+  @override
+  String hereAt(String time) {
+    return 'حُدّد في $time';
+  }
+
+  @override
+  String get hereOpenMaps => 'فتح في الخرائط';
+
+  @override
+  String get hereShare => 'مشاركة';
+
+  @override
+  String get hereUpdate => 'تحديد موقعي مجددًا';
+
+  @override
+  String get hereOff =>
+      'خدمة الموقع متوقفة في هذا الهاتف. شغّلها لترى أين أنت.';
+
+  @override
+  String get hereDenied =>
+      'لا يمكن لـ TravelBuddy استخدام موقعك. يمكنك السماح بذلك من إعدادات الهاتف.';
+
+  @override
+  String get hereFailed =>
+      'تعذّر العثور على موقعك. حاول مجددًا، ويفضَّل في مكان مفتوح.';
+
+  @override
+  String get hereOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get hereFinding => 'جارٍ تحديد موقعك…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'موقعك: فقط عندما تسأل أنت أو $name، يُرسل مع سؤالك إلى Gemini من Google، ولا يُحفظ على أي خادم.';
+  }
 }

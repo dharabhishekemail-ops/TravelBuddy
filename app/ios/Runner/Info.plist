@@ -95,5 +95,7 @@
 	<string>To choose a photo for a child card.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>So you can talk with Lina, your AI guide.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>So Lina can tell where you are when you ask her something nearby. Only while you use the app.</string>
 </dict>
 </plist>

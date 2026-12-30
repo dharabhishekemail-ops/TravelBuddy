@@ -2933,6 +2933,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove plan'**
   String get planRemove;
+
+  /// Title of the screen (and Help row) showing the traveler's current place.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are'**
+  String get hereTitle;
+
+  /// Help row subtitle for 'Where you are'.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place and a map link, to show a driver or share'**
+  String get hereSubtitle;
+
+  /// How accurate the position is.
+  ///
+  /// In en, this message translates to:
+  /// **'Within about {meters} m'**
+  String hereWithin(int meters);
+
+  /// When the position was found.
+  ///
+  /// In en, this message translates to:
+  /// **'Found at {time}'**
+  String hereAt(String time);
+
+  /// Button: opens the position in a maps app.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in Maps'**
+  String get hereOpenMaps;
+
+  /// Button: shares the place and a map link.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get hereShare;
+
+  /// Button: looks up the position again.
+  ///
+  /// In en, this message translates to:
+  /// **'Find me again'**
+  String get hereUpdate;
+
+  /// When the phone's location service is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off on this phone. Turn it on to see where you are.'**
+  String get hereOff;
+
+  /// When the traveler refused location permission.
+  ///
+  /// In en, this message translates to:
+  /// **'TravelBuddy may not use your location. You can allow it in the phone\'s settings.'**
+  String get hereDenied;
+
+  /// When finding the position failed or timed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location could not be found. Try again, ideally in the open.'**
+  String get hereFailed;
+
+  /// Button: opens the phone's settings for location.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get hereOpenSettings;
+
+  /// While looking up the position.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding where you are…'**
+  String get hereFinding;
+
+  /// Line on the privacy screen under what leaves the phone. {name} is the AI guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are: only when you or {name} ask, sent with your question to Google\'s Gemini; never kept on a server.'**
+  String privacyLocation(String name);
 }
 
 class _AppLocalizationsDelegate

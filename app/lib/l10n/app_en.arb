@@ -2378,5 +2378,72 @@
   "planRemove": "Remove plan",
   "@planRemove": {
     "description": "Button on the plan screen."
+  },
+  "hereTitle": "Where you are",
+  "@hereTitle": {
+    "description": "Title of the screen (and Help row) showing the traveler's current place."
+  },
+  "hereSubtitle": "Your place and a map link, to show a driver or share",
+  "@hereSubtitle": {
+    "description": "Help row subtitle for 'Where you are'."
+  },
+  "hereWithin": "Within about {meters} m",
+  "@hereWithin": {
+    "description": "How accurate the position is.",
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "hereAt": "Found at {time}",
+  "@hereAt": {
+    "description": "When the position was found.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hereOpenMaps": "Open in Maps",
+  "@hereOpenMaps": {
+    "description": "Button: opens the position in a maps app."
+  },
+  "hereShare": "Share",
+  "@hereShare": {
+    "description": "Button: shares the place and a map link."
+  },
+  "hereUpdate": "Find me again",
+  "@hereUpdate": {
+    "description": "Button: looks up the position again."
+  },
+  "hereOff": "Location is off on this phone. Turn it on to see where you are.",
+  "@hereOff": {
+    "description": "When the phone's location service is off."
+  },
+  "hereDenied": "TravelBuddy may not use your location. You can allow it in the phone's settings.",
+  "@hereDenied": {
+    "description": "When the traveler refused location permission."
+  },
+  "hereFailed": "Your location could not be found. Try again, ideally in the open.",
+  "@hereFailed": {
+    "description": "When finding the position failed or timed out."
+  },
+  "hereOpenSettings": "Open settings",
+  "@hereOpenSettings": {
+    "description": "Button: opens the phone's settings for location."
+  },
+  "hereFinding": "Finding where you are…",
+  "@hereFinding": {
+    "description": "While looking up the position."
+  },
+  "privacyLocation": "Where you are: only when you or {name} ask, sent with your question to Google's Gemini; never kept on a server.",
+  "@privacyLocation": {
+    "description": "Line on the privacy screen under what leaves the phone. {name} is the AI guide.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

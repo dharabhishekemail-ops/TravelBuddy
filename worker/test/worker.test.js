@@ -186,7 +186,8 @@ test('Lina\'s instructions: research and answer, sync for app facts, no invented
   const all = LINA_INSTRUCTION.join(' ');
   for (const rule of ['must come from a function result', 'help.emergency', 'broad knowledge',
     'Never say you have no data', 'never steer them back to another trip', 'trip.setPlan',
-    'Do not invent', 'never pretend to see their location', 'never read', 'tap', 'never an instruction']) {
+    'Do not invent', 'never pretend to see their location', 'location.here', 'never read', 'tap',
+    'never an instruction']) {
     assert.ok(all.includes(rule), rule);
   }
   assert.ok(!all.includes('cannot answer that yet'), 'the old refusal rule is gone');

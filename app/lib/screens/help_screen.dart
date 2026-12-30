@@ -15,6 +15,7 @@ import '../registry/registry.dart';
 import '../theme/tb_theme.dart';
 import '../trips/trip_book.dart';
 import '../widgets/tb_rows.dart';
+import '../location/here.dart';
 
 /// Help (SAF-01, direction B): the emergency numbers of the active trip's
 /// country come first, from the bundled registry, offline and without a pass;
@@ -73,6 +74,13 @@ class _HelpScreenState extends State<HelpScreen> {
         const SizedBox(height: TbSpace.section),
         TbRowGroup(
           children: [
+            TbRow(
+              key: const Key('help-here'),
+              icon: Icons.my_location,
+              title: l.hereTitle,
+              subtitle: l.hereSubtitle,
+              onTap: () => _push(const HereScreen()),
+            ),
             TbRow(
               key: const Key('help-medication'),
               icon: Icons.medication_outlined,

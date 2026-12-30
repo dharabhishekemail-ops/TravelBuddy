@@ -1687,4 +1687,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planRemove => 'Remove plan';
+
+  @override
+  String get hereTitle => 'Where you are';
+
+  @override
+  String get hereSubtitle =>
+      'Your place and a map link, to show a driver or share';
+
+  @override
+  String hereWithin(int meters) {
+    return 'Within about $meters m';
+  }
+
+  @override
+  String hereAt(String time) {
+    return 'Found at $time';
+  }
+
+  @override
+  String get hereOpenMaps => 'Open in Maps';
+
+  @override
+  String get hereShare => 'Share';
+
+  @override
+  String get hereUpdate => 'Find me again';
+
+  @override
+  String get hereOff =>
+      'Location is off on this phone. Turn it on to see where you are.';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy may not use your location. You can allow it in the phone\'s settings.';
+
+  @override
+  String get hereFailed =>
+      'Your location could not be found. Try again, ideally in the open.';
+
+  @override
+  String get hereOpenSettings => 'Open settings';
+
+  @override
+  String get hereFinding => 'Finding where you are…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'Where you are: only when you or $name ask, sent with your question to Google\'s Gemini; never kept on a server.';
+  }
 }

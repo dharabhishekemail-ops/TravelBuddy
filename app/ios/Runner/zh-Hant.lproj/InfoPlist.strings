@@ -2,3 +2,4 @@
 "NSCameraUsageDescription" = "用於為兒童卡片拍照。";
 "NSPhotoLibraryUsageDescription" = "用於為兒童卡片選擇照片。";
 "NSMicrophoneUsageDescription" = "用於和你的 AI 嚮導 Lina 對話。";
+"NSLocationWhenInUseUsageDescription" = "當你詢問附近的事物時，讓莉娜知道你在哪裡。僅在你使用本應用程式時。";

@@ -1635,4 +1635,49 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get planRemove => 'プランを削除';
+
+  @override
+  String get hereTitle => '現在地';
+
+  @override
+  String get hereSubtitle => '現在地と地図リンク。運転手に見せたり共有したり';
+
+  @override
+  String hereWithin(int meters) {
+    return '誤差 約$meters m';
+  }
+
+  @override
+  String hereAt(String time) {
+    return '$time に取得';
+  }
+
+  @override
+  String get hereOpenMaps => 'マップで開く';
+
+  @override
+  String get hereShare => '共有';
+
+  @override
+  String get hereUpdate => 'もう一度探す';
+
+  @override
+  String get hereOff => 'この端末の位置情報がオフです。現在地を見るにはオンにしてください。';
+
+  @override
+  String get hereDenied => 'TravelBuddy は位置情報を使えません。端末の設定で許可できます。';
+
+  @override
+  String get hereFailed => '現在地が見つかりませんでした。できれば屋外でもう一度お試しください。';
+
+  @override
+  String get hereOpenSettings => '設定を開く';
+
+  @override
+  String get hereFinding => '現在地を探しています…';
+
+  @override
+  String privacyLocation(String name) {
+    return '現在地：あなたか$nameが尋ねたときだけ、質問と一緒に Google の Gemini に送られます。サーバーには保存されません。';
+  }
 }

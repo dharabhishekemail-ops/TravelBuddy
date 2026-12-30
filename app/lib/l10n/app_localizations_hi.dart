@@ -1689,4 +1689,53 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get planRemove => 'योजना हटाएँ';
+
+  @override
+  String get hereTitle => 'आप कहाँ हैं';
+
+  @override
+  String get hereSubtitle =>
+      'आपकी जगह और नक्शे का लिंक, ड्राइवर को दिखाने या साझा करने के लिए';
+
+  @override
+  String hereWithin(int meters) {
+    return 'लगभग $meters मी. के भीतर';
+  }
+
+  @override
+  String hereAt(String time) {
+    return '$time पर मिला';
+  }
+
+  @override
+  String get hereOpenMaps => 'नक्शे में खोलें';
+
+  @override
+  String get hereShare => 'साझा करें';
+
+  @override
+  String get hereUpdate => 'फिर से खोजें';
+
+  @override
+  String get hereOff =>
+      'इस फ़ोन पर लोकेशन बंद है। आप कहाँ हैं देखने के लिए इसे चालू करें।';
+
+  @override
+  String get hereDenied =>
+      'TravelBuddy आपकी लोकेशन इस्तेमाल नहीं कर सकता। फ़ोन की सेटिंग में अनुमति दे सकते हैं।';
+
+  @override
+  String get hereFailed =>
+      'आपकी लोकेशन नहीं मिली। फिर कोशिश करें, हो सके तो खुली जगह में।';
+
+  @override
+  String get hereOpenSettings => 'सेटिंग खोलें';
+
+  @override
+  String get hereFinding => 'आप कहाँ हैं, ढूँढ रहे हैं…';
+
+  @override
+  String privacyLocation(String name) {
+    return 'आप कहाँ हैं: सिर्फ़ जब आप या $name पूछें, आपके सवाल के साथ Google के Gemini को भेजा जाता है; किसी सर्वर पर नहीं रखा जाता।';
+  }
 }

@@ -77,7 +77,82 @@ const _devices = {
   'tablet': Size(820, 1180),
 };
 
+class _FakeLocator implements Locator {
+  _FakeLocator(this.answer);
+  final Object answer;
+  @override
+  Future<Here> locate(Locale locale) async {
+    if (answer case final HereUnavailable e) throw e;
+    return answer as Here;
+  }
+
+  @override
+  Future<void> openSettings(HereProblem problem) async {}
+}
+
 final workflowSteps = <StepDef>[
+  StepDef(RegExp(r'^my phone is at Dum Dum, Kolkata$'), (t, a) async {
+    locator = _FakeLocator(
+      Here(
+        latitude: 22.62094,
+        longitude: 88.39321,
+        accuracyMeters: 25,
+        at: DateTime.now().toUtc(),
+        place: 'Dum Dum, Kolkata, West Bengal, India',
+      ),
+    );
+    addTearDown(() {
+      locator = PhoneLocator();
+      hereState
+        ..here = null
+        ..problem = null;
+    });
+  }),
+  StepDef(RegExp(r'^my phone does not allow TravelBuddy its location$'), (
+    t,
+    a,
+  ) async {
+    locator = _FakeLocator(const HereUnavailable(HereProblem.denied));
+    addTearDown(() {
+      locator = PhoneLocator();
+      hereState
+        ..here = null
+        ..problem = null;
+    });
+  }),
+  StepDef(RegExp(r"^Lina's action looks up where I am$"), (t, a) async {
+    final o = await actions(t)
+        .invoke('location.here', const {}, origin: ActionOrigin.model);
+    w.liveDone = o is ActionDone ? o : null;
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^Lina is told "(.+)" within about 100 m$'), (t, a) async {
+    final f = w.liveDone!.facts;
+    expect(f['place'], a[0]);
+    expect((f['accuracyMeters']! as int) <= 100, isTrue);
+  }),
+  StepDef(RegExp(r'^the screen shows where I am with a map link$'), (
+    t,
+    a,
+  ) async {
+    expect(find.byType(HereScreen).hitTestable(), findsOneWidget);
+    await _show(t, const Key('here-place'));
+    await _show(t, const Key('here-maps'));
+  }),
+  StepDef(RegExp(r'^Lina is told to ask where I am$'), (t, a) async {
+    final f = w.liveDone!.facts;
+    expect(f['known'], isFalse);
+    expect('${f['reason']}', contains('ask where they are'));
+  }),
+  StepDef(
+    RegExp(
+      r"^the screen says location is not allowed, with a way to the phone's settings$",
+    ),
+    (t, a) async {
+      await _show(t, const Key('here-problem'));
+      await _show(t, const Key('here-settings'));
+    },
+  ),
   StepDef(
     RegExp(
       r'^Lina makes a trip to Pondicherry and saves a 3-day plan with how to get there from Kolkata$',
