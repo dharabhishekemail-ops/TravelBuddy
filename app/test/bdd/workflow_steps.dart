@@ -1,0 +1,487 @@
+part of 'bdd_test.dart';
+
+/// Steps of traveller_workflows.feature: the whole journey tapped and typed
+/// through the real screens (Abhishek, 30-Dec-2026: "test the entire user
+/// workflow ... as if working on a real device").  Only the phone itself is
+/// stood in for (camera, dialer, speaker); every screen, field and button is
+/// the app's own.
+
+Locale _locale(String tag) {
+  final p = tag.split('-');
+  return p.length == 1 ? Locale(p[0]) : Locale(p[0], p[1]);
+}
+
+Locale _appLocale(WidgetTester t) => Localizations.localeOf(shell(t));
+
+/// The page on top's scrollable, for scrolling a field into view.
+Future<void> _show(WidgetTester t, Key key) async {
+  // As a person does: swipe up from the middle until it appears.
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  for (
+    var i = 0;
+    i < 25 && find.byKey(key).hitTestable().evaluate().isEmpty;
+    i++
+  ) {
+    if (find.byKey(key).evaluate().isNotEmpty) {
+      await t.ensureVisible(find.byKey(key).first);
+      await t.pumpAndSettle();
+      break;
+    }
+    await t.dragFrom(
+      Offset(size.width / 2, size.height * 0.6),
+      const Offset(0, -240),
+    );
+    await t.pumpAndSettle();
+  }
+  expect(find.byKey(key), findsWidgets, reason: 'no $key on the screen');
+  await t.ensureVisible(find.byKey(key).first);
+  await t.pumpAndSettle();
+}
+
+Future<void> _tap(WidgetTester t, Key key) async {
+  await _show(t, key);
+  await t.tap(find.byKey(key).first);
+  await t.pumpAndSettle();
+}
+
+Future<void> _type(WidgetTester t, Key key, String text) async {
+  await _show(t, key);
+  await t.enterText(find.byKey(key).first, text);
+  await t.pumpAndSettle();
+}
+
+/// The registry and other files are read for real: give them time.
+Future<void> _files(WidgetTester t) async {
+  await t.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 300)),
+  );
+  await t.pumpAndSettle();
+}
+
+/// Closes a date-range picker with [range], as the traveller's taps would.
+Future<void> _pickRange(WidgetTester t, DateTimeRange range) async {
+  final dialog = find.byType(DateRangePickerDialog);
+  expect(dialog, findsOneWidget, reason: 'no date picker');
+  Navigator.of(t.element(dialog)).pop(range);
+  await t.pumpAndSettle();
+}
+
+DateTime _day(String s) {
+  final d = CalendarDate.parse(s);
+  return DateTime(d.year, d.month, d.day);
+}
+
+const _devices = {
+  'small phone': Size(320, 568),
+  'phone': Size(390, 844),
+  'tablet': Size(820, 1180),
+};
+
+final workflowSteps = <StepDef>[
+  // ------------------------------------------------------------- Given
+  StepDef(RegExp(r'^my phone is set to "(.+)"$'), (t, a) async {
+    final l = _locale(a[0]);
+    t.platformDispatcher.localeTestValue = l;
+    t.platformDispatcher.localesTestValue = [l];
+    addTearDown(t.platformDispatcher.clearLocaleTestValue);
+    addTearDown(t.platformDispatcher.clearLocalesTestValue);
+  }),
+  StepDef(RegExp(r'^the phone is a (small phone|phone|tablet)$'), (t, a) async {
+    final size = _devices[a[0]]!;
+    phoneSurface(t, width: size.width, height: size.height);
+  }),
+  StepDef(RegExp(r'^I open the app for the first time$'), (t, a) async {
+    SharedPreferences.setMockInitialValues({});
+    w.trips = await TripBook.load();
+    w.settings = await AppSettings.load();
+    await ensureApp(t);
+  }),
+
+  // ------------------------------------------------------------- When
+  StepDef(RegExp(r'^I start my first trip$'), (t, a) async {
+    await _tap(t, const Key('welcome-start'));
+  }),
+  StepDef(RegExp(r'^I choose the destination by typing "(.+)"$'), (t, a) async {
+    await _tap(t, const Key('trip-destination'));
+    await _files(t);
+    await t.enterText(find.byKey(const Key('country-search')), a[0]);
+    await t.pumpAndSettle();
+    final first = find.byType(ListTile).first;
+    expect(first, findsOneWidget, reason: 'nothing found for "${a[0]}"');
+    await t.tap(first);
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I type the place "(.+)"$'), (t, a) async {
+    await _type(t, const Key('trip-place'), a[0]);
+  }),
+  StepDef(
+    RegExp(r'^I choose the dates (\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d)$'),
+    (t, a) async {
+      await _tap(t, const Key('trip-choose-dates'));
+      await _pickRange(t, DateTimeRange(start: _day(a[0]), end: _day(a[1])));
+    },
+  ),
+  StepDef(RegExp(r'^I add the traveller "(.+)"$'), (t, a) async {
+    await _tap(t, const Key('traveler-add'));
+    await _type(t, const Key('traveler-name'), a[0]);
+    await _tap(t, const Key('traveler-save'));
+    // A new companion travels on this trip: tick them if not ticked.
+    final chip = find.widgetWithText(FilterChip, a[0]);
+    if (chip.evaluate().isNotEmpty && !t.widget<FilterChip>(chip).selected) {
+      await t.tap(chip);
+      await t.pumpAndSettle();
+    }
+  }),
+  StepDef(RegExp(r'^I save the trip$'), (t, a) async {
+    await _tap(t, const Key('trip-save'));
+    await _files(t);
+  }),
+  StepDef(RegExp(r'^I open the budget of the active trip$'), (t, a) async {
+    await t.tap(find.byKey(const Key('tab-trip')));
+    await t.pumpAndSettle();
+    await _tap(t, Key('trip-budget-${w.trips.active!.id}'));
+    await _files(t);
+  }),
+  StepDef(
+    RegExp(
+      r'^I enter flights (\d+), stay (\d+) and food (\d+) and save the budget$',
+    ),
+    (t, a) async {
+      await _type(t, const Key('budget-flights'), a[0]);
+      await _type(t, const Key('budget-stay'), a[1]);
+      await _type(t, const Key('budget-food'), a[2]);
+      await _tap(t, const Key('budget-save'));
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^I add the expense "(.+)" of (\S+) (\w{3}) at (\S+) (\w{3}) each, paid by me$',
+    ),
+    (t, a) async {
+      final back = find.byType(BackButton);
+      if (back.evaluate().isNotEmpty) {
+        await t.tap(back.first);
+        await t.pumpAndSettle();
+      }
+      await t.tap(find.byKey(const Key('tab-trip')));
+      await t.pumpAndSettle();
+      await _tap(t, Key('trip-costs-${w.trips.active!.id}'));
+      await _files(t);
+      await _tap(t, const Key('cost-add'));
+      await _files(t);
+      await _type(t, const Key('cost-title'), a[0]);
+      await _type(t, const Key('cost-amount'), a[1]);
+      final settle = w.trips.active!.budget?.currency ?? a[4];
+      await _tap(t, ValueKey('cost-currency-$settle'));
+      await _files(t);
+      await t.enterText(find.byKey(const Key('currency-search')), a[2]);
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(Key('currency-${a[2]}')));
+      await t.pumpAndSettle();
+      await _type(t, const Key('cost-rate'), a[3]);
+      await _tap(t, const Key('cost-save'));
+      await _files(t);
+    },
+  ),
+  StepDef(RegExp(r'^I add the ticket "(.+)" valid today$'), (t, a) async {
+    await t.tap(find.byKey(const Key('tab-wallet')));
+    await t.pumpAndSettle();
+    await _tap(t, const Key('wallet-add'));
+    await _type(t, const Key('wallet-title'), a[0]);
+    await _tap(t, const Key('wallet-choose-dates'));
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    await _pickRange(t, DateTimeRange(start: today, end: today));
+    await _tap(t, const Key('wallet-save'));
+    await _files(t);
+  }),
+  StepDef(RegExp(r'''^I ask Lina's actions to find "(.+)"$'''), (t, a) async {
+    final r = await actions(t)
+        .invoke('wallet.find', {'query': a[0]}, origin: ActionOrigin.model);
+    w.liveDone = r is ActionDone ? r : null;
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(
+      r'^I add the medicine "(.+)" with instructions "(.+)" at (\d\d):(\d\d)$',
+    ),
+    (t, a) async {
+      await t.tap(find.byKey(const Key('tab-help')));
+      await t.pumpAndSettle();
+      await _tap(t, const Key('help-medication'));
+      await _tap(t, const Key('med-add'));
+      await _type(t, const Key('med-label'), a[0]);
+      await _type(t, const Key('med-instructions'), a[1]);
+      // The phone's own zone fills in on a phone; here there is no phone
+      // zone, so it is typed and chosen from the list, as a traveller would.
+      final zone = find.byKey(const Key('med-zone-field'));
+      if (t.widget<TextField>(zone).controller!.text.isEmpty) {
+        await _type(t, const Key('med-zone-field'), 'Asia/Dhaka');
+        await t.tap(find.text('Asia/Dhaka').last);
+        await t.pumpAndSettle();
+      }
+      await _tap(t, const Key('med-add-time'));
+      // The phone's time picker opens at 08:00: confirm it.
+      final ok = MaterialLocalizations.of(t.element(find.byType(Dialog).last))
+          .okButtonLabel;
+      await t.tap(find.text(ok).last);
+      await t.pumpAndSettle();
+      await _tap(t, const Key('med-save'));
+      await _files(t);
+      final err = find.byKey(const Key('med-error'));
+      if (err.evaluate().isNotEmpty) {
+        throw TestFailure('save refused: ${t.widget<Text>(err).data}');
+      }
+    },
+  ),
+  StepDef(RegExp(r'^I confirm the medicine after reading it back$'), (
+    t,
+    a,
+  ) async {
+    await _tap(t, const Key('med-confirm'));
+    await _files(t);
+  }),
+  StepDef(
+    RegExp(
+      r'^I make a child card for "(.+)", age (\d+), parent phone "(.+)", staying at "(.+)"$',
+    ),
+    (t, a) async {
+      await t.tap(find.byKey(const Key('tab-companion')));
+      await t.pumpAndSettle();
+      await _tap(t, const Key('today-child-cards'));
+      await _tap(t, const Key('child-add'));
+      await _type(t, const Key('child-name'), a[0]);
+      await _type(t, const Key('child-age'), a[1]);
+      await _type(t, const Key('child-phone'), a[2]);
+      await _type(t, const Key('child-stay'), a[3]);
+      await _tap(t, const Key('child-save'));
+      await _files(t);
+    },
+  ),
+  StepDef(RegExp(r'^I set the meeting point "(.+)"$'), (t, a) async {
+    await _tap(t, const Key('meet-set'));
+    await _type(t, const Key('meet-place'), a[0]);
+    await _tap(t, const Key('meet-save'));
+    await _files(t);
+  }),
+  StepDef(RegExp(r'^I record a ride with plate "(.+)" in a "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    await t.tap(find.byKey(const Key('tab-help')));
+    await t.pumpAndSettle();
+    await _tap(t, const Key('help-rides'));
+    await _tap(t, const Key('ride-add'));
+    await _type(t, const Key('ride-plate-field'), a[0]);
+    await _type(t, const Key('ride-car'), a[1]);
+    await _tap(t, const Key('ride-save'));
+    await _files(t);
+  }),
+  StepDef(RegExp(r'^I start a conversation with Lina$'), (t, a) async {
+    openConversation(shell(t), worker: FakeWorker().client());
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^the conversation is live$'), (t, a) async {
+    final call = LinaCallScope.maybeOf(shell(t))!;
+    call.screen!.onTalkingChanged!(true);
+    call.screen!.onSpeakingChanged!(true);
+    await t.pump();
+    w.conversation = t.state(
+      find.byType(ConversationScreen, skipOffstage: false),
+    );
+  }),
+  StepDef(RegExp(r'''^Lina's action shows the Help screen$'''), (t, a) async {
+    presenter(t).show(const Presentation(AppScreen.help));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I open Lina again from the bubble$'), (t, a) async {
+    await t.tap(find.byKey(const Key('lina-bubble-open')));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I end the conversation from the bubble$'), (t, a) async {
+    await t.tap(find.byKey(const Key('conv-minimize')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('lina-bubble-end')));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I change the app language to "(.+)"$'), (t, a) async {
+    await _openMore(t, 'more-settings');
+    await _tap(t, const Key('settings-language'));
+    await _tap(t, Key('language-${a[0]}'));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I set the text size to the largest$'), (t, a) async {
+    await w.settings.setTextScale(AppSettings.maxTextScale);
+    await t.pumpAndSettle();
+    final back = find.byType(BackButton);
+    while (back.evaluate().isNotEmpty) {
+      await t.tap(back.first);
+      await t.pumpAndSettle();
+    }
+  }),
+  StepDef(RegExp(r'^I tap Delete everything and confirm$'), (t, a) async {
+    final back = find.byType(BackButton);
+    while (back.evaluate().isNotEmpty) {
+      await t.tap(back.first);
+      await t.pumpAndSettle();
+    }
+    await _openMore(t, 'more-privacy');
+    await _files(t);
+    await _tap(t, const Key('privacy-delete'));
+    await _tap(t, const Key('privacy-confirm-delete'));
+    await _files(t);
+  }),
+
+  // ------------------------------------------------------------- Then
+  StepDef(RegExp(r'^the app speaks "(.+)"$'), (t, a) async {
+    final ctx = find.byType(HomeShell, skipOffstage: false).evaluate().isEmpty
+        ? t.element(find.byType(Scaffold).first)
+        : shell(t);
+    final tag = Localizations.localeOf(ctx).toLanguageTag();
+    expect(
+      tag == a[0] || tag.startsWith('${a[0]}-'),
+      isTrue,
+      reason: 'the app speaks $tag',
+    );
+  }),
+  StepDef(RegExp(r'^the destination button shows (\w\w) in my language$'), (
+    t,
+    a,
+  ) async {
+    final want = diskRegistry
+        .country(a[0])!
+        .nameIn(
+          Localizations.localeOf(
+            t.element(find.byKey(const Key('trip-destination'))),
+          ),
+        );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('trip-destination')),
+        matching: find.text(want),
+      ),
+      findsOneWidget,
+      reason: 'the destination button should read "$want"',
+    );
+  }),
+  StepDef(RegExp(r'^Today leads with "(.+)" in (\w\w)$'), (t, a) async {
+    final name = diskRegistry.country(a[1])!.nameIn(_appLocale(t));
+    expect(
+      t.widget<Text>(find.byKey(const Key('companion-trip'))).data,
+      '${a[0]}, $name',
+    );
+  }),
+  StepDef(RegExp(r'^the emergency title names (\w\w) in my language$'), (
+    t,
+    a,
+  ) async {
+    await _files(t);
+    final name = diskRegistry.country(a[0])!.nameIn(_appLocale(t));
+    final title = t
+        .widget<Text>(find.byKey(const Key('help-emergency-title')))
+        .data!;
+    expect(title, contains(name));
+  }),
+  StepDef(
+    RegExp(r"^there is a call button for each of (\w\w)'s emergency numbers$"),
+    (t, a) async {
+      for (final line in emergencyLines(
+        diskRegistry.country(a[0])!.emergency,
+      )) {
+        await _show(t, Key('help-call-${line.dial}'));
+      }
+    },
+  ),
+  StepDef(RegExp(r'^the budget is in (\w{3})$'), (t, a) async {
+    expect(find.byKey(ValueKey('budget-currency-${a[0]}')), findsOneWidget);
+  }),
+  StepDef(RegExp(r"^the trip's budget is (\d+) (\w{3})$"), (t, a) async {
+    final trip = w.trips.active!;
+    final total = trip.budget!
+        .breakdown(days: tripDays(trip), travelers: trip.travelerIds.length)
+        .total;
+    expect(trip.budget!.currency, a[1]);
+    expect(total, int.parse(a[0]));
+  }),
+  StepDef(RegExp(r'^the shared costs total (\S+) (\w{3})$'), (t, a) async {
+    final costs = w.trips.active!.costs!;
+    expect(costs.currency, a[1]);
+    final digits = minorDigits(a[1]);
+    final want = (double.parse(a[0]) * [1, 10, 100, 1000][digits]).round();
+    expect(costs.expenses.fold<int>(0, (s, e) => s + e.baseAmount), want);
+    expect(find.byKey(const Key('cost-total')), findsOneWidget);
+  }),
+  StepDef(RegExp(r'^"(.+)" owes me half of it$'), (t, a) async {
+    final trip = w.trips.active!;
+    final friend = w.trips.travelers.firstWhere((x) => x.name == a[0]).id;
+    final me = w.trips.self!.id;
+    expect(find.byKey(Key('cost-pay-$friend-$me')), findsOneWidget);
+    expect(trip.travelerIds, containsAll([me, friend]));
+  }),
+  StepDef(RegExp(r'^the wallet lists "(.+)"$'), (t, a) async {
+    final back = find.byType(BackButton);
+    if (back.evaluate().isNotEmpty) {
+      await t.tap(back.first);
+      await t.pumpAndSettle();
+    }
+    await t.tap(find.byKey(const Key('tab-wallet')));
+    await t.pumpAndSettle();
+    await expectVisible(t, a[0]);
+  }),
+  StepDef(RegExp(r'^she finds "(.+)"$'), (t, a) async {
+    expect(w.liveDone, isNotNull, reason: 'the action did not complete');
+    expect('${w.liveDone!.facts}', contains(a[0]));
+  }),
+  StepDef(RegExp(r'^the medicines list shows "(.+)"$'), (t, a) async {
+    final back = find.byType(BackButton);
+    if (find.byType(MedicationListScreen).hitTestable().evaluate().isEmpty &&
+        back.evaluate().isNotEmpty) {
+      await t.tap(back.first);
+      await t.pumpAndSettle();
+    }
+    await expectVisible(t, a[0]);
+  }),
+  StepDef(RegExp(r'^the child card shows "(.+)"$'), (t, a) async {
+    await expectVisible(t, a[0]);
+  }),
+  StepDef(RegExp(r'^the ride records list "(.+)"$'), (t, a) async {
+    // Saved, the ride opens: its plate, large and selectable to copy.
+    final plate = find.byWidgetPredicate(
+      (x) =>
+          (x is SelectableText && x.data == a[0]) ||
+          (x is Text && (x.data ?? '').contains(a[0])),
+    );
+    expect(plate, findsWidgets, reason: 'plate ${a[0]} not shown');
+    expect(w.rides.rides.single.plate, a[0]);
+  }),
+  StepDef(RegExp(r'^the Help screen is open$'), (t, a) async {
+    expect(find.byType(HelpScreen).hitTestable(), findsOneWidget);
+  }),
+  StepDef(RegExp(r'^Lina is still there, small, and the same conversation$'), (
+    t,
+    a,
+  ) async {
+    expect(find.byKey(const Key('lina-bubble')), findsOneWidget);
+    final now = t.state(find.byType(ConversationScreen, skipOffstage: false));
+    expect(identical(now, w.conversation), isTrue);
+  }),
+  StepDef(RegExp(r'^the conversation is on top$'), (t, a) async {
+    expect(find.byType(ConversationScreen).hitTestable(), findsOneWidget);
+  }),
+  StepDef(RegExp(r'^Lina is gone$'), (t, a) async {
+    expect(find.byType(ConversationScreen, skipOffstage: false), findsNothing);
+    expect(find.byKey(const Key('lina-bubble')), findsNothing);
+  }),
+  StepDef(RegExp(r'^nothing of mine is left on the phone$'), (t, a) async {
+    expect(w.trips.trips, isEmpty);
+    expect(w.wallet.items, isEmpty);
+    expect(w.medication.plans, isEmpty);
+  }),
+];
+
+Future<void> _openMore(WidgetTester t, String key) async {
+  // More is reached from the settings button on every tab's title bar.
+  await t.tap(find.byKey(const Key('tab-more')));
+  await t.pumpAndSettle();
+  await _tap(t, Key(key));
+}

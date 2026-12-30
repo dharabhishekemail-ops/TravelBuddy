@@ -212,7 +212,13 @@ void main() {
       await tester.enterText(find.byKey(const Key('cost-amount')), '10');
       await tester.tap(find.byKey(const ValueKey('cost-currency-INR')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('EUR').last);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('currency-search')), 'eur');
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('currency-EUR')));
       await tester.pumpAndSettle();
       await scrollAndTap(tester, const Key('cost-save'));
       await tester.pumpAndSettle();

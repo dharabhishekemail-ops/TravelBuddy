@@ -12,15 +12,9 @@ import '../registry/registry.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
 import '../widgets/value_row.dart';
+import '../widgets/currency_field.dart';
 import 'models.dart';
 import 'trip_book.dart';
-
-/// Currencies offered, with the destination's and the budget's own added.
-const budgetCurrencies = [
-  'AED', 'AUD', 'BDT', 'BRL', 'CAD', 'CHF', 'CNY', 'EUR', 'GBP', 'HKD', //
-  'IDR', 'INR', 'JPY', 'KRW', 'MXN', 'MYR', 'NZD', 'PHP', 'RUB', 'SAR', //
-  'SGD', 'THB', 'TRY', 'USD', 'VND', 'ZAR',
-];
 
 /// [amount] in [currency], whole units, in the app's language.
 String formatMoney(int amount, String currency, String localeTag) {
@@ -108,6 +102,9 @@ class _BudgetScreenState extends State<BudgetScreen> {
   String _currency = 'USD';
   int _margin = 10;
   String? _destinationCurrency;
+
+  /// The currency of the phone's country, offered first.
+  String? _homeCurrency;
   bool _loaded = false;
   bool _saving = false;
 
@@ -138,6 +135,10 @@ class _BudgetScreenState extends State<BudgetScreen> {
         if (!mounted) return;
         setState(() {
           _destinationCurrency = code;
+          _homeCurrency = homeCurrency(
+            WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag(),
+            r,
+          );
           if (b == null) {
             _currency = defaultBudgetCurrency(
               deviceLocale: WidgetsBinding.instance.platformDispatcher.locale
@@ -235,11 +236,6 @@ class _BudgetScreenState extends State<BudgetScreen> {
       days: days,
       travelers: trip.travelerIds.length,
     );
-    final currencies = {
-      ...budgetCurrencies,
-      ?_destinationCurrency,
-      _currency,
-    }.toList()..sort();
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -288,24 +284,12 @@ class _BudgetScreenState extends State<BudgetScreen> {
             const SizedBox(height: 4),
             Text(l.budgetIntro, style: muted),
             const SizedBox(height: TbSpace.card),
-            DropdownButtonFormField<String>(
+            CurrencyField(
               key: ValueKey('budget-currency-$_currency'),
-              initialValue: _currency,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l.budgetCurrency,
-                border: const OutlineInputBorder(),
-              ),
-              items: [
-                for (final c in currencies)
-                  DropdownMenuItem(
-                    value: c,
-                    child: Text(
-                      '$c  ${formatMoney(0, c, locale).replaceAll(RegExp(r'[\d\s.,]'), '')}',
-                    ),
-                  ),
-              ],
-              onChanged: (c) => setState(() => _currency = c ?? _currency),
+              value: _currency,
+              label: l.budgetCurrency,
+              preferred: [?_homeCurrency, ?_destinationCurrency],
+              onChanged: (c) => setState(() => _currency = c),
             ),
             for (final i in BudgetItem.values) ...[
               const SizedBox(height: TbSpace.gap),

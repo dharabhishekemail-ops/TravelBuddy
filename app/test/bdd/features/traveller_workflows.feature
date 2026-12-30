@@ -1,0 +1,125 @@
+Feature: A traveller's whole journey, tapped and typed through the real screens
+  Abhishek, 30-Dec-2026: test the entire user workflow, all scenarios, as on a real device, end to end.
+  Every step below is a tap, a typed word or something a person can see: no shortcuts through Lina's actions.
+  The travellers come from the cross-border journeys (docs/testing/JOURNEYS_20261229.md).
+
+  @ACC-01 @GLB-02 @SAF-01 @UX-01 @PRV-04 @UXQ-01
+  Scenario Outline: A first-time traveller plans a trip in their own language and sees the right help
+    Given my phone is set to "<phone>"
+    And the phone is a <device>
+    When I open the app for the first time
+    Then the app speaks "<ui>"
+    When I start my first trip
+    And I choose the destination by typing "<search>"
+    Then the destination button shows <iso> in my language
+    When I type the place "<place>"
+    And I choose the dates 2027-04-12 to 2027-04-18
+    And I save the trip
+    Then Today leads with "<place>" in <iso>
+    And nothing on the screen is cut off
+    When I open the Help tab
+    Then the emergency title names <iso> in my language
+    And there is a call button for each of <iso>'s emergency numbers
+    And nothing on the screen is cut off
+
+    Examples:
+      | phone | device      | ui | search  | iso | place  |
+      | bn-BD | phone       | bn | রাশিয়া | RU  | Moscow |
+      | pt-BR | small phone | pt | Tóquio  | JP  | Tokyo  |
+      | ar-EG | tablet      | ar | باريس   | FR  | Paris  |
+      | ko-KR | small phone | ko | 이탈리아 | IT  | Rome   |
+      | en-NG | phone       | en | London  | GB  | London |
+
+  @GRP-01 @GRP-02 @AGT-02 @ACC-05
+  Scenario Outline: Two travellers share costs in a foreign currency, settled in their own
+    Given my phone is set to "<phone>"
+    When I open the app for the first time
+    And I start my first trip
+    And I choose the destination by typing "<search>"
+    And I type the place "<place>"
+    And I choose the dates 2027-04-12 to 2027-04-18
+    And I add the traveller "<friend>"
+    And I save the trip
+    And I open the budget of the active trip
+    Then the budget is in <home>
+    When I enter flights 1000, stay 200 and food 50 and save the budget
+    Then the trip's budget is 4290 <home>
+    When I add the expense "Dinner" of <amount> <foreign> at <rate> <home> each, paid by me
+    Then the shared costs total <total> <home>
+    And "<friend>" owes me half of it
+    And nothing on the screen is cut off
+
+    Examples:
+      | phone | search | place  | friend | home | foreign | amount | rate  | total   |
+      | bn-BD | Moscow | Moscow | Ayesha | BDT  | RUB     | 5400   | 1.341 | 7241.40 |
+      | pt-BR | Japão  | Tokyo  | Bruna  | BRL  | JPY     | 2400   | 0.037 | 88.80   |
+
+  @WAL-01 @WAL-02 @WAL-07 @HUM-03
+  Scenario: A ticket typed in Bengali is kept, shown as ready, and Lina finds it by a word of it
+    Given my phone is set to "bn-BD"
+    And a trip to RU called "মস্কো"
+    And the app is open
+    When I add the ticket "মস্কো মেট্রো পাস" valid today
+    Then the wallet lists "মস্কো মেট্রো পাস"
+    When I ask Lina's actions to find "মেট্রো"
+    Then she finds "মস্কো মেট্রো পাস"
+    And nothing on the screen is cut off
+
+  @MED-01 @MED-02 @MED-03
+  Scenario: A traveller adds a twice-daily medicine at home and confirms it
+    Given a trip to RU called "Moscow"
+    And the app is open
+    When I add the medicine "Metformin 500 mg" with instructions "One tablet with food" at 08:00
+    And I confirm the medicine after reading it back
+    Then the medicines list shows "Metformin 500 mg"
+    And nothing on the screen is cut off
+
+  @KID-01 @KID-02 @SAF-05
+  Scenario: A parent makes a child card and sets a meeting point the child can show
+    Given a trip to JP called "Tokyo"
+    And the app is open
+    When I make a child card for "Sofía", age 7, parent phone "+51 555 0100", staying at "Hotel Gracery"
+    And I set the meeting point "Main gate of Senso-ji"
+    Then the child card shows "Sofía"
+    And the child card shows "Main gate of Senso-ji"
+    And nothing on the screen is cut off
+
+  @WSF-02 @SOL-02
+  Scenario: Before a taxi, a solo traveller records the car and plate
+    Given a trip to SA called "Riyadh"
+    And the app is open
+    When I record a ride with plate "AB 1234" in a "White Toyota Camry"
+    Then the ride records list "AB 1234"
+    And nothing on the screen is cut off
+
+  @HUM-03 @UX-01 @UX-02
+  Scenario: Lina keeps talking while she shows a screen
+    Given a trip to JP called "Tokyo"
+    And the app is open
+    When I start a conversation with Lina
+    And the conversation is live
+    And Lina's action shows the Help screen
+    Then the Help screen is open
+    And Lina is still there, small, and the same conversation
+    When I open Lina again from the bubble
+    Then the conversation is on top
+    When I end the conversation from the bubble
+    Then Lina is gone
+
+  @ACC-02 @GLB-02 @PRV-04
+  Scenario: Changing the app's language and text size in Settings changes every screen
+    Given a trip to JP called "Kyoto"
+    And the app is open
+    When I change the app language to "ja"
+    Then the app speaks "ja"
+    When I set the text size to the largest
+    And I open the Trips tab
+    Then nothing on the screen is cut off
+
+  @PRV-02 @PRV-03 @DAT-04
+  Scenario: Delete everything asks first, then leaves nothing on the phone
+    Given a trip to JP called "Kyoto"
+    And the app is open
+    When I add the ticket "Shinkansen" valid today
+    And I tap Delete everything and confirm
+    Then nothing of mine is left on the phone

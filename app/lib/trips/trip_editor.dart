@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tb_layout.dart';
@@ -54,6 +56,15 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
       _localLanguage = trip.localLanguage;
     } else if (book.self != null) {
       _travelerIds.add(book.self!.id);
+    } else {
+      // A first trip: the traveler has no record yet, so there was no "You"
+      // to tick, and a first trip with a companion left the traveler off it
+      // (BDD workflow, 30-Dec-2026).  Make it now, ticked.
+      unawaited(
+        book.ensureSelf().then((me) {
+          if (mounted) setState(() => _travelerIds.add(me.id));
+        }, onError: (Object _) {}),
+      );
     }
   }
 

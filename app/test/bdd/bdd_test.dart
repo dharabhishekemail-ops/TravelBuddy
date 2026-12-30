@@ -5,7 +5,9 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/services.dart' show ByteData, FontLoader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -22,7 +24,7 @@ import 'package:travelbuddy/screens/settings_screen.dart';
 import 'package:travelbuddy/screens/trip_screen.dart';
 import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
-import 'package:travelbuddy/trips/models.dart' show CalendarDate;
+import 'package:travelbuddy/trips/models.dart' show CalendarDate, tripDays;
 import 'package:travelbuddy/trips/trip_book.dart';
 import 'package:travelbuddy/wallet/wallet_book.dart';
 import 'package:travelbuddy/wallet/wallet_screens.dart';
@@ -32,7 +34,19 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 import '../helpers.dart';
 import '../conversation/fakes.dart';
 import 'gherkin.dart';
+
+import 'package:travelbuddy/guide/conversation_screen.dart';
+import 'package:travelbuddy/guide/lina_call.dart';
+import 'package:travelbuddy/kids/child_card_book.dart';
+import 'package:travelbuddy/kids/meeting_point_book.dart';
+import 'package:travelbuddy/medication/medication_book.dart';
+import 'package:travelbuddy/safety/ride_book.dart';
+import 'package:travelbuddy/trips/costs.dart';
+import 'package:travelbuddy/core/actions.dart';
+
 import 'sim_lina.dart';
+
+part 'workflow_steps.dart';
 
 /// The phone's link opener: records what the app asked it to open.
 class FakeLauncher extends Fake
@@ -75,7 +89,12 @@ class World {
   late TripBook trips;
   late AppSettings settings;
   late WalletBook wallet;
+  late MedicationBook medication;
+  late ChildCardBook cards;
+  late RideBook rides;
+  late MeetingPointBook meeting;
   late FakeLauncher launcher;
+  State? conversation;
   Reply? reply;
   double textScale = 1;
 
@@ -122,8 +141,11 @@ Future<void> ensureApp(WidgetTester t) async {
     TravelBuddyApp(
       settings: w.settings,
       book: w.trips,
-      medication: await currentMedication(),
+      medication: w.medication,
       wallet: w.wallet,
+      childCards: w.cards,
+      rides: w.rides,
+      meetingPoints: w.meeting,
     ),
   );
   await t.pumpAndSettle();
@@ -234,11 +256,14 @@ Future<void> checkLive(WidgetTester t) async {
 }
 
 final steps = <StepDef>[
+  ...workflowSteps,
   // ------------------------------------------------------------- Given
   StepDef(RegExp(r'^a trip to (\w+) called "(.+)"$'), (t, a) async {
     await w.trips.createTrip(
       title: a[1],
-      destination: {'Japan': 'JP', 'Italy': 'IT', 'Thailand': 'TH'}[a[0]]!,
+      destination: a[0].length == 2
+          ? a[0]
+          : {'Japan': 'JP', 'Italy': 'IT', 'Thailand': 'TH'}[a[0]]!,
     );
   }),
   StepDef(RegExp(r'^no trip yet$'), (t, a) async {}),
@@ -517,11 +542,40 @@ final steps = <StepDef>[
     }
   }),
   StepDef(RegExp(r'^nothing on the screen is cut off$'), (t, a) async {
-    expect(t.takeException(), isNull);
+    final ex = t.takeException();
+    // Says which widget and file, so the fault can be found from the log.
+    expect(
+      ex,
+      isNull,
+      reason: ex is FlutterError
+          ? ex.diagnostics
+                .map((d) => d.toString())
+                .where((l) => l.contains('lib/') || l.contains('overflow'))
+                .take(6)
+                .join(' | ')
+          : '$ex',
+    );
   }),
 ];
 
+/// The app's own fonts, so "cut off" means cut off on a phone: the test
+/// font draws every letter as a full square, about twice as wide as Inter.
+Future<void> _loadFonts() async {
+  for (final (family, file) in [
+    ('Inter', 'assets/fonts/Inter-Variable.ttf'),
+    ('Roboto', 'assets/fonts/Inter-Variable.ttf'),
+    ('Fraunces', 'assets/fonts/Fraunces-Variable.ttf'),
+  ]) {
+    final loader = FontLoader(family)
+      ..addFont(
+        Future.value(ByteData.view(File(file).readAsBytesSync().buffer)),
+      );
+    await loader.load();
+  }
+}
+
 void main() {
+  setUpAll(_loadFonts);
   setUp(useDiskRegistry);
 
   runFeatures(
@@ -534,6 +588,10 @@ void main() {
         ..trips = await currentBook()
         ..settings = await currentSettings()
         ..wallet = await WalletBook.load(photos: NoPhotos())
+        ..medication = await currentMedication()
+        ..cards = await ChildCardBook.load(photos: NoPhotos())
+        ..rides = await RideBook.load(photos: NoPhotos())
+        ..meeting = await MeetingPointBook.load(photos: NoPhotos())
         ..launcher = FakeLauncher();
       UrlLauncherPlatform.instance = w.launcher;
     },

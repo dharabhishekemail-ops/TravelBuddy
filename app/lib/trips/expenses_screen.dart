@@ -11,7 +11,7 @@ import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
 import '../widgets/run_safely.dart';
 import '../widgets/value_row.dart';
-import 'budget_screen.dart' show budgetCurrencies;
+import '../widgets/currency_field.dart';
 import 'costs.dart';
 import 'models.dart';
 import 'traveler_names.dart';
@@ -547,8 +547,6 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
     final people = costPeople(trip, book);
     InputDecoration field(String label) =>
         InputDecoration(labelText: label, border: const OutlineInputBorder());
-    final currencies = {...budgetCurrencies, ?_settle, _currency}.toList()
-      ..sort();
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l.costEditTitle),
@@ -590,17 +588,12 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
                 const SizedBox(width: TbSpace.gap),
                 Expanded(
                   flex: 2,
-                  child: DropdownButtonFormField<String>(
+                  child: CurrencyField(
                     key: ValueKey('cost-currency-$_currency'),
-                    initialValue: _currency,
-                    isExpanded: true,
-                    decoration: field(l.budgetCurrency),
-                    items: [
-                      for (final c in currencies)
-                        DropdownMenuItem(value: c, child: Text(c)),
-                    ],
-                    onChanged: (c) =>
-                        setState(() => _currency = c ?? _currency),
+                    value: _currency,
+                    label: l.budgetCurrency,
+                    preferred: [?_settle],
+                    onChanged: (c) => setState(() => _currency = c),
                   ),
                 ),
               ],
