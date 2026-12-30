@@ -13,6 +13,14 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: >-
+          GitHub Mac to build on.  macos-latest is Apple silicon; when GitHub has none free for 15 minutes
+          ("not acquired by Runner"), macos-15-intel is a separate pool (approved by Abhishek, 30-Dec-2026).
+        type: choice
+        default: macos-latest
+        options: [macos-latest, macos-15-intel, macos-26]
 
 env:
   FLUTTER_VERSION: "3.50.2"
@@ -44,7 +52,7 @@ jobs:
 
   ios-testflight:
     needs: preflight
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
