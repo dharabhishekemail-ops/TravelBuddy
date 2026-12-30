@@ -22,11 +22,10 @@ void main() {
     expect(first('थाईलैंड'), 'TH');
     expect(first('이탈리아'), 'IT');
     expect(first('Turki'), 'TR');
-    // CLDR has only the full Chinese name; the everyday short form 阿联酋
-    // is not found yet (listed in docs/testing/JOURNEYS_20261229.md).
     expect(first('阿拉伯联合酋长国'), 'AE');
-    // Taiwan's CLDR name is 南韓; the formal 韓國 is not found yet (listed in
-    // docs/testing/JOURNEYS_20261229.md).
+    // Everyday short forms CLDR lacks, from content/registry/name_aliases.json.
+    expect(first('阿联酋'), 'AE');
+    expect(first('韓國'), 'KR');
     expect(first('南韓'), 'KR');
     expect(first('Непал'), 'NP');
   });
@@ -42,6 +41,11 @@ void main() {
     expect(first('Kathmandu'), 'NP');
     expect(first('Reykjavik'), 'IS');
     expect(first('UK'), 'GB');
+    // Major destinations that are not time-zone cities.
+    expect(first('Kyoto'), 'JP');
+    expect(first('Bali'), 'ID');
+    expect(first('Hanoi'), 'VN');
+    expect(first('Mecca'), 'SA');
     // A city in one country is not also another's (zone.tab, not the
     // merged zone1970 list).
     expect(r.search('Bangkok').map((c) => c.iso2), ['TH']);

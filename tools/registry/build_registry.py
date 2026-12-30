@@ -8,6 +8,7 @@ Inputs (all under content/registry/):
   raw/zone.tab                IANA zones with exactly one country each (tzdata), for city names
   raw/cldr_names.json         country and city names in the interface languages (Unicode CLDR,
                               tools/registry/fetch_cldr_names.py)
+  name_aliases.json           hand-kept names CLDR lacks (everyday short names, major destinations)
   raw/emergency_numbers.csv   police / ambulance / fire / general numbers per country (Wikipedia, see SOURCES.md)
   raw/apple_app_store.json    countries where Apple's App Store is available (Apple support page)
   raw/google_play.json        Google Play developer and merchant registration table (Google support page)
@@ -74,6 +75,7 @@ def main() -> int:
 
     # ---- names in the interface languages and city names (Unicode CLDR) -------------------------------
     cldr = load_json(RAW / "cldr_names.json")
+    aliases = {k: v for k, v in load_json(REG / "name_aliases.json").items() if not k.startswith("_")}
     city_cc: dict[str, str] = {}
     with open(RAW / "zone.tab", encoding="utf-8") as fh:
         for line in fh:
@@ -262,6 +264,7 @@ def main() -> int:
                     cities_by_cc.get(iso2, set())
                     | set(c["capital"])
                     | {n for loc in cldr.get("aliases", {}).values() for n in loc.get(iso2, [])}
+                    | set(aliases.get(iso2, []))
                 ),
                 "calling_code": c["idd"] or None,
                 "currencies": ovr.get("currency_fixes", {}).get(iso2)
