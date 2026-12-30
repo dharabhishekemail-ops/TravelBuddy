@@ -75,7 +75,7 @@ Feature: Safety for solo travelers, women, children, families and groups
     When I photograph the taxi's plate and the driver's ID card
     Then both are saved with the time and place, and shared with my trusted contact if I choose
 
-  @pending @GRP-02
+  @GRP-02 @HUM-03
   Scenario: Shared costs add up exactly
     Given four friends share a dinner of 12,000 yen paid by me
     When I ask Lina "Who owes what?"

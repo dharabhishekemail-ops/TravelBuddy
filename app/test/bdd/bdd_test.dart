@@ -43,6 +43,8 @@ import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
 import 'package:travelbuddy/trips/costs.dart';
 import 'package:travelbuddy/core/actions.dart';
+import 'package:travelbuddy/medication/medication.dart';
+import 'package:travelbuddy/trips/expenses_screen.dart';
 
 import 'sim_lina.dart';
 
@@ -128,6 +130,7 @@ Type screenFor(AppScreen s) => switch (s) {
   AppScreen.wallet => WalletScreen,
   AppScreen.walletItem => WalletItemView,
   AppScreen.medicines => MedicationListScreen,
+  AppScreen.expenses => ExpensesScreen,
   AppScreen.country => CoverageCard,
   _ => throw TestFailure('no screen mapping for $s'),
 };

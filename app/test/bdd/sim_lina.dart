@@ -13,6 +13,7 @@ library;
 
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
+import 'package:travelbuddy/trips/expenses_screen.dart' show formatMinor;
 
 class Reply {
   Reply(
@@ -120,6 +121,34 @@ class SimLina {
       return Reply(
         '${trip['title']} is now your active trip.',
         quoted: ['${trip['title']}'],
+        outcome: last,
+      );
+    }
+
+    // Who owes what (GRP-02): the same split the costs screen shows.
+    if (m(r'^who owes what\??$') != null) {
+      final facts = await _call('expense.summary', {}, keep);
+      if (facts == null ||
+          facts['found'] != true ||
+          facts['currency'] == null) {
+        return Reply(
+          'There are no shared costs on this trip yet.',
+          outcome: last,
+        );
+      }
+      final cur = facts['currency']! as String;
+      String money(Object? minor) => formatMinor(minor! as int, cur, 'en');
+      final settle = (facts['settle']! as List).cast<Map<String, Object?>>();
+      return Reply(
+        settle.isEmpty
+            ? 'Everyone is even.'
+            : settle
+                  .map(
+                    (x) =>
+                        '${x['from']} pays ${x['to']} ${money(x['amountMinor'])}',
+                  )
+                  .join('; '),
+        quoted: [for (final x in settle) money(x['amountMinor'])],
         outcome: last,
       );
     }

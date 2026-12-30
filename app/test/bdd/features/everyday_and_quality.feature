@@ -21,7 +21,7 @@ Feature: Everyday use, accessibility, privacy, money and reliability
     When I open it again
     Then I continue where I was
 
-  @pending @MED-02 @MED-03
+  @MED-02 @MED-03
   Scenario: Medicine reminders follow me across time zones
     Given I take a tablet at 08:00 at home in India
     When I fly to Japan
@@ -59,7 +59,7 @@ Feature: Everyday use, accessibility, privacy, money and reliability
     Given I have no trip pass
     Then emergency numbers, medicines and the child card still work fully
 
-  @pending @GLB-04
+  @GLB-04 @DAT-02
   Scenario: A language or country not fully supported is labelled
     Given a destination whose content pack is not released
     Then the app says what is limited there before I rely on it

@@ -78,6 +78,139 @@ const _devices = {
 };
 
 final workflowSteps = <StepDef>[
+  // ------------------------------------------- activated pending scenarios
+  StepDef(RegExp(r'^four friends share a dinner of 12,000 yen paid by me$'), (
+    t,
+    a,
+  ) async {
+    final ids = <String>[];
+    for (final n in ['Aiko', 'Ben', 'Chen']) {
+      ids.add((await w.trips.addTraveler(name: n)).id);
+    }
+    final me = (await w.trips.ensureSelf()).id;
+    final trip = await w.trips.createTrip(
+      title: 'Tokyo',
+      destination: 'JP',
+      travelerIds: [me, ...ids],
+    );
+    await ensureApp(t);
+    await actions(t).perform('expense.save', {
+      'tripId': trip.id,
+      'title': 'Dinner',
+      'kind': 'food',
+      'amount': '12000',
+      'currency': 'JPY',
+      'paidBy': me,
+    });
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^each owes 3,000 yen, the screen shows the same split$'), (
+    t,
+    a,
+  ) async {
+    final s = summarize(w.trips.active!.costs!, w.trips.active!.travelerIds);
+    expect(s.transfers, hasLength(3));
+    expect(s.transfers.every((x) => x.amount == 3000), isTrue);
+    expect(find.byType(ExpensesScreen).hitTestable(), findsOneWidget);
+    await expectVisible(t, '¥3,000');
+  }),
+  StepDef(
+    RegExp(
+      r'^the currency and the exchange rate used are named with their date$',
+    ),
+    (t, a) async {
+      // One currency: it is named (settled in JPY); a foreign expense would
+      // also show its rate and the day it was entered.
+      // Back to the top of the page, where the total and its currency are.
+      final size = t.view.physicalSize / t.view.devicePixelRatio;
+      for (var i = 0; i < 6; i++) {
+        await t.dragFrom(
+          Offset(size.width / 2, size.height * 0.3),
+          const Offset(0, 400),
+        );
+        await t.pumpAndSettle();
+      }
+      await expectVisible(t, 'JPY');
+      final rated = w.trips.active!.costs!.expenses.where(
+        (e) => e.rateOn != null,
+      );
+      for (final e in rated) {
+        await expectVisible(t, e.rate!);
+      }
+    },
+  ),
+  StepDef(RegExp(r'^I take a tablet at 08:00 at home in India$'), (t, a) async {
+    await w.medication.savePlan(
+      MedicationPlan(
+        id: 'tablet',
+        label: 'Tablet',
+        instructions: 'One tablet',
+        original: DoseSchedule(
+          zone: 'Asia/Kolkata',
+          times: const [LocalTime(8, 0)],
+        ),
+        startDate: CalendarDate.fromDateTime(DateTime.now().toUtc()),
+      ),
+    );
+    await w.medication.confirm('tablet', DateTime.now().toUtc());
+  }),
+  StepDef(RegExp(r'^I fly to Japan$'), (t, a) async {
+    await w.trips.createTrip(title: 'Tokyo', destination: 'JP');
+    await ensureApp(t);
+  }),
+  StepDef(
+    RegExp(
+      r'^before the flight I see when the next doses will ring in Japan time$',
+    ),
+    (t, a) async {
+      await t.tap(find.byKey(const Key('tab-help')));
+      await t.pumpAndSettle();
+      await _tap(t, const Key('help-medication'));
+      await _files(t);
+      // 08:00 in India is 11:30 in Japan.
+      final dose = occurrences(
+        w.medication.plans.single,
+        DateTime.now().toUtc(),
+        DateTime.now().toUtc().add(const Duration(days: 2)),
+      ).first;
+      final there = viewIn(dose, 'Asia/Tokyo');
+      expect('${there.time}', '11:30');
+      await expectVisible(t, '11:30');
+    },
+  ),
+  StepDef(RegExp(r'^reminders ring offline and are logged$'), (t, a) async {
+    // Scheduled on the phone itself (no network), at the dose's instant.
+    final requests = reminderRequests(
+      w.medication.plans,
+      DateTime.now().toUtc(),
+      DateTime.now().toUtc().add(const Duration(days: 2)),
+    );
+    expect(requests, isNotEmpty);
+    final first = occurrences(
+      w.medication.plans.single,
+      DateTime.now().toUtc(),
+      DateTime.now().toUtc().add(const Duration(days: 2)),
+    ).first;
+    expect(requests.map((r) => r.at), contains(first.instant));
+  }),
+  StepDef(RegExp(r'^a destination whose content pack is not released$'), (
+    t,
+    a,
+  ) async {
+    await w.trips.createTrip(title: 'Moscow', destination: 'RU');
+    await ensureApp(t);
+  }),
+  StepDef(RegExp(r'^the app says what is limited there before I rely on it$'), (
+    t,
+    a,
+  ) async {
+    await t.tap(find.byKey(const Key('tab-help')));
+    await t.pumpAndSettle();
+    await _files(t);
+    // The numbers carry their source and that no local reviewer has
+    // checked them yet, right under the call buttons.
+    await expectVisible(t, 'not yet checked by a local speaker');
+  }),
   // ------------------------------------------------------------- Given
   StepDef(RegExp(r'^my phone is set to "(.+)"$'), (t, a) async {
     final l = _locale(a[0]);
