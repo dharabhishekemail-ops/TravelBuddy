@@ -103,11 +103,26 @@ class PageTitle extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => FittedBox(
-    fit: BoxFit.scaleDown,
-    alignment: AlignmentDirectional.centerStart,
-    child: Text(text, textScaler: headingScaler(context)),
-  );
+  Widget build(BuildContext context) {
+    // On a wide screen (a tablet) the page's content is a centred column:
+    // the title starts where that column starts, not at the screen's edge.
+    final width = MediaQuery.sizeOf(context).width;
+    final column = width > kMaxContentWidth
+        ? (width - kMaxContentWidth) / 2
+        : 0.0;
+    final leading = (ModalRoute.of(context)?.impliesAppBarDismissal ?? false)
+        ? kToolbarHeight
+        : 0.0;
+    final pad = column > leading ? column - leading : 0.0;
+    return Padding(
+      padding: EdgeInsetsDirectional.only(start: pad),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(text, textScaler: headingScaler(context)),
+      ),
+    );
+  }
 }
 
 /// Text that wraps between words and never inside one ("Rettungsdienst" must

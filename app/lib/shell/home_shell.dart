@@ -273,66 +273,78 @@ class _TabBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         minimum: const EdgeInsets.only(bottom: 8),
-        child: Container(
-          margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(36),
-            border: Border.all(color: theme.colorScheme.outlineVariant),
-          ),
-          padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
-          height: 72,
-          child: Row(
-            children: [
-              item(
-                HomeTab.companion,
-                'tab-companion',
-                Icons.home_outlined,
-                l.navToday,
+        // On a tablet the bar keeps a phone's proportions, centred.
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Container(
+              margin: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainer,
+                borderRadius: BorderRadius.circular(36),
+                border: Border.all(color: theme.colorScheme.outlineVariant),
               ),
-              item(HomeTab.trip, 'tab-trip', Icons.place_outlined, l.navTrips),
-              Expanded(
-                child: Center(
-                  child: Tooltip(
-                    message: l.navTalk(guideNameOf(context)),
-                    excludeFromSemantics: true,
-                    child: Material(
-                      color: TbColors.voice,
-                      shape: const CircleBorder(),
-                      elevation: 0,
-                      child: InkWell(
-                        key: const Key('tab-guide'),
-                        customBorder: const CircleBorder(),
-                        onTap: onTalk,
-                        child: Semantics(
-                          button: true,
-                          label: l.navTalk(guideNameOf(context)),
-                          child: const SizedBox.square(
-                            dimension: 54,
-                            child: Icon(
-                              Icons.record_voice_over_outlined,
-                              color: TbColors.onGold,
+              padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
+              height: 72,
+              child: Row(
+                children: [
+                  item(
+                    HomeTab.companion,
+                    'tab-companion',
+                    Icons.home_outlined,
+                    l.navToday,
+                  ),
+                  item(
+                    HomeTab.trip,
+                    'tab-trip',
+                    Icons.place_outlined,
+                    l.navTrips,
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: Tooltip(
+                        message: l.navTalk(guideNameOf(context)),
+                        excludeFromSemantics: true,
+                        child: Material(
+                          color: TbColors.voice,
+                          shape: const CircleBorder(),
+                          elevation: 0,
+                          child: InkWell(
+                            key: const Key('tab-guide'),
+                            customBorder: const CircleBorder(),
+                            onTap: onTalk,
+                            child: Semantics(
+                              button: true,
+                              label: l.navTalk(guideNameOf(context)),
+                              child: const SizedBox.square(
+                                dimension: 54,
+                                child: Icon(
+                                  Icons.record_voice_over_outlined,
+                                  color: TbColors.onGold,
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
+                  item(
+                    HomeTab.wallet,
+                    'tab-wallet',
+                    Icons.account_balance_wallet_outlined,
+                    l.navWallet,
+                  ),
+                  item(
+                    HomeTab.help,
+                    'tab-help',
+                    Icons.health_and_safety_outlined,
+                    l.navHelp,
+                  ),
+                ],
               ),
-              item(
-                HomeTab.wallet,
-                'tab-wallet',
-                Icons.account_balance_wallet_outlined,
-                l.navWallet,
-              ),
-              item(
-                HomeTab.help,
-                'tab-help',
-                Icons.health_and_safety_outlined,
-                l.navHelp,
-              ),
-            ],
+            ),
           ),
         ),
       ),
