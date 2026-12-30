@@ -6,7 +6,7 @@
 // taken entirely from the token.
 
 import { interpreterInstruction } from './interpret.js';
-import { LINA_INSTRUCTION } from './lina.js';
+import { linaInstruction } from './lina.js';
 
 export const AUTH_TOKENS_URL = 'https://generativelanguage.googleapis.com/v1beta/auth_tokens';
 
@@ -21,7 +21,7 @@ const LANGUAGE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
  * The token request.  With `interpret` ({ mine, theirs }) the session interprets between two languages:
  * the interpreter's instructions, no app functions, and no fixed speech language (it speaks both).
  */
-export function tokenRequest({ model, tools, language, voice, interpret }, now = Date.now()) {
+export function tokenRequest({ model, tools, language, voice, interpret, search = false }, now = Date.now()) {
   const generationConfig = { responseModalities: ['AUDIO'] };
   const speechConfig = {};
   if (language && !interpret) speechConfig.languageCode = language;
@@ -35,7 +35,7 @@ export function tokenRequest({ model, tools, language, voice, interpret }, now =
       model: `models/${model}`,
       generationConfig,
       systemInstruction: {
-        parts: (interpret ? interpreterInstruction(interpret.mine, interpret.theirs) : LINA_INSTRUCTION)
+        parts: (interpret ? interpreterInstruction(interpret.mine, interpret.theirs) : linaInstruction(search))
           .map((text) => ({ text })),
       },
       // BLOCKING: Lina waits for each action's result before she speaks, so she never talks ahead of the
@@ -47,7 +47,7 @@ export function tokenRequest({ model, tools, language, voice, interpret }, now =
       ...(interpret ? {} : {
         tools: [
           { functionDeclarations: tools.map((t) => ({ ...t, behavior: 'BLOCKING' })) },
-          { googleSearch: {} },
+          ...(search ? [{ googleSearch: {} }] : []),
         ],
       }),
       // Captions of both sides: what Lina says is shown as she says it (CON-02, HUM-03).

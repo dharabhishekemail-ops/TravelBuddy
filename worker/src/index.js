@@ -41,6 +41,9 @@ export function settings(env) {
   return {
     liveEnabled: env.LIVE_ENABLED === 'true',
     model: env.LIVE_MODEL || 'gemini-4-live',
+    // Google Search in Lina's sessions: only "true" turns it on.  On the free-tier key Google refuses sessions
+    // that carry it ("exceeded your current quota", smoke test 30-Dec-2026), so it waits for billing.
+    search: env.LIVE_SEARCH === 'true',
     dailyCap: intVar(env.DAILY_TOKEN_CAP, 0),
     installCap: intVar(env.INSTALL_DAILY_TOKENS, 0),
     ipTokenCap: intVar(env.IP_DAILY_TOKENS, 0),
@@ -152,7 +155,7 @@ async function liveToken(request, env, deps) {
   }
   if (!taken.ok) return refused(taken.key);
   const req = tokenRequest({ model: s.model, tools: picked.tools, language: body.language,
-    voice: body.voice, interpret }, now);
+    voice: body.voice, interpret, search: s.search }, now);
   try {
     const minted = await mintToken(env.GEMINI_API_KEY, req, deps.fetch);
     return json(200, {

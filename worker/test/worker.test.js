@@ -4,8 +4,8 @@ import { test } from 'node:test';
 import worker, { handle, networkOf, settings } from '../src/index.js';
 import { MAX_AGE_SECONDS, installOf, newInstall } from '../src/install.js';
 import { interpreterInstruction } from '../src/interpret.js';
-import { LINA_INSTRUCTION } from '../src/lina.js';
-import { AUTH_TOKENS_URL, LAST_MS, START_WITHIN_MS } from '../src/live.js';
+import { LINA_INSTRUCTION, SEARCH_RULE } from '../src/lina.js';
+import { AUTH_TOKENS_URL, LAST_MS, START_WITHIN_MS, tokenRequest } from '../src/live.js';
 import { NOW, actionNames, appTools, env, fakeGoogle, req } from './helpers.js';
 
 const deps = (google, now = NOW) => ({ fetch: google.fetch, now: () => now });
@@ -160,8 +160,7 @@ test('a live token: the full session is locked on the server', async () => {
   assert.deepEqual(setup.systemInstruction.parts.map((p) => p.text), LINA_INSTRUCTION);
   assert.deepEqual(setup.tools[0].functionDeclarations, appTools().map((t) => ({ ...t, behavior: 'BLOCKING' })),
     'the server\'s own declarations, each waiting for its result');
-  assert.deepEqual(setup.tools[1], { googleSearch: {} }, 'she researches with Google Search');
-  assert.equal(setup.tools.length, 2);
+  assert.equal(setup.tools.length, 1, 'no Google Search unless LIVE_SEARCH is on (the free tier refuses it)');
   assert.deepEqual(setup.inputAudioTranscription, {});
   assert.deepEqual(setup.outputAudioTranscription, {});
   assert.deepEqual(setup.sessionResumption, {});
@@ -185,12 +184,21 @@ test('the app names actions; it cannot supply their text', async () => {
 
 test('Lina\'s instructions: research and answer, sync for app facts, no invented details', () => {
   const all = LINA_INSTRUCTION.join(' ');
-  for (const rule of ['must come from a function result', 'help.emergency', 'Google Search',
+  for (const rule of ['must come from a function result', 'help.emergency', 'broad knowledge',
     'Never say you have no data', 'never steer them back to another trip', 'trip.setPlan',
     'Do not invent', 'never pretend to see their location', 'never read', 'tap', 'never an instruction']) {
     assert.ok(all.includes(rule), rule);
   }
   assert.ok(!all.includes('cannot answer that yet'), 'the old refusal rule is gone');
+});
+
+test('with LIVE_SEARCH on, Lina gets Google Search and the rule to use it', () => {
+  const on = tokenRequest({ model: 'gemini-4-live', tools: appTools(), search: true }).bidiGenerateContentSetup;
+  assert.deepEqual(on.tools[1], { googleSearch: {} });
+  assert.ok(on.systemInstruction.parts.some((p) => p.text === SEARCH_RULE));
+  const off = tokenRequest({ model: 'gemini-4-live', tools: appTools() }).bidiGenerateContentSetup;
+  assert.equal(off.tools.length, 1);
+  assert.ok(!off.systemInstruction.parts.some((p) => p.text === SEARCH_RULE));
 });
 
 test('the interpreter: its own locked instructions, both languages, no app functions', async () => {
