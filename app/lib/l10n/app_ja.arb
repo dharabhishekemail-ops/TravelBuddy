@@ -529,5 +529,11 @@
   "extraForest": "森林火災",
   "extraDeaf": "聴覚障害者向けのテキスト・SMS",
   "extraMobile": "携帯電話から",
-  "extraSourceEnglish": "情報源からの補足（英語）"
+  "extraSourceEnglish": "情報源からの補足（英語）",
+  "talkLimitNext": "本日の会話は使い切りました。次は {time} から使えます。",
+  "talkLimitStill": "会話がなくても、オフラインでも使えます：",
+  "talkLimitHelp": "緊急番号",
+  "talkLimitWallet": "チケットと書類",
+  "talkLimitToday": "今日の予定",
+  "convLeft": "本日の残り会話数：{count}"
 }

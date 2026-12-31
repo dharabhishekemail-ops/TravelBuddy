@@ -719,6 +719,66 @@ final workflowSteps = <StepDef>[
     openConversation(shell(t), worker: FakeWorker().client());
     await t.pumpAndSettle();
   }),
+  StepDef(
+    RegExp(
+      r"^I start a conversation with Lina but today's conversations are used up$",
+    ),
+    (t, a) async {
+      openConversation(
+        shell(t),
+        worker: FakeWorker(
+          tokenStatus: 429,
+          tokenError: 'install-cap',
+        ).client(),
+      );
+      await t.pumpAndSettle();
+      await scrollAndTap(t, const Key('conv-start'));
+      for (var i = 0; i < 10; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await t.pump(const Duration(milliseconds: 50));
+      }
+    },
+  ),
+  StepDef(RegExp(r'^the screen says when new conversations start$'), (
+    t,
+    a,
+  ) async {
+    final next = find.byKey(const Key('talk-limit-next'));
+    await t.scrollUntilVisible(
+      next,
+      100,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(const Key('talk-limit'), skipOffstage: false),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    final ctx = t.element(next);
+    final time = MaterialLocalizations.of(ctx)
+        .formatTimeOfDay(TimeOfDay.fromDateTime(nextAllowance(DateTime.now())));
+    expect(
+      t.widget<Text>(next).data,
+      AppLocalizations.of(ctx).talkLimitNext(time),
+    );
+  }),
+  StepDef(RegExp(r'^I tap Emergency numbers on the used-up card$'), (
+    t,
+    a,
+  ) async {
+    await scrollAndTap(t, const Key('talk-limit-help'));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r"^the Help screen shows Japan's numbers$"), (t, a) async {
+    expect(find.byType(ConversationScreen).hitTestable(), findsNothing);
+    expect(
+      find.byKey(const Key('help-call-110')).hitTestable(),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('help-call-119')), findsOneWidget);
+  }),
   StepDef(RegExp(r'^the conversation is live$'), (t, a) async {
     final call = LinaCallScope.maybeOf(shell(t))!;
     call.screen!.onTalkingChanged!(true);

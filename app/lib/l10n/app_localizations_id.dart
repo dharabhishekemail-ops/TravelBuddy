@@ -1910,4 +1910,27 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get extraSourceEnglish =>
       'Selengkapnya dari sumber, dalam bahasa Inggris';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'Percakapan hari ini sudah habis. Percakapan baru mulai pukul $time.';
+  }
+
+  @override
+  String get talkLimitStill =>
+      'Ini tetap berfungsi tanpa percakapan, bahkan offline:';
+
+  @override
+  String get talkLimitHelp => 'Nomor darurat';
+
+  @override
+  String get talkLimitWallet => 'Tiket dan dokumen Anda';
+
+  @override
+  String get talkLimitToday => 'Rencana hari ini';
+
+  @override
+  String convLeft(int count) {
+    return 'Sisa percakapan hari ini: $count';
+  }
 }

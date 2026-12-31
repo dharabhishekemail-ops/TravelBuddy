@@ -529,5 +529,11 @@
   "extraForest": "森林火災",
   "extraDeaf": "聽障者文字或簡訊專線",
   "extraMobile": "從手機撥打",
-  "extraSourceEnglish": "來源中的其他資訊（英文）"
+  "extraSourceEnglish": "來源中的其他資訊（英文）",
+  "talkLimitNext": "今天的對話已用完。新的對話將於 {time} 開始。",
+  "talkLimitStill": "以下功能不需對話，離線也能用：",
+  "talkLimitHelp": "緊急電話",
+  "talkLimitWallet": "你的票券與證件",
+  "talkLimitToday": "今天的行程",
+  "convLeft": "今天剩餘對話：{count}"
 }

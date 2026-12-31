@@ -1918,4 +1918,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'Mehr aus der Quelle, auf Englisch';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'Die heutigen Gespräche sind aufgebraucht. Neue gibt es ab $time.';
+  }
+
+  @override
+  String get talkLimitStill => 'Das funktioniert ohne Gespräch, auch offline:';
+
+  @override
+  String get talkLimitHelp => 'Notrufnummern';
+
+  @override
+  String get talkLimitWallet => 'Deine Tickets und Dokumente';
+
+  @override
+  String get talkLimitToday => 'Der Plan für heute';
+
+  @override
+  String convLeft(int count) {
+    return 'Verbleibende Gespräche heute: $count';
+  }
 }

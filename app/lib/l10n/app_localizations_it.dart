@@ -1913,4 +1913,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'Altro dalla fonte, in inglese';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'Le conversazioni di oggi sono finite. Le nuove iniziano alle $time.';
+  }
+
+  @override
+  String get talkLimitStill =>
+      'Queste funzioni vanno senza conversazione, anche offline:';
+
+  @override
+  String get talkLimitHelp => 'Numeri di emergenza';
+
+  @override
+  String get talkLimitWallet => 'I tuoi biglietti e documenti';
+
+  @override
+  String get talkLimitToday => 'Il programma di oggi';
+
+  @override
+  String convLeft(int count) {
+    return 'Conversazioni rimaste oggi: $count';
+  }
 }

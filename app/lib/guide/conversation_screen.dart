@@ -38,6 +38,7 @@ import '../registry/registry.dart';
 import '../theme/tb_layout.dart';
 import '../trips/trip_book.dart';
 import 'guide_face.dart';
+import 'talk_limit.dart';
 import 'guide_name.dart';
 import 'interpreter_languages.dart';
 import 'live_guide_voice.dart';
@@ -531,6 +532,20 @@ class _ConversationScreenState extends State<ConversationScreen> {
     super.dispose();
   }
 
+  /// Today's conversations are used up: say when new ones start and open
+  /// what works without one.
+  bool get _outOfTalk {
+    final live = _live;
+    return _phase == _Phase.ended &&
+        live?.ended == LiveEnd.refused &&
+        switch (live?.refusal) {
+          LiveRefusal.dailyLimit ||
+          LiveRefusal.phoneLimit ||
+          LiveRefusal.networkLimit => true,
+          _ => false,
+        };
+  }
+
   String? _status(AppLocalizations l, String name) {
     final live = _live;
     switch (_phase) {
@@ -544,6 +559,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
             ? l.convTapToSpeakStatus
             : l.convListening;
       case _Phase.ended:
+        // The card below says it, with when new ones start.
+        if (_outOfTalk) return null;
         final refusal = live?.refusal ?? _face?.refusal;
         if (live?.ended == LiveEnd.refused && refusal != null) {
           return switch (refusal) {
@@ -853,6 +870,18 @@ class _ConversationScreenState extends State<ConversationScreen> {
             key: const Key('conv-status'),
             style: theme.textTheme.titleSmall,
           ),
+        if (talking && live?.left != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            l.convLeft(live!.left!),
+            key: const Key('conv-left'),
+            style: muted,
+          ),
+        ],
+        if (_outOfTalk) ...[
+          const SizedBox(height: TbSpace.gap),
+          TalkLimitCard(now: widget.clock),
+        ],
         if (!interpreter && _shown != null) ...[
           const SizedBox(height: TbSpace.gap),
           Text(l.convPhotoShown(name), style: muted),

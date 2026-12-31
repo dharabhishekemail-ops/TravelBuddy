@@ -1908,4 +1908,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'स्रोत से और, अंग्रेज़ी में';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'आज की बातचीत खत्म हो गई। नई बातचीत $time से शुरू होगी।';
+  }
+
+  @override
+  String get talkLimitStill => 'ये बिना बातचीत के, ऑफ़लाइन भी काम करते हैं:';
+
+  @override
+  String get talkLimitHelp => 'आपातकालीन नंबर';
+
+  @override
+  String get talkLimitWallet => 'आपके टिकट और दस्तावेज़';
+
+  @override
+  String get talkLimitToday => 'आज की योजना';
+
+  @override
+  String convLeft(int count) {
+    return 'आज बची बातचीत: $count';
+  }
 }

@@ -529,5 +529,11 @@
   "extraForest": "산불",
   "extraDeaf": "청각장애인용 문자·SMS",
   "extraMobile": "휴대전화에서",
-  "extraSourceEnglish": "출처의 추가 정보(영어)"
+  "extraSourceEnglish": "출처의 추가 정보(영어)",
+  "talkLimitNext": "오늘의 대화를 모두 사용했습니다. 새 대화는 {time}에 시작됩니다.",
+  "talkLimitStill": "대화 없이도, 오프라인에서도 사용할 수 있습니다:",
+  "talkLimitHelp": "긴급 전화번호",
+  "talkLimitWallet": "내 티켓과 서류",
+  "talkLimitToday": "오늘의 일정",
+  "convLeft": "오늘 남은 대화: {count}"
 }

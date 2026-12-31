@@ -529,5 +529,11 @@
   "extraForest": "森林火灾",
   "extraDeaf": "聋人文字或短信热线",
   "extraMobile": "从手机拨打",
-  "extraSourceEnglish": "来源中的其他信息（英文）"
+  "extraSourceEnglish": "来源中的其他信息（英文）",
+  "talkLimitNext": "今天的对话已用完。新的对话将于 {time} 开始。",
+  "talkLimitStill": "以下功能无需对话，离线也能用：",
+  "talkLimitHelp": "紧急电话",
+  "talkLimitWallet": "你的票据和证件",
+  "talkLimitToday": "今天的安排",
+  "convLeft": "今天剩余对话：{count}"
 }

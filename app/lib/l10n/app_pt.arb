@@ -529,5 +529,11 @@
   "extraForest": "Incêndio florestal",
   "extraDeaf": "Texto ou SMS para pessoas surdas",
   "extraMobile": "De um celular",
-  "extraSourceEnglish": "Mais da fonte, em inglês"
+  "extraSourceEnglish": "Mais da fonte, em inglês",
+  "talkLimitNext": "As conversas de hoje acabaram. Novas começam às {time}.",
+  "talkLimitStill": "Isto funciona sem conversa, mesmo offline:",
+  "talkLimitHelp": "Números de emergência",
+  "talkLimitWallet": "Seus bilhetes e documentos",
+  "talkLimitToday": "O plano de hoje",
+  "convLeft": "Conversas restantes hoje: {count}"
 }

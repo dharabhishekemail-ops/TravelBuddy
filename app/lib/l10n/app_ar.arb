@@ -529,5 +529,11 @@
   "extraForest": "حرائق الغابات",
   "extraDeaf": "رسائل نصية للصم",
   "extraMobile": "من الهاتف المحمول",
-  "extraSourceEnglish": "المزيد من المصدر، بالإنجليزية"
+  "extraSourceEnglish": "المزيد من المصدر، بالإنجليزية",
+  "talkLimitNext": "انتهت محادثات اليوم. تبدأ المحادثات الجديدة في {time}.",
+  "talkLimitStill": "هذه تعمل دون محادثة، حتى دون اتصال:",
+  "talkLimitHelp": "أرقام الطوارئ",
+  "talkLimitWallet": "تذاكرك ومستنداتك",
+  "talkLimitToday": "خطة اليوم",
+  "convLeft": "المحادثات المتبقية اليوم: {count}"
 }

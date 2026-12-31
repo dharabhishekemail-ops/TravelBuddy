@@ -1902,4 +1902,26 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'উৎস থেকে আরও, ইংরেজিতে';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'আজকের কথোপকথন শেষ। নতুনগুলো শুরু হবে $time-এ।';
+  }
+
+  @override
+  String get talkLimitStill => 'এগুলো কথোপকথন ছাড়াই, অফলাইনেও কাজ করে:';
+
+  @override
+  String get talkLimitHelp => 'জরুরি নম্বর';
+
+  @override
+  String get talkLimitWallet => 'আপনার টিকিট ও কাগজপত্র';
+
+  @override
+  String get talkLimitToday => 'আজকের পরিকল্পনা';
+
+  @override
+  String convLeft(int count) {
+    return 'আজ বাকি কথোপকথন: $count';
+  }
 }

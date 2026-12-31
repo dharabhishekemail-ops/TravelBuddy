@@ -529,5 +529,11 @@
   "extraForest": "जंगल की आग",
   "extraDeaf": "बधिर कॉल करने वालों के लिए टेक्स्ट या एसएमएस",
   "extraMobile": "मोबाइल फ़ोन से",
-  "extraSourceEnglish": "स्रोत से और, अंग्रेज़ी में"
+  "extraSourceEnglish": "स्रोत से और, अंग्रेज़ी में",
+  "talkLimitNext": "आज की बातचीत खत्म हो गई। नई बातचीत {time} से शुरू होगी।",
+  "talkLimitStill": "ये बिना बातचीत के, ऑफ़लाइन भी काम करते हैं:",
+  "talkLimitHelp": "आपातकालीन नंबर",
+  "talkLimitWallet": "आपके टिकट और दस्तावेज़",
+  "talkLimitToday": "आज की योजना",
+  "convLeft": "आज बची बातचीत: {count}"
 }

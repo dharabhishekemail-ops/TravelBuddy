@@ -1921,4 +1921,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'Подробнее из источника, на английском';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'Разговоры на сегодня закончились. Новые начнутся в $time.';
+  }
+
+  @override
+  String get talkLimitStill =>
+      'Это работает без разговора, даже без интернета:';
+
+  @override
+  String get talkLimitHelp => 'Экстренные номера';
+
+  @override
+  String get talkLimitWallet => 'Ваши билеты и документы';
+
+  @override
+  String get talkLimitToday => 'План на сегодня';
+
+  @override
+  String convLeft(int count) {
+    return 'Осталось разговоров сегодня: $count';
+  }
 }

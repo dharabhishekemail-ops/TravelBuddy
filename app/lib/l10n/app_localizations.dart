@@ -3305,6 +3305,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More from the source, in English'**
   String get extraSourceEnglish;
+
+  /// Shown when the phone has used all of today's free conversations with the guide. {time} is the local clock time when new conversations become available (e.g. 05:30).
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s conversations are used up. New ones start at {time}.'**
+  String talkLimitNext(String time);
+
+  /// Heading above buttons for app features that still work when no conversation is left.
+  ///
+  /// In en, this message translates to:
+  /// **'These work without a conversation, even offline:'**
+  String get talkLimitStill;
+
+  /// Button: open the emergency numbers (Help) screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency numbers'**
+  String get talkLimitHelp;
+
+  /// Button: open the wallet with the traveller's saved tickets and documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tickets and documents'**
+  String get talkLimitWallet;
+
+  /// Button: open the Today screen with the day's plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan'**
+  String get talkLimitToday;
+
+  /// Small line on the conversation screen: how many more conversations with the guide this phone can start today.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations left today: {count}'**
+  String convLeft(int count);
 }
 
 class _AppLocalizationsDelegate

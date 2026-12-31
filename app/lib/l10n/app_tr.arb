@@ -529,5 +529,11 @@
   "extraForest": "Orman yangını",
   "extraDeaf": "İşitme engelliler için metin veya SMS",
   "extraMobile": "Cep telefonundan",
-  "extraSourceEnglish": "Kaynaktan daha fazlası, İngilizce"
+  "extraSourceEnglish": "Kaynaktan daha fazlası, İngilizce",
+  "talkLimitNext": "Bugünkü sohbetler bitti. Yenileri {time} itibarıyla başlıyor.",
+  "talkLimitStill": "Bunlar sohbet olmadan, çevrimdışı da çalışır:",
+  "talkLimitHelp": "Acil durum numaraları",
+  "talkLimitWallet": "Biletleriniz ve belgeleriniz",
+  "talkLimitToday": "Bugünün planı",
+  "convLeft": "Bugün kalan sohbet: {count}"
 }

@@ -1896,4 +1896,26 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'เพิ่มเติมจากแหล่งข้อมูล เป็นภาษาอังกฤษ';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'การสนทนาของวันนี้หมดแล้ว การสนทนาใหม่เริ่มเวลา $time';
+  }
+
+  @override
+  String get talkLimitStill => 'ใช้ได้โดยไม่ต้องสนทนา แม้ออฟไลน์:';
+
+  @override
+  String get talkLimitHelp => 'หมายเลขฉุกเฉิน';
+
+  @override
+  String get talkLimitWallet => 'ตั๋วและเอกสารของคุณ';
+
+  @override
+  String get talkLimitToday => 'แผนของวันนี้';
+
+  @override
+  String convLeft(int count) {
+    return 'การสนทนาที่เหลือวันนี้: $count';
+  }
 }

@@ -529,5 +529,11 @@
   "extraForest": "Waldbrand",
   "extraDeaf": "Text oder SMS für Gehörlose",
   "extraMobile": "Vom Handy",
-  "extraSourceEnglish": "Mehr aus der Quelle, auf Englisch"
+  "extraSourceEnglish": "Mehr aus der Quelle, auf Englisch",
+  "talkLimitNext": "Die heutigen Gespräche sind aufgebraucht. Neue gibt es ab {time}.",
+  "talkLimitStill": "Das funktioniert ohne Gespräch, auch offline:",
+  "talkLimitHelp": "Notrufnummern",
+  "talkLimitWallet": "Deine Tickets und Dokumente",
+  "talkLimitToday": "Der Plan für heute",
+  "convLeft": "Verbleibende Gespräche heute: {count}"
 }

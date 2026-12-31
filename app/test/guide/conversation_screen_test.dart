@@ -21,6 +21,7 @@ import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/guide/guide_screen.dart';
 import 'package:travelbuddy/guide/visemes.dart';
 import 'package:travelbuddy/guide/guide_face.dart';
+import 'package:travelbuddy/guide/talk_limit.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
 
 import '../conversation/fakes.dart';
@@ -398,10 +399,6 @@ void main() {
   ) async {
     for (final (worker, text) in [
       (
-        FakeWorker(tokenStatus: 429, tokenError: 'install-cap'),
-        "Today's conversations are used up. Please try again tomorrow.",
-      ),
-      (
         FakeWorker(tokenStatus: 503, tokenError: 'live-off'),
         'Talking with Lina is not available right now. Please try again later.',
       ),
@@ -415,6 +412,116 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
   });
+
+  testWidgets('while talking: how many conversations are left today', (
+    tester,
+  ) async {
+    final r = await show(tester);
+    await startTalking(tester, r);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('conv-left'))).data,
+      'Conversations left today: 19',
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets("today's conversations used up: she says when new ones start "
+      'and opens what works without one', (tester) async {
+    for (final error in ['install-cap', 'daily-cap', 'address-cap']) {
+      final r = await show(
+        tester,
+        worker: FakeWorker(tokenStatus: 429, tokenError: error),
+      );
+      final shown = <Presentation>[];
+      ActionScope.of(tester.element(find.byType(ConversationScreen))).onShow =
+          shown.add;
+      await tester.tap(find.byKey(const Key('conv-start')));
+      await settle(tester);
+      expect(r.mic.started, isFalse, reason: error);
+      expect(find.byKey(const Key('talk-limit')), findsOneWidget);
+      // Said once, in the card, not again as a status line.
+      expect(find.byKey(const Key('conv-status')), findsNothing);
+      final at = nextAllowance(r.clock.now);
+      final time = MaterialLocalizations.of(
+        tester.element(find.byKey(const Key('talk-limit'))),
+      ).formatTimeOfDay(TimeOfDay.fromDateTime(at));
+      expect(
+        tester.widget<Text>(find.byKey(const Key('talk-limit-next'))).data,
+        "Today's conversations are used up. New ones start at $time.",
+      );
+      for (final (key, screen) in [
+        ('talk-limit-help', AppScreen.help),
+        ('talk-limit-wallet', AppScreen.wallet),
+        ('talk-limit-today', AppScreen.today),
+      ]) {
+        await tester.ensureVisible(find.byKey(Key(key)));
+        await tester.tap(find.byKey(Key(key)));
+        await settle(tester);
+        expect(shown.last.screen, screen, reason: key);
+      }
+      // Trying again is still possible (another network, tomorrow).
+      expect(find.byKey(const Key('conv-start')), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  test('new conversations start at the next midnight UTC, in local time', () {
+    expect(
+      nextAllowance(DateTime.utc(2027, 1, 1, 9)),
+      DateTime.utc(2027, 1, 2).toLocal(),
+    );
+    expect(
+      nextAllowance(DateTime.utc(2027, 1, 31, 23, 59)),
+      DateTime.utc(2027, 2, 1).toLocal(),
+    );
+    // A local time that is already the next UTC day still counts from UTC.
+    expect(
+      nextAllowance(DateTime.utc(2027, 12, 31, 0, 0)),
+      DateTime.utc(2028, 1, 1).toLocal(),
+    );
+  });
+
+  for (final (name, w, h, scale, locale) in [
+    ('small phone, largest text, Arabic', 320.0, 568.0, 2.0, 'ar'),
+    ('small phone, largest text, Bengali', 320.0, 568.0, 2.0, 'bn'),
+    ('tablet, German', 820.0, 1180.0, 1.0, 'de'),
+  ]) {
+    testWidgets('the used-up card fits a $name', (tester) async {
+      await show(
+        tester,
+        locale: Locale(locale),
+        worker: FakeWorker(tokenStatus: 429, tokenError: 'install-cap'),
+      );
+      tester.view.physicalSize = Size(w, h);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pump();
+      await scrollAndTap(tester, const Key('conv-start'));
+      await settle(tester);
+      for (final key in [
+        'talk-limit-next',
+        'talk-limit-help',
+        'talk-limit-wallet',
+        'talk-limit-today',
+      ]) {
+        await tester.scrollUntilVisible(
+          find.byKey(Key(key)),
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pump();
+        expect(tester.takeException(), isNull, reason: key);
+        final box = tester.getRect(find.byKey(Key(key)));
+        expect(box.left, greaterThanOrEqualTo(0), reason: key);
+        expect(box.right, lessThanOrEqualTo(w), reason: key);
+        if (key != 'talk-limit-next') {
+          expect(box.height, greaterThanOrEqualTo(48), reason: key);
+        }
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 
   testWidgets('the connection lost while talking ends the conversation', (
     tester,

@@ -2694,5 +2694,40 @@
   "extraSourceEnglish": "More from the source, in English",
   "@extraSourceEnglish": {
     "description": "Heading above the part of a country's emergency notes that could not be translated; it is shown as the source wrote it, in English."
+  },
+  "talkLimitNext": "Today's conversations are used up. New ones start at {time}.",
+  "@talkLimitNext": {
+    "description": "Shown when the phone has used all of today's free conversations with the guide. {time} is the local clock time when new conversations become available (e.g. 05:30).",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "05:30"
+      }
+    }
+  },
+  "talkLimitStill": "These work without a conversation, even offline:",
+  "@talkLimitStill": {
+    "description": "Heading above buttons for app features that still work when no conversation is left."
+  },
+  "talkLimitHelp": "Emergency numbers",
+  "@talkLimitHelp": {
+    "description": "Button: open the emergency numbers (Help) screen."
+  },
+  "talkLimitWallet": "Your tickets and documents",
+  "@talkLimitWallet": {
+    "description": "Button: open the wallet with the traveller's saved tickets and documents."
+  },
+  "talkLimitToday": "Today's plan",
+  "@talkLimitToday": {
+    "description": "Button: open the Today screen with the day's plan."
+  },
+  "convLeft": "Conversations left today: {count}",
+  "@convLeft": {
+    "description": "Small line on the conversation screen: how many more conversations with the guide this phone can start today.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

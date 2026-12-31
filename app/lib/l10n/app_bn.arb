@@ -529,5 +529,11 @@
   "extraForest": "বনের আগুন",
   "extraDeaf": "বধির কলারদের জন্য টেক্সট বা এসএমএস",
   "extraMobile": "মোবাইল ফোন থেকে",
-  "extraSourceEnglish": "উৎস থেকে আরও, ইংরেজিতে"
+  "extraSourceEnglish": "উৎস থেকে আরও, ইংরেজিতে",
+  "talkLimitNext": "আজকের কথোপকথন শেষ। নতুনগুলো শুরু হবে {time}-এ।",
+  "talkLimitStill": "এগুলো কথোপকথন ছাড়াই, অফলাইনেও কাজ করে:",
+  "talkLimitHelp": "জরুরি নম্বর",
+  "talkLimitWallet": "আপনার টিকিট ও কাগজপত্র",
+  "talkLimitToday": "আজকের পরিকল্পনা",
+  "convLeft": "আজ বাকি কথোপকথন: {count}"
 }

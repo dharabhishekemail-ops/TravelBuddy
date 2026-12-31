@@ -112,6 +112,10 @@ class LiveSession extends ChangeNotifier {
   LiveTransport? _transport;
   StreamSubscription<String>? _sub;
   LiveTicket? _ticket;
+
+  /// Conversations this phone may still start today, once this one has its
+  /// pass; null before that.
+  int? get left => _ticket?.left;
   String? _resumeHandle;
   Completer<void>? _ready;
 

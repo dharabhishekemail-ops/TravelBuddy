@@ -36,6 +36,8 @@ import '../conversation/fakes.dart';
 import 'gherkin.dart';
 
 import 'package:travelbuddy/guide/conversation_screen.dart';
+import 'package:travelbuddy/guide/talk_limit.dart';
+import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/guide/lina_call.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/kids/meeting_point_book.dart';

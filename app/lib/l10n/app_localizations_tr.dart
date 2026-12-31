@@ -1905,4 +1905,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'Kaynaktan daha fazlası, İngilizce';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'Bugünkü sohbetler bitti. Yenileri $time itibarıyla başlıyor.';
+  }
+
+  @override
+  String get talkLimitStill => 'Bunlar sohbet olmadan, çevrimdışı da çalışır:';
+
+  @override
+  String get talkLimitHelp => 'Acil durum numaraları';
+
+  @override
+  String get talkLimitWallet => 'Biletleriniz ve belgeleriniz';
+
+  @override
+  String get talkLimitToday => 'Bugünün planı';
+
+  @override
+  String convLeft(int count) {
+    return 'Bugün kalan sohbet: $count';
+  }
 }

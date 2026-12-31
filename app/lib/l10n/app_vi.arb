@@ -529,5 +529,11 @@
   "extraForest": "Cháy rừng",
   "extraDeaf": "Tin nhắn hoặc SMS cho người khiếm thính",
   "extraMobile": "Từ điện thoại di động",
-  "extraSourceEnglish": "Thêm từ nguồn, bằng tiếng Anh"
+  "extraSourceEnglish": "Thêm từ nguồn, bằng tiếng Anh",
+  "talkLimitNext": "Đã hết lượt trò chuyện hôm nay. Lượt mới bắt đầu lúc {time}.",
+  "talkLimitStill": "Các mục này dùng được không cần trò chuyện, kể cả khi ngoại tuyến:",
+  "talkLimitHelp": "Số khẩn cấp",
+  "talkLimitWallet": "Vé và giấy tờ của bạn",
+  "talkLimitToday": "Kế hoạch hôm nay",
+  "convLeft": "Lượt trò chuyện còn lại hôm nay: {count}"
 }

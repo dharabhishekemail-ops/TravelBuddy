@@ -1855,4 +1855,26 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => '출처의 추가 정보(영어)';
+
+  @override
+  String talkLimitNext(String time) {
+    return '오늘의 대화를 모두 사용했습니다. 새 대화는 $time에 시작됩니다.';
+  }
+
+  @override
+  String get talkLimitStill => '대화 없이도, 오프라인에서도 사용할 수 있습니다:';
+
+  @override
+  String get talkLimitHelp => '긴급 전화번호';
+
+  @override
+  String get talkLimitWallet => '내 티켓과 서류';
+
+  @override
+  String get talkLimitToday => '오늘의 일정';
+
+  @override
+  String convLeft(int count) {
+    return '오늘 남은 대화: $count';
+  }
 }

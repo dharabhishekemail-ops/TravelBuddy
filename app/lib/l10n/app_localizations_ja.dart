@@ -1847,4 +1847,26 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => '情報源からの補足（英語）';
+
+  @override
+  String talkLimitNext(String time) {
+    return '本日の会話は使い切りました。次は $time から使えます。';
+  }
+
+  @override
+  String get talkLimitStill => '会話がなくても、オフラインでも使えます：';
+
+  @override
+  String get talkLimitHelp => '緊急番号';
+
+  @override
+  String get talkLimitWallet => 'チケットと書類';
+
+  @override
+  String get talkLimitToday => '今日の予定';
+
+  @override
+  String convLeft(int count) {
+    return '本日の残り会話数：$count';
+  }
 }

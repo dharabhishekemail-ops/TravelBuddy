@@ -1832,6 +1832,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => '来源中的其他信息（英文）';
+
+  @override
+  String talkLimitNext(String time) {
+    return '今天的对话已用完。新的对话将于 $time 开始。';
+  }
+
+  @override
+  String get talkLimitStill => '以下功能无需对话，离线也能用：';
+
+  @override
+  String get talkLimitHelp => '紧急电话';
+
+  @override
+  String get talkLimitWallet => '你的票据和证件';
+
+  @override
+  String get talkLimitToday => '今天的安排';
+
+  @override
+  String convLeft(int count) {
+    return '今天剩余对话：$count';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3661,4 +3683,26 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get extraSourceEnglish => '來源中的其他資訊（英文）';
+
+  @override
+  String talkLimitNext(String time) {
+    return '今天的對話已用完。新的對話將於 $time 開始。';
+  }
+
+  @override
+  String get talkLimitStill => '以下功能不需對話，離線也能用：';
+
+  @override
+  String get talkLimitHelp => '緊急電話';
+
+  @override
+  String get talkLimitWallet => '你的票券與證件';
+
+  @override
+  String get talkLimitToday => '今天的行程';
+
+  @override
+  String convLeft(int count) {
+    return '今天剩餘對話：$count';
+  }
 }

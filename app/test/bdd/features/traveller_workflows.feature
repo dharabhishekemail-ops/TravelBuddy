@@ -214,3 +214,19 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
       | locale | device      |
       | hi-IN  | small phone |
       | ja     | tablet      |
+
+  @REV-02 @SAF-01 @HUM-03
+  Scenario Outline: When today's conversations are used up, Lina still points a <who> to help
+    Given my phone is set to "<locale>"
+    And a trip to JP called "Tokyo"
+    And the app is open
+    When I start a conversation with Lina but today's conversations are used up
+    Then the screen says when new conversations start
+    And nothing on the screen is cut off
+    When I tap Emergency numbers on the used-up card
+    Then the Help screen shows Japan's numbers
+
+    Examples:
+      | who                   | locale |
+      | traveller from Dhaka  | bn-BD  |
+      | traveller from Riyadh | ar-SA  |

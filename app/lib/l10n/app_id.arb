@@ -529,5 +529,11 @@
   "extraForest": "Kebakaran hutan",
   "extraDeaf": "Teks atau SMS untuk penelepon tunarungu",
   "extraMobile": "Dari ponsel",
-  "extraSourceEnglish": "Selengkapnya dari sumber, dalam bahasa Inggris"
+  "extraSourceEnglish": "Selengkapnya dari sumber, dalam bahasa Inggris",
+  "talkLimitNext": "Percakapan hari ini sudah habis. Percakapan baru mulai pukul {time}.",
+  "talkLimitStill": "Ini tetap berfungsi tanpa percakapan, bahkan offline:",
+  "talkLimitHelp": "Nomor darurat",
+  "talkLimitWallet": "Tiket dan dokumen Anda",
+  "talkLimitToday": "Rencana hari ini",
+  "convLeft": "Sisa percakapan hari ini: {count}"
 }

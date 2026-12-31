@@ -1905,4 +1905,27 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get extraSourceEnglish => 'Thêm từ nguồn, bằng tiếng Anh';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'Đã hết lượt trò chuyện hôm nay. Lượt mới bắt đầu lúc $time.';
+  }
+
+  @override
+  String get talkLimitStill =>
+      'Các mục này dùng được không cần trò chuyện, kể cả khi ngoại tuyến:';
+
+  @override
+  String get talkLimitHelp => 'Số khẩn cấp';
+
+  @override
+  String get talkLimitWallet => 'Vé và giấy tờ của bạn';
+
+  @override
+  String get talkLimitToday => 'Kế hoạch hôm nay';
+
+  @override
+  String convLeft(int count) {
+    return 'Lượt trò chuyện còn lại hôm nay: $count';
+  }
 }

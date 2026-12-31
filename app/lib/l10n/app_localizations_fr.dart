@@ -1922,4 +1922,27 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get extraSourceEnglish =>
       'Plus d\'informations de la source, en anglais';
+
+  @override
+  String talkLimitNext(String time) {
+    return 'Les conversations du jour sont épuisées. Les nouvelles commencent à $time.';
+  }
+
+  @override
+  String get talkLimitStill =>
+      'Ceci fonctionne sans conversation, même hors ligne :';
+
+  @override
+  String get talkLimitHelp => 'Numéros d\'urgence';
+
+  @override
+  String get talkLimitWallet => 'Vos billets et documents';
+
+  @override
+  String get talkLimitToday => 'Le programme du jour';
+
+  @override
+  String convLeft(int count) {
+    return 'Conversations restantes aujourd\'hui : $count';
+  }
 }
