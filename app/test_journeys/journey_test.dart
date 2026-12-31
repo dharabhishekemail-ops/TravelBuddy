@@ -554,7 +554,8 @@ void main() {
               ? (t.ui == 'en' && t.phone.languageCode != 'en' ? 'gap' : 'pass')
               : 'fail',
           'phone ${t.phone.toLanguageTag()} -> app in $shown'
-              '${t.ui == 'en' && t.phone.languageCode != 'en' ? ' (no ${t.phone.languageCode} interface; English shown)' : ''}',
+              '${t.ui == 'en' && t.phone.languageCode != 'en' ? ' (no ${t.phone.languageCode} interface; English shown)' : ''}'
+              '; Lina speaks ${guideSpeechTag(app: shown, phone: t.phone.toLanguageTag())}',
         );
       });
 

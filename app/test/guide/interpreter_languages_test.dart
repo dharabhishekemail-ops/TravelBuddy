@@ -36,4 +36,28 @@ void main() {
     }
     expect(codes.length, greaterThanOrEqualTo(80));
   });
+
+  group('the language Lina speaks', () {
+    test("the trip's choice comes first", () {
+      expect(guideSpeechTag(reply: 'sw', app: 'en', phone: 'kk-KZ'), 'sw');
+    });
+    test('a phone in a language the screens lack hears Lina in it', () {
+      expect(guideSpeechTag(app: 'en', phone: 'kk-KZ'), 'kk');
+      expect(guideSpeechTag(app: 'en', phone: 'sw-KE'), 'sw');
+      expect(guideSpeechTag(app: 'ru', phone: 'uk-UA'), 'uk');
+    });
+    test('a language the screens have is left to the app language', () {
+      expect(guideSpeechTag(app: 'ja', phone: 'ja-JP'), 'ja');
+      expect(guideSpeechTag(app: 'zh-Hant', phone: 'zh-TW'), 'zh-Hant');
+      expect(guideSpeechTag(app: 'pt-BR', phone: 'pt-PT'), 'pt-BR');
+    });
+    test('an app language the traveller picked is kept', () {
+      expect(guideSpeechTag(app: 'de', chosen: 'de', phone: 'kk-KZ'), 'de');
+    });
+    test('a phone language Lina does not speak leaves the app language', () {
+      expect(guideSpeechTag(app: 'en', phone: 'xx-YY'), 'en');
+      expect(guideSpeechTag(app: 'en'), 'en');
+      expect(guideSpeechTag(reply: '', app: 'en'), 'en');
+    });
+  });
 }

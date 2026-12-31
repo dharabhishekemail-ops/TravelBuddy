@@ -1,3 +1,5 @@
+import '../l10n/ui_locales.g.dart';
+
 /// The languages the Interpreter offers: those Google lists for Gemini Live
 /// speech (Live API capabilities, "70+ languages", read 31-Dec-2026; 27-Dec
 /// had 25), by bare language code, each named in its own language so it reads
@@ -104,4 +106,26 @@ String? interpreterLanguageOf(String? tag) {
     _ => code,
   };
   return interpreterLanguages.containsKey(code) ? code : null;
+}
+
+/// The language Lina speaks in a conversation (ACC-02), as a speech tag:
+/// the trip's "Guide replies in" when set; else, when the traveller has not
+/// picked an app language and the phone's first language is one Lina speaks
+/// but the app's screens do not (Kazakh, Swahili ...), the phone's; else the
+/// app's.  A Kazakh phone thus hears Lina in Kazakh with English screens.
+String guideSpeechTag({
+  String? reply,
+  required String app,
+  String? chosen,
+  String? phone,
+}) {
+  if (reply != null && reply.isNotEmpty) return reply;
+  if (chosen == null && phone != null) {
+    final code = interpreterLanguageOf(phone);
+    final uiBases = {
+      for (final u in kUiLocales) u.tag.split(RegExp('[-_]')).first,
+    };
+    if (code != null && !uiBases.contains(code)) return code;
+  }
+  return app;
 }

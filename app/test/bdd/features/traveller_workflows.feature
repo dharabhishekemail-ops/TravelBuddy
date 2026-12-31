@@ -274,3 +274,21 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
     Then the guide's replies show "en-US"
     And nothing on the screen is cut off
 
+  @ACC-02 @GLB-03
+  Scenario Outline: A phone in a language the screens lack hears Lina in it without choosing
+    Given my phone is set to "<phone>"
+    When I open the app for the first time
+    Then the app speaks "en"
+    When I start my first trip
+    And I choose the destination by typing "<search>"
+    And I save the trip
+    And I start a conversation with Lina and press Start
+    Then Lina is asked to speak "<code>"
+    When I end the conversation
+
+    Examples:
+      | phone | search  | code  |
+      | kk-KZ | Turkey  | kk    |
+      | sw-KE | Kenya   | sw    |
+      | en-NG | Nigeria | en-GB |
+

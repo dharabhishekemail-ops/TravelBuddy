@@ -36,6 +36,7 @@ import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../registry/registry.dart';
 import '../theme/tb_layout.dart';
+import '../settings/app_settings.dart';
 import '../trips/trip_book.dart';
 import 'guide_face.dart';
 import 'talk_limit.dart';
@@ -235,10 +236,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
       _answerArriving = false;
       _dropAnswer = false;
     });
-    // The trip's "Guide replies in" (ACC-02), else the app's language.
     final language = liveLanguageFor(
-      TripScope.maybeOf(context)?.active?.replyLanguage ??
-          Localizations.localeOf(context).toLanguageTag(),
+      guideSpeechTag(
+        reply: TripScope.maybeOf(context)?.active?.replyLanguage,
+        app: Localizations.localeOf(context).toLanguageTag(),
+        chosen: SettingsScope.maybeOf(context)?.localeTag,
+        phone: View.of(context).platformDispatcher.locale.toLanguageTag(),
+      ),
     );
     final actions = ActionScope.of(context);
     bool allowed;
