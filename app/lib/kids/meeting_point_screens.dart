@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_dropdown.dart';
 import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
@@ -349,13 +350,12 @@ class _MeetingPointEditorScreenState extends State<MeetingPointEditorScreen> {
               key: const Key('meet-until'),
               initialValue: _duration,
               isExpanded: true,
-              decoration: field(l.meetUntil),
+              isDense: false,
+              itemHeight: null,
+              decoration: tbDropDecoration(context, field(l.meetUntil)),
               items: [
                 for (final d in MeetingDuration.values)
-                  DropdownMenuItem(
-                    value: d,
-                    child: Text(label(d), overflow: TextOverflow.ellipsis),
-                  ),
+                  DropdownMenuItem(value: d, child: TbChoice(label(d))),
               ],
               onChanged: (d) => setState(() => _duration = d ?? _duration),
             ),

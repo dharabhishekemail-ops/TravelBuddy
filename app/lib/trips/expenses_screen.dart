@@ -5,6 +5,7 @@ library;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_dropdown.dart';
 import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
@@ -614,10 +615,12 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
               key: const Key('cost-kind'),
               initialValue: _kind,
               isExpanded: true,
-              decoration: field(l.costKind),
+              isDense: false,
+              itemHeight: null,
+              decoration: tbDropDecoration(context, field(l.costKind)),
               items: [
                 for (final k in ExpenseKind.values)
-                  DropdownMenuItem(value: k, child: Text(_kindLabel(l, k))),
+                  DropdownMenuItem(value: k, child: TbChoice(_kindLabel(l, k))),
               ],
               onChanged: (k) => setState(() => _kind = k ?? _kind),
             ),
@@ -626,15 +629,14 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
               key: const Key('cost-paid-by'),
               initialValue: people.contains(_paidBy) ? _paidBy : null,
               isExpanded: true,
-              decoration: field(l.costPaidBy),
+              isDense: false,
+              itemHeight: null,
+              decoration: tbDropDecoration(context, field(l.costPaidBy)),
               items: [
                 for (final p in people)
                   DropdownMenuItem(
                     value: p,
-                    child: Text(
-                      _person(l, book, p),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    child: TbChoice(_person(l, book, p)),
                   ),
               ],
               onChanged: (p) => setState(() => _paidBy = p),

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_dropdown.dart';
 import '../core/action_registry.dart';
 import '../kids/child_card_screens.dart' show PhotoPicker, pickWithImagePicker;
 import '../l10n/app_localizations.dart';
@@ -941,21 +942,24 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
                 key: const Key('wallet-kind'),
                 initialValue: _kind,
                 isExpanded: true,
-                decoration: field(l.walletFieldKind),
+                isDense: false,
+                itemHeight: null,
+                decoration: tbDropDecoration(context, field(l.walletFieldKind)),
                 items: [
                   for (final k in WalletKind.values)
                     DropdownMenuItem(
                       value: k,
                       child: Row(
                         children: [
-                          Icon(_kindIcon(k), size: 20),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              _kindLabel(l, k),
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                          Icon(
+                            _kindIcon(k),
+                            // Grows with the text, as the label does.
+                            size: MediaQuery.textScalerOf(context)
+                                .scale(20)
+                                .clamp(20.0, 32.0),
                           ),
+                          const SizedBox(width: 12),
+                          Expanded(child: TbChoice(_kindLabel(l, k))),
                         ],
                       ),
                     ),

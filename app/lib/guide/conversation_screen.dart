@@ -23,6 +23,7 @@ import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_dropdown.dart';
 import '../conversation/face_session.dart';
 import '../conversation/live_session.dart';
 import '../conversation/livekit_face_room.dart';
@@ -597,17 +598,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
         key: ValueKey(value),
         initialValue: value,
         isExpanded: true,
-        hint: Text(l.interpChoose),
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
+        isDense: false,
+        itemHeight: null,
+        hint: TbChoice(l.interpChoose),
+        decoration: tbDropDecoration(
+          context,
+          InputDecoration(labelText: label, border: const OutlineInputBorder()),
         ),
         items: [
           for (final e in interpreterLanguages.entries)
-            DropdownMenuItem(
-              value: e.key,
-              child: Text(e.value, overflow: TextOverflow.ellipsis),
-            ),
+            DropdownMenuItem(value: e.key, child: TbChoice(e.value)),
         ],
         onChanged: busy ? null : (v) => setState(() => set(v)),
       ),

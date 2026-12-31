@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_dropdown.dart';
 import '../theme/tb_layout.dart';
 import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
@@ -403,25 +404,22 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                         itemHeight: null,
                         isDense: false,
                         initialValue: _replyLanguage ?? '',
-                        decoration: InputDecoration(
-                          labelText: l.tripReplyLanguage,
-                          border: const OutlineInputBorder(),
-                          // Non-dense so two lines fit; the padding keeps the
-                          // height of the text fields at normal size.
-                          contentPadding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 14,
-                            vertical: _dropPad(context),
+                        decoration: tbDropDecoration(
+                          context,
+                          InputDecoration(
+                            labelText: l.tripReplyLanguage,
+                            border: const OutlineInputBorder(),
                           ),
                         ),
                         items: [
                           DropdownMenuItem(
                             value: '',
-                            child: _Choice(l.languageSameAsApp),
+                            child: TbChoice(l.languageSameAsApp),
                           ),
                           for (final u in kUiLocales)
                             DropdownMenuItem(
                               value: u.tag,
-                              child: _Choice(u.nativeName),
+                              child: TbChoice(u.nativeName),
                             ),
                           // Lina also speaks the other languages Gemini Live
                           // lists, though the screens stay in the app's.
@@ -429,13 +427,13 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                             if (!_uiBases.contains(e.key))
                               DropdownMenuItem(
                                 value: e.key,
-                                child: _Choice(e.value),
+                                child: TbChoice(e.value),
                               ),
                           // A value saved by a newer version stays shown.
                           if (_replyLanguage case final r?
                               when !kUiLocales.any((u) => u.tag == r) &&
                                   !interpreterLanguages.containsKey(r))
-                            DropdownMenuItem(value: r, child: _Choice(r)),
+                            DropdownMenuItem(value: r, child: TbChoice(r)),
                         ],
                         onChanged: (v) => setState(
                           () => _replyLanguage = (v == null || v.isEmpty)
@@ -450,21 +448,18 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                         itemHeight: null,
                         isDense: false,
                         initialValue: localValue,
-                        decoration: InputDecoration(
-                          labelText: l.tripLocalLanguage,
-                          border: const OutlineInputBorder(),
-                          // Non-dense so two lines fit; the padding keeps the
-                          // height of the text fields at normal size.
-                          contentPadding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 14,
-                            vertical: _dropPad(context),
+                        decoration: tbDropDecoration(
+                          context,
+                          InputDecoration(
+                            labelText: l.tripLocalLanguage,
+                            border: const OutlineInputBorder(),
                           ),
                         ),
                         items: [
                           for (final tag in localOptions)
                             DropdownMenuItem(
                               value: tag,
-                              child: _Choice(reg.language(tag)?.name ?? tag),
+                              child: TbChoice(reg.language(tag)?.name ?? tag),
                             ),
                         ],
                         onChanged: (v) => setState(() => _localLanguage = v),
@@ -598,20 +593,3 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
 final _uiBases = {
   for (final u in kUiLocales) u.tag.split(RegExp('[-_]')).first,
 };
-
-/// Vertical padding of the trip's dropdowns: 4 at normal text (the height
-/// of the text fields), more as the text grows so a two-line value keeps
-/// clear of the floating label.
-double _dropPad(BuildContext context) =>
-    (6 * MediaQuery.textScalerOf(context).scale(1) - 2).clamp(4.0, 12.0);
-
-/// A choice in a dropdown: up to two lines, then "…", so a long name at
-/// large text on a small phone is never cut mid-word (PRV-04).
-class _Choice extends StatelessWidget {
-  const _Choice(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) =>
-      Text(text, maxLines: 2, overflow: TextOverflow.ellipsis);
-}
