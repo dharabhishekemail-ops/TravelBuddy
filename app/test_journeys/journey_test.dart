@@ -31,6 +31,7 @@ import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/guide/guide_profile.dart';
 import 'package:travelbuddy/guide/interpreter_languages.dart';
+import 'package:travelbuddy/guide/live_guide_voice.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/medication/medication.dart';
@@ -52,6 +53,10 @@ import 'package:travelbuddy/trips/trip_book.dart';
 import 'package:travelbuddy/wallet/wallet_book.dart';
 
 import '../test/helpers.dart';
+
+import 'package:travelbuddy/notifications/reminder_platform.dart';
+
+import 'package:travelbuddy/screens/privacy_screen.dart';
 
 class NamePhotos implements PhotoStore {
   @override
@@ -508,7 +513,8 @@ void main() {
 
       final settings = await freshSettings({TripBook.welcomeKey: true});
       final trips = await currentBook();
-      final medication = await currentMedication();
+      final reminders = FakeReminderPlatform();
+      final medication = await currentMedication(reminders);
       final cards = await ChildCardBook.load(photos: NamePhotos());
       final wallet = await WalletBook.load(photos: NamePhotos());
       final rides = await RideBook.load(photos: NamePhotos());
@@ -555,7 +561,7 @@ void main() {
               : 'fail',
           'phone ${t.phone.toLanguageTag()} -> app in $shown'
               '${t.ui == 'en' && t.phone.languageCode != 'en' ? ' (no ${t.phone.languageCode} interface; English shown)' : ''}'
-              '; Lina speaks ${guideSpeechTag(app: shown, phone: t.phone.toLanguageTag())}',
+              '; Lina speaks ${liveLanguageFor(guideSpeechTag(app: shown, phone: t.phone.toLanguageTag()))}',
         );
       });
 
@@ -1327,6 +1333,81 @@ void main() {
               : broken.join('; '),
         );
       });
+
+      // A phone that refuses notifications: the medicines still show, with
+      // a status that says so and a way to the phone's settings; allowing
+      // there and coming back clears it (MED-05, ACC-03).
+      if (t.meds) {
+        await guard('medicine-refused', ['MED-05', 'ACC-03'], () async {
+          final before = openPhoneSettings;
+          var opened = false;
+          openPhoneSettings = () async => opened = true;
+          try {
+            reminders.allowed = ReminderDelivery.off;
+            Future<void> resume() async {
+              tester.binding.handleAppLifecycleStateChanged(
+                AppLifecycleState.inactive,
+              );
+              tester.binding.handleAppLifecycleStateChanged(
+                AppLifecycleState.resumed,
+              );
+              for (var i = 0; i < 10; i++) {
+                await tester.runAsync(
+                  () => Future<void>.delayed(const Duration(milliseconds: 10)),
+                );
+                await tester.pump();
+              }
+              await tester.pumpAndSettle();
+            }
+
+            await resume();
+            await backHome();
+            await actions().invoke('app.open', {
+              'screen': AppScreen.medicines.name,
+            }, origin: ActionOrigin.traveler);
+            await tester.pumpAndSettle();
+            // At large text the notice fills the screen: scroll to the
+            // medicine, as a person would.
+            var listed = false;
+            try {
+              await tester.scrollUntilVisible(
+                find.text('Metformin 500 mg'),
+                150,
+                scrollable: find.byType(Scrollable).first,
+              );
+              listed = true;
+            } on StateError {
+              listed = false;
+            }
+            final top = find.byType(Scrollable).first;
+            await tester.drag(top, const Offset(0, 3000));
+            await tester.pumpAndSettle();
+            final notice = find
+                .byKey(const Key('med-delivery'), skipOffstage: false)
+                .evaluate()
+                .isNotEmpty;
+            await tapCentred(const Key('med-open-settings'));
+            await tester.pumpAndSettle();
+            reminders.allowed = ReminderDelivery.onTime;
+            await resume();
+            final cleared = find
+                .byKey(const Key('med-delivery'), skipOffstage: false)
+                .evaluate()
+                .isEmpty;
+            rec(
+              'medicine-refused',
+              ['MED-05', 'ACC-03'],
+              listed && notice && opened && cleared ? 'pass' : 'fail',
+              'notifications refused: medicine still listed $listed; status '
+                  'shown $notice; Open settings reached the phone $opened; '
+                  'allowed and back, status cleared $cleared',
+            );
+          } finally {
+            openPhoneSettings = before;
+            await backHome();
+          }
+        });
+      }
 
       // 14. Delete everything.
       await guard('delete', ['PRV-02', 'PRV-03'], () async {
