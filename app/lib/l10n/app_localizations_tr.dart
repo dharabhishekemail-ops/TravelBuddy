@@ -1768,4 +1768,40 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'Kapalı: sesi daha erken başlar ve zayıf bağlantıda da akıcı kalır.';
+
+  @override
+  String get dirTitle => 'Yol tarifi';
+
+  @override
+  String get dirFrom => 'Nereden';
+
+  @override
+  String get dirTo => 'Nereye';
+
+  @override
+  String get dirFromHere => 'Şu an bulunduğunuz yer';
+
+  @override
+  String get dirModeDriving => 'Araba veya taksi';
+
+  @override
+  String get dirModeWalking => 'Yürüyerek';
+
+  @override
+  String get dirModeTransit => 'Toplu taşıma';
+
+  @override
+  String get dirModeBicycling => 'Bisiklet';
+
+  @override
+  String get dirShare => 'Rotayı paylaş';
+
+  @override
+  String dirNote(String name) {
+    return '$name\'nın notu';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'Harita, trafik ve süreler harita uygulamanızda açılır.';
 }

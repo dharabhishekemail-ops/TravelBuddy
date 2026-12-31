@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} buna bakıyor",
   "privacyCamera": "{name}'ya gösterdiğiniz fotoğraflar: yalnızca Göster'e dokunduğunuzda Google'ın Gemini'sine gönderilir, asla saklanmaz.",
   "guideVideoFace": "{name}'nın video yüzü",
-  "guideVideoFaceHint": "Kapalı: sesi daha erken başlar ve zayıf bağlantıda da akıcı kalır."
+  "guideVideoFaceHint": "Kapalı: sesi daha erken başlar ve zayıf bağlantıda da akıcı kalır.",
+  "dirTitle": "Yol tarifi",
+  "dirFrom": "Nereden",
+  "dirTo": "Nereye",
+  "dirFromHere": "Şu an bulunduğunuz yer",
+  "dirModeDriving": "Araba veya taksi",
+  "dirModeWalking": "Yürüyerek",
+  "dirModeTransit": "Toplu taşıma",
+  "dirModeBicycling": "Bisiklet",
+  "dirShare": "Rotayı paylaş",
+  "dirNote": "{name}'nın notu",
+  "dirMapsNote": "Harita, trafik ve süreler harita uygulamanızda açılır."
 }

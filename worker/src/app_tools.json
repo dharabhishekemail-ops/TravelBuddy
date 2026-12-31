@@ -27,7 +27,8 @@
             "guideProfile",
             "settings",
             "country",
-            "here"
+            "here",
+            "directions"
           ],
           "description": "The screen to open."
         },
@@ -48,6 +49,40 @@
       "type": "object",
       "properties": {},
       "required": []
+    }
+  },
+  {
+    "name": "map.directions",
+    "description": "Shows a route on screen: where to, from where, and how, with buttons that open the live map, traffic and times in the traveler's maps app.  Use it whenever the traveler asks for a map, a route, the way somewhere, or how to get from one place to another, so they see it as well as hear it.  Give places as full names with the city (\"Puducherry Airport, Puducherry\", \"Le Café, Goubert Avenue, Puducherry\").  Leave \"from\" out to start where the traveler is now.  Put your short advice (best way, rough time and fare, what to watch for) in \"note\".",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "Where the route ends: a place name with its city."
+        },
+        "from": {
+          "type": "string",
+          "description": "Where it starts; leave out for where the traveler is now."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "driving",
+            "walking",
+            "transit",
+            "bicycling"
+          ],
+          "description": "How they travel; driving includes taxis."
+        },
+        "note": {
+          "type": "string",
+          "description": "Your short advice about this route, in the traveler's language."
+        }
+      },
+      "required": [
+        "to"
+      ]
     }
   },
   {

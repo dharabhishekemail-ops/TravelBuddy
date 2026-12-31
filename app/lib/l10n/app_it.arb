@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} sta guardando questo",
   "privacyCamera": "Foto mostrate a {name}: inviate a Gemini di Google solo quando tocchi Mostra, mai conservate.",
   "guideVideoFace": "Volto video di {name}",
-  "guideVideoFaceHint": "Disattivato: la sua voce parte prima e resta fluida con connessione debole."
+  "guideVideoFaceHint": "Disattivato: la sua voce parte prima e resta fluida con connessione debole.",
+  "dirTitle": "Indicazioni",
+  "dirFrom": "Da",
+  "dirTo": "A",
+  "dirFromHere": "Dove sei ora",
+  "dirModeDriving": "Auto o taxi",
+  "dirModeWalking": "A piedi",
+  "dirModeTransit": "Mezzi pubblici",
+  "dirModeBicycling": "Bicicletta",
+  "dirShare": "Condividi percorso",
+  "dirNote": "Nota di {name}",
+  "dirMapsNote": "Mappa, traffico e tempi si aprono nella tua app di mappe."
 }

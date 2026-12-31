@@ -1773,4 +1773,40 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'Mati: suaranya mulai lebih cepat dan tetap lancar saat sinyal lemah.';
+
+  @override
+  String get dirTitle => 'Rute';
+
+  @override
+  String get dirFrom => 'Dari';
+
+  @override
+  String get dirTo => 'Ke';
+
+  @override
+  String get dirFromHere => 'Lokasi Anda sekarang';
+
+  @override
+  String get dirModeDriving => 'Mobil atau taksi';
+
+  @override
+  String get dirModeWalking => 'Jalan kaki';
+
+  @override
+  String get dirModeTransit => 'Transportasi umum';
+
+  @override
+  String get dirModeBicycling => 'Sepeda';
+
+  @override
+  String get dirShare => 'Bagikan rute';
+
+  @override
+  String dirNote(String name) {
+    return 'Catatan $name';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'Peta, lalu lintas, dan waktu terbuka di aplikasi peta Anda.';
 }

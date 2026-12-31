@@ -1785,4 +1785,40 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'Выключено: голос начинается быстрее и не прерывается при слабой связи.';
+
+  @override
+  String get dirTitle => 'Маршрут';
+
+  @override
+  String get dirFrom => 'Откуда';
+
+  @override
+  String get dirTo => 'Куда';
+
+  @override
+  String get dirFromHere => 'Где вы сейчас';
+
+  @override
+  String get dirModeDriving => 'Машина или такси';
+
+  @override
+  String get dirModeWalking => 'Пешком';
+
+  @override
+  String get dirModeTransit => 'Общественный транспорт';
+
+  @override
+  String get dirModeBicycling => 'Велосипед';
+
+  @override
+  String get dirShare => 'Поделиться маршрутом';
+
+  @override
+  String dirNote(String name) {
+    return 'Заметка $name';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'Карта, пробки и время откроются в приложении карт.';
 }

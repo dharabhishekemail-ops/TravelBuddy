@@ -1761,4 +1761,39 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'ปิด: เสียงจะเริ่มเร็วขึ้นและลื่นไหลแม้สัญญาณอ่อน';
+
+  @override
+  String get dirTitle => 'เส้นทาง';
+
+  @override
+  String get dirFrom => 'จาก';
+
+  @override
+  String get dirTo => 'ไป';
+
+  @override
+  String get dirFromHere => 'ตำแหน่งของคุณตอนนี้';
+
+  @override
+  String get dirModeDriving => 'รถยนต์หรือแท็กซี่';
+
+  @override
+  String get dirModeWalking => 'เดิน';
+
+  @override
+  String get dirModeTransit => 'ขนส่งสาธารณะ';
+
+  @override
+  String get dirModeBicycling => 'จักรยาน';
+
+  @override
+  String get dirShare => 'แชร์เส้นทาง';
+
+  @override
+  String dirNote(String name) {
+    return 'บันทึกของ$name';
+  }
+
+  @override
+  String get dirMapsNote => 'แผนที่ การจราจร และเวลาจะเปิดในแอปแผนที่ของคุณ';
 }

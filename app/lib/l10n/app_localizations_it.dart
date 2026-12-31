@@ -1777,4 +1777,40 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'Disattivato: la sua voce parte prima e resta fluida con connessione debole.';
+
+  @override
+  String get dirTitle => 'Indicazioni';
+
+  @override
+  String get dirFrom => 'Da';
+
+  @override
+  String get dirTo => 'A';
+
+  @override
+  String get dirFromHere => 'Dove sei ora';
+
+  @override
+  String get dirModeDriving => 'Auto o taxi';
+
+  @override
+  String get dirModeWalking => 'A piedi';
+
+  @override
+  String get dirModeTransit => 'Mezzi pubblici';
+
+  @override
+  String get dirModeBicycling => 'Bicicletta';
+
+  @override
+  String get dirShare => 'Condividi percorso';
+
+  @override
+  String dirNote(String name) {
+    return 'Nota di $name';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'Mappa, traffico e tempi si aprono nella tua app di mappe.';
 }

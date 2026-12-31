@@ -488,5 +488,16 @@
   "convPhotoShown": "{name}กำลังดูรูปนี้",
   "privacyCamera": "รูปที่ให้{name}ดู: ส่งไปยัง Gemini ของ Google เฉพาะเมื่อคุณแตะให้ดู และไม่เก็บไว้",
   "guideVideoFace": "ใบหน้าวิดีโอของ{name}",
-  "guideVideoFaceHint": "ปิด: เสียงจะเริ่มเร็วขึ้นและลื่นไหลแม้สัญญาณอ่อน"
+  "guideVideoFaceHint": "ปิด: เสียงจะเริ่มเร็วขึ้นและลื่นไหลแม้สัญญาณอ่อน",
+  "dirTitle": "เส้นทาง",
+  "dirFrom": "จาก",
+  "dirTo": "ไป",
+  "dirFromHere": "ตำแหน่งของคุณตอนนี้",
+  "dirModeDriving": "รถยนต์หรือแท็กซี่",
+  "dirModeWalking": "เดิน",
+  "dirModeTransit": "ขนส่งสาธารณะ",
+  "dirModeBicycling": "จักรยาน",
+  "dirShare": "แชร์เส้นทาง",
+  "dirNote": "บันทึกของ{name}",
+  "dirMapsNote": "แผนที่ การจราจร และเวลาจะเปิดในแอปแผนที่ของคุณ"
 }

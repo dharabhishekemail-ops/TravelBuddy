@@ -2497,5 +2497,54 @@
   "guideVideoFaceHint": "Off: her voice starts sooner and stays smooth on a weak connection.",
   "@guideVideoFaceHint": {
     "description": "Under the video face switch."
+  },
+  "dirTitle": "Directions",
+  "@dirTitle": {
+    "description": "Title of the directions screen (a route from one place to another)."
+  },
+  "dirFrom": "From",
+  "@dirFrom": {
+    "description": "Label: where the route starts."
+  },
+  "dirTo": "To",
+  "@dirTo": {
+    "description": "Label: where the route ends."
+  },
+  "dirFromHere": "Where you are now",
+  "@dirFromHere": {
+    "description": "The route starts at the traveler's current location."
+  },
+  "dirModeDriving": "Car or taxi",
+  "@dirModeDriving": {
+    "description": "Travel mode chip."
+  },
+  "dirModeWalking": "Walk",
+  "@dirModeWalking": {
+    "description": "Travel mode chip."
+  },
+  "dirModeTransit": "Public transport",
+  "@dirModeTransit": {
+    "description": "Travel mode chip: bus, metro, train."
+  },
+  "dirModeBicycling": "Bicycle",
+  "@dirModeBicycling": {
+    "description": "Travel mode chip."
+  },
+  "dirShare": "Share route",
+  "@dirShare": {
+    "description": "Button: send this route link to someone (e.g. a driver)."
+  },
+  "dirNote": "{name}'s note",
+  "@dirNote": {
+    "description": "Heading above the guide's spoken advice about the route. {name} is the guide.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dirMapsNote": "The map, live traffic and times open in your maps app.",
+  "@dirMapsNote": {
+    "description": "Small note under the buttons."
   }
 }

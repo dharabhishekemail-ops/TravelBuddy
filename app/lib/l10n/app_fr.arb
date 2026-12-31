@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} regarde ceci",
   "privacyCamera": "Photos montrées à {name} : envoyées à Gemini de Google seulement quand vous touchez Montrer, jamais conservées.",
   "guideVideoFace": "Visage vidéo de {name}",
-  "guideVideoFaceHint": "Désactivé : sa voix démarre plus vite et reste fluide avec une connexion faible."
+  "guideVideoFaceHint": "Désactivé : sa voix démarre plus vite et reste fluide avec une connexion faible.",
+  "dirTitle": "Itinéraire",
+  "dirFrom": "Départ",
+  "dirTo": "Arrivée",
+  "dirFromHere": "Votre position actuelle",
+  "dirModeDriving": "Voiture ou taxi",
+  "dirModeWalking": "À pied",
+  "dirModeTransit": "Transports en commun",
+  "dirModeBicycling": "Vélo",
+  "dirShare": "Partager l'itinéraire",
+  "dirNote": "Note de {name}",
+  "dirMapsNote": "La carte, le trafic et les durées s'ouvrent dans votre app de cartes."
 }

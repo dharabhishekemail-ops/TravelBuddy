@@ -1697,6 +1697,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guideVideoFaceHint => '关闭：她的声音更快开始，信号弱时也流畅。';
+
+  @override
+  String get dirTitle => '路线';
+
+  @override
+  String get dirFrom => '出发地';
+
+  @override
+  String get dirTo => '目的地';
+
+  @override
+  String get dirFromHere => '你现在的位置';
+
+  @override
+  String get dirModeDriving => '汽车或出租车';
+
+  @override
+  String get dirModeWalking => '步行';
+
+  @override
+  String get dirModeTransit => '公共交通';
+
+  @override
+  String get dirModeBicycling => '自行车';
+
+  @override
+  String get dirShare => '分享路线';
+
+  @override
+  String dirNote(String name) {
+    return '$name的提示';
+  }
+
+  @override
+  String get dirMapsNote => '地图、实时路况和时间会在你的地图应用中打开。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3391,4 +3426,39 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get guideVideoFaceHint => '關閉：她的聲音更快開始，訊號弱時也流暢。';
+
+  @override
+  String get dirTitle => '路線';
+
+  @override
+  String get dirFrom => '出發地';
+
+  @override
+  String get dirTo => '目的地';
+
+  @override
+  String get dirFromHere => '你現在的位置';
+
+  @override
+  String get dirModeDriving => '汽車或計程車';
+
+  @override
+  String get dirModeWalking => '步行';
+
+  @override
+  String get dirModeTransit => '大眾運輸';
+
+  @override
+  String get dirModeBicycling => '腳踏車';
+
+  @override
+  String get dirShare => '分享路線';
+
+  @override
+  String dirNote(String name) {
+    return '$name的提示';
+  }
+
+  @override
+  String get dirMapsNote => '地圖、即時路況和時間會在你的地圖 App 中開啟。';
 }

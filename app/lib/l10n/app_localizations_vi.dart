@@ -1769,4 +1769,40 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'Tắt: giọng cô ấy bắt đầu sớm hơn và vẫn mượt khi mạng yếu.';
+
+  @override
+  String get dirTitle => 'Chỉ đường';
+
+  @override
+  String get dirFrom => 'Từ';
+
+  @override
+  String get dirTo => 'Đến';
+
+  @override
+  String get dirFromHere => 'Vị trí hiện tại của bạn';
+
+  @override
+  String get dirModeDriving => 'Ô tô hoặc taxi';
+
+  @override
+  String get dirModeWalking => 'Đi bộ';
+
+  @override
+  String get dirModeTransit => 'Giao thông công cộng';
+
+  @override
+  String get dirModeBicycling => 'Xe đạp';
+
+  @override
+  String get dirShare => 'Chia sẻ lộ trình';
+
+  @override
+  String dirNote(String name) {
+    return 'Ghi chú của $name';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'Bản đồ, giao thông và thời gian mở trong ứng dụng bản đồ của bạn.';
 }

@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} यह देख रही है",
   "privacyCamera": "{name} को दिखाई फ़ोटो: सिर्फ़ 'दिखाएँ' दबाने पर Google के Gemini को भेजी जाती है, कभी रखी नहीं जाती।",
   "guideVideoFace": "{name} का वीडियो चेहरा",
-  "guideVideoFaceHint": "बंद होने पर: आवाज़ जल्दी शुरू होती है और कमज़ोर कनेक्शन पर भी साफ़ रहती है।"
+  "guideVideoFaceHint": "बंद होने पर: आवाज़ जल्दी शुरू होती है और कमज़ोर कनेक्शन पर भी साफ़ रहती है।",
+  "dirTitle": "रास्ता",
+  "dirFrom": "कहाँ से",
+  "dirTo": "कहाँ तक",
+  "dirFromHere": "आप अभी जहाँ हैं",
+  "dirModeDriving": "कार या टैक्सी",
+  "dirModeWalking": "पैदल",
+  "dirModeTransit": "सार्वजनिक परिवहन",
+  "dirModeBicycling": "साइकिल",
+  "dirShare": "रास्ता शेयर करें",
+  "dirNote": "{name} की सलाह",
+  "dirMapsNote": "नक्शा, लाइव ट्रैफ़िक और समय आपके मैप ऐप में खुलते हैं।"
 }

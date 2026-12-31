@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} sieht sich das an",
   "privacyCamera": "Fotos, die du {name} zeigst: nur nach Tippen auf Zeigen an Googles Gemini gesendet, nie gespeichert.",
   "guideVideoFace": "Videogesicht von {name}",
-  "guideVideoFaceHint": "Aus: Ihre Stimme beginnt schneller und bleibt bei schwacher Verbindung flüssig."
+  "guideVideoFaceHint": "Aus: Ihre Stimme beginnt schneller und bleibt bei schwacher Verbindung flüssig.",
+  "dirTitle": "Route",
+  "dirFrom": "Von",
+  "dirTo": "Nach",
+  "dirFromHere": "Dein aktueller Standort",
+  "dirModeDriving": "Auto oder Taxi",
+  "dirModeWalking": "Zu Fuß",
+  "dirModeTransit": "Öffentliche Verkehrsmittel",
+  "dirModeBicycling": "Fahrrad",
+  "dirShare": "Route teilen",
+  "dirNote": "Hinweis von {name}",
+  "dirMapsNote": "Karte, Verkehrslage und Zeiten öffnen sich in deiner Karten-App."
 }

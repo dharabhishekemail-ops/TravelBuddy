@@ -797,4 +797,33 @@ void main() {
     await startTalking(tester, r);
     expect(find.byKey(const Key('conv-camera')), findsNothing);
   });
+
+  testWidgets('her face stays in sight: a small face floats when the big one '
+      'scrolls away, and a tap brings it back', (tester) async {
+    final r = await show(tester);
+    tester.view.physicalSize = const Size(360 * 3, 700 * 3);
+    await startTalking(tester, r);
+    // Words to scroll through.
+    r.live.server(voice(400, said: 'Puducherry has a French Quarter. ' * 30));
+    await settle(tester, r.clock, 3);
+    Finder bubble() => find.byKey(const Key('conv-bubble')).hitTestable();
+    expect(bubble(), findsNothing, reason: 'the big face is in view');
+    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+    await settle(tester, r.clock, 12);
+    expect(bubble(), findsOneWidget);
+    expect(find.byKey(const Key('conv-bubble-face')), findsOneWidget);
+    await tester.tap(bubble());
+    await settle(tester, r.clock, 20);
+    expect(bubble(), findsNothing);
+    expect(find.byKey(const Key('conv-still')).hitTestable(), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('no floating face before talking or in the Interpreter', (
+    tester,
+  ) async {
+    final r = await show(tester, interpreter: true);
+    await startTalking(tester, r);
+    expect(find.byKey(const Key('conv-bubble')), findsNothing);
+  });
 }

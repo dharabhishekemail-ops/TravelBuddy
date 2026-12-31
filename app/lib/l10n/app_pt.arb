@@ -488,5 +488,16 @@
   "convPhotoShown": "A {name} está vendo isto",
   "privacyCamera": "Fotos que você mostra à {name}: enviadas ao Gemini do Google só quando você toca em Mostrar, nunca guardadas.",
   "guideVideoFace": "Rosto em vídeo da {name}",
-  "guideVideoFaceHint": "Desligado: a voz dela começa mais rápido e fica fluida com conexão fraca."
+  "guideVideoFaceHint": "Desligado: a voz dela começa mais rápido e fica fluida com conexão fraca.",
+  "dirTitle": "Rotas",
+  "dirFrom": "De",
+  "dirTo": "Para",
+  "dirFromHere": "Onde você está agora",
+  "dirModeDriving": "Carro ou táxi",
+  "dirModeWalking": "A pé",
+  "dirModeTransit": "Transporte público",
+  "dirModeBicycling": "Bicicleta",
+  "dirShare": "Compartilhar rota",
+  "dirNote": "Dica da {name}",
+  "dirMapsNote": "O mapa, o trânsito e os tempos abrem no seu app de mapas."
 }

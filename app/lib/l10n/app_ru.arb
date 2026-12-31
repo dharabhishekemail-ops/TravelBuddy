@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} смотрит на это",
   "privacyCamera": "Фото, которые вы показываете {name}: отправляются в Gemini от Google, только когда вы нажимаете «Показать», и не хранятся.",
   "guideVideoFace": "Видеолицо {name}",
-  "guideVideoFaceHint": "Выключено: голос начинается быстрее и не прерывается при слабой связи."
+  "guideVideoFaceHint": "Выключено: голос начинается быстрее и не прерывается при слабой связи.",
+  "dirTitle": "Маршрут",
+  "dirFrom": "Откуда",
+  "dirTo": "Куда",
+  "dirFromHere": "Где вы сейчас",
+  "dirModeDriving": "Машина или такси",
+  "dirModeWalking": "Пешком",
+  "dirModeTransit": "Общественный транспорт",
+  "dirModeBicycling": "Велосипед",
+  "dirShare": "Поделиться маршрутом",
+  "dirNote": "Заметка {name}",
+  "dirMapsNote": "Карта, пробки и время откроются в приложении карт."
 }

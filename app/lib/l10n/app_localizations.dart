@@ -3059,6 +3059,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off: her voice starts sooner and stays smooth on a weak connection.'**
   String get guideVideoFaceHint;
+
+  /// Title of the directions screen (a route from one place to another).
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get dirTitle;
+
+  /// Label: where the route starts.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get dirFrom;
+
+  /// Label: where the route ends.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get dirTo;
+
+  /// The route starts at the traveler's current location.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are now'**
+  String get dirFromHere;
+
+  /// Travel mode chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Car or taxi'**
+  String get dirModeDriving;
+
+  /// Travel mode chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get dirModeWalking;
+
+  /// Travel mode chip: bus, metro, train.
+  ///
+  /// In en, this message translates to:
+  /// **'Public transport'**
+  String get dirModeTransit;
+
+  /// Travel mode chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicycle'**
+  String get dirModeBicycling;
+
+  /// Button: send this route link to someone (e.g. a driver).
+  ///
+  /// In en, this message translates to:
+  /// **'Share route'**
+  String get dirShare;
+
+  /// Heading above the guide's spoken advice about the route. {name} is the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s note'**
+  String dirNote(String name);
+
+  /// Small note under the buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'The map, live traffic and times open in your maps app.'**
+  String get dirMapsNote;
 }
 
 class _AppLocalizationsDelegate

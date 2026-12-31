@@ -1775,4 +1775,40 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'عند الإيقاف: يبدأ صوتها أسرع ويبقى سلسًا مع الاتصال الضعيف.';
+
+  @override
+  String get dirTitle => 'الاتجاهات';
+
+  @override
+  String get dirFrom => 'من';
+
+  @override
+  String get dirTo => 'إلى';
+
+  @override
+  String get dirFromHere => 'موقعك الآن';
+
+  @override
+  String get dirModeDriving => 'سيارة أو أجرة';
+
+  @override
+  String get dirModeWalking => 'سيرًا';
+
+  @override
+  String get dirModeTransit => 'مواصلات عامة';
+
+  @override
+  String get dirModeBicycling => 'دراجة';
+
+  @override
+  String get dirShare => 'مشاركة المسار';
+
+  @override
+  String dirNote(String name) {
+    return 'ملاحظة $name';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'تفتح الخريطة وحركة المرور والأوقات في تطبيق الخرائط.';
 }

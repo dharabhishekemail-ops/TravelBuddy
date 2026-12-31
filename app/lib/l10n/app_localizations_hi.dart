@@ -1772,4 +1772,40 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'बंद होने पर: आवाज़ जल्दी शुरू होती है और कमज़ोर कनेक्शन पर भी साफ़ रहती है।';
+
+  @override
+  String get dirTitle => 'रास्ता';
+
+  @override
+  String get dirFrom => 'कहाँ से';
+
+  @override
+  String get dirTo => 'कहाँ तक';
+
+  @override
+  String get dirFromHere => 'आप अभी जहाँ हैं';
+
+  @override
+  String get dirModeDriving => 'कार या टैक्सी';
+
+  @override
+  String get dirModeWalking => 'पैदल';
+
+  @override
+  String get dirModeTransit => 'सार्वजनिक परिवहन';
+
+  @override
+  String get dirModeBicycling => 'साइकिल';
+
+  @override
+  String get dirShare => 'रास्ता शेयर करें';
+
+  @override
+  String dirNote(String name) {
+    return '$name की सलाह';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'नक्शा, लाइव ट्रैफ़िक और समय आपके मैप ऐप में खुलते हैं।';
 }

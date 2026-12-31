@@ -1785,4 +1785,40 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'Désactivé : sa voix démarre plus vite et reste fluide avec une connexion faible.';
+
+  @override
+  String get dirTitle => 'Itinéraire';
+
+  @override
+  String get dirFrom => 'Départ';
+
+  @override
+  String get dirTo => 'Arrivée';
+
+  @override
+  String get dirFromHere => 'Votre position actuelle';
+
+  @override
+  String get dirModeDriving => 'Voiture ou taxi';
+
+  @override
+  String get dirModeWalking => 'À pied';
+
+  @override
+  String get dirModeTransit => 'Transports en commun';
+
+  @override
+  String get dirModeBicycling => 'Vélo';
+
+  @override
+  String get dirShare => 'Partager l\'itinéraire';
+
+  @override
+  String dirNote(String name) {
+    return 'Note de $name';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'La carte, le trafic et les durées s\'ouvrent dans votre app de cartes.';
 }

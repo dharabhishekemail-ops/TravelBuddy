@@ -1712,4 +1712,39 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guideVideoFaceHint => 'オフ：声が早く始まり、電波が弱くてもなめらかです。';
+
+  @override
+  String get dirTitle => '経路';
+
+  @override
+  String get dirFrom => '出発';
+
+  @override
+  String get dirTo => '到着';
+
+  @override
+  String get dirFromHere => '現在地';
+
+  @override
+  String get dirModeDriving => '車・タクシー';
+
+  @override
+  String get dirModeWalking => '徒歩';
+
+  @override
+  String get dirModeTransit => '公共交通機関';
+
+  @override
+  String get dirModeBicycling => '自転車';
+
+  @override
+  String get dirShare => '経路を共有';
+
+  @override
+  String dirNote(String name) {
+    return '$nameのメモ';
+  }
+
+  @override
+  String get dirMapsNote => '地図・渋滞情報・所要時間はマップアプリで表示されます。';
 }

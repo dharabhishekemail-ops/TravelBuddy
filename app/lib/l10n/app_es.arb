@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} está mirando esto",
   "privacyCamera": "Fotos que enseñas a {name}: se envían a Gemini de Google solo cuando tocas Enseñar; nunca se guardan.",
   "guideVideoFace": "Cara en vídeo de {name}",
-  "guideVideoFaceHint": "Desactivada: su voz empieza antes y suena fluida con poca conexión."
+  "guideVideoFaceHint": "Desactivada: su voz empieza antes y suena fluida con poca conexión.",
+  "dirTitle": "Cómo llegar",
+  "dirFrom": "Desde",
+  "dirTo": "Hasta",
+  "dirFromHere": "Donde estás ahora",
+  "dirModeDriving": "Coche o taxi",
+  "dirModeWalking": "A pie",
+  "dirModeTransit": "Transporte público",
+  "dirModeBicycling": "Bicicleta",
+  "dirShare": "Compartir ruta",
+  "dirNote": "Nota de {name}",
+  "dirMapsNote": "El mapa, el tráfico y los tiempos se abren en tu app de mapas."
 }

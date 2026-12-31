@@ -183,3 +183,18 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
     When Lina's action looks up where I am
     Then Lina is told to ask where I am
     And the screen says location is not allowed, with a way to the phone's settings
+
+  @HUM-01 @LOC-04 @ACC-03
+  Scenario Outline: "Show me the map from Pondicherry airport to Le Café": the route is on screen
+    Given my phone is set to "<locale>"
+    And the phone is a <device>
+    And the app is open
+    When Lina's action shows the route from "Puducherry Airport, Puducherry" to "Le Café, Goubert Avenue, Puducherry" by taxi
+    Then the screen shows the route from "Puducherry Airport, Puducherry" to "Le Café, Goubert Avenue, Puducherry"
+    And the route opens in Google Maps by car
+    And nothing on the screen is cut off
+
+    Examples:
+      | locale | device      |
+      | bn-IN  | small phone |
+      | en     | tablet      |

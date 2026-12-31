@@ -111,6 +111,21 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   /// The photo the traveler last showed Lina, shown above her answer.
   Uint8List? _shown;
+
+  /// Her face stays in sight: when the big face scrolls away, a small one
+  /// floats in the corner (Abhishek, 31-Dec-2026).
+  late final ScrollController _scroll = ScrollController()
+    ..addListener(_scrolled);
+  double _faceHeight = 300;
+  bool _faceAway = false;
+
+  void _scrolled() {
+    final away = _scroll.hasClients && _scroll.offset > _faceHeight * 0.6;
+    if (away != _faceAway && !_closed && mounted) {
+      setState(() => _faceAway = away);
+    }
+  }
+
   late final PcmOutput _output = widget.output ?? PhonePcmOutput();
   late final FaceRoom? _room = widget.withFace && !widget.interpreter
       ? (widget.room ?? LiveKitFaceRoom())
@@ -488,6 +503,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   @override
   void dispose() {
+    _scroll.dispose();
     // Everything is stopped here, without waiting: each session is closed
     // first and disposed only once its close has finished (closing still
     // reports to listeners).
@@ -684,9 +700,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final theme = Theme.of(context);
     final name = guideNameOf(context);
     final interpreter = widget.interpreter;
-    final live = _live;
     final talking = _phase == _Phase.talking;
-    final status = _status(l, name);
     final room = _room;
     _publish(talking, talking && _linaSpeaking);
     final still = GuideFace(
@@ -711,238 +725,333 @@ class _ConversationScreenState extends State<ConversationScreen> {
         title: PageTitle(interpreter ? l.screenInterpreter : l.convTalk(name)),
       ),
       body: PageColumn(
-        child: ListView(
-          padding: kPagePadding,
-          children: [
-            if (interpreter)
-              _languages(l, theme, name)
-            else
-              ClipRRect(
-                borderRadius: BorderRadius.circular(28),
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: ColoredBox(
-                    color: theme.colorScheme.surfaceContainer,
-                    child: _faceShown && room is LiveKitFaceRoom
-                        ? FaceVideo(room: room, placeholder: still)
-                        : still,
-                  ),
-                ),
-              ),
-            const SizedBox(height: TbSpace.gap),
-            if (status != null)
-              Text(
-                status,
-                key: const Key('conv-status'),
-                style: theme.textTheme.titleSmall,
-              ),
-            if (!interpreter && _shown != null) ...[
-              const SizedBox(height: TbSpace.gap),
-              Text(l.convPhotoShown(name), style: muted),
-              const SizedBox(height: 6),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(18),
-                child: Image.memory(
-                  _shown!,
-                  key: const Key('conv-photo'),
-                  height: 200,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  excludeFromSemantics: true,
-                ),
-              ),
-            ],
-            if (live != null && live.travelerCaption.isNotEmpty) ...[
-              const SizedBox(height: TbSpace.gap),
-              Text(interpreter ? l.interpHeard : l.convYou, style: muted),
-              Text(
-                live.travelerCaption,
-                key: const Key('conv-you'),
-                style: theme.textTheme.bodyLarge,
-              ),
-            ],
-            if (live != null && live.linaCaption.isNotEmpty) ...[
-              const SizedBox(height: TbSpace.gap),
-              Text(interpreter ? l.interpTranslation : name, style: muted),
-              Text(
-                live.linaCaption,
-                key: const Key('conv-lina'),
-                // Large in the Interpreter, for the other person to read.
-                style: interpreter
-                    ? theme.textTheme.headlineSmall
-                    : theme.textTheme.titleMedium,
-                textScaler: headingScaler(context),
-              ),
-            ],
-            // Where her answer came from when she searched: Google's search
-            // suggestions (its terms: shown with the answer, unchanged, at
-            // most five; a tap opens Google Search, nothing in between) and
-            // the pages used.
-            if (!interpreter &&
-                live != null &&
-                live.searchQueries.isNotEmpty) ...[
-              const SizedBox(height: TbSpace.gap),
-              Text(l.convSearchSuggestions, style: muted),
-              const SizedBox(height: 6),
-              Wrap(
-                key: const Key('conv-search-suggestions'),
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final q in live.searchQueries.take(5))
-                    ActionChip(
-                      avatar: const Icon(Icons.search, size: 18),
-                      label: Text(q),
-                      onPressed: () => openPlanSource(
-                        Uri.https('www.google.com', '/search', {'q': q}),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-            if (!interpreter && live != null && live.sources.isNotEmpty) ...[
-              const SizedBox(height: TbSpace.gap),
-              Text(l.planSources, style: muted),
-              Wrap(
-                key: const Key('conv-sources'),
-                spacing: 4,
-                children: [
-                  for (final src in live.sources)
-                    TextButton(
-                      onPressed: () => openPlanSource(src.uri),
-                      child: Text(
-                        src.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-              ),
-            ],
-            // The bilingual card (INT-05): the last translation, large, to
-            // show to the other person; nothing is kept.
-            if (interpreter && live != null && live.linaCaption.isNotEmpty)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  key: const Key('interp-card'),
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  icon: const Icon(Icons.fullscreen),
-                  label: Text(l.interpShowCard),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      fullscreenDialog: true,
-                      builder: (_) => PhraseCard(
-                        translation: live.linaCaption,
-                        original: live.travelerCaption,
-                      ),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            _faceHeight = box.maxWidth - kPagePadding.horizontal;
+            return Stack(
+              children: [
+                _page(context, l, theme, name, still, muted),
+                if (!interpreter)
+                  Positioned(
+                    top: 12,
+                    right: TbSpace.page,
+                    child: _bubble(
+                      context,
+                      name,
+                      talking && _faceAway,
+                      _faceShown && room is LiveKitFaceRoom ? room : null,
                     ),
                   ),
-                ),
-              ),
-            if (_micDenied && _phase != _Phase.idle) ...[
-              const SizedBox(height: TbSpace.gap),
-              Text(
-                l.convMicDenied(name),
-                key: const Key('conv-mic-denied'),
-                style: muted,
-              ),
-            ],
-            const SizedBox(height: TbSpace.section),
-            if (!(talking && !_micAllowed))
-              SwitchListTile(
-                key: const Key('conv-tap-mode'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(l.convTapToTalk),
-                subtitle: Text(l.convTapToTalkHint),
-                value: _tapToTalk,
-                onChanged: _setTapToTalk,
-              ),
-            if (talking && _tapToTalk && _micAllowed)
-              Padding(
-                padding: const EdgeInsets.only(bottom: TbSpace.gap),
-                child: FilledButton.icon(
-                  key: const Key('conv-speak'),
-                  icon: Icon(_speakingNow ? Icons.stop : Icons.mic),
-                  label: Text(_speakingNow ? l.convDone : l.convSpeak),
-                  onPressed: _toggleSpeak,
-                ),
-              ),
-            if (talking && _linaSpeaking)
-              Padding(
-                padding: const EdgeInsets.only(bottom: TbSpace.gap),
-                child: OutlinedButton.icon(
-                  key: const Key('conv-interrupt'),
-                  icon: const Icon(Icons.pan_tool_outlined),
-                  label: Text(l.convInterrupt),
-                  onPressed: _interrupt,
-                ),
-              ),
-            // Camera help (HUM-02): show Lina a sign, menu, machine or place.
-            if (talking && !interpreter)
-              Padding(
-                padding: const EdgeInsets.only(bottom: TbSpace.gap),
-                child: OutlinedButton.icon(
-                  key: const Key('conv-camera'),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: Text(l.convShowLina(name)),
-                  onPressed: _showPhoto,
-                ),
-              ),
-            if (talking)
-              FilledButton.tonalIcon(
-                key: const Key('conv-end'),
-                icon: const Icon(Icons.call_end),
-                label: Text(l.convEnd),
-                onPressed: _end,
-              )
-            else
-              FilledButton.icon(
-                key: const Key('conv-start'),
-                icon: const Icon(Icons.mic_none),
-                label: Text(interpreter ? l.interpStart : l.convStart),
-                onPressed:
-                    _phase == _Phase.connecting ||
-                        interpreter && !_languagesReady
-                    ? null
-                    : _start,
-              ),
-            if (talking) ...[
-              const SizedBox(height: TbSpace.gap),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      key: const Key('conv-text'),
-                      controller: _text,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      decoration: InputDecoration(
-                        hintText: interpreter
-                            ? l.interpTypeHint
-                            : l.convTypeHint(name),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.filledTonal(
-                    key: const Key('conv-send'),
-                    tooltip: l.convSend,
-                    icon: const Icon(Icons.send),
-                    onPressed: _send,
-                  ),
-                ],
-              ),
-            ],
-            const SizedBox(height: TbSpace.section),
-            Text(
-              interpreter ? l.interpPrivacy(name) : l.convPrivacy(name),
-              key: const Key('conv-privacy'),
-              style: muted,
-            ),
-          ],
+              ],
+            );
+          },
         ),
       ),
+    );
+  }
+
+  /// The small floating face: same picture and mouth, or the same video.
+  Widget _bubble(
+    BuildContext context,
+    String name,
+    bool visible,
+    LiveKitFaceRoom? room,
+  ) {
+    final theme = Theme.of(context);
+    final talking = _phase == _Phase.talking;
+    final face = GuideFace(
+      key: const Key('conv-bubble-face'),
+      mouth: talking && !_faceShown ? _mouthNow() : Viseme.rest,
+      talking: talking,
+    );
+    return IgnorePointer(
+      ignoring: !visible,
+      child: AnimatedScale(
+        scale: visible ? 1 : 0.6,
+        duration: const Duration(milliseconds: 180),
+        child: AnimatedOpacity(
+          opacity: visible ? 1 : 0,
+          duration: const Duration(milliseconds: 180),
+          child: Semantics(
+            button: true,
+            label: name,
+            child: GestureDetector(
+              key: const Key('conv-bubble'),
+              onTap: () => _scroll.animateTo(
+                0,
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOutCubic,
+              ),
+              child: Container(
+                width: 88,
+                height: 88,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: theme.colorScheme.surfaceContainer,
+                  border: Border.all(
+                    color: _linaSpeaking
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.outlineVariant,
+                    width: 3,
+                  ),
+                  boxShadow: const [
+                    BoxShadow(blurRadius: 16, color: Color(0x55000000)),
+                  ],
+                ),
+                child: ClipOval(
+                  child: visible && room != null
+                      ? FaceVideo(room: room, placeholder: face)
+                      : face,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _page(
+    BuildContext context,
+    AppLocalizations l,
+    ThemeData theme,
+    String name,
+    Widget still,
+    TextStyle? muted,
+  ) {
+    final interpreter = widget.interpreter;
+    final live = _live;
+    final talking = _phase == _Phase.talking;
+    final status = _status(l, name);
+    final room = _room;
+    return ListView(
+      controller: _scroll,
+      padding: kPagePadding,
+      children: [
+        if (interpreter)
+          _languages(l, theme, name)
+        else
+          ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: ColoredBox(
+                color: theme.colorScheme.surfaceContainer,
+                child: _faceShown && room is LiveKitFaceRoom
+                    ? FaceVideo(room: room, placeholder: still)
+                    : still,
+              ),
+            ),
+          ),
+        const SizedBox(height: TbSpace.gap),
+        if (status != null)
+          Text(
+            status,
+            key: const Key('conv-status'),
+            style: theme.textTheme.titleSmall,
+          ),
+        if (!interpreter && _shown != null) ...[
+          const SizedBox(height: TbSpace.gap),
+          Text(l.convPhotoShown(name), style: muted),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Image.memory(
+              _shown!,
+              key: const Key('conv-photo'),
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+            ),
+          ),
+        ],
+        if (live != null && live.travelerCaption.isNotEmpty) ...[
+          const SizedBox(height: TbSpace.gap),
+          Text(interpreter ? l.interpHeard : l.convYou, style: muted),
+          Text(
+            live.travelerCaption,
+            key: const Key('conv-you'),
+            style: theme.textTheme.bodyLarge,
+          ),
+        ],
+        if (live != null && live.linaCaption.isNotEmpty) ...[
+          const SizedBox(height: TbSpace.gap),
+          Text(interpreter ? l.interpTranslation : name, style: muted),
+          Text(
+            live.linaCaption,
+            key: const Key('conv-lina'),
+            // Large in the Interpreter, for the other person to read.
+            style: interpreter
+                ? theme.textTheme.headlineSmall
+                : theme.textTheme.titleMedium,
+            textScaler: headingScaler(context),
+          ),
+        ],
+        // Where her answer came from when she searched: Google's search
+        // suggestions (its terms: shown with the answer, unchanged, at
+        // most five; a tap opens Google Search, nothing in between) and
+        // the pages used.
+        if (!interpreter && live != null && live.searchQueries.isNotEmpty) ...[
+          const SizedBox(height: TbSpace.gap),
+          Text(l.convSearchSuggestions, style: muted),
+          const SizedBox(height: 6),
+          Wrap(
+            key: const Key('conv-search-suggestions'),
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final q in live.searchQueries.take(5))
+                ActionChip(
+                  avatar: const Icon(Icons.search, size: 18),
+                  label: Text(q),
+                  onPressed: () => openPlanSource(
+                    Uri.https('www.google.com', '/search', {'q': q}),
+                  ),
+                ),
+            ],
+          ),
+        ],
+        if (!interpreter && live != null && live.sources.isNotEmpty) ...[
+          const SizedBox(height: TbSpace.gap),
+          Text(l.planSources, style: muted),
+          Wrap(
+            key: const Key('conv-sources'),
+            spacing: 4,
+            children: [
+              for (final src in live.sources)
+                TextButton(
+                  onPressed: () => openPlanSource(src.uri),
+                  child: Text(
+                    src.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+          ),
+        ],
+        // The bilingual card (INT-05): the last translation, large, to
+        // show to the other person; nothing is kept.
+        if (interpreter && live != null && live.linaCaption.isNotEmpty)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('interp-card'),
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              icon: const Icon(Icons.fullscreen),
+              label: Text(l.interpShowCard),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  fullscreenDialog: true,
+                  builder: (_) => PhraseCard(
+                    translation: live.linaCaption,
+                    original: live.travelerCaption,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        if (_micDenied && _phase != _Phase.idle) ...[
+          const SizedBox(height: TbSpace.gap),
+          Text(
+            l.convMicDenied(name),
+            key: const Key('conv-mic-denied'),
+            style: muted,
+          ),
+        ],
+        const SizedBox(height: TbSpace.section),
+        if (!(talking && !_micAllowed))
+          SwitchListTile(
+            key: const Key('conv-tap-mode'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.convTapToTalk),
+            subtitle: Text(l.convTapToTalkHint),
+            value: _tapToTalk,
+            onChanged: _setTapToTalk,
+          ),
+        if (talking && _tapToTalk && _micAllowed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: TbSpace.gap),
+            child: FilledButton.icon(
+              key: const Key('conv-speak'),
+              icon: Icon(_speakingNow ? Icons.stop : Icons.mic),
+              label: Text(_speakingNow ? l.convDone : l.convSpeak),
+              onPressed: _toggleSpeak,
+            ),
+          ),
+        if (talking && _linaSpeaking)
+          Padding(
+            padding: const EdgeInsets.only(bottom: TbSpace.gap),
+            child: OutlinedButton.icon(
+              key: const Key('conv-interrupt'),
+              icon: const Icon(Icons.pan_tool_outlined),
+              label: Text(l.convInterrupt),
+              onPressed: _interrupt,
+            ),
+          ),
+        // Camera help (HUM-02): show Lina a sign, menu, machine or place.
+        if (talking && !interpreter)
+          Padding(
+            padding: const EdgeInsets.only(bottom: TbSpace.gap),
+            child: OutlinedButton.icon(
+              key: const Key('conv-camera'),
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: Text(l.convShowLina(name)),
+              onPressed: _showPhoto,
+            ),
+          ),
+        if (talking)
+          FilledButton.tonalIcon(
+            key: const Key('conv-end'),
+            icon: const Icon(Icons.call_end),
+            label: Text(l.convEnd),
+            onPressed: _end,
+          )
+        else
+          FilledButton.icon(
+            key: const Key('conv-start'),
+            icon: const Icon(Icons.mic_none),
+            label: Text(interpreter ? l.interpStart : l.convStart),
+            onPressed:
+                _phase == _Phase.connecting || interpreter && !_languagesReady
+                ? null
+                : _start,
+          ),
+        if (talking) ...[
+          const SizedBox(height: TbSpace.gap),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  key: const Key('conv-text'),
+                  controller: _text,
+                  textInputAction: TextInputAction.send,
+                  onSubmitted: (_) => _send(),
+                  decoration: InputDecoration(
+                    hintText: interpreter
+                        ? l.interpTypeHint
+                        : l.convTypeHint(name),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              IconButton.filledTonal(
+                key: const Key('conv-send'),
+                tooltip: l.convSend,
+                icon: const Icon(Icons.send),
+                onPressed: _send,
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: TbSpace.section),
+        Text(
+          interpreter ? l.interpPrivacy(name) : l.convPrivacy(name),
+          key: const Key('conv-privacy'),
+          style: muted,
+        ),
+      ],
     );
   }
 }

@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} এটা দেখছে",
   "privacyCamera": "{name}-কে দেখানো ছবি: শুধু 'দেখান' চাপলে Google-এর Gemini-তে যায়, কখনো রাখা হয় না।",
   "guideVideoFace": "{name}-এর ভিডিও মুখ",
-  "guideVideoFaceHint": "বন্ধ থাকলে: কণ্ঠ তাড়াতাড়ি শুরু হয় আর দুর্বল সংযোগেও মসৃণ থাকে।"
+  "guideVideoFaceHint": "বন্ধ থাকলে: কণ্ঠ তাড়াতাড়ি শুরু হয় আর দুর্বল সংযোগেও মসৃণ থাকে।",
+  "dirTitle": "পথনির্দেশ",
+  "dirFrom": "কোথা থেকে",
+  "dirTo": "কোথায়",
+  "dirFromHere": "আপনি এখন যেখানে",
+  "dirModeDriving": "গাড়ি বা ট্যাক্সি",
+  "dirModeWalking": "হেঁটে",
+  "dirModeTransit": "গণপরিবহন",
+  "dirModeBicycling": "সাইকেল",
+  "dirShare": "পথ শেয়ার করুন",
+  "dirNote": "{name}-এর পরামর্শ",
+  "dirMapsNote": "মানচিত্র, লাইভ ট্রাফিক আর সময় আপনার ম্যাপ অ্যাপে খোলে।"
 }

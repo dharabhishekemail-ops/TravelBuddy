@@ -488,5 +488,16 @@
   "convPhotoShown": "{name}正在看这张照片",
   "privacyCamera": "给{name}看的照片：仅在你点按“给她看”时发送给 Google 的 Gemini，从不保存。",
   "guideVideoFace": "{name}的视频面孔",
-  "guideVideoFaceHint": "关闭：她的声音更快开始，信号弱时也流畅。"
+  "guideVideoFaceHint": "关闭：她的声音更快开始，信号弱时也流畅。",
+  "dirTitle": "路线",
+  "dirFrom": "出发地",
+  "dirTo": "目的地",
+  "dirFromHere": "你现在的位置",
+  "dirModeDriving": "汽车或出租车",
+  "dirModeWalking": "步行",
+  "dirModeTransit": "公共交通",
+  "dirModeBicycling": "自行车",
+  "dirShare": "分享路线",
+  "dirNote": "{name}的提示",
+  "dirMapsNote": "地图、实时路况和时间会在你的地图应用中打开。"
 }

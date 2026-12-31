@@ -1766,4 +1766,40 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get guideVideoFaceHint =>
       'বন্ধ থাকলে: কণ্ঠ তাড়াতাড়ি শুরু হয় আর দুর্বল সংযোগেও মসৃণ থাকে।';
+
+  @override
+  String get dirTitle => 'পথনির্দেশ';
+
+  @override
+  String get dirFrom => 'কোথা থেকে';
+
+  @override
+  String get dirTo => 'কোথায়';
+
+  @override
+  String get dirFromHere => 'আপনি এখন যেখানে';
+
+  @override
+  String get dirModeDriving => 'গাড়ি বা ট্যাক্সি';
+
+  @override
+  String get dirModeWalking => 'হেঁটে';
+
+  @override
+  String get dirModeTransit => 'গণপরিবহন';
+
+  @override
+  String get dirModeBicycling => 'সাইকেল';
+
+  @override
+  String get dirShare => 'পথ শেয়ার করুন';
+
+  @override
+  String dirNote(String name) {
+    return '$name-এর পরামর্শ';
+  }
+
+  @override
+  String get dirMapsNote =>
+      'মানচিত্র, লাইভ ট্রাফিক আর সময় আপনার ম্যাপ অ্যাপে খোলে।';
 }

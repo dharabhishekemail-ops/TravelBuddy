@@ -26,6 +26,7 @@ import '../trips/expenses_screen.dart';
 import '../theme/tb_theme.dart';
 import '../wallet/wallet_screens.dart';
 import '../trips/plan_screen.dart';
+import '../location/directions.dart';
 import '../location/here.dart';
 
 /// The top-level destinations (direction B, DESIGN.md): Today, Trips, the
@@ -153,6 +154,8 @@ class _HomeShellState extends State<HomeShell> {
           push(WalletItemView(itemId: id!));
         case AppScreen.here:
           push(const HereScreen());
+        case AppScreen.directions:
+          push(const DirectionsScreen());
         case AppScreen.tripPlan:
           // A trip without a plan (or an unknown one) shows the trips.
           if (id != null && TripScope.of(context).trip(id)?.plan != null) {

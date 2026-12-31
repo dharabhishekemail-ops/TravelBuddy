@@ -91,6 +91,45 @@ class _FakeLocator implements Locator {
 }
 
 final workflowSteps = <StepDef>[
+  StepDef(
+    RegExp(
+      r'''^Lina's action shows the route from "(.+)" to "(.+)" by taxi$''',
+    ),
+    (t, a) async {
+      addTearDown(() => directionsState.route = null);
+      final o = await actions(t).invoke('map.directions', {
+        'from': a[0],
+        'to': a[1],
+        'mode': 'driving',
+        'note': 'About 7 km, 20–25 minutes by taxi.',
+      }, origin: ActionOrigin.model);
+      w.liveDone = o is ActionDone ? o : null;
+      expect(w.liveDone, isNotNull);
+      await t.pumpAndSettle();
+    },
+  ),
+  StepDef(RegExp(r'^the screen shows the route from "(.+)" to "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    expect(find.byType(DirectionsScreen).hitTestable(), findsOneWidget);
+    expect(t.widget<Text>(find.byKey(const Key('dir-from'))).data, a[0]);
+    expect(t.widget<Text>(find.byKey(const Key('dir-to'))).data, a[1]);
+    await _show(t, const Key('dir-note'));
+  }),
+  StepDef(RegExp(r'^the route opens in Google Maps by car$'), (t, a) async {
+    final opened = <Uri>[];
+    final before = openHereLink;
+    openHereLink = (u) async {
+      opened.add(u);
+      return true;
+    };
+    addTearDown(() => openHereLink = before);
+    await _show(t, const Key('dir-open'));
+    await t.tap(find.byKey(const Key('dir-open')));
+    expect(opened.single.path, '/maps/dir/');
+    expect(opened.single.queryParameters['travelmode'], 'driving');
+  }),
   StepDef(RegExp(r'^my phone is at Dum Dum, Kolkata$'), (t, a) async {
     locator = _FakeLocator(
       Here(

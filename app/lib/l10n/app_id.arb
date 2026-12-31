@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} sedang melihat ini",
   "privacyCamera": "Foto yang Anda tunjukkan ke {name}: dikirim ke Gemini dari Google hanya saat Anda mengetuk Tunjukkan, tidak pernah disimpan.",
   "guideVideoFace": "Wajah video {name}",
-  "guideVideoFaceHint": "Mati: suaranya mulai lebih cepat dan tetap lancar saat sinyal lemah."
+  "guideVideoFaceHint": "Mati: suaranya mulai lebih cepat dan tetap lancar saat sinyal lemah.",
+  "dirTitle": "Rute",
+  "dirFrom": "Dari",
+  "dirTo": "Ke",
+  "dirFromHere": "Lokasi Anda sekarang",
+  "dirModeDriving": "Mobil atau taksi",
+  "dirModeWalking": "Jalan kaki",
+  "dirModeTransit": "Transportasi umum",
+  "dirModeBicycling": "Sepeda",
+  "dirShare": "Bagikan rute",
+  "dirNote": "Catatan {name}",
+  "dirMapsNote": "Peta, lalu lintas, dan waktu terbuka di aplikasi peta Anda."
 }

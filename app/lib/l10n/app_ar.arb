@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} تنظر إلى هذه",
   "privacyCamera": "الصور التي تريها لـ {name}: تُرسل إلى Gemini من Google فقط عند النقر على «أرِ»، ولا تُحفظ أبدًا.",
   "guideVideoFace": "وجه {name} المرئي",
-  "guideVideoFaceHint": "عند الإيقاف: يبدأ صوتها أسرع ويبقى سلسًا مع الاتصال الضعيف."
+  "guideVideoFaceHint": "عند الإيقاف: يبدأ صوتها أسرع ويبقى سلسًا مع الاتصال الضعيف.",
+  "dirTitle": "الاتجاهات",
+  "dirFrom": "من",
+  "dirTo": "إلى",
+  "dirFromHere": "موقعك الآن",
+  "dirModeDriving": "سيارة أو أجرة",
+  "dirModeWalking": "سيرًا",
+  "dirModeTransit": "مواصلات عامة",
+  "dirModeBicycling": "دراجة",
+  "dirShare": "مشاركة المسار",
+  "dirNote": "ملاحظة {name}",
+  "dirMapsNote": "تفتح الخريطة وحركة المرور والأوقات في تطبيق الخرائط."
 }

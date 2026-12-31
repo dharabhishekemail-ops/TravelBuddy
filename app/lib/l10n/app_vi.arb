@@ -488,5 +488,16 @@
   "convPhotoShown": "{name} đang xem ảnh này",
   "privacyCamera": "Ảnh bạn cho {name} xem: chỉ gửi tới Gemini của Google khi bạn chạm Cho xem, không bao giờ lưu.",
   "guideVideoFace": "Khuôn mặt video của {name}",
-  "guideVideoFaceHint": "Tắt: giọng cô ấy bắt đầu sớm hơn và vẫn mượt khi mạng yếu."
+  "guideVideoFaceHint": "Tắt: giọng cô ấy bắt đầu sớm hơn và vẫn mượt khi mạng yếu.",
+  "dirTitle": "Chỉ đường",
+  "dirFrom": "Từ",
+  "dirTo": "Đến",
+  "dirFromHere": "Vị trí hiện tại của bạn",
+  "dirModeDriving": "Ô tô hoặc taxi",
+  "dirModeWalking": "Đi bộ",
+  "dirModeTransit": "Giao thông công cộng",
+  "dirModeBicycling": "Xe đạp",
+  "dirShare": "Chia sẻ lộ trình",
+  "dirNote": "Ghi chú của {name}",
+  "dirMapsNote": "Bản đồ, giao thông và thời gian mở trong ứng dụng bản đồ của bạn."
 }

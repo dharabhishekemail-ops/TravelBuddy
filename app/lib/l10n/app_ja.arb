@@ -488,5 +488,16 @@
   "convPhotoShown": "{name}が見ています",
   "privacyCamera": "{name}に見せる写真：「見せる」をタップしたときだけ Google の Gemini に送られ、保存されません。",
   "guideVideoFace": "{name}のビデオ顔",
-  "guideVideoFaceHint": "オフ：声が早く始まり、電波が弱くてもなめらかです。"
+  "guideVideoFaceHint": "オフ：声が早く始まり、電波が弱くてもなめらかです。",
+  "dirTitle": "経路",
+  "dirFrom": "出発",
+  "dirTo": "到着",
+  "dirFromHere": "現在地",
+  "dirModeDriving": "車・タクシー",
+  "dirModeWalking": "徒歩",
+  "dirModeTransit": "公共交通機関",
+  "dirModeBicycling": "自転車",
+  "dirShare": "経路を共有",
+  "dirNote": "{name}のメモ",
+  "dirMapsNote": "地図・渋滞情報・所要時間はマップアプリで表示されます。"
 }

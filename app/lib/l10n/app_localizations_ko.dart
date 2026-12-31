@@ -1720,4 +1720,39 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guideVideoFaceHint => '끄면: 목소리가 더 빨리 시작되고 연결이 약해도 끊기지 않아요.';
+
+  @override
+  String get dirTitle => '길찾기';
+
+  @override
+  String get dirFrom => '출발';
+
+  @override
+  String get dirTo => '도착';
+
+  @override
+  String get dirFromHere => '현재 위치';
+
+  @override
+  String get dirModeDriving => '자동차·택시';
+
+  @override
+  String get dirModeWalking => '도보';
+
+  @override
+  String get dirModeTransit => '대중교통';
+
+  @override
+  String get dirModeBicycling => '자전거';
+
+  @override
+  String get dirShare => '경로 공유';
+
+  @override
+  String dirNote(String name) {
+    return '$name의 메모';
+  }
+
+  @override
+  String get dirMapsNote => '지도, 실시간 교통, 소요 시간은 지도 앱에서 열려요.';
 }
