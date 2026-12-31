@@ -2606,5 +2606,93 @@
         "type": "String"
       }
     }
+  },
+  "extraTraffic": "Traffic police",
+  "@extraTraffic": {
+    "description": "Emergency number label: traffic police."
+  },
+  "extraTourist": "Tourist help",
+  "@extraTourist": {
+    "description": "Emergency number label: tourist police or tourist helpline."
+  },
+  "extraNonEmergency": "Police, not urgent",
+  "@extraNonEmergency": {
+    "description": "Emergency number label: police number for non-urgent matters."
+  },
+  "extraMunicipal": "Local police",
+  "@extraMunicipal": {
+    "description": "Emergency number label: municipal (city) police."
+  },
+  "extraCoastGuard": "Coast guard",
+  "@extraCoastGuard": {
+    "description": "Emergency number label."
+  },
+  "extraSea": "Sea rescue",
+  "@extraSea": {
+    "description": "Emergency number label: emergencies at sea."
+  },
+  "extraMountain": "Mountain rescue",
+  "@extraMountain": {
+    "description": "Emergency number label."
+  },
+  "extraSearchRescue": "Search and rescue",
+  "@extraSearchRescue": {
+    "description": "Emergency number label."
+  },
+  "extraCivil": "Civil defence",
+  "@extraCivil": {
+    "description": "Emergency number label: civil defence / civil protection / natural disasters."
+  },
+  "extraGas": "Gas leak",
+  "@extraGas": {
+    "description": "Emergency number label: gas emergencies and leaks."
+  },
+  "extraElectricity": "Power cut",
+  "@extraElectricity": {
+    "description": "Emergency number label: electricity emergencies and outages."
+  },
+  "extraWater": "Water emergency",
+  "@extraWater": {
+    "description": "Emergency number label: water supply emergencies."
+  },
+  "extraPoison": "Poison control",
+  "@extraPoison": {
+    "description": "Emergency number label."
+  },
+  "extraRoad": "Roadside help",
+  "@extraRoad": {
+    "description": "Emergency number label: road assistance for breakdowns."
+  },
+  "extraChildren": "Child helpline",
+  "@extraChildren": {
+    "description": "Emergency number label: help for children (abuse, missing children)."
+  },
+  "extraCrisis": "Crisis line",
+  "@extraCrisis": {
+    "description": "Emergency number label: crisis, suicide and psychological support line."
+  },
+  "extraViolence": "Domestic violence",
+  "@extraViolence": {
+    "description": "Emergency number label: domestic violence helpline."
+  },
+  "extraDoctor": "Doctor, not urgent",
+  "@extraDoctor": {
+    "description": "Emergency number label: doctor or medical advice for non-urgent matters."
+  },
+  "extraForest": "Forest fire",
+  "@extraForest": {
+    "description": "Emergency number label."
+  },
+  "extraDeaf": "Text or SMS for deaf callers",
+  "@extraDeaf": {
+    "description": "Emergency number label: text phone, fax or SMS line for deaf and hard-of-hearing people."
+  },
+  "extraMobile": "From a mobile phone",
+  "@extraMobile": {
+    "description": "Emergency number label: the number to dial from a mobile phone."
+  },
+  "extraSourceEnglish": "More from the source, in English",
+  "@extraSourceEnglish": {
+    "description": "Heading above the part of a country's emergency notes that could not be translated; it is shown as the source wrote it, in English."
   }
 }

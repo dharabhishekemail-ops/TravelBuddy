@@ -1830,4 +1830,70 @@ class AppLocalizationsTh extends AppLocalizations {
   String privacyMaps(String name) {
     return 'สถานที่และเส้นทางที่ $name แสดง: ชื่อสถานที่หรือจุดต้นและปลายของเส้นทางส่งผ่านเซิร์ฟเวอร์ของเราไปยัง Google Maps และภาพกับแผนที่ของ Google โหลดจาก Google ไม่มีการเก็บข้อมูลใด ๆ';
   }
+
+  @override
+  String get extraTraffic => 'ตำรวจจราจร';
+
+  @override
+  String get extraTourist => 'ความช่วยเหลือนักท่องเที่ยว';
+
+  @override
+  String get extraNonEmergency => 'ตำรวจ ไม่ฉุกเฉิน';
+
+  @override
+  String get extraMunicipal => 'ตำรวจท้องที่';
+
+  @override
+  String get extraCoastGuard => 'หน่วยยามฝั่ง';
+
+  @override
+  String get extraSea => 'กู้ภัยทางทะเล';
+
+  @override
+  String get extraMountain => 'กู้ภัยบนภูเขา';
+
+  @override
+  String get extraSearchRescue => 'ค้นหาและกู้ภัย';
+
+  @override
+  String get extraCivil => 'ป้องกันภัยฝ่ายพลเรือน';
+
+  @override
+  String get extraGas => 'แก๊สรั่ว';
+
+  @override
+  String get extraElectricity => 'ไฟดับ';
+
+  @override
+  String get extraWater => 'เหตุฉุกเฉินน้ำประปา';
+
+  @override
+  String get extraPoison => 'ศูนย์พิษวิทยา';
+
+  @override
+  String get extraRoad => 'ช่วยเหลือบนถนน';
+
+  @override
+  String get extraChildren => 'สายด่วนเด็ก';
+
+  @override
+  String get extraCrisis => 'สายด่วนวิกฤต';
+
+  @override
+  String get extraViolence => 'ความรุนแรงในครอบครัว';
+
+  @override
+  String get extraDoctor => 'แพทย์ ไม่ฉุกเฉิน';
+
+  @override
+  String get extraForest => 'ไฟป่า';
+
+  @override
+  String get extraDeaf => 'ข้อความหรือ SMS สำหรับผู้พิการทางการได้ยิน';
+
+  @override
+  String get extraMobile => 'จากโทรศัพท์มือถือ';
+
+  @override
+  String get extraSourceEnglish => 'เพิ่มเติมจากแหล่งข้อมูล เป็นภาษาอังกฤษ';
 }

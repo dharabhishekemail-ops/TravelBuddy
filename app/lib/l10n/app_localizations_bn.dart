@@ -1836,4 +1836,70 @@ class AppLocalizationsBn extends AppLocalizations {
   String privacyMaps(String name) {
     return '$name যে জায়গা ও পথ দেখায়: জায়গার নাম বা পথের দুই প্রান্ত আমাদের সার্ভারের মাধ্যমে Google Maps-এ যায়, আর Google-এর ছবি ও মানচিত্র Google থেকে আসে; কিছুই রাখা হয় না।';
   }
+
+  @override
+  String get extraTraffic => 'ট্রাফিক পুলিশ';
+
+  @override
+  String get extraTourist => 'পর্যটক সহায়তা';
+
+  @override
+  String get extraNonEmergency => 'পুলিশ, জরুরি নয়';
+
+  @override
+  String get extraMunicipal => 'স্থানীয় পুলিশ';
+
+  @override
+  String get extraCoastGuard => 'উপকূলরক্ষী';
+
+  @override
+  String get extraSea => 'সমুদ্রে উদ্ধার';
+
+  @override
+  String get extraMountain => 'পাহাড়ে উদ্ধার';
+
+  @override
+  String get extraSearchRescue => 'অনুসন্ধান ও উদ্ধার';
+
+  @override
+  String get extraCivil => 'বেসামরিক প্রতিরক্ষা';
+
+  @override
+  String get extraGas => 'গ্যাস লিক';
+
+  @override
+  String get extraElectricity => 'বিদ্যুৎ বিভ্রাট';
+
+  @override
+  String get extraWater => 'জলের জরুরি অবস্থা';
+
+  @override
+  String get extraPoison => 'বিষ নিয়ন্ত্রণ';
+
+  @override
+  String get extraRoad => 'রাস্তায় সহায়তা';
+
+  @override
+  String get extraChildren => 'শিশু সহায়তা লাইন';
+
+  @override
+  String get extraCrisis => 'সংকট সহায়তা লাইন';
+
+  @override
+  String get extraViolence => 'পারিবারিক সহিংসতা';
+
+  @override
+  String get extraDoctor => 'ডাক্তার, জরুরি নয়';
+
+  @override
+  String get extraForest => 'বনের আগুন';
+
+  @override
+  String get extraDeaf => 'বধির কলারদের জন্য টেক্সট বা এসএমএস';
+
+  @override
+  String get extraMobile => 'মোবাইল ফোন থেকে';
+
+  @override
+  String get extraSourceEnglish => 'উৎস থেকে আরও, ইংরেজিতে';
 }

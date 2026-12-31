@@ -306,4 +306,17 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
   }
+
+  testWidgets('a phone held sideways: the photo becomes a wide banner that '
+      'leaves room for the name and buttons', (tester) async {
+    placeLookup = (q, lang) async => _info(2);
+    final actions = await show(tester, size: const Size(874, 402));
+    await actions.invoke('place.show', _cafe, origin: ActionOrigin.model);
+    await arrive(tester);
+    expect(tester.takeException(), isNull);
+    final photo = tester.getRect(find.byKey(const Key('place-photos')));
+    expect(photo.height, lessThanOrEqualTo(402 * 0.45 + 0.5));
+    expect(photo.width, greaterThan(photo.height * 4 / 3));
+    await tester.pumpWidget(const SizedBox());
+  });
 }

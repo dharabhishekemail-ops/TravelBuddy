@@ -8,6 +8,7 @@ import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_screens.dart';
+import '../registry/extra_numbers_view.dart';
 import '../registry/coverage_screen.dart';
 import '../safety/ride_book.dart';
 import '../safety/ride_screens.dart';
@@ -270,17 +271,9 @@ class _EmergencyCardState extends State<_EmergencyCard> {
       }
       if (_details && em.notes != null) {
         children.add(
-          Container(
-            padding: const EdgeInsets.all(TbSpace.card),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(18),
-            ),
-            child: Text(
-              em.notes!,
-              key: const Key('help-emergency-notes'),
-              style: body,
-            ),
+          ExtraNumbersView(
+            notes: em.notes!,
+            onCall: (dial, shown) => _call(context, dial, shown),
           ),
         );
       }

@@ -1840,4 +1840,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String privacyMaps(String name) {
     return 'Places and routes $name shows: the place name or the two ends of a route go through our server to Google Maps, and Google\'s photos and map load from Google; nothing is kept.';
   }
+
+  @override
+  String get extraTraffic => 'Traffic police';
+
+  @override
+  String get extraTourist => 'Tourist help';
+
+  @override
+  String get extraNonEmergency => 'Police, not urgent';
+
+  @override
+  String get extraMunicipal => 'Local police';
+
+  @override
+  String get extraCoastGuard => 'Coast guard';
+
+  @override
+  String get extraSea => 'Sea rescue';
+
+  @override
+  String get extraMountain => 'Mountain rescue';
+
+  @override
+  String get extraSearchRescue => 'Search and rescue';
+
+  @override
+  String get extraCivil => 'Civil defence';
+
+  @override
+  String get extraGas => 'Gas leak';
+
+  @override
+  String get extraElectricity => 'Power cut';
+
+  @override
+  String get extraWater => 'Water emergency';
+
+  @override
+  String get extraPoison => 'Poison control';
+
+  @override
+  String get extraRoad => 'Roadside help';
+
+  @override
+  String get extraChildren => 'Child helpline';
+
+  @override
+  String get extraCrisis => 'Crisis line';
+
+  @override
+  String get extraViolence => 'Domestic violence';
+
+  @override
+  String get extraDoctor => 'Doctor, not urgent';
+
+  @override
+  String get extraForest => 'Forest fire';
+
+  @override
+  String get extraDeaf => 'Text or SMS for deaf callers';
+
+  @override
+  String get extraMobile => 'From a mobile phone';
+
+  @override
+  String get extraSourceEnglish => 'More from the source, in English';
 }

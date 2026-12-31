@@ -161,8 +161,7 @@ class _RouteMapState extends State<RouteMap> {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(24),
-            child: AspectRatio(
-              aspectRatio: 4 / 3,
+            child: MediaBox(
               child: ColoredBox(
                 color: theme.colorScheme.surfaceContainer,
                 child: line == null

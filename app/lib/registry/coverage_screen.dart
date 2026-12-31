@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'extra_numbers_view.dart';
 import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import 'registry.dart';
@@ -184,7 +185,16 @@ class CoverageCard extends StatelessWidget {
               _NumberRow(label: l.emergencyPolice, number: em.police),
               _NumberRow(label: l.emergencyAmbulance, number: em.ambulance),
               _NumberRow(label: l.emergencyFire, number: em.fire),
-              if (em.notes != null) _Row(l.emergencyNotes, em.notes!),
+              if (em.notes != null) ...[
+                const SizedBox(height: 8),
+                Text(l.helpMoreDetails, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 6),
+                ExtraNumbersView(
+                  notes: em.notes!,
+                  onCall: (dial, shown) =>
+                      launchUrl(Uri(scheme: 'tel', path: dial)),
+                ),
+              ],
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(

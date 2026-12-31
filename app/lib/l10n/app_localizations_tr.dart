@@ -1839,4 +1839,70 @@ class AppLocalizationsTr extends AppLocalizations {
   String privacyMaps(String name) {
     return '$name adlı rehberin gösterdiği yerler ve rotalar: yer adı ya da rotanın iki ucu sunucumuz üzerinden Google Haritalar\'a gider, Google\'ın fotoğrafları ve haritası Google\'dan yüklenir; hiçbir şey saklanmaz.';
   }
+
+  @override
+  String get extraTraffic => 'Trafik polisi';
+
+  @override
+  String get extraTourist => 'Turist yardımı';
+
+  @override
+  String get extraNonEmergency => 'Polis, acil değil';
+
+  @override
+  String get extraMunicipal => 'Yerel polis';
+
+  @override
+  String get extraCoastGuard => 'Sahil güvenlik';
+
+  @override
+  String get extraSea => 'Denizde kurtarma';
+
+  @override
+  String get extraMountain => 'Dağda kurtarma';
+
+  @override
+  String get extraSearchRescue => 'Arama kurtarma';
+
+  @override
+  String get extraCivil => 'Sivil savunma';
+
+  @override
+  String get extraGas => 'Gaz kaçağı';
+
+  @override
+  String get extraElectricity => 'Elektrik kesintisi';
+
+  @override
+  String get extraWater => 'Su arızası';
+
+  @override
+  String get extraPoison => 'Zehir danışma';
+
+  @override
+  String get extraRoad => 'Yol yardımı';
+
+  @override
+  String get extraChildren => 'Çocuk yardım hattı';
+
+  @override
+  String get extraCrisis => 'Kriz hattı';
+
+  @override
+  String get extraViolence => 'Aile içi şiddet';
+
+  @override
+  String get extraDoctor => 'Doktor, acil değil';
+
+  @override
+  String get extraForest => 'Orman yangını';
+
+  @override
+  String get extraDeaf => 'İşitme engelliler için metin veya SMS';
+
+  @override
+  String get extraMobile => 'Cep telefonundan';
+
+  @override
+  String get extraSourceEnglish => 'Kaynaktan daha fazlası, İngilizce';
 }

@@ -1839,4 +1839,70 @@ class AppLocalizationsVi extends AppLocalizations {
   String privacyMaps(String name) {
     return 'Địa điểm và lộ trình $name hiển thị: tên địa điểm hoặc hai đầu của lộ trình đi qua máy chủ của chúng tôi tới Google Maps, ảnh và bản đồ của Google được tải từ Google; không lưu lại gì.';
   }
+
+  @override
+  String get extraTraffic => 'Cảnh sát giao thông';
+
+  @override
+  String get extraTourist => 'Hỗ trợ du khách';
+
+  @override
+  String get extraNonEmergency => 'Cảnh sát, không khẩn cấp';
+
+  @override
+  String get extraMunicipal => 'Cảnh sát địa phương';
+
+  @override
+  String get extraCoastGuard => 'Cảnh sát biển';
+
+  @override
+  String get extraSea => 'Cứu hộ trên biển';
+
+  @override
+  String get extraMountain => 'Cứu hộ trên núi';
+
+  @override
+  String get extraSearchRescue => 'Tìm kiếm cứu nạn';
+
+  @override
+  String get extraCivil => 'Phòng vệ dân sự';
+
+  @override
+  String get extraGas => 'Rò rỉ khí gas';
+
+  @override
+  String get extraElectricity => 'Mất điện';
+
+  @override
+  String get extraWater => 'Sự cố nước';
+
+  @override
+  String get extraPoison => 'Trung tâm chống độc';
+
+  @override
+  String get extraRoad => 'Cứu hộ trên đường';
+
+  @override
+  String get extraChildren => 'Đường dây trẻ em';
+
+  @override
+  String get extraCrisis => 'Đường dây khủng hoảng';
+
+  @override
+  String get extraViolence => 'Bạo lực gia đình';
+
+  @override
+  String get extraDoctor => 'Bác sĩ, không khẩn cấp';
+
+  @override
+  String get extraForest => 'Cháy rừng';
+
+  @override
+  String get extraDeaf => 'Tin nhắn hoặc SMS cho người khiếm thính';
+
+  @override
+  String get extraMobile => 'Từ điện thoại di động';
+
+  @override
+  String get extraSourceEnglish => 'Thêm từ nguồn, bằng tiếng Anh';
 }

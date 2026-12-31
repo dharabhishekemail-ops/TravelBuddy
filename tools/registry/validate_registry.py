@@ -77,6 +77,8 @@ def main() -> int:
             # The source extraction cut notes at 160 characters; a cut note must end visibly (SAF-01), never
             # in the middle of a number.
             note = em.get("notes") or ""
+            if re.search(r"[{}\[\]|]", note):
+                errors.append(f"{p}: emergency note carries wiki markup: {note[:40]!r} (build_registry.clean)")
             if len(note) >= 158 and not note.endswith("…"):
                 errors.append(f"{p}: emergency note may be cut off without an ellipsis (build_registry.whole_items)")
         for t in c["languages"]:

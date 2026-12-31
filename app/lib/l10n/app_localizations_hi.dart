@@ -1842,4 +1842,70 @@ class AppLocalizationsHi extends AppLocalizations {
   String privacyMaps(String name) {
     return '$name जो जगहें और रास्ते दिखाती है: जगह का नाम या रास्ते के दोनों सिरे हमारे सर्वर से Google Maps को जाते हैं, और Google की फ़ोटो और नक्शा Google से आते हैं; कुछ भी रखा नहीं जाता।';
   }
+
+  @override
+  String get extraTraffic => 'ट्रैफ़िक पुलिस';
+
+  @override
+  String get extraTourist => 'पर्यटक सहायता';
+
+  @override
+  String get extraNonEmergency => 'पुलिस, आपात नहीं';
+
+  @override
+  String get extraMunicipal => 'स्थानीय पुलिस';
+
+  @override
+  String get extraCoastGuard => 'तटरक्षक';
+
+  @override
+  String get extraSea => 'समुद्र में बचाव';
+
+  @override
+  String get extraMountain => 'पहाड़ पर बचाव';
+
+  @override
+  String get extraSearchRescue => 'खोज और बचाव';
+
+  @override
+  String get extraCivil => 'नागरिक सुरक्षा';
+
+  @override
+  String get extraGas => 'गैस रिसाव';
+
+  @override
+  String get extraElectricity => 'बिजली गुल';
+
+  @override
+  String get extraWater => 'पानी की आपात स्थिति';
+
+  @override
+  String get extraPoison => 'ज़हर नियंत्रण';
+
+  @override
+  String get extraRoad => 'सड़क सहायता';
+
+  @override
+  String get extraChildren => 'बाल हेल्पलाइन';
+
+  @override
+  String get extraCrisis => 'संकट हेल्पलाइन';
+
+  @override
+  String get extraViolence => 'घरेलू हिंसा';
+
+  @override
+  String get extraDoctor => 'डॉक्टर, आपात नहीं';
+
+  @override
+  String get extraForest => 'जंगल की आग';
+
+  @override
+  String get extraDeaf => 'बधिर कॉल करने वालों के लिए टेक्स्ट या एसएमएस';
+
+  @override
+  String get extraMobile => 'मोबाइल फ़ोन से';
+
+  @override
+  String get extraSourceEnglish => 'स्रोत से और, अंग्रेज़ी में';
 }

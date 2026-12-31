@@ -1766,6 +1766,72 @@ class AppLocalizationsZh extends AppLocalizations {
   String privacyMaps(String name) {
     return '$name展示的地点和路线：地点名称或路线的起点和终点经由我们的服务器发送到 Google 地图，Google 的照片和地图从 Google 加载；不保存任何内容。';
   }
+
+  @override
+  String get extraTraffic => '交通警察';
+
+  @override
+  String get extraTourist => '游客求助';
+
+  @override
+  String get extraNonEmergency => '警察（非紧急）';
+
+  @override
+  String get extraMunicipal => '当地警察';
+
+  @override
+  String get extraCoastGuard => '海岸警卫队';
+
+  @override
+  String get extraSea => '海上救援';
+
+  @override
+  String get extraMountain => '山地救援';
+
+  @override
+  String get extraSearchRescue => '搜索救援';
+
+  @override
+  String get extraCivil => '民防';
+
+  @override
+  String get extraGas => '燃气泄漏';
+
+  @override
+  String get extraElectricity => '停电';
+
+  @override
+  String get extraWater => '供水紧急情况';
+
+  @override
+  String get extraPoison => '中毒急救';
+
+  @override
+  String get extraRoad => '道路救援';
+
+  @override
+  String get extraChildren => '儿童求助热线';
+
+  @override
+  String get extraCrisis => '心理危机热线';
+
+  @override
+  String get extraViolence => '家庭暴力求助';
+
+  @override
+  String get extraDoctor => '医生（非紧急）';
+
+  @override
+  String get extraForest => '森林火灾';
+
+  @override
+  String get extraDeaf => '聋人文字或短信热线';
+
+  @override
+  String get extraMobile => '从手机拨打';
+
+  @override
+  String get extraSourceEnglish => '来源中的其他信息（英文）';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3529,4 +3595,70 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String privacyMaps(String name) {
     return '$name顯示的地點和路線：地點名稱或路線的起點和終點經由我們的伺服器傳送到 Google 地圖，Google 的相片和地圖從 Google 載入；不保存任何內容。';
   }
+
+  @override
+  String get extraTraffic => '交通警察';
+
+  @override
+  String get extraTourist => '旅客求助';
+
+  @override
+  String get extraNonEmergency => '警察（非緊急）';
+
+  @override
+  String get extraMunicipal => '當地警察';
+
+  @override
+  String get extraCoastGuard => '海岸巡防';
+
+  @override
+  String get extraSea => '海上救援';
+
+  @override
+  String get extraMountain => '山域救援';
+
+  @override
+  String get extraSearchRescue => '搜索救援';
+
+  @override
+  String get extraCivil => '民防';
+
+  @override
+  String get extraGas => '瓦斯外洩';
+
+  @override
+  String get extraElectricity => '停電';
+
+  @override
+  String get extraWater => '供水緊急狀況';
+
+  @override
+  String get extraPoison => '中毒諮詢';
+
+  @override
+  String get extraRoad => '道路救援';
+
+  @override
+  String get extraChildren => '兒童求助專線';
+
+  @override
+  String get extraCrisis => '心理危機專線';
+
+  @override
+  String get extraViolence => '家庭暴力求助';
+
+  @override
+  String get extraDoctor => '醫師（非緊急）';
+
+  @override
+  String get extraForest => '森林火災';
+
+  @override
+  String get extraDeaf => '聽障者文字或簡訊專線';
+
+  @override
+  String get extraMobile => '從手機撥打';
+
+  @override
+  String get extraSourceEnglish => '來源中的其他資訊（英文）';
 }

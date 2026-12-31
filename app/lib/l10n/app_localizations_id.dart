@@ -1843,4 +1843,71 @@ class AppLocalizationsId extends AppLocalizations {
   String privacyMaps(String name) {
     return 'Tempat dan rute yang ditampilkan $name: nama tempat atau kedua ujung rute dikirim lewat server kami ke Google Maps, dan foto serta peta Google dimuat dari Google; tidak ada yang disimpan.';
   }
+
+  @override
+  String get extraTraffic => 'Polisi lalu lintas';
+
+  @override
+  String get extraTourist => 'Bantuan wisatawan';
+
+  @override
+  String get extraNonEmergency => 'Polisi, tidak darurat';
+
+  @override
+  String get extraMunicipal => 'Polisi setempat';
+
+  @override
+  String get extraCoastGuard => 'Penjaga pantai';
+
+  @override
+  String get extraSea => 'Penyelamatan di laut';
+
+  @override
+  String get extraMountain => 'Penyelamatan gunung';
+
+  @override
+  String get extraSearchRescue => 'Pencarian dan pertolongan';
+
+  @override
+  String get extraCivil => 'Perlindungan sipil';
+
+  @override
+  String get extraGas => 'Kebocoran gas';
+
+  @override
+  String get extraElectricity => 'Listrik padam';
+
+  @override
+  String get extraWater => 'Darurat air';
+
+  @override
+  String get extraPoison => 'Pusat informasi keracunan';
+
+  @override
+  String get extraRoad => 'Bantuan di jalan';
+
+  @override
+  String get extraChildren => 'Layanan bantuan anak';
+
+  @override
+  String get extraCrisis => 'Layanan krisis';
+
+  @override
+  String get extraViolence => 'Kekerasan dalam rumah tangga';
+
+  @override
+  String get extraDoctor => 'Dokter, tidak darurat';
+
+  @override
+  String get extraForest => 'Kebakaran hutan';
+
+  @override
+  String get extraDeaf => 'Teks atau SMS untuk penelepon tunarungu';
+
+  @override
+  String get extraMobile => 'Dari ponsel';
+
+  @override
+  String get extraSourceEnglish =>
+      'Selengkapnya dari sumber, dalam bahasa Inggris';
 }

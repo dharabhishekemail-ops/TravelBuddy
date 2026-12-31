@@ -365,12 +365,57 @@ final steps = <StepDef>[
     expect(url.host, 'www.booking.com');
     expect(url.queryParameters['ss'], a[0]);
   }),
+  StepDef(RegExp(r"^I open the country's other numbers$"), (t, a) async {
+    await scrollAndTap(t, const Key('help-more-details'));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I tap the other number (\S+)$'), (t, a) async {
+    final row = find.ancestor(
+      of: find.text(a[0]),
+      matching: find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('help-extra-'),
+      ),
+    );
+    await t.ensureVisible(row.first);
+    await t.pump();
+    await t.tap(row.first);
+    await t.pumpAndSettle();
+  }),
   StepDef(RegExp(r'^I tap the call button for (\S+)$'), (t, a) async {
     await scrollAndTap(t, Key('help-call-${a[0]}'));
     await t.pumpAndSettle();
   }),
 
   // ------------------------------------------------------------- Then
+  StepDef(RegExp(r'^the other numbers include "(.+)" with (\S+)$'), (
+    t,
+    a,
+  ) async {
+    final list = find.byKey(const Key('help-emergency-notes'));
+    expect(list, findsOneWidget);
+    final row = find.ancestor(
+      of: find.text(a[1]),
+      matching: find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('help-extra-'),
+      ),
+    );
+    expect(
+      find.descendant(of: row.first, matching: find.text(a[0])),
+      findsOneWidget,
+    );
+  }),
+  StepDef(RegExp(r"^the source's untranslated text is marked as English$"), (
+    t,
+    a,
+  ) async {
+    final rest = t.widget<Text>(find.byKey(const Key('help-extra-rest')));
+    expect(rest.locale, const Locale('en'));
+    expect(rest.textDirection, TextDirection.ltr);
+  }),
   StepDef(RegExp(r'^Lina and the screen agree$'), (t, a) async {
     await checkSync(t, w.reply!);
   }),

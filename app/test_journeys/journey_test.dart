@@ -33,6 +33,7 @@ import 'package:travelbuddy/guide/interpreter_languages.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/medication/medication.dart';
+import 'package:travelbuddy/registry/extra_numbers.dart';
 import 'package:travelbuddy/registry/coverage_screen.dart';
 import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
@@ -689,11 +690,19 @@ void main() {
           );
         }
         if (em.notes != null && t.ui != 'en') {
+          final x = extraNumbers(em.notes);
+          final named = x.numbers.where((n) => n.service != null).length;
+          final english = [
+            for (final n in x.numbers)
+              if (n.service == null) '${n.label} – ${n.shown}',
+            ?x.rest,
+          ];
           rec(
             'help-notes-language',
             ['GLB-02', 'SAF-01'],
-            'gap',
-            'extra numbers are English source text: "${em.notes}"',
+            english.isEmpty ? 'pass' : 'gap',
+            '$named of ${x.numbers.length} extra numbers named in ${t.ui}'
+                '${english.isEmpty ? '' : '; still English: "${english.join('; ')}"'}',
           );
         }
         if (em.status != 'reviewed') {

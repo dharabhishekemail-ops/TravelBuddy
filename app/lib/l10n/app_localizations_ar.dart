@@ -1845,4 +1845,70 @@ class AppLocalizationsAr extends AppLocalizations {
   String privacyMaps(String name) {
     return 'الأماكن والمسارات التي تعرضها $name: يُرسَل اسم المكان أو طرفا المسار عبر خادمنا إلى خرائط Google، وتُحمَّل صور Google وخريطتها من Google؛ ولا يُحفظ شيء.';
   }
+
+  @override
+  String get extraTraffic => 'شرطة المرور';
+
+  @override
+  String get extraTourist => 'مساعدة السياح';
+
+  @override
+  String get extraNonEmergency => 'الشرطة، لغير الطوارئ';
+
+  @override
+  String get extraMunicipal => 'الشرطة المحلية';
+
+  @override
+  String get extraCoastGuard => 'خفر السواحل';
+
+  @override
+  String get extraSea => 'الإنقاذ البحري';
+
+  @override
+  String get extraMountain => 'الإنقاذ الجبلي';
+
+  @override
+  String get extraSearchRescue => 'البحث والإنقاذ';
+
+  @override
+  String get extraCivil => 'الدفاع المدني';
+
+  @override
+  String get extraGas => 'تسرب الغاز';
+
+  @override
+  String get extraElectricity => 'انقطاع الكهرباء';
+
+  @override
+  String get extraWater => 'طوارئ المياه';
+
+  @override
+  String get extraPoison => 'مركز السموم';
+
+  @override
+  String get extraRoad => 'المساعدة على الطريق';
+
+  @override
+  String get extraChildren => 'خط مساعدة الأطفال';
+
+  @override
+  String get extraCrisis => 'خط الأزمات';
+
+  @override
+  String get extraViolence => 'العنف الأسري';
+
+  @override
+  String get extraDoctor => 'طبيب، لغير الطوارئ';
+
+  @override
+  String get extraForest => 'حرائق الغابات';
+
+  @override
+  String get extraDeaf => 'رسائل نصية للصم';
+
+  @override
+  String get extraMobile => 'من الهاتف المحمول';
+
+  @override
+  String get extraSourceEnglish => 'المزيد من المصدر، بالإنجليزية';
 }

@@ -125,6 +125,12 @@ def main() -> int:
         cut = max(note.rfind("; "), note.rfind(". "), note.rfind(", "))
         return (note[:cut].rstrip(" ;,.") if cut > 0 else "") + " …"
 
+    def clean(note: str) -> str:
+        """Wiki table debris ('}', '{{', '[[', '|') never reaches a traveller's Help screen (SAF-01)."""
+        note = re.sub(r"[{}\[\]|]", "", note or "")
+        note = re.sub(r"\s+", " ", note)
+        return note.strip(" ;,")
+
     with open(RAW / "emergency_numbers.csv", encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             iso2 = match(row["country"])
@@ -133,7 +139,7 @@ def main() -> int:
                 "ambulance": num(row["ambulance"]),
                 "fire": num(row["fire"]),
                 "general": num(row["general"]),
-                "notes": whole_items(row["notes"]) or None,
+                "notes": clean(whole_items(row["notes"])) or None,
                 "source": ovr["sources"]["emergency"],
                 "retrieved": ovr["retrieved"]["emergency"],
                 "status": "sourced-unreviewed",
@@ -142,7 +148,7 @@ def main() -> int:
             bad = [k for k in ("police", "ambulance", "fire", "general") if rec[k] and not NUMBER.match(rec[k])]
             if bad:
                 extra = "; ".join(f"{k}: {rec[k]}" for k in bad)
-                rec["notes"] = (rec["notes"] + "; " + extra) if rec["notes"] else extra
+                rec["notes"] = clean((rec["notes"] + "; " + extra) if rec["notes"] else extra)
                 for k in bad:
                     rec[k] = None
             if not any(rec[k] for k in ("police", "ambulance", "fire", "general")):

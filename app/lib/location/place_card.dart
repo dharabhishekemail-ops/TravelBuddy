@@ -84,6 +84,10 @@ class PlaceState extends ChangeNotifier {
 
 final placeState = PlaceState();
 
+/// How a photo address becomes a picture; replaceable in tests (they have no
+/// network).
+ImageProvider Function(Uri) placePhoto = (u) => NetworkImage(u.toString());
+
 /// Google's details for a place, when the server has places on; set at
 /// start (main.dart), replaceable in tests.
 Future<PlaceInfo?> Function(String query, String? language)? placeLookup;
@@ -226,8 +230,7 @@ class PlaceScreen extends StatelessWidget {
                       const SizedBox(height: TbSpace.gap),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(24),
-                        child: AspectRatio(
-                          aspectRatio: 4 / 3,
+                        child: MediaBox(
                           child: info != null && info.photos.isNotEmpty
                               ? PhotoCanvas(photos: info.photos)
                               : _Tile(
@@ -403,8 +406,8 @@ class _PhotoCanvasState extends State<PhotoCanvas> {
           onPageChanged: (i) => setState(() => _at = i),
           itemBuilder: (context, i) => _Drift(
             still: still || i != _at,
-            child: Image.network(
-              widget.photos[i].image.toString(),
+            child: Image(
+              image: placePhoto(widget.photos[i].image),
               key: Key('place-photo-$i'),
               fit: BoxFit.cover,
               errorBuilder: (context, error, stack) => const SizedBox.shrink(),

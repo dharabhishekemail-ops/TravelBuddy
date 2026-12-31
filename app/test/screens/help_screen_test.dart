@@ -96,12 +96,25 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('help-more-details')));
     await tester.tap(find.byKey(const Key('help-more-details')));
     await tester.pumpAndSettle();
-    // A note cut by the source extraction ends visibly, never mid-number.
-    final notes = tester.widget<Text>(
-      find.byKey(const Key('help-emergency-notes')),
+    // The other numbers are rows to tap, named in the app's language; what
+    // cannot be read as one service and one number stays as the source's
+    // English, and a note cut by the source ends visibly, never mid-number.
+    expect(find.byKey(const Key('help-emergency-notes')), findsOne);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('help-extra-0')),
+        matching: find.text('Coast guard'),
+      ),
+      findsOne,
     );
-    expect(notes.data, endsWith('…'));
-    expect(notes.data, isNot(contains('911 red')));
+    expect(find.text('118'), findsOne);
+    final rest = tester.widget<Text>(find.byKey(const Key('help-extra-rest')));
+    expect(rest.data, endsWith('…'));
+    expect(rest.data, isNot(contains('911 red')));
+    await tester.ensureVisible(find.byKey(const Key('help-extra-0')));
+    await tester.tap(find.byKey(const Key('help-extra-0')));
+    expect(dialled, [Uri(scheme: 'tel', path: '118')]);
+    dialled.clear();
 
     await tester.tap(find.byKey(const Key('help-call-119')));
     expect(dialled, [Uri(scheme: 'tel', path: '119')]);

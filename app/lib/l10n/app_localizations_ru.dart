@@ -1855,4 +1855,70 @@ class AppLocalizationsRu extends AppLocalizations {
   String privacyMaps(String name) {
     return 'Места и маршруты, которые показывает $name: название места или начало и конец маршрута передаются через наш сервер в Google Карты, а фото и карта загружаются из Google; ничего не хранится.';
   }
+
+  @override
+  String get extraTraffic => 'ГИБДД (дорожная полиция)';
+
+  @override
+  String get extraTourist => 'Помощь туристам';
+
+  @override
+  String get extraNonEmergency => 'Полиция, не срочно';
+
+  @override
+  String get extraMunicipal => 'Местная полиция';
+
+  @override
+  String get extraCoastGuard => 'Береговая охрана';
+
+  @override
+  String get extraSea => 'Спасение на море';
+
+  @override
+  String get extraMountain => 'Горноспасатели';
+
+  @override
+  String get extraSearchRescue => 'Поиск и спасение';
+
+  @override
+  String get extraCivil => 'Гражданская защита';
+
+  @override
+  String get extraGas => 'Утечка газа';
+
+  @override
+  String get extraElectricity => 'Отключение электричества';
+
+  @override
+  String get extraWater => 'Аварии водоснабжения';
+
+  @override
+  String get extraPoison => 'Токсикологический центр';
+
+  @override
+  String get extraRoad => 'Помощь на дороге';
+
+  @override
+  String get extraChildren => 'Детский телефон доверия';
+
+  @override
+  String get extraCrisis => 'Телефон доверия';
+
+  @override
+  String get extraViolence => 'Домашнее насилие';
+
+  @override
+  String get extraDoctor => 'Врач, не срочно';
+
+  @override
+  String get extraForest => 'Лесной пожар';
+
+  @override
+  String get extraDeaf => 'Текст или SMS для глухих';
+
+  @override
+  String get extraMobile => 'С мобильного телефона';
+
+  @override
+  String get extraSourceEnglish => 'Подробнее из источника, на английском';
 }

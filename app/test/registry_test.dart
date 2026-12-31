@@ -87,11 +87,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('coverage-layer')), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.byKey(const Key('emergency-status')),
+      find.text('110'),
       200,
       scrollable: find.byType(Scrollable),
     );
     expect(find.text('110'), findsOneWidget);
+    // The other numbers, each named and callable, then the source status.
+    await tester.scrollUntilVisible(
+      find.text('Coast guard'),
+      200,
+      scrollable: find.byType(Scrollable),
+    );
+    expect(find.text('118'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('emergency-status')),
+      200,
+      scrollable: find.byType(Scrollable),
+    );
     expect(find.byKey(const Key('emergency-status')), findsOneWidget);
   });
 

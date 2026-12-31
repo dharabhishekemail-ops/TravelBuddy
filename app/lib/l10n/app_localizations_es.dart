@@ -1849,4 +1849,70 @@ class AppLocalizationsEs extends AppLocalizations {
   String privacyMaps(String name) {
     return 'Lugares y rutas que muestra $name: el nombre del lugar o los dos extremos de una ruta pasan por nuestro servidor hacia Google Maps, y las fotos y el mapa de Google se cargan desde Google; no se guarda nada.';
   }
+
+  @override
+  String get extraTraffic => 'Policía de tráfico';
+
+  @override
+  String get extraTourist => 'Ayuda al turista';
+
+  @override
+  String get extraNonEmergency => 'Policía, no urgente';
+
+  @override
+  String get extraMunicipal => 'Policía local';
+
+  @override
+  String get extraCoastGuard => 'Guardia costera';
+
+  @override
+  String get extraSea => 'Rescate marítimo';
+
+  @override
+  String get extraMountain => 'Rescate de montaña';
+
+  @override
+  String get extraSearchRescue => 'Búsqueda y rescate';
+
+  @override
+  String get extraCivil => 'Protección civil';
+
+  @override
+  String get extraGas => 'Fuga de gas';
+
+  @override
+  String get extraElectricity => 'Corte de luz';
+
+  @override
+  String get extraWater => 'Emergencia de agua';
+
+  @override
+  String get extraPoison => 'Información toxicológica';
+
+  @override
+  String get extraRoad => 'Asistencia en carretera';
+
+  @override
+  String get extraChildren => 'Línea de ayuda infantil';
+
+  @override
+  String get extraCrisis => 'Línea de crisis';
+
+  @override
+  String get extraViolence => 'Violencia doméstica';
+
+  @override
+  String get extraDoctor => 'Médico, no urgente';
+
+  @override
+  String get extraForest => 'Incendio forestal';
+
+  @override
+  String get extraDeaf => 'Texto o SMS para personas sordas';
+
+  @override
+  String get extraMobile => 'Desde un móvil';
+
+  @override
+  String get extraSourceEnglish => 'Más de la fuente, en inglés';
 }

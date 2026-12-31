@@ -1852,4 +1852,70 @@ class AppLocalizationsDe extends AppLocalizations {
   String privacyMaps(String name) {
     return 'Orte und Routen, die $name zeigt: Der Ortsname oder die beiden Enden einer Route gehen über unseren Server an Google Maps, Googles Fotos und Karte werden von Google geladen; nichts wird gespeichert.';
   }
+
+  @override
+  String get extraTraffic => 'Verkehrspolizei';
+
+  @override
+  String get extraTourist => 'Touristenhilfe';
+
+  @override
+  String get extraNonEmergency => 'Polizei, nicht dringend';
+
+  @override
+  String get extraMunicipal => 'Örtliche Polizei';
+
+  @override
+  String get extraCoastGuard => 'Küstenwache';
+
+  @override
+  String get extraSea => 'Seenotrettung';
+
+  @override
+  String get extraMountain => 'Bergrettung';
+
+  @override
+  String get extraSearchRescue => 'Suche und Rettung';
+
+  @override
+  String get extraCivil => 'Zivilschutz';
+
+  @override
+  String get extraGas => 'Gasleck';
+
+  @override
+  String get extraElectricity => 'Stromausfall';
+
+  @override
+  String get extraWater => 'Wassernotfall';
+
+  @override
+  String get extraPoison => 'Giftnotruf';
+
+  @override
+  String get extraRoad => 'Pannenhilfe';
+
+  @override
+  String get extraChildren => 'Kinder-Hilfetelefon';
+
+  @override
+  String get extraCrisis => 'Krisentelefon';
+
+  @override
+  String get extraViolence => 'Häusliche Gewalt';
+
+  @override
+  String get extraDoctor => 'Arzt, nicht dringend';
+
+  @override
+  String get extraForest => 'Waldbrand';
+
+  @override
+  String get extraDeaf => 'Text oder SMS für Gehörlose';
+
+  @override
+  String get extraMobile => 'Vom Handy';
+
+  @override
+  String get extraSourceEnglish => 'Mehr aus der Quelle, auf Englisch';
 }

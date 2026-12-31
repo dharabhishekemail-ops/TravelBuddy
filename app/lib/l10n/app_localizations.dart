@@ -3173,6 +3173,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Places and routes {name} shows: the place name or the two ends of a route go through our server to Google Maps, and Google\'s photos and map load from Google; nothing is kept.'**
   String privacyMaps(String name);
+
+  /// Emergency number label: traffic police.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic police'**
+  String get extraTraffic;
+
+  /// Emergency number label: tourist police or tourist helpline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist help'**
+  String get extraTourist;
+
+  /// Emergency number label: police number for non-urgent matters.
+  ///
+  /// In en, this message translates to:
+  /// **'Police, not urgent'**
+  String get extraNonEmergency;
+
+  /// Emergency number label: municipal (city) police.
+  ///
+  /// In en, this message translates to:
+  /// **'Local police'**
+  String get extraMunicipal;
+
+  /// Emergency number label.
+  ///
+  /// In en, this message translates to:
+  /// **'Coast guard'**
+  String get extraCoastGuard;
+
+  /// Emergency number label: emergencies at sea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sea rescue'**
+  String get extraSea;
+
+  /// Emergency number label.
+  ///
+  /// In en, this message translates to:
+  /// **'Mountain rescue'**
+  String get extraMountain;
+
+  /// Emergency number label.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and rescue'**
+  String get extraSearchRescue;
+
+  /// Emergency number label: civil defence / civil protection / natural disasters.
+  ///
+  /// In en, this message translates to:
+  /// **'Civil defence'**
+  String get extraCivil;
+
+  /// Emergency number label: gas emergencies and leaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas leak'**
+  String get extraGas;
+
+  /// Emergency number label: electricity emergencies and outages.
+  ///
+  /// In en, this message translates to:
+  /// **'Power cut'**
+  String get extraElectricity;
+
+  /// Emergency number label: water supply emergencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Water emergency'**
+  String get extraWater;
+
+  /// Emergency number label.
+  ///
+  /// In en, this message translates to:
+  /// **'Poison control'**
+  String get extraPoison;
+
+  /// Emergency number label: road assistance for breakdowns.
+  ///
+  /// In en, this message translates to:
+  /// **'Roadside help'**
+  String get extraRoad;
+
+  /// Emergency number label: help for children (abuse, missing children).
+  ///
+  /// In en, this message translates to:
+  /// **'Child helpline'**
+  String get extraChildren;
+
+  /// Emergency number label: crisis, suicide and psychological support line.
+  ///
+  /// In en, this message translates to:
+  /// **'Crisis line'**
+  String get extraCrisis;
+
+  /// Emergency number label: domestic violence helpline.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic violence'**
+  String get extraViolence;
+
+  /// Emergency number label: doctor or medical advice for non-urgent matters.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor, not urgent'**
+  String get extraDoctor;
+
+  /// Emergency number label.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest fire'**
+  String get extraForest;
+
+  /// Emergency number label: text phone, fax or SMS line for deaf and hard-of-hearing people.
+  ///
+  /// In en, this message translates to:
+  /// **'Text or SMS for deaf callers'**
+  String get extraDeaf;
+
+  /// Emergency number label: the number to dial from a mobile phone.
+  ///
+  /// In en, this message translates to:
+  /// **'From a mobile phone'**
+  String get extraMobile;
+
+  /// Heading above the part of a country's emergency notes that could not be translated; it is shown as the source wrote it, in English.
+  ///
+  /// In en, this message translates to:
+  /// **'More from the source, in English'**
+  String get extraSourceEnglish;
 }
 
 class _AppLocalizationsDelegate

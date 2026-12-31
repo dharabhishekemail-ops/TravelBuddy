@@ -75,6 +75,23 @@ class TbTextScaler extends TextScaler {
 TextScaler headingScaler(BuildContext context) =>
     MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4);
 
+/// A picture or map in a page: 4:3, but never taller than [maxShare] of the
+/// screen (a phone held sideways, a short window), where it becomes a wide
+/// banner instead.
+class MediaBox extends StatelessWidget {
+  const MediaBox({super.key, required this.child, this.maxShare = 0.45});
+  final Widget child;
+  final double maxShare;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * maxShare,
+    ),
+    child: AspectRatio(aspectRatio: 4 / 3, child: child),
+  );
+}
+
 /// The widest a page's content grows (tablets, landscape, foldables): text and
 /// buttons stay in a readable column, centred, instead of stretching across a
 /// large screen.  Phones are narrower, so nothing changes there.

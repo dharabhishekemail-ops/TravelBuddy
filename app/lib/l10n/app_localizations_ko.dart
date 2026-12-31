@@ -1789,4 +1789,70 @@ class AppLocalizationsKo extends AppLocalizations {
   String privacyMaps(String name) {
     return '$name이(가) 보여 주는 장소와 경로: 장소 이름이나 경로의 양 끝은 당사 서버를 거쳐 Google 지도로 전송되고, Google의 사진과 지도는 Google에서 불러옵니다. 아무것도 보관하지 않습니다.';
   }
+
+  @override
+  String get extraTraffic => '교통경찰';
+
+  @override
+  String get extraTourist => '관광객 안내';
+
+  @override
+  String get extraNonEmergency => '경찰(긴급하지 않은 경우)';
+
+  @override
+  String get extraMunicipal => '지역 경찰';
+
+  @override
+  String get extraCoastGuard => '해양경찰';
+
+  @override
+  String get extraSea => '해상 구조';
+
+  @override
+  String get extraMountain => '산악 구조';
+
+  @override
+  String get extraSearchRescue => '수색 구조';
+
+  @override
+  String get extraCivil => '민방위';
+
+  @override
+  String get extraGas => '가스 누출';
+
+  @override
+  String get extraElectricity => '정전';
+
+  @override
+  String get extraWater => '수도 긴급';
+
+  @override
+  String get extraPoison => '중독 상담';
+
+  @override
+  String get extraRoad => '긴급 출동 서비스';
+
+  @override
+  String get extraChildren => '아동 상담 전화';
+
+  @override
+  String get extraCrisis => '위기 상담 전화';
+
+  @override
+  String get extraViolence => '가정폭력 상담';
+
+  @override
+  String get extraDoctor => '의사(긴급하지 않은 경우)';
+
+  @override
+  String get extraForest => '산불';
+
+  @override
+  String get extraDeaf => '청각장애인용 문자·SMS';
+
+  @override
+  String get extraMobile => '휴대전화에서';
+
+  @override
+  String get extraSourceEnglish => '출처의 추가 정보(영어)';
 }

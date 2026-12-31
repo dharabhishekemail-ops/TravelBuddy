@@ -1781,4 +1781,70 @@ class AppLocalizationsJa extends AppLocalizations {
   String privacyMaps(String name) {
     return '$nameが表示する場所と経路：場所の名前や経路の両端は当社サーバー経由で Google マップに送られ、写真と地図は Google から読み込まれます。何も保存されません。';
   }
+
+  @override
+  String get extraTraffic => '交通警察';
+
+  @override
+  String get extraTourist => '観光客向け窓口';
+
+  @override
+  String get extraNonEmergency => '警察（緊急でない用件）';
+
+  @override
+  String get extraMunicipal => '地域の警察';
+
+  @override
+  String get extraCoastGuard => '海上保安庁';
+
+  @override
+  String get extraSea => '海難救助';
+
+  @override
+  String get extraMountain => '山岳救助';
+
+  @override
+  String get extraSearchRescue => '捜索救助';
+
+  @override
+  String get extraCivil => '民間防衛';
+
+  @override
+  String get extraGas => 'ガス漏れ';
+
+  @override
+  String get extraElectricity => '停電';
+
+  @override
+  String get extraWater => '水道の緊急';
+
+  @override
+  String get extraPoison => '中毒情報';
+
+  @override
+  String get extraRoad => 'ロードサービス';
+
+  @override
+  String get extraChildren => '子どもの相談窓口';
+
+  @override
+  String get extraCrisis => '心の相談窓口';
+
+  @override
+  String get extraViolence => '家庭内暴力の相談';
+
+  @override
+  String get extraDoctor => '医師（緊急でない用件）';
+
+  @override
+  String get extraForest => '森林火災';
+
+  @override
+  String get extraDeaf => '聴覚障害者向けのテキスト・SMS';
+
+  @override
+  String get extraMobile => '携帯電話から';
+
+  @override
+  String get extraSourceEnglish => '情報源からの補足（英語）';
 }

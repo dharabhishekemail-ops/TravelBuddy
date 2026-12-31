@@ -1855,4 +1855,71 @@ class AppLocalizationsFr extends AppLocalizations {
   String privacyMaps(String name) {
     return 'Lieux et itinéraires que $name affiche : le nom du lieu ou les deux extrémités d\'un itinéraire passent par notre serveur vers Google Maps, et les photos et la carte de Google se chargent depuis Google ; rien n\'est conservé.';
   }
+
+  @override
+  String get extraTraffic => 'Police de la route';
+
+  @override
+  String get extraTourist => 'Aide aux touristes';
+
+  @override
+  String get extraNonEmergency => 'Police, non urgent';
+
+  @override
+  String get extraMunicipal => 'Police municipale';
+
+  @override
+  String get extraCoastGuard => 'Garde-côtes';
+
+  @override
+  String get extraSea => 'Sauvetage en mer';
+
+  @override
+  String get extraMountain => 'Secours en montagne';
+
+  @override
+  String get extraSearchRescue => 'Recherche et sauvetage';
+
+  @override
+  String get extraCivil => 'Protection civile';
+
+  @override
+  String get extraGas => 'Fuite de gaz';
+
+  @override
+  String get extraElectricity => 'Panne de courant';
+
+  @override
+  String get extraWater => 'Urgence eau';
+
+  @override
+  String get extraPoison => 'Centre antipoison';
+
+  @override
+  String get extraRoad => 'Assistance routière';
+
+  @override
+  String get extraChildren => 'Écoute enfance';
+
+  @override
+  String get extraCrisis => 'Ligne de crise';
+
+  @override
+  String get extraViolence => 'Violences conjugales';
+
+  @override
+  String get extraDoctor => 'Médecin, non urgent';
+
+  @override
+  String get extraForest => 'Feu de forêt';
+
+  @override
+  String get extraDeaf => 'Texte ou SMS pour personnes sourdes';
+
+  @override
+  String get extraMobile => 'Depuis un mobile';
+
+  @override
+  String get extraSourceEnglish =>
+      'Plus d\'informations de la source, en anglais';
 }
