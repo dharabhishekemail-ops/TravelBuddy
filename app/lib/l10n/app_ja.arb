@@ -499,5 +499,6 @@
   "dirModeBicycling": "自転車",
   "dirShare": "経路を共有",
   "dirNote": "{name}のメモ",
-  "dirMapsNote": "地図・渋滞情報・所要時間はマップアプリで表示されます。"
+  "dirMapsNote": "地図・渋滞情報・所要時間はマップアプリで表示されます。",
+  "walletShareTip": "メールやファイルのチケットは TravelBuddy に共有するか、カメラで{name}に見せてください。"
 }

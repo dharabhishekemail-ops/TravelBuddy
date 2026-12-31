@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'conversation/worker_client.dart';
+import 'wallet/incoming_tickets.dart';
 import 'conversation/live_session.dart';
 import 'conversation/voice_output.dart';
 import 'guide/conversation_screen.dart';
@@ -33,6 +34,8 @@ Future<void> main() async {
   final worker = WorkerClient(Uri.parse(travelBuddyServer));
   linaServer = worker;
   linaConfig = worker.config;
+  // Tickets opened or shared into the app from Mail, Files or Photos.
+  incomingTickets = PhoneIncomingTickets();
   // Lina speaks on her own page with her live voice (WP-11), the phone's voice
   // standing in when the live voice is not available.
   liveGuideVoiceFor = (actions) => LiveGuideVoice(

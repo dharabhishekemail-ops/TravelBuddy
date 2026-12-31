@@ -1806,4 +1806,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'The map, live traffic and times open in your maps app.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'Tickets in Mail or Files: share them to TravelBuddy, or show them to $name with the camera.';
+  }
 }

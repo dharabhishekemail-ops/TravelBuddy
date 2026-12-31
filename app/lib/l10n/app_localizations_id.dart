@@ -1809,4 +1809,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'Peta, lalu lintas, dan waktu terbuka di aplikasi peta Anda.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'Tiket di email atau File: bagikan ke TravelBuddy, atau tunjukkan ke $name dengan kamera.';
+  }
 }

@@ -1808,4 +1808,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'नक्शा, लाइव ट्रैफ़िक और समय आपके मैप ऐप में खुलते हैं।';
+
+  @override
+  String walletShareTip(String name) {
+    return 'मेल या फ़ाइलों में रखे टिकट TravelBuddy पर शेयर करें, या कैमरे से $name को दिखाएँ।';
+  }
 }

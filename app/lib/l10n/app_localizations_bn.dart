@@ -1802,4 +1802,9 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'মানচিত্র, লাইভ ট্রাফিক আর সময় আপনার ম্যাপ অ্যাপে খোলে।';
+
+  @override
+  String walletShareTip(String name) {
+    return 'মেইল বা ফাইলে থাকা টিকিট TravelBuddy-তে শেয়ার করুন, অথবা ক্যামেরায় $name-কে দেখান।';
+  }
 }

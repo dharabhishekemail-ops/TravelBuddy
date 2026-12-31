@@ -1821,4 +1821,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'Карта, пробки и время откроются в приложении карт.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'Билеты в почте или файлах: поделитесь ими с TravelBuddy или покажите $name камерой.';
+  }
 }

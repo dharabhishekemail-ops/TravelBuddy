@@ -499,5 +499,6 @@
   "dirModeBicycling": "Fahrrad",
   "dirShare": "Route teilen",
   "dirNote": "Hinweis von {name}",
-  "dirMapsNote": "Karte, Verkehrslage und Zeiten öffnen sich in deiner Karten-App."
+  "dirMapsNote": "Karte, Verkehrslage und Zeiten öffnen sich in deiner Karten-App.",
+  "walletShareTip": "Tickets in Mail oder Dateien: an TravelBuddy teilen oder {name} mit der Kamera zeigen."
 }

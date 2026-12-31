@@ -499,5 +499,6 @@
   "dirModeBicycling": "自行车",
   "dirShare": "分享路线",
   "dirNote": "{name}的提示",
-  "dirMapsNote": "地图、实时路况和时间会在你的地图应用中打开。"
+  "dirMapsNote": "地图、实时路况和时间会在你的地图应用中打开。",
+  "walletShareTip": "邮件或文件中的票：分享到 TravelBuddy，或用相机给{name}看。"
 }

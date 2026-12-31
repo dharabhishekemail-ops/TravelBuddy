@@ -499,5 +499,6 @@
   "dirModeBicycling": "Bicicleta",
   "dirShare": "Compartilhar rota",
   "dirNote": "Dica da {name}",
-  "dirMapsNote": "O mapa, o trânsito e os tempos abrem no seu app de mapas."
+  "dirMapsNote": "O mapa, o trânsito e os tempos abrem no seu app de mapas.",
+  "walletShareTip": "Bilhetes no e-mail ou em Arquivos: compartilhe com o TravelBuddy ou mostre à {name} com a câmera."
 }

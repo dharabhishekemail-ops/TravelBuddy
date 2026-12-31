@@ -2546,5 +2546,14 @@
   "dirMapsNote": "The map, live traffic and times open in your maps app.",
   "@dirMapsNote": {
     "description": "Small note under the buttons."
+  },
+  "walletShareTip": "Tickets in Mail or Files: share them to TravelBuddy, or show them to {name} with the camera.",
+  "@walletShareTip": {
+    "description": "Tip under the Add button in the wallet. {name} is the AI guide.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

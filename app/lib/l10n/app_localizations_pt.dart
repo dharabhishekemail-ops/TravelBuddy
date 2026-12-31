@@ -1812,4 +1812,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'O mapa, o trânsito e os tempos abrem no seu app de mapas.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'Bilhetes no e-mail ou em Arquivos: compartilhe com o TravelBuddy ou mostre à $name com a câmera.';
+  }
 }

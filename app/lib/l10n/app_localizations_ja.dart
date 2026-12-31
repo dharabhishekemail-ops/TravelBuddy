@@ -1747,4 +1747,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dirMapsNote => '地図・渋滞情報・所要時間はマップアプリで表示されます。';
+
+  @override
+  String walletShareTip(String name) {
+    return 'メールやファイルのチケットは TravelBuddy に共有するか、カメラで$nameに見せてください。';
+  }
 }

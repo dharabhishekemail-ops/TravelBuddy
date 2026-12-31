@@ -4,10 +4,13 @@
 library;
 
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../conversation/shown_photo.dart';
 import '../conversation/worker_client.dart';
 import '../guide/guide_profile.dart';
 import '../kids/child_card_book.dart';
@@ -1472,7 +1475,9 @@ List<AppAction> walletActions(
         description:
             'Saves a wallet item.  Without itemId a new item is made and '
             'title and kind are required; with itemId only the given fields '
-            'change (null clears a date).',
+            'change (null clears a date).  When the traveler showed you the '
+            'ticket, pass or booking with the camera, set useShownPhoto so '
+            'that photo is kept as the original to show at the gate.',
         risk: ActionRisk.commit,
         params: [
           const ParamSpec('itemId', ParamKind.text, 'The item to change.'),
@@ -1519,6 +1524,11 @@ List<AppAction> walletActions(
             nullable: true,
             sensitive: true,
           ),
+          const ParamSpec(
+            'useShownPhoto',
+            ParamKind.flag,
+            'Keep the photo the traveler just showed you as the original.',
+          ),
         ],
       ),
       (a) async {
@@ -1540,6 +1550,19 @@ List<AppAction> walletActions(
         if (kindName == null) {
           throw ArgumentError.value(null, 'kind', 'required');
         }
+        String? shown;
+        if (a.get<bool>('useShownPhoto') ?? false) {
+          final jpeg = shownPhoto.take(a.now);
+          if (jpeg == null) {
+            throw ArgumentError.value(
+              true,
+              'useShownPhoto',
+              'no photo was shown in this conversation; ask the traveler to '
+                  'show it with the camera',
+            );
+          }
+          shown = await _keepShown(book, jpeg, id);
+        }
         await book.save(
           WalletItem(
             id: id,
@@ -1550,11 +1573,12 @@ List<AppAction> walletActions(
             validUntil: date('validUntil', old?.validUntil),
             used: old?.used ?? false,
             notes: text('notes', old?.notes),
-            photo: a.has('photo') ? a.get<String>('photo') : old?.photo,
+            photo:
+                shown ?? (a.has('photo') ? a.get<String>('photo') : old?.photo),
           ),
         );
         return ActionResult(
-          facts: {'id': id},
+          facts: {'id': id, 'photoKept': ?(shown == null ? null : true)},
           show: Presentation(AppScreen.walletItem, id: id),
         );
       },
@@ -2064,3 +2088,20 @@ List<AppAction> guideActions(GuideProfile p) => [
     },
   ),
 ];
+
+/// Writes the shown photo to a temporary file for the Wallet to copy, then
+/// removes the temporary file.
+Future<String> _keepShown(WalletBook book, Uint8List jpeg, String id) async {
+  final dir = await Directory.systemTemp.createTemp('shown');
+  try {
+    final file = File('${dir.path}/ticket.jpg');
+    await file.writeAsBytes(jpeg, flush: true);
+    return await book.keepPhoto(file.path, id);
+  } finally {
+    try {
+      await dir.delete(recursive: true);
+    } on Object {
+      // The system clears its temporary folder anyway.
+    }
+  }
+}

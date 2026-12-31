@@ -1818,4 +1818,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'Karte, Verkehrslage und Zeiten öffnen sich in deiner Karten-App.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'Tickets in Mail oder Dateien: an TravelBuddy teilen oder $name mit der Kamera zeigen.';
+  }
 }

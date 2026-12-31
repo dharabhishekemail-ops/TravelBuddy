@@ -499,5 +499,6 @@
   "dirModeBicycling": "Xe đạp",
   "dirShare": "Chia sẻ lộ trình",
   "dirNote": "Ghi chú của {name}",
-  "dirMapsNote": "Bản đồ, giao thông và thời gian mở trong ứng dụng bản đồ của bạn."
+  "dirMapsNote": "Bản đồ, giao thông và thời gian mở trong ứng dụng bản đồ của bạn.",
+  "walletShareTip": "Vé trong thư hoặc Tệp: chia sẻ sang TravelBuddy, hoặc cho {name} xem bằng camera."
 }

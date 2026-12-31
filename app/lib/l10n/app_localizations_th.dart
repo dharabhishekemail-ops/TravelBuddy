@@ -1796,4 +1796,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get dirMapsNote => 'แผนที่ การจราจร และเวลาจะเปิดในแอปแผนที่ของคุณ';
+
+  @override
+  String walletShareTip(String name) {
+    return 'ตั๋วในอีเมลหรือไฟล์: แชร์ไปที่ TravelBuddy หรือให้$nameดูผ่านกล้อง';
+  }
 }

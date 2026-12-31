@@ -9,6 +9,7 @@ import '../kids/child_card_screens.dart' show PhotoPicker, pickWithImagePicker;
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
+import '../guide/guide_name.dart';
 import '../trips/models.dart';
 import '../widgets/run_safely.dart';
 import 'wallet_book.dart';
@@ -241,6 +242,14 @@ class WalletScreen extends StatelessWidget {
           icon: const Icon(Icons.add_a_photo_outlined),
           label: Text(l.walletAdd),
           onPressed: () => _open(context, WalletEditorScreen(picker: picker)),
+        ),
+        const SizedBox(height: TbSpace.gap),
+        Text(
+          l.walletShareTip(guideNameOf(context)),
+          key: const Key('wallet-share-tip'),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
         if (book.recoveredFromCorruption || book.hasSetAside)
           Card(
@@ -565,10 +574,16 @@ class WalletEditorScreen extends StatefulWidget {
     super.key,
     this.itemId,
     this.picker = pickWithImagePicker,
+    this.incomingPhoto,
   });
 
   final String? itemId;
   final PhotoPicker picker;
+
+  /// A ticket opened or shared into TravelBuddy (from Mail, Files, Photos):
+  /// a temporary picture, copied in as the new item's original and then
+  /// deleted.
+  final String? incomingPhoto;
 
   @override
   State<WalletEditorScreen> createState() => _WalletEditorScreenState();
@@ -628,6 +643,18 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
       _until = existing.validUntil;
       _photo = existing.photo;
     }
+    final incoming = widget.incomingPhoto;
+    if (existing == null && incoming != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        await _pick(ImageSource.gallery, given: incoming);
+        try {
+          await File(incoming).delete();
+        } on Object {
+          // A temporary file the system clears anyway.
+        }
+      });
+    }
   }
 
   @override
@@ -645,14 +672,14 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
     super.dispose();
   }
 
-  Future<void> _pick(ImageSource source) async {
+  Future<void> _pick(ImageSource source, {String? given}) async {
     final book = WalletScope.of(context);
     final failed = AppLocalizations.of(context).saveFailed;
     // One picker at a time: a double tap would make the second one fail.
     if (_picking) return;
     setState(() => _picking = true);
     try {
-      final path = await widget.picker(source);
+      final path = given ?? await widget.picker(source);
       // Closed, or the item is being stored meanwhile: too late for a photo.
       if (path == null || !mounted || _storing || _saved) return;
       // Save and Delete wait for the copy, so an item is never saved with

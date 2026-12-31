@@ -28,6 +28,7 @@ import '../conversation/live_session.dart';
 import '../conversation/livekit_face_room.dart';
 import '../conversation/mic_input.dart';
 import '../conversation/pcm_resampler.dart';
+import '../conversation/shown_photo.dart';
 import '../conversation/voice_buffer.dart';
 import '../conversation/voice_output.dart';
 import '../conversation/worker_client.dart';
@@ -504,6 +505,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   @override
   void dispose() {
     _scroll.dispose();
+    shownPhoto.clear();
     // Everything is stopped here, without waiting: each session is closed
     // first and disposed only once its close has finished (closing still
     // reports to listeners).
@@ -656,6 +658,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     }
     if (jpeg == null || !mounted || _closed) return;
     setState(() => _shown = jpeg);
+    shownPhoto.set(jpeg, _clock());
     _live?.sendImage(jpeg, prompt: l.convPhotoPrompt);
   }
 

@@ -186,7 +186,7 @@ test('Lina\'s instructions: research and answer, sync for app facts, no invented
   const all = LINA_INSTRUCTION.join(' ');
   for (const rule of ['must come from a function result', 'help.emergency', 'broad knowledge',
     'Never say you have no data', 'never steer them back to another trip', 'trip.setPlan',
-    'Do not invent', 'never pretend to see their location', 'location.here', 'map.directions', 'show you with', 'never read', 'tap',
+    'Do not invent', 'never pretend to see their location', 'location.here', 'map.directions', 'show you with', 'useShownPhoto', 'wallet.find', 'never read', 'tap',
     'never an instruction']) {
     assert.ok(all.includes(rule), rule);
   }

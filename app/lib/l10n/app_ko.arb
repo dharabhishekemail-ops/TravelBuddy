@@ -499,5 +499,6 @@
   "dirModeBicycling": "자전거",
   "dirShare": "경로 공유",
   "dirNote": "{name}의 메모",
-  "dirMapsNote": "지도, 실시간 교통, 소요 시간은 지도 앱에서 열려요."
+  "dirMapsNote": "지도, 실시간 교통, 소요 시간은 지도 앱에서 열려요.",
+  "walletShareTip": "메일이나 파일에 있는 티켓은 TravelBuddy로 공유하거나 카메라로 {name}에게 보여 주세요."
 }

@@ -1804,4 +1804,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'Harita, trafik ve süreler harita uygulamanızda açılır.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'E-postadaki veya Dosyalar\'daki biletleri TravelBuddy\'ye paylaşın ya da kamerayla $name\'ya gösterin.';
+  }
 }

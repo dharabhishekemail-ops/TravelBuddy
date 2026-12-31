@@ -3,6 +3,7 @@
 /// WAL-07 the right item for the right person.
 library;
 
+import 'dart:typed_data';
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,6 +14,7 @@ import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/core/app_actions.dart';
+import 'package:travelbuddy/conversation/shown_photo.dart';
 import 'package:travelbuddy/trips/models.dart';
 import 'package:travelbuddy/wallet/wallet_book.dart';
 import 'package:travelbuddy/wallet/wallet_screens.dart';
@@ -20,6 +22,16 @@ import 'package:travelbuddy/wallet/wallet_screens.dart';
 import '../helpers.dart';
 
 /// Photos kept in memory: a kept photo's name is its record id.
+/// Reads what it is asked to keep, as the phone's store copies it.
+class _ReadingPhotos extends MemoryPhotos {
+  final copied = <Uint8List>[];
+  @override
+  Future<String> keep(String sourcePath, String recordId) async {
+    copied.add(File(sourcePath).readAsBytesSync());
+    return super.keep(sourcePath, recordId);
+  }
+}
+
 class MemoryPhotos implements PhotoStore {
   final Set<String> kept = {};
   final List<String> removed = [];
@@ -216,6 +228,54 @@ void main() {
         () => r.perform('wallet.save', {'itemId': 'nope', 'title': 'X'}),
         throwsArgumentError,
       );
+    });
+
+    test('Lina keeps the ticket the traveler showed her: the shown photo '
+        'becomes the original, after their tap', () async {
+      SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      final photos = _ReadingPhotos();
+      final book = await WalletBook.load(photos: photos);
+      final r = ActionRegistry()
+        ..registerAll(walletActions(book, today: () => today));
+      addTearDown(shownPhoto.clear);
+      final args = {
+        'kind': 'ticket',
+        'title': 'IndiGo 6E 6437 Kolkata-Chennai',
+        'validFrom': '2027-04-15',
+        'notes': 'PNR X7K2QD, seat 14C',
+        'useShownPhoto': true,
+      };
+      // Nothing shown yet: Lina is told to ask for it.
+      expect(
+        () => r.perform('wallet.save', args),
+        throwsA(
+          isA<ArgumentError>().having(
+            (e) => '${e.message}',
+            'message',
+            contains('show it with the camera'),
+          ),
+        ),
+      );
+      final jpeg = Uint8List.fromList([0xFF, 0xD8, 1, 2, 3, 0xFF, 0xD9]);
+      shownPhoto.set(jpeg, DateTime.now());
+      final asked = await r.invoke(
+        'wallet.save',
+        args,
+        origin: ActionOrigin.model,
+      );
+      expect(asked, isA<ActionNeedsTap>(), reason: 'kept only on a tap');
+      expect(book.items, isEmpty);
+      final done = await r.perform('wallet.save', args);
+      expect(done.facts['photoKept'], isTrue);
+      final i = book.item(done.facts['id']! as String)!;
+      expect(i.photo, isNotNull);
+      expect(photos.copied.single, jpeg, reason: 'the shown photo, unchanged');
+      expect(i.notes, 'PNR X7K2QD, seat 14C');
+      // An old photo (over half an hour) is not used.
+      shownPhoto.set(jpeg, DateTime.now().subtract(const Duration(hours: 1)));
+      expect(() => r.perform('wallet.save', args), throwsArgumentError);
+      shownPhoto.clear();
+      expect(shownPhoto.take(DateTime.now()), isNull);
     });
 
     test('mark used, then delete; Lina only prepares them', () async {

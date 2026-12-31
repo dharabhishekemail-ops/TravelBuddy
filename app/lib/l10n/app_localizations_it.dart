@@ -1813,4 +1813,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'Mappa, traffico e tempi si aprono nella tua app di mappe.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'Biglietti in Mail o File: condividili con TravelBuddy o mostrali a $name con la fotocamera.';
+  }
 }

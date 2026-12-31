@@ -3125,6 +3125,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The map, live traffic and times open in your maps app.'**
   String get dirMapsNote;
+
+  /// Tip under the Add button in the wallet. {name} is the AI guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets in Mail or Files: share them to TravelBuddy, or show them to {name} with the camera.'**
+  String walletShareTip(String name);
 }
 
 class _AppLocalizationsDelegate

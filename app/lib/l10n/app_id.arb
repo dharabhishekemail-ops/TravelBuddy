@@ -499,5 +499,6 @@
   "dirModeBicycling": "Sepeda",
   "dirShare": "Bagikan rute",
   "dirNote": "Catatan {name}",
-  "dirMapsNote": "Peta, lalu lintas, dan waktu terbuka di aplikasi peta Anda."
+  "dirMapsNote": "Peta, lalu lintas, dan waktu terbuka di aplikasi peta Anda.",
+  "walletShareTip": "Tiket di email atau File: bagikan ke TravelBuddy, atau tunjukkan ke {name} dengan kamera."
 }

@@ -499,5 +499,6 @@
   "dirModeBicycling": "Bisiklet",
   "dirShare": "Rotayı paylaş",
   "dirNote": "{name}'nın notu",
-  "dirMapsNote": "Harita, trafik ve süreler harita uygulamanızda açılır."
+  "dirMapsNote": "Harita, trafik ve süreler harita uygulamanızda açılır.",
+  "walletShareTip": "E-postadaki veya Dosyalar'daki biletleri TravelBuddy'ye paylaşın ya da kamerayla {name}'ya gösterin."
 }

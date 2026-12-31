@@ -778,7 +778,7 @@
   },
   {
     "name": "wallet.save",
-    "description": "Saves a wallet item.  Without itemId a new item is made and title and kind are required; with itemId only the given fields change (null clears a date). The traveler must tap to confirm; say it is prepared, not done.",
+    "description": "Saves a wallet item.  Without itemId a new item is made and title and kind are required; with itemId only the given fields change (null clears a date).  When the traveler showed you the ticket, pass or booking with the camera, set useShownPhoto so that photo is kept as the original to show at the gate. The traveler must tap to confirm; say it is prepared, not done.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -824,6 +824,10 @@
           "type": "string",
           "nullable": true,
           "description": "A kept photo's name (screens only)."
+        },
+        "useShownPhoto": {
+          "type": "boolean",
+          "description": "Keep the photo the traveler just showed you as the original."
         }
       },
       "required": []

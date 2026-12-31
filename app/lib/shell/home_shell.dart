@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tb_layout.dart';
@@ -27,6 +29,7 @@ import '../theme/tb_theme.dart';
 import '../wallet/wallet_screens.dart';
 import '../trips/plan_screen.dart';
 import '../location/directions.dart';
+import '../wallet/incoming_tickets.dart';
 import '../location/here.dart';
 
 /// The top-level destinations (direction B, DESIGN.md): Today, Trips, the
@@ -50,6 +53,43 @@ class _HomeShellState extends State<HomeShell> {
 
   void _go(HomeTab tab) => setState(() => _tab = tab);
 
+  StreamSubscription<void>? _arrivals;
+  bool _adding = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Tickets opened or shared into the app: waiting ones at start, new
+    // ones as they arrive.
+    _arrivals = incomingTickets?.arrived.listen((_) => _addIncoming());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _addIncoming());
+  }
+
+  /// Opens the Wallet's add screen for each ticket handed over, in turn.
+  Future<void> _addIncoming() async {
+    final source = incomingTickets;
+    if (source == null || _adding || !mounted) return;
+    _adding = true;
+    try {
+      for (
+        var paths = await source.take();
+        paths.isNotEmpty && mounted;
+        paths = await source.take()
+      ) {
+        for (final path in paths) {
+          if (!mounted) return;
+          await Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => WalletEditorScreen(incomingPhoto: path),
+            ),
+          );
+        }
+      }
+    } finally {
+      _adding = false;
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -64,6 +104,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   void dispose() {
+    _arrivals?.cancel();
     _presenter?.removeListener(_onPresent);
     super.dispose();
   }

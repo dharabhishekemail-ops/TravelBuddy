@@ -1755,4 +1755,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dirMapsNote => '지도, 실시간 교통, 소요 시간은 지도 앱에서 열려요.';
+
+  @override
+  String walletShareTip(String name) {
+    return '메일이나 파일에 있는 티켓은 TravelBuddy로 공유하거나 카메라로 $name에게 보여 주세요.';
+  }
 }

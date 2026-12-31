@@ -1805,4 +1805,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'Bản đồ, giao thông và thời gian mở trong ứng dụng bản đồ của bạn.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'Vé trong thư hoặc Tệp: chia sẻ sang TravelBuddy, hoặc cho $name xem bằng camera.';
+  }
 }

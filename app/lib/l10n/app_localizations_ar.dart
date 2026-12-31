@@ -1811,4 +1811,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dirMapsNote =>
       'تفتح الخريطة وحركة المرور والأوقات في تطبيق الخرائط.';
+
+  @override
+  String walletShareTip(String name) {
+    return 'التذاكر في البريد أو الملفات: شاركها مع TravelBuddy، أو أرِها لـ $name بالكاميرا.';
+  }
 }

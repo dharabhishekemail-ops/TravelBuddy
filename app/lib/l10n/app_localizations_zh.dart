@@ -1732,6 +1732,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dirMapsNote => '地图、实时路况和时间会在你的地图应用中打开。';
+
+  @override
+  String walletShareTip(String name) {
+    return '邮件或文件中的票：分享到 TravelBuddy，或用相机给$name看。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3461,4 +3466,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get dirMapsNote => '地圖、即時路況和時間會在你的地圖 App 中開啟。';
+
+  @override
+  String walletShareTip(String name) {
+    return '郵件或檔案中的票：分享到 TravelBuddy，或用相機給$name看。';
+  }
 }
