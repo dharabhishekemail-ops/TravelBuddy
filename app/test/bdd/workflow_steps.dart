@@ -570,6 +570,97 @@ final workflowSteps = <StepDef>[
       await t.pumpAndSettle();
     }
   }),
+  StepDef(RegExp(r'''^I choose "(.+)" for the guide's replies$'''), (
+    t,
+    a,
+  ) async {
+    await _tap(t, const Key('trip-reply-language'));
+    await t.pumpAndSettle();
+    // The open menu's rows are built as it scrolls, as on a phone.
+    // A row of the open menu (the button keeps its own copies of the items
+    // for its width, inside the editor's list).
+    final menu = find
+        .ancestor(
+          of: find
+              .byWidgetPredicate(
+                (w) => '${w.runtimeType}'.startsWith('_DropdownMenuItemButton'),
+              )
+              .first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    final item = find.descendant(of: menu, matching: find.text(a[0]));
+    for (var i = 0; i < 40 && item.hitTestable().evaluate().isEmpty; i++) {
+      await t.drag(menu, const Offset(0, -200));
+      await t.pumpAndSettle();
+    }
+    await t.tap(item.hitTestable().first);
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I start a conversation with Lina and press Start$'), (
+    t,
+    a,
+  ) async {
+    w.worker = FakeWorker();
+    openConversation(shell(t), worker: w.worker!.client());
+    await t.pumpAndSettle();
+    await scrollAndTap(t, const Key('conv-start'));
+    for (var i = 0; i < 10; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await t.pump(const Duration(milliseconds: 50));
+    }
+  }),
+  StepDef(RegExp(r'^I end the conversation$'), (t, a) async {
+    final end = find.byKey(const Key('conv-end'));
+    if (end.evaluate().isNotEmpty) {
+      await scrollAndTap(t, const Key('conv-end'));
+    } else {
+      LinaCallScope.maybeOf(shell(t))?.end();
+    }
+    for (var i = 0; i < 5; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await t.pump(const Duration(seconds: 30));
+    }
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^Lina is asked to speak "(.+)"$'), (t, a) async {
+    final call = w.worker!.calls.lastWhere(
+      (c) => c.$2.path == '/v1/live/token',
+    );
+    final body = jsonDecode(call.$4!) as Map<String, Object?>;
+    expect(body['language'], a[0]);
+  }),
+  StepDef(RegExp(r'^a trip to (\w+) called "(.+)" replying in "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    final trip = await w.trips.createTrip(
+      title: a[1],
+      destination: a[0],
+      replyLanguage: a[2],
+    );
+    await w.trips.setActive(trip.id);
+  }),
+  StepDef(RegExp(r'^I open the trip "(.+)" for editing$'), (t, a) async {
+    await t.tap(find.byKey(const Key('tab-trip')));
+    await t.pumpAndSettle();
+    final trip = w.trips.trips.firstWhere((x) => x.title == a[0]);
+    await _tap(t, Key('trip-edit-${trip.id}'));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'''^the guide's replies show "(.+)"$'''), (t, a) async {
+    expect(t.takeException(), isNull);
+    final field = find.byKey(const Key('trip-reply-language'));
+    await t.ensureVisible(field);
+    expect(
+      find.descendant(of: field, matching: find.text(a[0])),
+      findsOneWidget,
+    );
+  }),
   StepDef(RegExp(r'^I save the trip$'), (t, a) async {
     await _tap(t, const Key('trip-save'));
     await _files(t);

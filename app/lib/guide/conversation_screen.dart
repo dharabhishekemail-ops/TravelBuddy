@@ -235,8 +235,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
       _answerArriving = false;
       _dropAnswer = false;
     });
+    // The trip's "Guide replies in" (ACC-02), else the app's language.
     final language = liveLanguageFor(
-      Localizations.localeOf(context).toLanguageTag(),
+      TripScope.maybeOf(context)?.active?.replyLanguage ??
+          Localizations.localeOf(context).toLanguageTag(),
     );
     final actions = ActionScope.of(context);
     bool allowed;

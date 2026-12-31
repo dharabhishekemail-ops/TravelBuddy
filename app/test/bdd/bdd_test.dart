@@ -4,6 +4,7 @@
 /// docs/testing/BDD.md.
 library;
 
+import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
 
@@ -103,6 +104,7 @@ class World {
   late MedicationBook medication;
   late FakeReminderPlatform reminders;
   bool settingsOpened = false;
+  FakeWorker? worker;
   late ChildCardBook cards;
   late RideBook rides;
   late MeetingPointBook meeting;

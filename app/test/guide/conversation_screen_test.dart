@@ -698,6 +698,39 @@ void main() {
     });
   });
 
+  group("Lina's speaking language (ACC-02)", () {
+    Future<String?> spoken(WidgetTester tester, {String? reply}) async {
+      late TripBook book;
+      await tester.runAsync(() async {
+        book = await currentBook();
+        await book.createTrip(
+          title: 'Almaty',
+          destination: 'KZ',
+          replyLanguage: reply,
+        );
+      });
+      final r = await show(tester, trips: book);
+      await startTalking(tester, r);
+      final body = jsonDecode(
+        r.worker.calls.lastWhere((c) => c.$2.path == '/v1/live/token').$4!,
+      ) as Map<String, Object?>;
+      await tester.pumpWidget(const SizedBox());
+      return body['language'] as String?;
+    }
+
+    testWidgets("the trip's \"Guide replies in\" is the language she speaks", (
+      tester,
+    ) async {
+      expect(await spoken(tester, reply: 'kk'), 'kk');
+      expect(await spoken(tester, reply: 'bn'), 'bn');
+    });
+
+    testWidgets('without a choice she speaks the app language (British '
+        'English for English)', (tester) async {
+      expect(await spoken(tester), 'en-GB');
+    });
+  });
+
   group('the Interpreter (WP-13)', () {
     Map<String, Object?> tokenBody(Rig r) => jsonDecode(
       r.worker.calls.lastWhere((c) => c.$2.path == '/v1/live/token').$4!,

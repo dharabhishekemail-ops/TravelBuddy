@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/tb_layout.dart';
 import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
+import '../guide/interpreter_languages.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/ui_locales.g.dart';
 import '../registry/registry.dart';
@@ -414,6 +415,19 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                               value: u.tag,
                               child: Text(u.nativeName),
                             ),
+                          // Lina also speaks the other languages Gemini Live
+                          // lists, though the screens stay in the app's.
+                          for (final e in interpreterLanguages.entries)
+                            if (!_uiBases.contains(e.key))
+                              DropdownMenuItem(
+                                value: e.key,
+                                child: Text(e.value),
+                              ),
+                          // A value saved by a newer version stays shown.
+                          if (_replyLanguage case final r?
+                              when !kUiLocales.any((u) => u.tag == r) &&
+                                  !interpreterLanguages.containsKey(r))
+                            DropdownMenuItem(value: r, child: Text(r)),
                         ],
                         onChanged: (v) => setState(
                           () => _replyLanguage = (v == null || v.isEmpty)
@@ -563,3 +577,8 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
     );
   }
 }
+
+/// The base codes of the app's own languages ("zh_Hant" -> "zh").
+final _uiBases = {
+  for (final u in kUiLocales) u.tag.split(RegExp('[-_]')).first,
+};

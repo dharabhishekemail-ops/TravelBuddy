@@ -246,3 +246,31 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
       | who                   | locale |
       | traveller from Dhaka  | bn-BD  |
       | traveller from Riyadh | ar-SA  |
+
+  @ACC-02 @GLB-03 @HUM-01
+  Scenario Outline: A traveller whose language the app's screens lack has Lina speak it
+    Given my phone is set to "<phone>"
+    When I open the app for the first time
+    And I start my first trip
+    And I choose the destination by typing "<search>"
+    And I choose "<native>" for the guide's replies
+    And I save the trip
+    And I start a conversation with Lina and press Start
+    Then Lina is asked to speak "<code>"
+    And nothing on the screen is cut off
+    When I end the conversation
+
+    Examples:
+      | phone | search   | native     | code |
+      | kk-KZ | Turkey   | Қазақ тілі | kk   |
+      | sw-KE | Tanzania | Kiswahili  | sw   |
+      | bn-BD | Japan    | বাংলা      | bn   |
+
+  @ACC-02
+  Scenario: A trip whose reply language Lina set to a regional tag still opens for editing
+    Given a trip to JP called "Kyoto" replying in "en-US"
+    And the app is open
+    When I open the trip "Kyoto" for editing
+    Then the guide's replies show "en-US"
+    And nothing on the screen is cut off
+
