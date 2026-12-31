@@ -1680,4 +1680,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String privacyLocation(String name) {
     return '現在地：あなたか$nameが尋ねたときだけ、質問と一緒に Google の Gemini に送られます。サーバーには保存されません。';
   }
+
+  @override
+  String convShowLina(String name) {
+    return '$nameに見せる';
+  }
+
+  @override
+  String get convPhotoTake => '写真を撮る';
+
+  @override
+  String get convPhotoChoose => '写真を選ぶ';
+
+  @override
+  String get convPhotoPrompt => 'この写真を見て、何を意味するか、どうすればいいか教えて。';
+
+  @override
+  String convPhotoShown(String name) {
+    return '$nameが見ています';
+  }
+
+  @override
+  String privacyCamera(String name) {
+    return '$nameに見せる写真：「見せる」をタップしたときだけ Google の Gemini に送られ、保存されません。';
+  }
 }

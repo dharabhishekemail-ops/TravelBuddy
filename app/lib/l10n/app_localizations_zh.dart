@@ -1665,6 +1665,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String privacyLocation(String name) {
     return '你的位置：仅在你或$name询问时随问题发送给 Google 的 Gemini；不保存在服务器上。';
   }
+
+  @override
+  String convShowLina(String name) {
+    return '给$name看';
+  }
+
+  @override
+  String get convPhotoTake => '拍照';
+
+  @override
+  String get convPhotoChoose => '选择照片';
+
+  @override
+  String get convPhotoPrompt => '看看这张照片，告诉我它是什么意思、我该怎么做。';
+
+  @override
+  String convPhotoShown(String name) {
+    return '$name正在看这张照片';
+  }
+
+  @override
+  String privacyCamera(String name) {
+    return '给$name看的照片：仅在你点按“给她看”时发送给 Google 的 Gemini，从不保存。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3326,5 +3350,29 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String privacyLocation(String name) {
     return '你的位置：僅在你或$name詢問時隨問題傳送給 Google 的 Gemini；不會保存在伺服器上。';
+  }
+
+  @override
+  String convShowLina(String name) {
+    return '給$name看';
+  }
+
+  @override
+  String get convPhotoTake => '拍照';
+
+  @override
+  String get convPhotoChoose => '選擇照片';
+
+  @override
+  String get convPhotoPrompt => '看看這張照片，告訴我它是什麼意思、我該怎麼做。';
+
+  @override
+  String convPhotoShown(String name) {
+    return '$name正在看這張照片';
+  }
+
+  @override
+  String privacyCamera(String name) {
+    return '給$name看的照片：僅在你點按「給她看」時傳送給 Google 的 Gemini，從不保存。';
   }
 }

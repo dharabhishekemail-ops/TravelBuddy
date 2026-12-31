@@ -3011,6 +3011,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where you are: only when you or {name} ask, sent with your question to Google\'s Gemini; never kept on a server.'**
   String privacyLocation(String name);
+
+  /// Button in the conversation: show the AI guide a photo (a sign, menu, ticket machine, station). {name} is the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name}'**
+  String convShowLina(String name);
+
+  /// Choice: take a photo with the camera to show the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get convPhotoTake;
+
+  /// Choice: pick a photo from the phone to show the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get convPhotoChoose;
+
+  /// Sent to the guide with the photo, in the traveler's language; also shown as what the traveler asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at this photo and tell me what it means and what I should do.'**
+  String get convPhotoPrompt;
+
+  /// Caption above the photo the traveler showed the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is looking at this'**
+  String convPhotoShown(String name);
+
+  /// Line on the privacy screen under what leaves the phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos you show {name}: sent to Google\'s Gemini only when you tap Show, never kept.'**
+  String privacyCamera(String name);
 }
 
 class _AppLocalizationsDelegate

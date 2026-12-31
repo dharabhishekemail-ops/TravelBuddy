@@ -1688,4 +1688,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String privacyLocation(String name) {
     return '현재 위치: 사용자나 $name이(가) 물을 때만 질문과 함께 Google Gemini로 보내지며, 서버에 저장되지 않아요.';
   }
+
+  @override
+  String convShowLina(String name) {
+    return '$name에게 보여 주기';
+  }
+
+  @override
+  String get convPhotoTake => '사진 찍기';
+
+  @override
+  String get convPhotoChoose => '사진 선택';
+
+  @override
+  String get convPhotoPrompt => '이 사진을 보고 무슨 뜻인지, 내가 뭘 하면 되는지 알려 줘.';
+
+  @override
+  String convPhotoShown(String name) {
+    return '$name이(가) 보고 있어요';
+  }
+
+  @override
+  String privacyCamera(String name) {
+    return '$name에게 보여 준 사진: \'보여 주기\'를 누를 때만 Google Gemini로 보내지며 보관되지 않아요.';
+  }
 }

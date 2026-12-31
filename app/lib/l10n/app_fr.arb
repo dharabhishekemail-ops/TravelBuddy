@@ -480,5 +480,11 @@
   "hereFailed": "Votre position est introuvable. Réessayez, de préférence en extérieur.",
   "hereOpenSettings": "Ouvrir les réglages",
   "hereFinding": "Recherche de votre position…",
-  "privacyLocation": "Où vous êtes : seulement quand vous ou {name} le demandez, envoyé avec votre question à Gemini de Google ; jamais conservé sur un serveur."
+  "privacyLocation": "Où vous êtes : seulement quand vous ou {name} le demandez, envoyé avec votre question à Gemini de Google ; jamais conservé sur un serveur.",
+  "convShowLina": "Montrer à {name}",
+  "convPhotoTake": "Prendre une photo",
+  "convPhotoChoose": "Choisir une photo",
+  "convPhotoPrompt": "Regarde cette photo et dis-moi ce qu'elle signifie et ce que je dois faire.",
+  "convPhotoShown": "{name} regarde ceci",
+  "privacyCamera": "Photos montrées à {name} : envoyées à Gemini de Google seulement quand vous touchez Montrer, jamais conservées."
 }

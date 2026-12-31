@@ -480,5 +480,11 @@
   "hereFailed": "Impossibile trovare la tua posizione. Riprova, meglio all'aperto.",
   "hereOpenSettings": "Apri impostazioni",
   "hereFinding": "Cerco dove sei…",
-  "privacyLocation": "Dove sei: solo quando lo chiedete tu o {name}, inviato con la tua domanda a Gemini di Google; mai conservato su un server."
+  "privacyLocation": "Dove sei: solo quando lo chiedete tu o {name}, inviato con la tua domanda a Gemini di Google; mai conservato su un server.",
+  "convShowLina": "Mostra a {name}",
+  "convPhotoTake": "Scatta una foto",
+  "convPhotoChoose": "Scegli una foto",
+  "convPhotoPrompt": "Guarda questa foto e dimmi cosa significa e cosa devo fare.",
+  "convPhotoShown": "{name} sta guardando questo",
+  "privacyCamera": "Foto mostrate a {name}: inviate a Gemini di Google solo quando tocchi Mostra, mai conservate."
 }

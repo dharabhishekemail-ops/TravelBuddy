@@ -480,5 +480,11 @@
   "hereFailed": "Không tìm thấy vị trí của bạn. Hãy thử lại, tốt nhất ở nơi thoáng.",
   "hereOpenSettings": "Mở cài đặt",
   "hereFinding": "Đang tìm vị trí của bạn…",
-  "privacyLocation": "Vị trí của bạn: chỉ khi bạn hoặc {name} hỏi, được gửi cùng câu hỏi tới Gemini của Google; không bao giờ lưu trên máy chủ."
+  "privacyLocation": "Vị trí của bạn: chỉ khi bạn hoặc {name} hỏi, được gửi cùng câu hỏi tới Gemini của Google; không bao giờ lưu trên máy chủ.",
+  "convShowLina": "Cho {name} xem",
+  "convPhotoTake": "Chụp ảnh",
+  "convPhotoChoose": "Chọn ảnh",
+  "convPhotoPrompt": "Hãy xem ảnh này và cho tôi biết nó có nghĩa gì và tôi nên làm gì.",
+  "convPhotoShown": "{name} đang xem ảnh này",
+  "privacyCamera": "Ảnh bạn cho {name} xem: chỉ gửi tới Gemini của Google khi bạn chạm Cho xem, không bao giờ lưu."
 }

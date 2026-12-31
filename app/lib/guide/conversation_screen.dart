@@ -16,9 +16,11 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../conversation/face_session.dart';
@@ -66,7 +68,12 @@ class ConversationScreen extends StatefulWidget {
     this.onTalkingChanged,
     this.onSpeakingChanged,
     this.onMinimize,
+    this.photo,
   });
+
+  /// Camera help: a photo to show Lina, as JPEG bytes, or null when the
+  /// traveler cancels.  Test seam; the app uses the phone's camera and photos.
+  final Future<Uint8List?> Function(ImageSource source)? photo;
 
   final WorkerClient worker;
 
@@ -100,6 +107,9 @@ enum _Phase { idle, connecting, talking, ended }
 
 class _ConversationScreenState extends State<ConversationScreen> {
   late final MicInput _mic = widget.mic ?? PhoneMicInput();
+
+  /// The photo the traveler last showed Lina, shown above her answer.
+  Uint8List? _shown;
   late final PcmOutput _output = widget.output ?? PhonePcmOutput();
   late final FaceRoom? _room = widget.withFace && !widget.interpreter
       ? (widget.room ?? LiveKitFaceRoom())
@@ -574,6 +584,63 @@ class _ConversationScreenState extends State<ConversationScreen> {
     );
   }
 
+  /// Shows Lina a photo: taken now or chosen, then sent with the question.
+  Future<void> _showPhoto() async {
+    final l = AppLocalizations.of(context);
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              key: const Key('conv-photo-take'),
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l.convPhotoTake),
+              onTap: () => Navigator.of(context).pop(ImageSource.camera),
+            ),
+            ListTile(
+              key: const Key('conv-photo-choose'),
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l.convPhotoChoose),
+              onTap: () => Navigator.of(context).pop(ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null || !mounted) return;
+    final Uint8List? jpeg;
+    try {
+      jpeg = await (widget.photo ?? _phonePhoto)(source);
+    } on Object {
+      return; // The camera or photos could not be opened.
+    }
+    if (jpeg == null || !mounted || _closed) return;
+    setState(() => _shown = jpeg);
+    _live?.sendImage(jpeg, prompt: l.convPhotoPrompt);
+  }
+
+  /// The phone's camera or photos, scaled down (the Live API reads a frame
+  /// at modest size); the temporary file is removed at once.
+  static Future<Uint8List?> _phonePhoto(ImageSource source) async {
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      imageQuality: 80,
+    );
+    if (file == null) return null;
+    final bytes = await file.readAsBytes();
+    try {
+      await File(file.path).delete();
+    } on Object {
+      // A temporary file the system clears anyway.
+    }
+    return bytes;
+  }
+
   bool? _toldTalking;
   bool? _toldSpeaking;
 
@@ -648,6 +715,22 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 key: const Key('conv-status'),
                 style: theme.textTheme.titleSmall,
               ),
+            if (!interpreter && _shown != null) ...[
+              const SizedBox(height: TbSpace.gap),
+              Text(l.convPhotoShown(name), style: muted),
+              const SizedBox(height: 6),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.memory(
+                  _shown!,
+                  key: const Key('conv-photo'),
+                  height: 200,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                ),
+              ),
+            ],
             if (live != null && live.travelerCaption.isNotEmpty) ...[
               const SizedBox(height: TbSpace.gap),
               Text(interpreter ? l.interpHeard : l.convYou, style: muted),
@@ -772,6 +855,17 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   icon: const Icon(Icons.pan_tool_outlined),
                   label: Text(l.convInterrupt),
                   onPressed: _interrupt,
+                ),
+              ),
+            // Camera help (HUM-02): show Lina a sign, menu, machine or place.
+            if (talking && !interpreter)
+              Padding(
+                padding: const EdgeInsets.only(bottom: TbSpace.gap),
+                child: OutlinedButton.icon(
+                  key: const Key('conv-camera'),
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  label: Text(l.convShowLina(name)),
+                  onPressed: _showPhoto,
                 ),
               ),
             if (talking)

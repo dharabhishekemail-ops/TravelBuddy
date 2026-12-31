@@ -1735,4 +1735,29 @@ class AppLocalizationsVi extends AppLocalizations {
   String privacyLocation(String name) {
     return 'Vị trí của bạn: chỉ khi bạn hoặc $name hỏi, được gửi cùng câu hỏi tới Gemini của Google; không bao giờ lưu trên máy chủ.';
   }
+
+  @override
+  String convShowLina(String name) {
+    return 'Cho $name xem';
+  }
+
+  @override
+  String get convPhotoTake => 'Chụp ảnh';
+
+  @override
+  String get convPhotoChoose => 'Chọn ảnh';
+
+  @override
+  String get convPhotoPrompt =>
+      'Hãy xem ảnh này và cho tôi biết nó có nghĩa gì và tôi nên làm gì.';
+
+  @override
+  String convPhotoShown(String name) {
+    return '$name đang xem ảnh này';
+  }
+
+  @override
+  String privacyCamera(String name) {
+    return 'Ảnh bạn cho $name xem: chỉ gửi tới Gemini của Google khi bạn chạm Cho xem, không bao giờ lưu.';
+  }
 }

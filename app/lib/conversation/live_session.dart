@@ -207,6 +207,20 @@ class LiveSession extends ChangeNotifier {
     });
   }
 
+  /// Shows Lina a photo (camera help, HUM-02): a JPEG as a video frame
+  /// (Live API realtimeInput.video; at most one a second), then the
+  /// traveler's question, which starts her turn - an image alone does not.
+  /// The photo is not kept anywhere by the app.
+  void sendImage(Uint8List jpeg, {required String prompt}) {
+    if (status != LiveStatus.ready || jpeg.isEmpty) return;
+    _send({
+      'realtimeInput': {
+        'video': {'data': base64Encode(jpeg), 'mimeType': 'image/jpeg'},
+      },
+    });
+    sendText(prompt);
+  }
+
   /// Microphone audio: raw 16-bit PCM, 16 kHz, little-endian.
   void sendAudio(Uint8List pcm) {
     if (status != LiveStatus.ready) return;

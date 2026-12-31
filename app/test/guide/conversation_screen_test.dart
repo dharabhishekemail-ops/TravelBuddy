@@ -4,9 +4,11 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/conversation/mic_input.dart';
@@ -113,6 +115,7 @@ Future<Rig> show(
   bool interpreter = false,
   TripBook? trips,
   Locale locale = const Locale('en'),
+  Future<Uint8List?> Function(ImageSource source)? photo,
 }) async {
   SharedPreferences.setMockInitialValues({'welcome.seen': true});
   phoneSurface(tester, height: 1600);
@@ -136,6 +139,7 @@ Future<Rig> show(
     openFace: (_) async => r.link,
     connectLive: (_) async => r.live,
     clock: r.clock.call,
+    photo: photo,
   );
   final t = trips;
   await tester.pumpWidget(
@@ -693,5 +697,59 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });
+  });
+
+  testWidgets('camera help: a photo goes to Lina as an image, then the '
+      'question; it stays on screen above her answer', (tester) async {
+    // A real JPEG, so the screen can draw it.
+    final jpeg = File('assets/guide/guide1/rest.jpg').readAsBytesSync();
+    final asked = <ImageSource>[];
+    final r = await show(
+      tester,
+      photo: (source) async {
+        asked.add(source);
+        return jpeg;
+      },
+    );
+    expect(
+      find.byKey(const Key('conv-camera')),
+      findsNothing,
+      reason: 'offered while talking',
+    );
+    await startTalking(tester, r);
+    await tester.tap(find.byKey(const Key('conv-camera')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('conv-photo-take')));
+    await settle(tester);
+    expect(asked, [ImageSource.camera]);
+    final video = r.live.sent.lastWhere(
+      (m) => (m['realtimeInput'] as Map?)?['video'] != null,
+    );
+    expect((video['realtimeInput']! as Map)['video'], {
+      'data': base64Encode(jpeg),
+      'mimeType': 'image/jpeg',
+    });
+    // Then the question, which starts her turn.
+    final i = r.live.sent.indexOf(video);
+    expect(
+      (r.live.sent[i + 1]['realtimeInput']! as Map)['text'],
+      'Look at this photo and tell me what it means and what I should do.',
+    );
+    expect(find.byKey(const Key('conv-photo')), findsOneWidget);
+    expect(find.text('Lina is looking at this'), findsOneWidget);
+
+    // Cancelled: nothing is sent.
+    final before = r.live.sent.length;
+    await tester.tap(find.byKey(const Key('conv-camera')));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(r.live.sent.length, before);
+  });
+
+  testWidgets('camera help is not in the Interpreter', (tester) async {
+    final r = await show(tester, interpreter: true, photo: (_) async => null);
+    await startTalking(tester, r);
+    expect(find.byKey(const Key('conv-camera')), findsNothing);
   });
 }

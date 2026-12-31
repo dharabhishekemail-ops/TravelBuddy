@@ -1732,4 +1732,29 @@ class AppLocalizationsBn extends AppLocalizations {
   String privacyLocation(String name) {
     return 'আপনি কোথায়: শুধু আপনি বা $name জিজ্ঞেস করলে, প্রশ্নের সঙ্গে Google-এর Gemini-তে পাঠানো হয়; কোনো সার্ভারে রাখা হয় না।';
   }
+
+  @override
+  String convShowLina(String name) {
+    return '$name-কে দেখান';
+  }
+
+  @override
+  String get convPhotoTake => 'ছবি তুলুন';
+
+  @override
+  String get convPhotoChoose => 'ছবি বেছে নিন';
+
+  @override
+  String get convPhotoPrompt =>
+      'এই ছবিটা দেখে বলো এর মানে কী আর আমার কী করা উচিত।';
+
+  @override
+  String convPhotoShown(String name) {
+    return '$name এটা দেখছে';
+  }
+
+  @override
+  String privacyCamera(String name) {
+    return '$name-কে দেখানো ছবি: শুধু \'দেখান\' চাপলে Google-এর Gemini-তে যায়, কখনো রাখা হয় না।';
+  }
 }

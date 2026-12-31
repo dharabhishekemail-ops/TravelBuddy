@@ -480,5 +480,11 @@
   "hereFailed": "Dein Standort wurde nicht gefunden. Versuch es noch einmal, am besten im Freien.",
   "hereOpenSettings": "Einstellungen öffnen",
   "hereFinding": "Suche, wo du bist …",
-  "privacyLocation": "Wo du bist: nur wenn du oder {name} fragt, mit deiner Frage an Googles Gemini gesendet; nie auf einem Server gespeichert."
+  "privacyLocation": "Wo du bist: nur wenn du oder {name} fragt, mit deiner Frage an Googles Gemini gesendet; nie auf einem Server gespeichert.",
+  "convShowLina": "{name} zeigen",
+  "convPhotoTake": "Foto aufnehmen",
+  "convPhotoChoose": "Foto auswählen",
+  "convPhotoPrompt": "Schau dir dieses Foto an und sag mir, was es bedeutet und was ich tun soll.",
+  "convPhotoShown": "{name} sieht sich das an",
+  "privacyCamera": "Fotos, die du {name} zeigst: nur nach Tippen auf Zeigen an Googles Gemini gesendet, nie gespeichert."
 }

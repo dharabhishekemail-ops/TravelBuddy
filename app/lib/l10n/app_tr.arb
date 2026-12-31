@@ -480,5 +480,11 @@
   "hereFailed": "Konumunuz bulunamadı. Tekrar deneyin, mümkünse açık alanda.",
   "hereOpenSettings": "Ayarları aç",
   "hereFinding": "Nerede olduğunuz bulunuyor…",
-  "privacyLocation": "Neredesiniz: yalnızca siz veya {name} sorduğunda, sorunuzla birlikte Google'ın Gemini'sine gönderilir; hiçbir sunucuda saklanmaz."
+  "privacyLocation": "Neredesiniz: yalnızca siz veya {name} sorduğunda, sorunuzla birlikte Google'ın Gemini'sine gönderilir; hiçbir sunucuda saklanmaz.",
+  "convShowLina": "{name}'ya göster",
+  "convPhotoTake": "Fotoğraf çek",
+  "convPhotoChoose": "Fotoğraf seç",
+  "convPhotoPrompt": "Bu fotoğrafa bak; ne anlama geldiğini ve ne yapmam gerektiğini söyle.",
+  "convPhotoShown": "{name} buna bakıyor",
+  "privacyCamera": "{name}'ya gösterdiğiniz fotoğraflar: yalnızca Göster'e dokunduğunuzda Google'ın Gemini'sine gönderilir, asla saklanmaz."
 }

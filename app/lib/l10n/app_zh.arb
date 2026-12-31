@@ -480,5 +480,11 @@
   "hereFailed": "未能找到你的位置。请重试，最好在户外。",
   "hereOpenSettings": "打开设置",
   "hereFinding": "正在定位…",
-  "privacyLocation": "你的位置：仅在你或{name}询问时随问题发送给 Google 的 Gemini；不保存在服务器上。"
+  "privacyLocation": "你的位置：仅在你或{name}询问时随问题发送给 Google 的 Gemini；不保存在服务器上。",
+  "convShowLina": "给{name}看",
+  "convPhotoTake": "拍照",
+  "convPhotoChoose": "选择照片",
+  "convPhotoPrompt": "看看这张照片，告诉我它是什么意思、我该怎么做。",
+  "convPhotoShown": "{name}正在看这张照片",
+  "privacyCamera": "给{name}看的照片：仅在你点按“给她看”时发送给 Google 的 Gemini，从不保存。"
 }

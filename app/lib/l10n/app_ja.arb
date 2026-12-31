@@ -480,5 +480,11 @@
   "hereFailed": "現在地が見つかりませんでした。できれば屋外でもう一度お試しください。",
   "hereOpenSettings": "設定を開く",
   "hereFinding": "現在地を探しています…",
-  "privacyLocation": "現在地：あなたか{name}が尋ねたときだけ、質問と一緒に Google の Gemini に送られます。サーバーには保存されません。"
+  "privacyLocation": "現在地：あなたか{name}が尋ねたときだけ、質問と一緒に Google の Gemini に送られます。サーバーには保存されません。",
+  "convShowLina": "{name}に見せる",
+  "convPhotoTake": "写真を撮る",
+  "convPhotoChoose": "写真を選ぶ",
+  "convPhotoPrompt": "この写真を見て、何を意味するか、どうすればいいか教えて。",
+  "convPhotoShown": "{name}が見ています",
+  "privacyCamera": "{name}に見せる写真：「見せる」をタップしたときだけ Google の Gemini に送られ、保存されません。"
 }

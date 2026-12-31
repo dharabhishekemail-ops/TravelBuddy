@@ -2445,5 +2445,44 @@
         "type": "String"
       }
     }
+  },
+  "convShowLina": "Show {name}",
+  "@convShowLina": {
+    "description": "Button in the conversation: show the AI guide a photo (a sign, menu, ticket machine, station). {name} is the guide.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "convPhotoTake": "Take a photo",
+  "@convPhotoTake": {
+    "description": "Choice: take a photo with the camera to show the guide."
+  },
+  "convPhotoChoose": "Choose a photo",
+  "@convPhotoChoose": {
+    "description": "Choice: pick a photo from the phone to show the guide."
+  },
+  "convPhotoPrompt": "Look at this photo and tell me what it means and what I should do.",
+  "@convPhotoPrompt": {
+    "description": "Sent to the guide with the photo, in the traveler's language; also shown as what the traveler asked."
+  },
+  "convPhotoShown": "{name} is looking at this",
+  "@convPhotoShown": {
+    "description": "Caption above the photo the traveler showed the guide.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyCamera": "Photos you show {name}: sent to Google's Gemini only when you tap Show, never kept.",
+  "@privacyCamera": {
+    "description": "Line on the privacy screen under what leaves the phone.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

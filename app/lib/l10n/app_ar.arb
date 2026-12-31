@@ -480,5 +480,11 @@
   "hereFailed": "تعذّر العثور على موقعك. حاول مجددًا، ويفضَّل في مكان مفتوح.",
   "hereOpenSettings": "فتح الإعدادات",
   "hereFinding": "جارٍ تحديد موقعك…",
-  "privacyLocation": "موقعك: فقط عندما تسأل أنت أو {name}، يُرسل مع سؤالك إلى Gemini من Google، ولا يُحفظ على أي خادم."
+  "privacyLocation": "موقعك: فقط عندما تسأل أنت أو {name}، يُرسل مع سؤالك إلى Gemini من Google، ولا يُحفظ على أي خادم.",
+  "convShowLina": "أرِ {name}",
+  "convPhotoTake": "التقاط صورة",
+  "convPhotoChoose": "اختيار صورة",
+  "convPhotoPrompt": "انظري إلى هذه الصورة وقولي لي ماذا تعني وماذا أفعل.",
+  "convPhotoShown": "{name} تنظر إلى هذه",
+  "privacyCamera": "الصور التي تريها لـ {name}: تُرسل إلى Gemini من Google فقط عند النقر على «أرِ»، ولا تُحفظ أبدًا."
 }

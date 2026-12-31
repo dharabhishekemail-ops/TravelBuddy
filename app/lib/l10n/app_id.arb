@@ -480,5 +480,11 @@
   "hereFailed": "Lokasi Anda tidak ditemukan. Coba lagi, sebaiknya di tempat terbuka.",
   "hereOpenSettings": "Buka pengaturan",
   "hereFinding": "Mencari lokasi Anda…",
-  "privacyLocation": "Lokasi Anda: hanya saat Anda atau {name} bertanya, dikirim bersama pertanyaan ke Gemini dari Google; tidak pernah disimpan di server."
+  "privacyLocation": "Lokasi Anda: hanya saat Anda atau {name} bertanya, dikirim bersama pertanyaan ke Gemini dari Google; tidak pernah disimpan di server.",
+  "convShowLina": "Tunjukkan ke {name}",
+  "convPhotoTake": "Ambil foto",
+  "convPhotoChoose": "Pilih foto",
+  "convPhotoPrompt": "Lihat foto ini dan beri tahu artinya dan apa yang harus saya lakukan.",
+  "convPhotoShown": "{name} sedang melihat ini",
+  "privacyCamera": "Foto yang Anda tunjukkan ke {name}: dikirim ke Gemini dari Google hanya saat Anda mengetuk Tunjukkan, tidak pernah disimpan."
 }

@@ -1739,4 +1739,29 @@ class AppLocalizationsId extends AppLocalizations {
   String privacyLocation(String name) {
     return 'Lokasi Anda: hanya saat Anda atau $name bertanya, dikirim bersama pertanyaan ke Gemini dari Google; tidak pernah disimpan di server.';
   }
+
+  @override
+  String convShowLina(String name) {
+    return 'Tunjukkan ke $name';
+  }
+
+  @override
+  String get convPhotoTake => 'Ambil foto';
+
+  @override
+  String get convPhotoChoose => 'Pilih foto';
+
+  @override
+  String get convPhotoPrompt =>
+      'Lihat foto ini dan beri tahu artinya dan apa yang harus saya lakukan.';
+
+  @override
+  String convPhotoShown(String name) {
+    return '$name sedang melihat ini';
+  }
+
+  @override
+  String privacyCamera(String name) {
+    return 'Foto yang Anda tunjukkan ke $name: dikirim ke Gemini dari Google hanya saat Anda mengetuk Tunjukkan, tidak pernah disimpan.';
+  }
 }

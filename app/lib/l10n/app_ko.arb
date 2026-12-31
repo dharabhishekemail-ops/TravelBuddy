@@ -480,5 +480,11 @@
   "hereFailed": "위치를 찾지 못했어요. 가능하면 야외에서 다시 시도하세요.",
   "hereOpenSettings": "설정 열기",
   "hereFinding": "위치를 찾는 중…",
-  "privacyLocation": "현재 위치: 사용자나 {name}이(가) 물을 때만 질문과 함께 Google Gemini로 보내지며, 서버에 저장되지 않아요."
+  "privacyLocation": "현재 위치: 사용자나 {name}이(가) 물을 때만 질문과 함께 Google Gemini로 보내지며, 서버에 저장되지 않아요.",
+  "convShowLina": "{name}에게 보여 주기",
+  "convPhotoTake": "사진 찍기",
+  "convPhotoChoose": "사진 선택",
+  "convPhotoPrompt": "이 사진을 보고 무슨 뜻인지, 내가 뭘 하면 되는지 알려 줘.",
+  "convPhotoShown": "{name}이(가) 보고 있어요",
+  "privacyCamera": "{name}에게 보여 준 사진: '보여 주기'를 누를 때만 Google Gemini로 보내지며 보관되지 않아요."
 }
