@@ -1712,4 +1712,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String privacyCamera(String name) {
     return '$name에게 보여 준 사진: \'보여 주기\'를 누를 때만 Google Gemini로 보내지며 보관되지 않아요.';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return '$name의 영상 얼굴';
+  }
+
+  @override
+  String get guideVideoFaceHint => '끄면: 목소리가 더 빨리 시작되고 연결이 약해도 끊기지 않아요.';
 }

@@ -486,3 +486,5 @@ convPhotoChoose,Choice: pick a photo from the phone to show the guide.,Choose a 
 convPhotoPrompt,"Sent to the guide with the photo, in the traveler's language; also shown as what the traveler asked.",Look at this photo and tell me what it means and what I should do.,এই ছবিটা দেখে বলো এর মানে কী আর আমার কী করা উচিত।,,
 convPhotoShown,Caption above the photo the traveler showed the guide.,{name} is looking at this,{name} এটা দেখছে,,
 privacyCamera,Line on the privacy screen under what leaves the phone.,"Photos you show {name}: sent to Google's Gemini only when you tap Show, never kept.","{name}-কে দেখানো ছবি: শুধু 'দেখান' চাপলে Google-এর Gemini-তে যায়, কখনো রাখা হয় না।",,
+guideVideoFace,Switch on the guide's page: show the guide's moving video face in conversations. {name} is the guide.,{name}'s video face,{name}-এর ভিডিও মুখ,,
+guideVideoFaceHint,Under the video face switch.,Off: her voice starts sooner and stays smooth on a weak connection.,বন্ধ থাকলে: কণ্ঠ তাড়াতাড়ি শুরু হয় আর দুর্বল সংযোগেও মসৃণ থাকে।,,

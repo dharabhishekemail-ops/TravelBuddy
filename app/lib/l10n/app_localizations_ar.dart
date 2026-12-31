@@ -1766,4 +1766,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String privacyCamera(String name) {
     return 'الصور التي تريها لـ $name: تُرسل إلى Gemini من Google فقط عند النقر على «أرِ»، ولا تُحفظ أبدًا.';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return 'وجه $name المرئي';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'عند الإيقاف: يبدأ صوتها أسرع ويبقى سلسًا مع الاتصال الضعيف.';
 }

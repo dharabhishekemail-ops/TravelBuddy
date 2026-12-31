@@ -23,6 +23,7 @@ class AppSettings extends ChangeNotifier {
       maxTextScale,
     );
     _reduceMotion = _prefs.getBool(_kReduceMotion) ?? false;
+    _videoFace = _prefs.getBool(_kVideoFace) ?? true;
   }
 
   static Future<AppSettings> load() async =>
@@ -32,6 +33,7 @@ class AppSettings extends ChangeNotifier {
   static const _kTheme = 'settings.theme';
   static const _kTextScale = 'settings.textScale';
   static const _kReduceMotion = 'settings.reduceMotion';
+  static const _kVideoFace = 'settings.videoFace';
 
   static const double minTextScale = 1.0;
   static const double maxTextScale = 2.0;
@@ -42,6 +44,7 @@ class AppSettings extends ChangeNotifier {
   late ThemeMode _themeMode;
   late double _textScale;
   late bool _reduceMotion;
+  late bool _videoFace;
 
   /// Null means "same as the phone".
   String? get localeTag => _localeTag;
@@ -52,6 +55,11 @@ class AppSettings extends ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   double get textScale => _textScale;
   bool get reduceMotion => _reduceMotion;
+
+  /// Lina's video face in conversations, when the server offers it.  Off,
+  /// her voice plays straight from the phone: it starts sooner and does not
+  /// stutter on a weak connection (31-Dec-2026).
+  bool get videoFace => _videoFace;
 
   Future<void> setLocaleTag(String? tag) async {
     if (tag != null && !kUiLocales.any((l) => l.tag == tag)) {
@@ -83,6 +91,12 @@ class AppSettings extends ChangeNotifier {
     await _prefs.setBool(_kReduceMotion, value);
     notifyListeners();
   }
+
+  Future<void> setVideoFace(bool value) async {
+    _videoFace = value;
+    await _prefs.setBool(_kVideoFace, value);
+    notifyListeners();
+  }
 }
 
 /// Makes [AppSettings] available below the app root.
@@ -92,6 +106,10 @@ class SettingsScope extends InheritedNotifier<AppSettings> {
     required AppSettings settings,
     required super.child,
   }) : super(notifier: settings);
+
+  /// Null where no settings are provided (single-screen tests).
+  static AppSettings? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SettingsScope>()?.notifier;
 
   static AppSettings of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<SettingsScope>();

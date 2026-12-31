@@ -1759,4 +1759,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String privacyCamera(String name) {
     return '$name\'ya gösterdiğiniz fotoğraflar: yalnızca Göster\'e dokunduğunuzda Google\'ın Gemini\'sine gönderilir, asla saklanmaz.';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return '$name\'nın video yüzü';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'Kapalı: sesi daha erken başlar ve zayıf bağlantıda da akıcı kalır.';
 }

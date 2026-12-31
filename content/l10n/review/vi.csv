@@ -486,3 +486,5 @@ convPhotoChoose,Choice: pick a photo from the phone to show the guide.,Choose a 
 convPhotoPrompt,"Sent to the guide with the photo, in the traveler's language; also shown as what the traveler asked.",Look at this photo and tell me what it means and what I should do.,Hãy xem ảnh này và cho tôi biết nó có nghĩa gì và tôi nên làm gì.,,
 convPhotoShown,Caption above the photo the traveler showed the guide.,{name} is looking at this,{name} đang xem ảnh này,,
 privacyCamera,Line on the privacy screen under what leaves the phone.,"Photos you show {name}: sent to Google's Gemini only when you tap Show, never kept.","Ảnh bạn cho {name} xem: chỉ gửi tới Gemini của Google khi bạn chạm Cho xem, không bao giờ lưu.",,
+guideVideoFace,Switch on the guide's page: show the guide's moving video face in conversations. {name} is the guide.,{name}'s video face,Khuôn mặt video của {name},,
+guideVideoFaceHint,Under the video face switch.,Off: her voice starts sooner and stays smooth on a weak connection.,Tắt: giọng cô ấy bắt đầu sớm hơn và vẫn mượt khi mạng yếu.,,

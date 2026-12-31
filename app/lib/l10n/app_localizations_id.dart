@@ -1764,4 +1764,13 @@ class AppLocalizationsId extends AppLocalizations {
   String privacyCamera(String name) {
     return 'Foto yang Anda tunjukkan ke $name: dikirim ke Gemini dari Google hanya saat Anda mengetuk Tunjukkan, tidak pernah disimpan.';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return 'Wajah video $name';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'Mati: suaranya mulai lebih cepat dan tetap lancar saat sinyal lemah.';
 }

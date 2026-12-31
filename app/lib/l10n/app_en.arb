@@ -2484,5 +2484,18 @@
         "type": "String"
       }
     }
+  },
+  "guideVideoFace": "{name}'s video face",
+  "@guideVideoFace": {
+    "description": "Switch on the guide's page: show the guide's moving video face in conversations. {name} is the guide.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guideVideoFaceHint": "Off: her voice starts sooner and stays smooth on a weak connection.",
+  "@guideVideoFaceHint": {
+    "description": "Under the video face switch."
   }
 }

@@ -486,5 +486,7 @@
   "convPhotoChoose": "사진 선택",
   "convPhotoPrompt": "이 사진을 보고 무슨 뜻인지, 내가 뭘 하면 되는지 알려 줘.",
   "convPhotoShown": "{name}이(가) 보고 있어요",
-  "privacyCamera": "{name}에게 보여 준 사진: '보여 주기'를 누를 때만 Google Gemini로 보내지며 보관되지 않아요."
+  "privacyCamera": "{name}에게 보여 준 사진: '보여 주기'를 누를 때만 Google Gemini로 보내지며 보관되지 않아요.",
+  "guideVideoFace": "{name}의 영상 얼굴",
+  "guideVideoFaceHint": "끄면: 목소리가 더 빨리 시작되고 연결이 약해도 끊기지 않아요."
 }

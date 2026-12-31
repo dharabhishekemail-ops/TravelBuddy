@@ -486,5 +486,7 @@
   "convPhotoChoose": "เลือกรูป",
   "convPhotoPrompt": "ดูรูปนี้แล้วบอกว่ามันหมายความว่าอะไรและฉันควรทำอย่างไร",
   "convPhotoShown": "{name}กำลังดูรูปนี้",
-  "privacyCamera": "รูปที่ให้{name}ดู: ส่งไปยัง Gemini ของ Google เฉพาะเมื่อคุณแตะให้ดู และไม่เก็บไว้"
+  "privacyCamera": "รูปที่ให้{name}ดู: ส่งไปยัง Gemini ของ Google เฉพาะเมื่อคุณแตะให้ดู และไม่เก็บไว้",
+  "guideVideoFace": "ใบหน้าวิดีโอของ{name}",
+  "guideVideoFaceHint": "ปิด: เสียงจะเริ่มเร็วขึ้นและลื่นไหลแม้สัญญาณอ่อน"
 }

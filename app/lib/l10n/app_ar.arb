@@ -486,5 +486,7 @@
   "convPhotoChoose": "اختيار صورة",
   "convPhotoPrompt": "انظري إلى هذه الصورة وقولي لي ماذا تعني وماذا أفعل.",
   "convPhotoShown": "{name} تنظر إلى هذه",
-  "privacyCamera": "الصور التي تريها لـ {name}: تُرسل إلى Gemini من Google فقط عند النقر على «أرِ»، ولا تُحفظ أبدًا."
+  "privacyCamera": "الصور التي تريها لـ {name}: تُرسل إلى Gemini من Google فقط عند النقر على «أرِ»، ولا تُحفظ أبدًا.",
+  "guideVideoFace": "وجه {name} المرئي",
+  "guideVideoFaceHint": "عند الإيقاف: يبدأ صوتها أسرع ويبقى سلسًا مع الاتصال الضعيف."
 }

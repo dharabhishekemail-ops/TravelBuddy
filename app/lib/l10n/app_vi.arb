@@ -486,5 +486,7 @@
   "convPhotoChoose": "Chọn ảnh",
   "convPhotoPrompt": "Hãy xem ảnh này và cho tôi biết nó có nghĩa gì và tôi nên làm gì.",
   "convPhotoShown": "{name} đang xem ảnh này",
-  "privacyCamera": "Ảnh bạn cho {name} xem: chỉ gửi tới Gemini của Google khi bạn chạm Cho xem, không bao giờ lưu."
+  "privacyCamera": "Ảnh bạn cho {name} xem: chỉ gửi tới Gemini của Google khi bạn chạm Cho xem, không bao giờ lưu.",
+  "guideVideoFace": "Khuôn mặt video của {name}",
+  "guideVideoFaceHint": "Tắt: giọng cô ấy bắt đầu sớm hơn và vẫn mượt khi mạng yếu."
 }

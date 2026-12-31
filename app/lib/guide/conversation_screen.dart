@@ -28,6 +28,7 @@ import '../conversation/live_session.dart';
 import '../conversation/livekit_face_room.dart';
 import '../conversation/mic_input.dart';
 import '../conversation/pcm_resampler.dart';
+import '../conversation/voice_buffer.dart';
 import '../conversation/voice_output.dart';
 import '../conversation/worker_client.dart';
 import '../core/action_registry.dart';
@@ -141,6 +142,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
   bool _dropAnswer = false;
   PcmResampler? _toFace;
   PcmResampler? _toSpeaker;
+
+  /// Smooths the start of each answer on the phone's speaker (a quarter of
+  /// a second held, then played without gaps).
+  late final VoiceBuffer _speakerBuffer = VoiceBuffer(
+    out: (pcm) => unawaited(_output.feed(pcm).catchError((Object _) {})),
+    sampleRate: _voiceRate,
+  );
 
   // The drawn face's mouth follows the loudness of the voice being played
   // (voice-only mode): one level per 40 ms of audio, at the time it plays.
@@ -289,22 +297,29 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final rate = PcmResampler.rateOf(mimeType) ?? _voiceRate;
     final seconds = pcm.length ~/ 2 / rate;
     final now = _clock();
-    final from = _playEnd.isAfter(now) ? _playEnd : now;
-    _playEnd = from.add(Duration(microseconds: (seconds * 1e6).round()));
     final face = _face;
     if (face != null && face.status == FaceStatus.ready) {
+      final from = _playEnd.isAfter(now) ? _playEnd : now;
+      _playEnd = from.add(Duration(microseconds: (seconds * 1e6).round()));
       final r = _toFace;
-      final toFace = r != null && r.from == rate
+      final resampler = r != null && r.from == rate
           ? r
           : _toFace = PcmResampler(from: rate, to: 16000);
-      face.sendAudio(toFace.push(pcm));
+      face.sendAudio(resampler.push(pcm));
     } else if (_outputOpen) {
       final r = _toSpeaker;
-      final toSpeaker = r != null && r.from == rate
+      final resampler = r != null && r.from == rate
           ? r
           : _toSpeaker = PcmResampler(from: rate, to: _voiceRate);
-      unawaited(_output.feed(toSpeaker.push(pcm)).catchError((Object _) {}));
+      _speakerBuffer.push(resampler.push(pcm));
+      // Still held (the start of an answer): it plays when the buffer fills.
+      final start = now.add(_speakerBuffer.startDelay);
+      final from = _playEnd.isAfter(start) ? _playEnd : start;
+      _playEnd = from.add(Duration(microseconds: (seconds * 1e6).round()));
       _addLevels(pcm, rate, from);
+    } else {
+      final from = _playEnd.isAfter(now) ? _playEnd : now;
+      _playEnd = from.add(Duration(microseconds: (seconds * 1e6).round()));
     }
   }
 
@@ -349,6 +364,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void _onTurnComplete() {
     _answerArriving = false;
     _dropAnswer = false;
+    // A short answer plays now; the next answer buffers again.
+    _speakerBuffer
+      ..flush()
+      ..reset();
   }
 
   /// Stops what Lina is saying now (the server heard the traveler, or the
@@ -359,6 +378,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     _playEnd = _clock().subtract(_afterSpeech);
     _toFace?.reset();
     _toSpeaker?.reset();
+    _speakerBuffer.reset();
     final face = _face;
     if (face != null && face.status == FaceStatus.ready) {
       face.clear();
@@ -473,6 +493,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     // reports to listeners).
     _closed = true;
     _ticker?.cancel();
+    _speakerBuffer.reset();
     unawaited(_micSub?.cancel());
     if (_micOn) unawaited(_mic.stop().catchError((Object _) {}));
     final live = _live;

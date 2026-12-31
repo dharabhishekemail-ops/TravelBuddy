@@ -486,3 +486,5 @@ convPhotoChoose,Choice: pick a photo from the phone to show the guide.,Choose a 
 convPhotoPrompt,"Sent to the guide with the photo, in the traveler's language; also shown as what the traveler asked.",Look at this photo and tell me what it means and what I should do.,看看这张照片，告诉我它是什么意思、我该怎么做。,,
 convPhotoShown,Caption above the photo the traveler showed the guide.,{name} is looking at this,{name}正在看这张照片,,
 privacyCamera,Line on the privacy screen under what leaves the phone.,"Photos you show {name}: sent to Google's Gemini only when you tap Show, never kept.",给{name}看的照片：仅在你点按“给她看”时发送给 Google 的 Gemini，从不保存。,,
+guideVideoFace,Switch on the guide's page: show the guide's moving video face in conversations. {name} is the guide.,{name}'s video face,{name}的视频面孔,,
+guideVideoFaceHint,Under the video face switch.,Off: her voice starts sooner and stays smooth on a weak connection.,关闭：她的声音更快开始，信号弱时也流畅。,,

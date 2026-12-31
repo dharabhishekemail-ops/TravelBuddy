@@ -1763,4 +1763,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String privacyCamera(String name) {
     return '$name को दिखाई फ़ोटो: सिर्फ़ \'दिखाएँ\' दबाने पर Google के Gemini को भेजी जाती है, कभी रखी नहीं जाती।';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return '$name का वीडियो चेहरा';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'बंद होने पर: आवाज़ जल्दी शुरू होती है और कमज़ोर कनेक्शन पर भी साफ़ रहती है।';
 }

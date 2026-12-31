@@ -1757,4 +1757,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String privacyCamera(String name) {
     return '$name-কে দেখানো ছবি: শুধু \'দেখান\' চাপলে Google-এর Gemini-তে যায়, কখনো রাখা হয় না।';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return '$name-এর ভিডিও মুখ';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'বন্ধ থাকলে: কণ্ঠ তাড়াতাড়ি শুরু হয় আর দুর্বল সংযোগেও মসৃণ থাকে।';
 }

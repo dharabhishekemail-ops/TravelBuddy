@@ -486,5 +486,7 @@
   "convPhotoChoose": "ছবি বেছে নিন",
   "convPhotoPrompt": "এই ছবিটা দেখে বলো এর মানে কী আর আমার কী করা উচিত।",
   "convPhotoShown": "{name} এটা দেখছে",
-  "privacyCamera": "{name}-কে দেখানো ছবি: শুধু 'দেখান' চাপলে Google-এর Gemini-তে যায়, কখনো রাখা হয় না।"
+  "privacyCamera": "{name}-কে দেখানো ছবি: শুধু 'দেখান' চাপলে Google-এর Gemini-তে যায়, কখনো রাখা হয় না।",
+  "guideVideoFace": "{name}-এর ভিডিও মুখ",
+  "guideVideoFaceHint": "বন্ধ থাকলে: কণ্ঠ তাড়াতাড়ি শুরু হয় আর দুর্বল সংযোগেও মসৃণ থাকে।"
 }

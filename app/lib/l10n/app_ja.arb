@@ -486,5 +486,7 @@
   "convPhotoChoose": "写真を選ぶ",
   "convPhotoPrompt": "この写真を見て、何を意味するか、どうすればいいか教えて。",
   "convPhotoShown": "{name}が見ています",
-  "privacyCamera": "{name}に見せる写真：「見せる」をタップしたときだけ Google の Gemini に送られ、保存されません。"
+  "privacyCamera": "{name}に見せる写真：「見せる」をタップしたときだけ Google の Gemini に送られ、保存されません。",
+  "guideVideoFace": "{name}のビデオ顔",
+  "guideVideoFaceHint": "オフ：声が早く始まり、電波が弱くてもなめらかです。"
 }

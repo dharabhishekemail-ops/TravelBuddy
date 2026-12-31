@@ -486,3 +486,5 @@ convPhotoChoose,Choice: pick a photo from the phone to show the guide.,Choose a 
 convPhotoPrompt,"Sent to the guide with the photo, in the traveler's language; also shown as what the traveler asked.",Look at this photo and tell me what it means and what I should do.,"이 사진을 보고 무슨 뜻인지, 내가 뭘 하면 되는지 알려 줘.",,
 convPhotoShown,Caption above the photo the traveler showed the guide.,{name} is looking at this,{name}이(가) 보고 있어요,,
 privacyCamera,Line on the privacy screen under what leaves the phone.,"Photos you show {name}: sent to Google's Gemini only when you tap Show, never kept.",{name}에게 보여 준 사진: '보여 주기'를 누를 때만 Google Gemini로 보내지며 보관되지 않아요.,,
+guideVideoFace,Switch on the guide's page: show the guide's moving video face in conversations. {name} is the guide.,{name}'s video face,{name}의 영상 얼굴,,
+guideVideoFaceHint,Under the video face switch.,Off: her voice starts sooner and stays smooth on a weak connection.,끄면: 목소리가 더 빨리 시작되고 연결이 약해도 끊기지 않아요.,,

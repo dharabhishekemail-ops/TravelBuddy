@@ -486,5 +486,7 @@
   "convPhotoChoose": "Fotoğraf seç",
   "convPhotoPrompt": "Bu fotoğrafa bak; ne anlama geldiğini ve ne yapmam gerektiğini söyle.",
   "convPhotoShown": "{name} buna bakıyor",
-  "privacyCamera": "{name}'ya gösterdiğiniz fotoğraflar: yalnızca Göster'e dokunduğunuzda Google'ın Gemini'sine gönderilir, asla saklanmaz."
+  "privacyCamera": "{name}'ya gösterdiğiniz fotoğraflar: yalnızca Göster'e dokunduğunuzda Google'ın Gemini'sine gönderilir, asla saklanmaz.",
+  "guideVideoFace": "{name}'nın video yüzü",
+  "guideVideoFaceHint": "Kapalı: sesi daha erken başlar ve zayıf bağlantıda da akıcı kalır."
 }

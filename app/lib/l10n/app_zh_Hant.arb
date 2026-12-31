@@ -486,5 +486,7 @@
   "convPhotoChoose": "選擇照片",
   "convPhotoPrompt": "看看這張照片，告訴我它是什麼意思、我該怎麼做。",
   "convPhotoShown": "{name}正在看這張照片",
-  "privacyCamera": "給{name}看的照片：僅在你點按「給她看」時傳送給 Google 的 Gemini，從不保存。"
+  "privacyCamera": "給{name}看的照片：僅在你點按「給她看」時傳送給 Google 的 Gemini，從不保存。",
+  "guideVideoFace": "{name}的視訊臉孔",
+  "guideVideoFaceHint": "關閉：她的聲音更快開始，訊號弱時也流暢。"
 }

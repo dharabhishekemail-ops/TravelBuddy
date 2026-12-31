@@ -3047,6 +3047,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photos you show {name}: sent to Google\'s Gemini only when you tap Show, never kept.'**
   String privacyCamera(String name);
+
+  /// Switch on the guide's page: show the guide's moving video face in conversations. {name} is the guide.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s video face'**
+  String guideVideoFace(String name);
+
+  /// Under the video face switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: her voice starts sooner and stays smooth on a weak connection.'**
+  String get guideVideoFaceHint;
 }
 
 class _AppLocalizationsDelegate

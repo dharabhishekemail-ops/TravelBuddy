@@ -1689,6 +1689,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String privacyCamera(String name) {
     return '给$name看的照片：仅在你点按“给她看”时发送给 Google 的 Gemini，从不保存。';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return '$name的视频面孔';
+  }
+
+  @override
+  String get guideVideoFaceHint => '关闭：她的声音更快开始，信号弱时也流畅。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3375,4 +3383,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String privacyCamera(String name) {
     return '給$name看的照片：僅在你點按「給她看」時傳送給 Google 的 Gemini，從不保存。';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return '$name的視訊臉孔';
+  }
+
+  @override
+  String get guideVideoFaceHint => '關閉：她的聲音更快開始，訊號弱時也流暢。';
 }

@@ -486,5 +486,7 @@
   "convPhotoChoose": "Pilih foto",
   "convPhotoPrompt": "Lihat foto ini dan beri tahu artinya dan apa yang harus saya lakukan.",
   "convPhotoShown": "{name} sedang melihat ini",
-  "privacyCamera": "Foto yang Anda tunjukkan ke {name}: dikirim ke Gemini dari Google hanya saat Anda mengetuk Tunjukkan, tidak pernah disimpan."
+  "privacyCamera": "Foto yang Anda tunjukkan ke {name}: dikirim ke Gemini dari Google hanya saat Anda mengetuk Tunjukkan, tidak pernah disimpan.",
+  "guideVideoFace": "Wajah video {name}",
+  "guideVideoFaceHint": "Mati: suaranya mulai lebih cepat dan tetap lancar saat sinyal lemah."
 }

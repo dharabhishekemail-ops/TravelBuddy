@@ -486,5 +486,7 @@
   "convPhotoChoose": "Choisir une photo",
   "convPhotoPrompt": "Regarde cette photo et dis-moi ce qu'elle signifie et ce que je dois faire.",
   "convPhotoShown": "{name} regarde ceci",
-  "privacyCamera": "Photos montrées à {name} : envoyées à Gemini de Google seulement quand vous touchez Montrer, jamais conservées."
+  "privacyCamera": "Photos montrées à {name} : envoyées à Gemini de Google seulement quand vous touchez Montrer, jamais conservées.",
+  "guideVideoFace": "Visage vidéo de {name}",
+  "guideVideoFaceHint": "Désactivé : sa voix démarre plus vite et reste fluide avec une connexion faible."
 }

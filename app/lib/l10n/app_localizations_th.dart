@@ -1752,4 +1752,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String privacyCamera(String name) {
     return 'รูปที่ให้$nameดู: ส่งไปยัง Gemini ของ Google เฉพาะเมื่อคุณแตะให้ดู และไม่เก็บไว้';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return 'ใบหน้าวิดีโอของ$name';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'ปิด: เสียงจะเริ่มเร็วขึ้นและลื่นไหลแม้สัญญาณอ่อน';
 }

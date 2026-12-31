@@ -17,6 +17,7 @@ import 'package:travelbuddy/conversation/worker_client.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/app_actions.dart';
 import 'package:travelbuddy/guide/conversation_screen.dart';
+import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/guide/guide_screen.dart';
 import 'package:travelbuddy/guide/visemes.dart';
 import 'package:travelbuddy/guide/guide_face.dart';
@@ -318,6 +319,8 @@ void main() {
     r.live.server(turnDone);
     r.live.server(voice(200)); // her next answer plays
     await settle(tester, r.clock, 1);
+    expect(r.output.fed.length, fed, reason: 'a short start is held briefly');
+    await settle(tester, r.clock, 13); // the quarter-second buffer
     expect(r.output.fed.length, fed + 1);
     // The server hearing the traveler stops her too.
     r.live.server({
@@ -473,6 +476,48 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
+
+  testWidgets('the video face can be switched off: she then speaks from the '
+      'phone, and the choice is remembered', (tester) async {
+    SharedPreferences.setMockInitialValues({'welcome.seen': true});
+    phoneSurface(tester, height: 1600);
+    addTearDown(() {
+      linaServer = null;
+      linaConfig = null;
+    });
+    final a = await actions(tester);
+    late AppSettings settings;
+    await tester.runAsync(() async => settings = await AppSettings.load());
+    expect(settings.videoFace, isTrue, reason: 'on unless switched off');
+    linaServer = FakeWorker().client();
+    linaConfig = () async =>
+        const LiveConfig(enabled: true, model: 'm', faceEnabled: true);
+    await tester.pumpWidget(
+      localized(
+        SettingsScope(
+          settings: settings,
+          child: ActionScope(registry: a, child: const GuideScreen()),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.ensureVisible(find.byKey(const Key('guide-video-face')));
+    await tester.tap(find.byKey(const Key('guide-video-face')));
+    await tester.pump();
+    expect(settings.videoFace, isFalse);
+    await tester.runAsync(() async {
+      expect((await AppSettings.load()).videoFace, isFalse);
+    });
+    await tester.tap(find.byKey(const Key('guide-talk')));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<ConversationScreen>(find.byType(ConversationScreen))
+          .withFace,
+      isFalse,
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
 
   group('tap to talk (INT-01 press-to-speak)', () {
     bool streamEnded(Rig r) => r.live.sent.any(

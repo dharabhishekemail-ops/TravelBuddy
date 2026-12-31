@@ -1760,4 +1760,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String privacyCamera(String name) {
     return 'Ảnh bạn cho $name xem: chỉ gửi tới Gemini của Google khi bạn chạm Cho xem, không bao giờ lưu.';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return 'Khuôn mặt video của $name';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'Tắt: giọng cô ấy bắt đầu sớm hơn và vẫn mượt khi mạng yếu.';
 }

@@ -1776,4 +1776,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String privacyCamera(String name) {
     return 'Фото, которые вы показываете $name: отправляются в Gemini от Google, только когда вы нажимаете «Показать», и не хранятся.';
   }
+
+  @override
+  String guideVideoFace(String name) {
+    return 'Видеолицо $name';
+  }
+
+  @override
+  String get guideVideoFaceHint =>
+      'Выключено: голос начинается быстрее и не прерывается при слабой связи.';
 }

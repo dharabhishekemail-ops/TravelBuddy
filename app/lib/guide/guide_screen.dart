@@ -15,6 +15,7 @@ import 'live_guide_voice.dart';
 import 'visemes.dart';
 import 'guide_profile.dart';
 import 'guide_profile_screen.dart';
+import '../settings/app_settings.dart';
 
 Route<void>? _guideRoute;
 
@@ -437,10 +438,24 @@ class _GuideScreenState extends State<GuideScreen> {
                   openConversation(
                     context,
                     worker: linaServer!,
-                    withFace: _withFace,
+                    withFace:
+                        _withFace &&
+                        (SettingsScope.maybeOf(context)?.videoFace ?? true),
                   );
                 },
               ),
+              // The face can be switched off: her voice then plays straight
+              // from the phone, sooner and smoother on a weak connection.
+              if (_withFace && SettingsScope.maybeOf(context) != null)
+                SwitchListTile(
+                  key: const Key('guide-video-face'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.guideVideoFace(guideNameOf(context))),
+                  subtitle: Text(l.guideVideoFaceHint),
+                  value: SettingsScope.maybeOf(context)!.videoFace,
+                  onChanged: (v) =>
+                      SettingsScope.maybeOf(context)!.setVideoFace(v),
+                ),
             ],
             const SizedBox(height: 16),
             Text(
