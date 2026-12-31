@@ -30,6 +30,7 @@ import '../wallet/wallet_book.dart';
 import 'action_registry.dart';
 import 'stored_changes.dart';
 import '../location/directions.dart';
+import '../location/place_card.dart';
 import '../location/here.dart';
 
 ActionRegistry buildAppActions({
@@ -48,6 +49,7 @@ ActionRegistry buildAppActions({
     ..registerAll(appActions())
     ..registerAll(locationActions(locale ?? () => const Locale('en')))
     ..registerAll(directionsActions())
+    ..registerAll(placeActions(locale ?? () => const Locale('en')))
     ..registerAll(helpActions(trips))
     ..registerAll(tripActions(trips))
     ..registerAll(medicationActions(medication))

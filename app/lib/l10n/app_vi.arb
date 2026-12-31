@@ -500,5 +500,12 @@
   "dirShare": "Chia sẻ lộ trình",
   "dirNote": "Ghi chú của {name}",
   "dirMapsNote": "Bản đồ, giao thông và thời gian mở trong ứng dụng bản đồ của bạn.",
-  "walletShareTip": "Vé trong thư hoặc Tệp: chia sẻ sang TravelBuddy, hoặc cho {name} xem bằng camera."
+  "walletShareTip": "Vé trong thư hoặc Tệp: chia sẻ sang TravelBuddy, hoặc cho {name} xem bằng camera.",
+  "dirMapByGoogle": "Lộ trình: Google",
+  "dirMinutes": "{n} phút",
+  "dirHoursMinutes": "{h} giờ {m} phút",
+  "placeDirections": "Chỉ đường",
+  "placePhotoBy": "Ảnh: {author}",
+  "placePhotosGoogle": "Ảnh và thông tin địa điểm từ Google Maps",
+  "privacyMaps": "Địa điểm và lộ trình {name} hiển thị: tên địa điểm hoặc hai đầu của lộ trình đi qua máy chủ của chúng tôi tới Google Maps, ảnh và bản đồ của Google được tải từ Google; không lưu lại gì."
 }

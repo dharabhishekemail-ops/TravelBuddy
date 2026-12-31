@@ -19,6 +19,7 @@ import '../guide/guide_name.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import 'here.dart' show openHereLink, shareHere;
+import 'route_map.dart';
 
 enum TravelMode { driving, walking, transit, bicycling }
 
@@ -242,6 +243,7 @@ class DirectionsScreen extends StatelessWidget {
               padding: kPagePadding,
               children: [
                 const SizedBox(height: TbSpace.gap),
+                RouteMap(route: route),
                 end(
                   Icons.trip_origin,
                   l.dirFrom,

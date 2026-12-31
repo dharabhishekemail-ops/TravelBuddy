@@ -500,5 +500,12 @@
   "dirShare": "পথ শেয়ার করুন",
   "dirNote": "{name}-এর পরামর্শ",
   "dirMapsNote": "মানচিত্র, লাইভ ট্রাফিক আর সময় আপনার ম্যাপ অ্যাপে খোলে।",
-  "walletShareTip": "মেইল বা ফাইলে থাকা টিকিট TravelBuddy-তে শেয়ার করুন, অথবা ক্যামেরায় {name}-কে দেখান।"
+  "walletShareTip": "মেইল বা ফাইলে থাকা টিকিট TravelBuddy-তে শেয়ার করুন, অথবা ক্যামেরায় {name}-কে দেখান।",
+  "dirMapByGoogle": "পথ: Google",
+  "dirMinutes": "{n} মিনিট",
+  "dirHoursMinutes": "{h} ঘণ্টা {m} মিনিট",
+  "placeDirections": "পথনির্দেশ",
+  "placePhotoBy": "ছবি: {author}",
+  "placePhotosGoogle": "ছবি ও তথ্য: Google Maps",
+  "privacyMaps": "{name} যে জায়গা ও পথ দেখায়: জায়গার নাম বা পথের দুই প্রান্ত আমাদের সার্ভারের মাধ্যমে Google Maps-এ যায়, আর Google-এর ছবি ও মানচিত্র Google থেকে আসে; কিছুই রাখা হয় না।"
 }

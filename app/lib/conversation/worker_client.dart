@@ -76,12 +76,57 @@ class LiveConfig {
     required this.enabled,
     required this.model,
     this.faceEnabled = false,
+    this.placesEnabled = false,
+    this.routesEnabled = false,
   });
   final bool enabled;
   final String model;
 
   /// Lina's video face (a test, WP-28) is switched on on the server.
   final bool faceEnabled;
+
+  /// Google photos of the places Lina recommends (Places API, billed after
+  /// its free allowance) are switched on on the server.
+  final bool placesEnabled;
+
+  /// Route lines for the in-app map (Routes API) are switched on.
+  final bool routesEnabled;
+}
+
+/// A credit Google requires beside each place photo.
+typedef PhotoCredit = ({String name, Uri? link});
+
+/// A place as Google knows it: name, address, position, Maps link, photos.
+class PlaceInfo {
+  const PlaceInfo({
+    required this.name,
+    this.address,
+    this.lat,
+    this.lng,
+    this.mapsLink,
+    this.photos = const [],
+  });
+  final String name;
+  final String? address;
+  final double? lat;
+  final double? lng;
+  final Uri? mapsLink;
+
+  /// Short-lived Google photo addresses with their authors; shown, never
+  /// stored.
+  final List<({Uri image, List<PhotoCredit> credits})> photos;
+}
+
+/// A route's line (Google's encoded polyline), time and distance.
+class RouteInfo {
+  const RouteInfo({
+    required this.polyline,
+    required this.seconds,
+    required this.meters,
+  });
+  final String polyline;
+  final int seconds;
+  final int meters;
 }
 
 /// One video-face session's pass (Simli): single use, to be used at once.
@@ -161,14 +206,18 @@ class WorkerClient {
     if (status == 200) return json;
     final error = json['error'];
     throw WorkerRefused(switch (error) {
-      'live-off' || 'face-off' => LiveRefusal.off,
+      'live-off' ||
+      'face-off' ||
+      'places-off' ||
+      'routes-off' => LiveRefusal.off,
       'not-configured' => LiveRefusal.notConfigured,
       'daily-cap' => LiveRefusal.dailyLimit,
       'install-cap' => LiveRefusal.phoneLimit,
       'address-cap' => LiveRefusal.networkLimit,
       'counter-unavailable' ||
       'model-unavailable' ||
-      'face-unavailable' => LiveRefusal.busy,
+      'face-unavailable' ||
+      'maps-unavailable' => LiveRefusal.busy,
       'no-install' => LiveRefusal.rejected,
       _ => status >= 500 ? LiveRefusal.busy : LiveRefusal.rejected,
     }, error is String ? error : 'HTTP $status');
@@ -178,10 +227,13 @@ class WorkerClient {
     final json = await _call('GET', '/v1/config');
     final live = (json['live'] as Map?)?.cast<String, Object?>() ?? const {};
     final face = (json['face'] as Map?)?.cast<String, Object?>() ?? const {};
+    bool on(String k) => (json[k] as Map?)?['enabled'] == true;
     return LiveConfig(
       enabled: live['enabled'] == true,
       model: live['model'] is String ? live['model']! as String : '',
       faceEnabled: face['enabled'] == true,
+      placesEnabled: on('places'),
+      routesEnabled: on('routes'),
     );
   }
 
@@ -266,6 +318,65 @@ class WorkerClient {
         for (final m in (json['missing'] as List?) ?? const [])
           if (m is String) m,
       ],
+    );
+  }
+
+  /// The place Google finds for [query], or null when it finds none.
+  Future<PlaceInfo?> place(String query, {String? language}) async {
+    final json = await _authed('/v1/place', {
+      'query': query,
+      'language': ?language,
+    });
+    if (json['found'] != true) return null;
+    final loc = (json['location'] as Map?)?.cast<String, Object?>();
+    Uri? https(Object? v) {
+      final u = v is String ? Uri.tryParse(v) : null;
+      return u != null && u.scheme == 'https' ? u : null;
+    }
+
+    return PlaceInfo(
+      name: json['name'] is String ? json['name']! as String : query,
+      address: json['address'] is String ? json['address']! as String : null,
+      lat: (loc?['lat'] as num?)?.toDouble(),
+      lng: (loc?['lng'] as num?)?.toDouble(),
+      mapsLink: https(json['mapsUri']),
+      photos: [
+        for (final p in (json['photos'] as List?) ?? const [])
+          if (p is Map && https(p['uri']) != null)
+            (
+              image: https(p['uri'])!,
+              credits: [
+                for (final c in (p['credits'] as List?) ?? const [])
+                  if (c is Map && c['name'] is String)
+                    (name: c['name']! as String, link: https(c['uri'])),
+              ],
+            ),
+      ],
+    );
+  }
+
+  /// The route between two places (names, or positions as (lat, lng)), or
+  /// null when Google finds none.
+  Future<RouteInfo?> route({
+    required Object origin,
+    required Object destination,
+    required String mode,
+    String? language,
+  }) async {
+    Object end(Object v) =>
+        v is (double, double) ? {'lat': v.$1, 'lng': v.$2} : '$v';
+    final json = await _authed('/v1/route', {
+      'origin': end(origin),
+      'destination': end(destination),
+      'mode': mode,
+      'language': ?language,
+    });
+    final line = json['polyline'];
+    if (json['found'] != true || line is! String || line.isEmpty) return null;
+    return RouteInfo(
+      polyline: line,
+      seconds: json['seconds'] is int ? json['seconds']! as int : 0,
+      meters: json['meters'] is int ? json['meters']! as int : 0,
     );
   }
 }

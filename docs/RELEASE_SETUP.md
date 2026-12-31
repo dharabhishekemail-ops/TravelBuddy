@@ -134,9 +134,50 @@ Now, for Lina's live voice:
    content not used to improve Google's products).  Restrict it to the Generative Language API.  Do not put it
    in GitHub or send it to me: it goes into the Worker as a secret (step D3) when the Worker exists.
 
-Later, with the maps decision (WP-15, WP-20): enable Routes API, Places API (New), Maps SDK for Android and iOS,
-one key restricted to the Worker and one per platform restricted by package name and SHA-1 (Android) and
-bundle ID (iOS).
+Maps (the in-app map and place photos): section G.
+
+## G. Google Maps: the in-app route map and place photos (built 31-Dec-2026, switched off)
+
+Everything is built and tested; nothing is switched on.  Without the steps below the app works as it does today:
+Lina's place cards show the place, her note and buttons for directions and the maps app, and the route opens in
+Google Maps (Apple Maps on an iPhone without it).  Photos and the map inside the app appear only once **all** of
+this is done.  **Money:** Google requires a billing account even for its free allowances (step 2), so this is your
+decision; the caps below keep a month inside the free allowance (Google's global list, read 31-Dec-2026:
+place search "Text Search Pro" 5,000 a month free then USD 32 per 1,000, we cap at 10 a day = 310 a month; place
+photos 1,000 a month free then USD 7 per 1,000, we cap at 30 a day = 930 a month; routes "Compute Routes
+Essentials" 10,000 a month free then USD 5 per 1,000, we cap at 300 a day = 9,300 a month; the map itself is free
+without a map ID, and the app uses none).
+
+1. console.cloud.google.com, the project you choose for this (a new one, `travelbuddy-maps`, keeps it apart from the
+   Gemini project).  APIs & Services > Library: enable **Maps SDK for Android**, **Maps SDK for iOS**,
+   **Places API (New)** and **Routes API**.
+2. Billing: link a billing account to that project (your card; your decision).  **Billing > Budgets & alerts**:
+   one monthly budget, alerts at INR 100 and 500.  A budget only warns.  The hard stops are step 6 and the
+   Worker's own daily caps.
+3. APIs & Services > Credentials > Create credentials > API key, three times:
+   * **"TravelBuddy Android map"**: Application restrictions > Android apps > add package
+     `in.dharabhishek.travelbuddy` with the SHA-1 printed in the Android build log (Actions > Release Android >
+     the newest run > "Signing fingerprint"; once Play signs the app, also add Play's SHA-1 from Play Console >
+     App integrity).  API restrictions: Maps SDK for Android only.
+   * **"TravelBuddy iPhone map"**: Application restrictions > iOS apps > bundle ID `in.dharabhishek.travelbuddy`.
+     API restrictions: Maps SDK for iOS only.
+   * **"TravelBuddy server maps"**: Application restrictions: none (Cloudflare has no fixed address).  API
+     restrictions: Places API (New) and Routes API only.
+4. GitHub > TravelBuddy > Settings > Secrets and variables > Actions > New repository secret:
+   `MAPS_API_KEY_ANDROID` (the Android key) and `MAPS_API_KEY_IOS` (the iPhone key).  The next builds then say
+   "map key: set" (iPhone) and the app can draw the map.  These two keys end up inside the app, which is normal
+   for Google's map keys; the restrictions in step 3 are what protect them.
+5. Cloudflare > Workers > travelbuddy > Settings > Variables and Secrets > Add > Secret: `MAPS_SERVER_KEY` (the
+   server key), as for `GEMINI_API_KEY` in D.  It never goes into the app or GitHub.
+6. Quotas, the hard stop (APIs & Services > each API > Quotas & system limits > edit "per day"):
+   Places API (New): Text Search requests per day **10**, Place Photo requests per day **30**;
+   Routes API: Compute Routes requests per day **300**.
+7. Tell me "maps on": I set `PLACES_ENABLED` and `ROUTES_ENABLED` to "true" in `worker/wrangler.toml` (the
+   Worker's own daily caps there match step 6), deploy, run the smoke test and build both apps.
+
+To switch off at any time: tell me, or set either variable to "false" in Cloudflare; the apps fall back to the
+cards and links at once.  When usage grows past the free allowance, the caps are raised only on your say-so,
+together with talk-time purchases (decision 3).
 
 ## F. Store-wide, before the first submission
 

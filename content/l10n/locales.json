@@ -26,7 +26,9 @@
       "valueNo",
       "budgetSubtotal",
       "budgetTotal",
-      "tripPlan"
+      "tripPlan",
+      "dirMinutes",
+      "dirHoursMinutes"
     ],
     "fr": [
       "emergencyPolice",
@@ -37,19 +39,25 @@
       "walletKindDocument",
       "budgetOpen",
       "budgetTotal",
-      "planSources"
+      "planSources",
+      "dirHoursMinutes",
+      "dirMinutes"
     ],
     "it": [
       "valueNo",
       "walletKindPass",
       "budgetOpen",
       "budgetCardTotal",
-      "costRate"
+      "costRate",
+      "dirMinutes",
+      "dirHoursMinutes"
     ],
     "pt": [
       "fieldCapital",
       "budgetSubtotal",
-      "budgetTotal"
+      "budgetTotal",
+      "dirMinutes",
+      "dirHoursMinutes"
     ],
     "id": [
       "walletKindPass",

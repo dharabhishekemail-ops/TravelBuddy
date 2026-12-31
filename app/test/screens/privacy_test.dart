@@ -176,7 +176,7 @@ void main() {
     expect(countOf('medicines'), '1');
     expect(countOf('memories'), '1');
     expect(find.text('No advertising, no tracking, no analytics.'), findsOne);
-    for (final k in ['lina', 'face', 'server', 'booking']) {
+    for (final k in ['lina', 'face', 'maps', 'server', 'booking']) {
       await tester.scrollUntilVisible(find.byKey(Key('privacy-sent-$k')), 200);
       expect(find.byKey(Key('privacy-sent-$k')), findsOneWidget, reason: k);
     }

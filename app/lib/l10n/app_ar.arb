@@ -500,5 +500,12 @@
   "dirShare": "مشاركة المسار",
   "dirNote": "ملاحظة {name}",
   "dirMapsNote": "تفتح الخريطة وحركة المرور والأوقات في تطبيق الخرائط.",
-  "walletShareTip": "التذاكر في البريد أو الملفات: شاركها مع TravelBuddy، أو أرِها لـ {name} بالكاميرا."
+  "walletShareTip": "التذاكر في البريد أو الملفات: شاركها مع TravelBuddy، أو أرِها لـ {name} بالكاميرا.",
+  "dirMapByGoogle": "المسار: Google",
+  "dirMinutes": "{n} د",
+  "dirHoursMinutes": "{h} س {m} د",
+  "placeDirections": "الاتجاهات",
+  "placePhotoBy": "صورة: {author}",
+  "placePhotosGoogle": "الصور ومعلومات المكان من خرائط Google",
+  "privacyMaps": "الأماكن والمسارات التي تعرضها {name}: يُرسَل اسم المكان أو طرفا المسار عبر خادمنا إلى خرائط Google، وتُحمَّل صور Google وخريطتها من Google؛ ولا يُحفظ شيء."
 }

@@ -500,5 +500,12 @@
   "dirShare": "経路を共有",
   "dirNote": "{name}のメモ",
   "dirMapsNote": "地図・渋滞情報・所要時間はマップアプリで表示されます。",
-  "walletShareTip": "メールやファイルのチケットは TravelBuddy に共有するか、カメラで{name}に見せてください。"
+  "walletShareTip": "メールやファイルのチケットは TravelBuddy に共有するか、カメラで{name}に見せてください。",
+  "dirMapByGoogle": "経路：Google",
+  "dirMinutes": "{n}分",
+  "dirHoursMinutes": "{h}時間{m}分",
+  "placeDirections": "経路",
+  "placePhotoBy": "写真：{author}",
+  "placePhotosGoogle": "写真と情報：Google マップ",
+  "privacyMaps": "{name}が表示する場所と経路：場所の名前や経路の両端は当社サーバー経由で Google マップに送られ、写真と地図は Google から読み込まれます。何も保存されません。"
 }

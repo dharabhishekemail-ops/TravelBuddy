@@ -1814,4 +1814,33 @@ class AppLocalizationsId extends AppLocalizations {
   String walletShareTip(String name) {
     return 'Tiket di email atau File: bagikan ke TravelBuddy, atau tunjukkan ke $name dengan kamera.';
   }
+
+  @override
+  String get dirMapByGoogle => 'Rute: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n mnt';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h j $m mnt';
+  }
+
+  @override
+  String get placeDirections => 'Rute';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'Foto: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => 'Foto dan info tempat dari Google Maps';
+
+  @override
+  String privacyMaps(String name) {
+    return 'Tempat dan rute yang ditampilkan $name: nama tempat atau kedua ujung rute dikirim lewat server kami ke Google Maps, dan foto serta peta Google dimuat dari Google; tidak ada yang disimpan.';
+  }
 }

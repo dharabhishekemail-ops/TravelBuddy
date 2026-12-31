@@ -1826,4 +1826,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String walletShareTip(String name) {
     return 'Билеты в почте или файлах: поделитесь ими с TravelBuddy или покажите $name камерой.';
   }
+
+  @override
+  String get dirMapByGoogle => 'Маршрут: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n мин';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h ч $m мин';
+  }
+
+  @override
+  String get placeDirections => 'Маршрут';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'Фото: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => 'Фото и сведения о месте: Google Карты';
+
+  @override
+  String privacyMaps(String name) {
+    return 'Места и маршруты, которые показывает $name: название места или начало и конец маршрута передаются через наш сервер в Google Карты, а фото и карта загружаются из Google; ничего не хранится.';
+  }
 }

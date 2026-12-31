@@ -1,6 +1,7 @@
 package com.travelbuddy.travelbuddy
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
@@ -39,7 +40,8 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun receive(intent: Intent?): Boolean {
-        val uri: Uri = when (intent?.action) {
+        if (intent == null) return false
+        val uri: Uri = when (intent.action) {
             Intent.ACTION_SEND ->
                 if (Build.VERSION.SDK_INT >= 33) {
                     intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
@@ -123,6 +125,22 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        // The in-app map: Google's map stops the app without a key, so the app asks first (route_map.dart).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "travelbuddy/maps")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "ready") {
+                    result.notImplemented()
+                } else {
+                    val key = try {
+                        @Suppress("DEPRECATION")
+                        packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA)
+                            .metaData?.getString("com.google.android.geo.API_KEY")
+                    } catch (e: Exception) {
+                        null
+                    }
+                    result.success(!key.isNullOrBlank())
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "travelbuddy/audio_focus")
             .setMethodCallHandler { call, result ->
                 val audio = getSystemService(AUDIO_SERVICE) as AudioManager

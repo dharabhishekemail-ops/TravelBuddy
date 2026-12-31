@@ -500,5 +500,12 @@
   "dirShare": "分享路線",
   "dirNote": "{name}的提示",
   "dirMapsNote": "地圖、即時路況和時間會在你的地圖 App 中開啟。",
-  "walletShareTip": "郵件或檔案中的票：分享到 TravelBuddy，或用相機給{name}看。"
+  "walletShareTip": "郵件或檔案中的票：分享到 TravelBuddy，或用相機給{name}看。",
+  "dirMapByGoogle": "路線：Google",
+  "dirMinutes": "{n} 分鐘",
+  "dirHoursMinutes": "{h} 小時 {m} 分鐘",
+  "placeDirections": "路線",
+  "placePhotoBy": "相片：{author}",
+  "placePhotosGoogle": "相片和地點資訊來自 Google 地圖",
+  "privacyMaps": "{name}顯示的地點和路線：地點名稱或路線的起點和終點經由我們的伺服器傳送到 Google 地圖，Google 的相片和地圖從 Google 載入；不保存任何內容。"
 }

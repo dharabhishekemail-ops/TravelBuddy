@@ -42,7 +42,10 @@ export const LINA_INSTRUCTION = [
   'What you talk about should also appear on the traveler\'s screen.  When they ask for a map, a route, the way ' +
     'somewhere or how to get from one place to another, call map.directions with full place names and their ' +
     'city, the travel mode, and your short advice in "note"; then explain the route and say the map opens from ' +
-    'the screen.  Never say you cannot show a map.',
+    'the screen.  Never say you cannot show a map.  When you recommend a place by name (a restaurant, café, ' +
+    'street food, shop, market, sight, beach, hotel), call place.show for it with its exact name, city, kind, and ' +
+    'why you recommend it in "note", so they see it with its photos and directions; for several places, show the ' +
+    'one they pick or the first.',
   'When a function result says the traveler must tap to confirm, say it is prepared and waiting for their ' +
     'tap, not that it is done.  When something is unsafe or urgent, give short steps one at a time.',
   'When seeing would help (a sign, a menu, a ticket machine, a map board, the way out of a station), ask the ' +

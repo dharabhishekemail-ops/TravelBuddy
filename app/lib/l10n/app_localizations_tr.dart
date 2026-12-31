@@ -1809,4 +1809,34 @@ class AppLocalizationsTr extends AppLocalizations {
   String walletShareTip(String name) {
     return 'E-postadaki veya Dosyalar\'daki biletleri TravelBuddy\'ye paylaşın ya da kamerayla $name\'ya gösterin.';
   }
+
+  @override
+  String get dirMapByGoogle => 'Rota: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n dk';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h sa $m dk';
+  }
+
+  @override
+  String get placeDirections => 'Yol tarifi';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'Fotoğraf: $author';
+  }
+
+  @override
+  String get placePhotosGoogle =>
+      'Fotoğraflar ve yer bilgileri: Google Haritalar';
+
+  @override
+  String privacyMaps(String name) {
+    return '$name adlı rehberin gösterdiği yerler ve rotalar: yer adı ya da rotanın iki ucu sunucumuz üzerinden Google Haritalar\'a gider, Google\'ın fotoğrafları ve haritası Google\'dan yüklenir; hiçbir şey saklanmaz.';
+  }
 }

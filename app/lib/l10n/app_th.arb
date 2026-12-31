@@ -500,5 +500,12 @@
   "dirShare": "แชร์เส้นทาง",
   "dirNote": "บันทึกของ{name}",
   "dirMapsNote": "แผนที่ การจราจร และเวลาจะเปิดในแอปแผนที่ของคุณ",
-  "walletShareTip": "ตั๋วในอีเมลหรือไฟล์: แชร์ไปที่ TravelBuddy หรือให้{name}ดูผ่านกล้อง"
+  "walletShareTip": "ตั๋วในอีเมลหรือไฟล์: แชร์ไปที่ TravelBuddy หรือให้{name}ดูผ่านกล้อง",
+  "dirMapByGoogle": "เส้นทาง: Google",
+  "dirMinutes": "{n} นาที",
+  "dirHoursMinutes": "{h} ชม. {m} นาที",
+  "placeDirections": "เส้นทาง",
+  "placePhotoBy": "ภาพ: {author}",
+  "placePhotosGoogle": "ภาพและข้อมูลสถานที่จาก Google Maps",
+  "privacyMaps": "สถานที่และเส้นทางที่ {name} แสดง: ชื่อสถานที่หรือจุดต้นและปลายของเส้นทางส่งผ่านเซิร์ฟเวอร์ของเราไปยัง Google Maps และภาพกับแผนที่ของ Google โหลดจาก Google ไม่มีการเก็บข้อมูลใด ๆ"
 }

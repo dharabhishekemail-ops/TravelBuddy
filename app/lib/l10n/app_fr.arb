@@ -500,5 +500,12 @@
   "dirShare": "Partager l'itinéraire",
   "dirNote": "Note de {name}",
   "dirMapsNote": "La carte, le trafic et les durées s'ouvrent dans votre app de cartes.",
-  "walletShareTip": "Billets dans Mail ou Fichiers : partagez-les vers TravelBuddy ou montrez-les à {name} avec la caméra."
+  "walletShareTip": "Billets dans Mail ou Fichiers : partagez-les vers TravelBuddy ou montrez-les à {name} avec la caméra.",
+  "dirMapByGoogle": "Itinéraire : Google",
+  "dirMinutes": "{n} min",
+  "dirHoursMinutes": "{h} h {m} min",
+  "placeDirections": "Itinéraire",
+  "placePhotoBy": "Photo : {author}",
+  "placePhotosGoogle": "Photos et informations de Google Maps",
+  "privacyMaps": "Lieux et itinéraires que {name} affiche : le nom du lieu ou les deux extrémités d'un itinéraire passent par notre serveur vers Google Maps, et les photos et la carte de Google se chargent depuis Google ; rien n'est conservé."
 }

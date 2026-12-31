@@ -1760,4 +1760,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String walletShareTip(String name) {
     return '메일이나 파일에 있는 티켓은 TravelBuddy로 공유하거나 카메라로 $name에게 보여 주세요.';
   }
+
+  @override
+  String get dirMapByGoogle => '경로: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n분';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h시간 $m분';
+  }
+
+  @override
+  String get placeDirections => '길찾기';
+
+  @override
+  String placePhotoBy(String author) {
+    return '사진: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => '사진 및 장소 정보: Google 지도';
+
+  @override
+  String privacyMaps(String name) {
+    return '$name이(가) 보여 주는 장소와 경로: 장소 이름이나 경로의 양 끝은 당사 서버를 거쳐 Google 지도로 전송되고, Google의 사진과 지도는 Google에서 불러옵니다. 아무것도 보관하지 않습니다.';
+  }
 }

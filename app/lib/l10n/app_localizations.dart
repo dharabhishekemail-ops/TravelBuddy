@@ -3131,6 +3131,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tickets in Mail or Files: share them to TravelBuddy, or show them to {name} with the camera.'**
   String walletShareTip(String name);
+
+  /// Credit under the in-app map's route line.
+  ///
+  /// In en, this message translates to:
+  /// **'Route: Google'**
+  String get dirMapByGoogle;
+
+  /// Travel time in minutes, short.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String dirMinutes(int n);
+
+  /// Travel time in hours and minutes, short.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String dirHoursMinutes(int h, int m);
+
+  /// Button on a place card: show the route there.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get placeDirections;
+
+  /// Credit under a place photo (required by Google). {author} is the photographer's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {author}'**
+  String placePhotoBy(String author);
+
+  /// Credit at the bottom of a place card.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos and place details from Google Maps'**
+  String get placePhotosGoogle;
+
+  /// Privacy screen: what leaves the phone for place photos and the in-app map.
+  ///
+  /// In en, this message translates to:
+  /// **'Places and routes {name} shows: the place name or the two ends of a route go through our server to Google Maps, and Google\'s photos and map load from Google; nothing is kept.'**
+  String privacyMaps(String name);
 }
 
 class _AppLocalizationsDelegate

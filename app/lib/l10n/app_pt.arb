@@ -500,5 +500,12 @@
   "dirShare": "Compartilhar rota",
   "dirNote": "Dica da {name}",
   "dirMapsNote": "O mapa, o trânsito e os tempos abrem no seu app de mapas.",
-  "walletShareTip": "Bilhetes no e-mail ou em Arquivos: compartilhe com o TravelBuddy ou mostre à {name} com a câmera."
+  "walletShareTip": "Bilhetes no e-mail ou em Arquivos: compartilhe com o TravelBuddy ou mostre à {name} com a câmera.",
+  "dirMapByGoogle": "Rota: Google",
+  "dirMinutes": "{n} min",
+  "dirHoursMinutes": "{h} h {m} min",
+  "placeDirections": "Rotas",
+  "placePhotoBy": "Foto: {author}",
+  "placePhotosGoogle": "Fotos e informações do Google Maps",
+  "privacyMaps": "Lugares e rotas que {name} mostra: o nome do lugar ou as duas pontas de uma rota passam pelo nosso servidor até o Google Maps, e as fotos e o mapa do Google são carregados do Google; nada é guardado."
 }

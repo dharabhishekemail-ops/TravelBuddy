@@ -5,6 +5,8 @@
 //   POST /v1/install        a signed install token for this phone
 //   POST /v1/live/token     a locked, short-lived Gemini Live token for one conversation with Lina
 //   POST /v1/face/token     a short-lived Simli session token: Lina's video face for one conversation
+//   POST /v1/place          a place Lina recommends: name, address, Maps link, Google photos (off until keyed)
+//   POST /v1/route          a route's line, time and distance for the in-app map (off until keyed)
 //
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
@@ -13,6 +15,7 @@ import { installOf, newInstall } from './install.js';
 import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
 import { SchemaError, pickTools } from './schema.js';
+import { PlacesError, checkPlace, checkRoute, findPlace, findRoute } from './places.js';
 
 // The Durable Object class must be exported by the Worker's main module.
 export { Usage };
@@ -52,6 +55,14 @@ export function settings(env) {
     faceDailyCap: intVar(env.FACE_DAILY_SESSIONS, 0),
     faceInstallCap: intVar(env.FACE_INSTALL_DAILY_SESSIONS, 0),
     faceSeconds: Math.min(intVar(env.FACE_SESSION_SECONDS, 0), 1800),
+    // Places (photos of what Lina recommends) and routes (the in-app map's line): Google Maps Platform, billed
+    // after its free monthly allowance; off unless exactly "true" and MAPS_SERVER_KEY is set.
+    placesEnabled: env.PLACES_ENABLED === 'true' && Boolean(env.MAPS_SERVER_KEY),
+    placesDailyCap: intVar(env.PLACES_DAILY, 0),
+    placesInstallCap: intVar(env.PLACES_INSTALL_DAILY, 0),
+    routesEnabled: env.ROUTES_ENABLED === 'true' && Boolean(env.MAPS_SERVER_KEY),
+    routesDailyCap: intVar(env.ROUTES_DAILY, 0),
+    routesInstallCap: intVar(env.ROUTES_INSTALL_DAILY, 0),
   };
 }
 
@@ -81,10 +92,15 @@ const REFUSED = {
   ip: [429, 'address-cap', 'Too many requests from this network today.'],
   face: [429, 'daily-cap', 'Lina\'s video face has reached today\'s limit. Try again tomorrow.'],
   faceinstall: [429, 'install-cap', 'This phone has used today\'s video face sessions.'],
+  places: [429, 'daily-cap', 'Place photos have reached today\'s limit. Try again tomorrow.'],
+  placesinstall: [429, 'install-cap', 'This phone has used today\'s place photos.'],
+  routes: [429, 'daily-cap', 'Routes on the map have reached today\'s limit. Try again tomorrow.'],
+  routesinstall: [429, 'install-cap', 'This phone has used today\'s routes on the map.'],
 };
 
 function refused(key) {
-  const [status, error, message] = REFUSED[key.split(':')[0]];
+  // Every counted key has its message; an unknown one still answers "limit reached", never a crash.
+  const [status, error, message] = REFUSED[key.split(':')[0]] ?? [429, 'cap', 'Today\'s limit is reached.'];
   return problem(status, error, message);
 }
 
@@ -209,6 +225,51 @@ async function faceToken(request, env, deps) {
   }
 }
 
+// A place or a route: install checked, counted for today (all, this install, this network), then Google.
+async function maps(request, env, deps, kind) {
+  const s = settings(env);
+  const on = kind === 'place' ? s.placesEnabled : s.routesEnabled;
+  if (!on) return problem(503, `${kind}s-off`, kind === 'place' ? 'Place photos are switched off for now.'
+    : 'Routes on the map are switched off for now.');
+  if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
+    return problem(503, 'not-configured', 'The server is not set up for this yet.');
+  }
+  const install = await installFrom(request, env, deps);
+  if (!install) return problem(401, 'no-install', 'Register this install (again).');
+  const { body, error } = await readJson(request);
+  if (error) return error;
+  let checked;
+  try {
+    checked = kind === 'place' ? checkPlace(body) : checkRoute(body);
+  } catch (e) {
+    if (e instanceof PlacesError) return problem(e.status, `bad-${kind}`, e.message);
+    throw e;
+  }
+  const now = deps.now();
+  const entries = kind === 'place'
+    ? [{ key: 'places', cap: s.placesDailyCap }, { key: `placesinstall:${install}`, cap: s.placesInstallCap },
+      { key: `ip:${addressOf(request)}:places`, cap: s.placesInstallCap * 2 }]
+    : [{ key: 'routes', cap: s.routesDailyCap }, { key: `routesinstall:${install}`, cap: s.routesInstallCap },
+      { key: `ip:${addressOf(request)}:routes`, cap: s.routesInstallCap * 2 }];
+  let taken;
+  try {
+    taken = await take(env.USAGE, entries, now);
+  } catch {
+    return problem(503, 'counter-unavailable', 'Busy. Try again in a moment.');
+  }
+  if (!taken.ok) return refused(taken.key);
+  try {
+    const found = kind === 'place'
+      ? await findPlace(env.MAPS_SERVER_KEY, checked, deps.fetch)
+      : await findRoute(env.MAPS_SERVER_KEY, checked, deps.fetch);
+    return json(200, found);
+  } catch (e) {
+    await give(env.USAGE, entries.map((x) => x.key), now).catch(() => {});
+    if (e instanceof PlacesError) return problem(e.status, 'maps-unavailable', e.message);
+    throw e;
+  }
+}
+
 export async function handle(request, env, deps = {}) {
   const d = { fetch: deps.fetch ?? fetch, now: deps.now ?? Date.now };
   const url = new URL(request.url);
@@ -223,11 +284,13 @@ export async function handle(request, env, deps = {}) {
           installs: Boolean(env.INSTALL_SIGNING_KEY),
           usage: Boolean(env.USAGE),
           face: Boolean(env.SIMLI_API_KEY),
+          maps: Boolean(env.MAPS_SERVER_KEY),
         },
       });
     case 'GET /v1/config': {
       const s = settings(env);
-      return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled } });
+      return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled },
+        places: { enabled: s.placesEnabled }, routes: { enabled: s.routesEnabled } });
     }
     case 'POST /v1/install': {
       if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
@@ -249,8 +312,13 @@ export async function handle(request, env, deps = {}) {
       return liveToken(request, env, d);
     case 'POST /v1/face/token':
       return faceToken(request, env, d);
+    case 'POST /v1/place':
+      return maps(request, env, d, 'place');
+    case 'POST /v1/route':
+      return maps(request, env, d, 'route');
     default: {
-      const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token', '/v1/face/token'];
+      const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token', '/v1/face/token', '/v1/place',
+        '/v1/route'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

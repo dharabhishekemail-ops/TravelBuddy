@@ -29,6 +29,7 @@ import '../theme/tb_theme.dart';
 import '../wallet/wallet_screens.dart';
 import '../trips/plan_screen.dart';
 import '../location/directions.dart';
+import '../location/place_card.dart';
 import '../wallet/incoming_tickets.dart';
 import '../location/here.dart';
 
@@ -197,6 +198,8 @@ class _HomeShellState extends State<HomeShell> {
           push(const HereScreen());
         case AppScreen.directions:
           push(const DirectionsScreen());
+        case AppScreen.place:
+          push(const PlaceScreen());
         case AppScreen.tripPlan:
           // A trip without a plan (or an unknown one) shows the trips.
           if (id != null && TripScope.of(context).trip(id)?.plan != null) {

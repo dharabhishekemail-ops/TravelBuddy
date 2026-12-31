@@ -33,6 +33,7 @@ when a library that collects data is used without the matching declaration in th
 | record | BSD-3 | microphone for Talk with Lina | privacy manifest; microphone purpose text; RECORD_AUDIO on Android; audio declared in our manifest | - |
 | geolocator | MIT (Baseflow) | where the traveler is, only when they or Lina ask (30-Dec-2026) | privacy manifest; when-in-use location purpose text in 18 languages; ACCESS_COARSE/FINE_LOCATION on Android; precise location declared in our manifest; never in the background | - |
 | geocoding | MIT (Baseflow) | the phone's own geocoder turns a position into a place name (no key, no cost) | privacy manifest | - |
+| google_maps_flutter (+ Google Maps SDK for Android and iOS 9) | BSD-3 (plugin); Google Maps Platform Terms (SDKs) | the route drawn on a live map inside the app, 31-Dec-2026 | privacy manifests in the plugin and in Google's SDK (Swift Package Manager, iOS 15); Google's terms require its logo and credits on the map (the SDK draws them) and the photographer credits beside place photos (place_card.dart); the map loads without a map ID, which keeps the Maps SDK itself free (Dynamic Maps is billed only with a map ID); the map is drawn only when the build has a key (otherwise Google's SDK stops the app), so builds without the secret are safe | Android minSdk 24, the same as the app's; the iOS SDK major version (9) is pinned by the plugin |
 
 ## Evidence
 

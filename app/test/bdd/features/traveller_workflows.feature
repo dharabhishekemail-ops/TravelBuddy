@@ -198,3 +198,19 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
       | locale | device      |
       | bn-IN  | small phone |
       | en     | tablet      |
+
+  @HUM-01 @LOC-04 @ACC-03
+  Scenario Outline: "Where can I get a good coffee in Pondicherry?": the café Lina recommends is on screen with its photos
+    Given my phone is set to "<locale>"
+    And the phone is a <device>
+    And Google has photos of "Le Café"
+    And the app is open
+    When Lina's action shows "Le Café" in "Puducherry" as a café she recommends
+    Then the screen shows "Le Café" with its photos and the photographer's credit
+    And nothing on the screen is cut off
+    And the café's directions open from the screen
+
+    Examples:
+      | locale | device      |
+      | hi-IN  | small phone |
+      | ja     | tablet      |

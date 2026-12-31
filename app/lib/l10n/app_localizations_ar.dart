@@ -1816,4 +1816,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String walletShareTip(String name) {
     return 'التذاكر في البريد أو الملفات: شاركها مع TravelBuddy، أو أرِها لـ $name بالكاميرا.';
   }
+
+  @override
+  String get dirMapByGoogle => 'المسار: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n د';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h س $m د';
+  }
+
+  @override
+  String get placeDirections => 'الاتجاهات';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'صورة: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => 'الصور ومعلومات المكان من خرائط Google';
+
+  @override
+  String privacyMaps(String name) {
+    return 'الأماكن والمسارات التي تعرضها $name: يُرسَل اسم المكان أو طرفا المسار عبر خادمنا إلى خرائط Google، وتُحمَّل صور Google وخريطتها من Google؛ ولا يُحفظ شيء.';
+  }
 }

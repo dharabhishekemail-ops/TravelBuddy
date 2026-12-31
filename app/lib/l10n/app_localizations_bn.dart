@@ -1807,4 +1807,33 @@ class AppLocalizationsBn extends AppLocalizations {
   String walletShareTip(String name) {
     return 'মেইল বা ফাইলে থাকা টিকিট TravelBuddy-তে শেয়ার করুন, অথবা ক্যামেরায় $name-কে দেখান।';
   }
+
+  @override
+  String get dirMapByGoogle => 'পথ: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n মিনিট';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h ঘণ্টা $m মিনিট';
+  }
+
+  @override
+  String get placeDirections => 'পথনির্দেশ';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'ছবি: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => 'ছবি ও তথ্য: Google Maps';
+
+  @override
+  String privacyMaps(String name) {
+    return '$name যে জায়গা ও পথ দেখায়: জায়গার নাম বা পথের দুই প্রান্ত আমাদের সার্ভারের মাধ্যমে Google Maps-এ যায়, আর Google-এর ছবি ও মানচিত্র Google থেকে আসে; কিছুই রাখা হয় না।';
+  }
 }

@@ -130,6 +130,84 @@ final workflowSteps = <StepDef>[
     expect(opened.single.path, '/maps/dir/');
     expect(opened.single.queryParameters['travelmode'], 'driving');
   }),
+  StepDef(RegExp(r'^Google has photos of "(.+)"$'), (t, a) async {
+    placeLookup = (q, lang) async => PlaceInfo(
+      name: a[0],
+      address: 'Goubert Ave, White Town, Puducherry 605001',
+      photos: [
+        for (var i = 0; i < 3; i++)
+          (
+            image: Uri.parse('https://lh3.googleusercontent.com/p$i'),
+            credits: [(name: 'Asha $i', link: null)],
+          ),
+      ],
+    );
+    addTearDown(() {
+      placeLookup = null;
+      placeState
+        ..ask = null
+        ..info = null
+        ..looking = false;
+    });
+  }),
+  StepDef(
+    RegExp(
+      r'''^Lina's action shows "(.+)" in "(.+)" as a café she recommends$''',
+    ),
+    (t, a) async {
+      final o = await actions(t).invoke('place.show', {
+        'name': a[0],
+        'city': a[1],
+        'kind': 'cafe',
+        'note': 'On the seafront; filter coffee and fresh croissants.',
+      }, origin: ActionOrigin.model);
+      w.liveDone = o is ActionDone ? o : null;
+      expect(w.liveDone, isNotNull);
+      // The slideshow never settles: let the page arrive frame by frame.
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 150));
+      }
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'''^the screen shows "(.+)" with its photos and the photographer's credit$''',
+    ),
+    (t, a) async {
+      expect(find.byType(PlaceScreen).hitTestable(), findsOneWidget);
+      expect(t.widget<Text>(find.byKey(const Key('place-name'))).data, a[0]);
+      expect(find.byKey(const Key('place-photos')), findsOneWidget);
+      expect(find.byKey(const Key('place-photo-credit')), findsOneWidget);
+      expect(find.textContaining('Asha 0'), findsOneWidget);
+    },
+  ),
+  StepDef(RegExp(r'''^the café's directions open from the screen$'''), (
+    t,
+    a,
+  ) async {
+    addTearDown(() => directionsState.route = null);
+    await t.scrollUntilVisible(
+      find.byKey(const Key('place-directions')),
+      200,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(const Key('place-name')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await t.tap(find.byKey(const Key('place-directions')));
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 150));
+    }
+    expect(find.byType(DirectionsScreen).hitTestable(), findsOneWidget);
+    expect(
+      t.widget<Text>(find.byKey(const Key('dir-to'))).data,
+      'Le Café, Goubert Ave, White Town, Puducherry 605001',
+    );
+    // Leaving the screens stops the slideshow's timer.
+    await t.pumpWidget(const SizedBox());
+  }),
   StepDef(RegExp(r'^my phone is at Dum Dum, Kolkata$'), (t, a) async {
     locator = _FakeLocator(
       Here(

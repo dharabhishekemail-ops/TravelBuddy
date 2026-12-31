@@ -500,5 +500,12 @@
   "dirShare": "Route teilen",
   "dirNote": "Hinweis von {name}",
   "dirMapsNote": "Karte, Verkehrslage und Zeiten öffnen sich in deiner Karten-App.",
-  "walletShareTip": "Tickets in Mail oder Dateien: an TravelBuddy teilen oder {name} mit der Kamera zeigen."
+  "walletShareTip": "Tickets in Mail oder Dateien: an TravelBuddy teilen oder {name} mit der Kamera zeigen.",
+  "dirMapByGoogle": "Route von Google",
+  "dirMinutes": "{n} Min.",
+  "dirHoursMinutes": "{h} Std. {m} Min.",
+  "placeDirections": "Route",
+  "placePhotoBy": "Foto: {author}",
+  "placePhotosGoogle": "Fotos und Ortsinfos von Google Maps",
+  "privacyMaps": "Orte und Routen, die {name} zeigt: Der Ortsname oder die beiden Enden einer Route gehen über unseren Server an Google Maps, Googles Fotos und Karte werden von Google geladen; nichts wird gespeichert."
 }

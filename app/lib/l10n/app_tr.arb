@@ -500,5 +500,12 @@
   "dirShare": "Rotayı paylaş",
   "dirNote": "{name}'nın notu",
   "dirMapsNote": "Harita, trafik ve süreler harita uygulamanızda açılır.",
-  "walletShareTip": "E-postadaki veya Dosyalar'daki biletleri TravelBuddy'ye paylaşın ya da kamerayla {name}'ya gösterin."
+  "walletShareTip": "E-postadaki veya Dosyalar'daki biletleri TravelBuddy'ye paylaşın ya da kamerayla {name}'ya gösterin.",
+  "dirMapByGoogle": "Rota: Google",
+  "dirMinutes": "{n} dk",
+  "dirHoursMinutes": "{h} sa {m} dk",
+  "placeDirections": "Yol tarifi",
+  "placePhotoBy": "Fotoğraf: {author}",
+  "placePhotosGoogle": "Fotoğraflar ve yer bilgileri: Google Haritalar",
+  "privacyMaps": "{name} adlı rehberin gösterdiği yerler ve rotalar: yer adı ya da rotanın iki ucu sunucumuz üzerinden Google Haritalar'a gider, Google'ın fotoğrafları ve haritası Google'dan yüklenir; hiçbir şey saklanmaz."
 }

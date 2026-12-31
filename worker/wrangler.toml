@@ -39,6 +39,16 @@ FACE_SESSION_SECONDS = "180"
 # 25-Dec-2026.  Not a secret.  Unset would mean Simli's preset face.
 SIMLI_FACE_ID = "cf841549-a72b-46fd-8c03-f363e61b0b89"
 
+# Places (photos of what Lina recommends) and routes (the in-app map's line): Google Maps Platform, free up to
+# its monthly allowance, then billed.  Off until Abhishek has a billing-linked key in MAPS_SERVER_KEY (a Worker
+# secret) and says yes; these daily caps keep a month inside the free allowance (RELEASE_SETUP G).
+PLACES_ENABLED = "false"
+PLACES_DAILY = "10"
+PLACES_INSTALL_DAILY = "6"
+ROUTES_ENABLED = "false"
+ROUTES_DAILY = "300"
+ROUTES_INSTALL_DAILY = "50"
+
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]
 name = "USAGE"

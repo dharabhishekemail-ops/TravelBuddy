@@ -96,6 +96,13 @@ jobs:
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "number=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
 
+      - name: The in-app map's key (RELEASE_SETUP G); without the secret the map stays off
+        working-directory: app/ios/Flutter
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY_IOS }}
+        run: |
+          if [ -n "$MAPS_API_KEY" ]; then printf 'MAPS_API_KEY = %s\n' "$MAPS_API_KEY" > Maps.xcconfig; echo "map key: set"; else echo "map key: none"; fi
+
       - name: Flutter build (compiles Dart and frameworks, no signing yet)
         working-directory: app
         run: |

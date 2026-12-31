@@ -62,6 +62,9 @@ APPROVED_PACKAGES = {
     "geolocator": "MIT, Baseflow; where the traveler is, only when they or Lina ask (when in use); privacy manifest",
     "geocoding": "MIT, Baseflow; the phone's own geocoder (no key, no cost) turns a position into a place name; "
     "privacy manifest",
+    "google_maps_flutter": "BSD-3-Clause, Flutter team, over Google's own Maps SDKs (Swift Package Manager on iOS, "
+    "privacy manifests in both); the in-app route map, drawn only when the build has a key and the server has routes "
+    "on (RELEASE_SETUP G)",
 }
 
 # Data the privacy manifest must declare while a package that collects it is used (NSPrivacyCollectedDataTypes).

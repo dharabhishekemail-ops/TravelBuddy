@@ -500,5 +500,12 @@
   "dirShare": "Bagikan rute",
   "dirNote": "Catatan {name}",
   "dirMapsNote": "Peta, lalu lintas, dan waktu terbuka di aplikasi peta Anda.",
-  "walletShareTip": "Tiket di email atau File: bagikan ke TravelBuddy, atau tunjukkan ke {name} dengan kamera."
+  "walletShareTip": "Tiket di email atau File: bagikan ke TravelBuddy, atau tunjukkan ke {name} dengan kamera.",
+  "dirMapByGoogle": "Rute: Google",
+  "dirMinutes": "{n} mnt",
+  "dirHoursMinutes": "{h} j {m} mnt",
+  "placeDirections": "Rute",
+  "placePhotoBy": "Foto: {author}",
+  "placePhotosGoogle": "Foto dan info tempat dari Google Maps",
+  "privacyMaps": "Tempat dan rute yang ditampilkan {name}: nama tempat atau kedua ujung rute dikirim lewat server kami ke Google Maps, dan foto serta peta Google dimuat dari Google; tidak ada yang disimpan."
 }

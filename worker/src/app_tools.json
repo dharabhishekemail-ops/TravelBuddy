@@ -28,7 +28,8 @@
             "settings",
             "country",
             "here",
-            "directions"
+            "directions",
+            "place"
           ],
           "description": "The screen to open."
         },
@@ -82,6 +83,48 @@
       },
       "required": [
         "to"
+      ]
+    }
+  },
+  {
+    "name": "place.show",
+    "description": "Shows a place you recommend on screen - a restaurant, café, street food stall, shop, market, sight, museum, beach, hotel - with its photos where available and buttons for directions and the maps app.  Call it for each place you suggest by name, so the traveler sees it as well as hears it.  Give the exact name and the city.  Put why you recommend it (what to try, when to go, rough price) in \"note\".",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The place's name as locals and maps know it."
+        },
+        "city": {
+          "type": "string",
+          "description": "Its city or area."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "restaurant",
+            "cafe",
+            "street",
+            "shop",
+            "market",
+            "sight",
+            "museum",
+            "nature",
+            "beach",
+            "hotel",
+            "nightlife",
+            "other"
+          ],
+          "description": "What it is."
+        },
+        "note": {
+          "type": "string",
+          "description": "Why you recommend it, in the traveler's language."
+        }
+      },
+      "required": [
+        "name"
       ]
     }
   },

@@ -46,7 +46,9 @@ import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/trips/expenses_screen.dart';
 import 'package:travelbuddy/trips/plan_screen.dart';
+import 'package:travelbuddy/conversation/worker_client.dart';
 import 'package:travelbuddy/location/directions.dart';
+import 'package:travelbuddy/location/place_card.dart';
 import 'package:travelbuddy/location/here.dart';
 
 import 'sim_lina.dart';

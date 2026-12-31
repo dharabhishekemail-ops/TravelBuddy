@@ -500,5 +500,12 @@
   "dirShare": "Condividi percorso",
   "dirNote": "Nota di {name}",
   "dirMapsNote": "Mappa, traffico e tempi si aprono nella tua app di mappe.",
-  "walletShareTip": "Biglietti in Mail o File: condividili con TravelBuddy o mostrali a {name} con la fotocamera."
+  "walletShareTip": "Biglietti in Mail o File: condividili con TravelBuddy o mostrali a {name} con la fotocamera.",
+  "dirMapByGoogle": "Percorso: Google",
+  "dirMinutes": "{n} min",
+  "dirHoursMinutes": "{h} h {m} min",
+  "placeDirections": "Indicazioni",
+  "placePhotoBy": "Foto: {author}",
+  "placePhotosGoogle": "Foto e informazioni da Google Maps",
+  "privacyMaps": "Luoghi e percorsi che {name} mostra: il nome del luogo o i due estremi di un percorso passano dal nostro server a Google Maps, e le foto e la mappa di Google si caricano da Google; non viene conservato nulla."
 }

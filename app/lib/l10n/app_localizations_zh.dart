@@ -1737,6 +1737,35 @@ class AppLocalizationsZh extends AppLocalizations {
   String walletShareTip(String name) {
     return '邮件或文件中的票：分享到 TravelBuddy，或用相机给$name看。';
   }
+
+  @override
+  String get dirMapByGoogle => '路线：Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h 小时 $m 分钟';
+  }
+
+  @override
+  String get placeDirections => '路线';
+
+  @override
+  String placePhotoBy(String author) {
+    return '照片：$author';
+  }
+
+  @override
+  String get placePhotosGoogle => '照片和地点信息来自 Google 地图';
+
+  @override
+  String privacyMaps(String name) {
+    return '$name展示的地点和路线：地点名称或路线的起点和终点经由我们的服务器发送到 Google 地图，Google 的照片和地图从 Google 加载；不保存任何内容。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3470,5 +3499,34 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String walletShareTip(String name) {
     return '郵件或檔案中的票：分享到 TravelBuddy，或用相機給$name看。';
+  }
+
+  @override
+  String get dirMapByGoogle => '路線：Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n 分鐘';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h 小時 $m 分鐘';
+  }
+
+  @override
+  String get placeDirections => '路線';
+
+  @override
+  String placePhotoBy(String author) {
+    return '相片：$author';
+  }
+
+  @override
+  String get placePhotosGoogle => '相片和地點資訊來自 Google 地圖';
+
+  @override
+  String privacyMaps(String name) {
+    return '$name顯示的地點和路線：地點名稱或路線的起點和終點經由我們的伺服器傳送到 Google 地圖，Google 的相片和地圖從 Google 載入；不保存任何內容。';
   }
 }

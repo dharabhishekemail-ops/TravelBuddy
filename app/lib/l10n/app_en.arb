@@ -2555,5 +2555,56 @@
         "type": "String"
       }
     }
+  },
+  "dirMapByGoogle": "Route: Google",
+  "@dirMapByGoogle": {
+    "description": "Credit under the in-app map's route line."
+  },
+  "dirMinutes": "{n} min",
+  "@dirMinutes": {
+    "description": "Travel time in minutes, short.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dirHoursMinutes": "{h} h {m} min",
+  "@dirHoursMinutes": {
+    "description": "Travel time in hours and minutes, short.",
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "placeDirections": "Directions",
+  "@placeDirections": {
+    "description": "Button on a place card: show the route there."
+  },
+  "placePhotoBy": "Photo: {author}",
+  "@placePhotoBy": {
+    "description": "Credit under a place photo (required by Google). {author} is the photographer's name.",
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "placePhotosGoogle": "Photos and place details from Google Maps",
+  "@placePhotosGoogle": {
+    "description": "Credit at the bottom of a place card."
+  },
+  "privacyMaps": "Places and routes {name} shows: the place name or the two ends of a route go through our server to Google Maps, and Google's photos and map load from Google; nothing is kept.",
+  "@privacyMaps": {
+    "description": "Privacy screen: what leaves the phone for place photos and the in-app map.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

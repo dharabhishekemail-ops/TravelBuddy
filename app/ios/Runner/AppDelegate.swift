@@ -2,13 +2,27 @@ import AVFoundation
 import Flutter
 import UIKit
 import UserNotifications
+#if canImport(GoogleMaps)
+  import GoogleMaps
+#endif
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  static var mapsReady = false
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // The in-app map (google_maps_flutter): its key from the MAPS_API_KEY build setting (Info.plist GMSApiKey).
+    // Google's map stops the app without one, so the app draws it only when this says ready (route_map.dart).
+    #if canImport(GoogleMaps)
+      if let key = Bundle.main.object(forInfoDictionaryKey: "GMSApiKey") as? String,
+        !key.isEmpty, !key.hasPrefix("$(")
+      {
+        AppDelegate.mapsReady = GMSServices.provideAPIKey(key)
+      }
+    #endif
     // Medicine reminders (MED-03): let flutter_local_notifications present them.
     UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
@@ -29,6 +43,16 @@ import UserNotifications
           return
         }
         UIApplication.shared.open(url, options: [:]) { opened in result(opened) }
+      }
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TravelBuddyMaps") {
+      let channel = FlutterMethodChannel(name: "travelbuddy/maps", binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        guard call.method == "ready" else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        result(AppDelegate.mapsReady)
       }
     }
     // Tickets opened into TravelBuddy from Mail, Files or a browser (WAL-01).

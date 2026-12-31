@@ -1801,4 +1801,33 @@ class AppLocalizationsTh extends AppLocalizations {
   String walletShareTip(String name) {
     return 'ตั๋วในอีเมลหรือไฟล์: แชร์ไปที่ TravelBuddy หรือให้$nameดูผ่านกล้อง';
   }
+
+  @override
+  String get dirMapByGoogle => 'เส้นทาง: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n นาที';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h ชม. $m นาที';
+  }
+
+  @override
+  String get placeDirections => 'เส้นทาง';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'ภาพ: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => 'ภาพและข้อมูลสถานที่จาก Google Maps';
+
+  @override
+  String privacyMaps(String name) {
+    return 'สถานที่และเส้นทางที่ $name แสดง: ชื่อสถานที่หรือจุดต้นและปลายของเส้นทางส่งผ่านเซิร์ฟเวอร์ของเราไปยัง Google Maps และภาพกับแผนที่ของ Google โหลดจาก Google ไม่มีการเก็บข้อมูลใด ๆ';
+  }
 }

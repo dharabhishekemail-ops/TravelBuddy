@@ -148,6 +148,7 @@ class PrivacyScreen extends StatelessWidget {
             ),
             sent('location', Icons.my_location, l.privacyLocation(name)),
             sent('camera', Icons.photo_camera_outlined, l.privacyCamera(name)),
+            sent('maps', Icons.map_outlined, l.privacyMaps(name)),
             sent('server', Icons.dns_outlined, l.privacyServer),
             sent('booking', Icons.open_in_new, l.privacyBooking),
             heading(l.privacyPermissions),

@@ -1,1 +1,3 @@
 #include "Generated.xcconfig"
+// The in-app map's key (MAPS_API_KEY), written by the release build from its secret; absent otherwise.
+#include? "Maps.xcconfig"

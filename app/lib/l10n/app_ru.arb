@@ -500,5 +500,12 @@
   "dirShare": "Поделиться маршрутом",
   "dirNote": "Заметка {name}",
   "dirMapsNote": "Карта, пробки и время откроются в приложении карт.",
-  "walletShareTip": "Билеты в почте или файлах: поделитесь ими с TravelBuddy или покажите {name} камерой."
+  "walletShareTip": "Билеты в почте или файлах: поделитесь ими с TravelBuddy или покажите {name} камерой.",
+  "dirMapByGoogle": "Маршрут: Google",
+  "dirMinutes": "{n} мин",
+  "dirHoursMinutes": "{h} ч {m} мин",
+  "placeDirections": "Маршрут",
+  "placePhotoBy": "Фото: {author}",
+  "placePhotosGoogle": "Фото и сведения о месте: Google Карты",
+  "privacyMaps": "Места и маршруты, которые показывает {name}: название места или начало и конец маршрута передаются через наш сервер в Google Карты, а фото и карта загружаются из Google; ничего не хранится."
 }

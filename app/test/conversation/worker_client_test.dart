@@ -180,4 +180,146 @@ void main() {
       throwsA(isA<WorkerRefused>()),
     );
   });
+
+  group('places and routes', () {
+    WorkerClient serving(
+      List<(String, Map<String, Object?>)> sent,
+      String answer, {
+      int status = 200,
+    }) => WorkerClient(
+      Uri.parse('https://travelbuddy.test'),
+      send: (m, u, h, b) async {
+        if (u.path == '/v1/install') return (200, '{"token":"i"}');
+        sent.add((u.path, (jsonDecode(b!) as Map).cast<String, Object?>()));
+        return (status, answer);
+      },
+    );
+
+    test('config says whether each is on; anything else is off', () async {
+      final both = WorkerClient(
+        Uri.parse('https://travelbuddy.test'),
+        send: (m, u, h, b) async => (
+          200,
+          '{"live":{"enabled":true,"model":"m"},"places":{"enabled":true},'
+              '"routes":{"enabled":true}}',
+        ),
+      );
+      final c = await both.config();
+      expect([c.placesEnabled, c.routesEnabled], [true, true]);
+      final old = await FakeWorker().client().config();
+      expect([old.placesEnabled, old.routesEnabled], [false, false]);
+    });
+
+    test('a place: name, address, position, Google page and photos with '
+        'credits; only https addresses are kept', () async {
+      final sent = <(String, Map<String, Object?>)>[];
+      final p = await serving(
+        sent,
+        jsonEncode({
+          'found': true,
+          'name': 'Le Café',
+          'address': 'Goubert Ave, Puducherry',
+          'location': {'lat': 11.93, 'lng': 79.83},
+          'mapsUri': 'https://maps.google.com/?cid=1',
+          'photos': [
+            {
+              'uri': 'https://lh3.googleusercontent.com/a',
+              'credits': [
+                {'name': 'Asha', 'uri': 'https://maps.google.com/contrib/1'},
+                {'name': 'No link'},
+                {'uri': 'https://no.name'},
+              ],
+            },
+            {'uri': 'http://insecure.example/b', 'credits': []},
+            {'uri': 'javascript:alert(1)'},
+            'not a photo',
+          ],
+        }),
+      ).place('Le Café, Puducherry', language: 'bn');
+      expect(sent.single.$1, '/v1/place');
+      expect(sent.single.$2, {
+        'query': 'Le Café, Puducherry',
+        'language': 'bn',
+      });
+      expect(p!.name, 'Le Café');
+      expect(p.address, 'Goubert Ave, Puducherry');
+      expect((p.lat, p.lng), (11.93, 79.83));
+      expect(p.mapsLink.toString(), 'https://maps.google.com/?cid=1');
+      expect(p.photos, hasLength(1));
+      expect(p.photos.single.credits, [
+        (name: 'Asha', link: Uri.parse('https://maps.google.com/contrib/1')),
+        (name: 'No link', link: null),
+      ]);
+
+      expect(await serving([], '{"found":false}').place('Nowhere'), isNull);
+      final bare = await serving([], '{"found":true}').place('Somewhere');
+      expect(bare!.name, 'Somewhere');
+      expect(bare.photos, isEmpty);
+      expect(bare.mapsLink, isNull);
+      await expectLater(
+        serving([], '{"error":"places-off"}', status: 503).place('x'),
+        throwsA(
+          isA<WorkerRefused>().having((e) => e.reason, 'r', LiveRefusal.off),
+        ),
+      );
+      await expectLater(
+        serving([], '{"error":"maps-unavailable"}', status: 502).place('x'),
+        throwsA(
+          isA<WorkerRefused>().having((e) => e.reason, 'r', LiveRefusal.busy),
+        ),
+      );
+    });
+
+    test('a route: a position or a name at each end; the line, time and '
+        'distance', () async {
+      final sent = <(String, Map<String, Object?>)>[];
+      final r =
+          await serving(
+            sent,
+            '{"found":true,"seconds":1395,"meters":7100,"polyline":"abc"}',
+          ).route(
+            origin: (11.96, 79.81),
+            destination: 'Le Café',
+            mode: 'walking',
+            language: 'fr',
+          );
+      expect(sent.single.$1, '/v1/route');
+      expect(sent.single.$2, {
+        'origin': {'lat': 11.96, 'lng': 79.81},
+        'destination': 'Le Café',
+        'mode': 'walking',
+        'language': 'fr',
+      });
+      expect((r!.polyline, r.seconds, r.meters), ('abc', 1395, 7100));
+      for (final answer in [
+        '{"found":false}',
+        '{"found":true}',
+        '{"found":true,"polyline":""}',
+      ]) {
+        expect(
+          await serving(
+            [],
+            answer,
+          ).route(origin: 'A', destination: 'B', mode: 'driving'),
+          isNull,
+          reason: answer,
+        );
+      }
+      final odd = await serving(
+        [],
+        '{"found":true,"polyline":"x"}',
+      ).route(origin: 'A', destination: 'B', mode: 'driving');
+      expect((odd!.seconds, odd.meters), (0, 0));
+      await expectLater(
+        serving(
+          [],
+          '{"error":"routes-off"}',
+          status: 503,
+        ).route(origin: 'A', destination: 'B', mode: 'driving'),
+        throwsA(
+          isA<WorkerRefused>().having((e) => e.reason, 'r', LiveRefusal.off),
+        ),
+      );
+    });
+  });
 }

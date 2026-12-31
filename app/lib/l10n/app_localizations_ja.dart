@@ -1752,4 +1752,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String walletShareTip(String name) {
     return 'メールやファイルのチケットは TravelBuddy に共有するか、カメラで$nameに見せてください。';
   }
+
+  @override
+  String get dirMapByGoogle => '経路：Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n分';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h時間$m分';
+  }
+
+  @override
+  String get placeDirections => '経路';
+
+  @override
+  String placePhotoBy(String author) {
+    return '写真：$author';
+  }
+
+  @override
+  String get placePhotosGoogle => '写真と情報：Google マップ';
+
+  @override
+  String privacyMaps(String name) {
+    return '$nameが表示する場所と経路：場所の名前や経路の両端は当社サーバー経由で Google マップに送られ、写真と地図は Google から読み込まれます。何も保存されません。';
+  }
 }

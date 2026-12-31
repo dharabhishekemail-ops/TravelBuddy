@@ -204,6 +204,7 @@ enum AppScreen {
   /// Where the traveler is now (location.here).
   here,
   directions,
+  place,
 }
 
 /// What the screen shows for a result: Lina's words describe this.

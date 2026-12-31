@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'app.dart';
 import 'conversation/worker_client.dart';
 import 'wallet/incoming_tickets.dart';
+import 'location/place_card.dart';
+import 'location/route_map.dart';
 import 'conversation/live_session.dart';
 import 'conversation/voice_output.dart';
 import 'guide/conversation_screen.dart';
@@ -36,6 +38,18 @@ Future<void> main() async {
   linaConfig = worker.config;
   // Tickets opened or shared into the app from Mail, Files or Photos.
   incomingTickets = PhoneIncomingTickets();
+  // The in-app map's route line and the place photos: only when the server
+  // has them on (Google Maps Platform keys, RELEASE_SETUP G).
+  final Future<LiveConfig?> features = worker.config().then<LiveConfig?>(
+    (c) => c,
+    onError: (Object _) => null, // offline at start: both stay off
+  );
+  routesOn = () => features.then((c) => c?.routesEnabled ?? false);
+  routeLine = (route, language) => routeFromServer(worker, route, language);
+  placeLookup = (query, language) async =>
+      (await features)?.placesEnabled ?? false
+      ? worker.place(query, language: language)
+      : null;
   // Lina speaks on her own page with her live voice (WP-11), the phone's voice
   // standing in when the live voice is not available.
   liveGuideVoiceFor = (actions) => LiveGuideVoice(

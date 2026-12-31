@@ -1823,4 +1823,33 @@ class AppLocalizationsDe extends AppLocalizations {
   String walletShareTip(String name) {
     return 'Tickets in Mail oder Dateien: an TravelBuddy teilen oder $name mit der Kamera zeigen.';
   }
+
+  @override
+  String get dirMapByGoogle => 'Route von Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n Min.';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h Std. $m Min.';
+  }
+
+  @override
+  String get placeDirections => 'Route';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'Foto: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => 'Fotos und Ortsinfos von Google Maps';
+
+  @override
+  String privacyMaps(String name) {
+    return 'Orte und Routen, die $name zeigt: Der Ortsname oder die beiden Enden einer Route gehen über unseren Server an Google Maps, Googles Fotos und Karte werden von Google geladen; nichts wird gespeichert.';
+  }
 }

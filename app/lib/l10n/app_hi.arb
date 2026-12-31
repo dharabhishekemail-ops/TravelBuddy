@@ -500,5 +500,12 @@
   "dirShare": "रास्ता शेयर करें",
   "dirNote": "{name} की सलाह",
   "dirMapsNote": "नक्शा, लाइव ट्रैफ़िक और समय आपके मैप ऐप में खुलते हैं।",
-  "walletShareTip": "मेल या फ़ाइलों में रखे टिकट TravelBuddy पर शेयर करें, या कैमरे से {name} को दिखाएँ।"
+  "walletShareTip": "मेल या फ़ाइलों में रखे टिकट TravelBuddy पर शेयर करें, या कैमरे से {name} को दिखाएँ।",
+  "dirMapByGoogle": "रास्ता: Google",
+  "dirMinutes": "{n} मिनट",
+  "dirHoursMinutes": "{h} घंटे {m} मिनट",
+  "placeDirections": "रास्ता",
+  "placePhotoBy": "फ़ोटो: {author}",
+  "placePhotosGoogle": "फ़ोटो और जानकारी: Google Maps",
+  "privacyMaps": "{name} जो जगहें और रास्ते दिखाती है: जगह का नाम या रास्ते के दोनों सिरे हमारे सर्वर से Google Maps को जाते हैं, और Google की फ़ोटो और नक्शा Google से आते हैं; कुछ भी रखा नहीं जाता।"
 }

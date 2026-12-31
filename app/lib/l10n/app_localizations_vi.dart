@@ -1810,4 +1810,33 @@ class AppLocalizationsVi extends AppLocalizations {
   String walletShareTip(String name) {
     return 'Vé trong thư hoặc Tệp: chia sẻ sang TravelBuddy, hoặc cho $name xem bằng camera.';
   }
+
+  @override
+  String get dirMapByGoogle => 'Lộ trình: Google';
+
+  @override
+  String dirMinutes(int n) {
+    return '$n phút';
+  }
+
+  @override
+  String dirHoursMinutes(int h, int m) {
+    return '$h giờ $m phút';
+  }
+
+  @override
+  String get placeDirections => 'Chỉ đường';
+
+  @override
+  String placePhotoBy(String author) {
+    return 'Ảnh: $author';
+  }
+
+  @override
+  String get placePhotosGoogle => 'Ảnh và thông tin địa điểm từ Google Maps';
+
+  @override
+  String privacyMaps(String name) {
+    return 'Địa điểm và lộ trình $name hiển thị: tên địa điểm hoặc hai đầu của lộ trình đi qua máy chủ của chúng tôi tới Google Maps, ảnh và bản đồ của Google được tải từ Google; không lưu lại gì.';
+  }
 }
