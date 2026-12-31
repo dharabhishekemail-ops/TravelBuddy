@@ -20,6 +20,7 @@
 ///   cd app && flutter test test_journeys
 library;
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -34,6 +35,10 @@ import 'package:travelbuddy/kids/child_card_book.dart';
 import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/registry/extra_numbers.dart';
+import 'package:travelbuddy/conversation/shown_photo.dart';
+import 'package:travelbuddy/location/directions.dart';
+import 'package:travelbuddy/location/here.dart';
+import 'package:travelbuddy/location/place_card.dart';
 import 'package:travelbuddy/registry/coverage_screen.dart';
 import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
@@ -991,6 +996,183 @@ void main() {
           'Lina sees the active trip ${trip.title}',
         );
       });
+      Future<void> backHome() async {
+        Navigator.of(ctx()).popUntil((r) => r.isFirst);
+        await tester.pumpAndSettle();
+      }
+
+      // Brings a button to the middle of the screen (a snack bar from an
+      // earlier step can cover the bottom edge, as on a phone) and taps it.
+      Future<void> tapCentred(Key key) async {
+        ScaffoldMessenger.of(ctx()).clearSnackBars();
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.byKey(key),
+          120,
+          scrollable: find
+              .ancestor(
+                of: find.byKey(key, skipOffstage: false),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await Scrollable.ensureVisible(
+          tester.element(find.byKey(key)),
+          alignment: 0.5,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(key));
+      }
+
+      // Lina recommends a place: it is on screen, and opens in the maps app
+      // for this traveller's destination city.
+      await guard('lina-place', ['HUM-03', 'LOC-04', 'GLB-02'], () async {
+        final opened = <Uri>[];
+        final before = openHereLink;
+        openHereLink = (u) async {
+          opened.add(u);
+          return true;
+        };
+        addTearDown(() => openHereLink = before);
+        final o = await actions().invoke('place.show', {
+          'name': 'Central Market',
+          'city': t.place,
+          'kind': 'market',
+          'note': 'Go early in the morning; bring small notes.',
+        }, origin: ActionOrigin.model);
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 150));
+        }
+        final onScreen =
+            find.byType(PlaceScreen).hitTestable().evaluate().isNotEmpty &&
+            find.text('Central Market').evaluate().isNotEmpty;
+        if (onScreen) {
+          await tapCentred(const Key('place-maps'));
+          await tester.pump();
+        }
+        final link = opened.isEmpty ? null : opened.last;
+        final right =
+            link != null &&
+            (link.queryParameters['query'] ?? link.queryParameters['q'] ?? '')
+                .contains(t.place);
+        rec(
+          'lina-place',
+          ['HUM-03', 'LOC-04', 'GLB-02'],
+          o is ActionDone && onScreen && right ? 'pass' : 'fail',
+          o is ActionDone
+              ? 'Central Market, ${t.place} ${onScreen ? 'on screen' : 'NOT on screen'}; '
+                    'Open in Maps: ${link ?? 'nothing opened'}'
+              : 'action did not complete: $o',
+        );
+        await backHome();
+      });
+
+      // Lina shows a route from the airport by public transport.
+      await guard('lina-route', ['HUM-03', 'LOC-04'], () async {
+        final opened = <Uri>[];
+        final before = openHereLink;
+        openHereLink = (u) async {
+          opened.add(u);
+          return true;
+        };
+        addTearDown(() => openHereLink = before);
+        final o = await actions().invoke('map.directions', {
+          'from': '${t.place} airport',
+          'to': 'Central Market, ${t.place}',
+          'mode': 'transit',
+          'note': 'Take the airport train, then walk ten minutes.',
+        }, origin: ActionOrigin.model);
+        await tester.pumpAndSettle();
+        final onScreen = find
+            .byType(DirectionsScreen)
+            .hitTestable()
+            .evaluate()
+            .isNotEmpty;
+        if (onScreen) {
+          await tapCentred(const Key('dir-open'));
+          await tester.pump();
+        }
+        final q = opened.isEmpty
+            ? const <String, String>{}
+            : opened.last.queryParameters;
+        final right =
+            q['travelmode'] == 'transit' &&
+            (q['destination'] ?? '').contains(t.place);
+        rec(
+          'lina-route',
+          ['HUM-03', 'LOC-04'],
+          o is ActionDone && onScreen && right ? 'pass' : 'fail',
+          o is ActionDone
+              ? 'airport to Central Market by transit ${onScreen ? 'on screen' : 'NOT on screen'}; '
+                    'Google Maps ${q.isEmpty ? 'not opened' : 'travelmode=${q['travelmode']}'}'
+              : 'action did not complete: $o',
+        );
+        await backHome();
+      });
+
+      // The traveller shows Lina a ticket; she keeps it only after their tap.
+      await guard('lina-ticket', ['WAL-01', 'HUM-02', 'DAT-04'], () async {
+        shownPhoto.set(
+          File('assets/guide/guide1/rest.jpg').readAsBytesSync(),
+          DateTime.now(),
+        );
+        addTearDown(shownPhoto.clear);
+        final args = {
+          'kind': 'ticket',
+          'title': 'Train to ${t.place}',
+          'useShownPhoto': true,
+        };
+        final asked = await actions().invoke(
+          'wallet.save',
+          args,
+          origin: ActionOrigin.model,
+        );
+        final waits = asked is ActionNeedsTap;
+        final before = wallet.items.length;
+        // Keeping the photo writes a real file: let real time and the test
+        // clock both run until the save is done.
+        ActionResult? done;
+        if (waits) {
+          var finished = false;
+          unawaited(
+            actions().perform('wallet.save', args).then((r) {
+              done = r;
+              finished = true;
+            }),
+          );
+          for (var i = 0; i < 200 && !finished; i++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
+            await tester.pump();
+          }
+        }
+        await tester.pumpAndSettle();
+        final kept =
+            done?.facts['photoKept'] == true &&
+            wallet.items.length == before + 1;
+        rec(
+          'lina-ticket',
+          ['WAL-01', 'HUM-02', 'DAT-04'],
+          waits && kept ? 'pass' : 'fail',
+          '${waits ? 'waited for the tap' : 'did NOT wait for a tap: $asked'}; '
+              '${kept ? 'kept with the photo shown' : 'NOT kept'}',
+        );
+        // Leave the wallet as the later steps expect it.
+        final id = done?.facts['id'];
+        if (id is String) {
+          var gone = false;
+          unawaited(wallet.delete(id).then((_) => gone = true));
+          for (var i = 0; i < 200 && !gone; i++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
+            await tester.pump();
+          }
+        }
+        await backHome();
+      });
+
       await guard('booking', ['AGT-01', 'AGT-04', 'WAL-04'], () async {
         final links = bookingLinks(
           trips.active!,
