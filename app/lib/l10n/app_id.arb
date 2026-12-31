@@ -539,5 +539,7 @@
   "extraAdvice": "Saluran saran darurat",
   "helpDialKeypad": "{number} disalin. iPhone hanya memanggil nomor dengan # atau * dari papan tombol: buka Telepon, tempel, lalu panggil.",
   "extraFreeCall": "Panggilan gratis",
-  "extraPaidCall": "Panggilan berbayar"
+  "extraPaidCall": "Panggilan berbayar",
+  "photoCameraOff": "Kamera dimatikan untuk TravelBuddy. Pilih foto saja, atau izinkan kamera di pengaturan ponsel.",
+  "photoLibraryOff": "TravelBuddy tidak dapat melihat foto Anda. Ambil foto saja, atau izinkan akses foto di pengaturan ponsel."
 }

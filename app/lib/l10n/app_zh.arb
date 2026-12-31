@@ -539,5 +539,7 @@
   "extraAdvice": "紧急咨询热线",
   "helpDialKeypad": "已复制 {number}。iPhone 只能在拨号键盘上拨打含 # 或 * 的号码：打开“电话”，粘贴后拨打。",
   "extraFreeCall": "免费通话",
-  "extraPaidCall": "需支付通话费"
+  "extraPaidCall": "需支付通话费",
+  "photoCameraOff": "TravelBuddy 的相机已关闭。可以改为选择照片，或在手机设置中允许使用相机。",
+  "photoLibraryOff": "TravelBuddy 无法查看你的照片。可以改为拍照，或在手机设置中允许访问照片。"
 }

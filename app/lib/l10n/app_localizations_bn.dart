@@ -1938,4 +1938,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'কলের খরচ লাগে';
+
+  @override
+  String get photoCameraOff =>
+      'TravelBuddy-এর জন্য ক্যামেরা বন্ধ। এর বদলে একটি ছবি বেছে নিন, অথবা ফোনের সেটিংসে ক্যামেরার অনুমতি দিন।';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy আপনার ছবি দেখতে পারে না। এর বদলে একটি ছবি তুলুন, অথবা ফোনের সেটিংসে ছবির অনুমতি দিন।';
 }

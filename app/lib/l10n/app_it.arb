@@ -539,5 +539,7 @@
   "extraAdvice": "Linea di consulenza per emergenze",
   "helpDialKeypad": "{number} copiato. L'iPhone compone i numeri con # o * solo dalla tastiera: apri Telefono, incolla e chiama.",
   "extraFreeCall": "Chiamata gratuita",
-  "extraPaidCall": "Chiamata a pagamento"
+  "extraPaidCall": "Chiamata a pagamento",
+  "photoCameraOff": "La fotocamera è disattivata per TravelBuddy. Scegli una foto oppure consenti la fotocamera nelle impostazioni del telefono.",
+  "photoLibraryOff": "TravelBuddy non può vedere le tue foto. Scatta una foto oppure consenti l'accesso alle foto nelle impostazioni del telefono."
 }

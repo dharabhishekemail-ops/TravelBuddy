@@ -1891,4 +1891,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get extraPaidCall => '통화 요금 부과';
+
+  @override
+  String get photoCameraOff =>
+      'TravelBuddy의 카메라가 꺼져 있습니다. 대신 사진을 선택하거나 휴대폰 설정에서 카메라를 허용하세요.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy가 사진을 볼 수 없습니다. 대신 사진을 찍거나 휴대폰 설정에서 사진 접근을 허용하세요.';
 }

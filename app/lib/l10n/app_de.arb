@@ -539,5 +539,7 @@
   "extraAdvice": "Notfall-Beratungsnummer",
   "helpDialKeypad": "{number} kopiert. Das iPhone wählt Nummern mit # oder * nur über die Tastatur: Telefon öffnen, einfügen und anrufen.",
   "extraFreeCall": "Kostenloser Anruf",
-  "extraPaidCall": "Anruf kostenpflichtig"
+  "extraPaidCall": "Anruf kostenpflichtig",
+  "photoCameraOff": "Die Kamera ist für TravelBuddy aus. Wähle stattdessen ein Foto oder erlaube die Kamera in den Einstellungen des Telefons.",
+  "photoLibraryOff": "TravelBuddy darf deine Fotos nicht sehen. Mach stattdessen ein Foto oder erlaube Fotos in den Einstellungen des Telefons."
 }

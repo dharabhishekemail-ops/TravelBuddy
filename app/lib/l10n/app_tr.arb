@@ -539,5 +539,7 @@
   "extraAdvice": "Acil durum danışma hattı",
   "helpDialKeypad": "{number} kopyalandı. iPhone, # veya * içeren numaraları yalnızca tuş takımından arar: Telefon'u açın, yapıştırın ve arayın.",
   "extraFreeCall": "Ücretsiz arama",
-  "extraPaidCall": "Arama ücretli"
+  "extraPaidCall": "Arama ücretli",
+  "photoCameraOff": "TravelBuddy için kamera kapalı. Bunun yerine bir fotoğraf seçin ya da telefonun ayarlarında kameraya izin verin.",
+  "photoLibraryOff": "TravelBuddy fotoğraflarınızı göremiyor. Bunun yerine fotoğraf çekin ya da telefonun ayarlarında fotoğraflara izin verin."
 }

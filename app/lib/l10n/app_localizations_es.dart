@@ -1952,4 +1952,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Llamada con coste';
+
+  @override
+  String get photoCameraOff =>
+      'La cámara está desactivada para TravelBuddy. Elige una foto o permite la cámara en los ajustes del teléfono.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy no puede ver tus fotos. Haz una foto o permite el acceso a las fotos en los ajustes del teléfono.';
 }

@@ -1942,4 +1942,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Cuộc gọi tính phí';
+
+  @override
+  String get photoCameraOff =>
+      'Máy ảnh đang tắt cho TravelBuddy. Hãy chọn ảnh thay thế, hoặc cho phép máy ảnh trong cài đặt điện thoại.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy không thể xem ảnh của bạn. Hãy chụp ảnh thay thế, hoặc cho phép truy cập ảnh trong cài đặt điện thoại.';
 }

@@ -1883,4 +1883,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get extraPaidCall => '通話料がかかります';
+
+  @override
+  String get photoCameraOff =>
+      'TravelBuddy のカメラがオフです。代わりに写真を選ぶか、端末の設定でカメラを許可してください。';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy は写真を見られません。代わりに写真を撮るか、端末の設定で写真へのアクセスを許可してください。';
 }

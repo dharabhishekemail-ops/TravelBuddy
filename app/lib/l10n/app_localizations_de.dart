@@ -1954,4 +1954,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Anruf kostenpflichtig';
+
+  @override
+  String get photoCameraOff =>
+      'Die Kamera ist für TravelBuddy aus. Wähle stattdessen ein Foto oder erlaube die Kamera in den Einstellungen des Telefons.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy darf deine Fotos nicht sehen. Mach stattdessen ein Foto oder erlaube Fotos in den Einstellungen des Telefons.';
 }

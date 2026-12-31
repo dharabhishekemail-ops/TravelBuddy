@@ -1941,4 +1941,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Arama ücretli';
+
+  @override
+  String get photoCameraOff =>
+      'TravelBuddy için kamera kapalı. Bunun yerine bir fotoğraf seçin ya da telefonun ayarlarında kameraya izin verin.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy fotoğraflarınızı göremiyor. Bunun yerine fotoğraf çekin ya da telefonun ayarlarında fotoğraflara izin verin.';
 }

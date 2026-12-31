@@ -3365,6 +3365,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Call charges apply'**
   String get extraPaidCall;
+
+  /// Shown when the traveller tapped Take a photo but has refused TravelBuddy the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is off for TravelBuddy. Choose a photo instead, or allow the camera in the phone\'s settings.'**
+  String get photoCameraOff;
+
+  /// Shown when the traveller tapped Choose a photo but has refused TravelBuddy the photo library.
+  ///
+  /// In en, this message translates to:
+  /// **'TravelBuddy may not see your photos. Take a photo instead, or allow photos in the phone\'s settings.'**
+  String get photoLibraryOff;
 }
 
 class _AppLocalizationsDelegate

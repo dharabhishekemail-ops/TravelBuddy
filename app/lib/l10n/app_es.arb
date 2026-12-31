@@ -539,5 +539,7 @@
   "extraAdvice": "Línea de consejo en emergencias",
   "helpDialKeypad": "Se ha copiado {number}. El iPhone solo marca números con # o * desde el teclado: abre Teléfono, pega y llama.",
   "extraFreeCall": "Llamada gratuita",
-  "extraPaidCall": "Llamada con coste"
+  "extraPaidCall": "Llamada con coste",
+  "photoCameraOff": "La cámara está desactivada para TravelBuddy. Elige una foto o permite la cámara en los ajustes del teléfono.",
+  "photoLibraryOff": "TravelBuddy no puede ver tus fotos. Haz una foto o permite el acceso a las fotos en los ajustes del teléfono."
 }

@@ -539,5 +539,7 @@
   "extraAdvice": "Đường dây tư vấn khẩn cấp",
   "helpDialKeypad": "Đã sao chép {number}. iPhone chỉ gọi số có # hoặc * từ bàn phím: mở Điện thoại, dán rồi gọi.",
   "extraFreeCall": "Cuộc gọi miễn phí",
-  "extraPaidCall": "Cuộc gọi tính phí"
+  "extraPaidCall": "Cuộc gọi tính phí",
+  "photoCameraOff": "Máy ảnh đang tắt cho TravelBuddy. Hãy chọn ảnh thay thế, hoặc cho phép máy ảnh trong cài đặt điện thoại.",
+  "photoLibraryOff": "TravelBuddy không thể xem ảnh của bạn. Hãy chụp ảnh thay thế, hoặc cho phép truy cập ảnh trong cài đặt điện thoại."
 }

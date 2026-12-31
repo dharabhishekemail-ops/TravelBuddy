@@ -539,5 +539,7 @@
   "extraAdvice": "緊急相談ダイヤル",
   "helpDialKeypad": "{number} をコピーしました。iPhoneでは # や * を含む番号はキーパッドからのみ発信できます。電話アプリを開き、貼り付けて発信してください。",
   "extraFreeCall": "通話無料",
-  "extraPaidCall": "通話料がかかります"
+  "extraPaidCall": "通話料がかかります",
+  "photoCameraOff": "TravelBuddy のカメラがオフです。代わりに写真を選ぶか、端末の設定でカメラを許可してください。",
+  "photoLibraryOff": "TravelBuddy は写真を見られません。代わりに写真を撮るか、端末の設定で写真へのアクセスを許可してください。"
 }

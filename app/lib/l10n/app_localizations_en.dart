@@ -1943,4 +1943,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Call charges apply';
+
+  @override
+  String get photoCameraOff =>
+      'The camera is off for TravelBuddy. Choose a photo instead, or allow the camera in the phone\'s settings.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy may not see your photos. Take a photo instead, or allow photos in the phone\'s settings.';
 }

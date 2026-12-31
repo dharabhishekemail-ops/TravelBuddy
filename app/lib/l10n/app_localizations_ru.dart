@@ -1958,4 +1958,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Звонок платный';
+
+  @override
+  String get photoCameraOff =>
+      'Камера для TravelBuddy выключена. Выберите фото или разрешите камеру в настройках телефона.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy не может видеть ваши фото. Сделайте снимок или разрешите доступ к фото в настройках телефона.';
 }

@@ -1932,4 +1932,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'มีค่าโทร';
+
+  @override
+  String get photoCameraOff =>
+      'กล้องถูกปิดสำหรับ TravelBuddy เลือกรูปแทน หรืออนุญาตกล้องในการตั้งค่าโทรศัพท์';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy ดูรูปของคุณไม่ได้ ถ่ายรูปแทน หรืออนุญาตการเข้าถึงรูปในการตั้งค่าโทรศัพท์';
 }

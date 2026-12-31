@@ -1947,4 +1947,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'تُطبَّق رسوم الاتصال';
+
+  @override
+  String get photoCameraOff =>
+      'الكاميرا متوقفة لتطبيق TravelBuddy. اختر صورة بدلًا من ذلك، أو اسمح بالكاميرا في إعدادات الهاتف.';
+
+  @override
+  String get photoLibraryOff =>
+      'لا يمكن لتطبيق TravelBuddy رؤية صورك. التقط صورة بدلًا من ذلك، أو اسمح بالصور في إعدادات الهاتف.';
 }

@@ -1959,4 +1959,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Appel payant';
+
+  @override
+  String get photoCameraOff =>
+      'L\'appareil photo est désactivé pour TravelBuddy. Choisissez plutôt une photo, ou autorisez l\'appareil photo dans les réglages du téléphone.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy ne peut pas voir vos photos. Prenez plutôt une photo, ou autorisez l\'accès aux photos dans les réglages du téléphone.';
 }

@@ -1947,4 +1947,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Panggilan berbayar';
+
+  @override
+  String get photoCameraOff =>
+      'Kamera dimatikan untuk TravelBuddy. Pilih foto saja, atau izinkan kamera di pengaturan ponsel.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy tidak dapat melihat foto Anda. Ambil foto saja, atau izinkan akses foto di pengaturan ponsel.';
 }

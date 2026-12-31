@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +12,7 @@ import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
 import '../guide/guide_name.dart';
+import '../screens/privacy_screen.dart' show openPhoneSettings;
 import '../trips/models.dart';
 import '../widgets/run_safely.dart';
 import 'wallet_book.dart';
@@ -604,6 +606,9 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
   final Set<String> _picked = {};
   String? _error;
 
+  /// The last photo failed because the phone refused access.
+  bool _refusedAccess = false;
+
   /// A save or delete is being stored: back waits for it.
   bool _storing = false;
 
@@ -678,7 +683,11 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
     final failed = AppLocalizations.of(context).saveFailed;
     // One picker at a time: a double tap would make the second one fail.
     if (_picking) return;
-    setState(() => _picking = true);
+    setState(() {
+      _picking = true;
+      if (_refusedAccess) _error = null;
+      _refusedAccess = false;
+    });
     try {
       final path = given ?? await widget.picker(source);
       // Closed, or the item is being stored meanwhile: too late for a photo.
@@ -704,6 +713,21 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
       }
       _picked.add(kept);
       if (mounted) setState(() => _photo = kept);
+    } on PlatformException catch (e) {
+      // The phone refused the camera or the photos (ACC-03): say which, and
+      // offer the other way and the phone's settings.  Anything else failed.
+      if (mounted) {
+        final l = AppLocalizations.of(context);
+        final refused = _refused(e.code);
+        setState(() {
+          _error = !refused
+              ? failed
+              : source == ImageSource.camera
+              ? l.photoCameraOff
+              : l.photoLibraryOff;
+          _refusedAccess = refused;
+        });
+      }
     } catch (_) {
       // The picker or the copy failed (for example a photo not downloaded).
       if (mounted) setState(() => _error = failed);
@@ -937,6 +961,25 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
                     ),
                 ],
               ),
+              // A refused camera or photos is told where the traveller just
+              // tapped, with the way to the phone's settings (ACC-03).
+              if (_error != null && _refusedAccess) ...[
+                const SizedBox(height: TbSpace.gap),
+                Text(
+                  _error!,
+                  key: const Key('wallet-error'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: theme.colorScheme.error),
+                ),
+                Center(
+                  child: TextButton.icon(
+                    key: const Key('wallet-open-settings'),
+                    icon: const Icon(Icons.settings_outlined),
+                    label: Text(l.privacyOpenSettings),
+                    onPressed: openPhoneSettings,
+                  ),
+                ),
+              ],
               const SizedBox(height: TbSpace.card),
               DropdownButtonFormField<WalletKind>(
                 key: const Key('wallet-kind'),
@@ -1038,7 +1081,7 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
-              if (_error != null)
+              if (_error != null && !_refusedAccess)
                 Padding(
                   padding: const EdgeInsets.only(top: TbSpace.gap),
                   child: Text(
@@ -1047,6 +1090,7 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
                     style: TextStyle(color: theme.colorScheme.error),
                   ),
                 ),
+
               const SizedBox(height: TbSpace.section),
               FilledButton(
                 key: const Key('wallet-save'),
@@ -1060,3 +1104,7 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
     );
   }
 }
+
+/// image_picker's codes when the phone refuses the camera or the photos.
+bool _refused(String code) =>
+    code == 'camera_access_denied' || code == 'photo_access_denied';

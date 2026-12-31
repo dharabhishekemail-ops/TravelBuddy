@@ -1950,4 +1950,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'Chiamata a pagamento';
+
+  @override
+  String get photoCameraOff =>
+      'La fotocamera è disattivata per TravelBuddy. Scegli una foto oppure consenti la fotocamera nelle impostazioni del telefono.';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy non può vedere le tue foto. Scatta una foto oppure consenti l\'accesso alle foto nelle impostazioni del telefono.';
 }

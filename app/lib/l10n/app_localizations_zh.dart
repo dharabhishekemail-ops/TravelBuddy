@@ -1868,6 +1868,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get extraPaidCall => '需支付通话费';
+
+  @override
+  String get photoCameraOff => 'TravelBuddy 的相机已关闭。可以改为选择照片，或在手机设置中允许使用相机。';
+
+  @override
+  String get photoLibraryOff => 'TravelBuddy 无法查看你的照片。可以改为拍照，或在手机设置中允许访问照片。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3733,4 +3739,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get extraPaidCall => '需支付通話費';
+
+  @override
+  String get photoCameraOff => 'TravelBuddy 的相機已關閉。可以改為選擇照片，或在手機設定中允許使用相機。';
+
+  @override
+  String get photoLibraryOff => 'TravelBuddy 無法查看你的照片。可以改為拍照，或在手機設定中允許存取照片。';
 }

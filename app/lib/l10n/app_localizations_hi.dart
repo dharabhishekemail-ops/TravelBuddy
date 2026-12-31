@@ -1944,4 +1944,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get extraPaidCall => 'कॉल शुल्क लगता है';
+
+  @override
+  String get photoCameraOff =>
+      'TravelBuddy के लिए कैमरा बंद है। इसके बजाय कोई फ़ोटो चुनें, या फ़ोन की सेटिंग में कैमरे की अनुमति दें।';
+
+  @override
+  String get photoLibraryOff =>
+      'TravelBuddy आपकी फ़ोटो नहीं देख सकता। इसके बजाय फ़ोटो लें, या फ़ोन की सेटिंग में फ़ोटो की अनुमति दें।';
 }
