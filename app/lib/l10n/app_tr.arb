@@ -537,5 +537,7 @@
   "talkLimitToday": "Bugünün planı",
   "convLeft": "Bugün kalan sohbet: {count}",
   "extraAdvice": "Acil durum danışma hattı",
-  "helpDialKeypad": "{number} kopyalandı. iPhone, # veya * içeren numaraları yalnızca tuş takımından arar: Telefon'u açın, yapıştırın ve arayın."
+  "helpDialKeypad": "{number} kopyalandı. iPhone, # veya * içeren numaraları yalnızca tuş takımından arar: Telefon'u açın, yapıştırın ve arayın.",
+  "extraFreeCall": "Ücretsiz arama",
+  "extraPaidCall": "Arama ücretli"
 }

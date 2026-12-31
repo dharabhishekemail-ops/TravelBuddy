@@ -537,5 +537,7 @@
   "talkLimitToday": "Le programme du jour",
   "convLeft": "Conversations restantes aujourd'hui : {count}",
   "extraAdvice": "Ligne de conseil en urgence",
-  "helpDialKeypad": "{number} copié. L'iPhone ne compose les numéros avec # ou * que depuis le clavier : ouvrez Téléphone, collez et appelez."
+  "helpDialKeypad": "{number} copié. L'iPhone ne compose les numéros avec # ou * que depuis le clavier : ouvrez Téléphone, collez et appelez.",
+  "extraFreeCall": "Appel gratuit",
+  "extraPaidCall": "Appel payant"
 }

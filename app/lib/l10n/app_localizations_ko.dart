@@ -1885,4 +1885,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number을(를) 복사했습니다. iPhone에서는 # 또는 *가 있는 번호를 키패드에서만 걸 수 있습니다. 전화 앱을 열고 붙여넣은 뒤 전화하세요.';
   }
+
+  @override
+  String get extraFreeCall => '무료 통화';
+
+  @override
+  String get extraPaidCall => '통화 요금 부과';
 }

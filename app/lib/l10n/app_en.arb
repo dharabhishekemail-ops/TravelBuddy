@@ -2743,5 +2743,13 @@
         "example": "#7119"
       }
     }
+  },
+  "extraFreeCall": "Free call",
+  "@extraFreeCall": {
+    "description": "Under an emergency number: the source says calling it is free."
+  },
+  "extraPaidCall": "Call charges apply",
+  "@extraPaidCall": {
+    "description": "Under an emergency number: the source says calling it costs money (a paid call)."
   }
 }

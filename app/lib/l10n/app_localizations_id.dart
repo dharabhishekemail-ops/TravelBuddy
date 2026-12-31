@@ -1941,4 +1941,10 @@ class AppLocalizationsId extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number disalin. iPhone hanya memanggil nomor dengan # atau * dari papan tombol: buka Telepon, tempel, lalu panggil.';
   }
+
+  @override
+  String get extraFreeCall => 'Panggilan gratis';
+
+  @override
+  String get extraPaidCall => 'Panggilan berbayar';
 }

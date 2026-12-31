@@ -1936,4 +1936,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String helpDialKeypad(String number) {
     return 'Đã sao chép $number. iPhone chỉ gọi số có # hoặc * từ bàn phím: mở Điện thoại, dán rồi gọi.';
   }
+
+  @override
+  String get extraFreeCall => 'Cuộc gọi miễn phí';
+
+  @override
+  String get extraPaidCall => 'Cuộc gọi tính phí';
 }

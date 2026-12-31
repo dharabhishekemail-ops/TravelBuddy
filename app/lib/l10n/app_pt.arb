@@ -537,5 +537,7 @@
   "talkLimitToday": "O plano de hoje",
   "convLeft": "Conversas restantes hoje: {count}",
   "extraAdvice": "Linha de orientação em emergências",
-  "helpDialKeypad": "{number} copiado. O iPhone só disca números com # ou * pelo teclado: abra o Telefone, cole e ligue."
+  "helpDialKeypad": "{number} copiado. O iPhone só disca números com # ou * pelo teclado: abra o Telefone, cole e ligue.",
+  "extraFreeCall": "Chamada gratuita",
+  "extraPaidCall": "Chamada paga"
 }

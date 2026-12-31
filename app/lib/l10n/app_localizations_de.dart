@@ -1948,4 +1948,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number kopiert. Das iPhone wählt Nummern mit # oder * nur über die Tastatur: Telefon öffnen, einfügen und anrufen.';
   }
+
+  @override
+  String get extraFreeCall => 'Kostenloser Anruf';
+
+  @override
+  String get extraPaidCall => 'Anruf kostenpflichtig';
 }

@@ -136,11 +136,14 @@ ExtraService? serviceOf(String label) {
 
 /// One number: [service] when the app can name it, else the source's
 /// [label] in English.  [dial] is what the phone dials.
+/// [free]: the source says the call is free (true) or paid (false); null
+/// when it does not say.
 typedef ExtraNumber = ({
   ExtraService? service,
   String label,
   String shown,
   String dial,
+  bool? free,
 });
 
 /// The numbers read from [notes] and the rest of the text, unchanged.
@@ -148,11 +151,11 @@ typedef ExtraNumber = ({
 typedef ExtraNumbers = ({List<ExtraNumber> numbers, String? rest, bool cut});
 
 // "Coast guard – 118", "Police - 101", "Non-emergency police – 059 133".
-// A trailing "free call" or "pay call" (Japan's #7119 and #9110) is read
-// past; the number is the same.
+// A trailing "free call" or "pay call" (Japan's #7119 and #9110) is kept
+// apart from the number, as whether the call is free.
 final _item = RegExp(
   r'^([^\d–:]{2,60}?)\s+[–-]\s+([+#*]?\d[\d #*]{0,14}\d|\d{1,4})'
-  r'(?:\s+(?:free|pay|toll[- ]free)\s+call)?$',
+  r'(?:\s+(free|pay|toll[- ]free)\s+call)?$',
 );
 // The other way round: "111 – Child abuse".
 final _reversed = RegExp(
@@ -187,6 +190,11 @@ ExtraNumbers extraNumbers(String? notes) {
       label: label,
       shown: shown,
       dial: shown.replaceAll(RegExp(r'[^0-9+#*]'), ''),
+      free: switch (m?.group(3)) {
+        null => null,
+        'pay' => false,
+        _ => true,
+      },
     ));
   }
   final text = rest.join('; ');

@@ -80,32 +80,30 @@ class ExtraNumbersView extends StatelessWidget {
                   horizontal: TbSpace.card,
                   vertical: 12,
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        extraLabel(l, n),
-                        style: theme.textTheme.bodyLarge,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      n.shown,
-                      textDirection: TextDirection.ltr,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                    if (n.dial.isNotEmpty) ...[
-                      const SizedBox(width: 10),
-                      Icon(
-                        Icons.call,
-                        size: 20,
-                        color: theme.colorScheme.primary,
-                      ),
+                child: _ExtraRow(
+                  name: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(extraLabel(l, n), style: theme.textTheme.bodyLarge),
+                      // Two lines with one name (Japan's #7119 and #9110)
+                      // differ in what the call costs.
+                      if (n.free case final free?)
+                        Text(
+                          free ? l.extraFreeCall : l.extraPaidCall,
+                          key: Key('help-extra-cost-$i'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: muted,
+                          ),
+                        ),
                     ],
-                  ],
+                  ),
+                  number: n.shown,
+                  numberStyle: theme.textTheme.titleMedium?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                    color: theme.colorScheme.primary,
+                  ),
+                  callable: n.dial.isNotEmpty,
+                  color: theme.colorScheme.primary,
                 ),
               ),
             ),
@@ -154,6 +152,71 @@ class ExtraNumbersView extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// One number's row: its name beside the number and a call icon, or, when
+/// the number would leave the name less than half the row (large text on a
+/// small phone), the number under the name, so no word is ever split.
+class _ExtraRow extends StatelessWidget {
+  const _ExtraRow({
+    required this.name,
+    required this.number,
+    required this.numberStyle,
+    required this.callable,
+    required this.color,
+  });
+
+  final Widget name;
+  final String number;
+  final TextStyle? numberStyle;
+  final bool callable;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final trailing = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(number, textDirection: TextDirection.ltr, style: numberStyle),
+        if (callable) ...[
+          const SizedBox(width: 10),
+          // Grows with the text, as a big-text reader needs a visible target.
+          Icon(
+            Icons.call,
+            size: MediaQuery.textScalerOf(context).scale(20).clamp(20, 32),
+            color: color,
+          ),
+        ],
+      ],
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        final painter = TextPainter(
+          text: TextSpan(text: number, style: numberStyle),
+          textDirection: TextDirection.ltr,
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final icon = MediaQuery.textScalerOf(context).scale(20).clamp(20, 32);
+        final numberWidth = painter.width + (callable ? icon + 10 : 0) + 12;
+        painter.dispose();
+        if (box.maxWidth - numberWidth >= box.maxWidth / 2) {
+          return Row(
+            children: [
+              Expanded(child: name),
+              const SizedBox(width: 12),
+              trailing,
+            ],
+          );
+        }
+        return Column(
+          key: const Key('help-extra-stacked'),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [name, const SizedBox(height: 4), trailing],
+        );
+      },
     );
   }
 }

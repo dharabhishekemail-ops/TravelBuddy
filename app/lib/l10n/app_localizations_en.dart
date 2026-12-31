@@ -1937,4 +1937,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String helpDialKeypad(String number) {
     return 'Copied $number. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.';
   }
+
+  @override
+  String get extraFreeCall => 'Free call';
+
+  @override
+  String get extraPaidCall => 'Call charges apply';
 }

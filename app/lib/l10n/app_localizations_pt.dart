@@ -1942,4 +1942,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number copiado. O iPhone só disca números com # ou * pelo teclado: abra o Telefone, cole e ligue.';
   }
+
+  @override
+  String get extraFreeCall => 'Chamada gratuita';
+
+  @override
+  String get extraPaidCall => 'Chamada paga';
 }

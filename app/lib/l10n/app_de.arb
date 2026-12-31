@@ -537,5 +537,7 @@
   "talkLimitToday": "Der Plan für heute",
   "convLeft": "Verbleibende Gespräche heute: {count}",
   "extraAdvice": "Notfall-Beratungsnummer",
-  "helpDialKeypad": "{number} kopiert. Das iPhone wählt Nummern mit # oder * nur über die Tastatur: Telefon öffnen, einfügen und anrufen."
+  "helpDialKeypad": "{number} kopiert. Das iPhone wählt Nummern mit # oder * nur über die Tastatur: Telefon öffnen, einfügen und anrufen.",
+  "extraFreeCall": "Kostenloser Anruf",
+  "extraPaidCall": "Anruf kostenpflichtig"
 }

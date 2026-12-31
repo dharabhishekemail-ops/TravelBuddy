@@ -1944,4 +1944,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number copiato. L\'iPhone compone i numeri con # o * solo dalla tastiera: apri Telefono, incolla e chiama.';
   }
+
+  @override
+  String get extraFreeCall => 'Chiamata gratuita';
+
+  @override
+  String get extraPaidCall => 'Chiamata a pagamento';
 }

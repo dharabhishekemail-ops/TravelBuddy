@@ -537,3 +537,5 @@ talkLimitToday,Button: open the Today screen with the day's plan.,Today's plan,�
 convLeft,Small line on the conversation screen: how many more conversations with the guide this phone can start today.,Conversations left today: {count},今天剩餘對話：{count},,
 extraAdvice,Emergency number label: a line that gives advice in an emergency (for example whether to call an ambulance).,Emergency advice line,緊急諮詢專線,,
 helpDialKeypad,"Shown on an iPhone when the traveller taps a number containing # or *, which iOS will not dial from an app. The number was copied to the clipboard. {number} is the number, e.g. #7119.","Copied {number}. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.",已複製 {number}。iPhone 只能在撥號鍵盤上撥打含 # 或 * 的號碼：打開「電話」，貼上後撥打。,,
+extraFreeCall,Under an emergency number: the source says calling it is free.,Free call,免費通話,,
+extraPaidCall,Under an emergency number: the source says calling it costs money (a paid call).,Call charges apply,需支付通話費,,

@@ -1938,4 +1938,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number कॉपी हो गया। iPhone पर # या * वाले नंबर केवल कीपैड से डायल होते हैं: फ़ोन ऐप खोलें, पेस्ट करें और कॉल करें।';
   }
+
+  @override
+  String get extraFreeCall => 'मुफ़्त कॉल';
+
+  @override
+  String get extraPaidCall => 'कॉल शुल्क लगता है';
 }

@@ -1935,4 +1935,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number kopyalandı. iPhone, # veya * içeren numaraları yalnızca tuş takımından arar: Telefon\'u açın, yapıştırın ve arayın.';
   }
+
+  @override
+  String get extraFreeCall => 'Ücretsiz arama';
+
+  @override
+  String get extraPaidCall => 'Arama ücretli';
 }

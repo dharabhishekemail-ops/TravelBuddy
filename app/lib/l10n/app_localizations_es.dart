@@ -1946,4 +1946,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String helpDialKeypad(String number) {
     return 'Se ha copiado $number. El iPhone solo marca números con # o * desde el teclado: abre Teléfono, pega y llama.';
   }
+
+  @override
+  String get extraFreeCall => 'Llamada gratuita';
+
+  @override
+  String get extraPaidCall => 'Llamada con coste';
 }

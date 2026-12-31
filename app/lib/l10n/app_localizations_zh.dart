@@ -1862,6 +1862,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '已复制 $number。iPhone 只能在拨号键盘上拨打含 # 或 * 的号码：打开“电话”，粘贴后拨打。';
   }
+
+  @override
+  String get extraFreeCall => '免费通话';
+
+  @override
+  String get extraPaidCall => '需支付通话费';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3721,4 +3727,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String helpDialKeypad(String number) {
     return '已複製 $number。iPhone 只能在撥號鍵盤上撥打含 # 或 * 的號碼：打開「電話」，貼上後撥打。';
   }
+
+  @override
+  String get extraFreeCall => '免費通話';
+
+  @override
+  String get extraPaidCall => '需支付通話費';
 }

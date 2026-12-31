@@ -1952,4 +1952,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String helpDialKeypad(String number) {
     return 'Номер $number скопирован. iPhone набирает номера с # или * только с клавиатуры: откройте «Телефон», вставьте номер и позвоните.';
   }
+
+  @override
+  String get extraFreeCall => 'Бесплатный звонок';
+
+  @override
+  String get extraPaidCall => 'Звонок платный';
 }

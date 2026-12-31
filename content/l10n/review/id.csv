@@ -537,3 +537,5 @@ talkLimitToday,Button: open the Today screen with the day's plan.,Today's plan,R
 convLeft,Small line on the conversation screen: how many more conversations with the guide this phone can start today.,Conversations left today: {count},Sisa percakapan hari ini: {count},,
 extraAdvice,Emergency number label: a line that gives advice in an emergency (for example whether to call an ambulance).,Emergency advice line,Saluran saran darurat,,
 helpDialKeypad,"Shown on an iPhone when the traveller taps a number containing # or *, which iOS will not dial from an app. The number was copied to the clipboard. {number} is the number, e.g. #7119.","Copied {number}. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.","{number} disalin. iPhone hanya memanggil nomor dengan # atau * dari papan tombol: buka Telepon, tempel, lalu panggil.",,
+extraFreeCall,Under an emergency number: the source says calling it is free.,Free call,Panggilan gratis,,
+extraPaidCall,Under an emergency number: the source says calling it costs money (a paid call).,Call charges apply,Panggilan berbayar,,

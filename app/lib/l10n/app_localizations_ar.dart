@@ -1941,4 +1941,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String helpDialKeypad(String number) {
     return 'تم نسخ $number. لا يتصل iPhone بالأرقام التي فيها # أو * إلا من لوحة الأرقام: افتح تطبيق الهاتف والصق الرقم ثم اتصل.';
   }
+
+  @override
+  String get extraFreeCall => 'مكالمة مجانية';
+
+  @override
+  String get extraPaidCall => 'تُطبَّق رسوم الاتصال';
 }

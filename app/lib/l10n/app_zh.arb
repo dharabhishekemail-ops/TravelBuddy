@@ -537,5 +537,7 @@
   "talkLimitToday": "今天的安排",
   "convLeft": "今天剩余对话：{count}",
   "extraAdvice": "紧急咨询热线",
-  "helpDialKeypad": "已复制 {number}。iPhone 只能在拨号键盘上拨打含 # 或 * 的号码：打开“电话”，粘贴后拨打。"
+  "helpDialKeypad": "已复制 {number}。iPhone 只能在拨号键盘上拨打含 # 或 * 的号码：打开“电话”，粘贴后拨打。",
+  "extraFreeCall": "免费通话",
+  "extraPaidCall": "需支付通话费"
 }

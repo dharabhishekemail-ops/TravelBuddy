@@ -537,5 +537,7 @@
   "talkLimitToday": "Kế hoạch hôm nay",
   "convLeft": "Lượt trò chuyện còn lại hôm nay: {count}",
   "extraAdvice": "Đường dây tư vấn khẩn cấp",
-  "helpDialKeypad": "Đã sao chép {number}. iPhone chỉ gọi số có # hoặc * từ bàn phím: mở Điện thoại, dán rồi gọi."
+  "helpDialKeypad": "Đã sao chép {number}. iPhone chỉ gọi số có # hoặc * từ bàn phím: mở Điện thoại, dán rồi gọi.",
+  "extraFreeCall": "Cuộc gọi miễn phí",
+  "extraPaidCall": "Cuộc gọi tính phí"
 }

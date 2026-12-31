@@ -163,6 +163,9 @@ void main() {
     expect(find.byKey(const Key('help-extra-more')), findsOne);
     expect(find.text('Emergency advice line'), findsNWidgets(2));
     expect(find.text('#7119'), findsOne);
+    // The two advice lines differ in cost, as the source says.
+    expect(find.text('Free call'), findsOne);
+    expect(find.text('Call charges apply'), findsOne);
     await tester.ensureVisible(find.byKey(const Key('help-extra-0')));
     await tester.tap(find.byKey(const Key('help-extra-0')));
     expect(dialled, [Uri(scheme: 'tel', path: '118')]);

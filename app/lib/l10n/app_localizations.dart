@@ -3353,6 +3353,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copied {number}. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.'**
   String helpDialKeypad(String number);
+
+  /// Under an emergency number: the source says calling it is free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free call'**
+  String get extraFreeCall;
+
+  /// Under an emergency number: the source says calling it costs money (a paid call).
+  ///
+  /// In en, this message translates to:
+  /// **'Call charges apply'**
+  String get extraPaidCall;
 }
 
 class _AppLocalizationsDelegate

@@ -1932,4 +1932,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number কপি করা হয়েছে। iPhone-এ # বা * থাকা নম্বর শুধু কিপ্যাড থেকে ডায়াল করা যায়: ফোন অ্যাপ খুলুন, পেস্ট করুন এবং কল করুন।';
   }
+
+  @override
+  String get extraFreeCall => 'বিনামূল্যে কল';
+
+  @override
+  String get extraPaidCall => 'কলের খরচ লাগে';
 }

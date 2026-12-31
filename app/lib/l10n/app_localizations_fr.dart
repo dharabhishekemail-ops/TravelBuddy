@@ -1953,4 +1953,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number copié. L\'iPhone ne compose les numéros avec # ou * que depuis le clavier : ouvrez Téléphone, collez et appelez.';
   }
+
+  @override
+  String get extraFreeCall => 'Appel gratuit';
+
+  @override
+  String get extraPaidCall => 'Appel payant';
 }

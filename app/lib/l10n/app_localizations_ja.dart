@@ -1877,4 +1877,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String helpDialKeypad(String number) {
     return '$number をコピーしました。iPhoneでは # や * を含む番号はキーパッドからのみ発信できます。電話アプリを開き、貼り付けて発信してください。';
   }
+
+  @override
+  String get extraFreeCall => '通話無料';
+
+  @override
+  String get extraPaidCall => '通話料がかかります';
 }

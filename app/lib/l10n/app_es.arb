@@ -537,5 +537,7 @@
   "talkLimitToday": "El plan de hoy",
   "convLeft": "Conversaciones que quedan hoy: {count}",
   "extraAdvice": "Línea de consejo en emergencias",
-  "helpDialKeypad": "Se ha copiado {number}. El iPhone solo marca números con # o * desde el teclado: abre Teléfono, pega y llama."
+  "helpDialKeypad": "Se ha copiado {number}. El iPhone solo marca números con # o * desde el teclado: abre Teléfono, pega y llama.",
+  "extraFreeCall": "Llamada gratuita",
+  "extraPaidCall": "Llamada con coste"
 }

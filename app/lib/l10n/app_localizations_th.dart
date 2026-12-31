@@ -1926,4 +1926,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String helpDialKeypad(String number) {
     return 'คัดลอก $number แล้ว iPhone โทรเบอร์ที่มี # หรือ * ได้จากแป้นกดเท่านั้น: เปิดแอปโทรศัพท์ วาง แล้วโทร';
   }
+
+  @override
+  String get extraFreeCall => 'โทรฟรี';
+
+  @override
+  String get extraPaidCall => 'มีค่าโทร';
 }

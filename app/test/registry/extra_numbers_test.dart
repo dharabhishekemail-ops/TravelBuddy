@@ -11,6 +11,8 @@ import 'package:travelbuddy/registry/dial.dart';
 import 'package:travelbuddy/registry/extra_numbers.dart';
 import 'package:travelbuddy/registry/extra_numbers_view.dart';
 
+import '../helpers.dart';
+
 void main() {
   test('each service the notes name often is recognised; specific before '
       'general; words in brackets explain', () {
@@ -96,13 +98,12 @@ void main() {
     expect(extraNumbers('Coast guard – 118 …').rest, isNull);
     expect(extraNumbers('Coast guard – 118 …').cut, isTrue);
     expect(extraNumbers('Coast guard – 118').cut, isFalse);
-    expect(
-      extraNumbers('Information about emergencies – #9110 pay call')
-          .numbers
-          .single
-          .dial,
-      '#9110',
-    );
+    final paid = extraNumbers('Information about emergencies – #9110 pay call')
+        .numbers
+        .single;
+    expect((paid.dial, paid.free), ('#9110', false));
+    expect(jp.numbers[1].free, isTrue, reason: '#7119 free call');
+    expect(jp.numbers[0].free, isNull, reason: 'the source does not say');
     final kr = extraNumbers('Reporting spies – 113');
     expect(kr.numbers.single.service, isNull);
     expect(kr.numbers.single.label, 'Reporting spies');
@@ -144,7 +145,13 @@ void main() {
       final l = await AppLocalizations.delegate.load(locale);
       final names = {
         for (final s in ExtraService.values)
-          extraLabel(l, (service: s, label: 'x', shown: '1', dial: '1')),
+          extraLabel(l, (
+            service: s,
+            label: 'x',
+            shown: '1',
+            dial: '1',
+            free: null,
+          )),
       };
       expect(names.length, ExtraService.values.length, reason: '$locale');
     }
@@ -183,4 +190,46 @@ void main() {
     expect(dialsFromApp('*111', TargetPlatform.iOS), isFalse);
     expect(dialsFromApp('#7119', TargetPlatform.android), isTrue);
   });
+
+  for (final (name, width, scale, stacked) in [
+    ('a phone at normal text: name and number side by side', 402.0, 1.0, false),
+    (
+      'a small phone at 200 % text: the number under the name',
+      320.0,
+      2.0,
+      true,
+    ),
+  ]) {
+    testWidgets(name, (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 900);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(
+        localized(
+          Scaffold(
+            body: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                ExtraNumbersView(
+                  notes: 'Information about emergencies – #7119 free call',
+                  onCall: (_, _) async {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(
+        find.byKey(const Key('help-extra-stacked')),
+        stacked ? findsOne : findsNothing,
+      );
+      // No word of the name is split across lines.
+      final label = tester.getSize(find.text('Emergency advice line'));
+      expect(label.width, greaterThan(width / 3));
+    });
+  }
 }
