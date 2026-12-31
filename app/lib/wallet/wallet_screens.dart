@@ -1140,10 +1140,9 @@ class _PhotoPanel extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final privacy = Text(
+    final privacy = BalancedText(
       l.walletPrivacy,
       key: const Key('wallet-privacy'),
-      textAlign: TextAlign.center,
       style: theme.textTheme.bodySmall?.copyWith(
         color: scheme.onSurfaceVariant,
         height: 1.35,
@@ -1167,12 +1166,10 @@ class _PhotoPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Text(
-            l.walletPhotoAdd,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-            textScaler: headingScaler(context),
-          ),
+          // The app's own scaler (large sizes grow less than small ones),
+          // not the heading cap: capped, the title would end up smaller
+          // than the line under it at large text.
+          BalancedText(l.walletPhotoAdd, style: theme.textTheme.titleMedium),
           const SizedBox(height: 6),
           privacy,
         ],
@@ -1287,11 +1284,20 @@ class _PhotoButtons extends StatelessWidget {
           math.max(width(take), width(choose)) + scaler.scale(18) + 8 + 48;
       final side = need <= (box.maxWidth - 10) / 2;
       final style52 = FilledButton.styleFrom(minimumSize: const Size(0, 52));
-      // One line each: a label too long for its button shrinks a little
-      // rather than wrapping under its icon.
-      // (The button already gives its label the room left by the icon.)
-      Widget label(String text) =>
-          FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
+      // One line each.  When the longer label is too wide for a full-width
+      // button, both labels shrink by the same amount, so the two buttons
+      // always read as a pair.
+      final fs = style?.fontSize ?? 14;
+      final room = box.maxWidth - 52 - scaler.scale(18) - 8;
+      final shrink = side
+          ? 1.0
+          : math.min(1.0, room / math.max(width(take), width(choose)));
+      final labelScaler = TextScaler.linear(scaler.scale(fs) * shrink / fs);
+      // (FittedBox only as a guard should a phone's font measure wider.)
+      Widget label(String text) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(text, maxLines: 1, textScaler: labelScaler),
+      );
       final a = FilledButton.tonalIcon(
         key: const Key('wallet-photo-take'),
         style: style52,

@@ -62,10 +62,9 @@ class TbNotice extends StatelessWidget {
           TbSpace.card,
           14,
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final mark = Icon(
               icon ??
                   switch (tone) {
                     TbNoticeTone.info => Icons.info_outline,
@@ -74,42 +73,61 @@ class TbNotice extends StatelessWidget {
                   },
               size: iconSize,
               color: accent,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    message,
-                    key: messageKey,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurface,
-                      height: 1.35,
-                    ),
+            );
+            final body = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  message,
+                  key: messageKey,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurface,
+                    height: 1.35,
                   ),
-                  if (label != null) ...[
-                    const SizedBox(height: 6),
-                    TextButton.icon(
-                      key: actionKey,
-                      style: TextButton.styleFrom(
-                        foregroundColor: accent,
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        alignment: AlignmentDirectional.centerStart,
-                        visualDensity: VisualDensity.compact,
-                      ),
-                      icon: Icon(
-                        actionIcon ?? Icons.arrow_forward,
-                        size: scaler.scale(18).clamp(18.0, 28.0),
-                      ),
-                      label: Text(label),
-                      onPressed: onAction,
+                ),
+                if (label != null) ...[
+                  const SizedBox(height: 6),
+                  TextButton.icon(
+                    key: actionKey,
+                    style: TextButton.styleFrom(
+                      foregroundColor: accent,
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      alignment: AlignmentDirectional.centerStart,
+                      visualDensity: VisualDensity.compact,
                     ),
-                  ],
+                    icon: Icon(
+                      actionIcon ?? Icons.arrow_forward,
+                      size: scaler.scale(18).clamp(18.0, 28.0),
+                    ),
+                    label: Text(label),
+                    onPressed: onAction,
+                  ),
                 ],
-              ),
-            ),
-          ],
+              ],
+            );
+            // Beside the icon the message needs room for about a dozen
+            // letters a line; with less (large text on a narrow phone) the
+            // icon goes above it and the message takes the whole width,
+            // rather than two words a line.
+            final roomBeside = box.maxWidth - iconSize - 12;
+            final letter = scaler.scale(
+              theme.textTheme.bodyMedium?.fontSize ?? 14,
+            );
+            if (roomBeside < letter * 12) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [mark, const SizedBox(height: 10), body],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                mark,
+                const SizedBox(width: 12),
+                Expanded(child: body),
+              ],
+            );
+          },
         ),
       ),
     );

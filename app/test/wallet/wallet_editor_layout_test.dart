@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
@@ -59,6 +60,37 @@ void main() {
     expect(take.height, greaterThanOrEqualTo(52));
     expect(find.text('Add a photo of it'), findsOneWidget);
     expectNothingCut(tester, find.byType(Scaffold));
+    // The heading is larger than the line under it, and its lines come out
+    // even: no word left alone on the last line.
+    final title = tester.renderObject<RenderParagraph>(
+      find.text('Add a photo of it'),
+    );
+    final note = tester.renderObject<RenderParagraph>(
+      find.descendant(
+        of: find.byKey(const Key('wallet-privacy')),
+        matching: find.byType(RichText),
+      ),
+    );
+    expect(
+      title.text.style!.fontSize! * 1.0,
+      greaterThan(note.text.style!.fontSize!),
+    );
+    final painter = TextPainter(
+      text: title.text,
+      textScaler: title.textScaler,
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: title.size.width);
+    final lines = painter.computeLineMetrics();
+    painter.dispose();
+    expect(lines.length, greaterThan(1));
+    expect(lines.last.width, greaterThan(lines.first.width * 0.5));
+    // Both labels drawn at one size, so the buttons read as a pair.
+    double labelSize(String text) => tester
+        .renderObject<RenderParagraph>(find.text(text))
+        .textScaler
+        .scale(14);
+    expect(labelSize('Take a photo'), labelSize('Choose a photo'));
     // The order a traveller reads: photo, details, dates, notes, Save.
     expect(at(tester, 'wallet-kind').top, greaterThan(choose.bottom));
     expect(
@@ -122,6 +154,34 @@ void main() {
       findsOneWidget,
     );
     expectNothingCut(tester, notice);
+    // At this size the icon goes above the message, which takes the width.
+    final mark = tester.getRect(
+      find.descendant(
+        of: notice,
+        matching: find.byIcon(Icons.no_photography_outlined),
+      ),
+    );
+    final message = tester.getRect(find.byKey(const Key('wallet-error')));
+    expect(message.top, greaterThan(mark.bottom));
+    expect(message.left, closeTo(mark.left, 1));
+  });
+
+  testWidgets('camera refused at normal text: the icon sits beside the '
+      'message', (tester) async {
+    await show(
+      tester,
+      scale: 1,
+      width: 402,
+      height: 1400,
+      picker: (_) async =>
+          throw PlatformException(code: 'camera_access_denied'),
+    );
+    await tester.tap(find.byKey(const Key('wallet-photo-take')));
+    await tester.pumpAndSettle();
+    final mark = tester.getRect(find.byIcon(Icons.no_photography_outlined));
+    final message = tester.getRect(find.byKey(const Key('wallet-error')));
+    expect(message.left, greaterThan(mark.right));
+    expect(message.top, lessThan(mark.bottom));
   });
 
   testWidgets('a photo fills the card with a way to take it out; taken out, '

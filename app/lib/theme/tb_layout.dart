@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 /// One spacing system for every screen (UX polish, 25-Dec-2026).  Screens use
@@ -180,6 +182,60 @@ class FitWordsText extends StatelessWidget {
         text,
         style: base.copyWith(fontSize: size * fit),
         textScaler: TextScaler.noScaling,
+      );
+    },
+  );
+}
+
+/// Centred text whose lines come out even: it takes the narrowest width that
+/// keeps the same number of lines, so a heading never leaves one short word
+/// alone on its last line ("Add a photo of / it" becomes "Add a photo / of
+/// it").  One line stays as it is.
+class BalancedText extends StatelessWidget {
+  const BalancedText(this.text, {super.key, this.style});
+
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final resolved = DefaultTextStyle.of(context).style.merge(style);
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: resolved),
+        textScaler: MediaQuery.textScalerOf(context),
+        textDirection: Directionality.of(context),
+        textAlign: TextAlign.center,
+      );
+      int lines(double width) {
+        painter.layout(maxWidth: width);
+        return painter.computeLineMetrics().length;
+      }
+
+      final full = box.maxWidth;
+      var width = full;
+      if (full.isFinite) {
+        final want = lines(full);
+        if (want > 1) {
+          var low = full / 2;
+          var high = full;
+          for (var i = 0; i < 12; i++) {
+            final mid = (low + high) / 2;
+            if (lines(mid) > want) {
+              low = mid;
+            } else {
+              high = mid;
+            }
+          }
+          width = math.min(full, high + 1);
+        }
+      }
+      painter.dispose();
+      return Center(
+        child: SizedBox(
+          width: width,
+          child: Text(text, style: style, textAlign: TextAlign.center),
+        ),
       );
     },
   );
