@@ -541,5 +541,7 @@
   "extraFreeCall": "Cuộc gọi miễn phí",
   "extraPaidCall": "Cuộc gọi tính phí",
   "photoCameraOff": "Máy ảnh đang tắt cho TravelBuddy. Hãy chọn ảnh thay thế, hoặc cho phép máy ảnh trong cài đặt điện thoại.",
-  "photoLibraryOff": "TravelBuddy không thể xem ảnh của bạn. Hãy chụp ảnh thay thế, hoặc cho phép truy cập ảnh trong cài đặt điện thoại."
+  "photoLibraryOff": "TravelBuddy không thể xem ảnh của bạn. Hãy chụp ảnh thay thế, hoặc cho phép truy cập ảnh trong cài đặt điện thoại.",
+  "walletPhotoAdd": "Thêm ảnh",
+  "walletSectionDetails": "Chi tiết"
 }

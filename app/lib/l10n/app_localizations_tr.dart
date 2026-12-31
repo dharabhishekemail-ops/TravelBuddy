@@ -1949,4 +1949,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy fotoğraflarınızı göremiyor. Bunun yerine fotoğraf çekin ya da telefonun ayarlarında fotoğraflara izin verin.';
+
+  @override
+  String get walletPhotoAdd => 'Fotoğrafını ekleyin';
+
+  @override
+  String get walletSectionDetails => 'Ayrıntılar';
 }

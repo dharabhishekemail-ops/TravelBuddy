@@ -1874,6 +1874,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get photoLibraryOff => 'TravelBuddy 无法查看你的照片。可以改为拍照，或在手机设置中允许访问照片。';
+
+  @override
+  String get walletPhotoAdd => '添加一张照片';
+
+  @override
+  String get walletSectionDetails => '详细信息';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3745,4 +3751,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get photoLibraryOff => 'TravelBuddy 無法查看你的照片。可以改為拍照，或在手機設定中允許存取照片。';
+
+  @override
+  String get walletPhotoAdd => '新增一張照片';
+
+  @override
+  String get walletSectionDetails => '詳細資料';
 }

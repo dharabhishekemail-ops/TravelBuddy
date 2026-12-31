@@ -1958,4 +1958,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy non può vedere le tue foto. Scatta una foto oppure consenti l\'accesso alle foto nelle impostazioni del telefono.';
+
+  @override
+  String get walletPhotoAdd => 'Aggiungi una foto';
+
+  @override
+  String get walletSectionDetails => 'Dettagli';
 }

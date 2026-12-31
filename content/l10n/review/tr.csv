@@ -541,3 +541,5 @@ extraFreeCall,Under an emergency number: the source says calling it is free.,Fre
 extraPaidCall,Under an emergency number: the source says calling it costs money (a paid call).,Call charges apply,Arama ücretli,,
 photoCameraOff,Shown when the traveller tapped Take a photo but has refused TravelBuddy the camera.,"The camera is off for TravelBuddy. Choose a photo instead, or allow the camera in the phone's settings.",TravelBuddy için kamera kapalı. Bunun yerine bir fotoğraf seçin ya da telefonun ayarlarında kameraya izin verin.,,
 photoLibraryOff,Shown when the traveller tapped Choose a photo but has refused TravelBuddy the photo library.,"TravelBuddy may not see your photos. Take a photo instead, or allow photos in the phone's settings.",TravelBuddy fotoğraflarınızı göremiyor. Bunun yerine fotoğraf çekin ya da telefonun ayarlarında fotoğraflara izin verin.,,
+walletPhotoAdd,Title of the empty photo panel when adding a ticket or pass to the Wallet.,Add a photo of it,Fotoğrafını ekleyin,,
+walletSectionDetails,"Section heading above the kind, name and holder of a ticket or pass.",Details,Ayrıntılar,,

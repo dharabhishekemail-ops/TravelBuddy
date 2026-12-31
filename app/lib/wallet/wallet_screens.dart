@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:io';
 
 import 'package:flutter/services.dart' show PlatformException;
@@ -15,6 +16,8 @@ import '../guide/guide_name.dart';
 import '../screens/privacy_screen.dart' show openPhoneSettings;
 import '../trips/models.dart';
 import '../widgets/run_safely.dart';
+import '../widgets/tb_notice.dart';
+import '../widgets/tb_rows.dart';
 import 'wallet_book.dart';
 
 /// Today's date on the phone; tests set it.
@@ -926,61 +929,32 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
                   padding: EdgeInsets.only(bottom: TbSpace.gap),
                   child: LinearProgressIndicator(key: Key('wallet-working')),
                 ),
-              Center(
-                child: _Thumb(
-                  path: book.photoFile(_photo),
-                  kind: _kind,
-                  size: 160,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                children: [
-                  TextButton.icon(
-                    key: const Key('wallet-photo-take'),
-                    icon: const Icon(Icons.photo_camera_outlined),
-                    label: Text(l.childCardPhotoTake),
-                    onPressed: busy ? null : () => _pick(ImageSource.camera),
-                  ),
-                  TextButton.icon(
-                    key: const Key('wallet-photo-choose'),
-                    icon: const Icon(Icons.photo_library_outlined),
-                    label: Text(l.childCardPhotoChoose),
-                    onPressed: busy ? null : () => _pick(ImageSource.gallery),
-                  ),
-                  if (_photo != null)
-                    TextButton.icon(
-                      key: const Key('wallet-photo-remove'),
-                      icon: const Icon(Icons.hide_image_outlined),
-                      label: Text(l.childCardPhotoRemove),
-                      onPressed: busy
-                          ? null
-                          : () => setState(() => _photo = null),
-                    ),
-                ],
+              _PhotoPanel(
+                photo: book.photoFile(_photo),
+                kind: _kind,
+                busy: busy,
+                onTake: () => _pick(ImageSource.camera),
+                onChoose: () => _pick(ImageSource.gallery),
+                onRemove: _photo == null
+                    ? null
+                    : () => setState(() => _photo = null),
               ),
               // A refused camera or photos is told where the traveller just
               // tapped, with the way to the phone's settings (ACC-03).
               if (_error != null && _refusedAccess) ...[
                 const SizedBox(height: TbSpace.gap),
-                Text(
-                  _error!,
-                  key: const Key('wallet-error'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: theme.colorScheme.error),
-                ),
-                Center(
-                  child: TextButton.icon(
-                    key: const Key('wallet-open-settings'),
-                    icon: const Icon(Icons.settings_outlined),
-                    label: Text(l.privacyOpenSettings),
-                    onPressed: openPhoneSettings,
-                  ),
+                TbNotice(
+                  message: _error!,
+                  messageKey: const Key('wallet-error'),
+                  icon: Icons.no_photography_outlined,
+                  actionLabel: l.privacyOpenSettings,
+                  actionIcon: Icons.settings_outlined,
+                  actionKey: const Key('wallet-open-settings'),
+                  onAction: () => openPhoneSettings(),
                 ),
               ],
-              const SizedBox(height: TbSpace.card),
+              const SizedBox(height: TbSpace.section),
+              TbSectionLabel(l.walletSectionDetails),
               DropdownButtonFormField<WalletKind>(
                 key: const Key('wallet-kind'),
                 initialValue: _kind,
@@ -1025,75 +999,106 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
                 textCapitalization: TextCapitalization.words,
                 decoration: field(l.walletFieldHolder, l.walletFieldHolderHint),
               ),
-              const SizedBox(height: TbSpace.card),
-              Text(l.walletDates, style: theme.textTheme.titleSmall),
-              const SizedBox(height: 4),
-              Text(
-                from == null && until == null
-                    ? l.walletDatesNone
-                    : from == null
-                    ? l.walletDatesUntil(_date(context, until!))
-                    : until == null
-                    ? l.walletDatesFrom(_date(context, from))
-                    : l.tripDatesRange(
-                        _date(context, from),
-                        _date(context, until),
-                      ),
-                key: const Key('wallet-dates'),
-              ),
-              Wrap(
-                spacing: 8,
+              const SizedBox(height: TbSpace.section),
+              TbSectionLabel(l.walletDates),
+              TbRowGroup(
                 children: [
-                  TextButton.icon(
+                  InkWell(
                     key: const Key('wallet-choose-dates'),
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    icon: const Icon(Icons.date_range_outlined),
-                    label: Text(l.walletDatesChoose),
-                    onPressed: busy ? null : _pickDates,
-                  ),
-                  if (from != null || until != null)
-                    TextButton.icon(
-                      key: const Key('wallet-clear-dates'),
-                      icon: const Icon(Icons.clear),
-                      label: Text(l.walletDatesClear),
-                      onPressed: busy
-                          ? null
-                          : () => setState(() {
-                              _from = null;
-                              _until = null;
-                            }),
+                    onTap: busy ? null : _pickDates,
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        TbSpace.card,
+                        10,
+                        6,
+                        10,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.date_range_outlined,
+                            size: MediaQuery.textScalerOf(context)
+                                .scale(22)
+                                .clamp(22.0, 34.0),
+                            color: theme.colorScheme.primary,
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Text(
+                              from == null && until == null
+                                  ? l.walletDatesNone
+                                  : from == null
+                                  ? l.walletDatesUntil(_date(context, until!))
+                                  : until == null
+                                  ? l.walletDatesFrom(_date(context, from))
+                                  : l.tripDatesRange(
+                                      _date(context, from),
+                                      _date(context, until),
+                                    ),
+                              key: const Key('wallet-dates'),
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: from == null && until == null
+                                    ? theme.colorScheme.onSurfaceVariant
+                                    : theme.colorScheme.onSurface,
+                              ),
+                            ),
+                          ),
+                          if (from != null || until != null)
+                            IconButton(
+                              key: const Key('wallet-clear-dates'),
+                              tooltip: l.walletDatesClear,
+                              icon: const Icon(Icons.close),
+                              onPressed: busy
+                                  ? null
+                                  : () => setState(() {
+                                      _from = null;
+                                      _until = null;
+                                    }),
+                            )
+                          else
+                            Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Icon(
+                                Directionality.of(context) == TextDirection.rtl
+                                    ? Icons.chevron_left
+                                    : Icons.chevron_right,
+                                color: theme.colorScheme.outline,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
+                  ),
                 ],
               ),
-              const SizedBox(height: TbSpace.gap),
+              const SizedBox(height: TbSpace.section),
               TextField(
                 key: const Key('wallet-notes'),
                 controller: _notes,
-                minLines: 2,
-                maxLines: 5,
-                decoration: field(l.walletFieldNotes),
-              ),
-              const SizedBox(height: TbSpace.gap),
-              Text(
-                l.walletPrivacy,
-                key: const Key('wallet-privacy'),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                minLines: 3,
+                maxLines: 6,
+                // A hint rather than a floating label: it wraps at any text
+                // size, where a label would be cut to one line.
+                decoration: InputDecoration(
+                  hintText: l.walletFieldNotes,
+                  hintMaxLines: 4,
+                  border: const OutlineInputBorder(),
                 ),
               ),
-              if (_error != null && !_refusedAccess)
-                Padding(
-                  padding: const EdgeInsets.only(top: TbSpace.gap),
-                  child: Text(
-                    _error!,
-                    key: const Key('wallet-error'),
-                    style: TextStyle(color: theme.colorScheme.error),
-                  ),
+              if (_error != null && !_refusedAccess) ...[
+                const SizedBox(height: TbSpace.gap),
+                TbNotice(
+                  message: _error!,
+                  messageKey: const Key('wallet-error'),
+                  tone: TbNoticeTone.error,
                 ),
-
+              ],
               const SizedBox(height: TbSpace.section),
               FilledButton(
                 key: const Key('wallet-save'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                ),
                 onPressed: _storing || _copying ? null : _save,
                 child: Text(l.actionSave),
               ),
@@ -1108,3 +1113,212 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
 /// image_picker's codes when the phone refuses the camera or the photos.
 bool _refused(String code) =>
     code == 'camera_access_denied' || code == 'photo_access_denied';
+
+/// The photo of a ticket or pass in its editor: one card.  Empty, it says
+/// what to add and that the photo stays on the phone exactly as taken; with
+/// a photo, the photo fills it with a control to take it out.  The two ways
+/// to add one sit inside the card as equal buttons.
+class _PhotoPanel extends StatelessWidget {
+  const _PhotoPanel({
+    required this.photo,
+    required this.kind,
+    required this.busy,
+    required this.onTake,
+    required this.onChoose,
+    required this.onRemove,
+  });
+
+  final String? photo;
+  final WalletKind kind;
+  final bool busy;
+  final VoidCallback onTake;
+  final VoidCallback onChoose;
+  final VoidCallback? onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final privacy = Text(
+      l.walletPrivacy,
+      key: const Key('wallet-privacy'),
+      textAlign: TextAlign.center,
+      style: theme.textTheme.bodySmall?.copyWith(
+        color: scheme.onSurfaceVariant,
+        height: 1.35,
+      ),
+    );
+    final empty = Padding(
+      padding: const EdgeInsets.fromLTRB(24, 28, 24, 4),
+      child: Column(
+        children: [
+          Container(
+            width: 72,
+            height: 72,
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              _kindIcon(kind),
+              size: 34,
+              color: scheme.onPrimaryContainer,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l.walletPhotoAdd,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.titleMedium,
+            textScaler: headingScaler(context),
+          ),
+          const SizedBox(height: 6),
+          privacy,
+        ],
+      ),
+    );
+    final p = photo;
+    return Material(
+      color: scheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(22),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (p == null)
+            empty
+          else
+            Stack(
+              children: [
+                MediaBox(
+                  maxShare: 0.4,
+                  // The whole photo, never cropped: a ticket's edges carry
+                  // its details.
+                  child: ColoredBox(
+                    color: scheme.surfaceContainerHighest,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.file(
+                          File(p),
+                          fit: BoxFit.contain,
+                          // A photo removed outside the app: a quiet
+                          // placeholder.
+                          errorBuilder: (_, _, _) => Center(
+                            child: Icon(
+                              _kindIcon(kind),
+                              size: 48,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  top: 10,
+                  end: 10,
+                  child: IconButton.filledTonal(
+                    key: const Key('wallet-photo-remove'),
+                    tooltip: l.childCardPhotoRemove,
+                    icon: const Icon(Icons.hide_image_outlined),
+                    onPressed: busy ? null : onRemove,
+                  ),
+                ),
+              ],
+            ),
+          Padding(
+            padding: const EdgeInsets.all(TbSpace.card),
+            child: _PhotoButtons(
+              take: l.childCardPhotoTake,
+              choose: l.childCardPhotoChoose,
+              onTake: busy ? null : onTake,
+              onChoose: busy ? null : onChoose,
+            ),
+          ),
+          if (p != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                TbSpace.card,
+                0,
+                TbSpace.card,
+                TbSpace.card,
+              ),
+              child: privacy,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Take a photo and Choose a photo, side by side at equal width; one above
+/// the other when a label would not fit beside the other (large text, a
+/// narrow phone, a long language), never cut.
+class _PhotoButtons extends StatelessWidget {
+  const _PhotoButtons({
+    required this.take,
+    required this.choose,
+    required this.onTake,
+    required this.onChoose,
+  });
+
+  final String take;
+  final String choose;
+  final VoidCallback? onTake;
+  final VoidCallback? onChoose;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final style = Theme.of(context).textTheme.labelLarge;
+      final scaler = MediaQuery.textScalerOf(context);
+      double width(String s) => (TextPainter(
+        text: TextSpan(text: s, style: style),
+        textScaler: scaler,
+        textDirection: Directionality.of(context),
+        maxLines: 1,
+      )..layout()).width;
+      // Label, icon, the gap between them and the button's own padding.
+      final need =
+          math.max(width(take), width(choose)) + scaler.scale(18) + 8 + 48;
+      final side = need <= (box.maxWidth - 10) / 2;
+      final style52 = FilledButton.styleFrom(minimumSize: const Size(0, 52));
+      // One line each: a label too long for its button shrinks a little
+      // rather than wrapping under its icon.
+      // (The button already gives its label the room left by the icon.)
+      Widget label(String text) =>
+          FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
+      final a = FilledButton.tonalIcon(
+        key: const Key('wallet-photo-take'),
+        style: style52,
+        icon: const Icon(Icons.photo_camera_outlined),
+        label: label(take),
+        onPressed: onTake,
+      );
+      final b = FilledButton.tonalIcon(
+        key: const Key('wallet-photo-choose'),
+        style: style52,
+        icon: const Icon(Icons.photo_library_outlined),
+        label: label(choose),
+        onPressed: onChoose,
+      );
+      if (side) {
+        return Row(
+          children: [
+            Expanded(child: a),
+            const SizedBox(width: 10),
+            Expanded(child: b),
+          ],
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [a, const SizedBox(height: 10), b],
+      );
+    },
+  );
+}

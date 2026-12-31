@@ -1946,4 +1946,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy আপনার ছবি দেখতে পারে না। এর বদলে একটি ছবি তুলুন, অথবা ফোনের সেটিংসে ছবির অনুমতি দিন।';
+
+  @override
+  String get walletPhotoAdd => 'এর একটি ছবি যোগ করুন';
+
+  @override
+  String get walletSectionDetails => 'বিস্তারিত';
 }

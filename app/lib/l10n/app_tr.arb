@@ -541,5 +541,7 @@
   "extraFreeCall": "Ücretsiz arama",
   "extraPaidCall": "Arama ücretli",
   "photoCameraOff": "TravelBuddy için kamera kapalı. Bunun yerine bir fotoğraf seçin ya da telefonun ayarlarında kameraya izin verin.",
-  "photoLibraryOff": "TravelBuddy fotoğraflarınızı göremiyor. Bunun yerine fotoğraf çekin ya da telefonun ayarlarında fotoğraflara izin verin."
+  "photoLibraryOff": "TravelBuddy fotoğraflarınızı göremiyor. Bunun yerine fotoğraf çekin ya da telefonun ayarlarında fotoğraflara izin verin.",
+  "walletPhotoAdd": "Fotoğrafını ekleyin",
+  "walletSectionDetails": "Ayrıntılar"
 }

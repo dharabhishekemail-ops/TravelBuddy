@@ -541,3 +541,5 @@ extraFreeCall,Under an emergency number: the source says calling it is free.,Fre
 extraPaidCall,Under an emergency number: the source says calling it costs money (a paid call).,Call charges apply,通話料がかかります,,
 photoCameraOff,Shown when the traveller tapped Take a photo but has refused TravelBuddy the camera.,"The camera is off for TravelBuddy. Choose a photo instead, or allow the camera in the phone's settings.",TravelBuddy のカメラがオフです。代わりに写真を選ぶか、端末の設定でカメラを許可してください。,,
 photoLibraryOff,Shown when the traveller tapped Choose a photo but has refused TravelBuddy the photo library.,"TravelBuddy may not see your photos. Take a photo instead, or allow photos in the phone's settings.",TravelBuddy は写真を見られません。代わりに写真を撮るか、端末の設定で写真へのアクセスを許可してください。,,
+walletPhotoAdd,Title of the empty photo panel when adding a ticket or pass to the Wallet.,Add a photo of it,写真を追加,,
+walletSectionDetails,"Section heading above the kind, name and holder of a ticket or pass.",Details,詳細,,

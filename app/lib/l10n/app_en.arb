@@ -2759,5 +2759,13 @@
   "photoLibraryOff": "TravelBuddy may not see your photos. Take a photo instead, or allow photos in the phone's settings.",
   "@photoLibraryOff": {
     "description": "Shown when the traveller tapped Choose a photo but has refused TravelBuddy the photo library."
+  },
+  "walletPhotoAdd": "Add a photo of it",
+  "@walletPhotoAdd": {
+    "description": "Title of the empty photo panel when adding a ticket or pass to the Wallet."
+  },
+  "walletSectionDetails": "Details",
+  "@walletSectionDetails": {
+    "description": "Section heading above the kind, name and holder of a ticket or pass."
   }
 }

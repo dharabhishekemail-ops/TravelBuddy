@@ -3377,6 +3377,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TravelBuddy may not see your photos. Take a photo instead, or allow photos in the phone\'s settings.'**
   String get photoLibraryOff;
+
+  /// Title of the empty photo panel when adding a ticket or pass to the Wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo of it'**
+  String get walletPhotoAdd;
+
+  /// Section heading above the kind, name and holder of a ticket or pass.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get walletSectionDetails;
 }
 
 class _AppLocalizationsDelegate

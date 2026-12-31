@@ -1940,4 +1940,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy ดูรูปของคุณไม่ได้ ถ่ายรูปแทน หรืออนุญาตการเข้าถึงรูปในการตั้งค่าโทรศัพท์';
+
+  @override
+  String get walletPhotoAdd => 'เพิ่มรูปภาพ';
+
+  @override
+  String get walletSectionDetails => 'รายละเอียด';
 }

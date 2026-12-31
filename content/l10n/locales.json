@@ -19,7 +19,8 @@
       "budgetOpen",
       "budgetCardTotal",
       "costRate",
-      "tripPlan"
+      "tripPlan",
+      "walletSectionDetails"
     ],
     "es": [
       "fieldCapital",

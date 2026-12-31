@@ -1955,4 +1955,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy tidak dapat melihat foto Anda. Ambil foto saja, atau izinkan akses foto di pengaturan ponsel.';
+
+  @override
+  String get walletPhotoAdd => 'Tambahkan fotonya';
+
+  @override
+  String get walletSectionDetails => 'Detail';
 }

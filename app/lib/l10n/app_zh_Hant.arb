@@ -541,5 +541,7 @@
   "extraFreeCall": "免費通話",
   "extraPaidCall": "需支付通話費",
   "photoCameraOff": "TravelBuddy 的相機已關閉。可以改為選擇照片，或在手機設定中允許使用相機。",
-  "photoLibraryOff": "TravelBuddy 無法查看你的照片。可以改為拍照，或在手機設定中允許存取照片。"
+  "photoLibraryOff": "TravelBuddy 無法查看你的照片。可以改為拍照，或在手機設定中允許存取照片。",
+  "walletPhotoAdd": "新增一張照片",
+  "walletSectionDetails": "詳細資料"
 }

@@ -1952,4 +1952,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy आपकी फ़ोटो नहीं देख सकता। इसके बजाय फ़ोटो लें, या फ़ोन की सेटिंग में फ़ोटो की अनुमति दें।';
+
+  @override
+  String get walletPhotoAdd => 'इसकी फ़ोटो जोड़ें';
+
+  @override
+  String get walletSectionDetails => 'विवरण';
 }

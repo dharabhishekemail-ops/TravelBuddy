@@ -1950,4 +1950,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy không thể xem ảnh của bạn. Hãy chụp ảnh thay thế, hoặc cho phép truy cập ảnh trong cài đặt điện thoại.';
+
+  @override
+  String get walletPhotoAdd => 'Thêm ảnh';
+
+  @override
+  String get walletSectionDetails => 'Chi tiết';
 }

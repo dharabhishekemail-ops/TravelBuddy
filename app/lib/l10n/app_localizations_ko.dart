@@ -1899,4 +1899,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy가 사진을 볼 수 없습니다. 대신 사진을 찍거나 휴대폰 설정에서 사진 접근을 허용하세요.';
+
+  @override
+  String get walletPhotoAdd => '사진 추가';
+
+  @override
+  String get walletSectionDetails => '세부 정보';
 }

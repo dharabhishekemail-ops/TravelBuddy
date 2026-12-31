@@ -1966,4 +1966,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'TravelBuddy не может видеть ваши фото. Сделайте снимок или разрешите доступ к фото в настройках телефона.';
+
+  @override
+  String get walletPhotoAdd => 'Добавьте фото';
+
+  @override
+  String get walletSectionDetails => 'Подробности';
 }

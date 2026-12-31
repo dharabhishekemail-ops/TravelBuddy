@@ -130,10 +130,17 @@ void phoneSurface(
 /// Scrolls the widget with [key] into view inside whatever list holds it, then
 /// taps it.  At large text sizes many targets start below the fold, and a
 /// lazily built list may not have created the target yet: then the list on
-/// screen is scrolled (offstage tabs are skipped by default).
+/// screen is scrolled (offstage tabs are skipped by default).  A target the
+/// list has built but scrolled out of view, above or below, is brought back
+/// directly.
 Future<void> scrollAndTap(WidgetTester tester, Key key) async {
   final target = find.byKey(key, skipOffstage: false);
-  final scrollables = target.evaluate().isEmpty
+  final built = target.evaluate().isNotEmpty;
+  if (built && find.byKey(key).evaluate().isEmpty) {
+    await tester.ensureVisible(target);
+    await tester.pumpAndSettle();
+  }
+  final scrollables = !built
       ? find.byType(Scrollable)
       : find.ancestor(of: target, matching: find.byType(Scrollable));
   if (scrollables.evaluate().isNotEmpty) {

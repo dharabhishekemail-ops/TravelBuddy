@@ -541,5 +541,7 @@
   "extraFreeCall": "مكالمة مجانية",
   "extraPaidCall": "تُطبَّق رسوم الاتصال",
   "photoCameraOff": "الكاميرا متوقفة لتطبيق TravelBuddy. اختر صورة بدلًا من ذلك، أو اسمح بالكاميرا في إعدادات الهاتف.",
-  "photoLibraryOff": "لا يمكن لتطبيق TravelBuddy رؤية صورك. التقط صورة بدلًا من ذلك، أو اسمح بالصور في إعدادات الهاتف."
+  "photoLibraryOff": "لا يمكن لتطبيق TravelBuddy رؤية صورك. التقط صورة بدلًا من ذلك، أو اسمح بالصور في إعدادات الهاتف.",
+  "walletPhotoAdd": "أضف صورة له",
+  "walletSectionDetails": "التفاصيل"
 }

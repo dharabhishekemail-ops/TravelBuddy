@@ -541,5 +541,7 @@
   "extraFreeCall": "Chamada gratuita",
   "extraPaidCall": "Chamada paga",
   "photoCameraOff": "A câmera está desativada para o TravelBuddy. Escolha uma foto ou permita a câmera nos ajustes do celular.",
-  "photoLibraryOff": "O TravelBuddy não pode ver suas fotos. Tire uma foto ou permita o acesso às fotos nos ajustes do celular."
+  "photoLibraryOff": "O TravelBuddy não pode ver suas fotos. Tire uma foto ou permita o acesso às fotos nos ajustes do celular.",
+  "walletPhotoAdd": "Adicione uma foto",
+  "walletSectionDetails": "Detalhes"
 }

@@ -1955,4 +1955,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get photoLibraryOff =>
       'لا يمكن لتطبيق TravelBuddy رؤية صورك. التقط صورة بدلًا من ذلك، أو اسمح بالصور في إعدادات الهاتف.';
+
+  @override
+  String get walletPhotoAdd => 'أضف صورة له';
+
+  @override
+  String get walletSectionDetails => 'التفاصيل';
 }
