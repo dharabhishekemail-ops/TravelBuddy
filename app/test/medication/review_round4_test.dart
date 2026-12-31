@@ -210,6 +210,13 @@ void main() {
       await med.savePlan(p);
       await med.confirm(p.id, DateTime.utc(2026, 1, 1));
       await show(tester, med, const MedicationListScreen());
+      // The notice above it now carries an Open settings button: scroll to
+      // the plan as a traveller would.
+      await tester.scrollUntilVisible(
+        find.textContaining('reminders show only inside the app'),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
         find.textContaining('Reminders on', skipOffstage: false),
         findsNothing,

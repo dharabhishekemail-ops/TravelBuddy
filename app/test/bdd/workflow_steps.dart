@@ -672,6 +672,59 @@ final workflowSteps = <StepDef>[
       }
     },
   ),
+  StepDef(RegExp(r'^the phone refuses notifications$'), (t, a) async {
+    w.reminders.allowed = ReminderDelivery.off;
+  }),
+  StepDef(RegExp(r'^the medicines say reminders appear only inside the app$'), (
+    t,
+    a,
+  ) async {
+    final notice = find.byKey(const Key('med-delivery'));
+    await t.scrollUntilVisible(
+      notice,
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      t.widget<Text>(notice).data,
+      AppLocalizations.of(t.element(notice)).medDeliveryOff,
+    );
+  }),
+  StepDef(RegExp(r'^I tap Open settings on the reminders notice$'), (
+    t,
+    a,
+  ) async {
+    final before = openPhoneSettings;
+    addTearDown(() => openPhoneSettings = before);
+    openPhoneSettings = () async {
+      w.settingsOpened = true;
+      return true;
+    };
+    await scrollAndTap(t, const Key('med-open-settings'));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r"^the phone's settings open for TravelBuddy$"), (t, a) async {
+    expect(w.settingsOpened, isTrue);
+  }),
+  StepDef(RegExp(r'^I allow notifications there and come back to the app$'), (
+    t,
+    a,
+  ) async {
+    w.reminders.allowed = ReminderDelivery.onTime;
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    for (var i = 0; i < 10; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await t.pump();
+    }
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^the reminders notice is gone$'), (t, a) async {
+    expect(find.byKey(const Key('med-delivery')), findsNothing);
+    expect(find.byKey(const Key('med-open-settings')), findsNothing);
+  }),
   StepDef(RegExp(r'^I confirm the medicine after reading it back$'), (
     t,
     a,

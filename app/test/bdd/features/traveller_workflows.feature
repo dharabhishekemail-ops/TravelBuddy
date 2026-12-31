@@ -74,6 +74,22 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
     Then the medicines list shows "Metformin 500 mg"
     And nothing on the screen is cut off
 
+  @MED-05 @MED-03
+  Scenario: A traveller who refused notifications is told, opens the settings, and the reminders come back
+    Given a trip to RU called "Moscow"
+    And the phone refuses notifications
+    And the app is open
+    When I add the medicine "Metformin 500 mg" with instructions "One tablet with food" at 08:00
+    And I confirm the medicine after reading it back
+    Then the medicines list shows "Metformin 500 mg"
+    And the medicines say reminders appear only inside the app
+    And nothing on the screen is cut off
+    When I tap Open settings on the reminders notice
+    Then the phone's settings open for TravelBuddy
+    When I allow notifications there and come back to the app
+    Then the reminders notice is gone
+    And the medicines list shows "Metformin 500 mg"
+
   @KID-01 @KID-02 @SAF-05
   Scenario: A parent makes a child card and sets a meeting point the child can show
     Given a trip to JP called "Tokyo"

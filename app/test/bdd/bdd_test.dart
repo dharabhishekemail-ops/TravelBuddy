@@ -36,6 +36,8 @@ import '../conversation/fakes.dart';
 import 'gherkin.dart';
 
 import 'package:travelbuddy/guide/conversation_screen.dart';
+import 'package:travelbuddy/notifications/reminder_platform.dart';
+import 'package:travelbuddy/screens/privacy_screen.dart';
 import 'package:travelbuddy/guide/talk_limit.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/guide/lina_call.dart';
@@ -99,6 +101,8 @@ class World {
   late AppSettings settings;
   late WalletBook wallet;
   late MedicationBook medication;
+  late FakeReminderPlatform reminders;
+  bool settingsOpened = false;
   late ChildCardBook cards;
   late RideBook rides;
   late MeetingPointBook meeting;
@@ -639,11 +643,13 @@ void main() {
     setUpWorld: (t) async {
       SharedPreferences.setMockInitialValues({'welcome.seen': true});
       phoneSurface(t);
+      final reminders = FakeReminderPlatform();
       w = World()
+        ..reminders = reminders
         ..trips = await currentBook()
         ..settings = await currentSettings()
         ..wallet = await WalletBook.load(photos: NoPhotos())
-        ..medication = await currentMedication()
+        ..medication = await currentMedication(reminders)
         ..cards = await ChildCardBook.load(photos: NoPhotos())
         ..rides = await RideBook.load(photos: NoPhotos())
         ..meeting = await MeetingPointBook.load(photos: NoPhotos())

@@ -9,6 +9,7 @@ import '../core/stored_changes.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
 import '../notifications/reminder_platform.dart';
+import '../screens/privacy_screen.dart' show openPhoneSettings;
 import '../registry/registry.dart';
 import '../trips/trip_book.dart';
 import 'medication.dart';
@@ -160,11 +161,29 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                     color: theme.colorScheme.tertiaryContainer,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text(switch (book.delivery) {
-                        ReminderDelivery.off => l.medDeliveryOff,
-                        ReminderDelivery.mayBeLate => l.medDeliveryLate,
-                        _ => l.medDeliveryNotAsked,
-                      }, key: const Key('med-delivery')),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(switch (book.delivery) {
+                            ReminderDelivery.off => l.medDeliveryOff,
+                            ReminderDelivery.mayBeLate => l.medDeliveryLate,
+                            _ => l.medDeliveryNotAsked,
+                          }, key: const Key('med-delivery')),
+                          // MED-05: the status says what to do, and the
+                          // button does it.  Back in the app, reminders are
+                          // checked again (app.dart, on resume).
+                          if (book.delivery == ReminderDelivery.off ||
+                              book.delivery == ReminderDelivery.mayBeLate) ...[
+                            const SizedBox(height: TbSpace.gap),
+                            FilledButton.tonalIcon(
+                              key: const Key('med-open-settings'),
+                              icon: const Icon(Icons.settings_outlined),
+                              label: Text(l.privacyOpenSettings),
+                              onPressed: () => openPhoneSettings(),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                   ),
                 if (book.scheduledUntil case final until?)
