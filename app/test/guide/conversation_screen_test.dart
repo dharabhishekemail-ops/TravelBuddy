@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
@@ -933,6 +934,24 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await tester.pump();
       expect(tester.takeException(), isNull);
+      // Both language choices are drawn whole: each name as tall as its
+      // lines need (the dense dropdown cut the second line away).
+      for (final key in ['interp-mine', 'interp-theirs']) {
+        final names = find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.byType(RichText),
+        );
+        expect(names, findsWidgets, reason: key);
+        for (final e in names.evaluate()) {
+          final p = e.renderObject! as RenderParagraph;
+          if (p.size.width == 0) continue;
+          expect(
+            p.size.height + 0.5,
+            greaterThanOrEqualTo(p.getMinIntrinsicHeight(p.size.width)),
+            reason: '$key: ${p.text.toPlainText()}',
+          );
+        }
+      }
       await tester.pumpWidget(const SizedBox());
     });
   });

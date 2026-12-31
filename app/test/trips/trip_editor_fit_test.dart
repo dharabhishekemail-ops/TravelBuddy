@@ -3,6 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/trips/trip_editor.dart';
+import 'package:travelbuddy/wallet/wallet_book.dart';
+import 'package:travelbuddy/wallet/wallet_screens.dart';
+
+import '../accessibility_test.dart' show NoPhotos;
 
 import '../helpers.dart';
 
@@ -88,5 +92,46 @@ void main() {
         .getSize(find.byKey(const Key('trip-reply-language')))
         .height;
     expect((reply - place).abs(), lessThan(6));
+  });
+
+  testWidgets('the ticket kind shows whole, its icon grown with the text, on '
+      'a 320 pt phone at 200 % text', (tester) async {
+    phoneSurface(tester, width: 320, height: 640);
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      TravelBuddyApp(
+        settings: await freshSettings({}),
+        book: await currentBook(),
+        medication: await currentMedication(),
+        wallet: await WalletBook.load(photos: NoPhotos()),
+        home: const WalletEditorScreen(),
+      ),
+    );
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final kind = find.byKey(const Key('wallet-kind'));
+    await tester.scrollUntilVisible(
+      kind,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    final p = tester.renderObject<RenderParagraph>(
+      find.descendant(of: kind, matching: find.text('Ticket')).first,
+    );
+    expect(
+      p.size.height + 0.5,
+      greaterThanOrEqualTo(p.getMinIntrinsicHeight(p.size.width)),
+    );
+    final icon = tester.widget<Icon>(
+      find.descendant(of: kind, matching: find.byType(Icon)).first,
+    );
+    expect(icon.size, 32);
+    expect(tester.takeException(), isNull);
   });
 }
