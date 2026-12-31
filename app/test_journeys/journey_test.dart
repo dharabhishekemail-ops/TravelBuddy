@@ -737,7 +737,7 @@ void main() {
           status,
           'you speak ${mine ?? '${t.phone.languageCode} (not offered)'}, '
               'they speak ${theirs ?? '$local (not offered)'}'
-              '${mine == null || theirs == null ? '; the pair must be chosen by hand from 25 languages' : ''}'
+              '${mine == null || theirs == null ? '; the pair must be chosen by hand from ${interpreterLanguages.length} languages' : ''}'
               '${mine != null && mine == theirs ? ' (same language: no interpreter needed)' : ''}',
         );
         rec(
