@@ -78,6 +78,8 @@ class LiveConfig {
     this.faceEnabled = false,
     this.placesEnabled = false,
     this.routesEnabled = false,
+    this.travelEnabled = false,
+    this.bookingEnabled = false,
   });
   final bool enabled;
   final String model;
@@ -91,6 +93,12 @@ class LiveConfig {
 
   /// Route lines for the in-app map (Routes API) are switched on.
   final bool routesEnabled;
+
+  /// Flight search through the server's travel provider (WP-39).
+  final bool travelEnabled;
+
+  /// Booking in the app (the provider's test mode only, for now).
+  final bool bookingEnabled;
 }
 
 /// A credit Google requires beside each place photo.
@@ -218,6 +226,7 @@ class WorkerClient {
       'model-unavailable' ||
       'face-unavailable' ||
       'maps-unavailable' => LiveRefusal.busy,
+      'travel-off' || 'booking-off' => LiveRefusal.off,
       'no-install' => LiveRefusal.rejected,
       _ => status >= 500 ? LiveRefusal.busy : LiveRefusal.rejected,
     }, error is String ? error : 'HTTP $status');
@@ -234,6 +243,9 @@ class WorkerClient {
       faceEnabled: face['enabled'] == true,
       placesEnabled: on('places'),
       routesEnabled: on('routes'),
+      travelEnabled: on('travel'),
+      bookingEnabled:
+          on('travel') && (json['travel'] as Map?)?['booking'] == true,
     );
   }
 
@@ -266,6 +278,11 @@ class WorkerClient {
       return _call('POST', path, body: body, bearer: install);
     }
   }
+
+  /// A POST as this install to one of the server's feature routes (the
+  /// travel supply); refusals carry the server's error code as detail.
+  Future<Map<String, Object?>> post(String path, Map<String, Object?> body) =>
+      _authed(path, body);
 
   /// A pass for one session of Lina's video face (WP-28 test).
   Future<FaceTicket> faceTicket() async {

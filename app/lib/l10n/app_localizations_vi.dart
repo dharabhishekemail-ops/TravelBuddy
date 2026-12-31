@@ -1959,4 +1959,391 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get medYourPlans => 'Thuốc của bạn';
+
+  @override
+  String get flightsTitle => 'Chuyến bay';
+
+  @override
+  String get flightsFrom => 'Từ';
+
+  @override
+  String get flightsTo => 'Đến';
+
+  @override
+  String get flightsChoosePlace => 'Chọn sân bay hoặc thành phố';
+
+  @override
+  String get flightsPlaceHint => 'Thành phố hoặc sân bay';
+
+  @override
+  String get flightsPlaceNone =>
+      'Không có sân bay hay thành phố nào tên như vậy.';
+
+  @override
+  String get flightsSwap => 'Đổi điểm đi và điểm đến';
+
+  @override
+  String get flightsDates => 'Ngày';
+
+  @override
+  String get flightsDepart => 'Khởi hành';
+
+  @override
+  String get flightsReturn => 'Chiều về';
+
+  @override
+  String get flightsOneWay => 'Chuyển thành một chiều';
+
+  @override
+  String get flightsAddReturn => 'Thêm chuyến bay về';
+
+  @override
+  String get flightsWho => 'Hành khách';
+
+  @override
+  String get flightsAdults => 'Người lớn';
+
+  @override
+  String flightsChildAge(int number) {
+    return 'Tuổi của trẻ $number';
+  }
+
+  @override
+  String get flightsAddChild => 'Thêm trẻ em';
+
+  @override
+  String get flightsRemoveChild => 'Xóa trẻ này';
+
+  @override
+  String get flightsCabin => 'Hạng ghế';
+
+  @override
+  String get flightsCabinEconomy => 'Phổ thông';
+
+  @override
+  String get flightsCabinPremium => 'Phổ thông đặc biệt';
+
+  @override
+  String get flightsCabinBusiness => 'Thương gia';
+
+  @override
+  String get flightsCabinFirst => 'Hạng nhất';
+
+  @override
+  String get flightsNonstop => 'Chỉ bay thẳng';
+
+  @override
+  String get flightsSearch => 'Tìm chuyến bay';
+
+  @override
+  String get flightsNeedPlaces => 'Hãy chọn nơi đi và nơi đến.';
+
+  @override
+  String get flightsPaidToProvider =>
+      'Giá vé lấy trực tiếp từ hãng bay, đã gồm thuế và phí. Khoản thanh toán đến hãng bay qua đối tác đặt chỗ của chúng tôi.';
+
+  @override
+  String get flightsSearching => 'Đang hỏi giá vé từ các hãng bay…';
+
+  @override
+  String get flightsNone => 'Không có chuyến bay phù hợp.';
+
+  @override
+  String get flightsNoneHint =>
+      'Thử ngày khác hoặc sân bay gần đó, hoặc cho phép quá cảnh.';
+
+  @override
+  String get flightsSortCheapest => 'Rẻ nhất';
+
+  @override
+  String get flightsSortFastest => 'Nhanh nhất';
+
+  @override
+  String get flightsSortEarliest => 'Sớm nhất';
+
+  @override
+  String get flightsNonstopLabel => 'Bay thẳng';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count điểm dừng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hành khách',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kiện hành lý ký gửi',
+      zero: 'Không có hành lý ký gửi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kiện hành lý xách tay',
+      zero: 'Không có hành lý xách tay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => 'Hoàn tiền được';
+
+  @override
+  String get flightsNotRefundable => 'Không hoàn tiền';
+
+  @override
+  String get flightsTotalIncluded => 'Tổng cho mọi người, đã gồm thuế và phí';
+
+  @override
+  String get flightsTestMode =>
+      'Chế độ thử nghiệm: giá vé mẫu từ hãng bay thử nghiệm của nhà cung cấp. Không có gì được đặt hay tính tiền thật.';
+
+  @override
+  String get flightsOff =>
+      'Tìm chuyến bay trong TravelBuddy hiện chưa dùng được. Google Flights đã sẵn sàng với những ngày này.';
+
+  @override
+  String get flightsLimit =>
+      'Bạn đã dùng hết lượt tìm chuyến bay hôm nay. Hãy thử lại vào ngày mai.';
+
+  @override
+  String get flightsOffline =>
+      'Các hãng bay không phản hồi. Kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get flightsRetry => 'Thử lại';
+
+  @override
+  String get flightsOpenGoogle => 'Mở Google Flights';
+
+  @override
+  String get flightsOfferGone =>
+      'Giá vé này không còn nữa. Hãy tìm lại để xem giá hiện tại.';
+
+  @override
+  String get flightsRefused =>
+      'Hãng bay không chấp nhận thông tin này. Hãy kiểm tra tên và ngày sinh.';
+
+  @override
+  String get flightsUnconfirmed =>
+      'Chưa nhận được phản hồi của hãng bay. Hãy kiểm tra email xác nhận trước khi thử lại.';
+
+  @override
+  String get flightsBookingOff =>
+      'Đặt vé ngay trong TravelBuddy sắp mở. Trong lúc chờ, hãy đặt giá vé này với hãng bay hoặc trên Google Flights.';
+
+  @override
+  String get flightsSearchAgain => 'Tìm lại';
+
+  @override
+  String get flightsReview => 'Xem lại và đặt';
+
+  @override
+  String get flightsTotalToPay => 'Tổng thanh toán';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return 'Đã gồm $amount thuế và phí';
+  }
+
+  @override
+  String get flightsCheckingPrice => 'Đang kiểm tra giá vé với hãng bay…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return 'Đã kiểm tra giá vé với hãng bay lúc $time';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return 'Giá vé đã đổi từ $was thành $now. Hãy kiểm tra trước khi đặt.';
+  }
+
+  @override
+  String get flightsOutbound => 'Chiều đi';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$time để đổi máy bay tại $place';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return 'Do $airline khai thác';
+  }
+
+  @override
+  String get flightsRules => 'Hành lý và điều kiện';
+
+  @override
+  String get flightsChanges => 'Đổi vé';
+
+  @override
+  String get flightsRefunds => 'Hoàn vé';
+
+  @override
+  String get flightsRuleYes => 'Được phép';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return 'Được phép, phí $amount';
+  }
+
+  @override
+  String get flightsRuleNo => 'Không được phép';
+
+  @override
+  String get flightsRuleAsk => 'Hỏi hãng bay';
+
+  @override
+  String flightsTraveler(int number) {
+    return 'Hành khách $number';
+  }
+
+  @override
+  String get flightsAdult => 'Người lớn';
+
+  @override
+  String get flightsChild => 'Trẻ em';
+
+  @override
+  String get flightsNamesAsPassport => 'Tên đúng như trên hộ chiếu.';
+
+  @override
+  String get flightsTitleField => 'Danh xưng';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => 'Tên';
+
+  @override
+  String get flightsFamilyName => 'Họ';
+
+  @override
+  String get flightsBornOn => 'Ngày sinh';
+
+  @override
+  String get flightsSex => 'Giới tính, như trên hộ chiếu';
+
+  @override
+  String get flightsFemale => 'Nữ';
+
+  @override
+  String get flightsMale => 'Nam';
+
+  @override
+  String get flightsContact => 'Liên hệ cho hãng bay';
+
+  @override
+  String get flightsContactHint =>
+      'Hãng bay sẽ gửi thay đổi lịch bay và chậm chuyến đến đây.';
+
+  @override
+  String get flightsEmail => 'Email';
+
+  @override
+  String get flightsPhone => 'Số di động kèm mã quốc gia';
+
+  @override
+  String get flightsAccept =>
+      'Tôi đã kiểm tra tên và chấp nhận điều kiện vận chuyển của hãng bay.';
+
+  @override
+  String get flightsConditions => 'Điều kiện vận chuyển của hãng bay';
+
+  @override
+  String get flightsMissing => 'Điền thông tin của mọi hành khách để đặt vé.';
+
+  @override
+  String get flightsBadEmail => 'Nhập địa chỉ email hợp lệ.';
+
+  @override
+  String get flightsBadPhone =>
+      'Nhập số di động bắt đầu bằng + và mã quốc gia.';
+
+  @override
+  String get flightsAcceptFirst =>
+      'Đánh dấu ô để chấp nhận điều kiện của hãng bay.';
+
+  @override
+  String flightsBook(String amount) {
+    return 'Đặt với giá $amount';
+  }
+
+  @override
+  String get flightsBooking => 'Đang đặt vé với hãng bay…';
+
+  @override
+  String get flightsBooked => 'Bạn đã đặt xong';
+
+  @override
+  String get flightsReference => 'Mã đặt chỗ';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return 'Dùng để làm thủ tục và quản lý đặt chỗ với $airline.';
+  }
+
+  @override
+  String get flightsCopy => 'Sao chép mã đặt chỗ';
+
+  @override
+  String get flightsCopied => 'Đã sao chép mã đặt chỗ';
+
+  @override
+  String get flightsTotalPaid => 'Tổng đã trả';
+
+  @override
+  String get flightsSavedWallet => 'Đã lưu vào Ví cùng mã đặt chỗ.';
+
+  @override
+  String get flightsDone => 'Xong';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return 'Chuyến bay $from đến $to';
+  }
+
+  @override
+  String get flightsTestBooking => 'Đặt chỗ thử nghiệm: không phải vé thật.';
+
+  @override
+  String flightsHours(int h) {
+    return '$h giờ';
+  }
 }

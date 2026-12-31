@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'travel/flights.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
@@ -45,6 +49,18 @@ Future<void> main() async {
     onError: (Object _) => null, // offline at start: both stay off
   );
   routesOn = () => features.then((c) => c?.routesEnabled ?? false);
+  // Lina books flights (WP-39): only while the server has a travel provider;
+  // without one the trip page keeps its Google Flights hand-off.
+  unawaited(
+    features.then((c) {
+      if (c != null && c.travelEnabled) {
+        flightSupply = ServerFlightSupply(
+          worker,
+          bookingOpen: c.bookingEnabled,
+        );
+      }
+    }),
+  );
   routeLine = (route, language) => routeFromServer(worker, route, language);
   placeLookup = (query, language) async =>
       (await features)?.placesEnabled ?? false

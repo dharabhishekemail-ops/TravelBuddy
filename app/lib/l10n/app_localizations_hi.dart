@@ -1961,4 +1961,394 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get medYourPlans => 'आपकी दवाएँ';
+
+  @override
+  String get flightsTitle => 'उड़ानें';
+
+  @override
+  String get flightsFrom => 'कहाँ से';
+
+  @override
+  String get flightsTo => 'कहाँ तक';
+
+  @override
+  String get flightsChoosePlace => 'कोई हवाई अड्डा या शहर चुनें';
+
+  @override
+  String get flightsPlaceHint => 'शहर या हवाई अड्डा';
+
+  @override
+  String get flightsPlaceNone => 'इस नाम का कोई हवाई अड्डा या शहर नहीं है।';
+
+  @override
+  String get flightsSwap => 'कहाँ से और कहाँ तक बदलें';
+
+  @override
+  String get flightsDates => 'तारीखें';
+
+  @override
+  String get flightsDepart => 'प्रस्थान';
+
+  @override
+  String get flightsReturn => 'वापसी';
+
+  @override
+  String get flightsOneWay => 'एकतरफ़ा करें';
+
+  @override
+  String get flightsAddReturn => 'वापसी की उड़ान जोड़ें';
+
+  @override
+  String get flightsWho => 'यात्री';
+
+  @override
+  String get flightsAdults => 'वयस्क';
+
+  @override
+  String flightsChildAge(int number) {
+    return 'बच्चे $number की उम्र';
+  }
+
+  @override
+  String get flightsAddChild => 'बच्चा जोड़ें';
+
+  @override
+  String get flightsRemoveChild => 'इस बच्चे को हटाएँ';
+
+  @override
+  String get flightsCabin => 'केबिन';
+
+  @override
+  String get flightsCabinEconomy => 'इकोनॉमी';
+
+  @override
+  String get flightsCabinPremium => 'प्रीमियम इकोनॉमी';
+
+  @override
+  String get flightsCabinBusiness => 'बिज़नेस';
+
+  @override
+  String get flightsCabinFirst => 'फ़र्स्ट';
+
+  @override
+  String get flightsNonstop => 'केवल नॉनस्टॉप';
+
+  @override
+  String get flightsSearch => 'उड़ानें खोजें';
+
+  @override
+  String get flightsNeedPlaces => 'चुनें कि आप कहाँ से कहाँ उड़ रहे हैं।';
+
+  @override
+  String get flightsPaidToProvider =>
+      'किराए सीधे एयरलाइनों से आते हैं, टैक्स और शुल्क सहित। भुगतान हमारे बुकिंग पार्टनर के ज़रिए एयरलाइन को जाता है।';
+
+  @override
+  String get flightsSearching => 'एयरलाइनों से किराए पूछे जा रहे हैं…';
+
+  @override
+  String get flightsNone => 'कोई उड़ान मेल नहीं खाती।';
+
+  @override
+  String get flightsNoneHint =>
+      'दूसरी तारीखें या पास का हवाई अड्डा आज़माएँ, या स्टॉप की अनुमति दें।';
+
+  @override
+  String get flightsSortCheapest => 'सबसे सस्ती';
+
+  @override
+  String get flightsSortFastest => 'सबसे तेज़';
+
+  @override
+  String get flightsSortEarliest => 'सबसे पहले';
+
+  @override
+  String get flightsNonstopLabel => 'नॉनस्टॉप';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count स्टॉप',
+      one: '1 स्टॉप',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count यात्री',
+      one: '1 यात्री',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चेक-इन बैग',
+      one: '1 चेक-इन बैग',
+      zero: 'कोई चेक-इन बैग नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count केबिन बैग',
+      one: '1 केबिन बैग',
+      zero: 'कोई केबिन बैग नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => 'रिफ़ंड योग्य';
+
+  @override
+  String get flightsNotRefundable => 'रिफ़ंड योग्य नहीं';
+
+  @override
+  String get flightsTotalIncluded => 'सभी के लिए कुल, टैक्स और शुल्क सहित';
+
+  @override
+  String get flightsTestMode =>
+      'टेस्ट मोड: प्रदाता की टेस्ट एयरलाइन के नमूना किराए। असल में कुछ भी बुक या चार्ज नहीं होता।';
+
+  @override
+  String get flightsOff =>
+      'TravelBuddy में उड़ान खोज अभी उपलब्ध नहीं है। Google Flights पर ये तारीखें तैयार हैं।';
+
+  @override
+  String get flightsLimit =>
+      'आज की उड़ान खोजें पूरी हो गईं। कल फिर कोशिश करें।';
+
+  @override
+  String get flightsOffline =>
+      'एयरलाइनें जवाब नहीं दे रहीं। कनेक्शन जाँचें और फिर कोशिश करें।';
+
+  @override
+  String get flightsRetry => 'फिर कोशिश करें';
+
+  @override
+  String get flightsOpenGoogle => 'Google Flights खोलें';
+
+  @override
+  String get flightsOfferGone =>
+      'यह किराया अब उपलब्ध नहीं है। मौजूदा किरायों के लिए फिर खोजें।';
+
+  @override
+  String get flightsRefused =>
+      'एयरलाइन ने ये विवरण स्वीकार नहीं किए। नाम और जन्मतिथि जाँचें।';
+
+  @override
+  String get flightsUnconfirmed =>
+      'एयरलाइन का जवाब नहीं पहुँचा। फिर कोशिश करने से पहले ईमेल में पुष्टि देख लें।';
+
+  @override
+  String get flightsBookingOff =>
+      'TravelBuddy में बुकिंग जल्द शुरू होगी। तब तक यह किराया एयरलाइन या Google Flights पर बुक करें।';
+
+  @override
+  String get flightsSearchAgain => 'फिर खोजें';
+
+  @override
+  String get flightsReview => 'जाँचें और बुक करें';
+
+  @override
+  String get flightsTotalToPay => 'कुल भुगतान';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return '$amount टैक्स और शुल्क सहित';
+  }
+
+  @override
+  String get flightsCheckingPrice => 'एयरलाइन से किराया जाँचा जा रहा है…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return '$time पर एयरलाइन से किराया जाँचा गया';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return 'किराया $was से बदलकर $now हो गया। बुक करने से पहले जाँच लें।';
+  }
+
+  @override
+  String get flightsOutbound => 'जाने की उड़ान';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$place में विमान बदलने के लिए $time';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return '$airline द्वारा संचालित';
+  }
+
+  @override
+  String get flightsRules => 'बैग और नियम';
+
+  @override
+  String get flightsChanges => 'बदलाव';
+
+  @override
+  String get flightsRefunds => 'रिफ़ंड';
+
+  @override
+  String get flightsRuleYes => 'अनुमति है';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return 'अनुमति है, शुल्क $amount';
+  }
+
+  @override
+  String get flightsRuleNo => 'अनुमति नहीं';
+
+  @override
+  String get flightsRuleAsk => 'एयरलाइन से पूछें';
+
+  @override
+  String flightsTraveler(int number) {
+    return 'यात्री $number';
+  }
+
+  @override
+  String get flightsAdult => 'वयस्क';
+
+  @override
+  String get flightsChild => 'बच्चा';
+
+  @override
+  String get flightsNamesAsPassport => 'नाम ठीक वैसे ही जैसे पासपोर्ट पर हैं।';
+
+  @override
+  String get flightsTitleField => 'संबोधन';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => 'दिए गए नाम';
+
+  @override
+  String get flightsFamilyName => 'उपनाम';
+
+  @override
+  String get flightsBornOn => 'जन्मतिथि';
+
+  @override
+  String get flightsSex => 'लिंग, जैसा पासपोर्ट पर है';
+
+  @override
+  String get flightsFemale => 'महिला';
+
+  @override
+  String get flightsMale => 'पुरुष';
+
+  @override
+  String get flightsContact => 'एयरलाइन के लिए संपर्क';
+
+  @override
+  String get flightsContactHint =>
+      'एयरलाइन समय-सारिणी के बदलाव और देरी की जानकारी यहाँ भेजती है।';
+
+  @override
+  String get flightsEmail => 'ईमेल';
+
+  @override
+  String get flightsPhone => 'देश कोड सहित मोबाइल नंबर';
+
+  @override
+  String get flightsAccept =>
+      'मैंने नाम जाँच लिए हैं और एयरलाइन की परिवहन शर्तें स्वीकार करता/करती हूँ।';
+
+  @override
+  String get flightsConditions => 'एयरलाइन की परिवहन शर्तें';
+
+  @override
+  String get flightsMissing => 'बुक करने के लिए हर यात्री का विवरण भरें।';
+
+  @override
+  String get flightsBadEmail => 'मान्य ईमेल पता डालें।';
+
+  @override
+  String get flightsBadPhone => '+ और देश कोड के साथ मोबाइल नंबर डालें।';
+
+  @override
+  String get flightsAcceptFirst =>
+      'एयरलाइन की शर्तें स्वीकार करने के लिए बॉक्स पर टिक करें।';
+
+  @override
+  String flightsBook(String amount) {
+    return '$amount में बुक करें';
+  }
+
+  @override
+  String get flightsBooking => 'एयरलाइन से बुक किया जा रहा है…';
+
+  @override
+  String get flightsBooked => 'आपकी बुकिंग हो गई';
+
+  @override
+  String get flightsReference => 'बुकिंग संदर्भ';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return '$airline के साथ चेक-इन और बुकिंग प्रबंधन के लिए इसका इस्तेमाल करें।';
+  }
+
+  @override
+  String get flightsCopy => 'बुकिंग संदर्भ कॉपी करें';
+
+  @override
+  String get flightsCopied => 'बुकिंग संदर्भ कॉपी हो गया';
+
+  @override
+  String get flightsTotalPaid => 'कुल भुगतान किया';
+
+  @override
+  String get flightsSavedWallet =>
+      'बुकिंग संदर्भ के साथ आपके Wallet में सहेजा गया।';
+
+  @override
+  String get flightsDone => 'हो गया';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return '$from से $to की उड़ान';
+  }
+
+  @override
+  String get flightsTestBooking => 'टेस्ट बुकिंग: असली टिकट नहीं।';
+
+  @override
+  String flightsHours(int h) {
+    return '$h घंटे';
+  }
 }

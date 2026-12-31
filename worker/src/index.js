@@ -7,6 +7,10 @@
 //   POST /v1/face/token     a short-lived Simli session token: Lina's video face for one conversation
 //   POST /v1/place          a place Lina recommends: name, address, Maps link, Google photos (off until keyed)
 //   POST /v1/route          a route's line, time and distance for the in-app map (off until keyed)
+//   POST /v1/travel/places          airports and cities matching what the traveler types (off until keyed)
+//   POST /v1/travel/flights/search  flight offers from the provider, cheapest first (off until keyed)
+//   POST /v1/travel/flights/offer   one offer re-priced just before checkout
+//   POST /v1/travel/flights/book    the order, at the agreed price only, and only with a provider TEST token
 //
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
@@ -16,6 +20,8 @@ import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
 import { SchemaError, pickTools } from './schema.js';
 import { PlacesError, checkPlace, checkRoute, findPlace, findRoute } from './places.js';
+import { TravelError, checkBooking, checkFlightSearch, checkOffer, checkPlaces, duffelSupply, isTestToken }
+  from './travel.js';
 
 // The Durable Object class must be exported by the Worker's main module.
 export { Usage };
@@ -63,6 +69,15 @@ export function settings(env) {
     routesEnabled: env.ROUTES_ENABLED === 'true' && Boolean(env.MAPS_SERVER_KEY),
     routesDailyCap: intVar(env.ROUTES_DAILY, 0),
     routesInstallCap: intVar(env.ROUTES_INSTALL_DAILY, 0),
+    // Lina books (WP-39): flights through the provider; off unless exactly "true" and DUFFEL_ACCESS_TOKEN is set.
+    // Booking only with a provider TEST token (an order is paid from the account balance: with a live token that
+    // is real money).  Searches cost after the provider's free allowance, so they are counted per day.
+    travelEnabled: env.TRAVEL_ENABLED === 'true' && Boolean(env.DUFFEL_ACCESS_TOKEN),
+    travelBooking: env.TRAVEL_ENABLED === 'true' && isTestToken(env.DUFFEL_ACCESS_TOKEN),
+    travelTest: isTestToken(env.DUFFEL_ACCESS_TOKEN),
+    travelSearchDailyCap: intVar(env.TRAVEL_SEARCH_DAILY, 0),
+    travelSearchInstallCap: intVar(env.TRAVEL_SEARCH_INSTALL_DAILY, 0),
+    travelBookInstallCap: intVar(env.TRAVEL_BOOK_INSTALL_DAILY, 0),
   };
 }
 
@@ -96,6 +111,9 @@ const REFUSED = {
   placesinstall: [429, 'install-cap', 'This phone has used today\'s place photos.'],
   routes: [429, 'daily-cap', 'Routes on the map have reached today\'s limit. Try again tomorrow.'],
   routesinstall: [429, 'install-cap', 'This phone has used today\'s routes on the map.'],
+  travel: [429, 'daily-cap', 'Flight searches have reached today\'s limit. Try again tomorrow.'],
+  travelinstall: [429, 'install-cap', 'This phone has used today\'s flight searches.'],
+  bookinstall: [429, 'install-cap', 'This phone has made today\'s bookings.'],
 };
 
 function refused(key) {
@@ -270,8 +288,61 @@ async function maps(request, env, deps, kind) {
   }
 }
 
+// Lina books: install checked, counted for today, then the provider through the travel supply interface.
+async function travel(request, env, deps, kind) {
+  const s = settings(env);
+  if (!s.travelEnabled) return problem(503, 'travel-off', 'Flight booking is switched off for now.');
+  if (kind === 'book' && !s.travelBooking) {
+    return problem(503, 'booking-off', 'Booking in TravelBuddy is not open yet. Use the airline or a booking site.');
+  }
+  if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
+    return problem(503, 'not-configured', 'The server is not set up for this yet.');
+  }
+  const install = await installFrom(request, env, deps);
+  if (!install) return problem(401, 'no-install', 'Register this install (again).');
+  const { body, error } = await readJson(request);
+  if (error) return error;
+  const now = deps.now();
+  const today = new Date(now).toISOString().slice(0, 10);
+  let checked;
+  try {
+    checked = kind === 'places' ? checkPlaces(body)
+      : kind === 'search' ? checkFlightSearch(body, today)
+        : kind === 'offer' ? checkOffer(body) : checkBooking(body, today);
+  } catch (e) {
+    if (e instanceof TravelError) return problem(e.status, e.code, e.message);
+    throw e;
+  }
+  // Place suggestions are free at the provider and asked letter by letter: counted only per network, loosely.
+  const entries = kind === 'places'
+    ? [{ key: `ip:${addressOf(request)}:travelplaces`, cap: s.travelSearchInstallCap * 40 }]
+    : kind === 'book'
+      ? [{ key: `bookinstall:${install}`, cap: s.travelBookInstallCap }]
+      : [{ key: 'travel', cap: s.travelSearchDailyCap }, { key: `travelinstall:${install}`, cap: s.travelSearchInstallCap },
+        { key: `ip:${addressOf(request)}:travel`, cap: s.travelSearchInstallCap * 2 }];
+  let taken;
+  try {
+    taken = await take(env.USAGE, entries, now);
+  } catch {
+    return problem(503, 'counter-unavailable', 'Busy. Try again in a moment.');
+  }
+  if (!taken.ok) return refused(taken.key);
+  const supply = (deps.supply ?? duffelSupply)(env.DUFFEL_ACCESS_TOKEN, deps.fetch);
+  try {
+    const answer = kind === 'places' ? { places: await supply.places(checked) }
+      : kind === 'search' ? await supply.searchFlights(checked)
+        : kind === 'offer' ? { offer: await supply.getOffer(checked) } : await supply.book(checked);
+    return json(200, { ...answer, test: s.travelTest });
+  } catch (e) {
+    // A booking the provider refused is not counted against the phone; neither is a failed search.
+    await give(env.USAGE, entries.map((x) => x.key), now).catch(() => {});
+    if (e instanceof TravelError) return problem(e.status, e.code, e.message);
+    throw e;
+  }
+}
+
 export async function handle(request, env, deps = {}) {
-  const d = { fetch: deps.fetch ?? fetch, now: deps.now ?? Date.now };
+  const d = { fetch: deps.fetch ?? fetch, now: deps.now ?? Date.now, supply: deps.supply };
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname}`;
   switch (route) {
@@ -285,12 +356,14 @@ export async function handle(request, env, deps = {}) {
           usage: Boolean(env.USAGE),
           face: Boolean(env.SIMLI_API_KEY),
           maps: Boolean(env.MAPS_SERVER_KEY),
+          travel: Boolean(env.DUFFEL_ACCESS_TOKEN),
         },
       });
     case 'GET /v1/config': {
       const s = settings(env);
       return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled },
-        places: { enabled: s.placesEnabled }, routes: { enabled: s.routesEnabled } });
+        places: { enabled: s.placesEnabled }, routes: { enabled: s.routesEnabled },
+        travel: { enabled: s.travelEnabled, booking: s.travelBooking, test: s.travelTest } });
     }
     case 'POST /v1/install': {
       if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
@@ -316,9 +389,18 @@ export async function handle(request, env, deps = {}) {
       return maps(request, env, d, 'place');
     case 'POST /v1/route':
       return maps(request, env, d, 'route');
+    case 'POST /v1/travel/places':
+      return travel(request, env, d, 'places');
+    case 'POST /v1/travel/flights/search':
+      return travel(request, env, d, 'search');
+    case 'POST /v1/travel/flights/offer':
+      return travel(request, env, d, 'offer');
+    case 'POST /v1/travel/flights/book':
+      return travel(request, env, d, 'book');
     default: {
       const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token', '/v1/face/token', '/v1/place',
-        '/v1/route'];
+        '/v1/route', '/v1/travel/places', '/v1/travel/flights/search', '/v1/travel/flights/offer',
+        '/v1/travel/flights/book'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

@@ -1976,4 +1976,399 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get medYourPlans => 'Vos médicaments';
+
+  @override
+  String get flightsTitle => 'Vols';
+
+  @override
+  String get flightsFrom => 'Départ';
+
+  @override
+  String get flightsTo => 'Arrivée';
+
+  @override
+  String get flightsChoosePlace => 'Choisissez un aéroport ou une ville';
+
+  @override
+  String get flightsPlaceHint => 'Ville ou aéroport';
+
+  @override
+  String get flightsPlaceNone => 'Aucun aéroport ni ville de ce nom.';
+
+  @override
+  String get flightsSwap => 'Inverser départ et arrivée';
+
+  @override
+  String get flightsDates => 'Dates';
+
+  @override
+  String get flightsDepart => 'Aller';
+
+  @override
+  String get flightsReturn => 'Retour';
+
+  @override
+  String get flightsOneWay => 'Passer en aller simple';
+
+  @override
+  String get flightsAddReturn => 'Ajouter un vol retour';
+
+  @override
+  String get flightsWho => 'Voyageurs';
+
+  @override
+  String get flightsAdults => 'Adultes';
+
+  @override
+  String flightsChildAge(int number) {
+    return 'Âge de l\'enfant $number';
+  }
+
+  @override
+  String get flightsAddChild => 'Ajouter un enfant';
+
+  @override
+  String get flightsRemoveChild => 'Retirer cet enfant';
+
+  @override
+  String get flightsCabin => 'Cabine';
+
+  @override
+  String get flightsCabinEconomy => 'Économique';
+
+  @override
+  String get flightsCabinPremium => 'Premium économique';
+
+  @override
+  String get flightsCabinBusiness => 'Affaires';
+
+  @override
+  String get flightsCabinFirst => 'Première';
+
+  @override
+  String get flightsNonstop => 'Vols directs uniquement';
+
+  @override
+  String get flightsSearch => 'Rechercher des vols';
+
+  @override
+  String get flightsNeedPlaces => 'Choisissez le départ et l\'arrivée.';
+
+  @override
+  String get flightsPaidToProvider =>
+      'Les tarifs viennent directement des compagnies, taxes et frais compris. Le paiement va à la compagnie via notre partenaire de réservation.';
+
+  @override
+  String get flightsSearching => 'Interrogation des compagnies aériennes…';
+
+  @override
+  String get flightsNone => 'Aucun vol ne correspond.';
+
+  @override
+  String get flightsNoneHint =>
+      'Essayez d\'autres dates ou un aéroport proche, ou acceptez les escales.';
+
+  @override
+  String get flightsSortCheapest => 'Le moins cher';
+
+  @override
+  String get flightsSortFastest => 'Le plus rapide';
+
+  @override
+  String get flightsSortEarliest => 'Le plus tôt';
+
+  @override
+  String get flightsNonstopLabel => 'Direct';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count escales',
+      one: '1 escale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count voyageurs',
+      one: '1 voyageur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bagages en soute',
+      one: '1 bagage en soute',
+      zero: 'Aucun bagage en soute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bagages cabine',
+      one: '1 bagage cabine',
+      zero: 'Aucun bagage cabine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => 'Remboursable';
+
+  @override
+  String get flightsNotRefundable => 'Non remboursable';
+
+  @override
+  String get flightsTotalIncluded => 'Total pour tous, taxes et frais compris';
+
+  @override
+  String get flightsTestMode =>
+      'Mode test : tarifs d\'exemple de la compagnie test du fournisseur. Rien n\'est réservé ni facturé réellement.';
+
+  @override
+  String get flightsOff =>
+      'La recherche de vols dans TravelBuddy n\'est pas disponible pour le moment. Google Flights a ces dates prêtes.';
+
+  @override
+  String get flightsLimit =>
+      'Vous avez utilisé les recherches de vols du jour. Réessayez demain.';
+
+  @override
+  String get flightsOffline =>
+      'Les compagnies ne répondent pas. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get flightsRetry => 'Réessayer';
+
+  @override
+  String get flightsOpenGoogle => 'Ouvrir Google Flights';
+
+  @override
+  String get flightsOfferGone =>
+      'Ce tarif n\'est plus disponible. Relancez la recherche pour les tarifs actuels.';
+
+  @override
+  String get flightsRefused =>
+      'La compagnie n\'a pas accepté ces informations. Vérifiez les noms et la date de naissance.';
+
+  @override
+  String get flightsUnconfirmed =>
+      'La réponse de la compagnie n\'est pas arrivée. Vérifiez vos e-mails pour une confirmation avant de réessayer.';
+
+  @override
+  String get flightsBookingOff =>
+      'La réservation dans TravelBuddy ouvre bientôt. En attendant, réservez ce tarif auprès de la compagnie ou sur Google Flights.';
+
+  @override
+  String get flightsSearchAgain => 'Relancer la recherche';
+
+  @override
+  String get flightsReview => 'Vérifier et réserver';
+
+  @override
+  String get flightsTotalToPay => 'Total à payer';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return 'Dont $amount de taxes et frais';
+  }
+
+  @override
+  String get flightsCheckingPrice =>
+      'Vérification du tarif auprès de la compagnie…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return 'Tarif vérifié auprès de la compagnie à $time';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return 'Le tarif est passé de $was à $now. Vérifiez-le avant de réserver.';
+  }
+
+  @override
+  String get flightsOutbound => 'Aller';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$time de correspondance à $place';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return 'Opéré par $airline';
+  }
+
+  @override
+  String get flightsRules => 'Bagages et conditions';
+
+  @override
+  String get flightsChanges => 'Modifications';
+
+  @override
+  String get flightsRefunds => 'Remboursements';
+
+  @override
+  String get flightsRuleYes => 'Autorisé';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return 'Autorisé, frais de $amount';
+  }
+
+  @override
+  String get flightsRuleNo => 'Non autorisé';
+
+  @override
+  String get flightsRuleAsk => 'Demandez à la compagnie';
+
+  @override
+  String flightsTraveler(int number) {
+    return 'Voyageur $number';
+  }
+
+  @override
+  String get flightsAdult => 'Adulte';
+
+  @override
+  String get flightsChild => 'Enfant';
+
+  @override
+  String get flightsNamesAsPassport =>
+      'Noms exactement comme sur le passeport.';
+
+  @override
+  String get flightsTitleField => 'Civilité';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => 'Prénoms';
+
+  @override
+  String get flightsFamilyName => 'Nom';
+
+  @override
+  String get flightsBornOn => 'Date de naissance';
+
+  @override
+  String get flightsSex => 'Sexe, comme sur le passeport';
+
+  @override
+  String get flightsFemale => 'Femme';
+
+  @override
+  String get flightsMale => 'Homme';
+
+  @override
+  String get flightsContact => 'Contact pour la compagnie';
+
+  @override
+  String get flightsContactHint =>
+      'La compagnie envoie ici les changements d\'horaire et les retards.';
+
+  @override
+  String get flightsEmail => 'E-mail';
+
+  @override
+  String get flightsPhone => 'Mobile avec indicatif du pays';
+
+  @override
+  String get flightsAccept =>
+      'J\'ai vérifié les noms et j\'accepte les conditions de transport de la compagnie.';
+
+  @override
+  String get flightsConditions => 'Conditions de transport de la compagnie';
+
+  @override
+  String get flightsMissing =>
+      'Remplissez les informations de chaque voyageur pour réserver.';
+
+  @override
+  String get flightsBadEmail => 'Saisissez une adresse e-mail valide.';
+
+  @override
+  String get flightsBadPhone =>
+      'Saisissez le mobile avec + et l\'indicatif du pays.';
+
+  @override
+  String get flightsAcceptFirst =>
+      'Cochez la case pour accepter les conditions de la compagnie.';
+
+  @override
+  String flightsBook(String amount) {
+    return 'Réserver pour $amount';
+  }
+
+  @override
+  String get flightsBooking => 'Réservation auprès de la compagnie…';
+
+  @override
+  String get flightsBooked => 'C\'est réservé';
+
+  @override
+  String get flightsReference => 'Référence de réservation';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return 'Utilisez-la pour l\'enregistrement et la gestion de la réservation avec $airline.';
+  }
+
+  @override
+  String get flightsCopy => 'Copier la référence de réservation';
+
+  @override
+  String get flightsCopied => 'Référence de réservation copiée';
+
+  @override
+  String get flightsTotalPaid => 'Total payé';
+
+  @override
+  String get flightsSavedWallet =>
+      'Enregistré dans votre Portefeuille avec la référence de réservation.';
+
+  @override
+  String get flightsDone => 'Terminé';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return 'Vol $from – $to';
+  }
+
+  @override
+  String get flightsTestBooking =>
+      'Réservation test : ce n\'est pas un vrai billet.';
+
+  @override
+  String flightsHours(int h) {
+    return '$h h';
+  }
 }

@@ -1958,4 +1958,397 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get medYourPlans => 'İlaçlarınız';
+
+  @override
+  String get flightsTitle => 'Uçuşlar';
+
+  @override
+  String get flightsFrom => 'Nereden';
+
+  @override
+  String get flightsTo => 'Nereye';
+
+  @override
+  String get flightsChoosePlace => 'Bir havalimanı veya şehir seçin';
+
+  @override
+  String get flightsPlaceHint => 'Şehir veya havalimanı';
+
+  @override
+  String get flightsPlaceNone => 'Bu adda havalimanı veya şehir yok.';
+
+  @override
+  String get flightsSwap => 'Nereden ve nereye\'yi değiştir';
+
+  @override
+  String get flightsDates => 'Tarihler';
+
+  @override
+  String get flightsDepart => 'Gidiş';
+
+  @override
+  String get flightsReturn => 'Dönüş';
+
+  @override
+  String get flightsOneWay => 'Tek yön yap';
+
+  @override
+  String get flightsAddReturn => 'Dönüş uçuşu ekle';
+
+  @override
+  String get flightsWho => 'Yolcular';
+
+  @override
+  String get flightsAdults => 'Yetişkin';
+
+  @override
+  String flightsChildAge(int number) {
+    return '$number. çocuğun yaşı';
+  }
+
+  @override
+  String get flightsAddChild => 'Çocuk ekle';
+
+  @override
+  String get flightsRemoveChild => 'Bu çocuğu kaldır';
+
+  @override
+  String get flightsCabin => 'Kabin';
+
+  @override
+  String get flightsCabinEconomy => 'Ekonomi';
+
+  @override
+  String get flightsCabinPremium => 'Premium ekonomi';
+
+  @override
+  String get flightsCabinBusiness => 'Business';
+
+  @override
+  String get flightsCabinFirst => 'First';
+
+  @override
+  String get flightsNonstop => 'Yalnızca aktarmasız';
+
+  @override
+  String get flightsSearch => 'Uçuş ara';
+
+  @override
+  String get flightsNeedPlaces => 'Nereden nereye uçacağınızı seçin.';
+
+  @override
+  String get flightsPaidToProvider =>
+      'Fiyatlar doğrudan havayollarından gelir, vergi ve ücretler dahildir. Ödeme, rezervasyon ortağımız aracılığıyla havayoluna gider.';
+
+  @override
+  String get flightsSearching => 'Havayollarından fiyat soruluyor…';
+
+  @override
+  String get flightsNone => 'Eşleşen uçuş yok.';
+
+  @override
+  String get flightsNoneHint =>
+      'Başka tarihler veya yakın bir havalimanı deneyin ya da aktarmaya izin verin.';
+
+  @override
+  String get flightsSortCheapest => 'En ucuz';
+
+  @override
+  String get flightsSortFastest => 'En hızlı';
+
+  @override
+  String get flightsSortEarliest => 'En erken';
+
+  @override
+  String get flightsNonstopLabel => 'Aktarmasız';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aktarma',
+      one: '1 aktarma',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yolcu',
+      one: '1 yolcu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kayıtlı bagaj',
+      one: '1 kayıtlı bagaj',
+      zero: 'Kayıtlı bagaj yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kabin bagajı',
+      one: '1 kabin bagajı',
+      zero: 'Kabin bagajı yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => 'İade edilebilir';
+
+  @override
+  String get flightsNotRefundable => 'İade edilemez';
+
+  @override
+  String get flightsTotalIncluded =>
+      'Herkes için toplam, vergi ve ücretler dahil';
+
+  @override
+  String get flightsTestMode =>
+      'Test modu: sağlayıcının test havayolundan örnek fiyatlar. Gerçekte hiçbir şey rezerve edilmez veya ücretlendirilmez.';
+
+  @override
+  String get flightsOff =>
+      'TravelBuddy\'de uçuş arama şu anda kullanılamıyor. Google Flights bu tarihlerle hazır.';
+
+  @override
+  String get flightsLimit =>
+      'Bugünkü uçuş aramalarınızı kullandınız. Yarın tekrar deneyin.';
+
+  @override
+  String get flightsOffline =>
+      'Havayolları yanıt vermiyor. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get flightsRetry => 'Tekrar dene';
+
+  @override
+  String get flightsOpenGoogle => 'Google Flights\'ı aç';
+
+  @override
+  String get flightsOfferGone =>
+      'Bu fiyat artık geçerli değil. Güncel fiyatlar için tekrar arayın.';
+
+  @override
+  String get flightsRefused =>
+      'Havayolu bu bilgileri kabul etmedi. İsimleri ve doğum tarihini kontrol edin.';
+
+  @override
+  String get flightsUnconfirmed =>
+      'Havayolunun yanıtı ulaşmadı. Tekrar denemeden önce e-postanızda bir onay olup olmadığına bakın.';
+
+  @override
+  String get flightsBookingOff =>
+      'TravelBuddy içinde rezervasyon yakında açılıyor. O zamana kadar bu fiyatı havayolundan veya Google Flights\'tan rezerve edin.';
+
+  @override
+  String get flightsSearchAgain => 'Tekrar ara';
+
+  @override
+  String get flightsReview => 'Gözden geçir ve rezerve et';
+
+  @override
+  String get flightsTotalToPay => 'Ödenecek toplam';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return '$amount vergi ve ücret dahil';
+  }
+
+  @override
+  String get flightsCheckingPrice => 'Fiyat havayolunda kontrol ediliyor…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return 'Fiyat havayolunda $time itibarıyla kontrol edildi';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return 'Fiyat $was tutarından $now tutarına değişti. Rezervasyondan önce kontrol edin.';
+  }
+
+  @override
+  String get flightsOutbound => 'Gidiş';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$place aktarması için $time';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return '$airline tarafından işletilir';
+  }
+
+  @override
+  String get flightsRules => 'Bagaj ve kurallar';
+
+  @override
+  String get flightsChanges => 'Değişiklik';
+
+  @override
+  String get flightsRefunds => 'İade';
+
+  @override
+  String get flightsRuleYes => 'İzin var';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return 'İzin var, ücret $amount';
+  }
+
+  @override
+  String get flightsRuleNo => 'İzin yok';
+
+  @override
+  String get flightsRuleAsk => 'Havayoluna sorun';
+
+  @override
+  String flightsTraveler(int number) {
+    return '$number. yolcu';
+  }
+
+  @override
+  String get flightsAdult => 'Yetişkin';
+
+  @override
+  String get flightsChild => 'Çocuk';
+
+  @override
+  String get flightsNamesAsPassport =>
+      'İsimler pasaporttakiyle birebir aynı olmalı.';
+
+  @override
+  String get flightsTitleField => 'Unvan';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => 'Adlar';
+
+  @override
+  String get flightsFamilyName => 'Soyadı';
+
+  @override
+  String get flightsBornOn => 'Doğum tarihi';
+
+  @override
+  String get flightsSex => 'Cinsiyet, pasaporttaki gibi';
+
+  @override
+  String get flightsFemale => 'Kadın';
+
+  @override
+  String get flightsMale => 'Erkek';
+
+  @override
+  String get flightsContact => 'Havayolu için iletişim';
+
+  @override
+  String get flightsContactHint =>
+      'Havayolu tarife değişikliklerini ve gecikmeleri buraya gönderir.';
+
+  @override
+  String get flightsEmail => 'E-posta';
+
+  @override
+  String get flightsPhone => 'Ülke koduyla cep telefonu';
+
+  @override
+  String get flightsAccept =>
+      'İsimleri kontrol ettim ve havayolunun taşıma koşullarını kabul ediyorum.';
+
+  @override
+  String get flightsConditions => 'Havayolunun taşıma koşulları';
+
+  @override
+  String get flightsMissing =>
+      'Rezervasyon için her yolcunun bilgilerini doldurun.';
+
+  @override
+  String get flightsBadEmail => 'Geçerli bir e-posta adresi girin.';
+
+  @override
+  String get flightsBadPhone => 'Cep telefonunu + ve ülke koduyla girin.';
+
+  @override
+  String get flightsAcceptFirst =>
+      'Havayolunun koşullarını kabul etmek için kutuyu işaretleyin.';
+
+  @override
+  String flightsBook(String amount) {
+    return '$amount karşılığında rezerve et';
+  }
+
+  @override
+  String get flightsBooking => 'Havayolunda rezervasyon yapılıyor…';
+
+  @override
+  String get flightsBooked => 'Rezervasyonunuz tamam';
+
+  @override
+  String get flightsReference => 'Rezervasyon kodu';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return '$airline ile check-in yapmak ve rezervasyonu yönetmek için kullanın.';
+  }
+
+  @override
+  String get flightsCopy => 'Rezervasyon kodunu kopyala';
+
+  @override
+  String get flightsCopied => 'Rezervasyon kodu kopyalandı';
+
+  @override
+  String get flightsTotalPaid => 'Ödenen toplam';
+
+  @override
+  String get flightsSavedWallet =>
+      'Rezervasyon koduyla Cüzdanınıza kaydedildi.';
+
+  @override
+  String get flightsDone => 'Bitti';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return '$from - $to uçuşu';
+  }
+
+  @override
+  String get flightsTestBooking => 'Test rezervasyonu: gerçek bilet değildir.';
+
+  @override
+  String flightsHours(int h) {
+    return '$h sa';
+  }
 }

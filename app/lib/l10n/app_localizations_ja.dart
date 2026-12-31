@@ -1900,4 +1900,381 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get medYourPlans => 'あなたの薬';
+
+  @override
+  String get flightsTitle => 'フライト';
+
+  @override
+  String get flightsFrom => '出発地';
+
+  @override
+  String get flightsTo => '目的地';
+
+  @override
+  String get flightsChoosePlace => '空港または都市を選択';
+
+  @override
+  String get flightsPlaceHint => '都市または空港';
+
+  @override
+  String get flightsPlaceNone => 'その名前の空港や都市はありません。';
+
+  @override
+  String get flightsSwap => '出発地と目的地を入れ替える';
+
+  @override
+  String get flightsDates => '日程';
+
+  @override
+  String get flightsDepart => '出発日';
+
+  @override
+  String get flightsReturn => '復路';
+
+  @override
+  String get flightsOneWay => '片道にする';
+
+  @override
+  String get flightsAddReturn => '復路を追加';
+
+  @override
+  String get flightsWho => '旅行者';
+
+  @override
+  String get flightsAdults => '大人';
+
+  @override
+  String flightsChildAge(int number) {
+    return '子ども$numberの年齢';
+  }
+
+  @override
+  String get flightsAddChild => '子どもを追加';
+
+  @override
+  String get flightsRemoveChild => 'この子どもを削除';
+
+  @override
+  String get flightsCabin => '座席クラス';
+
+  @override
+  String get flightsCabinEconomy => 'エコノミー';
+
+  @override
+  String get flightsCabinPremium => 'プレミアムエコノミー';
+
+  @override
+  String get flightsCabinBusiness => 'ビジネス';
+
+  @override
+  String get flightsCabinFirst => 'ファースト';
+
+  @override
+  String get flightsNonstop => '直行便のみ';
+
+  @override
+  String get flightsSearch => 'フライトを検索';
+
+  @override
+  String get flightsNeedPlaces => '出発地と目的地を選んでください。';
+
+  @override
+  String get flightsPaidToProvider =>
+      '運賃は航空会社から直接届き、税金・手数料込みです。お支払いは予約パートナーを通じて航空会社に渡ります。';
+
+  @override
+  String get flightsSearching => '航空会社に運賃を問い合わせています…';
+
+  @override
+  String get flightsNone => '該当するフライトはありません。';
+
+  @override
+  String get flightsNoneHint => '別の日程や近くの空港を試すか、乗り継ぎを許可してください。';
+
+  @override
+  String get flightsSortCheapest => '最安';
+
+  @override
+  String get flightsSortFastest => '最速';
+
+  @override
+  String get flightsSortEarliest => '出発が早い順';
+
+  @override
+  String get flightsNonstopLabel => '直行便';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '乗り継ぎ$count回',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '旅行者$count名',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '受託手荷物$count個',
+      zero: '受託手荷物なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '機内持ち込み手荷物$count個',
+      zero: '機内持ち込み手荷物なし',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => '払い戻し可';
+
+  @override
+  String get flightsNotRefundable => '払い戻し不可';
+
+  @override
+  String get flightsTotalIncluded => '全員分の合計、税金・手数料込み';
+
+  @override
+  String get flightsTestMode =>
+      'テストモード：プロバイダーのテスト航空会社のサンプル運賃です。実際の予約や請求は行われません。';
+
+  @override
+  String get flightsOff =>
+      'TravelBuddyのフライト検索は現在ご利用いただけません。Googleフライトでこの日程をすぐに確認できます。';
+
+  @override
+  String get flightsLimit => '本日のフライト検索の上限に達しました。明日もう一度お試しください。';
+
+  @override
+  String get flightsOffline => '航空会社から応答がありません。接続を確認してもう一度お試しください。';
+
+  @override
+  String get flightsRetry => '再試行';
+
+  @override
+  String get flightsOpenGoogle => 'Googleフライトを開く';
+
+  @override
+  String get flightsOfferGone => 'この運賃はもう利用できません。最新の運賃を再検索してください。';
+
+  @override
+  String get flightsRefused => '航空会社がこの情報を受け付けませんでした。氏名と生年月日を確認してください。';
+
+  @override
+  String get flightsUnconfirmed =>
+      '航空会社からの応答が届きませんでした。再度お試しになる前に、確認メールが届いていないかご確認ください。';
+
+  @override
+  String get flightsBookingOff =>
+      'TravelBuddy内での予約はまもなく開始します。それまでは航空会社またはGoogleフライトでこの運賃をご予約ください。';
+
+  @override
+  String get flightsSearchAgain => '再検索';
+
+  @override
+  String get flightsReview => '確認して予約';
+
+  @override
+  String get flightsTotalToPay => 'お支払い合計';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return '税金・手数料 $amount を含む';
+  }
+
+  @override
+  String get flightsCheckingPrice => '航空会社に運賃を確認しています…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return '$time に航空会社で運賃を確認済み';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return '運賃が $was から $now に変わりました。予約前にご確認ください。';
+  }
+
+  @override
+  String get flightsOutbound => '往路';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$placeで乗り継ぎ $time';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return '運航：$airline';
+  }
+
+  @override
+  String get flightsRules => '手荷物と条件';
+
+  @override
+  String get flightsChanges => '変更';
+
+  @override
+  String get flightsRefunds => '払い戻し';
+
+  @override
+  String get flightsRuleYes => '可';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return '可（手数料 $amount）';
+  }
+
+  @override
+  String get flightsRuleNo => '不可';
+
+  @override
+  String get flightsRuleAsk => '航空会社にお問い合わせください';
+
+  @override
+  String flightsTraveler(int number) {
+    return '旅行者$number';
+  }
+
+  @override
+  String get flightsAdult => '大人';
+
+  @override
+  String get flightsChild => '子ども';
+
+  @override
+  String get flightsNamesAsPassport => 'パスポートの記載どおりの氏名。';
+
+  @override
+  String get flightsTitleField => '敬称';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => '名（ミドルネームを含む）';
+
+  @override
+  String get flightsFamilyName => '姓';
+
+  @override
+  String get flightsBornOn => '生年月日';
+
+  @override
+  String get flightsSex => '性別（パスポートの記載どおり）';
+
+  @override
+  String get flightsFemale => '女性';
+
+  @override
+  String get flightsMale => '男性';
+
+  @override
+  String get flightsContact => '航空会社への連絡先';
+
+  @override
+  String get flightsContactHint => 'スケジュール変更や遅延の連絡がここに届きます。';
+
+  @override
+  String get flightsEmail => 'メール';
+
+  @override
+  String get flightsPhone => '携帯電話番号（国番号付き）';
+
+  @override
+  String get flightsAccept => '氏名を確認し、航空会社の運送約款に同意します。';
+
+  @override
+  String get flightsConditions => '航空会社の運送約款';
+
+  @override
+  String get flightsMissing => '予約するには全員の情報を入力してください。';
+
+  @override
+  String get flightsBadEmail => '有効なメールアドレスを入力してください。';
+
+  @override
+  String get flightsBadPhone => '携帯電話番号を + と国番号から入力してください。';
+
+  @override
+  String get flightsAcceptFirst => '航空会社の条件に同意するにはチェックを入れてください。';
+
+  @override
+  String flightsBook(String amount) {
+    return '$amountで予約';
+  }
+
+  @override
+  String get flightsBooking => '航空会社で予約しています…';
+
+  @override
+  String get flightsBooked => '予約が完了しました';
+
+  @override
+  String get flightsReference => '予約番号';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return '$airlineでのチェックインや予約の管理に使います。';
+  }
+
+  @override
+  String get flightsCopy => '予約番号をコピー';
+
+  @override
+  String get flightsCopied => '予約番号をコピーしました';
+
+  @override
+  String get flightsTotalPaid => 'お支払い合計';
+
+  @override
+  String get flightsSavedWallet => '予約番号とともにウォレットに保存しました。';
+
+  @override
+  String get flightsDone => '完了';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return '$from発$to行きのフライト';
+  }
+
+  @override
+  String get flightsTestBooking => 'テスト予約：本物の航空券ではありません。';
+
+  @override
+  String flightsHours(int h) {
+    return '$h時間';
+  }
 }

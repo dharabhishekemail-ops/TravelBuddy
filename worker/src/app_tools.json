@@ -29,7 +29,9 @@
             "country",
             "here",
             "directions",
-            "place"
+            "place",
+            "flights",
+            "flightOffer"
           ],
           "description": "The screen to open."
         },
@@ -125,6 +127,79 @@
       },
       "required": [
         "name"
+      ]
+    }
+  },
+  {
+    "name": "flights.search",
+    "description": "Searches real flight fares from the airlines and shows them on screen, cheapest first.  Use IATA codes (city codes such as LON or TYO search every airport of the city).  Speak only the prices, times and airlines in the result; never estimate a fare.  When available is false, offer trip.bookingLinks instead.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Where from: an IATA airport or city code, e.g. DAC."
+        },
+        "to": {
+          "type": "string",
+          "description": "Where to: an IATA airport or city code, e.g. MOW."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Departure date."
+        },
+        "returnDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Return date, if any."
+        },
+        "adults": {
+          "type": "number",
+          "description": "Adults, 1-9; default 1."
+        },
+        "childAges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Each child's age in years, e.g. [\"7\", \"1\"]."
+        },
+        "cabin": {
+          "type": "string",
+          "enum": [
+            "economy",
+            "premiumEconomy",
+            "business",
+            "first"
+          ],
+          "description": "Cabin; economy if not said."
+        },
+        "nonstop": {
+          "type": "boolean",
+          "description": "Only nonstop flights."
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "date"
+      ]
+    }
+  },
+  {
+    "name": "booking.prepare",
+    "description": "Opens the review of one fare from the last flight search: the price checked again with the airline, the bags and rules, and the form for the travelers' names.  Only the traveler's tap on Book books it; never say it is booked.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "offerId": {
+          "type": "string",
+          "description": "The offerId from flights.search."
+        }
+      },
+      "required": [
+        "offerId"
       ]
     }
   },

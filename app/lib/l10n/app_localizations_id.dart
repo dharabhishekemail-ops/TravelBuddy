@@ -1964,4 +1964,392 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get medYourPlans => 'Obat Anda';
+
+  @override
+  String get flightsTitle => 'Penerbangan';
+
+  @override
+  String get flightsFrom => 'Dari';
+
+  @override
+  String get flightsTo => 'Ke';
+
+  @override
+  String get flightsChoosePlace => 'Pilih bandara atau kota';
+
+  @override
+  String get flightsPlaceHint => 'Kota atau bandara';
+
+  @override
+  String get flightsPlaceNone => 'Tidak ada bandara atau kota dengan nama itu.';
+
+  @override
+  String get flightsSwap => 'Tukar asal dan tujuan';
+
+  @override
+  String get flightsDates => 'Tanggal';
+
+  @override
+  String get flightsDepart => 'Berangkat';
+
+  @override
+  String get flightsReturn => 'Pulang';
+
+  @override
+  String get flightsOneWay => 'Jadikan sekali jalan';
+
+  @override
+  String get flightsAddReturn => 'Tambah penerbangan pulang';
+
+  @override
+  String get flightsWho => 'Wisatawan';
+
+  @override
+  String get flightsAdults => 'Dewasa';
+
+  @override
+  String flightsChildAge(int number) {
+    return 'Usia anak $number';
+  }
+
+  @override
+  String get flightsAddChild => 'Tambah anak';
+
+  @override
+  String get flightsRemoveChild => 'Hapus anak ini';
+
+  @override
+  String get flightsCabin => 'Kabin';
+
+  @override
+  String get flightsCabinEconomy => 'Ekonomi';
+
+  @override
+  String get flightsCabinPremium => 'Ekonomi premium';
+
+  @override
+  String get flightsCabinBusiness => 'Bisnis';
+
+  @override
+  String get flightsCabinFirst => 'Utama';
+
+  @override
+  String get flightsNonstop => 'Hanya langsung';
+
+  @override
+  String get flightsSearch => 'Cari penerbangan';
+
+  @override
+  String get flightsNeedPlaces => 'Pilih kota asal dan tujuan.';
+
+  @override
+  String get flightsPaidToProvider =>
+      'Tarif langsung dari maskapai, sudah termasuk pajak dan biaya. Pembayaran diteruskan ke maskapai melalui mitra pemesanan kami.';
+
+  @override
+  String get flightsSearching => 'Menanyakan tarif ke maskapai…';
+
+  @override
+  String get flightsNone => 'Tidak ada penerbangan yang cocok.';
+
+  @override
+  String get flightsNoneHint =>
+      'Coba tanggal lain atau bandara terdekat, atau izinkan transit.';
+
+  @override
+  String get flightsSortCheapest => 'Termurah';
+
+  @override
+  String get flightsSortFastest => 'Tercepat';
+
+  @override
+  String get flightsSortEarliest => 'Paling awal';
+
+  @override
+  String get flightsNonstopLabel => 'Langsung';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wisatawan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bagasi terdaftar',
+      zero: 'Tanpa bagasi terdaftar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bagasi kabin',
+      zero: 'Tanpa bagasi kabin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => 'Dapat dikembalikan';
+
+  @override
+  String get flightsNotRefundable => 'Tidak dapat dikembalikan';
+
+  @override
+  String get flightsTotalIncluded =>
+      'Total untuk semua, termasuk pajak dan biaya';
+
+  @override
+  String get flightsTestMode =>
+      'Mode uji: tarif contoh dari maskapai uji penyedia. Tidak ada yang dipesan atau ditagih sungguhan.';
+
+  @override
+  String get flightsOff =>
+      'Pencarian penerbangan di TravelBuddy sedang tidak tersedia. Google Flights sudah menyiapkan tanggal ini.';
+
+  @override
+  String get flightsLimit =>
+      'Pencarian penerbangan hari ini sudah habis. Coba lagi besok.';
+
+  @override
+  String get flightsOffline =>
+      'Maskapai tidak merespons. Periksa koneksi Anda lalu coba lagi.';
+
+  @override
+  String get flightsRetry => 'Coba lagi';
+
+  @override
+  String get flightsOpenGoogle => 'Buka Google Flights';
+
+  @override
+  String get flightsOfferGone =>
+      'Tarif ini sudah tidak tersedia. Cari lagi tarif terbaru.';
+
+  @override
+  String get flightsRefused =>
+      'Maskapai tidak menerima data ini. Periksa nama dan tanggal lahir.';
+
+  @override
+  String get flightsUnconfirmed =>
+      'Jawaban maskapai tidak sampai. Periksa email Anda untuk konfirmasi sebelum mencoba lagi.';
+
+  @override
+  String get flightsBookingOff =>
+      'Pemesanan di dalam TravelBuddy segera dibuka. Sampai saat itu, pesan tarif ini di maskapai atau di Google Flights.';
+
+  @override
+  String get flightsSearchAgain => 'Cari lagi';
+
+  @override
+  String get flightsReview => 'Tinjau dan pesan';
+
+  @override
+  String get flightsTotalToPay => 'Total yang dibayar';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return 'Termasuk pajak dan biaya $amount';
+  }
+
+  @override
+  String get flightsCheckingPrice => 'Memeriksa tarif ke maskapai…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return 'Tarif diperiksa ke maskapai pukul $time';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return 'Tarif berubah dari $was menjadi $now. Periksa sebelum memesan.';
+  }
+
+  @override
+  String get flightsOutbound => 'Pergi';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$time untuk ganti pesawat di $place';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return 'Dioperasikan oleh $airline';
+  }
+
+  @override
+  String get flightsRules => 'Bagasi dan ketentuan';
+
+  @override
+  String get flightsChanges => 'Perubahan';
+
+  @override
+  String get flightsRefunds => 'Pengembalian dana';
+
+  @override
+  String get flightsRuleYes => 'Boleh';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return 'Boleh, biaya $amount';
+  }
+
+  @override
+  String get flightsRuleNo => 'Tidak boleh';
+
+  @override
+  String get flightsRuleAsk => 'Tanyakan ke maskapai';
+
+  @override
+  String flightsTraveler(int number) {
+    return 'Wisatawan $number';
+  }
+
+  @override
+  String get flightsAdult => 'Dewasa';
+
+  @override
+  String get flightsChild => 'Anak';
+
+  @override
+  String get flightsNamesAsPassport => 'Nama persis seperti di paspor.';
+
+  @override
+  String get flightsTitleField => 'Sapaan';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => 'Nama depan';
+
+  @override
+  String get flightsFamilyName => 'Nama keluarga';
+
+  @override
+  String get flightsBornOn => 'Tanggal lahir';
+
+  @override
+  String get flightsSex => 'Jenis kelamin, sesuai paspor';
+
+  @override
+  String get flightsFemale => 'Perempuan';
+
+  @override
+  String get flightsMale => 'Laki-laki';
+
+  @override
+  String get flightsContact => 'Kontak untuk maskapai';
+
+  @override
+  String get flightsContactHint =>
+      'Maskapai mengirim perubahan jadwal dan keterlambatan ke sini.';
+
+  @override
+  String get flightsEmail => 'Email';
+
+  @override
+  String get flightsPhone => 'Nomor ponsel dengan kode negara';
+
+  @override
+  String get flightsAccept =>
+      'Saya sudah memeriksa nama dan menyetujui ketentuan pengangkutan maskapai.';
+
+  @override
+  String get flightsConditions => 'Ketentuan pengangkutan maskapai';
+
+  @override
+  String get flightsMissing => 'Isi data setiap wisatawan untuk memesan.';
+
+  @override
+  String get flightsBadEmail => 'Masukkan alamat email yang valid.';
+
+  @override
+  String get flightsBadPhone =>
+      'Masukkan nomor ponsel dengan + dan kode negara.';
+
+  @override
+  String get flightsAcceptFirst =>
+      'Centang kotak untuk menyetujui ketentuan maskapai.';
+
+  @override
+  String flightsBook(String amount) {
+    return 'Pesan seharga $amount';
+  }
+
+  @override
+  String get flightsBooking => 'Memesan ke maskapai…';
+
+  @override
+  String get flightsBooked => 'Pesanan Anda berhasil';
+
+  @override
+  String get flightsReference => 'Kode pemesanan';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return 'Gunakan untuk check-in dan mengelola pesanan di $airline.';
+  }
+
+  @override
+  String get flightsCopy => 'Salin kode pemesanan';
+
+  @override
+  String get flightsCopied => 'Kode pemesanan disalin';
+
+  @override
+  String get flightsTotalPaid => 'Total dibayar';
+
+  @override
+  String get flightsSavedWallet =>
+      'Disimpan di Dompet Anda bersama kode pemesanan.';
+
+  @override
+  String get flightsDone => 'Selesai';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return 'Penerbangan $from ke $to';
+  }
+
+  @override
+  String get flightsTestBooking => 'Pemesanan uji: bukan tiket sungguhan.';
+
+  @override
+  String flightsHours(int h) {
+    return '$h j';
+  }
 }

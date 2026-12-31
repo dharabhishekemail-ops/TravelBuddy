@@ -91,6 +91,147 @@ class _FakeLocator implements Locator {
 }
 
 final workflowSteps = <StepDef>[
+  // ---- Lina books flights (WP-39), against a stand-in for the provider.
+  StepDef(
+    RegExp(
+      r"^flight booking is on in the provider's test mode with fares from Dhaka to Moscow$",
+    ),
+    (t, a) async {
+      flightSupply = FakeSupply();
+      flightState.search = null;
+      addTearDown(() => flightSupply = null);
+    },
+  ),
+  StepDef(RegExp(r'^flight search is on but booking in the app is not open$'), (
+    t,
+    a,
+  ) async {
+    flightSupply = FakeSupply(bookingOpen: false);
+    flightState.search = null;
+    addTearDown(() => flightSupply = null);
+  }),
+  StepDef(RegExp(r'^Lina searches flights from "(\w+)" to "(\w+)"$'), (
+    t,
+    a,
+  ) async {
+    await ensureApp(t);
+    final now = DateTime.now();
+    final d = DateTime(now.year, now.month, now.day + 10);
+    final o = await actions(t).invoke('flights.search', {
+      'from': a[0],
+      'to': a[1],
+      'date': FlightSearch.day(d),
+    }, origin: ActionOrigin.model);
+    expect(o, isA<ActionDone>());
+    w.liveDone = o as ActionDone;
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(r'^I see the fares with "(.+)" first, the price Lina was told$'),
+    (t, a) async {
+      expect(find.byType(FlightResultsScreen), findsOneWidget);
+      final first = (w.liveDone!.facts['cheapest']! as List).first as Map;
+      expect(a[0], contains(first['total'] as String));
+      final price = find.byKey(Key('flight-price-${first['offerId']}'));
+      expect(t.widget<Text>(price).data, a[0]);
+      await expectVisible(t, a[0]);
+    },
+  ),
+  StepDef(RegExp(r'^Lina opens the fare "(\w+)"$'), (t, a) async {
+    final o = await actions(
+      t,
+    ).invoke('booking.prepare', {'offerId': a[0]}, origin: ActionOrigin.model);
+    expect((o as ActionDone).facts['found'], true);
+    await t.pumpAndSettle();
+    expect(find.byType(FlightCheckoutScreen), findsOneWidget);
+  }),
+  StepDef(
+    RegExp(
+      r'^I see "Total to pay" with "(.+)", the bags and the change and refund rules$',
+    ),
+    (t, a) async {
+      await expectVisible(t, 'Total to pay');
+      await expectVisible(t, a[0]);
+      for (final s in ['1 checked bag', 'Changes', 'Refunds']) {
+        await expectVisible(t, s);
+      }
+    },
+  ),
+  StepDef(RegExp(r'^nothing has been booked$'), (t, a) async {
+    expect((flightSupply! as FakeSupply).booked, isEmpty);
+    expect(w.wallet.records, isEmpty);
+  }),
+  StepDef(
+    RegExp(
+      r'^I fill in "(.+)" "(.+)" with "(.+)", accept the conditions and tap Book$',
+    ),
+    (t, a) async {
+      Future<void> show(String key) async {
+        await t.ensureVisible(find.byKey(Key(key)));
+        await t.pumpAndSettle();
+      }
+
+      await show('flights-p0-title');
+      await t.tap(find.byKey(const Key('flights-p0-title')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Ms').last);
+      await t.pumpAndSettle();
+      await show('flights-p0-given');
+      await t.enterText(find.byKey(const Key('flights-p0-given')), a[0]);
+      await t.enterText(find.byKey(const Key('flights-p0-family')), a[1]);
+      await show('flights-p0-born');
+      await t.tap(find.byKey(const Key('flights-p0-born')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('OK'));
+      await t.pumpAndSettle();
+      await show('flights-p0-sex-f');
+      await t.tap(find.byKey(const Key('flights-p0-sex-f')));
+      await t.pumpAndSettle();
+      await show('flights-email');
+      await t.enterText(
+        find.byKey(const Key('flights-email')),
+        'n@example.com',
+      );
+      await show('flights-phone');
+      await t.enterText(find.byKey(const Key('flights-phone')), a[2]);
+      await show('flights-accept');
+      await t.tap(find.byKey(const Key('flights-accept')));
+      await t.pump();
+      expect((flightSupply! as FakeSupply).booked, isEmpty);
+      await t.tap(find.byKey(const Key('flights-book')));
+      await t.pumpAndSettle();
+    },
+  ),
+  StepDef(RegExp(r'''^I see "You're booked" with the reference "(\w+)"$'''), (
+    t,
+    a,
+  ) async {
+    await expectVisible(t, "You're booked");
+    final ref = t.widget<SelectableText>(
+      find.byKey(const Key('flights-reference')),
+    );
+    expect(ref.data, a[0]);
+  }),
+  StepDef(RegExp(r'^my Wallet keeps "(.+)" with "(\w+)"$'), (t, a) async {
+    final item = w.wallet.records.single;
+    expect(item.title, a[0]);
+    expect(item.notes, contains(a[1]));
+  }),
+  StepDef(
+    RegExp(
+      r'^I tap "Open Google Flights" and Google Flights opens for "(\w+)" to "(\w+)"$',
+    ),
+    (t, a) async {
+      expect((flightSupply! as FakeSupply).booked, isEmpty);
+      await t.ensureVisible(find.byKey(const Key('flights-open-google')));
+      await t.tap(find.byKey(const Key('flights-open-google')));
+      await t.pumpAndSettle();
+      final url = Uri.parse(w.launcher.opened.last);
+      expect(url.host, 'www.google.com');
+      expect(url.queryParameters['q'], contains(a[0]));
+      expect(url.queryParameters['q'], contains(a[1]));
+    },
+  ),
   StepDef(
     RegExp(
       r'''^Lina's action shows the route from "(.+)" to "(.+)" by taxi$''',

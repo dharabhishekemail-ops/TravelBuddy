@@ -49,6 +49,15 @@ ROUTES_ENABLED = "false"
 ROUTES_DAILY = "300"
 ROUTES_INSTALL_DAILY = "50"
 
+# Lina books flights (WP-39): Duffel.  Off until Abhishek opens a Duffel account and sets DUFFEL_ACCESS_TOKEN (a
+# Worker secret; a TEST token first) and says yes.  Booking works only with a test token: an order is paid from
+# the Duffel balance, which with a live token is real money.  Live searches cost USD 0.005 each beyond 1,500 per
+# order a month, so they are capped per day.
+TRAVEL_ENABLED = "false"
+TRAVEL_SEARCH_DAILY = "200"
+TRAVEL_SEARCH_INSTALL_DAILY = "30"
+TRAVEL_BOOK_INSTALL_DAILY = "3"
+
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]
 name = "USAGE"

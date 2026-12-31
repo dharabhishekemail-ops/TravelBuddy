@@ -3395,6 +3395,642 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your medicines'**
   String get medYourPlans;
+
+  /// Title of the flight search page.
+  ///
+  /// In en, this message translates to:
+  /// **'Flights'**
+  String get flightsTitle;
+
+  /// Where the flight leaves from.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get flightsFrom;
+
+  /// Where the flight goes.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get flightsTo;
+
+  /// Placeholder of an empty from or to field.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an airport or city'**
+  String get flightsChoosePlace;
+
+  /// Hint of the airport search field.
+  ///
+  /// In en, this message translates to:
+  /// **'City or airport'**
+  String get flightsPlaceHint;
+
+  /// When the airport search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No airport or city by that name.'**
+  String get flightsPlaceNone;
+
+  /// Tooltip of the button that swaps from and to.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap from and to'**
+  String get flightsSwap;
+
+  /// Section label above the flight dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get flightsDates;
+
+  /// Label of the departure date.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure'**
+  String get flightsDepart;
+
+  /// Label of the return date and of the return flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get flightsReturn;
+
+  /// Tooltip of the button that removes the return flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it one way'**
+  String get flightsOneWay;
+
+  /// Row that adds a return date.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a return flight'**
+  String get flightsAddReturn;
+
+  /// Section label above adults and children.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelers'**
+  String get flightsWho;
+
+  /// Label of the adults counter.
+  ///
+  /// In en, this message translates to:
+  /// **'Adults'**
+  String get flightsAdults;
+
+  /// Label of one child's age choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Age of child {number}'**
+  String flightsChildAge(int number);
+
+  /// Row that adds a child traveler.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a child'**
+  String get flightsAddChild;
+
+  /// Tooltip of the button that removes a child.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this child'**
+  String get flightsRemoveChild;
+
+  /// Section label above the cabin choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Cabin'**
+  String get flightsCabin;
+
+  /// Cabin class.
+  ///
+  /// In en, this message translates to:
+  /// **'Economy'**
+  String get flightsCabinEconomy;
+
+  /// Cabin class.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium economy'**
+  String get flightsCabinPremium;
+
+  /// Cabin class.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get flightsCabinBusiness;
+
+  /// Cabin class.
+  ///
+  /// In en, this message translates to:
+  /// **'First'**
+  String get flightsCabinFirst;
+
+  /// Switch and filter: only flights without stops.
+  ///
+  /// In en, this message translates to:
+  /// **'Nonstop only'**
+  String get flightsNonstop;
+
+  /// Button that searches flights.
+  ///
+  /// In en, this message translates to:
+  /// **'Search flights'**
+  String get flightsSearch;
+
+  /// Error when from or to is missing or the same.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where you fly from and to.'**
+  String get flightsNeedPlaces;
+
+  /// Small print under the flight search and checkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Fares come straight from the airlines, taxes and fees included. Payment goes to the airline through our booking partner.'**
+  String get flightsPaidToProvider;
+
+  /// While flights are searched.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking the airlines for fares…'**
+  String get flightsSearching;
+
+  /// Empty search result.
+  ///
+  /// In en, this message translates to:
+  /// **'No flights match.'**
+  String get flightsNone;
+
+  /// Under the empty search result.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other dates or a nearby airport, or allow stops.'**
+  String get flightsNoneHint;
+
+  /// Sort choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest'**
+  String get flightsSortCheapest;
+
+  /// Sort choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get flightsSortFastest;
+
+  /// Sort choice: earliest departure.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest'**
+  String get flightsSortEarliest;
+
+  /// A flight without stops.
+  ///
+  /// In en, this message translates to:
+  /// **'Nonstop'**
+  String get flightsNonstopLabel;
+
+  /// How many stops a flight makes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stop} other{{count} stops}}'**
+  String flightsStops(int count);
+
+  /// How many travelers a search is for.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 traveler} other{{count} travelers}}'**
+  String flightsTravelers(int count);
+
+  /// Checked bags included per traveler.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No checked bag} =1{1 checked bag} other{{count} checked bags}}'**
+  String flightsCheckedBags(int count);
+
+  /// Cabin bags included per traveler.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cabin bag} =1{1 cabin bag} other{{count} cabin bags}}'**
+  String flightsCarryOn(int count);
+
+  /// The fare can be refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refundable'**
+  String get flightsRefundable;
+
+  /// The fare cannot be refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not refundable'**
+  String get flightsNotRefundable;
+
+  /// Under each fare's price.
+  ///
+  /// In en, this message translates to:
+  /// **'Total for everyone, taxes and fees included'**
+  String get flightsTotalIncluded;
+
+  /// Notice while the booking provider runs in test mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Test mode: sample fares from the provider\'s test airline. Nothing is booked or charged for real.'**
+  String get flightsTestMode;
+
+  /// When flight search is switched off or not set up.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight search in TravelBuddy is not available right now. Google Flights has these dates ready.'**
+  String get flightsOff;
+
+  /// When today's search limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s flight searches. Try again tomorrow.'**
+  String get flightsLimit;
+
+  /// When the search fails for lack of network or provider.
+  ///
+  /// In en, this message translates to:
+  /// **'The airlines are not answering. Check your connection and try again.'**
+  String get flightsOffline;
+
+  /// Button that repeats a failed request.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get flightsRetry;
+
+  /// Button that opens Google Flights with the search filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Google Flights'**
+  String get flightsOpenGoogle;
+
+  /// When the chosen fare was taken or expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This fare is no longer available. Search again for current fares.'**
+  String get flightsOfferGone;
+
+  /// When the airline refuses the booking details.
+  ///
+  /// In en, this message translates to:
+  /// **'The airline did not accept these details. Check the names and the date of birth.'**
+  String get flightsRefused;
+
+  /// When a booking was sent but no answer came back.
+  ///
+  /// In en, this message translates to:
+  /// **'The airline\'s answer did not arrive. Check your email for a confirmation before you try again.'**
+  String get flightsUnconfirmed;
+
+  /// When search works but booking in the app is not open yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking inside TravelBuddy opens soon. Until then, book this fare with the airline or on Google Flights.'**
+  String get flightsBookingOff;
+
+  /// Button back to the search results.
+  ///
+  /// In en, this message translates to:
+  /// **'Search again'**
+  String get flightsSearchAgain;
+
+  /// Title of the checkout page.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and book'**
+  String get flightsReview;
+
+  /// Label above the total price at checkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Total to pay'**
+  String get flightsTotalToPay;
+
+  /// Under the total price.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} in taxes and fees'**
+  String flightsTaxIncluded(String amount);
+
+  /// While the fare is re-checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the fare with the airline…'**
+  String get flightsCheckingPrice;
+
+  /// When the fare was last re-checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Fare checked with the airline at {time}'**
+  String flightsPriceChecked(String time);
+
+  /// When the airline's price differs from the one first shown.
+  ///
+  /// In en, this message translates to:
+  /// **'The fare changed from {was} to {now}. Check it before you book.'**
+  String flightsPriceChanged(String was, String now);
+
+  /// Label of the outbound flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Outbound'**
+  String get flightsOutbound;
+
+  /// Connection time between two flights.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} to change planes in {place}'**
+  String flightsLayover(String time, String place);
+
+  /// When another airline flies the plane.
+  ///
+  /// In en, this message translates to:
+  /// **'Operated by {airline}'**
+  String flightsOperatedBy(String airline);
+
+  /// Section label above bags, changes and refunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Bags and rules'**
+  String get flightsRules;
+
+  /// Row title: changing the booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get flightsChanges;
+
+  /// Row title: refunding the booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds'**
+  String get flightsRefunds;
+
+  /// A change or refund is allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get flightsRuleYes;
+
+  /// A change or refund is allowed for a fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed, fee {amount}'**
+  String flightsRuleFee(String amount);
+
+  /// A change or refund is not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed'**
+  String get flightsRuleNo;
+
+  /// When the airline did not say.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the airline'**
+  String get flightsRuleAsk;
+
+  /// Label of one traveler's details.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler {number}'**
+  String flightsTraveler(int number);
+
+  /// Traveler type.
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get flightsAdult;
+
+  /// Traveler type.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get flightsChild;
+
+  /// Above each traveler's details.
+  ///
+  /// In en, this message translates to:
+  /// **'Names exactly as on the passport.'**
+  String get flightsNamesAsPassport;
+
+  /// Label of the title choice (Mr, Ms…).
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get flightsTitleField;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mr'**
+  String get flightsTitleMr;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ms'**
+  String get flightsTitleMs;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mrs'**
+  String get flightsTitleMrs;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss'**
+  String get flightsTitleMiss;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr'**
+  String get flightsTitleDr;
+
+  /// Field: first and middle names as on the passport.
+  ///
+  /// In en, this message translates to:
+  /// **'Given names'**
+  String get flightsGivenNames;
+
+  /// Field: family name as on the passport.
+  ///
+  /// In en, this message translates to:
+  /// **'Surname'**
+  String get flightsFamilyName;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get flightsBornOn;
+
+  /// Label of the airline's required sex field.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex, as on the passport'**
+  String get flightsSex;
+
+  /// Passport sex: F.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get flightsFemale;
+
+  /// Passport sex: M.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get flightsMale;
+
+  /// Section label above email and phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact for the airline'**
+  String get flightsContact;
+
+  /// Under the contact section label.
+  ///
+  /// In en, this message translates to:
+  /// **'The airline sends schedule changes and delays here.'**
+  String get flightsContactHint;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get flightsEmail;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number with country code'**
+  String get flightsPhone;
+
+  /// Checkbox before booking.
+  ///
+  /// In en, this message translates to:
+  /// **'I have checked the names and accept the airline\'s conditions of carriage.'**
+  String get flightsAccept;
+
+  /// Row that opens the airline's conditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Airline\'s conditions of carriage'**
+  String get flightsConditions;
+
+  /// Error when a field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every traveler\'s details to book.'**
+  String get flightsMissing;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get flightsBadEmail;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the mobile number with + and the country code.'**
+  String get flightsBadPhone;
+
+  /// Error when the conditions are not accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box to accept the airline\'s conditions.'**
+  String get flightsAcceptFirst;
+
+  /// Button that books the flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Book for {amount}'**
+  String flightsBook(String amount);
+
+  /// While the booking is made.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking with the airline…'**
+  String get flightsBooking;
+
+  /// Heading after a booking.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re booked'**
+  String get flightsBooked;
+
+  /// Label of the airline's booking reference (PNR).
+  ///
+  /// In en, this message translates to:
+  /// **'Booking reference'**
+  String get flightsReference;
+
+  /// Under the booking reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it to check in and manage the booking with {airline}.'**
+  String flightsReferenceHint(String airline);
+
+  /// Tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the booking reference'**
+  String get flightsCopy;
+
+  /// Shown after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking reference copied'**
+  String get flightsCopied;
+
+  /// Label of the price paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total paid'**
+  String get flightsTotalPaid;
+
+  /// After a booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in your Wallet with the booking reference.'**
+  String get flightsSavedWallet;
+
+  /// Button that closes the booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get flightsDone;
+
+  /// Wallet item title of a booked flight.
+  ///
+  /// In en, this message translates to:
+  /// **'Flight {from} to {to}'**
+  String flightsWalletTitle(String from, String to);
+
+  /// On a booking made in the provider's test mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Test booking: not a real ticket.'**
+  String get flightsTestBooking;
+
+  /// A flight time in whole hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h'**
+  String flightsHours(int h);
 }
 
 class _AppLocalizationsDelegate

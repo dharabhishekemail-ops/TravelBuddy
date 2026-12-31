@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../travel/flight_screens.dart';
 import '../theme/tb_layout.dart';
 import '../core/action_registry.dart';
 import '../core/presenter.dart';
@@ -200,6 +201,21 @@ class _HomeShellState extends State<HomeShell> {
           push(const DirectionsScreen());
         case AppScreen.place:
           push(const PlaceScreen());
+        case AppScreen.flights:
+          // Opened by name without a search: the search page.
+          if (flightState.search case final s?) {
+            push(FlightResultsScreen(search: s, found: flightState.results));
+          } else {
+            push(const FlightSearchScreen());
+          }
+        case AppScreen.flightOffer:
+          final s = flightState.search;
+          final o = id == null ? null : flightState.offer(id);
+          if (s != null && o != null) {
+            push(FlightCheckoutScreen(offer: o, search: s));
+          } else {
+            push(const FlightSearchScreen());
+          }
         case AppScreen.tripPlan:
           // A trip without a plan (or an unknown one) shows the trips.
           if (id != null && TripScope.of(context).trip(id)?.plan != null) {

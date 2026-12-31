@@ -1883,6 +1883,379 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get medYourPlans => '你的药品';
+
+  @override
+  String get flightsTitle => '航班';
+
+  @override
+  String get flightsFrom => '出发地';
+
+  @override
+  String get flightsTo => '目的地';
+
+  @override
+  String get flightsChoosePlace => '选择机场或城市';
+
+  @override
+  String get flightsPlaceHint => '城市或机场';
+
+  @override
+  String get flightsPlaceNone => '没有这个名称的机场或城市。';
+
+  @override
+  String get flightsSwap => '交换出发地和目的地';
+
+  @override
+  String get flightsDates => '日期';
+
+  @override
+  String get flightsDepart => '出发';
+
+  @override
+  String get flightsReturn => '返程';
+
+  @override
+  String get flightsOneWay => '改为单程';
+
+  @override
+  String get flightsAddReturn => '添加返程航班';
+
+  @override
+  String get flightsWho => '旅客';
+
+  @override
+  String get flightsAdults => '成人';
+
+  @override
+  String flightsChildAge(int number) {
+    return '儿童$number的年龄';
+  }
+
+  @override
+  String get flightsAddChild => '添加儿童';
+
+  @override
+  String get flightsRemoveChild => '移除这名儿童';
+
+  @override
+  String get flightsCabin => '舱位';
+
+  @override
+  String get flightsCabinEconomy => '经济舱';
+
+  @override
+  String get flightsCabinPremium => '超级经济舱';
+
+  @override
+  String get flightsCabinBusiness => '商务舱';
+
+  @override
+  String get flightsCabinFirst => '头等舱';
+
+  @override
+  String get flightsNonstop => '仅直飞';
+
+  @override
+  String get flightsSearch => '搜索航班';
+
+  @override
+  String get flightsNeedPlaces => '请选择出发地和目的地。';
+
+  @override
+  String get flightsPaidToProvider => '票价直接来自航空公司，已含税费。款项通过我们的预订合作伙伴支付给航空公司。';
+
+  @override
+  String get flightsSearching => '正在向航空公司询价…';
+
+  @override
+  String get flightsNone => '没有符合的航班。';
+
+  @override
+  String get flightsNoneHint => '试试其他日期或附近机场，或允许中转。';
+
+  @override
+  String get flightsSortCheapest => '最便宜';
+
+  @override
+  String get flightsSortFastest => '最快';
+
+  @override
+  String get flightsSortEarliest => '最早';
+
+  @override
+  String get flightsNonstopLabel => '直飞';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '经停 $count 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 位旅客',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件托运行李',
+      zero: '无托运行李',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件手提行李',
+      zero: '无手提行李',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => '可退票';
+
+  @override
+  String get flightsNotRefundable => '不可退票';
+
+  @override
+  String get flightsTotalIncluded => '所有人的总价，已含税费';
+
+  @override
+  String get flightsTestMode => '测试模式：服务商测试航空公司的示例票价。不会真实预订或扣款。';
+
+  @override
+  String get flightsOff => 'TravelBuddy 的航班搜索暂时不可用。Google 航班已为你填好这些日期。';
+
+  @override
+  String get flightsLimit => '今天的航班搜索次数已用完。请明天再试。';
+
+  @override
+  String get flightsOffline => '航空公司没有回应。请检查网络后重试。';
+
+  @override
+  String get flightsRetry => '重试';
+
+  @override
+  String get flightsOpenGoogle => '打开 Google 航班';
+
+  @override
+  String get flightsOfferGone => '此票价已不可用。请重新搜索当前票价。';
+
+  @override
+  String get flightsRefused => '航空公司未接受这些信息。请核对姓名和出生日期。';
+
+  @override
+  String get flightsUnconfirmed => '没有收到航空公司的回复。重试之前，请先查看邮箱是否有确认邮件。';
+
+  @override
+  String get flightsBookingOff =>
+      'TravelBuddy 内预订即将开放。在此之前，请在航空公司或 Google 航班预订此票价。';
+
+  @override
+  String get flightsSearchAgain => '重新搜索';
+
+  @override
+  String get flightsReview => '核对并预订';
+
+  @override
+  String get flightsTotalToPay => '应付总额';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return '含税费 $amount';
+  }
+
+  @override
+  String get flightsCheckingPrice => '正在向航空公司核对票价…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return '已于 $time 向航空公司核对票价';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return '票价已从 $was 变为 $now。预订前请核对。';
+  }
+
+  @override
+  String get flightsOutbound => '去程';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '在$place转机 $time';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return '由$airline执飞';
+  }
+
+  @override
+  String get flightsRules => '行李和规则';
+
+  @override
+  String get flightsChanges => '改签';
+
+  @override
+  String get flightsRefunds => '退票';
+
+  @override
+  String get flightsRuleYes => '允许';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return '允许，手续费 $amount';
+  }
+
+  @override
+  String get flightsRuleNo => '不允许';
+
+  @override
+  String get flightsRuleAsk => '请咨询航空公司';
+
+  @override
+  String flightsTraveler(int number) {
+    return '旅客 $number';
+  }
+
+  @override
+  String get flightsAdult => '成人';
+
+  @override
+  String get flightsChild => '儿童';
+
+  @override
+  String get flightsNamesAsPassport => '姓名须与护照完全一致。';
+
+  @override
+  String get flightsTitleField => '称谓';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => '名';
+
+  @override
+  String get flightsFamilyName => '姓';
+
+  @override
+  String get flightsBornOn => '出生日期';
+
+  @override
+  String get flightsSex => '性别（与护照一致）';
+
+  @override
+  String get flightsFemale => '女';
+
+  @override
+  String get flightsMale => '男';
+
+  @override
+  String get flightsContact => '航空公司联系方式';
+
+  @override
+  String get flightsContactHint => '航空公司会把航班变动和延误通知发到这里。';
+
+  @override
+  String get flightsEmail => '电子邮件';
+
+  @override
+  String get flightsPhone => '手机号码（含国家代码）';
+
+  @override
+  String get flightsAccept => '我已核对姓名，并接受航空公司的运输条款。';
+
+  @override
+  String get flightsConditions => '航空公司运输条款';
+
+  @override
+  String get flightsMissing => '请填写每位旅客的信息后再预订。';
+
+  @override
+  String get flightsBadEmail => '请输入有效的电子邮件地址。';
+
+  @override
+  String get flightsBadPhone => '请输入以 + 和国家代码开头的手机号码。';
+
+  @override
+  String get flightsAcceptFirst => '请勾选以接受航空公司的条款。';
+
+  @override
+  String flightsBook(String amount) {
+    return '以 $amount 预订';
+  }
+
+  @override
+  String get flightsBooking => '正在向航空公司预订…';
+
+  @override
+  String get flightsBooked => '预订成功';
+
+  @override
+  String get flightsReference => '预订编号';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return '用于在$airline办理值机和管理预订。';
+  }
+
+  @override
+  String get flightsCopy => '复制预订编号';
+
+  @override
+  String get flightsCopied => '已复制预订编号';
+
+  @override
+  String get flightsTotalPaid => '实付总额';
+
+  @override
+  String get flightsSavedWallet => '已连同预订编号保存到你的钱包。';
+
+  @override
+  String get flightsDone => '完成';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return '$from至$to航班';
+  }
+
+  @override
+  String get flightsTestBooking => '测试预订：不是真实机票。';
+
+  @override
+  String flightsHours(int h) {
+    return '$h 小时';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3763,4 +4136,377 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get medYourPlans => '你的藥品';
+
+  @override
+  String get flightsTitle => '航班';
+
+  @override
+  String get flightsFrom => '出發地';
+
+  @override
+  String get flightsTo => '目的地';
+
+  @override
+  String get flightsChoosePlace => '選擇機場或城市';
+
+  @override
+  String get flightsPlaceHint => '城市或機場';
+
+  @override
+  String get flightsPlaceNone => '沒有這個名稱的機場或城市。';
+
+  @override
+  String get flightsSwap => '交換出發地和目的地';
+
+  @override
+  String get flightsDates => '日期';
+
+  @override
+  String get flightsDepart => '出發';
+
+  @override
+  String get flightsReturn => '回程';
+
+  @override
+  String get flightsOneWay => '改為單程';
+
+  @override
+  String get flightsAddReturn => '新增回程航班';
+
+  @override
+  String get flightsWho => '旅客';
+
+  @override
+  String get flightsAdults => '成人';
+
+  @override
+  String flightsChildAge(int number) {
+    return '兒童$number的年齡';
+  }
+
+  @override
+  String get flightsAddChild => '新增兒童';
+
+  @override
+  String get flightsRemoveChild => '移除這名兒童';
+
+  @override
+  String get flightsCabin => '艙等';
+
+  @override
+  String get flightsCabinEconomy => '經濟艙';
+
+  @override
+  String get flightsCabinPremium => '豪華經濟艙';
+
+  @override
+  String get flightsCabinBusiness => '商務艙';
+
+  @override
+  String get flightsCabinFirst => '頭等艙';
+
+  @override
+  String get flightsNonstop => '僅直飛';
+
+  @override
+  String get flightsSearch => '搜尋航班';
+
+  @override
+  String get flightsNeedPlaces => '請選擇出發地和目的地。';
+
+  @override
+  String get flightsPaidToProvider => '票價直接來自航空公司，已含稅費。款項透過我們的訂位合作夥伴支付給航空公司。';
+
+  @override
+  String get flightsSearching => '正在向航空公司詢價…';
+
+  @override
+  String get flightsNone => '沒有符合的航班。';
+
+  @override
+  String get flightsNoneHint => '試試其他日期或鄰近機場，或允許轉機。';
+
+  @override
+  String get flightsSortCheapest => '最便宜';
+
+  @override
+  String get flightsSortFastest => '最快';
+
+  @override
+  String get flightsSortEarliest => '最早';
+
+  @override
+  String get flightsNonstopLabel => '直飛';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '轉機 $count 次',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 位旅客',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件託運行李',
+      zero: '無託運行李',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 件手提行李',
+      zero: '無手提行李',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => '可退票';
+
+  @override
+  String get flightsNotRefundable => '不可退票';
+
+  @override
+  String get flightsTotalIncluded => '所有人的總價，已含稅費';
+
+  @override
+  String get flightsTestMode => '測試模式：服務商測試航空公司的範例票價。不會真的訂位或扣款。';
+
+  @override
+  String get flightsOff => 'TravelBuddy 的航班搜尋暫時無法使用。Google 航班已為你填好這些日期。';
+
+  @override
+  String get flightsLimit => '今天的航班搜尋次數已用完。請明天再試。';
+
+  @override
+  String get flightsOffline => '航空公司沒有回應。請檢查網路後重試。';
+
+  @override
+  String get flightsRetry => '重試';
+
+  @override
+  String get flightsOpenGoogle => '開啟 Google 航班';
+
+  @override
+  String get flightsOfferGone => '此票價已無法使用。請重新搜尋目前票價。';
+
+  @override
+  String get flightsRefused => '航空公司未接受這些資料。請核對姓名和出生日期。';
+
+  @override
+  String get flightsUnconfirmed => '沒有收到航空公司的回覆。重試之前，請先查看信箱是否有確認信。';
+
+  @override
+  String get flightsBookingOff =>
+      'TravelBuddy 內訂位即將開放。在此之前，請在航空公司或 Google 航班預訂此票價。';
+
+  @override
+  String get flightsSearchAgain => '重新搜尋';
+
+  @override
+  String get flightsReview => '核對並訂位';
+
+  @override
+  String get flightsTotalToPay => '應付總額';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return '含稅費 $amount';
+  }
+
+  @override
+  String get flightsCheckingPrice => '正在向航空公司核對票價…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return '已於 $time 向航空公司核對票價';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return '票價已從 $was 變為 $now。訂位前請核對。';
+  }
+
+  @override
+  String get flightsOutbound => '去程';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '在$place轉機 $time';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return '由$airline執飛';
+  }
+
+  @override
+  String get flightsRules => '行李和規則';
+
+  @override
+  String get flightsChanges => '改票';
+
+  @override
+  String get flightsRefunds => '退票';
+
+  @override
+  String get flightsRuleYes => '允許';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return '允許，手續費 $amount';
+  }
+
+  @override
+  String get flightsRuleNo => '不允許';
+
+  @override
+  String get flightsRuleAsk => '請洽詢航空公司';
+
+  @override
+  String flightsTraveler(int number) {
+    return '旅客 $number';
+  }
+
+  @override
+  String get flightsAdult => '成人';
+
+  @override
+  String get flightsChild => '兒童';
+
+  @override
+  String get flightsNamesAsPassport => '姓名須與護照完全一致。';
+
+  @override
+  String get flightsTitleField => '稱謂';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => '名';
+
+  @override
+  String get flightsFamilyName => '姓';
+
+  @override
+  String get flightsBornOn => '出生日期';
+
+  @override
+  String get flightsSex => '性別（與護照一致）';
+
+  @override
+  String get flightsFemale => '女';
+
+  @override
+  String get flightsMale => '男';
+
+  @override
+  String get flightsContact => '航空公司聯絡方式';
+
+  @override
+  String get flightsContactHint => '航空公司會把航班異動和延誤通知寄到這裡。';
+
+  @override
+  String get flightsEmail => '電子郵件';
+
+  @override
+  String get flightsPhone => '手機號碼（含國碼）';
+
+  @override
+  String get flightsAccept => '我已核對姓名，並接受航空公司的運送條款。';
+
+  @override
+  String get flightsConditions => '航空公司運送條款';
+
+  @override
+  String get flightsMissing => '請填寫每位旅客的資料後再訂位。';
+
+  @override
+  String get flightsBadEmail => '請輸入有效的電子郵件地址。';
+
+  @override
+  String get flightsBadPhone => '請輸入以 + 和國碼開頭的手機號碼。';
+
+  @override
+  String get flightsAcceptFirst => '請勾選以接受航空公司的條款。';
+
+  @override
+  String flightsBook(String amount) {
+    return '以 $amount 訂位';
+  }
+
+  @override
+  String get flightsBooking => '正在向航空公司訂位…';
+
+  @override
+  String get flightsBooked => '訂位成功';
+
+  @override
+  String get flightsReference => '訂位代號';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return '用於在$airline辦理報到和管理訂位。';
+  }
+
+  @override
+  String get flightsCopy => '複製訂位代號';
+
+  @override
+  String get flightsCopied => '已複製訂位代號';
+
+  @override
+  String get flightsTotalPaid => '實付總額';
+
+  @override
+  String get flightsSavedWallet => '已連同訂位代號存入你的錢包。';
+
+  @override
+  String get flightsDone => '完成';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return '$from至$to航班';
+  }
+
+  @override
+  String get flightsTestBooking => '測試訂位：不是真的機票。';
+
+  @override
+  String flightsHours(int h) {
+    return '$h 小時';
+  }
 }

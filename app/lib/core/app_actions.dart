@@ -23,6 +23,7 @@ import '../registry/registry.dart';
 import '../safety/ride_book.dart';
 import '../settings/app_settings.dart';
 import '../trips/booking_links.dart';
+import '../travel/flight_actions.dart';
 import '../trips/costs.dart';
 import '../trips/models.dart';
 import '../trips/trip_book.dart';
@@ -50,6 +51,7 @@ ActionRegistry buildAppActions({
     ..registerAll(locationActions(locale ?? () => const Locale('en')))
     ..registerAll(directionsActions())
     ..registerAll(placeActions(locale ?? () => const Locale('en')))
+    ..registerAll(flightActions())
     ..registerAll(helpActions(trips))
     ..registerAll(tripActions(trips))
     ..registerAll(medicationActions(medication))

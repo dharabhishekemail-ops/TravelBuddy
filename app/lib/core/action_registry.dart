@@ -205,6 +205,10 @@ enum AppScreen {
   here,
   directions,
   place,
+
+  /// Flight fares from the last search (WP-39), and one fare's review.
+  flights,
+  flightOffer,
 }
 
 /// What the screen shows for a result: Lina's words describe this.

@@ -1975,4 +1975,404 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get medYourPlans => 'Ваши лекарства';
+
+  @override
+  String get flightsTitle => 'Авиабилеты';
+
+  @override
+  String get flightsFrom => 'Откуда';
+
+  @override
+  String get flightsTo => 'Куда';
+
+  @override
+  String get flightsChoosePlace => 'Выберите аэропорт или город';
+
+  @override
+  String get flightsPlaceHint => 'Город или аэропорт';
+
+  @override
+  String get flightsPlaceNone => 'Нет аэропорта или города с таким названием.';
+
+  @override
+  String get flightsSwap => 'Поменять местами откуда и куда';
+
+  @override
+  String get flightsDates => 'Даты';
+
+  @override
+  String get flightsDepart => 'Туда';
+
+  @override
+  String get flightsReturn => 'Обратно';
+
+  @override
+  String get flightsOneWay => 'Только в одну сторону';
+
+  @override
+  String get flightsAddReturn => 'Добавить обратный рейс';
+
+  @override
+  String get flightsWho => 'Пассажиры';
+
+  @override
+  String get flightsAdults => 'Взрослые';
+
+  @override
+  String flightsChildAge(int number) {
+    return 'Возраст ребёнка $number';
+  }
+
+  @override
+  String get flightsAddChild => 'Добавить ребёнка';
+
+  @override
+  String get flightsRemoveChild => 'Убрать этого ребёнка';
+
+  @override
+  String get flightsCabin => 'Класс';
+
+  @override
+  String get flightsCabinEconomy => 'Эконом';
+
+  @override
+  String get flightsCabinPremium => 'Премиум-эконом';
+
+  @override
+  String get flightsCabinBusiness => 'Бизнес';
+
+  @override
+  String get flightsCabinFirst => 'Первый';
+
+  @override
+  String get flightsNonstop => 'Только прямые';
+
+  @override
+  String get flightsSearch => 'Найти рейсы';
+
+  @override
+  String get flightsNeedPlaces => 'Выберите, откуда и куда вы летите.';
+
+  @override
+  String get flightsPaidToProvider =>
+      'Цены приходят напрямую от авиакомпаний, с налогами и сборами. Оплата идёт авиакомпании через нашего партнёра по бронированию.';
+
+  @override
+  String get flightsSearching => 'Запрашиваем цены у авиакомпаний…';
+
+  @override
+  String get flightsNone => 'Подходящих рейсов нет.';
+
+  @override
+  String get flightsNoneHint =>
+      'Попробуйте другие даты или соседний аэропорт либо разрешите пересадки.';
+
+  @override
+  String get flightsSortCheapest => 'Дешевле';
+
+  @override
+  String get flightsSortFastest => 'Быстрее';
+
+  @override
+  String get flightsSortEarliest => 'Раньше';
+
+  @override
+  String get flightsNonstopLabel => 'Прямой';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пересадки',
+      many: '$count пересадок',
+      few: '$count пересадки',
+      one: '$count пересадка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пассажира',
+      many: '$count пассажиров',
+      few: '$count пассажира',
+      one: '$count пассажир',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count места багажа',
+      many: '$count мест багажа',
+      few: '$count места багажа',
+      one: '$count место багажа',
+      zero: 'Без багажа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count места ручной клади',
+      many: '$count мест ручной клади',
+      few: '$count места ручной клади',
+      one: '$count место ручной клади',
+      zero: 'Без ручной клади',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => 'Возвратный';
+
+  @override
+  String get flightsNotRefundable => 'Невозвратный';
+
+  @override
+  String get flightsTotalIncluded => 'Итого за всех, с налогами и сборами';
+
+  @override
+  String get flightsTestMode =>
+      'Тестовый режим: примерные цены тестовой авиакомпании поставщика. Ничего не бронируется и не списывается по-настоящему.';
+
+  @override
+  String get flightsOff =>
+      'Поиск рейсов в TravelBuddy сейчас недоступен. В Google Flights эти даты уже готовы.';
+
+  @override
+  String get flightsLimit =>
+      'Вы использовали сегодняшние поиски рейсов. Попробуйте завтра.';
+
+  @override
+  String get flightsOffline =>
+      'Авиакомпании не отвечают. Проверьте подключение и попробуйте ещё раз.';
+
+  @override
+  String get flightsRetry => 'Повторить';
+
+  @override
+  String get flightsOpenGoogle => 'Открыть Google Flights';
+
+  @override
+  String get flightsOfferGone =>
+      'Этот тариф больше недоступен. Найдите актуальные цены заново.';
+
+  @override
+  String get flightsRefused =>
+      'Авиакомпания не приняла эти данные. Проверьте имена и дату рождения.';
+
+  @override
+  String get flightsUnconfirmed =>
+      'Ответ авиакомпании не пришёл. Прежде чем пробовать снова, проверьте почту — нет ли подтверждения.';
+
+  @override
+  String get flightsBookingOff =>
+      'Бронирование в TravelBuddy скоро откроется. А пока бронируйте этот тариф у авиакомпании или в Google Flights.';
+
+  @override
+  String get flightsSearchAgain => 'Искать снова';
+
+  @override
+  String get flightsReview => 'Проверка и бронирование';
+
+  @override
+  String get flightsTotalToPay => 'К оплате';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return 'Включая $amount налогов и сборов';
+  }
+
+  @override
+  String get flightsCheckingPrice => 'Проверяем цену у авиакомпании…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return 'Цена проверена у авиакомпании в $time';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return 'Цена изменилась с $was на $now. Проверьте её перед бронированием.';
+  }
+
+  @override
+  String get flightsOutbound => 'Туда';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$time на пересадку в $place';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return 'Выполняет $airline';
+  }
+
+  @override
+  String get flightsRules => 'Багаж и правила';
+
+  @override
+  String get flightsChanges => 'Изменения';
+
+  @override
+  String get flightsRefunds => 'Возврат';
+
+  @override
+  String get flightsRuleYes => 'Разрешено';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return 'Разрешено, сбор $amount';
+  }
+
+  @override
+  String get flightsRuleNo => 'Не разрешено';
+
+  @override
+  String get flightsRuleAsk => 'Уточните у авиакомпании';
+
+  @override
+  String flightsTraveler(int number) {
+    return 'Пассажир $number';
+  }
+
+  @override
+  String get flightsAdult => 'Взрослый';
+
+  @override
+  String get flightsChild => 'Ребёнок';
+
+  @override
+  String get flightsNamesAsPassport => 'Имена точно как в паспорте.';
+
+  @override
+  String get flightsTitleField => 'Обращение';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => 'Имя';
+
+  @override
+  String get flightsFamilyName => 'Фамилия';
+
+  @override
+  String get flightsBornOn => 'Дата рождения';
+
+  @override
+  String get flightsSex => 'Пол, как в паспорте';
+
+  @override
+  String get flightsFemale => 'Женский';
+
+  @override
+  String get flightsMale => 'Мужской';
+
+  @override
+  String get flightsContact => 'Контакты для авиакомпании';
+
+  @override
+  String get flightsContactHint =>
+      'Сюда авиакомпания пришлёт изменения расписания и задержки.';
+
+  @override
+  String get flightsEmail => 'Эл. почта';
+
+  @override
+  String get flightsPhone => 'Мобильный номер с кодом страны';
+
+  @override
+  String get flightsAccept =>
+      'Я проверил(а) имена и принимаю условия перевозки авиакомпании.';
+
+  @override
+  String get flightsConditions => 'Условия перевозки авиакомпании';
+
+  @override
+  String get flightsMissing =>
+      'Заполните данные каждого пассажира, чтобы забронировать.';
+
+  @override
+  String get flightsBadEmail => 'Введите действительный адрес эл. почты.';
+
+  @override
+  String get flightsBadPhone => 'Введите мобильный номер с + и кодом страны.';
+
+  @override
+  String get flightsAcceptFirst =>
+      'Отметьте флажок, чтобы принять условия авиакомпании.';
+
+  @override
+  String flightsBook(String amount) {
+    return 'Забронировать за $amount';
+  }
+
+  @override
+  String get flightsBooking => 'Бронируем у авиакомпании…';
+
+  @override
+  String get flightsBooked => 'Бронирование готово';
+
+  @override
+  String get flightsReference => 'Код бронирования';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return 'По нему можно зарегистрироваться и управлять бронированием в $airline.';
+  }
+
+  @override
+  String get flightsCopy => 'Скопировать код бронирования';
+
+  @override
+  String get flightsCopied => 'Код бронирования скопирован';
+
+  @override
+  String get flightsTotalPaid => 'Оплачено';
+
+  @override
+  String get flightsSavedWallet =>
+      'Сохранено в кошельке вместе с кодом бронирования.';
+
+  @override
+  String get flightsDone => 'Готово';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return 'Рейс $from — $to';
+  }
+
+  @override
+  String get flightsTestBooking =>
+      'Тестовое бронирование: это не настоящий билет.';
+
+  @override
+  String flightsHours(int h) {
+    return '$h ч';
+  }
 }

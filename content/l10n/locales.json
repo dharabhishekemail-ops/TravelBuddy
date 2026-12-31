@@ -20,7 +20,15 @@
       "budgetCardTotal",
       "costRate",
       "tripPlan",
-      "walletSectionDetails"
+      "walletSectionDetails",
+      "flightsCabinFirst",
+      "flightsCabinBusiness",
+      "flightsCabinEconomy",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
     ],
     "es": [
       "fieldCapital",
@@ -29,7 +37,14 @@
       "budgetTotal",
       "tripPlan",
       "dirMinutes",
-      "dirHoursMinutes"
+      "dirHoursMinutes",
+      "flightsCabinBusiness",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr",
+      "flightsHours"
     ],
     "fr": [
       "emergencyPolice",
@@ -42,7 +57,14 @@
       "budgetTotal",
       "planSources",
       "dirHoursMinutes",
-      "dirMinutes"
+      "dirMinutes",
+      "flightsDates",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr",
+      "flightsHours"
     ],
     "it": [
       "valueNo",
@@ -51,22 +73,122 @@
       "budgetCardTotal",
       "costRate",
       "dirMinutes",
-      "dirHoursMinutes"
+      "dirHoursMinutes",
+      "flightsCabinPremium",
+      "flightsEmail",
+      "flightsCabinBusiness",
+      "flightsCabinEconomy",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr",
+      "flightsHours"
     ],
     "pt": [
       "fieldCapital",
       "budgetSubtotal",
       "budgetTotal",
       "dirMinutes",
-      "dirHoursMinutes"
+      "dirHoursMinutes",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr",
+      "flightsHours"
     ],
     "id": [
       "walletKindPass",
       "budgetSubtotal",
-      "budgetTotal"
+      "budgetTotal",
+      "flightsEmail",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
     ],
     "tr": [
-      "tripPlan"
+      "tripPlan",
+      "flightsCabinFirst",
+      "flightsCabinBusiness",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "vi": [
+      "flightsEmail",
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "ar": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "bn": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "hi": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "ja": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "ko": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "ru": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "th": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "zh": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
+    ],
+    "zh_Hant": [
+      "flightsTitleMr",
+      "flightsTitleMs",
+      "flightsTitleMrs",
+      "flightsTitleMiss",
+      "flightsTitleDr"
     ]
   },
   "locales": [

@@ -1955,4 +1955,390 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get medYourPlans => 'আপনার ওষুধ';
+
+  @override
+  String get flightsTitle => 'ফ্লাইট';
+
+  @override
+  String get flightsFrom => 'কোথা থেকে';
+
+  @override
+  String get flightsTo => 'কোথায়';
+
+  @override
+  String get flightsChoosePlace => 'একটি বিমানবন্দর বা শহর বাছুন';
+
+  @override
+  String get flightsPlaceHint => 'শহর বা বিমানবন্দর';
+
+  @override
+  String get flightsPlaceNone => 'এই নামে কোনো বিমানবন্দর বা শহর নেই।';
+
+  @override
+  String get flightsSwap => 'কোথা থেকে ও কোথায় অদলবদল করুন';
+
+  @override
+  String get flightsDates => 'তারিখ';
+
+  @override
+  String get flightsDepart => 'যাত্রার তারিখ';
+
+  @override
+  String get flightsReturn => 'ফেরা';
+
+  @override
+  String get flightsOneWay => 'একমুখী করুন';
+
+  @override
+  String get flightsAddReturn => 'ফেরার ফ্লাইট যোগ করুন';
+
+  @override
+  String get flightsWho => 'যাত্রী';
+
+  @override
+  String get flightsAdults => 'প্রাপ্তবয়স্ক';
+
+  @override
+  String flightsChildAge(int number) {
+    return 'শিশু $number-এর বয়স';
+  }
+
+  @override
+  String get flightsAddChild => 'একটি শিশু যোগ করুন';
+
+  @override
+  String get flightsRemoveChild => 'এই শিশুকে সরান';
+
+  @override
+  String get flightsCabin => 'কেবিন';
+
+  @override
+  String get flightsCabinEconomy => 'ইকোনমি';
+
+  @override
+  String get flightsCabinPremium => 'প্রিমিয়াম ইকোনমি';
+
+  @override
+  String get flightsCabinBusiness => 'বিজনেস';
+
+  @override
+  String get flightsCabinFirst => 'ফার্স্ট';
+
+  @override
+  String get flightsNonstop => 'শুধু সরাসরি ফ্লাইট';
+
+  @override
+  String get flightsSearch => 'ফ্লাইট খুঁজুন';
+
+  @override
+  String get flightsNeedPlaces => 'কোথা থেকে ও কোথায় যাবেন বাছুন।';
+
+  @override
+  String get flightsPaidToProvider =>
+      'ভাড়া সরাসরি এয়ারলাইন থেকে আসে, কর ও ফি সহ। অর্থ আমাদের বুকিং অংশীদারের মাধ্যমে এয়ারলাইনের কাছে যায়।';
+
+  @override
+  String get flightsSearching =>
+      'এয়ারলাইনগুলোর কাছে ভাড়া জানতে চাওয়া হচ্ছে…';
+
+  @override
+  String get flightsNone => 'কোনো ফ্লাইট মেলেনি।';
+
+  @override
+  String get flightsNoneHint =>
+      'অন্য তারিখ বা কাছের বিমানবন্দর চেষ্টা করুন, অথবা যাত্রাবিরতি রাখুন।';
+
+  @override
+  String get flightsSortCheapest => 'সবচেয়ে সস্তা';
+
+  @override
+  String get flightsSortFastest => 'সবচেয়ে দ্রুত';
+
+  @override
+  String get flightsSortEarliest => 'সবার আগে';
+
+  @override
+  String get flightsNonstopLabel => 'সরাসরি';
+
+  @override
+  String flightsStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি যাত্রাবিরতি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsTravelers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন যাত্রী',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCheckedBags(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি চেক-ইন ব্যাগ',
+      zero: 'চেক-ইন ব্যাগ নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String flightsCarryOn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি কেবিন ব্যাগ',
+      zero: 'কেবিন ব্যাগ নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get flightsRefundable => 'ফেরতযোগ্য';
+
+  @override
+  String get flightsNotRefundable => 'ফেরতযোগ্য নয়';
+
+  @override
+  String get flightsTotalIncluded => 'সবার জন্য মোট, কর ও ফি সহ';
+
+  @override
+  String get flightsTestMode =>
+      'টেস্ট মোড: প্রদানকারীর টেস্ট এয়ারলাইনের নমুনা ভাড়া। সত্যিকারের কোনো বুকিং বা চার্জ হয় না।';
+
+  @override
+  String get flightsOff =>
+      'TravelBuddy-তে ফ্লাইট খোঁজা এখন উপলব্ধ নয়। Google Flights-এ এই তারিখগুলো প্রস্তুত আছে।';
+
+  @override
+  String get flightsLimit =>
+      'আজকের ফ্লাইট খোঁজার সীমা শেষ। কাল আবার চেষ্টা করুন।';
+
+  @override
+  String get flightsOffline =>
+      'এয়ারলাইনগুলো সাড়া দিচ্ছে না। সংযোগ দেখে আবার চেষ্টা করুন।';
+
+  @override
+  String get flightsRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get flightsOpenGoogle => 'Google Flights খুলুন';
+
+  @override
+  String get flightsOfferGone =>
+      'এই ভাড়াটি আর পাওয়া যাচ্ছে না। বর্তমান ভাড়ার জন্য আবার খুঁজুন।';
+
+  @override
+  String get flightsRefused =>
+      'এয়ারলাইন এই তথ্য গ্রহণ করেনি। নাম ও জন্মতারিখ মিলিয়ে দেখুন।';
+
+  @override
+  String get flightsUnconfirmed =>
+      'এয়ারলাইনের উত্তর পৌঁছায়নি। আবার চেষ্টা করার আগে ইমেলে নিশ্চিতকরণ এসেছে কি না দেখুন।';
+
+  @override
+  String get flightsBookingOff =>
+      'TravelBuddy-র ভেতরে বুকিং শিগগিরই চালু হবে। ততদিন এই ভাড়া এয়ারলাইনে বা Google Flights-এ বুক করুন।';
+
+  @override
+  String get flightsSearchAgain => 'আবার খুঁজুন';
+
+  @override
+  String get flightsReview => 'দেখে নিয়ে বুক করুন';
+
+  @override
+  String get flightsTotalToPay => 'মোট পরিশোধ';
+
+  @override
+  String flightsTaxIncluded(String amount) {
+    return 'কর ও ফি বাবদ $amount সহ';
+  }
+
+  @override
+  String get flightsCheckingPrice => 'এয়ারলাইনের কাছে ভাড়া যাচাই হচ্ছে…';
+
+  @override
+  String flightsPriceChecked(String time) {
+    return '$time-এ এয়ারলাইনের কাছে ভাড়া যাচাই করা হয়েছে';
+  }
+
+  @override
+  String flightsPriceChanged(String was, String now) {
+    return 'ভাড়া $was থেকে $now হয়েছে। বুক করার আগে দেখে নিন।';
+  }
+
+  @override
+  String get flightsOutbound => 'যাওয়া';
+
+  @override
+  String flightsLayover(String time, String place) {
+    return '$place-এ বিমান বদলের জন্য $time';
+  }
+
+  @override
+  String flightsOperatedBy(String airline) {
+    return 'পরিচালনায় $airline';
+  }
+
+  @override
+  String get flightsRules => 'ব্যাগ ও নিয়ম';
+
+  @override
+  String get flightsChanges => 'পরিবর্তন';
+
+  @override
+  String get flightsRefunds => 'ফেরত';
+
+  @override
+  String get flightsRuleYes => 'অনুমতি আছে';
+
+  @override
+  String flightsRuleFee(String amount) {
+    return 'অনুমতি আছে, ফি $amount';
+  }
+
+  @override
+  String get flightsRuleNo => 'অনুমতি নেই';
+
+  @override
+  String get flightsRuleAsk => 'এয়ারলাইনকে জিজ্ঞাসা করুন';
+
+  @override
+  String flightsTraveler(int number) {
+    return 'যাত্রী $number';
+  }
+
+  @override
+  String get flightsAdult => 'প্রাপ্তবয়স্ক';
+
+  @override
+  String get flightsChild => 'শিশু';
+
+  @override
+  String get flightsNamesAsPassport => 'পাসপোর্টে যেমন আছে ঠিক তেমন নাম।';
+
+  @override
+  String get flightsTitleField => 'সম্বোধন';
+
+  @override
+  String get flightsTitleMr => 'Mr';
+
+  @override
+  String get flightsTitleMs => 'Ms';
+
+  @override
+  String get flightsTitleMrs => 'Mrs';
+
+  @override
+  String get flightsTitleMiss => 'Miss';
+
+  @override
+  String get flightsTitleDr => 'Dr';
+
+  @override
+  String get flightsGivenNames => 'প্রদত্ত নাম';
+
+  @override
+  String get flightsFamilyName => 'পদবি';
+
+  @override
+  String get flightsBornOn => 'জন্মতারিখ';
+
+  @override
+  String get flightsSex => 'লিঙ্গ, পাসপোর্টে যেমন আছে';
+
+  @override
+  String get flightsFemale => 'নারী';
+
+  @override
+  String get flightsMale => 'পুরুষ';
+
+  @override
+  String get flightsContact => 'এয়ারলাইনের জন্য যোগাযোগ';
+
+  @override
+  String get flightsContactHint =>
+      'সময়সূচির পরিবর্তন ও দেরির খবর এয়ারলাইন এখানে পাঠায়।';
+
+  @override
+  String get flightsEmail => 'ইমেল';
+
+  @override
+  String get flightsPhone => 'দেশের কোডসহ মোবাইল নম্বর';
+
+  @override
+  String get flightsAccept =>
+      'আমি নামগুলো মিলিয়ে দেখেছি এবং এয়ারলাইনের পরিবহন শর্ত মেনে নিচ্ছি।';
+
+  @override
+  String get flightsConditions => 'এয়ারলাইনের পরিবহন শর্ত';
+
+  @override
+  String get flightsMissing => 'বুক করতে প্রত্যেক যাত্রীর তথ্য পূরণ করুন।';
+
+  @override
+  String get flightsBadEmail => 'একটি সঠিক ইমেল ঠিকানা দিন।';
+
+  @override
+  String get flightsBadPhone => '+ ও দেশের কোডসহ মোবাইল নম্বর দিন।';
+
+  @override
+  String get flightsAcceptFirst => 'এয়ারলাইনের শর্ত মেনে নিতে ঘরে টিক দিন।';
+
+  @override
+  String flightsBook(String amount) {
+    return '$amount-এ বুক করুন';
+  }
+
+  @override
+  String get flightsBooking => 'এয়ারলাইনে বুক করা হচ্ছে…';
+
+  @override
+  String get flightsBooked => 'আপনার বুকিং হয়ে গেছে';
+
+  @override
+  String get flightsReference => 'বুকিং রেফারেন্স';
+
+  @override
+  String flightsReferenceHint(String airline) {
+    return '$airline-এ চেক-ইন ও বুকিং পরিচালনার জন্য এটি ব্যবহার করুন।';
+  }
+
+  @override
+  String get flightsCopy => 'বুকিং রেফারেন্স কপি করুন';
+
+  @override
+  String get flightsCopied => 'বুকিং রেফারেন্স কপি হয়েছে';
+
+  @override
+  String get flightsTotalPaid => 'মোট পরিশোধিত';
+
+  @override
+  String get flightsSavedWallet =>
+      'বুকিং রেফারেন্সসহ আপনার Wallet-এ রাখা হয়েছে।';
+
+  @override
+  String get flightsDone => 'সম্পন্ন';
+
+  @override
+  String flightsWalletTitle(String from, String to) {
+    return '$from থেকে $to ফ্লাইট';
+  }
+
+  @override
+  String get flightsTestBooking => 'টেস্ট বুকিং: আসল টিকিট নয়।';
+
+  @override
+  String flightsHours(int h) {
+    return '$h ঘণ্টা';
+  }
 }

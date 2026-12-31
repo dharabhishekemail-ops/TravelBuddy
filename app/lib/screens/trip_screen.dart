@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../travel/flight_screens.dart' show FlightSearchScreen;
+import '../travel/flights.dart' show flightSupply;
 import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
@@ -295,7 +297,16 @@ class _TripCardState extends State<_TripCard> {
             key: Key('trip-flights-${trip.id}'),
             icon: Icons.flight_outlined,
             title: l.tripFindFlights,
-            onTap: () => openBooking(context, trip, BookingKind.flights),
+            // In the app when the server has a travel provider (WP-39);
+            // otherwise Google Flights with the trip filled in.
+            onTap: () => flightSupply == null
+                ? openBooking(context, trip, BookingKind.flights)
+                : push(
+                    FlightSearchScreen(
+                      date: _dateOf(trip.start),
+                      returnDate: _dateOf(trip.end),
+                    ),
+                  ),
           ),
           divider(),
           TbRow(
@@ -372,3 +383,6 @@ class _TripCardState extends State<_TripCard> {
     );
   }
 }
+
+DateTime? _dateOf(CalendarDate? d) =>
+    d == null ? null : DateTime(d.year, d.month, d.day);

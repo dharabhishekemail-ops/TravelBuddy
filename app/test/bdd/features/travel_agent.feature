@@ -3,7 +3,8 @@ Feature: Lina as travel agent: plan, choose, book, and offers without app releas
   choose, and books only what I confirm with a tap.  Every price is a live quote
   from a named provider; offers are data the server adds without an app release.
   Requirements v1.4 (AGT, OFR), WP-39.  Phase 1 (estimate and link) runs the
-  trip's hand-off; the rest is @pending.
+  trip's hand-off; flights search, review and book run against a stand-in
+  for the provider's test mode; the rest is @pending.
 
   @AGT-04
   Scenario: A trip hands off to the provider's own site with the trip filled in
@@ -12,6 +13,26 @@ Feature: Lina as travel agent: plan, choose, book, and offers without app releas
     And I tap Find stays on the trip "Spring"
     Then Booking.com opens searching for "Japan"
     And I see "TravelBuddy is not part of the booking"
+
+  @AGT-04 @HUM-03
+  Scenario: Lina finds flights, and nothing is booked until I tap Book on the full price
+    Given flight booking is on in the provider's test mode with fares from Dhaka to Moscow
+    When Lina searches flights from "DAC" to "SVO"
+    Then I see the fares with "$320.00" first, the price Lina was told
+    When Lina opens the fare "off_fast"
+    Then I see "Total to pay" with "$455.50", the bags and the change and refund rules
+    And nothing has been booked
+    When I fill in "Nusrat" "Jahan" with "+8801711000000", accept the conditions and tap Book
+    Then I see "You're booked" with the reference "RZPNX8"
+    And my Wallet keeps "Flight Dhaka to Moscow" with "RZPNX8"
+
+  @AGT-04
+  Scenario: Before booking opens in the app, a fare hands off to Google Flights with the search filled in
+    Given flight search is on but booking in the app is not open
+    When Lina searches flights from "DAC" to "SVO"
+    And Lina opens the fare "off_cheap"
+    Then I see "Booking inside TravelBuddy opens soon"
+    And I tap "Open Google Flights" and Google Flights opens for "DAC" to "SVO"
 
   @pending @AGT-01 @HUM-03
   Scenario: The trip brief is built by conversation and shown as it grows
