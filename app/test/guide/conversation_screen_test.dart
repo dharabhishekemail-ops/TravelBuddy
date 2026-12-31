@@ -826,6 +826,59 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('a local who declines being recorded: tap to talk, typed '
+        'words, the bilingual card, the microphone never opened (INT-05)', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      final trips = await tripTo(tester, 'JP', local: 'ja');
+      final r = await show(tester, interpreter: true, trips: trips);
+      await tester.pump();
+      // The traveller turns on "tap to talk" before starting.
+      await tester.tap(find.byKey(const Key('conv-tap-mode')));
+      await tester.pump();
+      await startTalking(tester, r);
+      expect(r.mic.started, isFalse, reason: 'nobody is recorded');
+      await tester.enterText(
+        find.byKey(const Key('conv-text')),
+        'Where is the station?',
+      );
+      await tester.tap(find.byKey(const Key('conv-send')));
+      await settle(tester);
+      expect(
+        (r.live.sent.last['realtimeInput'] as Map)['text'],
+        'Where is the station?',
+      );
+      r.live.server(voice(800, said: '駅はどこですか？'));
+      await settle(tester, r.clock, 1);
+      await tester.tap(find.byKey(const Key('interp-card')));
+      await settle(tester, r.clock, 20);
+      expect(
+        tester
+            .widget<SelectableText>(find.byKey(const Key('phrase-translation')))
+            .data,
+        '駅はどこですか？',
+      );
+      expect(
+        tester
+            .widget<SelectableText>(find.byKey(const Key('phrase-original')))
+            .data,
+        'Where is the station?',
+      );
+      expect(r.mic.started, isFalse);
+      Navigator.of(tester.element(find.byType(PhraseCard))).pop();
+      await settle(tester, r.clock, 50);
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester);
+      // Nothing of the exchange is kept on the phone.
+      final prefs = await SharedPreferences.getInstance();
+      for (final k in prefs.getKeys()) {
+        expect('${prefs.get(k)}', isNot(contains('Where is the station')));
+        expect('${prefs.get(k)}', isNot(contains('駅はどこですか')));
+      }
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('without a trip the other language is chosen; the same '
         'language twice is refused; swap', (tester) async {
       final r = await show(tester, interpreter: true);
