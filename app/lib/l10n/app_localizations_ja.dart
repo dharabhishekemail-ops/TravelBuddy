@@ -1897,4 +1897,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get walletSectionDetails => '詳細';
+
+  @override
+  String get medYourPlans => 'あなたの薬';
 }

@@ -1961,4 +1961,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'Detail';
+
+  @override
+  String get medYourPlans => 'Obat Anda';
 }

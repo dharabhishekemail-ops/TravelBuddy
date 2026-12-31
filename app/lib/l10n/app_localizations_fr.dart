@@ -1973,4 +1973,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'Détails';
+
+  @override
+  String get medYourPlans => 'Vos médicaments';
 }

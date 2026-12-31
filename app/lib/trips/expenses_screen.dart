@@ -185,7 +185,7 @@ class ExpensesScreen extends StatelessWidget {
                       formatMoneyWhole(budgetTotal, costs!.currency, locale),
                     ),
                   l.costSettleIn(costs!.currency),
-                ].join(' · '),
+                ].join(kDotSeparator),
                 style: muted,
               ),
               const SizedBox(height: TbSpace.section),
@@ -301,7 +301,7 @@ class ExpensesScreen extends StatelessWidget {
                                               e.date.toUtcDateTime(),
                                             ),
                                         '${l.costPaidBy}: ${_person(l, book, e.paidBy)}',
-                                      ].join(' · '),
+                                      ].join(kDotSeparator),
                                       value: formatMinor(
                                         e.amount,
                                         e.currency,

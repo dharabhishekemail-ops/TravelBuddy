@@ -1952,4 +1952,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'বিস্তারিত';
+
+  @override
+  String get medYourPlans => 'আপনার ওষুধ';
 }

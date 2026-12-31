@@ -1961,4 +1961,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'التفاصيل';
+
+  @override
+  String get medYourPlans => 'أدويتك';
 }

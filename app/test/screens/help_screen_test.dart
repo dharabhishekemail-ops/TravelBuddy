@@ -79,7 +79,9 @@ String buttonText(WidgetTester tester, String dial) => tester
       ),
     )
     .map((t) => t.data)
-    .join(' ');
+    .join(' ')
+    // The dot is glued to the word before it (keepDots); it reads the same.
+    .replaceAll('\u00A0', ' ');
 
 void main() {
   setUp(useDiskRegistry);

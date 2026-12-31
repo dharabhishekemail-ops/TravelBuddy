@@ -150,7 +150,7 @@ class RideListScreen extends StatelessWidget {
                     [
                       _when(context, r.at),
                       if (r.car.isNotEmpty) r.car,
-                    ].join(' · '),
+                    ].join(kDotSeparator),
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.of(context).push(

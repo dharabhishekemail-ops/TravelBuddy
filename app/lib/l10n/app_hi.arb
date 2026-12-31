@@ -543,5 +543,6 @@
   "photoCameraOff": "TravelBuddy के लिए कैमरा बंद है। इसके बजाय कोई फ़ोटो चुनें, या फ़ोन की सेटिंग में कैमरे की अनुमति दें।",
   "photoLibraryOff": "TravelBuddy आपकी फ़ोटो नहीं देख सकता। इसके बजाय फ़ोटो लें, या फ़ोन की सेटिंग में फ़ोटो की अनुमति दें।",
   "walletPhotoAdd": "इसकी फ़ोटो जोड़ें",
-  "walletSectionDetails": "विवरण"
+  "walletSectionDetails": "विवरण",
+  "medYourPlans": "आपकी दवाएँ"
 }

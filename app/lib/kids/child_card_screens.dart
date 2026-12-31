@@ -15,6 +15,9 @@ import '../l10n/ui_locales.g.dart';
 import '../registry/registry.dart';
 import '../trips/trip_book.dart';
 import '../widgets/run_safely.dart';
+import '../widgets/tb_notice.dart';
+import '../widgets/tb_page.dart';
+import '../widgets/tb_rows.dart';
 import 'child_card_book.dart';
 import 'meeting_point_book.dart';
 import 'meeting_point_screens.dart';
@@ -107,10 +110,10 @@ class ChildCardListScreen extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: PageTitle(l.childCardsTitle)),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('child-add'),
-        icon: const Icon(Icons.add),
-        label: Text(l.childCardAdd),
+      bottomNavigationBar: TbBottomAction(
+        buttonKey: const Key('child-add'),
+        icon: Icons.add,
+        label: l.childCardAdd,
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => ChildCardEditorScreen(picker: picker),
@@ -119,65 +122,96 @@ class ChildCardListScreen extends StatelessWidget {
       ),
       body: PageColumn(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+          padding: kPagePadding,
           children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(l.childCardsSubtitle),
+            if (book.recoveredFromCorruption || book.hasSetAside) ...[
+              TbNotice(
+                message: l.childCardRecovered,
+                messageKey: const Key('child-recovered'),
+                tone: TbNoticeTone.error,
+                actionLabel: book.hasSetAside ? l.setAsideDelete : null,
+                actionIcon: Icons.delete_outline,
+                actionKey: const Key('child-discard-set-aside'),
+                onAction: () => runSafely(
+                  context,
+                  () =>
+                      ActionScope.of(context)
+                          .perform('childCard.discardSetAside', const {}),
+                ),
               ),
-            ),
-            MeetingPointCard(picker: picker),
-            if (book.recoveredFromCorruption || book.hasSetAside)
-              Card(
-                color: theme.colorScheme.errorContainer,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.childCardRecovered,
-                        key: const Key('child-recovered'),
-                      ),
-                      if (book.hasSetAside)
-                        TextButton(
-                          key: const Key('child-discard-set-aside'),
-                          onPressed: () => runSafely(
-                            context,
-                            () => ActionScope.of(context)
-                                .perform('childCard.discardSetAside', const {}),
-                          ),
-                          child: Text(l.setAsideDelete),
-                        ),
-                    ],
+              const SizedBox(height: TbSpace.gap),
+            ],
+            // With no card yet, the page says what a card is, in one place.
+            if (book.cards.isEmpty)
+              TbEmptyState(
+                key: const Key('child-empty'),
+                icon: Icons.child_care_outlined,
+                title: l.childCardEmpty,
+                body: l.childCardsSubtitle,
+              )
+            else ...[
+              Padding(
+                padding: const EdgeInsetsDirectional.only(start: 4, end: 4),
+                child: Text(
+                  l.childCardsSubtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
-            if (book.cards.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(l.childCardEmpty, key: const Key('child-empty')),
-              ),
-            for (final c in book.cards)
-              Card(
-                child: ListTile(
-                  key: Key('child-${c.id}'),
-                  leading: _Photo(path: book.photoFile(c.photo), size: 48),
-                  title: Text(c.name),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => ChildCardView(
-                        cardId: c.id,
-                        picker: picker,
-                        sharer: sharer,
-                        tempDir: tempDir,
+              const SizedBox(height: TbSpace.gap),
+              TbRowGroup(
+                children: [
+                  for (final c in book.cards)
+                    InkWell(
+                      key: Key('child-${c.id}'),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ChildCardView(
+                            cardId: c.id,
+                            picker: picker,
+                            sharer: sharer,
+                            tempDir: tempDir,
+                          ),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: TbSpace.card,
+                          vertical: 12,
+                        ),
+                        child: Row(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: _Photo(
+                                path: book.photoFile(c.photo),
+                                size: 52,
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Text(
+                                c.name,
+                                style: theme.textTheme.titleMedium,
+                              ),
+                            ),
+                            Icon(
+                              Directionality.of(context) == TextDirection.rtl
+                                  ? Icons.chevron_left
+                                  : Icons.chevron_right,
+                              size: 20,
+                              color: theme.colorScheme.outline,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ),
+                ],
               ),
+            ],
+            const SizedBox(height: TbSpace.section),
+            MeetingPointCard(picker: picker),
           ],
         ),
       ),
@@ -193,9 +227,19 @@ class _Photo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = path;
-    final placeholder = SizedBox.square(
-      dimension: size,
-      child: Icon(Icons.child_care, size: size * 0.6),
+    final scheme = Theme.of(context).colorScheme;
+    final placeholder = Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(size >= 100 ? 16 : 12),
+      ),
+      child: Icon(
+        Icons.child_care_outlined,
+        size: size * 0.5,
+        color: scheme.onSurfaceVariant,
+      ),
     );
     if (p == null) return placeholder;
     return ClipRRect(

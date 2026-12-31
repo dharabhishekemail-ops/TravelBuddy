@@ -580,7 +580,10 @@ final steps = <StepDef>[
           ),
         )
         .map((x) => x.data)
-        .join(' ');
+        .join(' ')
+        // The dot is glued to the word before it (keepDots); it reads the
+        // same.
+        .replaceAll('\u00A0', ' ');
     expect(texts, a[1]);
   }),
   StepDef(RegExp(r"^the phone's dialer opens with (\S+)$"), (t, a) async {

@@ -1880,6 +1880,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get walletSectionDetails => '详细信息';
+
+  @override
+  String get medYourPlans => '你的药品';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3757,4 +3760,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get walletSectionDetails => '詳細資料';
+
+  @override
+  String get medYourPlans => '你的藥品';
 }

@@ -1956,4 +1956,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'Chi tiết';
+
+  @override
+  String get medYourPlans => 'Thuốc của bạn';
 }

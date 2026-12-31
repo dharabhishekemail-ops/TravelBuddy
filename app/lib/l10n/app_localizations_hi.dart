@@ -1958,4 +1958,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'विवरण';
+
+  @override
+  String get medYourPlans => 'आपकी दवाएँ';
 }

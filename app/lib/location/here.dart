@@ -294,8 +294,8 @@ class _HereScreenState extends State<HereScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '${here.lat3}, ${here.lon3} · '
-                  '${l.hereWithin(here.accuracyMeters.round())} · '
+                  '${here.lat3}, ${here.lon3}\u00A0· '
+                  '${l.hereWithin(here.accuracyMeters.round())}\u00A0· '
                   '${l.hereAt(time)}',
                   key: const Key('here-detail'),
                   style: muted,

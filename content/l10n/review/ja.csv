@@ -543,3 +543,4 @@ photoCameraOff,Shown when the traveller tapped Take a photo but has refused Trav
 photoLibraryOff,Shown when the traveller tapped Choose a photo but has refused TravelBuddy the photo library.,"TravelBuddy may not see your photos. Take a photo instead, or allow photos in the phone's settings.",TravelBuddy は写真を見られません。代わりに写真を撮るか、端末の設定で写真へのアクセスを許可してください。,,
 walletPhotoAdd,Title of the empty photo panel when adding a ticket or pass to the Wallet.,Add a photo of it,写真を追加,,
 walletSectionDetails,"Section heading above the kind, name and holder of a ticket or pass.",Details,詳細,,
+medYourPlans,Section heading above the list of the traveler's medicine reminder plans.,Your medicines,あなたの薬,,

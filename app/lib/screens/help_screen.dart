@@ -214,7 +214,7 @@ class _EmergencyCardState extends State<_EmergencyCard> {
                 _CallButton(
                   key: Key('help-call-${line.dial}'),
                   label: [for (final s in line.services) labels[s]!]
-                      .join(' · '),
+                      .join(kDotSeparator),
                   number: line.shown,
                   onPressed: () => _call(context, line.dial, line.shown),
                 ),

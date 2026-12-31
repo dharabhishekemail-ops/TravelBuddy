@@ -177,7 +177,7 @@ class _RouteMapState extends State<RouteMap> {
             const SizedBox(height: 8),
             Text(
               '${_duration(line.seconds, l)}'
-              ' · ${_distance(line.meters)} · ${l.dirMapByGoogle}',
+              '\u00A0· ${_distance(line.meters)}\u00A0· ${l.dirMapByGoogle}',
               key: const Key('dir-map-summary'),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

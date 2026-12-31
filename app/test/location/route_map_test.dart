@@ -90,7 +90,7 @@ void main() {
     expect(drawn, hasLength(3));
     expect(
       tester.widget<Text>(find.byKey(const Key('dir-map-summary'))).data,
-      '23 min · 7.1 km · Route: Google',
+      '23 min\u00A0· 7.1 km\u00A0· Route: Google',
     );
 
     // A new mode asks again, for that mode.
@@ -180,7 +180,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester.widget<Text>(find.byKey(const Key('dir-map-summary'))).data,
-      '3 h 25 min · 312 km · Route: Google',
+      '3 h 25 min\u00A0· 312 km\u00A0· Route: Google',
     );
   });
 

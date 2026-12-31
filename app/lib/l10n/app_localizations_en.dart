@@ -1957,4 +1957,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'Details';
+
+  @override
+  String get medYourPlans => 'Your medicines';
 }

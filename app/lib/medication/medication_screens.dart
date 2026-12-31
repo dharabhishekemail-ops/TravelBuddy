@@ -16,6 +16,9 @@ import 'medication.dart';
 import 'medication_book.dart';
 import '../theme/tb_theme.dart';
 import '../core/action_registry.dart';
+import '../widgets/tb_notice.dart';
+import '../widgets/tb_rows.dart';
+import '../widgets/tb_page.dart';
 
 String _hm(BuildContext context, LocalTime t) =>
     MaterialLocalizations.of(context).formatTimeOfDay(
@@ -102,10 +105,10 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: PageTitle(l.medTitle)),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('med-add'),
-        icon: const Icon(Icons.add),
-        label: Text(l.medAdd),
+      bottomNavigationBar: TbBottomAction(
+        buttonKey: const Key('med-add'),
+        icon: Icons.add,
+        label: l.medAdd,
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => const MedicationEditorScreen(),
@@ -120,103 +123,91 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
             final doses = book.upcoming(now);
 
             return ListView(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
+              padding: kPagePadding,
               children: [
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      l.medNotAdvice,
-                      key: const Key('med-not-advice'),
-                    ),
-                  ),
+                // Not medical advice: always first, in the page's own words.
+                TbNotice(
+                  message: l.medNotAdvice,
+                  messageKey: const Key('med-not-advice'),
+                  tone: TbNoticeTone.info,
+                  icon: Icons.medical_information_outlined,
                 ),
-                if (book.recoveredFromCorruption || book.hasSetAside)
-                  Card(
-                    color: theme.colorScheme.errorContainer,
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(l.medRecovered, key: const Key('med-recovered')),
-                          if (book.hasSetAside)
-                            TextButton(
-                              key: const Key('med-discard-set-aside'),
-                              onPressed: () => runSafely(
-                                context,
-                                () => ActionScope.of(
-                                  context,
-                                ).perform('medicine.discardSetAside', const {}),
-                              ),
-                              child: Text(l.setAsideDelete),
-                            ),
-                        ],
-                      ),
+                if (book.recoveredFromCorruption || book.hasSetAside) ...[
+                  const SizedBox(height: TbSpace.gap),
+                  TbNotice(
+                    message: l.medRecovered,
+                    messageKey: const Key('med-recovered'),
+                    tone: TbNoticeTone.error,
+                    actionLabel: book.hasSetAside ? l.setAsideDelete : null,
+                    actionIcon: Icons.delete_outline,
+                    actionKey: const Key('med-discard-set-aside'),
+                    onAction: () => runSafely(
+                      context,
+                      () =>
+                          ActionScope.of(context)
+                              .perform('medicine.discardSetAside', const {}),
                     ),
                   ),
+                ],
                 if (book.plans.any((p) => p.isConfirmed) &&
-                    book.delivery != ReminderDelivery.onTime)
-                  Card(
-                    color: theme.colorScheme.tertiaryContainer,
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(switch (book.delivery) {
-                            ReminderDelivery.off => l.medDeliveryOff,
-                            ReminderDelivery.mayBeLate => l.medDeliveryLate,
-                            _ => l.medDeliveryNotAsked,
-                          }, key: const Key('med-delivery')),
-                          // MED-05: the status says what to do, and the
-                          // button does it.  Back in the app, reminders are
-                          // checked again (app.dart, on resume).
-                          if (book.delivery == ReminderDelivery.off ||
-                              book.delivery == ReminderDelivery.mayBeLate) ...[
-                            const SizedBox(height: TbSpace.gap),
-                            FilledButton.tonalIcon(
-                              key: const Key('med-open-settings'),
-                              icon: const Icon(Icons.settings_outlined),
-                              label: Text(l.privacyOpenSettings),
-                              onPressed: () => openPhoneSettings(),
-                            ),
-                          ],
-                        ],
+                    book.delivery != ReminderDelivery.onTime) ...[
+                  const SizedBox(height: TbSpace.gap),
+                  // MED-05: the status says what to do, and the button does
+                  // it.  Back in the app, reminders are checked again
+                  // (app.dart, on resume).
+                  TbNotice(
+                    message: switch (book.delivery) {
+                      ReminderDelivery.off => l.medDeliveryOff,
+                      ReminderDelivery.mayBeLate => l.medDeliveryLate,
+                      _ => l.medDeliveryNotAsked,
+                    },
+                    messageKey: const Key('med-delivery'),
+                    icon: Icons.notifications_paused_outlined,
+                    actionLabel:
+                        book.delivery == ReminderDelivery.off ||
+                            book.delivery == ReminderDelivery.mayBeLate
+                        ? l.privacyOpenSettings
+                        : null,
+                    actionIcon: Icons.settings_outlined,
+                    actionKey: const Key('med-open-settings'),
+                    onAction: () => openPhoneSettings(),
+                  ),
+                ],
+                const SizedBox(height: TbSpace.gap),
+                TbRowGroup(
+                  children: [
+                    TbSwitchRow(
+                      key: const Key('med-show-names'),
+                      icon: Icons.lock_outline,
+                      title: l.medShowNames,
+                      subtitle: l.medShowNamesHint,
+                      value: book.showNamesInNotifications,
+                      onChanged: (v) => runSafely(
+                        context,
+                        () =>
+                            ActionScope.of(context)
+                                .perform('medicine.showNames', {'show': v}),
                       ),
                     ),
-                  ),
+                  ],
+                ),
                 if (book.scheduledUntil case final until?)
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 4,
-                      vertical: 4,
-                    ),
+                    padding: const EdgeInsetsDirectional.fromSTEB(4, 10, 4, 0),
                     child: Text(
                       l.medScheduledUntil(
                         MaterialLocalizations.of(context)
                             .formatMediumDate(until.toLocal()),
                       ),
                       key: const Key('med-scheduled-until'),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
-                SwitchListTile(
-                  key: const Key('med-show-names'),
-                  title: Text(l.medShowNames),
-                  subtitle: Text(l.medShowNamesHint),
-                  value: book.showNamesInNotifications,
-                  onChanged: (v) => runSafely(
-                    context,
-                    () =>
-                        ActionScope.of(context)
-                            .perform('medicine.showNames', {'show': v}),
-                  ),
-                ),
                 if (doses.isNotEmpty) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-                    child: Text(l.medToday, style: theme.textTheme.titleSmall),
-                  ),
+                  const SizedBox(height: TbSpace.section),
+                  TbSectionLabel(l.medToday),
                   for (final o in doses)
                     _DoseTile(
                       occurrence: o,
@@ -227,47 +218,50 @@ class _MedicationListScreenState extends State<MedicationListScreen> {
                       clock: widget.clock,
                     ),
                 ],
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 12, 4, 4),
-                  child: Text(l.medTitle, style: theme.textTheme.titleSmall),
-                ),
+                const SizedBox(height: TbSpace.section),
                 if (book.plans.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Text(l.medEmpty, key: const Key('med-empty')),
-                  ),
-                for (final p in book.plans)
-                  Card(
-                    child: ListTile(
-                      key: Key('med-plan-${p.id}'),
-                      title: Text(p.label),
-                      subtitle: Text(
-                        [
-                          '${p.active.times.map((t) => _hm(context, t)).join(', ')} (${p.active.zone})',
-                          !p.isConfirmed
-                              ? l.medDraft
-                              : book.hasPhoneReminders(p.id)
-                              ? l.medOn
-                              : l.medConfirmedInAppOnly,
-                          if (p.replacementActive && p.replacement != null)
-                            l.medTripScheduleActive,
-                        ].join('\n'),
-                      ),
-                      isThreeLine: true,
-                      trailing: Icon(
-                        p.isConfirmed && book.hasPhoneReminders(p.id)
-                            ? Icons.notifications_active
-                            : Icons.notifications_off,
-                      ),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => p.isConfirmed
-                              ? MedicationEditorScreen(planId: p.id)
-                              : MedicationReviewScreen(planId: p.id),
+                  TbEmptyState(
+                    key: const Key('med-empty'),
+                    icon: Icons.medication_outlined,
+                    title: l.medEmpty,
+                    body: l.medSubtitle,
+                  )
+                else ...[
+                  TbSectionLabel(l.medYourPlans),
+                  TbRowGroup(
+                    children: [
+                      for (final p in book.plans)
+                        TbRow(
+                          key: Key('med-plan-${p.id}'),
+                          icon: p.isConfirmed && book.hasPhoneReminders(p.id)
+                              ? Icons.notifications_active_outlined
+                              : Icons.notifications_off_outlined,
+                          iconColor:
+                              p.isConfirmed && book.hasPhoneReminders(p.id)
+                              ? null
+                              : theme.colorScheme.onSurfaceVariant,
+                          title: p.label,
+                          subtitle: [
+                            '${p.active.times.map((t) => _hm(context, t)).join(', ')} (${p.active.zone})',
+                            !p.isConfirmed
+                                ? l.medDraft
+                                : book.hasPhoneReminders(p.id)
+                                ? l.medOn
+                                : l.medConfirmedInAppOnly,
+                            if (p.replacementActive && p.replacement != null)
+                              l.medTripScheduleActive,
+                          ].join('\n'),
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => p.isConfirmed
+                                  ? MedicationEditorScreen(planId: p.id)
+                                  : MedicationReviewScreen(planId: p.id),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                    ],
                   ),
+                ],
               ],
             );
           },

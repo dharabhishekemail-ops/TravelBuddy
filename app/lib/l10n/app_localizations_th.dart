@@ -1946,4 +1946,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'รายละเอียด';
+
+  @override
+  String get medYourPlans => 'ยาของคุณ';
 }

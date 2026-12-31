@@ -1972,4 +1972,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'Подробности';
+
+  @override
+  String get medYourPlans => 'Ваши лекарства';
 }

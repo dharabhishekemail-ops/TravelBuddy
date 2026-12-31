@@ -543,5 +543,6 @@
   "photoCameraOff": "กล้องถูกปิดสำหรับ TravelBuddy เลือกรูปแทน หรืออนุญาตกล้องในการตั้งค่าโทรศัพท์",
   "photoLibraryOff": "TravelBuddy ดูรูปของคุณไม่ได้ ถ่ายรูปแทน หรืออนุญาตการเข้าถึงรูปในการตั้งค่าโทรศัพท์",
   "walletPhotoAdd": "เพิ่มรูปภาพ",
-  "walletSectionDetails": "รายละเอียด"
+  "walletSectionDetails": "รายละเอียด",
+  "medYourPlans": "ยาของคุณ"
 }

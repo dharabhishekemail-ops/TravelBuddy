@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/app.dart';
+import 'package:travelbuddy/widgets/tb_rows.dart';
 import 'package:travelbuddy/medication/medication.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
@@ -222,17 +223,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(med.hasPhoneReminders(now.id), isTrue);
     expect(med.hasPhoneReminders(later.id), isFalse);
-    final laterTile = tester.widget<ListTile>(
+    final laterTile = tester.widget<TbRow>(
       find.byKey(Key('med-plan-${later.id}'), skipOffstage: false),
     );
-    expect(
-      (laterTile.subtitle! as Text).data,
-      contains('reminders show only inside the app'),
-    );
-    final nowTile = tester.widget<ListTile>(
+    expect(laterTile.subtitle, contains('reminders show only inside the app'));
+    final nowTile = tester.widget<TbRow>(
       find.byKey(Key('med-plan-${now.id}'), skipOffstage: false),
     );
-    expect((nowTile.subtitle! as Text).data, contains('Reminders on'));
+    expect(nowTile.subtitle, contains('Reminders on'));
     await tester.pumpWidget(const SizedBox());
   });
 

@@ -144,6 +144,14 @@ class PageTitle extends StatelessWidget {
   }
 }
 
+/// The separator between short facts on one line ("Ambulance · Fire",
+/// "Apr 12 · You"): the dot stays with the word before it, so a line never
+/// starts with it.
+const kDotSeparator = '\u00A0· ';
+
+/// [text] with every " · " made into [kDotSeparator].
+String keepDots(String text) => text.replaceAll(' · ', kDotSeparator);
+
 /// Text that wraps between words and never inside one ("Rettungsdienst" must
 /// not become "Rettungs / dienst" on an emergency button).  When its longest
 /// word is wider than the space, the text shrinks just enough for that word
@@ -179,7 +187,7 @@ class FitWordsText extends StatelessWidget {
           ? (room / widest).clamp(0.5, 1.0)
           : 1.0;
       return Text(
-        text,
+        keepDots(text),
         style: base.copyWith(fontSize: size * fit),
         textScaler: TextScaler.noScaling,
       );

@@ -2767,5 +2767,9 @@
   "walletSectionDetails": "Details",
   "@walletSectionDetails": {
     "description": "Section heading above the kind, name and holder of a ticket or pass."
+  },
+  "medYourPlans": "Your medicines",
+  "@medYourPlans": {
+    "description": "Section heading above the list of the traveler's medicine reminder plans."
   }
 }

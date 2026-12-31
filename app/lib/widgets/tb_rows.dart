@@ -42,10 +42,14 @@ class TbRow extends StatelessWidget {
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           );
+    final title_ = FitWordsText(
+      title,
+      style: titleStyle ?? theme.textTheme.titleMedium,
+    );
     final texts = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: titleStyle ?? theme.textTheme.titleMedium),
+        title_,
         if (subtitle != null) ...[
           const SizedBox(height: 2),
           Text(
@@ -56,41 +60,147 @@ class TbRow extends StatelessWidget {
         if (big && valueText != null) ...[const SizedBox(height: 4), valueText],
       ],
     );
+    final iconSize = scaler.scale(22).clamp(22.0, 36.0);
+    final mark = icon == null
+        ? null
+        : Icon(
+            icon,
+            size: iconSize,
+            color: iconColor ?? theme.colorScheme.primary,
+          );
+    final chevron = onTap == null
+        ? null
+        : Icon(
+            Directionality.of(context) == TextDirection.rtl
+                ? Icons.chevron_left
+                : Icons.chevron_right,
+            size: 20,
+            color: theme.colorScheme.outline,
+          );
     final row = Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: TbSpace.card,
         vertical: 14,
       ),
-      child: Row(
-        children: [
-          if (icon != null) ...[
-            Icon(
-              icon,
-              size: scaler.scale(22).clamp(22, 36),
-              color: iconColor ?? theme.colorScheme.primary,
-            ),
-            const SizedBox(width: 14),
-          ],
-          Expanded(child: texts),
-          if (!big && valueText != null) ...[
-            const SizedBox(width: 12),
-            valueText,
-          ],
-          if (onTap != null) ...[
-            const SizedBox(width: 8),
-            Icon(
-              Directionality.of(context) == TextDirection.rtl
-                  ? Icons.chevron_left
-                  : Icons.chevron_right,
-              size: 20,
-              color: theme.colorScheme.outline,
-            ),
-          ],
-        ],
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // Beside the icon and the chevron the title needs room for about
+          // ten letters a line.  With less (large text on a narrow phone)
+          // they go above it and the words take the whole width, rather
+          // than breaking a word or running two words a line.
+          final room =
+              box.maxWidth -
+              (mark == null ? 0 : iconSize + 14) -
+              (chevron == null ? 0 : 28);
+          if (big && room < scaler.scale(16) * 10 && mark != null) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(children: [mark, const Spacer(), ?chevron]),
+                const SizedBox(height: 8),
+                texts,
+              ],
+            );
+          }
+          return Row(
+            children: [
+              if (mark != null) ...[mark, const SizedBox(width: 14)],
+              Expanded(child: texts),
+              if (!big && valueText != null) ...[
+                const SizedBox(width: 12),
+                valueText,
+              ],
+              if (chevron != null) ...[const SizedBox(width: 8), chevron],
+            ],
+          );
+        },
       ),
     );
     if (onTap == null) return row;
     return InkWell(onTap: onTap, child: row);
+  }
+}
+
+/// A row with an on/off switch, in the same layout as [TbRow]: the whole
+/// row toggles, and at large text on a narrow phone the switch goes above the
+/// words so they take the whole width.
+class TbSwitchRow extends StatelessWidget {
+  const TbSwitchRow({
+    super.key,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+    this.subtitle,
+    this.icon,
+  });
+
+  final String title;
+  final String? subtitle;
+  final IconData? icon;
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final big = scaler.scale(16) > 24;
+    final texts = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FitWordsText(title, style: theme.textTheme.titleMedium),
+        if (subtitle != null) ...[
+          const SizedBox(height: 2),
+          Text(
+            subtitle!,
+            style: theme.textTheme.bodySmall?.copyWith(color: muted),
+          ),
+        ],
+      ],
+    );
+    final toggle = Switch(value: value, onChanged: onChanged);
+    final mark = icon == null
+        ? null
+        : Icon(
+            icon,
+            size: scaler.scale(22).clamp(22.0, 36.0),
+            color: theme.colorScheme.primary,
+          );
+    return MergeSemantics(
+      child: InkWell(
+        onTap: onChanged == null ? null : () => onChanged!(!value),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: TbSpace.card,
+            vertical: 12,
+          ),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final room = box.maxWidth - (mark == null ? 0 : 50) - 64;
+              if (big && room < scaler.scale(16) * 10) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(children: [?mark, const Spacer(), toggle]),
+                    const SizedBox(height: 8),
+                    texts,
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  if (mark != null) ...[mark, const SizedBox(width: 14)],
+                  Expanded(child: texts),
+                  const SizedBox(width: 12),
+                  toggle,
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
   }
 }
 

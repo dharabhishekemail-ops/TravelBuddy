@@ -543,5 +543,6 @@
   "photoCameraOff": "Камера для TravelBuddy выключена. Выберите фото или разрешите камеру в настройках телефона.",
   "photoLibraryOff": "TravelBuddy не может видеть ваши фото. Сделайте снимок или разрешите доступ к фото в настройках телефона.",
   "walletPhotoAdd": "Добавьте фото",
-  "walletSectionDetails": "Подробности"
+  "walletSectionDetails": "Подробности",
+  "medYourPlans": "Ваши лекарства"
 }

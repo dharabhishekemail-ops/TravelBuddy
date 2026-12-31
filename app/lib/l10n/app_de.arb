@@ -543,5 +543,6 @@
   "photoCameraOff": "Die Kamera ist für TravelBuddy aus. Wähle stattdessen ein Foto oder erlaube die Kamera in den Einstellungen des Telefons.",
   "photoLibraryOff": "TravelBuddy darf deine Fotos nicht sehen. Mach stattdessen ein Foto oder erlaube Fotos in den Einstellungen des Telefons.",
   "walletPhotoAdd": "Foto hinzufügen",
-  "walletSectionDetails": "Details"
+  "walletSectionDetails": "Details",
+  "medYourPlans": "Ihre Medikamente"
 }

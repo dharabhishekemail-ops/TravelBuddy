@@ -85,10 +85,14 @@ class MeetingPointCard extends StatelessWidget {
         builder: (_) => MeetingPointEditorScreen(picker: picker),
       ),
     );
-    return Card(
+    // A card of the page's own system (the same surface and corners as
+    // the row groups), edge to edge with everything else on the page.
+    return Material(
       key: const Key('meet-card'),
+      color: theme.colorScheme.surfaceContainer,
+      borderRadius: BorderRadius.circular(22),
       child: Padding(
-        padding: const EdgeInsets.all(TbSpace.gap),
+        padding: const EdgeInsets.all(TbSpace.card),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

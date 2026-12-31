@@ -1968,4 +1968,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get walletSectionDetails => 'Details';
+
+  @override
+  String get medYourPlans => 'Ihre Medikamente';
 }

@@ -1905,4 +1905,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get walletSectionDetails => '세부 정보';
+
+  @override
+  String get medYourPlans => '내 약';
 }

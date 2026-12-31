@@ -152,6 +152,37 @@ read by Abhishek or the desktop chat in the Partner Centre.
 agreement covers partner IDs in "websites, mobile apps" (search excerpt).  India eligibility, payout methods for
 India and the data-API terms to be read in the help centre by Abhishek or the desktop chat.
 
+### More providers checked (Abhishek's list, 31-Dec-2026)
+
+Abhishek: "I want LINA to be able to do everything that a Travel Agent can do".  Checked by web search on 31-Dec-2026
+(most hosts are outside this session's network; secondary sources are marked):
+
+| Provider | Finding | For TravelBuddy |
+|---|---|---|
+| Amadeus for Developers | The **Self-Service APIs were shut down on 17-Jul-2026** (keys disabled, portal closed; PhocusWire 9-Feb-2026 on Amadeus's letter to users; the date from the portal banner as quoted by several sites).  Only Enterprise remains, under a commercial agreement | Not available to us |
+| SerpApi Google Flights | Scrapes Google Flights; Google sued SerpApi in Dec-2025 (DMCA circumvention, terms of service).  Search Engine Roundtable and SerpApi's own blog report that Google **dropped the suit without prejudice on 17-Dec-2026**, keeping its legal options open (not checked against the docket).  Google's terms still forbid automated scraping | Google does not authorize it, so it fails Apple 5.2.2 and Google's IP policy whatever the court outcome: **no** |
+| Skyscanner Travel API | Skyscanner's partner support page (acceptance criteria): an established business with **more than 100k monthly traffic** and brand alignment; individuals not eligible.  Search and redirect, not booking | Not until we have that audience |
+| Booking.com APIs | As found 25-Dec: Demand API needs a Managed Affiliate Partner contract | Unchanged |
+| Trawex, FlightsLogic, Travelopro, Akbar Travels | B2B travel-technology vendors for registered agencies: prices on request, no public self-service; supply through GDSs and bedbanks | The Indian route to real booking, needing a registered agency (below) |
+| Stay22 | Direct Travel API **sign-ups paused** (next version in progress); its mobile SDK is a prebuilt binary that inserts accommodation offers | Closed binary and inserted offers conflict with our rules: not now |
+| MakeMyTrip, Goibibo, Yatra | Link-based affiliate programmes run through Indian networks (vCommission hosts Goibibo: 1-day cookie, 30-day validation, **no deep links**; INRDeals and Cuelinks list MakeMyTrip campaigns); a MakeMyTrip hotel affiliate API is described only by an integrator (Vervotech), and MakeMyTrip's B2B arm (myPartner) serves registered agents.  No public booking API for outside apps (secondary sources, 31-Dec-2026) | Hand-off with commission now; their B2B route equals the Indian-agency route below |
+| TBO | Registration as an API partner with agency registration, IATA or non-IATA status and KYC (integrator pages; TBO's own pages give no terms); flights, hotels, holidays | The likeliest Indian supplier for in-app booking once an agency exists |
+
+What "a travel agent" needs, in law and in contracts: someone must be the **seller of record** who issues tickets and
+takes the money.  An app cannot book without one.  Three ways, all Abhishek's decision:
+
+1. **Duffel** (still the best technical fit: self-serve, test token at once, real ticketing on Duffel's own IATA
+   accreditation, Stays, Cards).  Blocker unchanged: India was not on Duffel's sign-up list (25-Dec), and only merchants based in Duffel Payments countries
+   get live booking (Duffel help centre, "Who will be able to use Duffel Links to book live flights").  Either Duffel agrees in writing, or a company in a supported country (for
+   example a UK limited company).
+2. **An Indian registered travel agency** (GST, agency registration, deposit or credit line) contracting a B2B
+   supplier (TBO, Tripjack, Trawex, Akbar, FlightsLogic).  Quote-based; certification before live access.
+3. **Hand-off now** (built 28-Dec): Lina plans, estimates with sources, compares kinds of option and opens the
+   provider with everything filled in; affiliate links replace plain links once a programme accepts us.
+
+Everything else a travel agent does needs no seller of record and stays Lina's work in every case: the brief, the
+plan and budget, explaining options, the wallet, reminders, check-in timing, disruption help and guidance on the trip.
+
 ## 2. Architecture
 
 ```

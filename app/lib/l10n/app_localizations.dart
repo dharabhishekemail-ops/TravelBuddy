@@ -3389,6 +3389,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Details'**
   String get walletSectionDetails;
+
+  /// Section heading above the list of the traveler's medicine reminder plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Your medicines'**
+  String get medYourPlans;
 }
 
 class _AppLocalizationsDelegate

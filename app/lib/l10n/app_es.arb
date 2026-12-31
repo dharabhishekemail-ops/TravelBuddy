@@ -543,5 +543,6 @@
   "photoCameraOff": "La cámara está desactivada para TravelBuddy. Elige una foto o permite la cámara en los ajustes del teléfono.",
   "photoLibraryOff": "TravelBuddy no puede ver tus fotos. Haz una foto o permite el acceso a las fotos en los ajustes del teléfono.",
   "walletPhotoAdd": "Añade una foto",
-  "walletSectionDetails": "Detalles"
+  "walletSectionDetails": "Detalles",
+  "medYourPlans": "Tus medicamentos"
 }
