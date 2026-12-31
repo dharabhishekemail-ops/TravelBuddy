@@ -1918,4 +1918,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String convLeft(int count) {
     return 'การสนทนาที่เหลือวันนี้: $count';
   }
+
+  @override
+  String get extraAdvice => 'สายให้คำปรึกษาฉุกเฉิน';
+
+  @override
+  String helpDialKeypad(String number) {
+    return 'คัดลอก $number แล้ว iPhone โทรเบอร์ที่มี # หรือ * ได้จากแป้นกดเท่านั้น: เปิดแอปโทรศัพท์ วาง แล้วโทร';
+  }
 }

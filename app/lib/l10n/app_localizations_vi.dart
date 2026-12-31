@@ -1928,4 +1928,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String convLeft(int count) {
     return 'Lượt trò chuyện còn lại hôm nay: $count';
   }
+
+  @override
+  String get extraAdvice => 'Đường dây tư vấn khẩn cấp';
+
+  @override
+  String helpDialKeypad(String number) {
+    return 'Đã sao chép $number. iPhone chỉ gọi số có # hoặc * từ bàn phím: mở Điện thoại, dán rồi gọi.';
+  }
 }

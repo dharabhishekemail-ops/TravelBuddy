@@ -29,6 +29,7 @@ enum ExtraService {
   crisis,
   violence,
   doctor,
+  advice,
   forest,
   deaf,
   mobile,
@@ -96,6 +97,12 @@ final _patterns = <(RegExp, ExtraService)>[
     ),
     ExtraService.doctor,
   ),
+  (
+    RegExp(
+      r'^(information about emergencies|emergency (advice|information)( line)?)$',
+    ),
+    ExtraService.advice,
+  ),
   (RegExp(r'^forest fires?$'), ExtraService.forest),
   (
     RegExp(
@@ -137,11 +144,15 @@ typedef ExtraNumber = ({
 });
 
 /// The numbers read from [notes] and the rest of the text, unchanged.
-typedef ExtraNumbers = ({List<ExtraNumber> numbers, String? rest});
+/// [cut]: the source was cut short, so more may follow the last number.
+typedef ExtraNumbers = ({List<ExtraNumber> numbers, String? rest, bool cut});
 
 // "Coast guard – 118", "Police - 101", "Non-emergency police – 059 133".
+// A trailing "free call" or "pay call" (Japan's #7119 and #9110) is read
+// past; the number is the same.
 final _item = RegExp(
-  r'^([^\d–:]{2,60}?)\s+[–-]\s+([+#*]?\d[\d #*]{0,14}\d|\d{1,4})$',
+  r'^([^\d–:]{2,60}?)\s+[–-]\s+([+#*]?\d[\d #*]{0,14}\d|\d{1,4})'
+  r'(?:\s+(?:free|pay|toll[- ]free)\s+call)?$',
 );
 // The other way round: "111 – Child abuse".
 final _reversed = RegExp(
@@ -150,7 +161,7 @@ final _reversed = RegExp(
 
 ExtraNumbers extraNumbers(String? notes) {
   if (notes == null || notes.trim().isEmpty) {
-    return (numbers: const [], rest: null);
+    return (numbers: const [], rest: null, cut: false);
   }
   final numbers = <ExtraNumber>[];
   final rest = <String>[];
@@ -181,6 +192,9 @@ ExtraNumbers extraNumbers(String? notes) {
   final text = rest.join('; ');
   return (
     numbers: numbers,
-    rest: text.isEmpty ? (cut ? '…' : null) : (cut ? '$text …' : text),
+    // A source cut short after its last number leaves no English text to
+    // show; [cut] still says more may follow.
+    rest: text.isEmpty ? null : (cut ? '$text …' : text),
+    cut: cut,
   );
 }

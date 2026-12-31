@@ -535,5 +535,7 @@
   "talkLimitHelp": "긴급 전화번호",
   "talkLimitWallet": "내 티켓과 서류",
   "talkLimitToday": "오늘의 일정",
-  "convLeft": "오늘 남은 대화: {count}"
+  "convLeft": "오늘 남은 대화: {count}",
+  "extraAdvice": "응급 상담 전화",
+  "helpDialKeypad": "{number}을(를) 복사했습니다. iPhone에서는 # 또는 *가 있는 번호를 키패드에서만 걸 수 있습니다. 전화 앱을 열고 붙여넣은 뒤 전화하세요."
 }

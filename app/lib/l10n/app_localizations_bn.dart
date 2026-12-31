@@ -1924,4 +1924,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String convLeft(int count) {
     return 'আজ বাকি কথোপকথন: $count';
   }
+
+  @override
+  String get extraAdvice => 'জরুরি পরামর্শ লাইন';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number কপি করা হয়েছে। iPhone-এ # বা * থাকা নম্বর শুধু কিপ্যাড থেকে ডায়াল করা যায়: ফোন অ্যাপ খুলুন, পেস্ট করুন এবং কল করুন।';
+  }
 }

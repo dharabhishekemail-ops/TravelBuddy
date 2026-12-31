@@ -535,3 +535,5 @@ talkLimitHelp,Button: open the emergency numbers (Help) screen.,Emergency number
 talkLimitWallet,Button: open the wallet with the traveller's saved tickets and documents.,Your tickets and documents,आपके टिकट और दस्तावेज़,,
 talkLimitToday,Button: open the Today screen with the day's plan.,Today's plan,आज की योजना,,
 convLeft,Small line on the conversation screen: how many more conversations with the guide this phone can start today.,Conversations left today: {count},आज बची बातचीत: {count},,
+extraAdvice,Emergency number label: a line that gives advice in an emergency (for example whether to call an ambulance).,Emergency advice line,आपातकालीन सलाह लाइन,,
+helpDialKeypad,"Shown on an iPhone when the traveller taps a number containing # or *, which iOS will not dial from an app. The number was copied to the clipboard. {number} is the number, e.g. #7119.","Copied {number}. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.","{number} कॉपी हो गया। iPhone पर # या * वाले नंबर केवल कीपैड से डायल होते हैं: फ़ोन ऐप खोलें, पेस्ट करें और कॉल करें।",,

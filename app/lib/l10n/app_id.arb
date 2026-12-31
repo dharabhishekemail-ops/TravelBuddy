@@ -535,5 +535,7 @@
   "talkLimitHelp": "Nomor darurat",
   "talkLimitWallet": "Tiket dan dokumen Anda",
   "talkLimitToday": "Rencana hari ini",
-  "convLeft": "Sisa percakapan hari ini: {count}"
+  "convLeft": "Sisa percakapan hari ini: {count}",
+  "extraAdvice": "Saluran saran darurat",
+  "helpDialKeypad": "{number} disalin. iPhone hanya memanggil nomor dengan # atau * dari papan tombol: buka Telepon, tempel, lalu panggil."
 }

@@ -8,6 +8,7 @@ import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_screens.dart';
+import '../registry/dial.dart';
 import '../registry/extra_numbers_view.dart';
 import '../registry/coverage_screen.dart';
 import '../safety/ride_book.dart';
@@ -141,21 +142,8 @@ class _EmergencyCardState extends State<_EmergencyCard> {
 
   /// Opens the dialer.  A device that cannot (a tablet, a phone without a
   /// dialer) says so with the number, instead of a tap that does nothing.
-  Future<void> _call(BuildContext context, String dial, String shown) async {
-    final messenger = ScaffoldMessenger.maybeOf(context);
-    final cannot = AppLocalizations.of(context).helpCannotCall(shown);
-    bool opened;
-    try {
-      opened = await widget.openDialer(Uri(scheme: 'tel', path: dial));
-    } catch (_) {
-      opened = false;
-    }
-    if (!opened) {
-      messenger?.showSnackBar(
-        SnackBar(content: Text(cannot), duration: const Duration(seconds: 10)),
-      );
-    }
-  }
+  Future<void> _call(BuildContext context, String dial, String shown) =>
+      dialNumber(context, dial, shown, widget.openDialer);
 
   @override
   Widget build(BuildContext context) {

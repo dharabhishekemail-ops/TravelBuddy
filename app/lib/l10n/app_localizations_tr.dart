@@ -1927,4 +1927,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String convLeft(int count) {
     return 'Bugün kalan sohbet: $count';
   }
+
+  @override
+  String get extraAdvice => 'Acil durum danışma hattı';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number kopyalandı. iPhone, # veya * içeren numaraları yalnızca tuş takımından arar: Telefon\'u açın, yapıştırın ve arayın.';
+  }
 }

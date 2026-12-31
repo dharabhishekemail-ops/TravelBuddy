@@ -535,3 +535,5 @@ talkLimitHelp,Button: open the emergency numbers (Help) screen.,Emergency number
 talkLimitWallet,Button: open the wallet with the traveller's saved tickets and documents.,Your tickets and documents,내 티켓과 서류,,
 talkLimitToday,Button: open the Today screen with the day's plan.,Today's plan,오늘의 일정,,
 convLeft,Small line on the conversation screen: how many more conversations with the guide this phone can start today.,Conversations left today: {count},오늘 남은 대화: {count},,
+extraAdvice,Emergency number label: a line that gives advice in an emergency (for example whether to call an ambulance).,Emergency advice line,응급 상담 전화,,
+helpDialKeypad,"Shown on an iPhone when the traveller taps a number containing # or *, which iOS will not dial from an app. The number was copied to the clipboard. {number} is the number, e.g. #7119.","Copied {number}. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.",{number}을(를) 복사했습니다. iPhone에서는 # 또는 *가 있는 번호를 키패드에서만 걸 수 있습니다. 전화 앱을 열고 붙여넣은 뒤 전화하세요.,,

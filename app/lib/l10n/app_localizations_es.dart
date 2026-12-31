@@ -1938,4 +1938,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String convLeft(int count) {
     return 'Conversaciones que quedan hoy: $count';
   }
+
+  @override
+  String get extraAdvice => 'Línea de consejo en emergencias';
+
+  @override
+  String helpDialKeypad(String number) {
+    return 'Se ha copiado $number. El iPhone solo marca números con # o * desde el teclado: abre Teléfono, pega y llama.';
+  }
 }

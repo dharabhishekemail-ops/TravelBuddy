@@ -1940,4 +1940,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String convLeft(int count) {
     return 'Verbleibende Gespräche heute: $count';
   }
+
+  @override
+  String get extraAdvice => 'Notfall-Beratungsnummer';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number kopiert. Das iPhone wählt Nummern mit # oder * nur über die Tastatur: Telefon öffnen, einfügen und anrufen.';
+  }
 }

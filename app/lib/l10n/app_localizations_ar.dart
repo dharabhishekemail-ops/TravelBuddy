@@ -1933,4 +1933,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String convLeft(int count) {
     return 'المحادثات المتبقية اليوم: $count';
   }
+
+  @override
+  String get extraAdvice => 'خط المشورة في الطوارئ';
+
+  @override
+  String helpDialKeypad(String number) {
+    return 'تم نسخ $number. لا يتصل iPhone بالأرقام التي فيها # أو * إلا من لوحة الأرقام: افتح تطبيق الهاتف والصق الرقم ثم اتصل.';
+  }
 }

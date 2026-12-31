@@ -1945,4 +1945,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String convLeft(int count) {
     return 'Conversations restantes aujourd\'hui : $count';
   }
+
+  @override
+  String get extraAdvice => 'Ligne de conseil en urgence';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number copié. L\'iPhone ne compose les numéros avec # ou * que depuis le clavier : ouvrez Téléphone, collez et appelez.';
+  }
 }

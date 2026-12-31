@@ -3341,6 +3341,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conversations left today: {count}'**
   String convLeft(int count);
+
+  /// Emergency number label: a line that gives advice in an emergency (for example whether to call an ambulance).
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency advice line'**
+  String get extraAdvice;
+
+  /// Shown on an iPhone when the traveller taps a number containing # or *, which iOS will not dial from an app. The number was copied to the clipboard. {number} is the number, e.g. #7119.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {number}. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.'**
+  String helpDialKeypad(String number);
 }
 
 class _AppLocalizationsDelegate

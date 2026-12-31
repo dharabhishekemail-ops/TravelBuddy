@@ -414,14 +414,14 @@ final steps = <StepDef>[
       findsOneWidget,
     );
   }),
-  StepDef(RegExp(r"^the source's untranslated text is marked as English$"), (
-    t,
-    a,
-  ) async {
-    final rest = t.widget<Text>(find.byKey(const Key('help-extra-rest')));
-    expect(rest.locale, const Locale('en'));
-    expect(rest.textDirection, TextDirection.ltr);
-  }),
+  StepDef(
+    RegExp(r'^the list shows the source stops there, never mid-number$'),
+    (t, a) async {
+      final more = find.byKey(const Key('help-extra-more'));
+      await t.ensureVisible(more);
+      expect(t.widget<Text>(more).data, '…');
+    },
+  ),
   StepDef(RegExp(r'^Lina and the screen agree$'), (t, a) async {
     await checkSync(t, w.reply!);
   }),

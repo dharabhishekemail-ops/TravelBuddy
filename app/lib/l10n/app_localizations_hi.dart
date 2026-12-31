@@ -1930,4 +1930,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String convLeft(int count) {
     return 'आज बची बातचीत: $count';
   }
+
+  @override
+  String get extraAdvice => 'आपातकालीन सलाह लाइन';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number कॉपी हो गया। iPhone पर # या * वाले नंबर केवल कीपैड से डायल होते हैं: फ़ोन ऐप खोलें, पेस्ट करें और कॉल करें।';
+  }
 }

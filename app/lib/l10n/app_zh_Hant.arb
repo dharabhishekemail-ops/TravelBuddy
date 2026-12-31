@@ -535,5 +535,7 @@
   "talkLimitHelp": "緊急電話",
   "talkLimitWallet": "你的票券與證件",
   "talkLimitToday": "今天的行程",
-  "convLeft": "今天剩餘對話：{count}"
+  "convLeft": "今天剩餘對話：{count}",
+  "extraAdvice": "緊急諮詢專線",
+  "helpDialKeypad": "已複製 {number}。iPhone 只能在撥號鍵盤上撥打含 # 或 * 的號碼：打開「電話」，貼上後撥打。"
 }

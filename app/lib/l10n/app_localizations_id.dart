@@ -1933,4 +1933,12 @@ class AppLocalizationsId extends AppLocalizations {
   String convLeft(int count) {
     return 'Sisa percakapan hari ini: $count';
   }
+
+  @override
+  String get extraAdvice => 'Saluran saran darurat';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number disalin. iPhone hanya memanggil nomor dengan # atau * dari papan tombol: buka Telepon, tempel, lalu panggil.';
+  }
 }

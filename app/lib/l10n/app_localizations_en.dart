@@ -1929,4 +1929,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String convLeft(int count) {
     return 'Conversations left today: $count';
   }
+
+  @override
+  String get extraAdvice => 'Emergency advice line';
+
+  @override
+  String helpDialKeypad(String number) {
+    return 'Copied $number. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.';
+  }
 }

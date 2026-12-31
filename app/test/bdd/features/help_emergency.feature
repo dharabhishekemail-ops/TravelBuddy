@@ -43,7 +43,7 @@ Feature: Help in an emergency, for anyone including an older traveler
     When I open the Help tab
     And I open the country's other numbers
     Then the other numbers include "<coastguard>" with 118
-    And the source's untranslated text is marked as English
+    And the list shows the source stops there, never mid-number
     And nothing on the screen is cut off
     When I tap the other number 118
     Then the phone's dialer opens with 118

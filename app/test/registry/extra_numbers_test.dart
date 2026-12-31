@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
+import 'package:travelbuddy/registry/dial.dart';
 import 'package:travelbuddy/registry/extra_numbers.dart';
 import 'package:travelbuddy/registry/extra_numbers_view.dart';
 
@@ -67,9 +68,13 @@ void main() {
     );
     expect(jp.numbers.map((n) => (n.service, n.shown, n.dial)), [
       (ExtraService.coastGuard, '118', '118'),
+      // "free call" after the number is read past; the number is the same.
+      (ExtraService.advice, '#7119', '#7119'),
       (ExtraService.road, '#8139', '#8139'),
     ]);
-    expect(jp.rest, 'Information about emergencies – #7119 free call …');
+    // Nothing left in English; the source's cut is kept, not hidden.
+    expect(jp.rest, isNull);
+    expect(jp.cut, isTrue);
 
     final vn = extraNumbers('111 – Child abuse, 112 – Livesaving services');
     expect(vn.numbers.map((n) => (n.service, n.dial)), [
@@ -82,10 +87,22 @@ void main() {
     expect(at.numbers.single.shown, '059 133');
     expect(at.numbers.single.dial, '059133');
 
-    expect(extraNumbers(null), (numbers: const <ExtraNumber>[], rest: null));
+    expect(extraNumbers(null).numbers, isEmpty);
+    expect(extraNumbers(null).rest, isNull);
+    expect(extraNumbers(null).cut, isFalse);
     expect(extraNumbers('  ').numbers, isEmpty);
     expect(extraNumbers('Only prose here …').rest, 'Only prose here …');
-    expect(extraNumbers('Coast guard – 118 …').rest, '…');
+    expect(extraNumbers('Only prose here …').cut, isTrue);
+    expect(extraNumbers('Coast guard – 118 …').rest, isNull);
+    expect(extraNumbers('Coast guard – 118 …').cut, isTrue);
+    expect(extraNumbers('Coast guard – 118').cut, isFalse);
+    expect(
+      extraNumbers('Information about emergencies – #9110 pay call')
+          .numbers
+          .single
+          .dial,
+      '#9110',
+    );
     final kr = extraNumbers('Reporting spies – 113');
     expect(kr.numbers.single.service, isNull);
     expect(kr.numbers.single.label, 'Reporting spies');
@@ -158,5 +175,12 @@ void main() {
     expect(rest.data, 'Water handled by the city');
     expect(rest.textDirection, TextDirection.ltr);
     expect(find.text('المزيد من المصدر، بالإنجليزية'), findsOne);
+  });
+
+  test('an iPhone dials # and * numbers only from the keypad', () {
+    expect(dialsFromApp('118', TargetPlatform.iOS), isTrue);
+    expect(dialsFromApp('#7119', TargetPlatform.iOS), isFalse);
+    expect(dialsFromApp('*111', TargetPlatform.iOS), isFalse);
+    expect(dialsFromApp('#7119', TargetPlatform.android), isTrue);
   });
 }

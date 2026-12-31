@@ -1854,6 +1854,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String convLeft(int count) {
     return '今天剩余对话：$count';
   }
+
+  @override
+  String get extraAdvice => '紧急咨询热线';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '已复制 $number。iPhone 只能在拨号键盘上拨打含 # 或 * 的号码：打开“电话”，粘贴后拨打。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3704,5 +3712,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String convLeft(int count) {
     return '今天剩餘對話：$count';
+  }
+
+  @override
+  String get extraAdvice => '緊急諮詢專線';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '已複製 $number。iPhone 只能在撥號鍵盤上撥打含 # 或 * 的號碼：打開「電話」，貼上後撥打。';
   }
 }

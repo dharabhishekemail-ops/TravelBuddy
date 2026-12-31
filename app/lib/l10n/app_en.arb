@@ -2729,5 +2729,19 @@
         "type": "int"
       }
     }
+  },
+  "extraAdvice": "Emergency advice line",
+  "@extraAdvice": {
+    "description": "Emergency number label: a line that gives advice in an emergency (for example whether to call an ambulance)."
+  },
+  "helpDialKeypad": "Copied {number}. iPhones dial numbers with # or * only from the keypad: open Phone, paste and call.",
+  "@helpDialKeypad": {
+    "description": "Shown on an iPhone when the traveller taps a number containing # or *, which iOS will not dial from an app. The number was copied to the clipboard. {number} is the number, e.g. #7119.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "#7119"
+      }
+    }
   }
 }

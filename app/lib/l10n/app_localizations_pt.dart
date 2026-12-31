@@ -1934,4 +1934,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String convLeft(int count) {
     return 'Conversas restantes hoje: $count';
   }
+
+  @override
+  String get extraAdvice => 'Linha de orientação em emergências';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number copiado. O iPhone só disca números com # ou * pelo teclado: abra o Telefone, cole e ligue.';
+  }
 }

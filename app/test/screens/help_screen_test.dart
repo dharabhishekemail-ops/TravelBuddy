@@ -4,6 +4,8 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -82,6 +84,53 @@ String buttonText(WidgetTester tester, String dial) => tester
 void main() {
   setUp(useDiskRegistry);
 
+  testWidgets('a # number: Android dials it; an iPhone copies it for the '
+      'keypad and says so, instead of a tap that does nothing', (tester) async {
+    for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+      debugDefaultTargetPlatformOverride = platform;
+      final copied = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copied.add((call.arguments as Map)['text'] as String);
+          }
+          return null;
+        },
+      );
+      final dialled = await showHelp(tester, destination: 'JP');
+      await tester.ensureVisible(find.byKey(const Key('help-more-details')));
+      await tester.tap(find.byKey(const Key('help-more-details')));
+      await tester.pumpAndSettle();
+      final row = find.ancestor(
+        of: find.text('#7119'),
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              (w.key! as ValueKey<String>).value.startsWith('help-extra-'),
+        ),
+      );
+      await tester.ensureVisible(row.first);
+      await tester.tap(row.first);
+      await tester.pumpAndSettle();
+      if (platform == TargetPlatform.android) {
+        expect(dialled, [Uri(scheme: 'tel', path: '#7119')]);
+        expect(Uri(scheme: 'tel', path: '#7119').toString(), 'tel:%237119');
+        expect(copied, isEmpty);
+      } else {
+        expect(dialled, isEmpty, reason: 'iOS would ignore the link');
+        expect(copied, ['#7119']);
+        expect(find.textContaining('Copied #7119.'), findsOne);
+      }
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      );
+      await tester.pumpWidget(const SizedBox());
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
   testWidgets('the trip country\'s numbers, one button each, none hidden', (
     tester,
   ) async {
@@ -108,9 +157,12 @@ void main() {
       findsOne,
     );
     expect(find.text('118'), findsOne);
-    final rest = tester.widget<Text>(find.byKey(const Key('help-extra-rest')));
-    expect(rest.data, endsWith('…'));
-    expect(rest.data, isNot(contains('911 red')));
+    // Japan's notes are all numbers now: nothing is left in English, and
+    // the source's cut shows as "…" after the last row, never mid-number.
+    expect(find.byKey(const Key('help-extra-rest')), findsNothing);
+    expect(find.byKey(const Key('help-extra-more')), findsOne);
+    expect(find.text('Emergency advice line'), findsNWidgets(2));
+    expect(find.text('#7119'), findsOne);
     await tester.ensureVisible(find.byKey(const Key('help-extra-0')));
     await tester.tap(find.byKey(const Key('help-extra-0')));
     expect(dialled, [Uri(scheme: 'tel', path: '118')]);

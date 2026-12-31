@@ -535,5 +535,7 @@
   "talkLimitHelp": "Notrufnummern",
   "talkLimitWallet": "Deine Tickets und Dokumente",
   "talkLimitToday": "Der Plan für heute",
-  "convLeft": "Verbleibende Gespräche heute: {count}"
+  "convLeft": "Verbleibende Gespräche heute: {count}",
+  "extraAdvice": "Notfall-Beratungsnummer",
+  "helpDialKeypad": "{number} kopiert. Das iPhone wählt Nummern mit # oder * nur über die Tastatur: Telefon öffnen, einfügen und anrufen."
 }

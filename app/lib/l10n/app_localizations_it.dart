@@ -1936,4 +1936,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String convLeft(int count) {
     return 'Conversazioni rimaste oggi: $count';
   }
+
+  @override
+  String get extraAdvice => 'Linea di consulenza per emergenze';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number copiato. L\'iPhone compone i numeri con # o * solo dalla tastiera: apri Telefono, incolla e chiama.';
+  }
 }

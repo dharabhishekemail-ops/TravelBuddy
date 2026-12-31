@@ -535,5 +535,7 @@
   "talkLimitHelp": "緊急番号",
   "talkLimitWallet": "チケットと書類",
   "talkLimitToday": "今日の予定",
-  "convLeft": "本日の残り会話数：{count}"
+  "convLeft": "本日の残り会話数：{count}",
+  "extraAdvice": "緊急相談ダイヤル",
+  "helpDialKeypad": "{number} をコピーしました。iPhoneでは # や * を含む番号はキーパッドからのみ発信できます。電話アプリを開き、貼り付けて発信してください。"
 }

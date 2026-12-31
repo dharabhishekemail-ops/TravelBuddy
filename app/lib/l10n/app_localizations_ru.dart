@@ -1944,4 +1944,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String convLeft(int count) {
     return 'Осталось разговоров сегодня: $count';
   }
+
+  @override
+  String get extraAdvice => 'Линия экстренных консультаций';
+
+  @override
+  String helpDialKeypad(String number) {
+    return 'Номер $number скопирован. iPhone набирает номера с # или * только с клавиатуры: откройте «Телефон», вставьте номер и позвоните.';
+  }
 }

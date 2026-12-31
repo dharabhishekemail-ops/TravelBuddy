@@ -535,5 +535,7 @@
   "talkLimitHelp": "Numeri di emergenza",
   "talkLimitWallet": "I tuoi biglietti e documenti",
   "talkLimitToday": "Il programma di oggi",
-  "convLeft": "Conversazioni rimaste oggi: {count}"
+  "convLeft": "Conversazioni rimaste oggi: {count}",
+  "extraAdvice": "Linea di consulenza per emergenze",
+  "helpDialKeypad": "{number} copiato. L'iPhone compone i numeri con # o * solo dalla tastiera: apri Telefono, incolla e chiama."
 }

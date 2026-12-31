@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'dial.dart';
 import 'extra_numbers_view.dart';
 import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
@@ -192,7 +193,7 @@ class CoverageCard extends StatelessWidget {
                 ExtraNumbersView(
                   notes: em.notes!,
                   onCall: (dial, shown) =>
-                      launchUrl(Uri(scheme: 'tel', path: dial)),
+                      dialNumber(context, dial, shown, launchUrl),
                 ),
               ],
               Padding(

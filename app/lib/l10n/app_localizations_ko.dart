@@ -1877,4 +1877,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String convLeft(int count) {
     return '오늘 남은 대화: $count';
   }
+
+  @override
+  String get extraAdvice => '응급 상담 전화';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number을(를) 복사했습니다. iPhone에서는 # 또는 *가 있는 번호를 키패드에서만 걸 수 있습니다. 전화 앱을 열고 붙여넣은 뒤 전화하세요.';
+  }
 }

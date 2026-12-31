@@ -535,5 +535,7 @@
   "talkLimitHelp": "Números de emergencia",
   "talkLimitWallet": "Tus billetes y documentos",
   "talkLimitToday": "El plan de hoy",
-  "convLeft": "Conversaciones que quedan hoy: {count}"
+  "convLeft": "Conversaciones que quedan hoy: {count}",
+  "extraAdvice": "Línea de consejo en emergencias",
+  "helpDialKeypad": "Se ha copiado {number}. El iPhone solo marca números con # o * desde el teclado: abre Teléfono, pega y llama."
 }

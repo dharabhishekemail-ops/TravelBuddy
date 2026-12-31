@@ -535,5 +535,7 @@
   "talkLimitHelp": "आपातकालीन नंबर",
   "talkLimitWallet": "आपके टिकट और दस्तावेज़",
   "talkLimitToday": "आज की योजना",
-  "convLeft": "आज बची बातचीत: {count}"
+  "convLeft": "आज बची बातचीत: {count}",
+  "extraAdvice": "आपातकालीन सलाह लाइन",
+  "helpDialKeypad": "{number} कॉपी हो गया। iPhone पर # या * वाले नंबर केवल कीपैड से डायल होते हैं: फ़ोन ऐप खोलें, पेस्ट करें और कॉल करें।"
 }

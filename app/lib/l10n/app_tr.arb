@@ -535,5 +535,7 @@
   "talkLimitHelp": "Acil durum numaraları",
   "talkLimitWallet": "Biletleriniz ve belgeleriniz",
   "talkLimitToday": "Bugünün planı",
-  "convLeft": "Bugün kalan sohbet: {count}"
+  "convLeft": "Bugün kalan sohbet: {count}",
+  "extraAdvice": "Acil durum danışma hattı",
+  "helpDialKeypad": "{number} kopyalandı. iPhone, # veya * içeren numaraları yalnızca tuş takımından arar: Telefon'u açın, yapıştırın ve arayın."
 }

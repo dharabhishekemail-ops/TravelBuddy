@@ -1869,4 +1869,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String convLeft(int count) {
     return '本日の残り会話数：$count';
   }
+
+  @override
+  String get extraAdvice => '緊急相談ダイヤル';
+
+  @override
+  String helpDialKeypad(String number) {
+    return '$number をコピーしました。iPhoneでは # や * を含む番号はキーパッドからのみ発信できます。電話アプリを開き、貼り付けて発信してください。';
+  }
 }

@@ -33,6 +33,7 @@ String extraLabel(AppLocalizations l, ExtraNumber n) => switch (n.service) {
   ExtraService.crisis => l.extraCrisis,
   ExtraService.violence => l.extraViolence,
   ExtraService.doctor => l.extraDoctor,
+  ExtraService.advice => l.extraAdvice,
   ExtraService.forest => l.extraForest,
   ExtraService.deaf => l.extraDeaf,
   ExtraService.mobile => l.extraMobile,
@@ -134,6 +135,21 @@ class ExtraNumbersView extends StatelessWidget {
                     style: theme.textTheme.bodyMedium,
                   ),
                 ],
+              ),
+            )
+          else if (x.cut)
+            // The source stops after its last number: more may follow.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                TbSpace.card,
+                2,
+                TbSpace.card,
+                10,
+              ),
+              child: Text(
+                '…',
+                key: const Key('help-extra-more'),
+                style: theme.textTheme.bodyMedium?.copyWith(color: muted),
               ),
             ),
         ],
