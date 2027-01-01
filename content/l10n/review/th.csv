@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,ห้
 staysBooking,Button while booking.,Booking with the hotel…,กำลังจองกับโรงแรม…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,แสดงตอนเช็กอินและใช้จัดการการจองกับโรงแรม,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,การจองทดสอบ: ไม่ใช่การจองจริง,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,ทริปนี้ยังไม่มีแผน,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.",ขอให้ {name} วางแผนให้ แผนของเธอพร้อมแหล่งที่มาจะแสดงที่นี่,,

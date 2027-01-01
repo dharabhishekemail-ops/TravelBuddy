@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,Autres
 staysBooking,Button while booking.,Booking with the hotel…,Réservation auprès de l'hôtel…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,Présentez-la à l'arrivée et utilisez-la pour gérer la réservation avec l'hôtel.,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,Réservation test : pas une vraie réservation.,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,Ce voyage n'a pas de programme,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.","Demandez à {name} de le préparer : son programme, avec ses sources, s'affiche ici.",,

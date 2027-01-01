@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,Phòng
 staysBooking,Button while booking.,Booking with the hotel…,Đang đặt với khách sạn…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,Xuất trình khi nhận phòng và dùng để quản lý đặt phòng với khách sạn.,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,Đặt phòng thử: không phải đặt phòng thật.,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,Chuyến đi này chưa có kế hoạch,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.","Hãy nhờ {name} lên kế hoạch: kế hoạch của cô ấy, kèm nguồn, sẽ hiện ở đây.",,

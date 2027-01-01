@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,다른
 staysBooking,Button while booking.,Booking with the hotel…,호텔에 예약하는 중…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,체크인할 때 보여 주고 호텔에서 예약을 관리할 때 사용하세요.,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,테스트 예약: 실제 예약이 아닙니다.,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,이 여행에는 일정이 없습니다,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.",{name}에게 일정을 부탁하세요. 출처와 함께 여기에 표시됩니다.,,

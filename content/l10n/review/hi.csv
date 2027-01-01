@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,दू
 staysBooking,Button while booking.,Booking with the hotel…,होटल से बुकिंग हो रही है…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,चेक-इन पर इसे दिखाएँ और होटल के साथ बुकिंग संभालने में इसका इस्तेमाल करें।,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,टेस्ट बुकिंग: असली आरक्षण नहीं।,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,इस यात्रा की कोई योजना नहीं है,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.","{name} से योजना बनाने को कहें: उसकी योजना, स्रोतों के साथ, यहाँ दिखेगी।",,

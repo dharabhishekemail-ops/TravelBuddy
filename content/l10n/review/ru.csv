@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,Дру
 staysBooking,Button while booking.,Booking with the hotel…,Бронируем в отеле…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,Покажите его при заселении и используйте для управления бронью в отеле.,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,Тестовая бронь: не настоящее бронирование.,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,У этой поездки нет плана,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.","{name} может составить план: попросите её, и план с источниками появится здесь.",,

@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,其他
 staysBooking,Button while booking.,Booking with the hotel…,正在向酒店预订…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,入住时出示，并用它与酒店管理预订。,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,测试预订：并非真实预订。,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,这次旅行还没有计划,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.",请{name}来规划：她的计划和来源会显示在这里。,,

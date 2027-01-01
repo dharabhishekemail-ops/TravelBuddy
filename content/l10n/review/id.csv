@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,Kamar 
 staysBooking,Button while booking.,Booking with the hotel…,Memesan dengan hotel…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,Tunjukkan saat check-in dan gunakan untuk mengelola pemesanan dengan hotel.,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,Pemesanan uji: bukan reservasi sungguhan.,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,Perjalanan ini belum punya rencana,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.","Minta {name} merencanakannya: rencananya, beserta sumbernya, muncul di sini.",,

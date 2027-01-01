@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,Diğer
 staysBooking,Button while booking.,Booking with the hotel…,Otelle rezervasyon yapılıyor…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,Girişte gösterin ve otelle rezervasyonu yönetmek için kullanın.,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,Test rezervasyonu: gerçek bir rezervasyon değil.,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,Bu gezinin planı yok,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.","{name} adlı rehberden planlamasını isteyin: planı, kaynaklarıyla birlikte burada görünür.",,

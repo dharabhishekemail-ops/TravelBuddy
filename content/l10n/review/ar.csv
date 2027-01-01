@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,غرف
 staysBooking,Button while booking.,Booking with the hotel…,جارٍ الحجز مع الفندق…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,أظهره عند تسجيل الوصول واستخدمه لإدارة الحجز مع الفندق.,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,حجز تجريبي: ليس حجزًا حقيقيًا.,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,لا توجد خطة لهذه الرحلة,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.",اطلب من {name} أن تخطط لها: تظهر خطتها مع مصادرها هنا.,,

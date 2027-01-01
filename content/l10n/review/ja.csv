@@ -707,3 +707,5 @@ staysOtherRooms,Button back to the rooms when a rate is gone.,Other rooms,ほか
 staysBooking,Button while booking.,Booking with the hotel…,ホテルに予約しています…,,
 staysReferenceHint,Under the hotel booking reference.,Show it at check-in and use it to manage the booking with the hotel.,チェックイン時に提示し、ホテルでの予約管理に使ってください。,,
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,テスト予約：実際の予約ではありません。,,
+planNone,Plan page when the trip's plan has been removed.,This trip has no plan,この旅行にはプランがありません,,
+planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.",{name}にプランを頼むと、出典付きのプランがここに表示されます。,,
