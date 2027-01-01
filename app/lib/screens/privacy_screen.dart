@@ -91,7 +91,7 @@ class PrivacyScreen extends StatelessWidget {
       key: Key('privacy-count-$key'),
       contentPadding: EdgeInsets.zero,
       leading: Icon(icon),
-      title: Text(label),
+      title: FitWordsText(label),
       trailing: Text('${n ?? 0}', style: theme.textTheme.titleMedium),
     );
     Widget sent(String key, IconData icon, String text) => Padding(

@@ -169,7 +169,7 @@ class FitWordsText extends StatelessWidget {
       final scaler = MediaQuery.textScalerOf(context);
       final size = scaler.scale(base.fontSize ?? 14);
       var widest = 0.0;
-      for (final word in text.split(RegExp(r'\s+'))) {
+      for (final word in breakableParts(text)) {
         final painter = TextPainter(
           text: TextSpan(
             text: word,
@@ -195,10 +195,18 @@ class FitWordsText extends StatelessWidget {
   );
 }
 
+/// The pieces of [text] a line may not break inside: words, with a hyphen
+/// or a slash ending a piece ("Medikamenten-" / "Erinnerungen"), as the line
+/// breaker allows a break after them.
+List<String> breakableParts(String text) => text
+    .split(RegExp(r'\s+|(?<=[-\u2010/])'))
+    .where((w) => w.isNotEmpty)
+    .toList();
+
 /// The widest single word of [text] in [style] at the phone's text size.
 double widestWord(BuildContext context, String text, TextStyle style) {
   var widest = 0.0;
-  for (final word in text.split(RegExp(r'\s+'))) {
+  for (final word in breakableParts(text)) {
     if (word.isEmpty) continue;
     final painter = TextPainter(
       text: TextSpan(text: word, style: style),

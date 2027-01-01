@@ -12,6 +12,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'tb_layout.dart' show breakableParts;
+
 /// Text that keeps to [maxLines] with every word whole: when it would need
 /// more lines, or one word is wider than the space, it is set smaller, just
 /// enough (never below [minScale] of its size; past that it ends in "…").
@@ -55,7 +57,7 @@ class TbFitText extends StatelessWidget {
           painter.dispose();
           if (over) return false;
           var widest = 0.0;
-          for (final word in text.split(RegExp(r'\s+'))) {
+          for (final word in breakableParts(text)) {
             if (word.isEmpty) continue;
             final w = TextPainter(
               text: TextSpan(text: word, style: s),

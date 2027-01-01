@@ -35,8 +35,8 @@ class SettingsScreen extends StatelessWidget {
               ListTile(
                 key: const Key('settings-language'),
                 leading: const Icon(Icons.language),
-                title: Text(l.settingsLanguage),
-                subtitle: Text(
+                title: FitWordsText(l.settingsLanguage),
+                subtitle: FitWordsText(
                   settings.localeTag == null
                       ? '${l.settingsLanguageSystem} (${currentUi.nativeName})'
                       : currentUi.nativeName,
@@ -47,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
                 Padding(
                   key: const Key('translation-notice'),
                   padding: const EdgeInsetsDirectional.fromSTEB(56, 0, 16, 12),
-                  child: Text(
+                  child: FitWordsText(
                     l.translationNotice,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
@@ -56,7 +56,7 @@ class SettingsScreen extends StatelessWidget {
             _Group([
               ListTile(
                 leading: const Icon(Icons.brightness_6_outlined),
-                title: Text(l.settingsTheme),
+                title: FitWordsText(l.settingsTheme),
               ),
               // A choice list, not a segmented control: it fits any width,
               // text size and language ("Wie das Telefon" at 200 % did not).
@@ -71,7 +71,7 @@ class SettingsScreen extends StatelessWidget {
                     start: 56,
                     end: 16,
                   ),
-                  title: Text(label),
+                  title: FitWordsText(label),
                   selected: settings.themeMode == mode,
                   trailing: settings.themeMode == mode
                       ? const Icon(Icons.check)
@@ -83,7 +83,7 @@ class SettingsScreen extends StatelessWidget {
             _Group([
               ListTile(
                 leading: const Icon(Icons.format_size),
-                title: Text(l.settingsTextSize),
+                title: FitWordsText(l.settingsTextSize),
                 trailing: Text(
                   l.textSizeValue((settings.textScale * 100).round()),
                   key: const Key('settings-text-size-value'),
@@ -102,8 +102,8 @@ class SettingsScreen extends StatelessWidget {
               SwitchListTile(
                 key: const Key('settings-reduce-motion'),
                 secondary: const Icon(Icons.motion_photos_off_outlined),
-                title: Text(l.settingsReduceMotion),
-                subtitle: Text(l.settingsReduceMotionHint),
+                title: FitWordsText(l.settingsReduceMotion),
+                subtitle: FitWordsText(l.settingsReduceMotionHint),
                 value: settings.reduceMotion,
                 onChanged: (v) =>
                     actions.perform('settings.reduceMotion', {'on': v}),
@@ -112,8 +112,8 @@ class SettingsScreen extends StatelessWidget {
             _Group([
               ListTile(
                 leading: const Icon(Icons.info_outline),
-                title: Text(l.settingsAbout),
-                subtitle: Text(l.aboutVersion(appVersion)),
+                title: FitWordsText(l.settingsAbout),
+                subtitle: FitWordsText(l.aboutVersion(appVersion)),
               ),
               Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(56, 0, 16, 12),
@@ -125,7 +125,7 @@ class SettingsScreen extends StatelessWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.description_outlined),
-                title: Text(l.aboutLicences),
+                title: FitWordsText(l.aboutLicences),
                 onTap: () => showLicensePage(
                   context: context,
                   applicationName: l.appTitle,
@@ -145,7 +145,7 @@ class SettingsScreen extends StatelessWidget {
     final picked = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text(l.settingsLanguage),
+        title: FitWordsText(l.settingsLanguage),
         children: [
           RadioGroup<String>(
             groupValue: settings.localeTag ?? '',
@@ -156,14 +156,14 @@ class SettingsScreen extends StatelessWidget {
                 RadioListTile<String>(
                   key: const Key('language-system'),
                   value: '',
-                  title: Text(l.settingsLanguageSystem),
+                  title: FitWordsText(l.settingsLanguageSystem),
                 ),
                 for (final u in kUiLocales)
                   RadioListTile<String>(
                     key: Key('language-${u.tag}'),
                     value: u.tag,
-                    title: Text(u.nativeName),
-                    subtitle: Text(u.name),
+                    title: FitWordsText(u.nativeName),
+                    subtitle: FitWordsText(u.name),
                   ),
               ],
             ),

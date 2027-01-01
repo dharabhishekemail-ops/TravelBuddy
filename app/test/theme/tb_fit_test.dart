@@ -198,4 +198,13 @@ void main() {
       lessThanOrEqualTo(150),
     );
   });
+
+  test('a hyphen or slash ends a piece the line may break after', () {
+    expect(breakableParts('Medikamenten-Erinnerungen'), [
+      'Medikamenten-',
+      'Erinnerungen',
+    ]);
+    expect(breakableParts('Ambulance · Fire'), ['Ambulance', '·', 'Fire']);
+    expect(breakableParts('A/B  c'), ['A/', 'B', 'c']);
+  });
 }
