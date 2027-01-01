@@ -49,11 +49,12 @@ ROUTES_ENABLED = "false"
 ROUTES_DAILY = "300"
 ROUTES_INSTALL_DAILY = "50"
 
-# Lina books flights (WP-39): Duffel.  Off until Abhishek opens a Duffel account and sets DUFFEL_ACCESS_TOKEN (a
-# Worker secret; a TEST token first) and says yes.  Booking works only with a test token: an order is paid from
-# the Duffel balance, which with a live token is real money.  Live searches cost USD 0.005 each beyond 1,500 per
-# order a month, so they are capped per day.
-TRAVEL_ENABLED = "false"
+# Lina books flights (WP-39): Duffel.  On from 1-Jan-2027 for Duffel's TEST mode (Abhishek opened the test account
+# and chose it): nothing happens until the Worker secret DUFFEL_ACCESS_TOKEN exists, and booking works only with a
+# test token (duffel_test_...): an order is paid from the Duffel balance, which with a live token is real money.
+# Live searches cost USD 0.005 each beyond 1,500 per order a month, so they are capped per day.  "false" switches
+# everything travel off at once.
+TRAVEL_ENABLED = "true"
 # Hotels: Duffel grants Stays access on request, separately; "true" only once it has.
 STAYS_ENABLED = "false"
 TRAVEL_SEARCH_DAILY = "200"

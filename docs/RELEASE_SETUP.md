@@ -194,8 +194,9 @@ Abhishek's own steps; Duffel's pages do not say whether sign-up asks for a card 
 4. Cloudflare dashboard -> Workers & Pages -> travelbuddy -> Settings -> Variables and Secrets -> Add -> type
    **Secret**, name `DUFFEL_ACCESS_TOKEN`, paste -> Deploy.
    Check: https://travelbuddy.dhar-abhishek-email.workers.dev/health shows `"travel": true`.
-5. Say "flights on": Claude sets `TRAVEL_ENABLED = "true"` in `worker/wrangler.toml`; the Worker workflow deploys it.
-   The app's trip card then opens Lina's flight pages (test badge on every page).  Limits: 200 searches a day in
+5. `TRAVEL_ENABLED = "true"` is already set (1-Jan-2027), so flights come on by themselves once the secret is
+   saved: https://travelbuddy.dhar-abhishek-email.workers.dev/v1/config shows `"travel":{"enabled":true,
+   "booking":true,"test":true,...}`.  The app's trip card then opens Lina's flight pages (test badge on every page).  Limits: 200 searches a day in
    all, 30 per phone, 3 bookings per phone a day (`TRAVEL_*` in `wrangler.toml`).
 6. Hotels: ask Duffel for Stays access (https://duffel.com/contact-us, linked from their Stays guide), then say
    "hotels on" (`STAYS_ENABLED`).  Hotel photos stay off until Duffel's terms are checked.

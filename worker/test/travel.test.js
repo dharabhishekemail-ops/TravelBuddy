@@ -269,9 +269,11 @@ test('an offer the provider sends half-empty is dropped, not shown with made-up 
   assert.ok(isTestToken(TEST_TOKEN) && !isTestToken(LIVE_TOKEN) && !isTestToken(undefined));
 });
 
-test('the shipped configuration keeps flights off until Abhishek sets a provider token and says yes', async () => {
+test('the shipped configuration: flights on for test mode only, the token never in the file', async () => {
   const { readFileSync } = await import('node:fs');
   const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
-  assert.match(toml, /^TRAVEL_ENABLED = "false"$/m);
+  // On since 1-Jan-2027 for Duffel's test account; booking still needs a test token (tested above and in
+  // 'booking never pays from a live balance').
+  assert.match(toml, /^TRAVEL_ENABLED = "true"$/m);
   assert.ok(!/DUFFEL_ACCESS_TOKEN\s*=/.test(toml), 'the token is a secret, never in the file');
 });
