@@ -179,6 +179,31 @@ To switch off at any time: tell me, or set either variable to "false" in Cloudfl
 cards and links at once.  When usage grows past the free allowance, the caps are raised only on your say-so,
 together with talk-time purchases (decision 3).
 
+## H. Duffel test account: Lina books flights and hotels (built 1-Jan-2027, switched off)
+
+Test mode only.  Duffel's own test-mode page: test mode is "a sandbox ... with no danger of spending any money or
+booking flights you don't want", and test tokens "start with `duffel_test_`".  Flights come from Duffel's made-up
+airline, Duffel Airways (code ZZ).  Our server refuses to book with any token that does not start with
+`duffel_test_`, so a live token can never spend money through it.  Signing up and accepting Duffel's terms are
+Abhishek's own steps; Duffel's pages do not say whether sign-up asks for a card (add none: test mode uses test cards).
+
+1. Sign up at https://dashboard.duffel.com/join (Duffel: "it takes about 1 minute").
+2. In the dashboard make sure you are in **Developer test mode**.
+3. Header: **More** -> **Developers** -> **Access tokens** -> create a token with **read-write** access (booking
+   needs write).  It must start with `duffel_test_`.  Copy it; never paste it into a chat, a file or the repository.
+4. Cloudflare dashboard -> Workers & Pages -> travelbuddy -> Settings -> Variables and Secrets -> Add -> type
+   **Secret**, name `DUFFEL_ACCESS_TOKEN`, paste -> Deploy.
+   Check: https://travelbuddy.dhar-abhishek-email.workers.dev/health shows `"travel": true`.
+5. Say "flights on": Claude sets `TRAVEL_ENABLED = "true"` in `worker/wrangler.toml`; the Worker workflow deploys it.
+   The app's trip card then opens Lina's flight pages (test badge on every page).  Limits: 200 searches a day in
+   all, 30 per phone, 3 bookings per phone a day (`TRAVEL_*` in `wrangler.toml`).
+6. Hotels: ask Duffel for Stays access (https://duffel.com/contact-us, linked from their Stays guide), then say
+   "hotels on" (`STAYS_ENABLED`).  Hotel photos stay off until Duffel's terms are checked.
+7. To switch it all off at once: `TRAVEL_ENABLED = "false"`, or delete the secret.
+
+Live booking (real tickets, real money) is a separate decision: Duffel lists the countries whose merchants may book
+live, and India was not among them when checked (docs/design/WP39_TRAVEL_AGENT_PLAN.md).
+
 ## F. Store-wide, before the first submission
 
 * Lina's video face test (WP-28, 24-Dec-2026): the guide page offers "Try Lina's video face (test)" while the
