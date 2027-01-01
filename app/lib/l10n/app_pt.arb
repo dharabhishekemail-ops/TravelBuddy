@@ -650,5 +650,9 @@
   "flightsDone": "Concluir",
   "flightsWalletTitle": "Voo de {from} para {to}",
   "flightsTestBooking": "Reserva de teste: não é uma passagem real.",
-  "flightsHours": "{h} h"
+  "flightsHours": "{h} h",
+  "travelerChild": "Menor de 18 anos",
+  "travelerChildAge": "Idade hoje",
+  "travelerAgeYears": "{age, plural, =0{Menos de 1 ano} =1{1 ano} other{{age} anos}}",
+  "travelerChildAgeShort": "{age} anos"
 }

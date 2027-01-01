@@ -3284,5 +3284,31 @@
         "type": "int"
       }
     }
+  },
+  "travelerChild": "Child under 18",
+  "@travelerChild": {
+    "description": "Switch in the add-traveler dialog: this person is a child (hotels and airlines price children by age)."
+  },
+  "travelerChildAge": "Age today",
+  "@travelerChildAge": {
+    "description": "Label of the child's age picker in the add-traveler dialog."
+  },
+  "travelerAgeYears": "{age, plural, =0{Under 1 year} =1{1 year} other{{age} years}}",
+  "@travelerAgeYears": {
+    "description": "An age choice in the add-traveler dialog.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "travelerChildAgeShort": "age {age}",
+  "@travelerChildAgeShort": {
+    "description": "Shown after a child's name in trip traveler lists, e.g. 'Sofía (age 7)'.",
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
   }
 }

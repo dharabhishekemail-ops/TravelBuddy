@@ -114,12 +114,21 @@ String troubleText(FlightTrouble t, AppLocalizations l) => switch (t) {
 // ---- search ---------------------------------------------------------------------------------
 
 class FlightSearchScreen extends StatefulWidget {
-  const FlightSearchScreen({super.key, this.to, this.date, this.returnDate});
+  const FlightSearchScreen({
+    super.key,
+    this.to,
+    this.date,
+    this.returnDate,
+    this.adults = 1,
+    this.childAges = const [],
+  });
 
   /// Filled in from a trip where known.
   final FlightPlace? to;
   final DateTime? date;
   final DateTime? returnDate;
+  final int adults;
+  final List<int> childAges;
 
   @override
   State<FlightSearchScreen> createState() => _FlightSearchScreenState();
@@ -147,6 +156,9 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
         : today.add(const Duration(days: 14));
     final r = widget.returnDate;
     _return = r != null && !r.isBefore(_date) ? r : null;
+    // The trip's party, within what one booking takes (nine people).
+    _adults = widget.adults.clamp(1, 9);
+    _children.addAll(widget.childAges.take(9 - _adults));
   }
 
   static DateTime _today() {

@@ -2375,4 +2375,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String flightsHours(int h) {
     return '$h ч';
   }
+
+  @override
+  String get travelerChild => 'Ребёнок до 18 лет';
+
+  @override
+  String get travelerChildAge => 'Возраст сейчас';
+
+  @override
+  String travelerAgeYears(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age года',
+      many: '$age лет',
+      few: '$age года',
+      one: '$age год',
+      zero: 'Меньше года',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelerChildAgeShort(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age года',
+      many: '$age лет',
+      few: '$age года',
+      one: '$age год',
+    );
+    return '$_temp0';
+  }
 }

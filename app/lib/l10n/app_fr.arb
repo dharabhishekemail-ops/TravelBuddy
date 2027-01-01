@@ -650,5 +650,9 @@
   "flightsDone": "Terminé",
   "flightsWalletTitle": "Vol {from} – {to}",
   "flightsTestBooking": "Réservation test : ce n'est pas un vrai billet.",
-  "flightsHours": "{h} h"
+  "flightsHours": "{h} h",
+  "travelerChild": "Enfant de moins de 18 ans",
+  "travelerChildAge": "Âge actuel",
+  "travelerAgeYears": "{age, plural, =0{Moins d'un an} =1{1 an} other{{age} ans}}",
+  "travelerChildAgeShort": "{age} ans"
 }

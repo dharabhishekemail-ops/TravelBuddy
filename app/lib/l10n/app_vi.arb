@@ -650,5 +650,9 @@
   "flightsDone": "Xong",
   "flightsWalletTitle": "Chuyến bay {from} đến {to}",
   "flightsTestBooking": "Đặt chỗ thử nghiệm: không phải vé thật.",
-  "flightsHours": "{h} giờ"
+  "flightsHours": "{h} giờ",
+  "travelerChild": "Trẻ em dưới 18 tuổi",
+  "travelerChildAge": "Tuổi hiện tại",
+  "travelerAgeYears": "{age, plural, =0{Dưới 1 tuổi} other{{age} tuổi}}",
+  "travelerChildAgeShort": "{age} tuổi"
 }

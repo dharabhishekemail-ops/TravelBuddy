@@ -345,6 +345,7 @@ List<AppAction> tripActions(TripBook book) => [
           'start': trip.start?.toString(),
           'end': trip.end?.toString(),
           'travelers': trip.travelerIds.length,
+          'childAges': tripParty(trip, book.traveler).childAges,
           'flightsSite': 'Google Flights',
           'staysSite': 'Booking.com',
           'opens': 'only when the traveler taps the button',
@@ -883,16 +884,24 @@ List<AppAction> tripActions(TripBook book) => [
           sensitive: true,
         ),
         ParamSpec('stepFree', ParamKind.flag, 'Needs step-free routes.'),
+        ParamSpec(
+          'childAge',
+          ParamKind.number,
+          'For a child under 18: their age in years today.  Hotel and flight '
+              'searches send it; leave out for an adult.',
+        ),
       ],
     ),
     (a) async {
+      final age = a.get<num>('childAge');
       final t = await book.addTraveler(
         name: a.need<String>('name'),
         label: a.get<String>('label'),
         stepFree: a.get<bool>('stepFree') ?? false,
+        childAge: age?.round(),
       );
       return ActionResult(
-        facts: {'id': t.id, 'name': t.name},
+        facts: {'id': t.id, 'name': t.name, 'childAge': ?t.childAge},
         show: const Presentation(AppScreen.trips),
       );
     },

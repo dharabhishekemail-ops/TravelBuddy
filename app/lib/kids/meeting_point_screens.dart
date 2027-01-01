@@ -187,6 +187,29 @@ DateTime meetingEnd(DateTime now, MeetingDuration d) => switch (d) {
   ),
 };
 
+/// The choices that make sense at [now]: "end of today" only while at least
+/// two hours of the day are left (set at 23:59 it would end at once, and a
+/// meeting point is not kept for minutes).
+List<MeetingDuration> meetingChoices(DateTime now) => [
+  for (final d in MeetingDuration.values)
+    if (d != MeetingDuration.today ||
+        meetingEnd(now, d).difference(now) >= const Duration(hours: 2))
+      d,
+];
+
+/// When a meeting point saved at [now] with [d] ends: as [meetingEnd], but a
+/// day that ran out while the page was open gives two hours, never minutes.
+DateTime meetingSaveEnd(DateTime now, MeetingDuration d) =>
+    meetingChoices(now).contains(d)
+    ? meetingEnd(now, d)
+    : meetingEnd(now, MeetingDuration.twoHours);
+
+/// The first choice at [now]: the end of today, or two hours late at night.
+MeetingDuration meetingDefault(DateTime now) =>
+    meetingChoices(now).contains(MeetingDuration.today)
+    ? MeetingDuration.today
+    : MeetingDuration.twoHours;
+
 class MeetingPointEditorScreen extends StatefulWidget {
   const MeetingPointEditorScreen({
     super.key,
@@ -203,7 +226,9 @@ class _MeetingPointEditorScreenState extends State<MeetingPointEditorScreen> {
   final _place = TextEditingController();
   final _note = TextEditingController();
   late final String _id;
-  MeetingDuration _duration = MeetingDuration.today;
+  // Fixed when the page opens, so the list does not change under a finger.
+  final List<MeetingDuration> _choices = meetingChoices(DateTime.now());
+  MeetingDuration _duration = meetingDefault(DateTime.now());
   String? _photo;
   String? _error;
   bool _busy = false;
@@ -273,7 +298,7 @@ class _MeetingPointEditorScreenState extends State<MeetingPointEditorScreen> {
         'pointId': _id,
         'place': _place.text,
         'note': _note.text,
-        'until': meetingEnd(
+        'until': meetingSaveEnd(
           DateTime.now(),
           _duration,
         ).toUtc().toIso8601String(),
@@ -358,7 +383,7 @@ class _MeetingPointEditorScreenState extends State<MeetingPointEditorScreen> {
               itemHeight: null,
               decoration: tbDropDecoration(context, field(l.meetUntil)),
               items: [
-                for (final d in MeetingDuration.values)
+                for (final d in _choices)
                   DropdownMenuItem(value: d, child: TbChoice(label(d))),
               ],
               onChanged: (d) => setState(() => _duration = d ?? _duration),

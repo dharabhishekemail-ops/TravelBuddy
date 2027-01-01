@@ -495,6 +495,8 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
   final _name = TextEditingController();
   final _label = TextEditingController();
   bool _stepFree = false;
+  bool _child = false;
+  int _age = 8;
   String? _error;
 
   @override
@@ -518,6 +520,7 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
         'name': _name.text,
         'label': _label.text,
         'stepFree': _stepFree,
+        if (_child) 'childAge': _age,
       });
       closeOwnPage(this, book.traveler(result.facts['id']! as String));
       return;
@@ -564,6 +567,29 @@ class _AddTravelerDialogState extends State<AddTravelerDialog> {
                 value: _stepFree,
                 onChanged: (v) => setState(() => _stepFree = v),
               ),
+              // Hotels and airlines price children by age.
+              SwitchListTile(
+                key: const Key('traveler-child'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.travelerChild),
+                value: _child,
+                onChanged: (v) => setState(() => _child = v),
+              ),
+              if (_child)
+                DropdownButtonFormField<int>(
+                  key: const Key('traveler-age'),
+                  initialValue: _age,
+                  isExpanded: true,
+                  decoration: InputDecoration(labelText: l.travelerChildAge),
+                  items: [
+                    for (var a = 0; a <= 17; a++)
+                      DropdownMenuItem(
+                        value: a,
+                        child: Text(l.travelerAgeYears(a)),
+                      ),
+                  ],
+                  onChanged: (v) => setState(() => _age = v ?? _age),
+                ),
               if (_error != null)
                 Text(
                   _error!,

@@ -650,5 +650,9 @@
   "flightsDone": "完成",
   "flightsWalletTitle": "{from}至{to}航班",
   "flightsTestBooking": "测试预订：不是真实机票。",
-  "flightsHours": "{h} 小时"
+  "flightsHours": "{h} 小时",
+  "travelerChild": "18岁以下儿童",
+  "travelerChildAge": "现在的年龄",
+  "travelerAgeYears": "{age, plural, =0{不满1岁} other{{age}岁}}",
+  "travelerChildAgeShort": "{age}岁"
 }

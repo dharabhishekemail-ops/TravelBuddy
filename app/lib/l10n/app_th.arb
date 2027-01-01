@@ -650,5 +650,9 @@
   "flightsDone": "เสร็จสิ้น",
   "flightsWalletTitle": "เที่ยวบิน {from} ไป {to}",
   "flightsTestBooking": "การจองทดสอบ: ไม่ใช่ตั๋วจริง",
-  "flightsHours": "{h} ชม."
+  "flightsHours": "{h} ชม.",
+  "travelerChild": "เด็กอายุต่ำกว่า 18 ปี",
+  "travelerChildAge": "อายุวันนี้",
+  "travelerAgeYears": "{age, plural, =0{ไม่ถึง 1 ปี} other{{age} ปี}}",
+  "travelerChildAgeShort": "{age} ปี"
 }

@@ -650,5 +650,9 @@
   "flightsDone": "हो गया",
   "flightsWalletTitle": "{from} से {to} की उड़ान",
   "flightsTestBooking": "टेस्ट बुकिंग: असली टिकट नहीं।",
-  "flightsHours": "{h} घंटे"
+  "flightsHours": "{h} घंटे",
+  "travelerChild": "18 साल से कम उम्र का बच्चा",
+  "travelerChildAge": "आज की उम्र",
+  "travelerAgeYears": "{age, plural, =0{1 साल से कम} =1{1 साल} other{{age} साल}}",
+  "travelerChildAgeShort": "{age} साल"
 }

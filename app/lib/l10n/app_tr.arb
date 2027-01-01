@@ -650,5 +650,9 @@
   "flightsDone": "Bitti",
   "flightsWalletTitle": "{from} - {to} uçuşu",
   "flightsTestBooking": "Test rezervasyonu: gerçek bilet değildir.",
-  "flightsHours": "{h} sa"
+  "flightsHours": "{h} sa",
+  "travelerChild": "18 yaşından küçük çocuk",
+  "travelerChildAge": "Bugünkü yaşı",
+  "travelerAgeYears": "{age, plural, =0{1 yaşından küçük} other{{age} yaş}}",
+  "travelerChildAgeShort": "{age} yaş"
 }

@@ -2365,4 +2365,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String flightsHours(int h) {
     return '$h Std.';
   }
+
+  @override
+  String get travelerChild => 'Kind unter 18';
+
+  @override
+  String get travelerChildAge => 'Alter heute';
+
+  @override
+  String travelerAgeYears(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age Jahre',
+      one: '1 Jahr',
+      zero: 'Unter 1 Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelerChildAgeShort(int age) {
+    return '$age Jahre';
+  }
 }

@@ -57,6 +57,15 @@ class CalendarDate implements Comparable<CalendarDate> {
   int get hashCode => Object.hash(year, month, day);
 }
 
+CalendarDate? _dateOrNull(Object? v) {
+  if (v is! String) return null;
+  try {
+    return CalendarDate.parse(v);
+  } on FormatException {
+    return null;
+  }
+}
+
 class Traveler {
   const Traveler({
     required this.id,
@@ -64,9 +73,34 @@ class Traveler {
     this.label,
     this.isSelf = false,
     this.stepFree = false,
+    this.childAge,
+    this.ageNotedOn,
   });
 
   final String id;
+
+  /// A child's age in years (0-17) on [ageNotedOn]; null for an adult.
+  /// Hotels and airlines price children by age, so searches send it.
+  final int? childAge;
+  final CalendarDate? ageNotedOn;
+
+  bool get isChild => childAge != null;
+
+  /// The child's age on [day]: the age given, plus the whole years since it
+  /// was given (a 7-year-old noted today is 8 on a trip next year).  Never
+  /// less than the age given; null for an adult.
+  int? ageOn(CalendarDate? day) {
+    final age = childAge;
+    if (age == null) return null;
+    final noted = ageNotedOn;
+    if (day == null || noted == null) return age;
+    var years = day.year - noted.year;
+    if (day.month < noted.month ||
+        (day.month == noted.month && day.day < noted.day)) {
+      years--;
+    }
+    return age + (years < 0 ? 0 : years);
+  }
 
   /// Null only for the phone's owner, shown as "You" in the current language.
   final String? name;
@@ -84,6 +118,8 @@ class Traveler {
     label: label ?? this.label,
     isSelf: isSelf,
     stepFree: stepFree ?? this.stepFree,
+    childAge: childAge,
+    ageNotedOn: ageNotedOn,
   );
 
   Map<String, Object?> toJson() => {
@@ -92,6 +128,8 @@ class Traveler {
     'label': label,
     'isSelf': isSelf,
     'stepFree': stepFree,
+    if (childAge != null) 'childAge': childAge,
+    if (ageNotedOn != null) 'ageNotedOn': '$ageNotedOn',
   };
 
   factory Traveler.fromJson(Map<String, Object?> j) => Traveler(
@@ -100,6 +138,11 @@ class Traveler {
     label: j['label'] as String?,
     isSelf: (j['isSelf'] as bool?) ?? false,
     stepFree: (j['stepFree'] as bool?) ?? false,
+    childAge: switch (j['childAge']) {
+      final int a when a >= 0 && a <= 17 => a,
+      _ => null,
+    },
+    ageNotedOn: _dateOrNull(j['ageNotedOn']),
   );
 }
 

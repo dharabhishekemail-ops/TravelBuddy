@@ -650,5 +650,9 @@
   "flightsDone": "완료",
   "flightsWalletTitle": "{from}발 {to}행 항공편",
   "flightsTestBooking": "테스트 예약: 실제 항공권이 아닙니다.",
-  "flightsHours": "{h}시간"
+  "flightsHours": "{h}시간",
+  "travelerChild": "18세 미만 어린이",
+  "travelerChildAge": "현재 나이",
+  "travelerAgeYears": "{age, plural, =0{1세 미만} other{{age}세}}",
+  "travelerChildAgeShort": "{age}세"
 }

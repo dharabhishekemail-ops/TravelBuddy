@@ -322,9 +322,14 @@ class TripBook extends ChangeNotifier {
     required String name,
     String? label,
     bool stepFree = false,
+    int? childAge,
+    DateTime? now,
   }) => _change(() {
     final n = name.trim();
     if (n.isEmpty) throw ArgumentError.value(name, 'name', 'empty');
+    if (childAge != null && (childAge < 0 || childAge > 17)) {
+      throw ArgumentError.value(childAge, 'childAge', 'a child is 0 to 17');
+    }
     final l = (label ?? '').trim();
     for (final t in _travelers) {
       if (!t.isSelf &&
@@ -338,6 +343,10 @@ class TripBook extends ChangeNotifier {
       name: n,
       label: l.isEmpty ? null : l,
       stepFree: stepFree,
+      childAge: childAge,
+      ageNotedOn: childAge == null
+          ? null
+          : CalendarDate.fromDateTime(now ?? DateTime.now()),
     );
     _travelers.add(traveler);
     return traveler;

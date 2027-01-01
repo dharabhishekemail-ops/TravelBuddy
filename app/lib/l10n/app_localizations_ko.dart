@@ -2285,4 +2285,26 @@ class AppLocalizationsKo extends AppLocalizations {
   String flightsHours(int h) {
     return '$h시간';
   }
+
+  @override
+  String get travelerChild => '18세 미만 어린이';
+
+  @override
+  String get travelerChildAge => '현재 나이';
+
+  @override
+  String travelerAgeYears(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age세',
+      zero: '1세 미만',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelerChildAgeShort(int age) {
+    return '$age세';
+  }
 }

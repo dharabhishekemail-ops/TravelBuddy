@@ -650,5 +650,9 @@
   "flightsDone": "সম্পন্ন",
   "flightsWalletTitle": "{from} থেকে {to} ফ্লাইট",
   "flightsTestBooking": "টেস্ট বুকিং: আসল টিকিট নয়।",
-  "flightsHours": "{h} ঘণ্টা"
+  "flightsHours": "{h} ঘণ্টা",
+  "travelerChild": "১৮ বছরের কম বয়সী শিশু",
+  "travelerChildAge": "আজকের বয়স",
+  "travelerAgeYears": "{age, plural, =0{১ বছরের কম} other{{age} বছর}}",
+  "travelerChildAgeShort": "{age} বছর"
 }

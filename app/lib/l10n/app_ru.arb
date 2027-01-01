@@ -650,5 +650,9 @@
   "flightsDone": "Готово",
   "flightsWalletTitle": "Рейс {from} — {to}",
   "flightsTestBooking": "Тестовое бронирование: это не настоящий билет.",
-  "flightsHours": "{h} ч"
+  "flightsHours": "{h} ч",
+  "travelerChild": "Ребёнок до 18 лет",
+  "travelerChildAge": "Возраст сейчас",
+  "travelerAgeYears": "{age, plural, =0{Меньше года} one{{age} год} few{{age} года} many{{age} лет} other{{age} года}}",
+  "travelerChildAgeShort": "{age, plural, one{{age} год} few{{age} года} many{{age} лет} other{{age} года}}"
 }

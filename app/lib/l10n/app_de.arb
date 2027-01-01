@@ -650,5 +650,9 @@
   "flightsDone": "Fertig",
   "flightsWalletTitle": "Flug {from} nach {to}",
   "flightsTestBooking": "Testbuchung: kein echtes Ticket.",
-  "flightsHours": "{h} Std."
+  "flightsHours": "{h} Std.",
+  "travelerChild": "Kind unter 18",
+  "travelerChildAge": "Alter heute",
+  "travelerAgeYears": "{age, plural, =0{Unter 1 Jahr} =1{1 Jahr} other{{age} Jahre}}",
+  "travelerChildAgeShort": "{age} Jahre"
 }

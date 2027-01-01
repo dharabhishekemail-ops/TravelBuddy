@@ -650,5 +650,9 @@
   "flightsDone": "Selesai",
   "flightsWalletTitle": "Penerbangan {from} ke {to}",
   "flightsTestBooking": "Pemesanan uji: bukan tiket sungguhan.",
-  "flightsHours": "{h} j"
+  "flightsHours": "{h} j",
+  "travelerChild": "Anak di bawah 18 tahun",
+  "travelerChildAge": "Usia hari ini",
+  "travelerAgeYears": "{age, plural, =0{Di bawah 1 tahun} other{{age} tahun}}",
+  "travelerChildAgeShort": "{age} tahun"
 }

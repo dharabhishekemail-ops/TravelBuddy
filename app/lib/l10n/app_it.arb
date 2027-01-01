@@ -650,5 +650,9 @@
   "flightsDone": "Fatto",
   "flightsWalletTitle": "Volo da {from} a {to}",
   "flightsTestBooking": "Prenotazione di prova: non è un biglietto vero.",
-  "flightsHours": "{h} h"
+  "flightsHours": "{h} h",
+  "travelerChild": "Minore di 18 anni",
+  "travelerChildAge": "Età oggi",
+  "travelerAgeYears": "{age, plural, =0{Meno di 1 anno} =1{1 anno} other{{age} anni}}",
+  "travelerChildAgeShort": "{age} anni"
 }

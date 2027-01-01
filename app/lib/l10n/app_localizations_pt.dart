@@ -2357,4 +2357,27 @@ class AppLocalizationsPt extends AppLocalizations {
   String flightsHours(int h) {
     return '$h h';
   }
+
+  @override
+  String get travelerChild => 'Menor de 18 anos';
+
+  @override
+  String get travelerChildAge => 'Idade hoje';
+
+  @override
+  String travelerAgeYears(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age anos',
+      one: '1 ano',
+      zero: 'Menos de 1 ano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelerChildAgeShort(int age) {
+    return '$age anos';
+  }
 }

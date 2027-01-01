@@ -110,6 +110,27 @@ void main() {
         DateTime(2027, 5, 1, 23, 59),
       );
     });
+
+    // Found by CI at 23:59 on 31-Dec-2026: "end of today" set a minute before
+    // midnight ended at once and was refused.
+    test('late at night, "end of today" is not offered and two hours is', () {
+      final day = DateTime(2026, 12, 31, 21, 59);
+      expect(meetingChoices(day), contains(MeetingDuration.today));
+      expect(meetingDefault(day), MeetingDuration.today);
+      for (final late in [
+        DateTime(2026, 12, 31, 22, 0),
+        DateTime(2026, 12, 31, 23, 59),
+      ]) {
+        expect(meetingChoices(late), isNot(contains(MeetingDuration.today)));
+        expect(meetingDefault(late), MeetingDuration.twoHours);
+        // Opened before 22:00, saved after: two hours, never minutes.
+        final end = meetingSaveEnd(late, MeetingDuration.today);
+        expect(end, late.add(const Duration(hours: 2)));
+        expect(end.isAfter(late), isTrue);
+      }
+      final ok = meetingSaveEnd(day, MeetingDuration.today);
+      expect(ok, DateTime(2026, 12, 31, 23, 59));
+    });
   });
 
   group('actions', () {

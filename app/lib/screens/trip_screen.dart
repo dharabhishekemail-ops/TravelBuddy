@@ -142,7 +142,7 @@ Future<void> openBooking(
   final messenger = ScaffoldMessenger.of(context);
   final failed = AppLocalizations.of(context).tripHandoffFailed;
   final language = Localizations.localeOf(context).toLanguageTag();
-  final travelers = trip.travelerIds.length;
+  final party = tripParty(trip, TripScope.of(context).traveler);
   var opened = false;
   try {
     String? country;
@@ -160,7 +160,8 @@ Future<void> openBooking(
     final links = bookingLinks(
       trip,
       where: bookingPlace(trip, country),
-      travelers: travelers,
+      travelers: party.adults,
+      childAges: party.childAges,
       language: language,
       currency: currency,
     );
@@ -210,6 +211,7 @@ class _TripCardState extends State<_TripCard> {
     }
     final l = AppLocalizations.of(context);
     final book = TripScope.of(context);
+    final party = tripParty(trip, book.traveler);
     final ml = MaterialLocalizations.of(context);
     final theme = Theme.of(context);
     final dates = trip.hasDates
@@ -305,6 +307,8 @@ class _TripCardState extends State<_TripCard> {
                     FlightSearchScreen(
                       date: _dateOf(trip.start),
                       returnDate: _dateOf(trip.end),
+                      adults: party.adults,
+                      childAges: party.childAges,
                     ),
                   ),
           ),

@@ -16,7 +16,9 @@ import 'models.dart';
 enum BookingKind { flights, stays }
 
 /// The two links for [trip].  [where] is the place to search for (the trip's
-/// place, else its country's name); [travelers] how many people go;
+/// place, else its country's name); [travelers] how many adults go and
+/// [childAges] the children's ages on the first day (Booking.com prices
+/// rooms by them: `group_children` and one `age` per child);
 /// [language] the app's language (BCP 47) for the provider's pages;
 /// [currency] the traveler's own currency (ISO 4217) for the prices, so a
 /// traveler from Dhaka sees taka, not the site's guess (journey simulation,
@@ -26,6 +28,7 @@ enum BookingKind { flights, stays }
   Trip trip, {
   required String where,
   required int travelers,
+  List<int> childAges = const [],
   String? language,
   String? currency,
 }) {
@@ -56,10 +59,33 @@ enum BookingKind { flights, stays }
     },
     'group_adults': '${travelers < 1 ? 1 : travelers}',
     'no_rooms': '1',
+    if (childAges.isNotEmpty) ...{
+      'group_children': '${childAges.length}',
+      'age': [for (final a in childAges) '$a'],
+    },
     'lang': ?hl,
     'selected_currency': ?currency,
   });
   return (flights: flights, stays: stays);
+}
+
+/// Who travels on [trip] as [book] knows them: adults (at least one) and
+/// the children's ages on the trip's first day.
+({int adults, List<int> childAges}) tripParty(
+  Trip trip,
+  Traveler? Function(String) find,
+) {
+  var adults = 0;
+  final ages = <int>[];
+  for (final id in trip.travelerIds) {
+    final age = find(id)?.ageOn(trip.start);
+    if (age == null) {
+      adults++;
+    } else {
+      ages.add(age);
+    }
+  }
+  return (adults: adults < 1 ? 1 : adults, childAges: ages);
 }
 
 /// The place a trip's hand-off searches for: its place, else its country's

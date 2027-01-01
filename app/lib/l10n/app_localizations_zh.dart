@@ -2256,6 +2256,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String flightsHours(int h) {
     return '$h 小时';
   }
+
+  @override
+  String get travelerChild => '18岁以下儿童';
+
+  @override
+  String get travelerChildAge => '现在的年龄';
+
+  @override
+  String travelerAgeYears(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age岁',
+      zero: '不满1岁',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelerChildAgeShort(int age) {
+    return '$age岁';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4508,5 +4530,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String flightsHours(int h) {
     return '$h 小時';
+  }
+
+  @override
+  String get travelerChild => '18歲以下兒童';
+
+  @override
+  String get travelerChildAge => '現在的年齡';
+
+  @override
+  String travelerAgeYears(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age歲',
+      zero: '未滿1歲',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelerChildAgeShort(int age) {
+    return '$age歲';
   }
 }

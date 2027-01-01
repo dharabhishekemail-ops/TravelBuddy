@@ -2346,4 +2346,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String flightsHours(int h) {
     return '$h giờ';
   }
+
+  @override
+  String get travelerChild => 'Trẻ em dưới 18 tuổi';
+
+  @override
+  String get travelerChildAge => 'Tuổi hiện tại';
+
+  @override
+  String travelerAgeYears(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age tuổi',
+      zero: 'Dưới 1 tuổi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String travelerChildAgeShort(int age) {
+    return '$age tuổi';
+  }
 }

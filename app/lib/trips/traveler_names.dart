@@ -6,5 +6,10 @@ import 'models.dart';
 String travelerName(AppLocalizations l, Traveler t) {
   final name = t.isSelf ? l.travelerYou : (t.name ?? '?');
   final label = t.label;
-  return (label == null || label.isEmpty) ? name : '$name ($label)';
+  final age = t.childAge;
+  final tag = [
+    if (label != null && label.isNotEmpty) label,
+    if (age != null) l.travelerChildAgeShort(age),
+  ].join(', ');
+  return tag.isEmpty ? name : '$name ($tag)';
 }

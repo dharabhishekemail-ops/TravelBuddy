@@ -4031,6 +4031,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{h} h'**
   String flightsHours(int h);
+
+  /// Switch in the add-traveler dialog: this person is a child (hotels and airlines price children by age).
+  ///
+  /// In en, this message translates to:
+  /// **'Child under 18'**
+  String get travelerChild;
+
+  /// Label of the child's age picker in the add-traveler dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Age today'**
+  String get travelerChildAge;
+
+  /// An age choice in the add-traveler dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'{age, plural, =0{Under 1 year} =1{1 year} other{{age} years}}'**
+  String travelerAgeYears(int age);
+
+  /// Shown after a child's name in trip traveler lists, e.g. 'Sofía (age 7)'.
+  ///
+  /// In en, this message translates to:
+  /// **'age {age}'**
+  String travelerChildAgeShort(int age);
 }
 
 class _AppLocalizationsDelegate

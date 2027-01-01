@@ -590,6 +590,14 @@ void main() {
           final r = await actions().perform('trip.addTraveler', {'name': c});
           ids.add(r.facts['id']?.toString() ?? '');
         }
+        // The children travel too, with their ages (hotels price by age).
+        for (final (name, age) in t.kids) {
+          final r = await actions().perform('trip.addTraveler', {
+            'name': name,
+            'childAge': age,
+          });
+          ids.add(r.facts['id']?.toString() ?? '');
+        }
         await actions().perform('trip.create', {
           'title': '${t.place}, ${dest.name}',
           'destination': t.dest,
@@ -602,7 +610,7 @@ void main() {
         await tester.pumpAndSettle();
         trip = trips.active!;
         final people = trip.travelerIds.length;
-        final wantPeople = 1 + t.companions.length;
+        final wantPeople = 1 + t.companions.length + t.kids.length;
         rec(
           'create-trip',
           ['ACC-01', 'ACC-05', 'GRP-01'],
@@ -1181,10 +1189,12 @@ void main() {
       });
 
       await guard('booking', ['AGT-01', 'AGT-04', 'WAL-04'], () async {
+        final party = tripParty(trips.active!, trips.traveler);
         final links = bookingLinks(
           trips.active!,
           where: bookingPlace(trips.active!, dest.name),
-          travelers: trips.active!.travelerIds.length,
+          travelers: party.adults,
+          childAges: party.childAges,
           language: Localizations.localeOf(ctx()).toLanguageTag(),
           currency: trips.active!.budget?.currency,
         );
@@ -1195,7 +1205,10 @@ void main() {
             'prices open in the site\'s guess of currency, not ${t.homeCurrency}',
           if (!st.containsKey('lang'))
             'Booking.com opens in its own language choice',
-          if (t.kids.isNotEmpty && !st.containsKey('group_children'))
+          if (t.kids.isNotEmpty &&
+              (st['group_children'] != '${t.kids.length}' ||
+                  links.stays.queryParametersAll['age']?.length !=
+                      t.kids.length))
             'stays searched for ${st['group_adults']} adults and no children '
                 '(${t.kids.length} children travel)',
         ];
@@ -1206,6 +1219,7 @@ void main() {
           'Google Flights "${f['q']}"${f['hl'] == null ? '' : ' hl=${f['hl']}'}; '
               'Booking.com ss=${st['ss']} ${st['checkin']}..${st['checkout']} '
               'adults=${st['group_adults']}'
+              '${st['group_children'] == null ? '' : ' children=${st['group_children']} ages=${links.stays.queryParametersAll['age']!.join(',')}'}'
               '${issues.isEmpty ? '' : '; ${issues.join('; ')}'}',
         );
       });

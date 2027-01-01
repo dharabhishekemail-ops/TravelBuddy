@@ -650,5 +650,9 @@
   "flightsDone": "完了",
   "flightsWalletTitle": "{from}発{to}行きのフライト",
   "flightsTestBooking": "テスト予約：本物の航空券ではありません。",
-  "flightsHours": "{h}時間"
+  "flightsHours": "{h}時間",
+  "travelerChild": "18歳未満の子ども",
+  "travelerChildAge": "現在の年齢",
+  "travelerAgeYears": "{age, plural, =0{1歳未満} other{{age}歳}}",
+  "travelerChildAgeShort": "{age}歳"
 }

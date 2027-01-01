@@ -572,6 +572,10 @@
         "stepFree": {
           "type": "boolean",
           "description": "Needs step-free routes."
+        },
+        "childAge": {
+          "type": "number",
+          "description": "For a child under 18: their age in years today.  Hotel and flight searches send it; leave out for an adult."
         }
       },
       "required": [

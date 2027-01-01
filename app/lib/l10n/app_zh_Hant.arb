@@ -650,5 +650,9 @@
   "flightsDone": "完成",
   "flightsWalletTitle": "{from}至{to}航班",
   "flightsTestBooking": "測試訂位：不是真的機票。",
-  "flightsHours": "{h} 小時"
+  "flightsHours": "{h} 小時",
+  "travelerChild": "18歲以下兒童",
+  "travelerChildAge": "現在的年齡",
+  "travelerAgeYears": "{age, plural, =0{未滿1歲} other{{age}歲}}",
+  "travelerChildAgeShort": "{age}歲"
 }
