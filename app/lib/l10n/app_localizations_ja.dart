@@ -2299,4 +2299,210 @@ class AppLocalizationsJa extends AppLocalizations {
   String travelerChildAgeShort(int age) {
     return '$age歳';
   }
+
+  @override
+  String get staysTitle => 'ホテル';
+
+  @override
+  String get staysWhere => '宿泊先';
+
+  @override
+  String get staysChoosePlace => '都市やエリアを選択';
+
+  @override
+  String get staysSearch => 'ホテルを検索';
+
+  @override
+  String get staysNeedPlace => '宿泊したい場所を選んでください。';
+
+  @override
+  String get staysTooLong => '宿泊は最長30泊までです。';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count泊',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count室',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => '部屋数';
+
+  @override
+  String get staysPaidToProvider =>
+      '料金はホテルから直接届く全宿泊期間の金額です。お支払いは予約パートナーを通じてホテルに届きます。';
+
+  @override
+  String get staysSearching => 'ホテルに料金を問い合わせています…';
+
+  @override
+  String get staysTestMode => 'テストモード：提供元のテストシステムのサンプルホテルです。実際の予約や請求は行われません。';
+
+  @override
+  String get staysSortRating => '評価の高い順';
+
+  @override
+  String get staysNone => 'この日程ではこの付近にホテルが見つかりません。別の日程か近くのエリアをお試しください。';
+
+  @override
+  String get staysOpenBookingCom => 'Booking.comを開く';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights泊の合計（税込）',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return 'ホテルで別途 $amount';
+  }
+
+  @override
+  String staysStars(int count) {
+    return '$countつ星ホテル';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '口コミ$count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => '部屋を選択';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return 'チェックイン $timeから';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return 'チェックアウト $timeまで';
+  }
+
+  @override
+  String get staysNoRooms => 'この日程で空いている部屋はありません。別の日程か別のホテルをお試しください。';
+
+  @override
+  String get staysRoom => '客室';
+
+  @override
+  String get staysLocalTimes => '時刻はお使いの電話のタイムゾーンで表示しています。';
+
+  @override
+  String get staysRoomOnly => '素泊まり';
+
+  @override
+  String get staysBreakfast => '朝食付き';
+
+  @override
+  String get staysHalfBoard => '朝食・夕食付き';
+
+  @override
+  String get staysFullBoard => '3食付き';
+
+  @override
+  String get staysAllInclusive => 'オールインクルーシブ';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return '$whenまで無料キャンセル';
+  }
+
+  @override
+  String get staysPartRefund => '一部返金可';
+
+  @override
+  String get staysNoRefund => '返金不可';
+
+  @override
+  String get staysPayAtHotel => 'ホテルで支払い';
+
+  @override
+  String get staysChoose => 'この部屋を選ぶ';
+
+  @override
+  String get staysYourStay => 'ご宿泊';
+
+  @override
+  String get staysCancellation => 'キャンセル';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return '$whenまでのキャンセルで$amount返金';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return 'ほかにホテルで$amountを支払い（宿泊税など）';
+  }
+
+  @override
+  String get staysChecking => 'ホテルに料金を確認しています…';
+
+  @override
+  String staysChecked(String time) {
+    return '$timeにホテルで料金を確認しました';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'TravelBuddy内での予約はまもなく開始します。それまではBooking.comでこの部屋を予約できます（日程と人数は入力済み）。';
+
+  @override
+  String get staysPayAtHotelNote =>
+      'この料金はホテルで支払うため、ホテルで予約します。Booking.comに日程と人数が入力されています。';
+
+  @override
+  String get staysLeadGuest => '宿泊者';
+
+  @override
+  String get staysLeadGuestHint => 'この名前で予約されます。チェックインには同じ名前の身分証明書をお持ちください。';
+
+  @override
+  String get staysRequests => 'ホテルへのリクエスト（任意）';
+
+  @override
+  String get staysRequestsHint => '例：静かな部屋、遅い到着など。健康に関する情報は書かないでください。';
+
+  @override
+  String get staysAccept => '名前と日程を確認し、ホテルのキャンセル規定に同意します。';
+
+  @override
+  String get staysAcceptFirst => '名前・日程・キャンセル規定を確認してチェックを入れてください。';
+
+  @override
+  String get staysOtherRooms => 'ほかの部屋';
+
+  @override
+  String get staysBooking => 'ホテルに予約しています…';
+
+  @override
+  String get staysReferenceHint => 'チェックイン時に提示し、ホテルでの予約管理に使ってください。';
+
+  @override
+  String get staysTestBooking => 'テスト予約：実際の予約ではありません。';
 }

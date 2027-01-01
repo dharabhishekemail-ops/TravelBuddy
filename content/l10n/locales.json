@@ -28,7 +28,9 @@
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "staysTitle",
+      "staysAllInclusive"
     ],
     "es": [
       "fieldCapital",
@@ -83,7 +85,8 @@
       "flightsTitleMrs",
       "flightsTitleMiss",
       "flightsTitleDr",
-      "flightsHours"
+      "flightsHours",
+      "staysAllInclusive"
     ],
     "pt": [
       "fieldCapital",

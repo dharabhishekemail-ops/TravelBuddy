@@ -216,6 +216,20 @@ class _HomeShellState extends State<HomeShell> {
           } else {
             push(const FlightSearchScreen());
           }
+        case AppScreen.stays:
+          if (stayState.search case final s?) {
+            push(StayResultsScreen(search: s, found: stayState.found));
+          } else {
+            push(const StaySearchScreen());
+          }
+        case AppScreen.stayRooms:
+          final s = stayState.search;
+          final o = id == null ? null : stayState.option(id);
+          if (s != null && o != null) {
+            push(StayRoomsScreen(search: s, option: o));
+          } else {
+            push(const StaySearchScreen());
+          }
         case AppScreen.tripPlan:
           // A trip without a plan (or an unknown one) shows the trips.
           if (id != null && TripScope.of(context).trip(id)?.plan != null) {

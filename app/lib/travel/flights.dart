@@ -18,12 +18,18 @@ class FlightPlace {
     this.city,
     this.country,
     this.isCity = false,
+    this.lat,
+    this.lng,
   });
   final String code;
   final String name;
   final String? city;
   final String? country;
   final bool isCity;
+
+  /// Where hotels are searched around; null when the provider gave no point.
+  final double? lat;
+  final double? lng;
 
   /// "Dhaka (DAC)": what a field shows once chosen.
   String get label {
@@ -42,6 +48,14 @@ class FlightPlace {
       city: j['city'] is String ? j['city']! as String : null,
       country: j['country'] is String ? j['country']! as String : null,
       isCity: j['type'] == 'city',
+      lat: switch (j['lat']) {
+        final num v when v >= -90 && v <= 90 => v.toDouble(),
+        _ => null,
+      },
+      lng: switch (j['lng']) {
+        final num v when v >= -180 && v <= 180 => v.toDouble(),
+        _ => null,
+      },
     );
   }
 }

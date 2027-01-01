@@ -34,6 +34,21 @@ Feature: Lina as travel agent: plan, choose, book, and offers without app releas
     Then I see "Booking inside TravelBuddy opens soon"
     And I tap "Open Google Flights" and Google Flights opens for "DAC" to "SVO"
 
+  @AGT-04 @HUM-03 @KID-01
+  Scenario: A family books a hotel from its trip, and nothing is booked until I tap Book on the full price
+    Given hotel booking is on in the provider's test mode with hotels in Moscow
+    And a family trip to Moscow called "Winter" with a child of 7
+    When I open the Trips tab
+    And I tap Find stays on the trip "Winter"
+    Then the hotel search shows "Moscow" for 3 nights with 2 adults and a child of 7
+    When I search hotels and open "Hotel Tverskaya"
+    And I choose the room with breakfast and free cancellation
+    Then I see "Total to pay" with "$360.00", what is paid at the hotel and the free cancellation
+    And nothing has been booked at the hotel
+    When I enter the guest "Nusrat" "Jahan" with "+8801711000000", accept the terms and tap Book
+    Then I see the hotel's reference "AFE33SE2"
+    And my Wallet keeps "Hotel Tverskaya" with "AFE33SE2"
+
   @pending @AGT-01 @HUM-03
   Scenario: The trip brief is built by conversation and shown as it grows
     Given my app is in English and my currency is Indian rupees

@@ -80,6 +80,7 @@ class LiveConfig {
     this.routesEnabled = false,
     this.travelEnabled = false,
     this.bookingEnabled = false,
+    this.staysEnabled = false,
   });
   final bool enabled;
   final String model;
@@ -99,6 +100,9 @@ class LiveConfig {
 
   /// Booking in the app (the provider's test mode only, for now).
   final bool bookingEnabled;
+
+  /// Hotel search through the server's travel provider (its own switch).
+  final bool staysEnabled;
 }
 
 /// A credit Google requires beside each place photo.
@@ -226,7 +230,7 @@ class WorkerClient {
       'model-unavailable' ||
       'face-unavailable' ||
       'maps-unavailable' => LiveRefusal.busy,
-      'travel-off' || 'booking-off' => LiveRefusal.off,
+      'travel-off' || 'booking-off' || 'stays-off' => LiveRefusal.off,
       'no-install' => LiveRefusal.rejected,
       _ => status >= 500 ? LiveRefusal.busy : LiveRefusal.rejected,
     }, error is String ? error : 'HTTP $status');
@@ -246,6 +250,7 @@ class WorkerClient {
       travelEnabled: on('travel'),
       bookingEnabled:
           on('travel') && (json['travel'] as Map?)?['booking'] == true,
+      staysEnabled: on('travel') && (json['travel'] as Map?)?['stays'] == true,
     );
   }
 

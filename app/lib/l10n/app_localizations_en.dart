@@ -2375,4 +2375,222 @@ class AppLocalizationsEn extends AppLocalizations {
   String travelerChildAgeShort(int age) {
     return 'age $age';
   }
+
+  @override
+  String get staysTitle => 'Hotels';
+
+  @override
+  String get staysWhere => 'Where to stay';
+
+  @override
+  String get staysChoosePlace => 'Choose a city or area';
+
+  @override
+  String get staysSearch => 'Search hotels';
+
+  @override
+  String get staysNeedPlace => 'Choose where you want to stay.';
+
+  @override
+  String get staysTooLong => 'A stay can be at most 30 nights.';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nights',
+      one: '1 night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rooms',
+      one: '1 room',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => 'Rooms';
+
+  @override
+  String get staysPaidToProvider =>
+      'Prices come straight from the hotels, for the whole stay. Payment goes to the hotel through our booking partner.';
+
+  @override
+  String get staysSearching => 'Asking hotels for prices…';
+
+  @override
+  String get staysTestMode =>
+      'Test mode: sample hotels from the provider\'s test system. Nothing is booked or charged for real.';
+
+  @override
+  String get staysSortRating => 'Best rated';
+
+  @override
+  String get staysNone =>
+      'No hotels found for these dates here. Try other dates or a nearby area.';
+
+  @override
+  String get staysOpenBookingCom => 'Open Booking.com';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: 'Total for $nights nights, taxes included',
+      one: 'Total for 1 night, taxes included',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '+ $amount at the hotel';
+  }
+
+  @override
+  String staysStars(int count) {
+    return '$count-star hotel';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => 'Choose a room';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return 'Check-in from $time';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return 'Check-out by $time';
+  }
+
+  @override
+  String get staysNoRooms =>
+      'No rooms left for these dates. Try other dates or another hotel.';
+
+  @override
+  String get staysRoom => 'Room';
+
+  @override
+  String get staysLocalTimes => 'Times are in your phone\'s time zone.';
+
+  @override
+  String get staysRoomOnly => 'Room only';
+
+  @override
+  String get staysBreakfast => 'Breakfast included';
+
+  @override
+  String get staysHalfBoard => 'Breakfast and dinner included';
+
+  @override
+  String get staysFullBoard => 'All meals included';
+
+  @override
+  String get staysAllInclusive => 'All inclusive';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return 'Free cancellation until $when';
+  }
+
+  @override
+  String get staysPartRefund => 'Partly refundable';
+
+  @override
+  String get staysNoRefund => 'Non-refundable';
+
+  @override
+  String get staysPayAtHotel => 'Pay at the hotel';
+
+  @override
+  String get staysChoose => 'Choose this room';
+
+  @override
+  String get staysYourStay => 'Your stay';
+
+  @override
+  String get staysCancellation => 'Cancellation';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return '$amount back if cancelled before $when';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return 'Plus $amount paid at the hotel (for example city tax)';
+  }
+
+  @override
+  String get staysChecking => 'Checking the price with the hotel…';
+
+  @override
+  String staysChecked(String time) {
+    return 'Price checked with the hotel at $time';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'Booking inside TravelBuddy opens soon. Until then, book this room on Booking.com; your dates and guests are filled in.';
+
+  @override
+  String get staysPayAtHotelNote =>
+      'This rate is paid at the hotel, so it is booked with the hotel: Booking.com has your dates and guests filled in.';
+
+  @override
+  String get staysLeadGuest => 'Guest';
+
+  @override
+  String get staysLeadGuestHint =>
+      'The room is booked in this name. Bring a matching ID to check in.';
+
+  @override
+  String get staysRequests => 'Requests for the hotel (optional)';
+
+  @override
+  String get staysRequestsHint =>
+      'For example a quiet room or a late arrival. No health details.';
+
+  @override
+  String get staysAccept =>
+      'I have checked the name and dates and accept the hotel\'s cancellation terms and conditions.';
+
+  @override
+  String get staysAcceptFirst =>
+      'Tick the box to confirm the name, dates and cancellation terms.';
+
+  @override
+  String get staysOtherRooms => 'Other rooms';
+
+  @override
+  String get staysBooking => 'Booking with the hotel…';
+
+  @override
+  String get staysReferenceHint =>
+      'Show it at check-in and use it to manage the booking with the hotel.';
+
+  @override
+  String get staysTestBooking => 'Test booking: not a real reservation.';
 }

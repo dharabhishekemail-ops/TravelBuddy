@@ -2373,4 +2373,219 @@ class AppLocalizationsTr extends AppLocalizations {
   String travelerChildAgeShort(int age) {
     return '$age yaş';
   }
+
+  @override
+  String get staysTitle => 'Oteller';
+
+  @override
+  String get staysWhere => 'Nerede kalınacak';
+
+  @override
+  String get staysChoosePlace => 'Bir şehir veya bölge seçin';
+
+  @override
+  String get staysSearch => 'Otel ara';
+
+  @override
+  String get staysNeedPlace => 'Nerede kalmak istediğinizi seçin.';
+
+  @override
+  String get staysTooLong => 'Bir konaklama en fazla 30 gece olabilir.';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => 'Oda sayısı';
+
+  @override
+  String get staysPaidToProvider =>
+      'Fiyatlar doğrudan otellerden, tüm konaklama için gelir. Ödeme, rezervasyon ortağımız aracılığıyla otele gider.';
+
+  @override
+  String get staysSearching => 'Otellere fiyat soruluyor…';
+
+  @override
+  String get staysTestMode =>
+      'Test modu: sağlayıcının test sistemindeki örnek oteller. Gerçekte hiçbir şey rezerve edilmez veya ücretlendirilmez.';
+
+  @override
+  String get staysSortRating => 'En yüksek puanlı';
+
+  @override
+  String get staysNone =>
+      'Bu tarihlerde burada otel bulunamadı. Başka tarihler veya yakın bir bölge deneyin.';
+
+  @override
+  String get staysOpenBookingCom => 'Booking.com\'u aç';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights gece için toplam, vergiler dahil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '+ $amount otelde';
+  }
+
+  @override
+  String staysStars(int count) {
+    return '$count yıldızlı otel';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yorum',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => 'Oda seçin';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return 'Giriş $time itibarıyla';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return 'Çıkış en geç $time';
+  }
+
+  @override
+  String get staysNoRooms =>
+      'Bu tarihlerde boş oda kalmadı. Başka tarihler veya başka bir otel deneyin.';
+
+  @override
+  String get staysRoom => 'Oda';
+
+  @override
+  String get staysLocalTimes => 'Saatler telefonunuzun saat diliminde.';
+
+  @override
+  String get staysRoomOnly => 'Sadece oda';
+
+  @override
+  String get staysBreakfast => 'Kahvaltı dahil';
+
+  @override
+  String get staysHalfBoard => 'Kahvaltı ve akşam yemeği dahil';
+
+  @override
+  String get staysFullBoard => 'Tüm öğünler dahil';
+
+  @override
+  String get staysAllInclusive => 'Her şey dahil';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return '$when tarihine kadar ücretsiz iptal';
+  }
+
+  @override
+  String get staysPartRefund => 'Kısmen iade edilebilir';
+
+  @override
+  String get staysNoRefund => 'İade edilemez';
+
+  @override
+  String get staysPayAtHotel => 'Otelde ödeme';
+
+  @override
+  String get staysChoose => 'Bu odayı seç';
+
+  @override
+  String get staysYourStay => 'Konaklamanız';
+
+  @override
+  String get staysCancellation => 'İptal';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return '$when öncesi iptalde $amount iade';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return 'Ayrıca otelde $amount ödenir (örneğin şehir vergisi)';
+  }
+
+  @override
+  String get staysChecking => 'Fiyat otelle kontrol ediliyor…';
+
+  @override
+  String staysChecked(String time) {
+    return 'Fiyat otelle $time saatinde kontrol edildi';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'TravelBuddy içinde rezervasyon yakında açılıyor. O zamana kadar bu odayı Booking.com\'da ayırtın; tarihleriniz ve misafirleriniz dolu.';
+
+  @override
+  String get staysPayAtHotelNote =>
+      'Bu fiyat otelde ödenir, bu yüzden otelle ayırtılır: Booking.com\'da tarihleriniz ve misafirleriniz dolu.';
+
+  @override
+  String get staysLeadGuest => 'Misafir';
+
+  @override
+  String get staysLeadGuestHint =>
+      'Oda bu isme ayırtılır. Giriş için aynı isimde bir kimlik getirin.';
+
+  @override
+  String get staysRequests => 'Otelden istekler (isteğe bağlı)';
+
+  @override
+  String get staysRequestsHint =>
+      'Örneğin sessiz bir oda veya geç varış. Sağlık bilgisi yazmayın.';
+
+  @override
+  String get staysAccept =>
+      'İsmi ve tarihleri kontrol ettim, otelin iptal koşullarını kabul ediyorum.';
+
+  @override
+  String get staysAcceptFirst =>
+      'İsmi, tarihleri ve iptal koşullarını onaylamak için kutuyu işaretleyin.';
+
+  @override
+  String get staysOtherRooms => 'Diğer odalar';
+
+  @override
+  String get staysBooking => 'Otelle rezervasyon yapılıyor…';
+
+  @override
+  String get staysReferenceHint =>
+      'Girişte gösterin ve otelle rezervasyonu yönetmek için kullanın.';
+
+  @override
+  String get staysTestBooking =>
+      'Test rezervasyonu: gerçek bir rezervasyon değil.';
 }

@@ -41,18 +41,18 @@ test('live conversation is off unless explicitly on, and caps default to none', 
     ipTokenCap: 0, ipInstallCap: 0, faceEnabled: false, faceDailyCap: 0, faceInstallCap: 0, faceSeconds: 0,
     placesEnabled: false, placesDailyCap: 0, placesInstallCap: 0, routesEnabled: false, routesDailyCap: 0,
     routesInstallCap: 0, travelEnabled: false, travelBooking: false, travelTest: false, travelSearchDailyCap: 0,
-    travelSearchInstallCap: 0, travelBookInstallCap: 0 });
+    travelSearchInstallCap: 0, travelBookInstallCap: 0, staysEnabled: false });
   for (const value of [undefined, '', 'yes', 'TRUE', 'false']) {
     const res = await askToken(env({ LIVE_ENABLED: value }), fakeGoogle());
     assert.equal(res.status, 503, String(value));
   }
   assert.deepEqual(await (await handle(req('GET', '/v1/config'), env())).json(),
     { live: { enabled: true, model: 'gemini-4-live' }, face: { enabled: true }, places: { enabled: false },
-      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false } });
+      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false } });
   assert.deepEqual(await (await handle(req('GET', '/v1/config'),
     env({ LIVE_ENABLED: 'false', FACE_ENABLED: 'false' }))).json(),
     { live: { enabled: false, model: 'gemini-4-live' }, face: { enabled: false }, places: { enabled: false },
-      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false } });
+      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false } });
 });
 
 test('the shipped configuration: live voice and face on for testing, with the agreed limits', async () => {

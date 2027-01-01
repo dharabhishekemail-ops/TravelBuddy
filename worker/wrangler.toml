@@ -54,6 +54,8 @@ ROUTES_INSTALL_DAILY = "50"
 # the Duffel balance, which with a live token is real money.  Live searches cost USD 0.005 each beyond 1,500 per
 # order a month, so they are capped per day.
 TRAVEL_ENABLED = "false"
+# Hotels: Duffel grants Stays access on request, separately; "true" only once it has.
+STAYS_ENABLED = "false"
 TRAVEL_SEARCH_DAILY = "200"
 TRAVEL_SEARCH_INSTALL_DAILY = "30"
 TRAVEL_BOOK_INSTALL_DAILY = "3"

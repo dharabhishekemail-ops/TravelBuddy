@@ -21,6 +21,9 @@ import '../widgets/tb_notice.dart';
 import '../widgets/tb_page.dart';
 import '../widgets/tb_rows.dart';
 import 'flights.dart';
+import 'stays.dart';
+
+part 'stay_screens.dart';
 
 // ---- formatting -------------------------------------------------------------------------------
 
@@ -507,8 +510,11 @@ class _ChildAge extends StatelessWidget {
 
 /// An airport or a city, found as the traveler types.
 class FlightPlacePicker extends StatefulWidget {
-  const FlightPlacePicker({super.key, required this.from});
+  const FlightPlacePicker({super.key, required this.from, this.stays = false});
   final bool from;
+
+  /// Picking where to stay: the hotel supply's places, each with a point.
+  final bool stays;
 
   @override
   State<FlightPlacePicker> createState() => _FlightPlacePickerState();
@@ -544,12 +550,14 @@ class _FlightPlacePickerState extends State<FlightPlacePicker> {
   }
 
   Future<void> _look(String q) async {
-    final supply = flightSupply;
-    if (supply == null) return;
+    final Future<List<FlightPlace>> Function(String)? lookup = widget.stays
+        ? staySupply?.places
+        : flightSupply?.places;
+    if (lookup == null) return;
     final asked = ++_asked;
     setState(() => _looking = true);
     try {
-      final got = await supply.places(q);
+      final got = await lookup(q);
       if (!mounted || asked != _asked) return;
       setState(() {
         _found = got;
@@ -572,7 +580,13 @@ class _FlightPlacePickerState extends State<FlightPlacePicker> {
     final q = _query.text.trim();
     return Scaffold(
       appBar: AppBar(
-        title: PageTitle(widget.from ? l.flightsFrom : l.flightsTo),
+        title: PageTitle(
+          widget.stays
+              ? l.staysWhere
+              : widget.from
+              ? l.flightsFrom
+              : l.flightsTo,
+        ),
       ),
       body: PageColumn(
         child: ListView(

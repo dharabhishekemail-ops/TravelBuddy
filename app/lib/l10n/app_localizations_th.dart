@@ -2357,4 +2357,217 @@ class AppLocalizationsTh extends AppLocalizations {
   String travelerChildAgeShort(int age) {
     return '$age ปี';
   }
+
+  @override
+  String get staysTitle => 'โรงแรม';
+
+  @override
+  String get staysWhere => 'ที่พัก';
+
+  @override
+  String get staysChoosePlace => 'เลือกเมืองหรือย่าน';
+
+  @override
+  String get staysSearch => 'ค้นหาโรงแรม';
+
+  @override
+  String get staysNeedPlace => 'เลือกที่ที่คุณอยากพัก';
+
+  @override
+  String get staysTooLong => 'เข้าพักได้สูงสุด 30 คืน';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count คืน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ห้อง',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => 'จำนวนห้อง';
+
+  @override
+  String get staysPaidToProvider =>
+      'ราคามาจากโรงแรมโดยตรง สำหรับการเข้าพักทั้งหมด การชำระเงินส่งถึงโรงแรมผ่านพาร์ตเนอร์การจองของเรา';
+
+  @override
+  String get staysSearching => 'กำลังสอบถามราคาจากโรงแรม…';
+
+  @override
+  String get staysTestMode =>
+      'โหมดทดสอบ: โรงแรมตัวอย่างจากระบบทดสอบของผู้ให้บริการ ไม่มีการจองหรือเรียกเก็บเงินจริง';
+
+  @override
+  String get staysSortRating => 'คะแนนดีที่สุด';
+
+  @override
+  String get staysNone =>
+      'ไม่พบโรงแรมที่นี่ในวันที่นี้ ลองวันอื่นหรือย่านใกล้เคียง';
+
+  @override
+  String get staysOpenBookingCom => 'เปิด Booking.com';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: 'รวม $nights คืน รวมภาษีแล้ว',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '+ $amount ที่โรงแรม';
+  }
+
+  @override
+  String staysStars(int count) {
+    return 'โรงแรม $count ดาว';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count รีวิว',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => 'เลือกห้อง';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return 'เช็กอินตั้งแต่ $time';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return 'เช็กเอาต์ภายใน $time';
+  }
+
+  @override
+  String get staysNoRooms =>
+      'ไม่มีห้องว่างในวันที่นี้ ลองวันอื่นหรือโรงแรมอื่น';
+
+  @override
+  String get staysRoom => 'ห้องพัก';
+
+  @override
+  String get staysLocalTimes => 'เวลาแสดงตามเขตเวลาของโทรศัพท์คุณ';
+
+  @override
+  String get staysRoomOnly => 'เฉพาะห้องพัก';
+
+  @override
+  String get staysBreakfast => 'รวมอาหารเช้า';
+
+  @override
+  String get staysHalfBoard => 'รวมอาหารเช้าและเย็น';
+
+  @override
+  String get staysFullBoard => 'รวมอาหารทุกมื้อ';
+
+  @override
+  String get staysAllInclusive => 'ออลอินคลูซีฟ';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return 'ยกเลิกฟรีถึง $when';
+  }
+
+  @override
+  String get staysPartRefund => 'คืนเงินได้บางส่วน';
+
+  @override
+  String get staysNoRefund => 'คืนเงินไม่ได้';
+
+  @override
+  String get staysPayAtHotel => 'ชำระที่โรงแรม';
+
+  @override
+  String get staysChoose => 'เลือกห้องนี้';
+
+  @override
+  String get staysYourStay => 'การเข้าพักของคุณ';
+
+  @override
+  String get staysCancellation => 'การยกเลิก';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return 'คืน $amount หากยกเลิกก่อน $when';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return 'บวก $amount ชำระที่โรงแรม (เช่น ภาษีเมือง)';
+  }
+
+  @override
+  String get staysChecking => 'กำลังตรวจสอบราคากับโรงแรม…';
+
+  @override
+  String staysChecked(String time) {
+    return 'ตรวจสอบราคากับโรงแรมเมื่อ $time';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'การจองใน TravelBuddy จะเปิดเร็ว ๆ นี้ ระหว่างนี้จองห้องนี้ใน Booking.com ได้ วันที่และผู้เข้าพักกรอกไว้ให้แล้ว';
+
+  @override
+  String get staysPayAtHotelNote =>
+      'ราคานี้ชำระที่โรงแรม จึงต้องจองกับโรงแรม: Booking.com กรอกวันที่และผู้เข้าพักไว้ให้แล้ว';
+
+  @override
+  String get staysLeadGuest => 'ผู้เข้าพัก';
+
+  @override
+  String get staysLeadGuestHint =>
+      'ห้องจะจองในชื่อนี้ โปรดนำบัตรที่ชื่อตรงกันมาเช็กอิน';
+
+  @override
+  String get staysRequests => 'คำขอถึงโรงแรม (ไม่บังคับ)';
+
+  @override
+  String get staysRequestsHint =>
+      'เช่น ห้องเงียบ หรือมาถึงดึก ไม่ต้องใส่ข้อมูลสุขภาพ';
+
+  @override
+  String get staysAccept =>
+      'ฉันตรวจสอบชื่อและวันที่แล้ว และยอมรับเงื่อนไขการยกเลิกของโรงแรม';
+
+  @override
+  String get staysAcceptFirst =>
+      'ติ๊กช่องเพื่อยืนยันชื่อ วันที่ และเงื่อนไขการยกเลิก';
+
+  @override
+  String get staysOtherRooms => 'ห้องอื่น';
+
+  @override
+  String get staysBooking => 'กำลังจองกับโรงแรม…';
+
+  @override
+  String get staysReferenceHint => 'แสดงตอนเช็กอินและใช้จัดการการจองกับโรงแรม';
+
+  @override
+  String get staysTestBooking => 'การจองทดสอบ: ไม่ใช่การจองจริง';
 }

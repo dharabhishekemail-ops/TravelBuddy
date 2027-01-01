@@ -157,6 +157,137 @@ final workflowSteps = <StepDef>[
       }
     },
   ),
+  // ---- Lina books hotels (WP-39), against a stand-in for the provider.
+  StepDef(
+    RegExp(
+      r"^hotel booking is on in the provider's test mode with hotels in Moscow$",
+    ),
+    (t, a) async {
+      staySupply = FakeStays();
+      stayState.search = null;
+      addTearDown(() => staySupply = null);
+    },
+  ),
+  StepDef(
+    RegExp(r'^a family trip to (\w+) called "(.+)" with a child of (\d+)$'),
+    (t, a) async {
+      final now = DateTime.now();
+      CalendarDate day(int n) => CalendarDate.fromDateTime(
+        DateTime.utc(now.year, now.month, now.day + n),
+      );
+      final partner = await w.trips.addTraveler(name: 'Karim');
+      final kid = await w.trips.addTraveler(
+        name: 'Sofia',
+        childAge: int.parse(a[2]),
+      );
+      final trip = await w.trips.createTrip(
+        title: a[1],
+        destination: 'RU',
+        place: a[0],
+        start: day(10),
+        end: day(13),
+      );
+      await w.trips.updateTrip(
+        trip.copyWith(travelerIds: [...trip.travelerIds, partner.id, kid.id]),
+      );
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^the hotel search shows "(.+)" for (\d+) nights with (\d+) adults and a child of (\d+)$',
+    ),
+    (t, a) async {
+      expect(find.byType(StaySearchScreen), findsOneWidget);
+      await expectVisible(t, a[0]);
+      await expectVisible(t, '${a[1]} nights');
+      final count = t.widget<Text>(find.byKey(const Key('stays-adults-count')));
+      expect(count.data, a[2]);
+      expect(find.byKey(const Key('stays-child-0')), findsOneWidget);
+      expect(find.byKey(const Key('stays-child-1')), findsNothing);
+      expect(
+        t
+            .widget<DropdownButton<int>>(
+              find.descendant(
+                of: find.byKey(const Key('stays-child-0')),
+                matching: find.byType(DropdownButton<int>),
+              ),
+            )
+            .value,
+        int.parse(a[3]),
+      );
+    },
+  ),
+  StepDef(RegExp(r'^I search hotels and open "(.+)"$'), (t, a) async {
+    await t.tap(find.byKey(const Key('stays-search')));
+    await t.pumpAndSettle();
+    final s = (staySupply! as FakeStays).searches.single;
+    expect(s.adults, 2);
+    expect(s.childAges, [7]);
+    await t.tap(find.text(a[0]));
+    await t.pumpAndSettle();
+    await expectVisible(t, a[0]);
+  }),
+  StepDef(RegExp(r'^I choose the room with breakfast and free cancellation$'), (
+    t,
+    a,
+  ) async {
+    const key = Key('stay-choose-rat_0000FLEX01');
+    await _show(t, key);
+    await t.tap(find.byKey(key));
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(
+      r'^I see "Total to pay" with "(.+)", what is paid at the hotel and the free cancellation$',
+    ),
+    (t, a) async {
+      await expectVisible(t, 'Total to pay');
+      expect(
+        t.widget<Text>(find.byKey(const Key('stays-checkout-total'))).data,
+        a[0],
+      );
+      expect(find.byKey(const Key('stays-due-at-hotel')), findsOneWidget);
+      expect(find.byKey(const Key('stays-checked')), findsOneWidget);
+      await _show(t, const Key('stays-refund'));
+      expect(find.textContaining('Free cancellation until'), findsWidgets);
+    },
+  ),
+  StepDef(RegExp(r'^nothing has been booked at the hotel$'), (t, a) async {
+    expect((staySupply! as FakeStays).booked, isEmpty);
+    expect(w.wallet.records, isEmpty);
+  }),
+  StepDef(
+    RegExp(
+      r'^I enter the guest "(.+)" "(.+)" with "(.+)", accept the terms and tap Book$',
+    ),
+    (t, a) async {
+      Future<void> show(String key) => _show(t, Key(key));
+
+      await show('stays-given');
+      await t.enterText(find.byKey(const Key('stays-given')), a[0]);
+      await t.enterText(find.byKey(const Key('stays-family')), a[1]);
+      await show('stays-email');
+      await t.enterText(find.byKey(const Key('stays-email')), 'n@example.com');
+      await show('stays-phone');
+      await t.enterText(find.byKey(const Key('stays-phone')), a[2]);
+      await show('stays-accept');
+      await t.tap(find.byKey(const Key('stays-accept')));
+      await t.pump();
+      expect((staySupply! as FakeStays).booked, isEmpty);
+      await t.tap(find.byKey(const Key('stays-book')));
+      await t.pumpAndSettle();
+      final (_, guests, _, phone, _) = (staySupply! as FakeStays).booked.single;
+      expect(guests.single.familyName, a[1]);
+      expect(phone, a[2]);
+    },
+  ),
+  StepDef(RegExp(r'''^I see the hotel's reference "(\w+)"$'''), (t, a) async {
+    await expectVisible(t, "You're booked");
+    final ref = t.widget<SelectableText>(
+      find.byKey(const Key('stays-reference')),
+    );
+    expect(ref.data, a[0]);
+  }),
   StepDef(RegExp(r'^nothing has been booked$'), (t, a) async {
     expect((flightSupply! as FakeSupply).booked, isEmpty);
     expect(w.wallet.records, isEmpty);

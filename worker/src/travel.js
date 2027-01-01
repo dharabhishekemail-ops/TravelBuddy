@@ -155,8 +155,14 @@ async function duffel(token, f, method, path, body) {
   // The provider's own error codes say what the traveler can do; its messages are not passed on (they may
   // carry details meant for us).
   const codes = Array.isArray(json?.errors) ? json.errors.map((e) => e?.code).filter(Boolean) : [];
-  if (codes.includes('offer_no_longer_available') || codes.includes('offer_expired')) {
-    throw new TravelError(409, 'offer-gone', 'That fare is no longer available. Search again for current fares.');
+  if (codes.some((c) => ['offer_no_longer_available', 'offer_expired', 'rate_unavailable',
+    'result_no_longer_available'].includes(c))) {
+    throw new TravelError(409, 'offer-gone', 'That price is no longer available. Search again for current prices.');
+  }
+  // A stay booking already made or still being made for this quote: never book it twice.
+  if (codes.some((c) => ['booking_already_attempted', 'booking_already_confirmed',
+    'booking_exists_for_specified_quote'].includes(c))) {
+    throw new TravelError(409, 'booking-pending', 'This booking is already made or still being confirmed.');
   }
   if (codes.includes('price_changed')) {
     throw new TravelError(409, 'price-changed', 'The fare changed. Review the new price before booking.');
@@ -173,6 +179,7 @@ async function duffel(token, f, method, path, body) {
 }
 
 const str = (v) => (typeof v === 'string' && v.length > 0 ? v : null);
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const place = (p) => ({ code: str(p?.iata_code) ?? '', name: str(p?.name) ?? '', city: str(p?.city_name) ?? str(p?.city?.name) });
 
 /** Duffel's offer, cut to what the traveler is shown and what booking needs. */
@@ -241,8 +248,14 @@ export function duffelSupply(token, f) {
       return (Array.isArray(data) ? data : [])
         .filter((p) => str(p?.iata_code) && (p.type === 'airport' || p.type === 'city'))
         .slice(0, 8)
-        .map((p) => ({ code: p.iata_code, name: str(p.name) ?? p.iata_code, type: p.type,
-          city: str(p.city_name) ?? (p.type === 'city' ? str(p.name) : null), country: str(p.iata_country_code) }));
+        .map((p) => {
+          // Where hotels are searched around: the place's own point, else its first airport's.
+          const at = [p, ...(Array.isArray(p.airports) ? p.airports : [])]
+            .find((x) => num(x?.latitude) !== null && num(x?.longitude) !== null);
+          return { code: p.iata_code, name: str(p.name) ?? p.iata_code, type: p.type,
+            city: str(p.city_name) ?? (p.type === 'city' ? str(p.name) : null), country: str(p.iata_country_code),
+            lat: at ? num(at.latitude) : null, lng: at ? num(at.longitude) : null };
+        });
     },
 
     async searchFlights(s) {
@@ -295,6 +308,217 @@ export function duffelSupply(token, f) {
         bookingReference: str(data.booking_reference) ?? '',
         total: { amount, currency },
         offer,
+      };
+    },
+  };
+}
+
+// ---- Stays (hotels) -------------------------------------------------------------------------------------------
+// Duffel Stays, v2 (read 1-Jan-2027: /stays/search, /stays/search_results/{id}/actions/fetch_all_rates,
+// /stays/quotes, /stays/bookings).  Duffel grants Stays access on request, separately from flights.  Only rates
+// payable now from the Duffel balance are offered for booking in the app; hotel photos are not passed on until
+// Duffel's terms for showing them have been checked.
+
+export const MAX_STAYS = 30;
+const RESULT_ID = /^srr_[A-Za-z0-9]{6,60}$/;
+const RATE_ID = /^rat_[A-Za-z0-9]{6,80}$/;
+const QUOTE_ID = /^quo_[A-Za-z0-9]{6,60}$/;
+
+export function checkStaySearch(body, today) {
+  const lat = body?.lat;
+  const lng = body?.lng;
+  if (typeof lat !== 'number' || lat < -90 || lat > 90) throw bad('lat must be a latitude.');
+  if (typeof lng !== 'number' || lng < -180 || lng > 180) throw bad('lng must be a longitude.');
+  const radius = body.radius ?? 5;
+  if (typeof radius !== 'number' || radius < 1 || radius > 50) throw bad('radius must be 1 to 50 km.');
+  if (!isDay(body.checkIn) || body.checkIn < today) throw bad('checkIn must be today or later.');
+  if (!isDay(body.checkOut) || body.checkOut <= body.checkIn) throw bad('checkOut must be after checkIn.');
+  const nights = (Date.parse(body.checkOut) - Date.parse(body.checkIn)) / 86400000;
+  if (nights > 30) throw bad('a stay is at most 30 nights.');
+  const lastDay = new Date(Date.parse(today) + 330 * 86400000).toISOString().slice(0, 10);
+  if (body.checkIn > lastDay) throw bad('checkIn must be within 330 days.');
+  const rooms = body.rooms ?? 1;
+  if (!Number.isInteger(rooms) || rooms < 1 || rooms > 4) throw bad('rooms must be 1 to 4.');
+  const adults = body.adults;
+  if (!Number.isInteger(adults) || adults < rooms || adults > 8) throw bad('adults must be rooms to 8.');
+  const children = body.childAges ?? [];
+  if (!Array.isArray(children) || children.length > 6 ||
+      !children.every((a) => Number.isInteger(a) && a >= 0 && a <= 17)) {
+    throw bad('childAges must be up to 6 ages from 0 to 17.');
+  }
+  return { lat, lng, radius, checkIn: body.checkIn, checkOut: body.checkOut, rooms, adults, childAges: children };
+}
+
+export function checkStayResult(body) {
+  if (typeof body?.resultId !== 'string' || !RESULT_ID.test(body.resultId)) throw bad('resultId is not a stay.');
+  return { resultId: body.resultId };
+}
+
+export function checkStayRate(body) {
+  if (typeof body?.rateId !== 'string' || !RATE_ID.test(body.rateId)) throw bad('rateId is not a rate.');
+  return { rateId: body.rateId };
+}
+
+export function checkStayBooking(body) {
+  if (typeof body?.quoteId !== 'string' || !QUOTE_ID.test(body.quoteId)) throw bad('quoteId is not a quote.');
+  if (typeof body.amount !== 'string' || !AMOUNT.test(body.amount)) throw bad('amount must be a decimal string.');
+  if (typeof body.currency !== 'string' || !CURRENCY.test(body.currency)) throw bad('currency must be ISO 4217.');
+  const guests = body.guests;
+  if (!Array.isArray(guests) || guests.length < 1 || guests.length > 8) throw bad('guests must be 1 to 8 people.');
+  const out = guests.map((g, i) => {
+    if (!nameOk(g?.givenName) || !nameOk(g?.familyName)) throw bad(`guest ${i + 1} needs a given and family name.`);
+    return { given_name: g.givenName.trim(), family_name: g.familyName.trim() };
+  });
+  const email = typeof body.email === 'string' ? body.email.trim() : '';
+  if (!EMAIL.test(email)) throw bad('email is not an email address.');
+  const phone = typeof body.phone === 'string' ? body.phone.replace(/[\s()-]/g, '') : '';
+  if (!PHONE.test(phone)) throw bad('phone must be +country code and number.');
+  const requests = body.requests ?? '';
+  if (typeof requests !== 'string' || requests.length > 500) throw bad('requests must be at most 500 characters.');
+  return { quoteId: body.quoteId, amount: body.amount, currency: body.currency, guests: out, email, phone,
+    requests: requests.trim() };
+}
+
+const money = (amount, currency) => (str(amount) && str(currency) ? { amount, currency } : null);
+
+function stayPlace(a) {
+  const address = a?.location?.address ?? {};
+  const at = a?.location?.geographic_coordinates ?? {};
+  const info = a?.check_in_information ?? {};
+  return {
+    hotelId: str(a?.id) ?? '',
+    name: str(a?.name) ?? '',
+    stars: Number.isInteger(a?.rating) ? a.rating : null,
+    reviewScore: num(a?.review_score),
+    reviewCount: Number.isInteger(a?.review_count) ? a.review_count : null,
+    address: [str(address.line_one), str(address.city_name), str(address.postal_code)].filter(Boolean).join(', '),
+    countryCode: str(address.country_code),
+    lat: num(at.latitude),
+    lng: num(at.longitude),
+    checkInAfter: str(info.check_in_after_time),
+    checkOutBefore: str(info.check_out_before_time),
+    phone: str(a?.phone_number),
+  };
+}
+
+export function normalizeStay(r) {
+  const cheapest = money(r?.cheapest_rate_total_amount, r?.cheapest_rate_currency);
+  if (!str(r?.id) || !cheapest || !str(r?.accommodation?.name)) return null;
+  return {
+    id: r.id,
+    ...stayPlace(r.accommodation),
+    cheapest,
+    dueAtProperty: money(r.cheapest_rate_due_at_accommodation_amount, r.cheapest_rate_due_at_accommodation_currency),
+    checkIn: str(r.check_in_date),
+    checkOut: str(r.check_out_date),
+    expiresAt: str(r.expires_at),
+  };
+}
+
+export function normalizeRate(rate) {
+  const total = money(rate?.total_amount, rate?.total_currency);
+  if (!str(rate?.id) || !total) return null;
+  const methods = (Array.isArray(rate.available_payment_methods) ? rate.available_payment_methods : []).flat();
+  return {
+    id: rate.id,
+    name: str(rate.name),
+    total,
+    tax: money(rate.tax_amount, rate.tax_currency),
+    fee: money(rate.fee_amount, rate.fee_currency),
+    dueAtProperty: money(rate.due_at_accommodation_amount, rate.due_at_accommodation_currency),
+    board: str(rate.board_type) ?? 'room_only',
+    payNow: rate.payment_type === 'pay_now',
+    // Booked in the app only when payable now from the balance; otherwise shown, with the hotel's own terms.
+    bookable: rate.payment_type === 'pay_now' && methods.includes('balance'),
+    cancellation: (Array.isArray(rate.cancellation_timeline) ? rate.cancellation_timeline : [])
+      .map((c) => ({ refund: money(c?.refund_amount, c?.currency ?? rate.total_currency), before: str(c?.before) }))
+      .filter((c) => c.refund && c.before),
+    conditions: (Array.isArray(rate.conditions) ? rate.conditions : [])
+      .map((c) => ({ title: str(c?.title) ?? '', text: str(c?.description) ?? '' }))
+      .filter((c) => c.title || c.text),
+    expiresAt: str(rate.expires_at),
+  };
+}
+
+function normalizeQuote(q) {
+  const total = money(q?.total_amount, q?.total_currency);
+  if (!str(q?.id) || !total) return null;
+  return {
+    id: q.id,
+    total,
+    tax: money(q.tax_amount, q.tax_currency),
+    fee: money(q.fee_amount, q.fee_currency),
+    dueAtProperty: money(q.due_at_accommodation_amount, q.due_at_accommodation_currency),
+    deposit: money(q.deposit_amount, q.deposit_currency),
+    checkIn: str(q.check_in_date),
+    checkOut: str(q.check_out_date),
+    rooms: Number.isInteger(q.rooms) ? q.rooms : 1,
+    hotel: stayPlace(q.accommodation),
+  };
+}
+
+export function duffelStays(token, f) {
+  const call = (method, path, body) => duffel(token, f, method, path, body);
+  return {
+    async searchStays(s) {
+      const guests = [
+        ...Array.from({ length: s.adults }, () => ({ type: 'adult' })),
+        ...s.childAges.map((age) => ({ type: 'child', age })),
+      ];
+      const data = await call('POST', '/stays/search', {
+        location: { radius: s.radius, geographic_coordinates: { latitude: s.lat, longitude: s.lng } },
+        check_in_date: s.checkIn,
+        check_out_date: s.checkOut,
+        rooms: s.rooms,
+        guests,
+      });
+      const found = (Array.isArray(data.results) ? data.results : []).map(normalizeStay).filter(Boolean);
+      found.sort((a, b) => Number(a.cheapest.amount) - Number(b.cheapest.amount));
+      return { stays: found.slice(0, MAX_STAYS) };
+    },
+
+    async stayRates({ resultId }) {
+      const data = await call('POST', `/stays/search_results/${resultId}/actions/fetch_all_rates`);
+      const stay = normalizeStay(data);
+      if (!stay) throw new TravelError(502, 'travel-unavailable', 'The provider sent a stay we cannot read.');
+      const rooms = (Array.isArray(data.accommodation?.rooms) ? data.accommodation.rooms : [])
+        .map((r) => ({
+          name: str(r?.name) ?? '',
+          beds: (Array.isArray(r?.beds) ? r.beds : [])
+            .filter((b) => str(b?.type) && Number.isInteger(b?.count))
+            .map((b) => ({ type: b.type, count: b.count })),
+          rates: (Array.isArray(r?.rates) ? r.rates : []).map(normalizeRate).filter(Boolean)
+            .sort((a, b) => Number(a.total.amount) - Number(b.total.amount)),
+        }))
+        .filter((r) => r.rates.length > 0)
+        .sort((a, b) => Number(a.rates[0].total.amount) - Number(b.rates[0].total.amount));
+      return { stay, rooms };
+    },
+
+    async quote({ rateId }) {
+      const quote = normalizeQuote(await call('POST', '/stays/quotes', { rate_id: rateId }));
+      if (!quote) throw new TravelError(502, 'travel-unavailable', 'The provider sent a price we cannot read.');
+      return { quote };
+    },
+
+    async bookStay(b) {
+      // Checked again first: the booking goes in only at the price the traveler agreed to.
+      const quote = normalizeQuote(await call('GET', `/stays/quotes/${b.quoteId}`));
+      if (!quote) throw new TravelError(502, 'travel-unavailable', 'The provider sent a price we cannot read.');
+      if (quote.total.amount !== b.amount || quote.total.currency !== b.currency) {
+        throw new TravelError(409, 'price-changed', 'The price changed. Review the new price before booking.');
+      }
+      const req = { quote_id: b.quoteId, guests: b.guests, email: b.email, phone_number: b.phone };
+      if (b.requests) req.accommodation_special_requests = b.requests;
+      // No payment object: Duffel takes the balance (test balance only; see the route).
+      const data = await call('POST', '/stays/bookings', req);
+      return {
+        bookingId: str(data.id) ?? '',
+        // A booking Duffel accepted but has not confirmed yet carries no reference: the app says so.
+        bookingReference: data.status === 'confirmed' ? (str(data.reference) ?? '') : '',
+        status: str(data.status) ?? 'pending',
+        total: quote.total,
+        quote,
       };
     },
   };

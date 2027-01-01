@@ -2374,4 +2374,219 @@ class AppLocalizationsId extends AppLocalizations {
   String travelerChildAgeShort(int age) {
     return '$age tahun';
   }
+
+  @override
+  String get staysTitle => 'Hotel';
+
+  @override
+  String get staysWhere => 'Tempat menginap';
+
+  @override
+  String get staysChoosePlace => 'Pilih kota atau area';
+
+  @override
+  String get staysSearch => 'Cari hotel';
+
+  @override
+  String get staysNeedPlace => 'Pilih tempat Anda ingin menginap.';
+
+  @override
+  String get staysTooLong => 'Menginap paling lama 30 malam.';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count malam',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kamar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => 'Kamar';
+
+  @override
+  String get staysPaidToProvider =>
+      'Harga datang langsung dari hotel, untuk seluruh masa menginap. Pembayaran diteruskan ke hotel melalui mitra pemesanan kami.';
+
+  @override
+  String get staysSearching => 'Menanyakan harga ke hotel…';
+
+  @override
+  String get staysTestMode =>
+      'Mode uji: hotel contoh dari sistem uji penyedia. Tidak ada yang benar-benar dipesan atau ditagih.';
+
+  @override
+  String get staysSortRating => 'Nilai terbaik';
+
+  @override
+  String get staysNone =>
+      'Tidak ada hotel di sini untuk tanggal ini. Coba tanggal lain atau area terdekat.';
+
+  @override
+  String get staysOpenBookingCom => 'Buka Booking.com';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: 'Total untuk $nights malam, termasuk pajak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '+ $amount di hotel';
+  }
+
+  @override
+  String staysStars(int count) {
+    return 'Hotel bintang $count';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ulasan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => 'Pilih kamar';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return 'Check-in mulai $time';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return 'Check-out paling lambat $time';
+  }
+
+  @override
+  String get staysNoRooms =>
+      'Tidak ada kamar tersisa untuk tanggal ini. Coba tanggal lain atau hotel lain.';
+
+  @override
+  String get staysRoom => 'Kamar';
+
+  @override
+  String get staysLocalTimes =>
+      'Waktu ditampilkan dalam zona waktu ponsel Anda.';
+
+  @override
+  String get staysRoomOnly => 'Hanya kamar';
+
+  @override
+  String get staysBreakfast => 'Termasuk sarapan';
+
+  @override
+  String get staysHalfBoard => 'Termasuk sarapan dan makan malam';
+
+  @override
+  String get staysFullBoard => 'Termasuk semua makan';
+
+  @override
+  String get staysAllInclusive => 'Semua termasuk';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return 'Pembatalan gratis hingga $when';
+  }
+
+  @override
+  String get staysPartRefund => 'Dapat dikembalikan sebagian';
+
+  @override
+  String get staysNoRefund => 'Tidak dapat dikembalikan';
+
+  @override
+  String get staysPayAtHotel => 'Bayar di hotel';
+
+  @override
+  String get staysChoose => 'Pilih kamar ini';
+
+  @override
+  String get staysYourStay => 'Masa menginap Anda';
+
+  @override
+  String get staysCancellation => 'Pembatalan';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return '$amount kembali jika dibatalkan sebelum $when';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return 'Ditambah $amount dibayar di hotel (misalnya pajak kota)';
+  }
+
+  @override
+  String get staysChecking => 'Memeriksa harga dengan hotel…';
+
+  @override
+  String staysChecked(String time) {
+    return 'Harga diperiksa dengan hotel pukul $time';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'Pemesanan di dalam TravelBuddy segera dibuka. Sementara itu, pesan kamar ini di Booking.com; tanggal dan tamu Anda sudah terisi.';
+
+  @override
+  String get staysPayAtHotelNote =>
+      'Tarif ini dibayar di hotel, jadi dipesan langsung dengan hotel: Booking.com sudah berisi tanggal dan tamu Anda.';
+
+  @override
+  String get staysLeadGuest => 'Tamu';
+
+  @override
+  String get staysLeadGuestHint =>
+      'Kamar dipesan atas nama ini. Bawa identitas yang sesuai untuk check-in.';
+
+  @override
+  String get staysRequests => 'Permintaan untuk hotel (opsional)';
+
+  @override
+  String get staysRequestsHint =>
+      'Misalnya kamar yang tenang atau tiba larut. Tanpa info kesehatan.';
+
+  @override
+  String get staysAccept =>
+      'Saya sudah memeriksa nama dan tanggal dan menerima ketentuan pembatalan hotel.';
+
+  @override
+  String get staysAcceptFirst =>
+      'Centang kotak untuk mengonfirmasi nama, tanggal, dan ketentuan pembatalan.';
+
+  @override
+  String get staysOtherRooms => 'Kamar lain';
+
+  @override
+  String get staysBooking => 'Memesan dengan hotel…';
+
+  @override
+  String get staysReferenceHint =>
+      'Tunjukkan saat check-in dan gunakan untuk mengelola pemesanan dengan hotel.';
+
+  @override
+  String get staysTestBooking => 'Pemesanan uji: bukan reservasi sungguhan.';
 }

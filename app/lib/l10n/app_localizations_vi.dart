@@ -2368,4 +2368,218 @@ class AppLocalizationsVi extends AppLocalizations {
   String travelerChildAgeShort(int age) {
     return '$age tuổi';
   }
+
+  @override
+  String get staysTitle => 'Khách sạn';
+
+  @override
+  String get staysWhere => 'Nơi lưu trú';
+
+  @override
+  String get staysChoosePlace => 'Chọn thành phố hoặc khu vực';
+
+  @override
+  String get staysSearch => 'Tìm khách sạn';
+
+  @override
+  String get staysNeedPlace => 'Chọn nơi bạn muốn ở.';
+
+  @override
+  String get staysTooLong => 'Mỗi lần lưu trú tối đa 30 đêm.';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count đêm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phòng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => 'Số phòng';
+
+  @override
+  String get staysPaidToProvider =>
+      'Giá lấy trực tiếp từ khách sạn, cho cả kỳ lưu trú. Tiền được chuyển cho khách sạn qua đối tác đặt phòng của chúng tôi.';
+
+  @override
+  String get staysSearching => 'Đang hỏi giá các khách sạn…';
+
+  @override
+  String get staysTestMode =>
+      'Chế độ thử: khách sạn mẫu từ hệ thống thử của nhà cung cấp. Không có gì được đặt hay tính tiền thật.';
+
+  @override
+  String get staysSortRating => 'Đánh giá cao nhất';
+
+  @override
+  String get staysNone =>
+      'Không tìm thấy khách sạn ở đây cho những ngày này. Hãy thử ngày khác hoặc khu vực gần đó.';
+
+  @override
+  String get staysOpenBookingCom => 'Mở Booking.com';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: 'Tổng cho $nights đêm, đã gồm thuế',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '+ $amount tại khách sạn';
+  }
+
+  @override
+  String staysStars(int count) {
+    return 'Khách sạn $count sao';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count đánh giá',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => 'Chọn phòng';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return 'Nhận phòng từ $time';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return 'Trả phòng trước $time';
+  }
+
+  @override
+  String get staysNoRooms =>
+      'Không còn phòng cho những ngày này. Hãy thử ngày khác hoặc khách sạn khác.';
+
+  @override
+  String get staysRoom => 'Phòng';
+
+  @override
+  String get staysLocalTimes => 'Giờ theo múi giờ của điện thoại bạn.';
+
+  @override
+  String get staysRoomOnly => 'Chỉ phòng';
+
+  @override
+  String get staysBreakfast => 'Gồm bữa sáng';
+
+  @override
+  String get staysHalfBoard => 'Gồm bữa sáng và bữa tối';
+
+  @override
+  String get staysFullBoard => 'Gồm tất cả bữa ăn';
+
+  @override
+  String get staysAllInclusive => 'Trọn gói';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return 'Hủy miễn phí đến $when';
+  }
+
+  @override
+  String get staysPartRefund => 'Hoàn tiền một phần';
+
+  @override
+  String get staysNoRefund => 'Không hoàn tiền';
+
+  @override
+  String get staysPayAtHotel => 'Thanh toán tại khách sạn';
+
+  @override
+  String get staysChoose => 'Chọn phòng này';
+
+  @override
+  String get staysYourStay => 'Kỳ lưu trú của bạn';
+
+  @override
+  String get staysCancellation => 'Hủy phòng';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return 'Hoàn $amount nếu hủy trước $when';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return 'Thêm $amount trả tại khách sạn (ví dụ thuế thành phố)';
+  }
+
+  @override
+  String get staysChecking => 'Đang kiểm tra giá với khách sạn…';
+
+  @override
+  String staysChecked(String time) {
+    return 'Đã kiểm tra giá với khách sạn lúc $time';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'Đặt phòng ngay trong TravelBuddy sắp mở. Trong lúc chờ, hãy đặt phòng này trên Booking.com; ngày và số khách đã được điền sẵn.';
+
+  @override
+  String get staysPayAtHotelNote =>
+      'Giá này trả tại khách sạn nên được đặt với khách sạn: Booking.com đã điền sẵn ngày và số khách.';
+
+  @override
+  String get staysLeadGuest => 'Khách';
+
+  @override
+  String get staysLeadGuestHint =>
+      'Phòng được đặt theo tên này. Mang giấy tờ cùng tên khi nhận phòng.';
+
+  @override
+  String get staysRequests => 'Yêu cầu gửi khách sạn (không bắt buộc)';
+
+  @override
+  String get staysRequestsHint =>
+      'Ví dụ phòng yên tĩnh hoặc đến muộn. Không ghi thông tin sức khỏe.';
+
+  @override
+  String get staysAccept =>
+      'Tôi đã kiểm tra tên và ngày và chấp nhận điều kiện hủy của khách sạn.';
+
+  @override
+  String get staysAcceptFirst =>
+      'Đánh dấu ô để xác nhận tên, ngày và điều kiện hủy.';
+
+  @override
+  String get staysOtherRooms => 'Phòng khác';
+
+  @override
+  String get staysBooking => 'Đang đặt với khách sạn…';
+
+  @override
+  String get staysReferenceHint =>
+      'Xuất trình khi nhận phòng và dùng để quản lý đặt phòng với khách sạn.';
+
+  @override
+  String get staysTestBooking => 'Đặt phòng thử: không phải đặt phòng thật.';
 }

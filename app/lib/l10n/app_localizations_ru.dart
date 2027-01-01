@@ -2408,4 +2408,231 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get staysTitle => 'Отели';
+
+  @override
+  String get staysWhere => 'Где остановиться';
+
+  @override
+  String get staysChoosePlace => 'Выберите город или район';
+
+  @override
+  String get staysSearch => 'Найти отели';
+
+  @override
+  String get staysNeedPlace => 'Выберите, где хотите остановиться.';
+
+  @override
+  String get staysTooLong => 'Проживание — не больше 30 ночей.';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ночи',
+      many: '$count ночей',
+      few: '$count ночи',
+      one: '$count ночь',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count номера',
+      many: '$count номеров',
+      few: '$count номера',
+      one: '$count номер',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => 'Номера';
+
+  @override
+  String get staysPaidToProvider =>
+      'Цены приходят прямо от отелей, за всё проживание. Оплата идёт отелю через нашего партнёра по бронированию.';
+
+  @override
+  String get staysSearching => 'Запрашиваем цены у отелей…';
+
+  @override
+  String get staysTestMode =>
+      'Тестовый режим: примеры отелей из тестовой системы поставщика. Ничего не бронируется и не списывается по-настоящему.';
+
+  @override
+  String get staysSortRating => 'С лучшими отзывами';
+
+  @override
+  String get staysNone =>
+      'На эти даты здесь нет отелей. Попробуйте другие даты или соседний район.';
+
+  @override
+  String get staysOpenBookingCom => 'Открыть Booking.com';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: 'Итого за $nights ночи, с налогами',
+      many: 'Итого за $nights ночей, с налогами',
+      few: 'Итого за $nights ночи, с налогами',
+      one: 'Итого за $nights ночь, с налогами',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '+ $amount в отеле';
+  }
+
+  @override
+  String staysStars(int count) {
+    return 'Отель $count★';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count отзыва',
+      many: '$count отзывов',
+      few: '$count отзыва',
+      one: '$count отзыв',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => 'Выберите номер';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return 'Заезд с $time';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return 'Выезд до $time';
+  }
+
+  @override
+  String get staysNoRooms =>
+      'На эти даты номеров нет. Попробуйте другие даты или другой отель.';
+
+  @override
+  String get staysRoom => 'Номер';
+
+  @override
+  String get staysLocalTimes =>
+      'Время указано в часовом поясе вашего телефона.';
+
+  @override
+  String get staysRoomOnly => 'Без питания';
+
+  @override
+  String get staysBreakfast => 'С завтраком';
+
+  @override
+  String get staysHalfBoard => 'Завтрак и ужин';
+
+  @override
+  String get staysFullBoard => 'Полный пансион';
+
+  @override
+  String get staysAllInclusive => 'Всё включено';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return 'Бесплатная отмена до $when';
+  }
+
+  @override
+  String get staysPartRefund => 'Частичный возврат';
+
+  @override
+  String get staysNoRefund => 'Без возврата';
+
+  @override
+  String get staysPayAtHotel => 'Оплата в отеле';
+
+  @override
+  String get staysChoose => 'Выбрать этот номер';
+
+  @override
+  String get staysYourStay => 'Ваше проживание';
+
+  @override
+  String get staysCancellation => 'Отмена';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return '$amount вернут при отмене до $when';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return 'Плюс $amount оплачивается в отеле (например, туристический налог)';
+  }
+
+  @override
+  String get staysChecking => 'Проверяем цену в отеле…';
+
+  @override
+  String staysChecked(String time) {
+    return 'Цена проверена в отеле в $time';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'Бронирование в TravelBuddy скоро откроется. А пока забронируйте этот номер на Booking.com — даты и гости уже заполнены.';
+
+  @override
+  String get staysPayAtHotelNote =>
+      'Этот тариф оплачивается в отеле, поэтому бронируется у отеля: на Booking.com даты и гости уже заполнены.';
+
+  @override
+  String get staysLeadGuest => 'Гость';
+
+  @override
+  String get staysLeadGuestHint =>
+      'Номер бронируется на это имя. Возьмите документ с тем же именем для заселения.';
+
+  @override
+  String get staysRequests => 'Пожелания отелю (необязательно)';
+
+  @override
+  String get staysRequestsHint =>
+      'Например, тихий номер или поздний заезд. Без данных о здоровье.';
+
+  @override
+  String get staysAccept =>
+      'Я проверил(а) имя и даты и принимаю условия отмены отеля.';
+
+  @override
+  String get staysAcceptFirst =>
+      'Отметьте поле, чтобы подтвердить имя, даты и условия отмены.';
+
+  @override
+  String get staysOtherRooms => 'Другие номера';
+
+  @override
+  String get staysBooking => 'Бронируем в отеле…';
+
+  @override
+  String get staysReferenceHint =>
+      'Покажите его при заселении и используйте для управления бронью в отеле.';
+
+  @override
+  String get staysTestBooking => 'Тестовая бронь: не настоящее бронирование.';
 }

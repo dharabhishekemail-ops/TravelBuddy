@@ -57,8 +57,10 @@ import 'package:travelbuddy/location/place_card.dart';
 import 'package:travelbuddy/location/here.dart';
 import 'package:travelbuddy/travel/flight_screens.dart';
 import 'package:travelbuddy/travel/flights.dart';
+import 'package:travelbuddy/travel/stays.dart';
 
 import '../travel/flights_test.dart' show FakeSupply;
+import '../travel/stays_test.dart' show FakeStays;
 import 'sim_lina.dart';
 
 part 'workflow_steps.dart';

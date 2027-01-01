@@ -2278,6 +2278,210 @@ class AppLocalizationsZh extends AppLocalizations {
   String travelerChildAgeShort(int age) {
     return '$age岁';
   }
+
+  @override
+  String get staysTitle => '酒店';
+
+  @override
+  String get staysWhere => '住在哪里';
+
+  @override
+  String get staysChoosePlace => '选择城市或区域';
+
+  @override
+  String get staysSearch => '搜索酒店';
+
+  @override
+  String get staysNeedPlace => '请选择您想住的地方。';
+
+  @override
+  String get staysTooLong => '一次住宿最多 30 晚。';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 晚',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 间客房',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => '客房数';
+
+  @override
+  String get staysPaidToProvider => '价格直接来自酒店，为整个住宿期间的总价。付款通过我们的预订合作伙伴支付给酒店。';
+
+  @override
+  String get staysSearching => '正在向酒店询价…';
+
+  @override
+  String get staysTestMode => '测试模式：来自供应商测试系统的示例酒店。不会真正预订或扣款。';
+
+  @override
+  String get staysSortRating => '评分最高';
+
+  @override
+  String get staysNone => '这些日期此处没有找到酒店。请尝试其他日期或附近区域。';
+
+  @override
+  String get staysOpenBookingCom => '打开 Booking.com';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights 晚总价，含税',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '另在酒店支付 $amount';
+  }
+
+  @override
+  String staysStars(int count) {
+    return '$count 星级酒店';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 条评价',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => '选择客房';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return '$time 起入住';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return '$time 前退房';
+  }
+
+  @override
+  String get staysNoRooms => '这些日期已无空房。请尝试其他日期或其他酒店。';
+
+  @override
+  String get staysRoom => '客房';
+
+  @override
+  String get staysLocalTimes => '时间按您手机的时区显示。';
+
+  @override
+  String get staysRoomOnly => '仅住宿';
+
+  @override
+  String get staysBreakfast => '含早餐';
+
+  @override
+  String get staysHalfBoard => '含早餐和晚餐';
+
+  @override
+  String get staysFullBoard => '含三餐';
+
+  @override
+  String get staysAllInclusive => '全包';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return '$when 前免费取消';
+  }
+
+  @override
+  String get staysPartRefund => '可部分退款';
+
+  @override
+  String get staysNoRefund => '不可退款';
+
+  @override
+  String get staysPayAtHotel => '到店支付';
+
+  @override
+  String get staysChoose => '选择此客房';
+
+  @override
+  String get staysYourStay => '您的住宿';
+
+  @override
+  String get staysCancellation => '取消';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return '$when 前取消可退 $amount';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return '另在酒店支付 $amount（例如城市税）';
+  }
+
+  @override
+  String get staysChecking => '正在与酒店核对价格…';
+
+  @override
+  String staysChecked(String time) {
+    return '已于 $time 与酒店核对价格';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'TravelBuddy 内预订即将开放。在此之前，请在 Booking.com 预订此客房；日期和人数已填好。';
+
+  @override
+  String get staysPayAtHotelNote => '此价格需到店支付，因此需向酒店预订：Booking.com 已填好您的日期和人数。';
+
+  @override
+  String get staysLeadGuest => '入住人';
+
+  @override
+  String get staysLeadGuestHint => '客房将以此姓名预订。入住时请携带姓名一致的证件。';
+
+  @override
+  String get staysRequests => '给酒店的要求（可选）';
+
+  @override
+  String get staysRequestsHint => '例如安静的房间或晚到。请勿填写健康信息。';
+
+  @override
+  String get staysAccept => '我已核对姓名和日期，并接受酒店的取消条款。';
+
+  @override
+  String get staysAcceptFirst => '请勾选以确认姓名、日期和取消条款。';
+
+  @override
+  String get staysOtherRooms => '其他客房';
+
+  @override
+  String get staysBooking => '正在向酒店预订…';
+
+  @override
+  String get staysReferenceHint => '入住时出示，并用它与酒店管理预订。';
+
+  @override
+  String get staysTestBooking => '测试预订：并非真实预订。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4553,4 +4757,208 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String travelerChildAgeShort(int age) {
     return '$age歲';
   }
+
+  @override
+  String get staysTitle => '飯店';
+
+  @override
+  String get staysWhere => '住在哪裡';
+
+  @override
+  String get staysChoosePlace => '選擇城市或區域';
+
+  @override
+  String get staysSearch => '搜尋飯店';
+
+  @override
+  String get staysNeedPlace => '請選擇您想住的地方。';
+
+  @override
+  String get staysTooLong => '一次住宿最多 30 晚。';
+
+  @override
+  String staysNights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 晚',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysRooms(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 間客房',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysRoomsLabel => '客房數';
+
+  @override
+  String get staysPaidToProvider => '價格直接來自飯店，為整個住宿期間的總價。款項透過我們的訂房合作夥伴支付給飯店。';
+
+  @override
+  String get staysSearching => '正在向飯店詢價…';
+
+  @override
+  String get staysTestMode => '測試模式：來自供應商測試系統的範例飯店。不會真正訂房或扣款。';
+
+  @override
+  String get staysSortRating => '評分最高';
+
+  @override
+  String get staysNone => '這些日期此處找不到飯店。請試試其他日期或附近區域。';
+
+  @override
+  String get staysOpenBookingCom => '開啟 Booking.com';
+
+  @override
+  String staysTotalFor(int nights) {
+    String _temp0 = intl.Intl.pluralLogic(
+      nights,
+      locale: localeName,
+      other: '$nights 晚總價，含稅',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String staysPlusAtHotel(String amount) {
+    return '另在飯店支付 $amount';
+  }
+
+  @override
+  String staysStars(int count) {
+    return '$count 星級飯店';
+  }
+
+  @override
+  String staysReviews(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 則評論',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysChooseRoom => '選擇客房';
+
+  @override
+  String staysCheckInAfter(String time) {
+    return '$time 起入住';
+  }
+
+  @override
+  String staysCheckOutBefore(String time) {
+    return '$time 前退房';
+  }
+
+  @override
+  String get staysNoRooms => '這些日期已無空房。請試試其他日期或其他飯店。';
+
+  @override
+  String get staysRoom => '客房';
+
+  @override
+  String get staysLocalTimes => '時間以您手機的時區顯示。';
+
+  @override
+  String get staysRoomOnly => '僅住宿';
+
+  @override
+  String get staysBreakfast => '含早餐';
+
+  @override
+  String get staysHalfBoard => '含早餐和晚餐';
+
+  @override
+  String get staysFullBoard => '含三餐';
+
+  @override
+  String get staysAllInclusive => '全包';
+
+  @override
+  String staysFreeCancelUntil(String when) {
+    return '$when 前免費取消';
+  }
+
+  @override
+  String get staysPartRefund => '可部分退款';
+
+  @override
+  String get staysNoRefund => '不可退款';
+
+  @override
+  String get staysPayAtHotel => '到店付款';
+
+  @override
+  String get staysChoose => '選擇此客房';
+
+  @override
+  String get staysYourStay => '您的住宿';
+
+  @override
+  String get staysCancellation => '取消';
+
+  @override
+  String staysRefundBefore(String amount, String when) {
+    return '$when 前取消可退 $amount';
+  }
+
+  @override
+  String staysDueAtHotel(String amount) {
+    return '另在飯店支付 $amount（例如住宿稅）';
+  }
+
+  @override
+  String get staysChecking => '正在向飯店確認價格…';
+
+  @override
+  String staysChecked(String time) {
+    return '已於 $time 向飯店確認價格';
+  }
+
+  @override
+  String get staysBookingSoon =>
+      'TravelBuddy 內訂房即將開放。在此之前，請在 Booking.com 預訂此客房；日期和人數已填好。';
+
+  @override
+  String get staysPayAtHotelNote => '此價格需到店付款，因此需向飯店預訂：Booking.com 已填好您的日期和人數。';
+
+  @override
+  String get staysLeadGuest => '住客';
+
+  @override
+  String get staysLeadGuestHint => '客房將以此姓名預訂。入住時請攜帶姓名相符的證件。';
+
+  @override
+  String get staysRequests => '給飯店的需求（選填）';
+
+  @override
+  String get staysRequestsHint => '例如安靜的房間或晚到。請勿填寫健康資訊。';
+
+  @override
+  String get staysAccept => '我已核對姓名和日期，並接受飯店的取消條款。';
+
+  @override
+  String get staysAcceptFirst => '請勾選以確認姓名、日期和取消條款。';
+
+  @override
+  String get staysOtherRooms => '其他客房';
+
+  @override
+  String get staysBooking => '正在向飯店訂房…';
+
+  @override
+  String get staysReferenceHint => '入住時出示，並用它向飯店管理訂房。';
+
+  @override
+  String get staysTestBooking => '測試訂房：並非真實訂房。';
 }

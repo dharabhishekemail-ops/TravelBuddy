@@ -104,9 +104,9 @@ test('flights are off until switched on with a provider token, whatever else is 
     assert.equal(duffel.calls.length, 0, 'the provider is never called');
   }
   const config = await (await handle(req('GET', '/v1/config'), on())).json();
-  assert.deepEqual(config.travel, { enabled: true, booking: true, test: true });
+  assert.deepEqual(config.travel, { enabled: true, booking: true, test: true, stays: false });
   const live = await (await handle(req('GET', '/v1/config'), on({ DUFFEL_ACCESS_TOKEN: LIVE_TOKEN }))).json();
-  assert.deepEqual(live.travel, { enabled: true, booking: false, test: false });
+  assert.deepEqual(live.travel, { enabled: true, booking: false, test: false, stays: false });
   const health = await (await handle(req('GET', '/health'), on())).text();
   assert.ok(!health.includes(TEST_TOKEN), 'the token is never answered');
 });

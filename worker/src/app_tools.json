@@ -31,7 +31,9 @@
             "directions",
             "place",
             "flights",
-            "flightOffer"
+            "flightOffer",
+            "stays",
+            "stayRooms"
           ],
           "description": "The screen to open."
         },
@@ -200,6 +202,65 @@
       },
       "required": [
         "offerId"
+      ]
+    }
+  },
+  {
+    "name": "stays.search",
+    "description": "Searches real hotel prices around a city or airport and shows them on screen, cheapest first.  Prices are for the whole stay, taxes included.  Speak only the names and prices in the result; never estimate a price.  When available is false, offer trip.bookingLinks instead.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "place": {
+          "type": "string",
+          "description": "A city or airport name or IATA code, e.g. \"Moscow\" or MOW."
+        },
+        "checkIn": {
+          "type": "string",
+          "format": "date",
+          "description": "Check-in date."
+        },
+        "checkOut": {
+          "type": "string",
+          "format": "date",
+          "description": "Check-out date."
+        },
+        "adults": {
+          "type": "number",
+          "description": "Adults, 1-8; default 1."
+        },
+        "childAges": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Each child's age in years, e.g. [\"7\", \"4\"]."
+        },
+        "rooms": {
+          "type": "number",
+          "description": "Rooms, 1-4; default 1."
+        }
+      },
+      "required": [
+        "place",
+        "checkIn",
+        "checkOut"
+      ]
+    }
+  },
+  {
+    "name": "stays.rooms",
+    "description": "Opens one hotel from the last hotel search with its rooms, meals and cancellation terms.  Only the traveler's tap on Book books; never say it is booked.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "stayId": {
+          "type": "string",
+          "description": "The stayId from stays.search."
+        }
+      },
+      "required": [
+        "stayId"
       ]
     }
   },

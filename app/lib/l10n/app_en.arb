@@ -3310,5 +3310,280 @@
         "type": "int"
       }
     }
+  },
+  "staysTitle": "Hotels",
+  "@staysTitle": {
+    "description": "Title of the hotel search page."
+  },
+  "staysWhere": "Where to stay",
+  "@staysWhere": {
+    "description": "Label of the place to search hotels around."
+  },
+  "staysChoosePlace": "Choose a city or area",
+  "@staysChoosePlace": {
+    "description": "The place row before one is chosen."
+  },
+  "staysSearch": "Search hotels",
+  "@staysSearch": {
+    "description": "Button that searches hotels."
+  },
+  "staysNeedPlace": "Choose where you want to stay.",
+  "@staysNeedPlace": {
+    "description": "Error: no place chosen for the hotel search."
+  },
+  "staysTooLong": "A stay can be at most 30 nights.",
+  "@staysTooLong": {
+    "description": "Error: too many nights."
+  },
+  "staysNights": "{count, plural, =1{1 night} other{{count} nights}}",
+  "@staysNights": {
+    "description": "Number of nights of a hotel stay.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staysRooms": "{count, plural, =1{1 room} other{{count} rooms}}",
+  "@staysRooms": {
+    "description": "Number of hotel rooms.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staysRoomsLabel": "Rooms",
+  "@staysRoomsLabel": {
+    "description": "Label of the rooms stepper."
+  },
+  "staysPaidToProvider": "Prices come straight from the hotels, for the whole stay. Payment goes to the hotel through our booking partner.",
+  "@staysPaidToProvider": {
+    "description": "Footnote under hotel searches and prices."
+  },
+  "staysSearching": "Asking hotels for prices…",
+  "@staysSearching": {
+    "description": "Shown while hotels are searched."
+  },
+  "staysTestMode": "Test mode: sample hotels from the provider's test system. Nothing is booked or charged for real.",
+  "@staysTestMode": {
+    "description": "Notice when hotels come from the provider's test mode."
+  },
+  "staysSortRating": "Best rated",
+  "@staysSortRating": {
+    "description": "Sort hotels by review score."
+  },
+  "staysNone": "No hotels found for these dates here. Try other dates or a nearby area.",
+  "@staysNone": {
+    "description": "No hotel results."
+  },
+  "staysOpenBookingCom": "Open Booking.com",
+  "@staysOpenBookingCom": {
+    "description": "Button that opens Booking.com with the stay filled in."
+  },
+  "staysTotalFor": "{nights, plural, =1{Total for 1 night, taxes included} other{Total for {nights} nights, taxes included}}",
+  "@staysTotalFor": {
+    "description": "Under a hotel price: the price is for the whole stay.",
+    "placeholders": {
+      "nights": {
+        "type": "int"
+      }
+    }
+  },
+  "staysPlusAtHotel": "+ {amount} at the hotel",
+  "@staysPlusAtHotel": {
+    "description": "Extra paid at the hotel on top of the price.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "staysStars": "{count}-star hotel",
+  "@staysStars": {
+    "description": "Screen reader label for the hotel's star rating.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staysReviews": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@staysReviews": {
+    "description": "Number of guest reviews.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staysChooseRoom": "Choose a room",
+  "@staysChooseRoom": {
+    "description": "Title of the rooms and rates page."
+  },
+  "staysCheckInAfter": "Check-in from {time}",
+  "@staysCheckInAfter": {
+    "description": "Hotel's earliest check-in time (hotel's local clock).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "staysCheckOutBefore": "Check-out by {time}",
+  "@staysCheckOutBefore": {
+    "description": "Hotel's latest check-out time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "staysNoRooms": "No rooms left for these dates. Try other dates or another hotel.",
+  "@staysNoRooms": {
+    "description": "No rooms available."
+  },
+  "staysRoom": "Room",
+  "@staysRoom": {
+    "description": "A room without a name from the hotel."
+  },
+  "staysLocalTimes": "Times are in your phone's time zone.",
+  "@staysLocalTimes": {
+    "description": "Note that cancellation deadlines are shown in the phone's time zone."
+  },
+  "staysRoomOnly": "Room only",
+  "@staysRoomOnly": {
+    "description": "Rate with no meals."
+  },
+  "staysBreakfast": "Breakfast included",
+  "@staysBreakfast": {
+    "description": "Rate with breakfast."
+  },
+  "staysHalfBoard": "Breakfast and dinner included",
+  "@staysHalfBoard": {
+    "description": "Half board rate."
+  },
+  "staysFullBoard": "All meals included",
+  "@staysFullBoard": {
+    "description": "Full board rate."
+  },
+  "staysAllInclusive": "All inclusive",
+  "@staysAllInclusive": {
+    "description": "All-inclusive rate."
+  },
+  "staysFreeCancelUntil": "Free cancellation until {when}",
+  "@staysFreeCancelUntil": {
+    "description": "Rate refundable in full until a date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "staysPartRefund": "Partly refundable",
+  "@staysPartRefund": {
+    "description": "Rate with a partial refund."
+  },
+  "staysNoRefund": "Non-refundable",
+  "@staysNoRefund": {
+    "description": "Rate with no refund."
+  },
+  "staysPayAtHotel": "Pay at the hotel",
+  "@staysPayAtHotel": {
+    "description": "Rate paid at the hotel, not in the app."
+  },
+  "staysChoose": "Choose this room",
+  "@staysChoose": {
+    "description": "Button on a rate."
+  },
+  "staysYourStay": "Your stay",
+  "@staysYourStay": {
+    "description": "Section on the hotel review page."
+  },
+  "staysCancellation": "Cancellation",
+  "@staysCancellation": {
+    "description": "Section with the cancellation terms."
+  },
+  "staysRefundBefore": "{amount} back if cancelled before {when}",
+  "@staysRefundBefore": {
+    "description": "One step of a partial refund.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "staysDueAtHotel": "Plus {amount} paid at the hotel (for example city tax)",
+  "@staysDueAtHotel": {
+    "description": "Amount paid at the hotel on top of the price.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "staysChecking": "Checking the price with the hotel…",
+  "@staysChecking": {
+    "description": "While the rate is priced again."
+  },
+  "staysChecked": "Price checked with the hotel at {time}",
+  "@staysChecked": {
+    "description": "After the price was checked.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "staysBookingSoon": "Booking inside TravelBuddy opens soon. Until then, book this room on Booking.com; your dates and guests are filled in.",
+  "@staysBookingSoon": {
+    "description": "Booking in the app not open yet."
+  },
+  "staysPayAtHotelNote": "This rate is paid at the hotel, so it is booked with the hotel: Booking.com has your dates and guests filled in.",
+  "@staysPayAtHotelNote": {
+    "description": "A rate paid at the hotel cannot be booked in the app."
+  },
+  "staysLeadGuest": "Guest",
+  "@staysLeadGuest": {
+    "description": "Section with the name the room is booked in."
+  },
+  "staysLeadGuestHint": "The room is booked in this name. Bring a matching ID to check in.",
+  "@staysLeadGuestHint": {
+    "description": "Hint above the guest's name fields."
+  },
+  "staysRequests": "Requests for the hotel (optional)",
+  "@staysRequests": {
+    "description": "Field for special requests."
+  },
+  "staysRequestsHint": "For example a quiet room or a late arrival. No health details.",
+  "@staysRequestsHint": {
+    "description": "Hint in the special requests field."
+  },
+  "staysAccept": "I have checked the name and dates and accept the hotel's cancellation terms and conditions.",
+  "@staysAccept": {
+    "description": "Checkbox before booking a hotel."
+  },
+  "staysAcceptFirst": "Tick the box to confirm the name, dates and cancellation terms.",
+  "@staysAcceptFirst": {
+    "description": "Error: checkbox not ticked."
+  },
+  "staysOtherRooms": "Other rooms",
+  "@staysOtherRooms": {
+    "description": "Button back to the rooms when a rate is gone."
+  },
+  "staysBooking": "Booking with the hotel…",
+  "@staysBooking": {
+    "description": "Button while booking."
+  },
+  "staysReferenceHint": "Show it at check-in and use it to manage the booking with the hotel.",
+  "@staysReferenceHint": {
+    "description": "Under the hotel booking reference."
+  },
+  "staysTestBooking": "Test booking: not a real reservation.",
+  "@staysTestBooking": {
+    "description": "Booked in the provider's test mode."
   }
 }

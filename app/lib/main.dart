@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'travel/flights.dart';
+import 'travel/stays.dart';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -58,6 +59,10 @@ Future<void> main() async {
           worker,
           bookingOpen: c.bookingEnabled,
         );
+      }
+      // Hotels: their own switch (the provider grants them separately).
+      if (c != null && c.staysEnabled) {
+        staySupply = ServerStaySupply(worker, bookingOpen: c.bookingEnabled);
       }
     }),
   );

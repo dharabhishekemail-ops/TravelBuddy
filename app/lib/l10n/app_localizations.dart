@@ -4055,6 +4055,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'age {age}'**
   String travelerChildAgeShort(int age);
+
+  /// Title of the hotel search page.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotels'**
+  String get staysTitle;
+
+  /// Label of the place to search hotels around.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to stay'**
+  String get staysWhere;
+
+  /// The place row before one is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city or area'**
+  String get staysChoosePlace;
+
+  /// Button that searches hotels.
+  ///
+  /// In en, this message translates to:
+  /// **'Search hotels'**
+  String get staysSearch;
+
+  /// Error: no place chosen for the hotel search.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where you want to stay.'**
+  String get staysNeedPlace;
+
+  /// Error: too many nights.
+  ///
+  /// In en, this message translates to:
+  /// **'A stay can be at most 30 nights.'**
+  String get staysTooLong;
+
+  /// Number of nights of a hotel stay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 night} other{{count} nights}}'**
+  String staysNights(int count);
+
+  /// Number of hotel rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 room} other{{count} rooms}}'**
+  String staysRooms(int count);
+
+  /// Label of the rooms stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get staysRoomsLabel;
+
+  /// Footnote under hotel searches and prices.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices come straight from the hotels, for the whole stay. Payment goes to the hotel through our booking partner.'**
+  String get staysPaidToProvider;
+
+  /// Shown while hotels are searched.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking hotels for prices…'**
+  String get staysSearching;
+
+  /// Notice when hotels come from the provider's test mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Test mode: sample hotels from the provider\'s test system. Nothing is booked or charged for real.'**
+  String get staysTestMode;
+
+  /// Sort hotels by review score.
+  ///
+  /// In en, this message translates to:
+  /// **'Best rated'**
+  String get staysSortRating;
+
+  /// No hotel results.
+  ///
+  /// In en, this message translates to:
+  /// **'No hotels found for these dates here. Try other dates or a nearby area.'**
+  String get staysNone;
+
+  /// Button that opens Booking.com with the stay filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Booking.com'**
+  String get staysOpenBookingCom;
+
+  /// Under a hotel price: the price is for the whole stay.
+  ///
+  /// In en, this message translates to:
+  /// **'{nights, plural, =1{Total for 1 night, taxes included} other{Total for {nights} nights, taxes included}}'**
+  String staysTotalFor(int nights);
+
+  /// Extra paid at the hotel on top of the price.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} at the hotel'**
+  String staysPlusAtHotel(String amount);
+
+  /// Screen reader label for the hotel's star rating.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-star hotel'**
+  String staysStars(int count);
+
+  /// Number of guest reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review} other{{count} reviews}}'**
+  String staysReviews(int count);
+
+  /// Title of the rooms and rates page.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a room'**
+  String get staysChooseRoom;
+
+  /// Hotel's earliest check-in time (hotel's local clock).
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in from {time}'**
+  String staysCheckInAfter(String time);
+
+  /// Hotel's latest check-out time.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out by {time}'**
+  String staysCheckOutBefore(String time);
+
+  /// No rooms available.
+  ///
+  /// In en, this message translates to:
+  /// **'No rooms left for these dates. Try other dates or another hotel.'**
+  String get staysNoRooms;
+
+  /// A room without a name from the hotel.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get staysRoom;
+
+  /// Note that cancellation deadlines are shown in the phone's time zone.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in your phone\'s time zone.'**
+  String get staysLocalTimes;
+
+  /// Rate with no meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Room only'**
+  String get staysRoomOnly;
+
+  /// Rate with breakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast included'**
+  String get staysBreakfast;
+
+  /// Half board rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast and dinner included'**
+  String get staysHalfBoard;
+
+  /// Full board rate.
+  ///
+  /// In en, this message translates to:
+  /// **'All meals included'**
+  String get staysFullBoard;
+
+  /// All-inclusive rate.
+  ///
+  /// In en, this message translates to:
+  /// **'All inclusive'**
+  String get staysAllInclusive;
+
+  /// Rate refundable in full until a date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation until {when}'**
+  String staysFreeCancelUntil(String when);
+
+  /// Rate with a partial refund.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly refundable'**
+  String get staysPartRefund;
+
+  /// Rate with no refund.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-refundable'**
+  String get staysNoRefund;
+
+  /// Rate paid at the hotel, not in the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay at the hotel'**
+  String get staysPayAtHotel;
+
+  /// Button on a rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this room'**
+  String get staysChoose;
+
+  /// Section on the hotel review page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stay'**
+  String get staysYourStay;
+
+  /// Section with the cancellation terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation'**
+  String get staysCancellation;
+
+  /// One step of a partial refund.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} back if cancelled before {when}'**
+  String staysRefundBefore(String amount, String when);
+
+  /// Amount paid at the hotel on top of the price.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus {amount} paid at the hotel (for example city tax)'**
+  String staysDueAtHotel(String amount);
+
+  /// While the rate is priced again.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the price with the hotel…'**
+  String get staysChecking;
+
+  /// After the price was checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Price checked with the hotel at {time}'**
+  String staysChecked(String time);
+
+  /// Booking in the app not open yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking inside TravelBuddy opens soon. Until then, book this room on Booking.com; your dates and guests are filled in.'**
+  String get staysBookingSoon;
+
+  /// A rate paid at the hotel cannot be booked in the app.
+  ///
+  /// In en, this message translates to:
+  /// **'This rate is paid at the hotel, so it is booked with the hotel: Booking.com has your dates and guests filled in.'**
+  String get staysPayAtHotelNote;
+
+  /// Section with the name the room is booked in.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get staysLeadGuest;
+
+  /// Hint above the guest's name fields.
+  ///
+  /// In en, this message translates to:
+  /// **'The room is booked in this name. Bring a matching ID to check in.'**
+  String get staysLeadGuestHint;
+
+  /// Field for special requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests for the hotel (optional)'**
+  String get staysRequests;
+
+  /// Hint in the special requests field.
+  ///
+  /// In en, this message translates to:
+  /// **'For example a quiet room or a late arrival. No health details.'**
+  String get staysRequestsHint;
+
+  /// Checkbox before booking a hotel.
+  ///
+  /// In en, this message translates to:
+  /// **'I have checked the name and dates and accept the hotel\'s cancellation terms and conditions.'**
+  String get staysAccept;
+
+  /// Error: checkbox not ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box to confirm the name, dates and cancellation terms.'**
+  String get staysAcceptFirst;
+
+  /// Button back to the rooms when a rate is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Other rooms'**
+  String get staysOtherRooms;
+
+  /// Button while booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking with the hotel…'**
+  String get staysBooking;
+
+  /// Under the hotel booking reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Show it at check-in and use it to manage the booking with the hotel.'**
+  String get staysReferenceHint;
+
+  /// Booked in the provider's test mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Test booking: not a real reservation.'**
+  String get staysTestBooking;
 }
 
 class _AppLocalizationsDelegate

@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../travel/flight_screens.dart' show FlightSearchScreen;
+import '../travel/flight_screens.dart'
+    show FlightSearchScreen, StaySearchScreen;
 import '../travel/flights.dart' show flightSupply;
+import '../travel/stays.dart' show staySupply;
 import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
@@ -317,7 +319,19 @@ class _TripCardState extends State<_TripCard> {
             key: Key('trip-stays-${trip.id}'),
             icon: Icons.hotel_outlined,
             title: l.tripFindStays,
-            onTap: () => openBooking(context, trip, BookingKind.stays),
+            // In the app when the server has hotels on (WP-39); otherwise
+            // Booking.com with the trip filled in.
+            onTap: () => staySupply == null
+                ? openBooking(context, trip, BookingKind.stays)
+                : push(
+                    StaySearchScreen(
+                      placeQuery: trip.place,
+                      checkIn: _dateOf(trip.start),
+                      checkOut: _dateOf(trip.end),
+                      adults: party.adults,
+                      childAges: party.childAges,
+                    ),
+                  ),
           ),
           divider(),
           TbRow(
