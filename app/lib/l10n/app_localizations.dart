@@ -4373,6 +4373,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test booking: not a real reservation.'**
   String get staysTestBooking;
+
+  /// Plan page when the trip's plan has been removed.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip has no plan'**
+  String get planNone;
+
+  /// Under planNone; name is the guide's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} to plan it: her plan, with its sources, appears here.'**
+  String planNoneBody(String name);
 }
 
 class _AppLocalizationsDelegate

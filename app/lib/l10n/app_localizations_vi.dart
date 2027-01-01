@@ -2582,4 +2582,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'Đặt phòng thử: không phải đặt phòng thật.';
+
+  @override
+  String get planNone => 'Chuyến đi này chưa có kế hoạch';
+
+  @override
+  String planNoneBody(String name) {
+    return 'Hãy nhờ $name lên kế hoạch: kế hoạch của cô ấy, kèm nguồn, sẽ hiện ở đây.';
+  }
 }

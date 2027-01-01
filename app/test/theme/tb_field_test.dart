@@ -42,7 +42,7 @@ void main() {
     await pump(tester, long, 200);
     expect(decoration(tester).labelText, isNull);
     expect(decoration(tester).hintText, 'A hint');
-    expect(decoration(tester).hintMaxLines, 3);
+    expect(decoration(tester).hintMaxLines, 5);
     final text = tester.widget<Text>(find.text(long));
     expect(text.maxLines, isNull, reason: 'wraps, never cut');
     // Announced with the field (the visible line above is not read twice).

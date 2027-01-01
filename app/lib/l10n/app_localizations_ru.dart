@@ -2635,4 +2635,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'Тестовая бронь: не настоящее бронирование.';
+
+  @override
+  String get planNone => 'У этой поездки нет плана';
+
+  @override
+  String planNoneBody(String name) {
+    return '$name может составить план: попросите её, и план с источниками появится здесь.';
+  }
 }

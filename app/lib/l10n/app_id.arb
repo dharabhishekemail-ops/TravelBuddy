@@ -707,5 +707,7 @@
   "staysOtherRooms": "Kamar lain",
   "staysBooking": "Memesan dengan hotel…",
   "staysReferenceHint": "Tunjukkan saat check-in dan gunakan untuk mengelola pemesanan dengan hotel.",
-  "staysTestBooking": "Pemesanan uji: bukan reservasi sungguhan."
+  "staysTestBooking": "Pemesanan uji: bukan reservasi sungguhan.",
+  "planNone": "Perjalanan ini belum punya rencana",
+  "planNoneBody": "Minta {name} merencanakannya: rencananya, beserta sumbernya, muncul di sini."
 }

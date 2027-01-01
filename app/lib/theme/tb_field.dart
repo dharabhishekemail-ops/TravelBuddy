@@ -76,7 +76,7 @@ class TbLabelled extends StatelessWidget {
           // The hint shows whenever the field is empty: whole, wrapping.
           Semantics(
             label: label,
-            child: field(base.copyWith(hintMaxLines: base.hintMaxLines ?? 3)),
+            child: field(base.copyWith(hintMaxLines: base.hintMaxLines ?? 5)),
           ),
         ],
       );

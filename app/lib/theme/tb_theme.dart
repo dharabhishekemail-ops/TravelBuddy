@@ -156,7 +156,7 @@ ThemeData _build(ColorScheme scheme, Color ground, Color muted) {
       // and in long languages (UXQ-01).  Hints stay one line while the label
       // sits in the field (an empty field would grow for a hidden hint);
       // TbLabelled lets them wrap once the label has moved above.
-      helperMaxLines: 4,
+      helperMaxLines: 8,
       errorMaxLines: 3,
       filled: true,
       fillColor: scheme.surfaceContainerHigh,

@@ -707,5 +707,7 @@
   "staysOtherRooms": "Diğer odalar",
   "staysBooking": "Otelle rezervasyon yapılıyor…",
   "staysReferenceHint": "Girişte gösterin ve otelle rezervasyonu yönetmek için kullanın.",
-  "staysTestBooking": "Test rezervasyonu: gerçek bir rezervasyon değil."
+  "staysTestBooking": "Test rezervasyonu: gerçek bir rezervasyon değil.",
+  "planNone": "Bu gezinin planı yok",
+  "planNoneBody": "{name} adlı rehberden planlamasını isteyin: planı, kaynaklarıyla birlikte burada görünür."
 }

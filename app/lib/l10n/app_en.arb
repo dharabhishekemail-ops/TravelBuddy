@@ -3585,5 +3585,18 @@
   "staysTestBooking": "Test booking: not a real reservation.",
   "@staysTestBooking": {
     "description": "Booked in the provider's test mode."
+  },
+  "planNone": "This trip has no plan",
+  "@planNone": {
+    "description": "Plan page when the trip's plan has been removed."
+  },
+  "planNoneBody": "Ask {name} to plan it: her plan, with its sources, appears here.",
+  "@planNoneBody": {
+    "description": "Under planNone; name is the guide's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -2593,4 +2593,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'टेस्ट बुकिंग: असली आरक्षण नहीं।';
+
+  @override
+  String get planNone => 'इस यात्रा की कोई योजना नहीं है';
+
+  @override
+  String planNoneBody(String name) {
+    return '$name से योजना बनाने को कहें: उसकी योजना, स्रोतों के साथ, यहाँ दिखेगी।';
+  }
 }

@@ -2570,4 +2570,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'การจองทดสอบ: ไม่ใช่การจองจริง';
+
+  @override
+  String get planNone => 'ทริปนี้ยังไม่มีแผน';
+
+  @override
+  String planNoneBody(String name) {
+    return 'ขอให้ $name วางแผนให้ แผนของเธอพร้อมแหล่งที่มาจะแสดงที่นี่';
+  }
 }

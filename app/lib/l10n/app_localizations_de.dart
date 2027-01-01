@@ -2607,4 +2607,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'Testbuchung: keine echte Reservierung.';
+
+  @override
+  String get planNone => 'Für diese Reise gibt es keinen Plan';
+
+  @override
+  String planNoneBody(String name) {
+    return 'Bitte $name, sie zu planen: Ihr Plan mit seinen Quellen erscheint hier.';
+  }
 }

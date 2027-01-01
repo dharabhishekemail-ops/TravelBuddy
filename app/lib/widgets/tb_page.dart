@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_fit.dart';
 import '../theme/tb_layout.dart';
 
 /// What a list says before it has anything (direction B): one card with a
@@ -113,17 +114,15 @@ class TbBottomAction extends StatelessWidget {
                   ),
                 ),
                 icon: Icon(icon),
-                // One line: a pinned bar grows its text at most 1.4 times
-                // (as the system's own bars do) and shrinks a long label to
-                // fit, so it never takes a quarter of the screen.
-                label: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    textScaler: MediaQuery.textScalerOf(context)
-                        .clamp(maxScaleFactor: 1.4),
-                  ),
+                // At most two lines, words whole: a pinned bar grows its
+                // text at most 1.4 times (as the system's own bars do), so it
+                // never takes a quarter of the screen, and a long label
+                // wraps before it shrinks.
+                label: TbFitText(
+                  label,
+                  textAlign: TextAlign.center,
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.4),
                 ),
                 onPressed: onPressed,
               ),

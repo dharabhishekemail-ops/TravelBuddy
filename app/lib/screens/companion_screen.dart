@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_fit.dart';
 import '../theme/tb_layout.dart';
 import '../guide/guide_face.dart';
 import '../guide/guide_screen.dart';
@@ -102,7 +103,10 @@ class CompanionScreen extends StatelessWidget {
                 child: FilledButton.icon(
                   key: const Key('today-hear'),
                   icon: const Icon(Icons.record_voice_over_outlined),
-                  label: Text(l.navTalk(guideNameOf(context))),
+                  label: TbFitText(
+                    l.navTalk(guideNameOf(context)),
+                    textAlign: TextAlign.center,
+                  ),
                   onPressed: () => _openGuide(context),
                 ),
               ),

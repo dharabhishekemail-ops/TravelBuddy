@@ -2505,4 +2505,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'テスト予約：実際の予約ではありません。';
+
+  @override
+  String get planNone => 'この旅行にはプランがありません';
+
+  @override
+  String planNoneBody(String name) {
+    return '$nameにプランを頼むと、出典付きのプランがここに表示されます。';
+  }
 }

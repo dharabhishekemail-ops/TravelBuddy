@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../travel/flight_screens.dart';
+import '../theme/tb_fit.dart';
 import '../theme/tb_layout.dart';
 import '../core/action_registry.dart';
 import '../core/presenter.dart';
@@ -480,14 +481,22 @@ class _TabItem extends StatelessWidget {
             children: [
               Icon(icon, color: color),
               const SizedBox(height: 4),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: weighted(
-                  theme.textTheme.labelSmall,
-                  selected ? FontWeight.w700 : FontWeight.w500,
-                ).copyWith(color: color),
+              // Whole, never "Сего…": the label grows at most 1.3 times (as
+              // the system's own tab bars do) and shrinks to fit its tab,
+              // keeping a gap to its neighbours.
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: TbFitText(
+                  label,
+                  maxLines: 1,
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.3),
+                  minScale: 0.5,
+                  style: weighted(
+                    theme.textTheme.labelSmall,
+                    selected ? FontWeight.w700 : FontWeight.w500,
+                  ).copyWith(color: color),
+                ),
               ),
             ],
           ),

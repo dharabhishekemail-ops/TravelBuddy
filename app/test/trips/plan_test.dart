@@ -152,7 +152,7 @@ void main() {
     expect(find.byType(TripPlanScreen), findsNothing);
   });
 
-  testWidgets('a plan screen for a trip without one is empty, not broken', (
+  testWidgets('a plan screen for a trip without one says so and what to do', (
     tester,
   ) async {
     await freshSettings();
@@ -167,5 +167,8 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.text('Plan'), findsOne);
+    expect(find.byKey(const Key('plan-none')), findsOne);
+    expect(find.text('This trip has no plan'), findsOne);
+    expect(find.textContaining('Ask Lina to plan it'), findsOne);
   });
 }

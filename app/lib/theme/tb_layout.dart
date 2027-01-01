@@ -196,7 +196,7 @@ class FitWordsText extends StatelessWidget {
 }
 
 /// The widest single word of [text] in [style] at the phone's text size.
-double _widestWord(BuildContext context, String text, TextStyle style) {
+double widestWord(BuildContext context, String text, TextStyle style) {
   var widest = 0.0;
   for (final word in text.split(RegExp(r'\s+'))) {
     if (word.isEmpty) continue;
@@ -229,13 +229,13 @@ class BalancedText extends StatelessWidget {
       var resolved = DefaultTextStyle.of(context).style.merge(style);
       // A word wider than the space would be split mid-word ("Бронировани/е
       // готово" at large text): set the heading just small enough instead.
-      var widest = _widestWord(context, text, resolved);
+      var widest = widestWord(context, text, resolved);
       if (box.maxWidth.isFinite &&
           widest > box.maxWidth &&
           resolved.fontSize != null) {
         final fit = math.max(0.6, box.maxWidth / widest * 0.98);
         resolved = resolved.copyWith(fontSize: resolved.fontSize! * fit);
-        widest = _widestWord(context, text, resolved);
+        widest = widestWord(context, text, resolved);
       }
       final painter = TextPainter(
         text: TextSpan(text: text, style: resolved),

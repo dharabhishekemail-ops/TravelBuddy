@@ -2614,4 +2614,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get staysTestBooking =>
       'Réservation test : pas une vraie réservation.';
+
+  @override
+  String get planNone => 'Ce voyage n\'a pas de programme';
+
+  @override
+  String planNoneBody(String name) {
+    return 'Demandez à $name de le préparer : son programme, avec ses sources, s\'affiche ici.';
+  }
 }

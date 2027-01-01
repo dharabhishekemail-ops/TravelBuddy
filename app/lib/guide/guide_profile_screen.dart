@@ -441,7 +441,6 @@ class _TextDialogState extends State<_TextDialog> {
         decoration: InputDecoration(
           hintText: widget.hint,
           helperText: widget.help,
-          helperMaxLines: 3,
         ),
       ),
       actions: [

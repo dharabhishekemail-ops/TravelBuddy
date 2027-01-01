@@ -2577,4 +2577,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'টেস্ট বুকিং: আসল রিজার্ভেশন নয়।';
+
+  @override
+  String get planNone => 'এই ভ্রমণের কোনো পরিকল্পনা নেই';
+
+  @override
+  String planNoneBody(String name) {
+    return '$name-কে পরিকল্পনা করতে বলুন: তার পরিকল্পনা, সূত্রসহ, এখানে দেখা যাবে।';
+  }
 }

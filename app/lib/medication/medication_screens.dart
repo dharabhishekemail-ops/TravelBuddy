@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import '../theme/tb_field.dart';
+import '../theme/tb_fit.dart';
 import '../theme/tb_layout.dart';
 import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
@@ -685,7 +686,6 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
                     label: l.medInstructions,
                     base: InputDecoration(
                       helperText: l.medInstructionsHint,
-                      helperMaxLines: 3,
                       border: const OutlineInputBorder(),
                     ),
                     field: (d) => TextField(
@@ -810,7 +810,10 @@ class _ScheduleFieldsState extends State<_ScheduleFields> {
             ActionChip(
               key: Key('${keyPrefix}med-add-time'),
               avatar: const Icon(Icons.schedule),
-              label: Text(l.medAddTime),
+              label: TbChipLabel(
+                l.medAddTime,
+                maxWidth: tbChipRowWidth(context),
+              ),
               onPressed: () async {
                 final picked = await showTimePicker(
                   context: context,

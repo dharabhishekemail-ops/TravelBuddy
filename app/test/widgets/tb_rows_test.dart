@@ -170,7 +170,9 @@ void main() {
   });
 
   testWidgets('the bottom action is as tall as its button, never covers the '
-      'list and keeps its label on one line at 200 %', (tester) async {
+      'list and keeps its label to two whole-word lines at 200 %', (
+    tester,
+  ) async {
     var taps = 0;
     await show(
       tester,
@@ -192,7 +194,13 @@ void main() {
     final label = tester.renderObject<RenderParagraph>(
       find.text('Add a medicine reminder'),
     );
-    expect(label.size.height, lessThan(label.text.style!.fontSize! * 2.5));
+    // Two lines at most (a long label wraps before it shrinks to tiny type),
+    // every word whole, the text grown at most 1.4 times.
+    final size = label.text.style!.fontSize!;
+    expect(label.textScaler.scale(size), lessThanOrEqualTo(size * 1.4 + 0.01));
+    final lineHeight = label.textScaler.scale(size) * 1.6;
+    expect(label.size.height, lessThanOrEqualTo(lineHeight * 2));
+    expect(label.didExceedMaxLines, isFalse, reason: 'never ends in "…"');
     await tester.tap(find.byKey(const Key('add')));
     expect(taps, 1);
   });

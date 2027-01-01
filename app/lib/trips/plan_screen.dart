@@ -6,6 +6,7 @@ import '../guide/guide_name.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import '../widgets/run_safely.dart';
+import '../widgets/tb_page.dart';
 import '../widgets/tb_rows.dart';
 import 'trip_book.dart';
 
@@ -31,7 +32,24 @@ class TripPlanScreen extends StatelessWidget {
       color: theme.colorScheme.onSurfaceVariant,
     );
     if (trip == null || plan == null) {
-      return Scaffold(appBar: AppBar(title: PageTitle(l.tripPlan)));
+      // The plan was removed (by Lina, or with its trip) while this page was
+      // open: say so and what to do, never a blank page.
+      return Scaffold(
+        appBar: AppBar(title: PageTitle(l.tripPlan)),
+        body: PageColumn(
+          child: ListView(
+            padding: kPagePadding,
+            children: [
+              TbEmptyState(
+                key: const Key('plan-none'),
+                icon: Icons.map_outlined,
+                title: l.planNone,
+                body: l.planNoneBody(guideNameOf(context)),
+              ),
+            ],
+          ),
+        ),
+      );
     }
     final made = MaterialLocalizations.of(context)
         .formatMediumDate(plan.madeAt.toLocal());

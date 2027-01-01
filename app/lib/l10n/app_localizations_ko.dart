@@ -2515,4 +2515,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get staysTestBooking => '테스트 예약: 실제 예약이 아닙니다.';
+
+  @override
+  String get planNone => '이 여행에는 일정이 없습니다';
+
+  @override
+  String planNoneBody(String name) {
+    return '$name에게 일정을 부탁하세요. 출처와 함께 여기에 표시됩니다.';
+  }
 }

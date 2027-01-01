@@ -2482,6 +2482,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get staysTestBooking => '测试预订：并非真实预订。';
+
+  @override
+  String get planNone => '这次旅行还没有计划';
+
+  @override
+  String planNoneBody(String name) {
+    return '请$name来规划：她的计划和来源会显示在这里。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4961,4 +4969,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get staysTestBooking => '測試訂房：並非真實訂房。';
+
+  @override
+  String get planNone => '這次旅行還沒有計劃';
+
+  @override
+  String planNoneBody(String name) {
+    return '請$name來規劃：她的計劃和來源會顯示在這裡。';
+  }
 }

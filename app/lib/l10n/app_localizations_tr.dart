@@ -2588,4 +2588,12 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get staysTestBooking =>
       'Test rezervasyonu: gerçek bir rezervasyon değil.';
+
+  @override
+  String get planNone => 'Bu gezinin planı yok';
+
+  @override
+  String planNoneBody(String name) {
+    return '$name adlı rehberden planlamasını isteyin: planı, kaynaklarıyla birlikte burada görünür.';
+  }
 }

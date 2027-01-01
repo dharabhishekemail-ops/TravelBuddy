@@ -2621,4 +2621,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'حجز تجريبي: ليس حجزًا حقيقيًا.';
+
+  @override
+  String get planNone => 'لا توجد خطة لهذه الرحلة';
+
+  @override
+  String planNoneBody(String name) {
+    return 'اطلب من $name أن تخطط لها: تظهر خطتها مع مصادرها هنا.';
+  }
 }

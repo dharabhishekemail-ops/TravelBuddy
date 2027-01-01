@@ -2599,4 +2599,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'Reserva de teste: não é uma reserva real.';
+
+  @override
+  String get planNone => 'Esta viagem não tem plano';
+
+  @override
+  String planNoneBody(String name) {
+    return 'Peça a $name para a planear: o plano dela, com as fontes, aparece aqui.';
+  }
 }

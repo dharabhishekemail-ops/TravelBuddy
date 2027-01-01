@@ -138,4 +138,64 @@ void main() {
     );
     expect(narrow, 600);
   });
+
+  testWidgets('fitting text keeps a short label at its size', (tester) async {
+    await tester.pumpWidget(
+      host(200, const TbFitText('Today', style: TextStyle(fontSize: 10))),
+    );
+    expect(fontSizeOf(tester, 'Today'), 10);
+  });
+
+  testWidgets('a label too long for one line shrinks whole, no "…"', (
+    tester,
+  ) async {
+    // 7 letters x 20 = 140 in 60: set smaller, never below 50 %.
+    await tester.pumpWidget(
+      host(
+        60,
+        const TbFitText(
+          'Сегодня',
+          maxLines: 1,
+          minScale: 0.3,
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+    final size = fontSizeOf(tester, 'Сегодня');
+    expect(size, lessThan(20));
+    expect(size * 7, lessThanOrEqualTo(60));
+  });
+
+  testWidgets('a button label wraps to two lines before it shrinks', (
+    tester,
+  ) async {
+    // 'Add a medicine reminder' = 23 letters: two lines of 200 at size 10
+    // (20 letters a line) need no shrinking.
+    await tester.pumpWidget(
+      host(
+        200,
+        const TbFitText(
+          'Add a medicine reminder',
+          style: TextStyle(fontSize: 10),
+        ),
+      ),
+    );
+    expect(fontSizeOf(tester, 'Add a medicine reminder'), 10);
+  });
+
+  testWidgets('a word wider than the space shrinks the label, not the word', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(
+        150,
+        const TbFitText('Знакомьтесь: Лина', style: TextStyle(fontSize: 20)),
+      ),
+    );
+    // 'Знакомьтесь:' is 12 letters = 240 at 20.
+    expect(
+      fontSizeOf(tester, 'Знакомьтесь: Лина') * 12,
+      lessThanOrEqualTo(150),
+    );
+  });
 }

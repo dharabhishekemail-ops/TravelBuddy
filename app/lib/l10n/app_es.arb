@@ -707,5 +707,7 @@
   "staysOtherRooms": "Otras habitaciones",
   "staysBooking": "Reservando con el hotel…",
   "staysReferenceHint": "Muéstralo en el check-in y úsalo para gestionar la reserva con el hotel.",
-  "staysTestBooking": "Reserva de prueba: no es una reserva real."
+  "staysTestBooking": "Reserva de prueba: no es una reserva real.",
+  "planNone": "Este viaje no tiene plan",
+  "planNoneBody": "Pide a {name} que lo planifique: su plan, con sus fuentes, aparece aquí."
 }

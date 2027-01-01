@@ -2589,4 +2589,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get staysTestBooking => 'Pemesanan uji: bukan reservasi sungguhan.';
+
+  @override
+  String get planNone => 'Perjalanan ini belum punya rencana';
+
+  @override
+  String planNoneBody(String name) {
+    return 'Minta $name merencanakannya: rencananya, beserta sumbernya, muncul di sini.';
+  }
 }
