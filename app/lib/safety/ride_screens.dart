@@ -407,86 +407,87 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final book = RideScope.of(context);
-    InputDecoration field(String label) =>
+    InputDecoration field(String? label) =>
         InputDecoration(labelText: label, border: const OutlineInputBorder());
     return Scaffold(
       appBar: AppBar(title: PageTitle(l.rideAdd)),
       body: PageColumn(
-        child: ListView(
+        child: SingleChildScrollView(
+          // Built in full: an error line can always bring itself into view.
           padding: kPagePadding,
-          children: [
-            Center(child: _Photo(path: book.photoFile(_photo), size: 160)),
-            const SizedBox(height: 8),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              children: [
-                TextButton.icon(
-                  key: const Key('ride-photo-take'),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: Text(l.childCardPhotoTake),
-                  onPressed: _busy ? null : () => _pick(ImageSource.camera),
-                ),
-                TextButton.icon(
-                  key: const Key('ride-photo-choose'),
-                  icon: const Icon(Icons.photo_library_outlined),
-                  label: Text(l.childCardPhotoChoose),
-                  onPressed: _busy ? null : () => _pick(ImageSource.gallery),
-                ),
-              ],
-            ),
-            const SizedBox(height: TbSpace.card),
-            TextField(
-              key: const Key('ride-plate-field'),
-              controller: _plate,
-              textCapitalization: TextCapitalization.characters,
-              style: theme.textTheme.titleLarge,
-              decoration: field(l.ridePlate),
-            ),
-            const SizedBox(height: TbSpace.gap),
-            TbLabelled(
-              label: l.rideCar,
-              base: const InputDecoration(border: OutlineInputBorder()),
-              field: (d) => TextField(
-                key: const Key('ride-car'),
-                controller: _car,
-                decoration: d,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(child: _Photo(path: book.photoFile(_photo), size: 160)),
+              const SizedBox(height: 8),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    key: const Key('ride-photo-take'),
+                    icon: const Icon(Icons.photo_camera_outlined),
+                    label: Text(l.childCardPhotoTake),
+                    onPressed: _busy ? null : () => _pick(ImageSource.camera),
+                  ),
+                  TextButton.icon(
+                    key: const Key('ride-photo-choose'),
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(l.childCardPhotoChoose),
+                    onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(height: TbSpace.gap),
-            TbLabelled(
-              label: l.rideDriver,
-              base: const InputDecoration(border: OutlineInputBorder()),
-              field: (d) => TextField(
-                key: const Key('ride-driver'),
-                controller: _driver,
-                textCapitalization: TextCapitalization.words,
-                decoration: d,
-              ),
-            ),
-            const SizedBox(height: TbSpace.gap),
-            Text(
-              l.rideKept(RideBook.keepDays),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: TbSpace.gap),
-                child: Text(
-                  _error!,
-                  key: const Key('ride-error'),
-                  style: TextStyle(color: theme.colorScheme.error),
+              const SizedBox(height: TbSpace.card),
+              TbLabelled(
+                label: l.ridePlate,
+                base: field(null),
+                field: (d) => TextField(
+                  key: const Key('ride-plate-field'),
+                  controller: _plate,
+                  textCapitalization: TextCapitalization.characters,
+                  style: theme.textTheme.titleLarge,
+                  decoration: d,
                 ),
               ),
-            const SizedBox(height: TbSpace.section),
-            FilledButton(
-              key: const Key('ride-save'),
-              onPressed: _busy ? null : _save,
-              child: Text(l.actionSave),
-            ),
-          ],
+              const SizedBox(height: TbSpace.gap),
+              TbLabelled(
+                label: l.rideCar,
+                base: const InputDecoration(border: OutlineInputBorder()),
+                field: (d) => TextField(
+                  key: const Key('ride-car'),
+                  controller: _car,
+                  decoration: d,
+                ),
+              ),
+              const SizedBox(height: TbSpace.gap),
+              TbLabelled(
+                label: l.rideDriver,
+                base: const InputDecoration(border: OutlineInputBorder()),
+                field: (d) => TextField(
+                  key: const Key('ride-driver'),
+                  controller: _driver,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: d,
+                ),
+              ),
+              const SizedBox(height: TbSpace.gap),
+              Text(
+                l.rideKept(RideBook.keepDays),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              if (_error != null)
+                TbFormError(_error!, textKey: const Key('ride-error')),
+              const SizedBox(height: TbSpace.section),
+              FilledButton(
+                key: const Key('ride-save'),
+                onPressed: _busy ? null : _save,
+                child: Text(l.actionSave),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -543,7 +543,12 @@ void main() {
         );
         await tester.tap(find.byKey(const Key('child-photo-choose')));
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('child-error')), findsOneWidget);
+        // Brought into view by itself, though it sits below the fields:
+        // the traveller sees why nothing happened without scrolling.
+        expect(
+          find.byKey(const Key('child-error')).hitTestable(),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
 
         final id = cards.newId();

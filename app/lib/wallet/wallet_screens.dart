@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tb_dropdown.dart';
+import '../theme/tb_field.dart';
 import '../core/action_registry.dart';
 import '../kids/child_card_screens.dart' show PhotoPicker, pickWithImagePicker;
 import '../l10n/app_localizations.dart';
@@ -898,7 +899,7 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
     final theme = Theme.of(context);
     final exists = book.item(_id) != null;
     final busy = _storing || _picking;
-    InputDecoration field(String label, [String? hint]) => InputDecoration(
+    InputDecoration field(String? label, [String? hint]) => InputDecoration(
       labelText: label,
       hintText: hint,
       border: const OutlineInputBorder(),
@@ -955,49 +956,62 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
               ],
               const SizedBox(height: TbSpace.section),
               TbSectionLabel(l.walletSectionDetails),
-              DropdownButtonFormField<WalletKind>(
-                key: const Key('wallet-kind'),
-                initialValue: _kind,
-                isExpanded: true,
-                isDense: false,
-                itemHeight: null,
-                decoration: tbDropDecoration(context, field(l.walletFieldKind)),
-                items: [
-                  for (final k in WalletKind.values)
-                    DropdownMenuItem(
-                      value: k,
-                      child: Row(
-                        children: [
-                          Icon(
-                            _kindIcon(k),
-                            // Grows with the text, as the label does.
-                            size: MediaQuery.textScalerOf(context)
-                                .scale(20)
-                                .clamp(20.0, 32.0),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(child: TbChoice(_kindLabel(l, k))),
-                        ],
+              TbLabelled(
+                label: l.walletFieldKind,
+                base: field(null),
+                dropdown: true,
+                field: (d) => DropdownButtonFormField<WalletKind>(
+                  key: const Key('wallet-kind'),
+                  initialValue: _kind,
+                  isExpanded: true,
+                  isDense: false,
+                  itemHeight: null,
+                  decoration: tbDropDecoration(context, d),
+                  items: [
+                    for (final k in WalletKind.values)
+                      DropdownMenuItem(
+                        value: k,
+                        child: Row(
+                          children: [
+                            Icon(
+                              _kindIcon(k),
+                              // Grows with the text, as the label does.
+                              size: MediaQuery.textScalerOf(context)
+                                  .scale(20)
+                                  .clamp(20.0, 32.0),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(child: TbChoice(_kindLabel(l, k))),
+                          ],
+                        ),
                       ),
-                    ),
-                ],
-                onChanged: busy
-                    ? null
-                    : (k) => setState(() => _kind = k ?? _kind),
+                  ],
+                  onChanged: busy
+                      ? null
+                      : (k) => setState(() => _kind = k ?? _kind),
+                ),
               ),
               const SizedBox(height: TbSpace.gap),
-              TextField(
-                key: const Key('wallet-title'),
-                controller: _title,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: field(l.walletFieldTitle, l.walletFieldTitleHint),
+              TbLabelled(
+                label: l.walletFieldTitle,
+                base: field(null, l.walletFieldTitleHint),
+                field: (d) => TextField(
+                  key: const Key('wallet-title'),
+                  controller: _title,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: d,
+                ),
               ),
               const SizedBox(height: TbSpace.gap),
-              TextField(
-                key: const Key('wallet-holder'),
-                controller: _holder,
-                textCapitalization: TextCapitalization.words,
-                decoration: field(l.walletFieldHolder, l.walletFieldHolderHint),
+              TbLabelled(
+                label: l.walletFieldHolder,
+                base: field(null, l.walletFieldHolderHint),
+                field: (d) => TextField(
+                  key: const Key('wallet-holder'),
+                  controller: _holder,
+                  textCapitalization: TextCapitalization.words,
+                  decoration: d,
+                ),
               ),
               const SizedBox(height: TbSpace.section),
               TbSectionLabel(l.walletDates),

@@ -5,8 +5,8 @@ library;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/tb_field.dart';
 import '../theme/tb_dropdown.dart';
+import '../theme/tb_field.dart';
 import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
@@ -547,7 +547,7 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
     final trip = book.trip(widget.tripId);
     if (trip == null) return Scaffold(appBar: AppBar());
     final people = costPeople(trip, book);
-    InputDecoration field(String label) =>
+    InputDecoration field(String? label) =>
         InputDecoration(labelText: label, border: const OutlineInputBorder());
     return Scaffold(
       appBar: AppBar(
@@ -566,24 +566,32 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
         child: ListView(
           padding: kPagePadding,
           children: [
-            TextField(
-              key: const Key('cost-title'),
-              controller: _title,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: field(l.costWhat),
+            TbLabelled(
+              label: l.costWhat,
+              base: field(null),
+              field: (d) => TextField(
+                key: const Key('cost-title'),
+                controller: _title,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: d,
+              ),
             ),
             const SizedBox(height: TbSpace.gap),
             // Side by side while both labels fit their columns; stacked at
             // large text or in long languages, so neither is cut off.
             LayoutBuilder(
               builder: (context, box) {
-                final amount = TextField(
-                  key: const Key('cost-amount'),
-                  controller: _amount,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
+                final amount = TbLabelled(
+                  label: l.costAmount,
+                  base: field(null),
+                  field: (d) => TextField(
+                    key: const Key('cost-amount'),
+                    controller: _amount,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: d,
                   ),
-                  decoration: field(l.costAmount),
                 );
                 final currency = CurrencyField(
                   key: ValueKey('cost-currency-$_currency'),
@@ -624,45 +632,62 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
             ),
             if (_foreign) ...[
               const SizedBox(height: TbSpace.gap),
-              TextField(
-                key: const Key('cost-rate'),
-                controller: _rate,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
+              TbLabelled(
+                label: l.costRate(_currency, _settle!),
+                base: field(null),
+                field: (d) => TextField(
+                  key: const Key('cost-rate'),
+                  controller: _rate,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: d,
                 ),
-                decoration: field(l.costRate(_currency, _settle!)),
               ),
             ],
             const SizedBox(height: TbSpace.gap),
-            DropdownButtonFormField<ExpenseKind>(
-              key: const Key('cost-kind'),
-              initialValue: _kind,
-              isExpanded: true,
-              isDense: false,
-              itemHeight: null,
-              decoration: tbDropDecoration(context, field(l.costKind)),
-              items: [
-                for (final k in ExpenseKind.values)
-                  DropdownMenuItem(value: k, child: TbChoice(_kindLabel(l, k))),
-              ],
-              onChanged: (k) => setState(() => _kind = k ?? _kind),
+            TbLabelled(
+              label: l.costKind,
+              base: field(null),
+              dropdown: true,
+              field: (d) => DropdownButtonFormField<ExpenseKind>(
+                key: const Key('cost-kind'),
+                initialValue: _kind,
+                isExpanded: true,
+                isDense: false,
+                itemHeight: null,
+                decoration: tbDropDecoration(context, d),
+                items: [
+                  for (final k in ExpenseKind.values)
+                    DropdownMenuItem(
+                      value: k,
+                      child: TbChoice(_kindLabel(l, k)),
+                    ),
+                ],
+                onChanged: (k) => setState(() => _kind = k ?? _kind),
+              ),
             ),
             const SizedBox(height: TbSpace.gap),
-            DropdownButtonFormField<String>(
-              key: const Key('cost-paid-by'),
-              initialValue: people.contains(_paidBy) ? _paidBy : null,
-              isExpanded: true,
-              isDense: false,
-              itemHeight: null,
-              decoration: tbDropDecoration(context, field(l.costPaidBy)),
-              items: [
-                for (final p in people)
-                  DropdownMenuItem(
-                    value: p,
-                    child: TbChoice(_person(l, book, p)),
-                  ),
-              ],
-              onChanged: (p) => setState(() => _paidBy = p),
+            TbLabelled(
+              label: l.costPaidBy,
+              base: field(null),
+              dropdown: true,
+              field: (d) => DropdownButtonFormField<String>(
+                key: const Key('cost-paid-by'),
+                initialValue: people.contains(_paidBy) ? _paidBy : null,
+                isExpanded: true,
+                isDense: false,
+                itemHeight: null,
+                decoration: tbDropDecoration(context, d),
+                items: [
+                  for (final p in people)
+                    DropdownMenuItem(
+                      value: p,
+                      child: TbChoice(_person(l, book, p)),
+                    ),
+                ],
+                onChanged: (p) => setState(() => _paidBy = p),
+              ),
             ),
             const SizedBox(height: TbSpace.gap),
             Text(l.costSplit, style: theme.textTheme.titleSmall),

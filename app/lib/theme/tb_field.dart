@@ -83,3 +83,53 @@ class TbLabelled extends StatelessWidget {
     },
   );
 }
+
+/// A form's error line that brings itself into view whenever it appears or
+/// its message changes: a failure after a tap near the top of a long form
+/// (a photo that could not be read, a name left empty) is never off screen.
+class TbFormError extends StatefulWidget {
+  const TbFormError(this.message, {super.key, this.textKey});
+
+  final String message;
+
+  /// The key of the message's [Text], for tests and for reading it.
+  final Key? textKey;
+
+  @override
+  State<TbFormError> createState() => _TbFormErrorState();
+}
+
+class _TbFormErrorState extends State<TbFormError> {
+  @override
+  void initState() {
+    super.initState();
+    _reveal();
+  }
+
+  @override
+  void didUpdateWidget(TbFormError old) {
+    super.didUpdateWidget(old);
+    if (old.message != widget.message) _reveal();
+  }
+
+  void _reveal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    Scrollable.ensureVisible(
+      context,
+      alignment: 0.5,
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 250),
+    );
+  });
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Text(
+      widget.message,
+      key: widget.textKey,
+      style: TextStyle(color: Theme.of(context).colorScheme.error),
+    ),
+  );
+}

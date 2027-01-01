@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tb_dropdown.dart';
+import '../theme/tb_field.dart';
 import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
@@ -321,7 +322,7 @@ class _MeetingPointEditorScreenState extends State<MeetingPointEditorScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    InputDecoration field(String label, [String? hint]) => InputDecoration(
+    InputDecoration field(String? label, [String? hint]) => InputDecoration(
       labelText: label,
       hintText: hint,
       border: const OutlineInputBorder(),
@@ -335,75 +336,85 @@ class _MeetingPointEditorScreenState extends State<MeetingPointEditorScreen> {
     return Scaffold(
       appBar: AppBar(title: PageTitle(l.meetTitle)),
       body: PageColumn(
-        child: ListView(
+        child: SingleChildScrollView(
+          // Built in full: an error line can always bring itself into view.
           padding: kPagePadding,
-          children: [
-            Text(l.meetHint, style: theme.textTheme.bodyLarge),
-            const SizedBox(height: TbSpace.card),
-            Center(child: _Photo(path: _book!.photoFile(_photo), size: 140)),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 8,
-              children: [
-                TextButton.icon(
-                  key: const Key('meet-photo-take'),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                  label: Text(l.childCardPhotoTake),
-                  onPressed: _busy ? null : () => _pick(ImageSource.camera),
-                ),
-                TextButton.icon(
-                  key: const Key('meet-photo-choose'),
-                  icon: const Icon(Icons.photo_library_outlined),
-                  label: Text(l.childCardPhotoChoose),
-                  onPressed: _busy ? null : () => _pick(ImageSource.gallery),
-                ),
-              ],
-            ),
-            const SizedBox(height: TbSpace.gap),
-            TextField(
-              key: const Key('meet-place'),
-              controller: _place,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: field(l.meetPlace, l.meetPlaceHint),
-            ),
-            const SizedBox(height: TbSpace.gap),
-            TextField(
-              key: const Key('meet-note'),
-              controller: _note,
-              minLines: 1,
-              maxLines: 3,
-              decoration: field(l.meetNote),
-            ),
-            const SizedBox(height: TbSpace.gap),
-            DropdownButtonFormField<MeetingDuration>(
-              key: const Key('meet-until'),
-              initialValue: _duration,
-              isExpanded: true,
-              isDense: false,
-              itemHeight: null,
-              decoration: tbDropDecoration(context, field(l.meetUntil)),
-              items: [
-                for (final d in _choices)
-                  DropdownMenuItem(value: d, child: TbChoice(label(d))),
-              ],
-              onChanged: (d) => setState(() => _duration = d ?? _duration),
-            ),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: TbSpace.gap),
-                child: Text(
-                  _error!,
-                  key: const Key('meet-error'),
-                  style: TextStyle(color: theme.colorScheme.error),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.meetHint, style: theme.textTheme.bodyLarge),
+              const SizedBox(height: TbSpace.card),
+              Center(child: _Photo(path: _book!.photoFile(_photo), size: 140)),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    key: const Key('meet-photo-take'),
+                    icon: const Icon(Icons.photo_camera_outlined),
+                    label: Text(l.childCardPhotoTake),
+                    onPressed: _busy ? null : () => _pick(ImageSource.camera),
+                  ),
+                  TextButton.icon(
+                    key: const Key('meet-photo-choose'),
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(l.childCardPhotoChoose),
+                    onPressed: _busy ? null : () => _pick(ImageSource.gallery),
+                  ),
+                ],
+              ),
+              const SizedBox(height: TbSpace.gap),
+              TbLabelled(
+                label: l.meetPlace,
+                base: field(null, l.meetPlaceHint),
+                field: (d) => TextField(
+                  key: const Key('meet-place'),
+                  controller: _place,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: d,
                 ),
               ),
-            const SizedBox(height: TbSpace.section),
-            FilledButton(
-              key: const Key('meet-save'),
-              onPressed: _busy ? null : _save,
-              child: Text(l.actionSave),
-            ),
-          ],
+              const SizedBox(height: TbSpace.gap),
+              TbLabelled(
+                label: l.meetNote,
+                base: field(null),
+                field: (d) => TextField(
+                  key: const Key('meet-note'),
+                  controller: _note,
+                  minLines: 1,
+                  maxLines: 3,
+                  decoration: d,
+                ),
+              ),
+              const SizedBox(height: TbSpace.gap),
+              TbLabelled(
+                label: l.meetUntil,
+                base: field(null),
+                dropdown: true,
+                field: (d) => DropdownButtonFormField<MeetingDuration>(
+                  key: const Key('meet-until'),
+                  initialValue: _duration,
+                  isExpanded: true,
+                  isDense: false,
+                  itemHeight: null,
+                  decoration: tbDropDecoration(context, d),
+                  items: [
+                    for (final d in _choices)
+                      DropdownMenuItem(value: d, child: TbChoice(label(d))),
+                  ],
+                  onChanged: (d) => setState(() => _duration = d ?? _duration),
+                ),
+              ),
+              if (_error != null)
+                TbFormError(_error!, textKey: const Key('meet-error')),
+              const SizedBox(height: TbSpace.section),
+              FilledButton(
+                key: const Key('meet-save'),
+                onPressed: _busy ? null : _save,
+                child: Text(l.actionSave),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/tb_field.dart';
 import '../theme/tb_dropdown.dart';
+import '../theme/tb_field.dart';
 import '../theme/tb_layout.dart';
 import '../core/busy_page.dart';
 import '../core/stored_changes.dart';

@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../theme/tb_field.dart';
 import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/ui_locales.g.dart';
@@ -820,7 +821,7 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
     final l = AppLocalizations.of(context);
     final book = ChildCardScope.of(context);
     final exists = book.card(_id) != null;
-    InputDecoration field(String label) =>
+    InputDecoration field(String? label) =>
         InputDecoration(labelText: label, border: const OutlineInputBorder());
     // Not closed by back while a save or delete is being stored (one quick
     // write: no photo work is waited for then): the person sees how it
@@ -841,101 +842,116 @@ class _ChildCardEditorScreenState extends State<ChildCardEditorScreen> {
           ],
         ),
         body: PageColumn(
-          child: ListView(
+          child: SingleChildScrollView(
+            // Built in full: an error line can always bring itself into view.
             padding: const EdgeInsets.all(16),
-            children: [
-              // Storing, or copying a photo in (Save and Delete wait for it):
-              // say so.
-              if (_storing || _deleteWaiting || _copying)
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 12),
-                  child: LinearProgressIndicator(key: Key('child-working')),
-                ),
-              Text(l.childCardPrivacy, key: const Key('child-privacy')),
-              const SizedBox(height: 12),
-              Center(child: _Photo(path: book.photoFile(_photo), size: 120)),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                children: [
-                  TextButton.icon(
-                    key: const Key('child-photo-take'),
-                    icon: const Icon(Icons.photo_camera_outlined),
-                    label: Text(l.childCardPhotoTake),
-                    onPressed: _storing || _picking
-                        ? null
-                        : () => _pick(ImageSource.camera),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Storing, or copying a photo in (Save and Delete wait for it):
+                // say so.
+                if (_storing || _deleteWaiting || _copying)
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 12),
+                    child: LinearProgressIndicator(key: Key('child-working')),
                   ),
-                  TextButton.icon(
-                    key: const Key('child-photo-choose'),
-                    icon: const Icon(Icons.photo_library_outlined),
-                    label: Text(l.childCardPhotoChoose),
-                    onPressed: _storing || _picking
-                        ? null
-                        : () => _pick(ImageSource.gallery),
-                  ),
-                  if (_photo != null)
+                Text(l.childCardPrivacy, key: const Key('child-privacy')),
+                const SizedBox(height: 12),
+                Center(child: _Photo(path: book.photoFile(_photo), size: 120)),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  children: [
                     TextButton.icon(
-                      key: const Key('child-photo-remove'),
-                      icon: const Icon(Icons.hide_image_outlined),
-                      label: Text(l.childCardPhotoRemove),
+                      key: const Key('child-photo-take'),
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      label: Text(l.childCardPhotoTake),
                       onPressed: _storing || _picking
                           ? null
-                          : () => setState(() => _photo = null),
+                          : () => _pick(ImageSource.camera),
                     ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('child-name'),
-                controller: _name,
-                decoration: field(l.childCardFieldName),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('child-age'),
-                controller: _age,
-                keyboardType: TextInputType.number,
-                decoration: field(l.childCardFieldAge),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('child-notes'),
-                controller: _notes,
-                maxLines: 3,
-                decoration: field(l.childCardFieldNotes),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('child-phone'),
-                controller: _phone,
-                keyboardType: TextInputType.phone,
-                decoration: field(l.childCardFieldPhone),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('child-stay'),
-                controller: _stay,
-                decoration: field(l.childCardFieldStay),
-              ),
-              if (_error != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Text(
-                    _error!,
-                    key: const Key('child-error'),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
+                    TextButton.icon(
+                      key: const Key('child-photo-choose'),
+                      icon: const Icon(Icons.photo_library_outlined),
+                      label: Text(l.childCardPhotoChoose),
+                      onPressed: _storing || _picking
+                          ? null
+                          : () => _pick(ImageSource.gallery),
                     ),
+                    if (_photo != null)
+                      TextButton.icon(
+                        key: const Key('child-photo-remove'),
+                        icon: const Icon(Icons.hide_image_outlined),
+                        label: Text(l.childCardPhotoRemove),
+                        onPressed: _storing || _picking
+                            ? null
+                            : () => setState(() => _photo = null),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TbLabelled(
+                  label: l.childCardFieldName,
+                  base: field(null),
+                  field: (d) => TextField(
+                    key: const Key('child-name'),
+                    controller: _name,
+                    decoration: d,
                   ),
                 ),
-              const SizedBox(height: 24),
-              FilledButton(
-                key: const Key('child-save'),
-                onPressed: _storing || _copying ? null : _save,
-                child: Text(l.actionSave),
-              ),
-            ],
+                const SizedBox(height: 12),
+                TbLabelled(
+                  label: l.childCardFieldAge,
+                  base: field(null),
+                  field: (d) => TextField(
+                    key: const Key('child-age'),
+                    controller: _age,
+                    keyboardType: TextInputType.number,
+                    decoration: d,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TbLabelled(
+                  label: l.childCardFieldNotes,
+                  base: field(null),
+                  field: (d) => TextField(
+                    key: const Key('child-notes'),
+                    controller: _notes,
+                    maxLines: 3,
+                    decoration: d,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TbLabelled(
+                  label: l.childCardFieldPhone,
+                  base: field(null),
+                  field: (d) => TextField(
+                    key: const Key('child-phone'),
+                    controller: _phone,
+                    keyboardType: TextInputType.phone,
+                    decoration: d,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TbLabelled(
+                  label: l.childCardFieldStay,
+                  base: field(null),
+                  field: (d) => TextField(
+                    key: const Key('child-stay'),
+                    controller: _stay,
+                    decoration: d,
+                  ),
+                ),
+                if (_error != null)
+                  TbFormError(_error!, textKey: const Key('child-error')),
+                const SizedBox(height: 24),
+                FilledButton(
+                  key: const Key('child-save'),
+                  onPressed: _storing || _copying ? null : _save,
+                  child: Text(l.actionSave),
+                ),
+              ],
+            ),
           ),
         ),
       ),
