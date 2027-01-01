@@ -1,0 +1,141 @@
+// UXQ-01: headings never split a word and chips never run off the screen,
+// whatever the language and text size.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:travelbuddy/theme/tb_fit.dart';
+import 'package:travelbuddy/theme/tb_layout.dart';
+
+void main() {
+  Widget host(double width, Widget child) => MaterialApp(
+    home: Scaffold(
+      body: Center(
+        child: SizedBox(width: width, child: child),
+      ),
+    ),
+  );
+
+  double fontSizeOf(WidgetTester tester, String text) =>
+      tester.widget<Text>(find.text(text)).style!.fontSize!;
+
+  testWidgets('a heading whose words fit keeps its size', (tester) async {
+    await tester.pumpWidget(
+      host(300, const BalancedText('Go now', style: TextStyle(fontSize: 20))),
+    );
+    expect(fontSizeOf(tester, 'Go now'), 20);
+  });
+
+  testWidgets('a word wider than the space sets the heading smaller, whole', (
+    tester,
+  ) async {
+    // The test font draws each letter 20 wide: 12 letters = 240 in 150.
+    await tester.pumpWidget(
+      host(
+        150,
+        const BalancedText(
+          'Бронирование готово',
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+    final size = fontSizeOf(tester, 'Бронирование готово');
+    expect(size, lessThan(20));
+    expect(size * 12, lessThanOrEqualTo(150), reason: 'the long word fits');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('balancing two lines never splits the long word', (tester) async {
+    // 12 letters = 240 wide fits in 300, the whole heading (380) does not:
+    // balancing used to narrow the lines to about 190 and split the word.
+    await tester.pumpWidget(
+      host(
+        300,
+        const BalancedText(
+          'Бронирование готово',
+          style: TextStyle(fontSize: 20),
+        ),
+      ),
+    );
+    expect(fontSizeOf(tester, 'Бронирование готово'), 20);
+    expect(
+      tester.getSize(find.text('Бронирование готово')).width,
+      greaterThanOrEqualTo(240),
+    );
+  });
+
+  testWidgets('a heading never goes below 60 % of its size', (tester) async {
+    await tester.pumpWidget(
+      host(
+        40,
+        const BalancedText('Unbelievable', style: TextStyle(fontSize: 20)),
+      ),
+    );
+    expect(fontSizeOf(tester, 'Unbelievable'), closeTo(12, 0.01));
+  });
+
+  testWidgets('a chip label too long for the row is scaled, never cut', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(
+        320,
+        Builder(
+          builder: (context) => Wrap(
+            children: [
+              ChoiceChip(
+                key: const Key('chip'),
+                label: TbChipLabel(
+                  'Am besten bewertet und sehr beliebt',
+                  maxWidth: tbChipRowWidth(context),
+                ),
+                selected: true,
+                onSelected: (_) {},
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    final chip = tester.getRect(find.byKey(const Key('chip')));
+    expect(chip.width, lessThanOrEqualTo(320));
+    expect(find.byType(FittedBox), findsOneWidget);
+    expect(
+      tester
+          .widget<Text>(find.text('Am besten bewertet und sehr beliebt'))
+          .maxLines,
+      1,
+    );
+  });
+
+  testWidgets('the chip row is the screen less its edges, at most 600', (
+    tester,
+  ) async {
+    late double narrow;
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) {
+            narrow = tbChipRowWidth(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(narrow, 280);
+    tester.view.physicalSize = const Size(1200, 900);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) {
+            narrow = tbChipRowWidth(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(narrow, 600);
+  });
+}

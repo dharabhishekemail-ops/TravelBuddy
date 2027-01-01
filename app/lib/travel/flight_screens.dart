@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../screens/trip_screen.dart' show openBookingLink;
+import '../theme/tb_fit.dart';
 import '../theme/tb_layout.dart';
 import '../widgets/tb_notice.dart';
 import '../widgets/tb_page.dart';
@@ -367,12 +368,12 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
                 for (final c in Cabin.values)
                   ChoiceChip(
                     key: Key('flights-cabin-${c.name}'),
-                    label: Text(switch (c) {
+                    label: TbChipLabel(switch (c) {
                       Cabin.economy => l.flightsCabinEconomy,
                       Cabin.premiumEconomy => l.flightsCabinPremium,
                       Cabin.business => l.flightsCabinBusiness,
                       Cabin.first => l.flightsCabinFirst,
-                    }),
+                    }, maxWidth: tbChipRowWidth(context)),
                     selected: _cabin == c,
                     onSelected: (_) => setState(() => _cabin = c),
                   ),
@@ -804,17 +805,20 @@ class _FlightResultsScreenState extends State<FlightResultsScreen> {
             for (final o in FlightSort.values)
               ChoiceChip(
                 key: Key('flights-sort-${o.name}'),
-                label: Text(switch (o) {
+                label: TbChipLabel(switch (o) {
                   FlightSort.cheapest => l.flightsSortCheapest,
                   FlightSort.fastest => l.flightsSortFastest,
                   FlightSort.earliest => l.flightsSortEarliest,
-                }),
+                }, maxWidth: tbChipRowWidth(context)),
                 selected: _sort == o,
                 onSelected: (_) => setState(() => _sort = o),
               ),
             FilterChip(
               key: const Key('flights-filter-nonstop'),
-              label: Text(l.flightsNonstop),
+              label: TbChipLabel(
+                l.flightsNonstop,
+                maxWidth: tbChipRowWidth(context),
+              ),
               selected: _nonstopOnly,
               onSelected: (v) => setState(() => _nonstopOnly = v),
             ),
@@ -1526,7 +1530,10 @@ class _FlightCheckoutScreenState extends State<FlightCheckoutScreen> {
                   for (final g in ['f', 'm'])
                     ChoiceChip(
                       key: Key('flights-p$i-sex-$g'),
-                      label: Text(g == 'f' ? l.flightsFemale : l.flightsMale),
+                      label: TbChipLabel(
+                        g == 'f' ? l.flightsFemale : l.flightsMale,
+                        maxWidth: tbChipRowWidth(context),
+                      ),
                       selected: p.gender == g,
                       onSelected: (_) => setState(() => p.gender = g),
                     ),

@@ -195,10 +195,28 @@ class FitWordsText extends StatelessWidget {
   );
 }
 
+/// The widest single word of [text] in [style] at the phone's text size.
+double _widestWord(BuildContext context, String text, TextStyle style) {
+  var widest = 0.0;
+  for (final word in text.split(RegExp(r'\s+'))) {
+    if (word.isEmpty) continue;
+    final painter = TextPainter(
+      text: TextSpan(text: word, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    widest = math.max(widest, painter.width);
+    painter.dispose();
+  }
+  return widest;
+}
+
 /// Centred text whose lines come out even: it takes the narrowest width that
 /// keeps the same number of lines, so a heading never leaves one short word
 /// alone on its last line ("Add a photo of / it" becomes "Add a photo / of
-/// it").  One line stays as it is.
+/// it").  One line stays as it is.  Words are never split: a word wider than
+/// the space sets the whole heading smaller (down to 60 %).
 class BalancedText extends StatelessWidget {
   const BalancedText(this.text, {super.key, this.style});
 
@@ -208,7 +226,17 @@ class BalancedText extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final resolved = DefaultTextStyle.of(context).style.merge(style);
+      var resolved = DefaultTextStyle.of(context).style.merge(style);
+      // A word wider than the space would be split mid-word ("Бронировани/е
+      // готово" at large text): set the heading just small enough instead.
+      var widest = _widestWord(context, text, resolved);
+      if (box.maxWidth.isFinite &&
+          widest > box.maxWidth &&
+          resolved.fontSize != null) {
+        final fit = math.max(0.6, box.maxWidth / widest * 0.98);
+        resolved = resolved.copyWith(fontSize: resolved.fontSize! * fit);
+        widest = _widestWord(context, text, resolved);
+      }
       final painter = TextPainter(
         text: TextSpan(text: text, style: resolved),
         textScaler: MediaQuery.textScalerOf(context),
@@ -225,7 +253,9 @@ class BalancedText extends StatelessWidget {
       if (full.isFinite) {
         final want = lines(full);
         if (want > 1) {
-          var low = full / 2;
+          // Never narrower than the longest word, or balancing would split
+          // it and still count the same number of lines.
+          var low = math.min(full, math.max(full / 2, widest + 1));
           var high = full;
           for (var i = 0; i < 12; i++) {
             final mid = (low + high) / 2;
@@ -242,7 +272,7 @@ class BalancedText extends StatelessWidget {
       return Center(
         child: SizedBox(
           width: width,
-          child: Text(text, style: style, textAlign: TextAlign.center),
+          child: Text(text, style: resolved, textAlign: TextAlign.center),
         ),
       );
     },

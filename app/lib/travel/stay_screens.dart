@@ -537,10 +537,10 @@ class _StayResultsScreenState extends State<StayResultsScreen> {
                   for (final o in StaySort.values)
                     ChoiceChip(
                       key: Key('stays-sort-${o.name}'),
-                      label: Text(switch (o) {
+                      label: TbChipLabel(switch (o) {
                         StaySort.cheapest => l.flightsSortCheapest,
                         StaySort.rating => l.staysSortRating,
-                      }),
+                      }, maxWidth: tbChipRowWidth(context)),
                       selected: _sort == o,
                       onSelected: (_) => setState(() => _sort = o),
                     ),
@@ -1408,10 +1408,9 @@ class StayBookedScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: TbSpace.gap),
-            Text(
+            BalancedText(
               l.flightsBooked,
               key: const Key('stays-booked'),
-              textAlign: TextAlign.center,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 fontVariations: const [FontVariation('wght', 700)],
