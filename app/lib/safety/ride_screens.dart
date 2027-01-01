@@ -14,6 +14,7 @@ import '../core/action_registry.dart';
 import '../kids/child_card_screens.dart' show PhotoPicker, pickWithImagePicker;
 import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
+import '../theme/tb_field.dart';
 import '../widgets/run_safely.dart';
 import 'ride_book.dart';
 
@@ -443,17 +444,25 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
               decoration: field(l.ridePlate),
             ),
             const SizedBox(height: TbSpace.gap),
-            TextField(
-              key: const Key('ride-car'),
-              controller: _car,
-              decoration: field(l.rideCar),
+            TbLabelled(
+              label: l.rideCar,
+              base: const InputDecoration(border: OutlineInputBorder()),
+              field: (d) => TextField(
+                key: const Key('ride-car'),
+                controller: _car,
+                decoration: d,
+              ),
             ),
             const SizedBox(height: TbSpace.gap),
-            TextField(
-              key: const Key('ride-driver'),
-              controller: _driver,
-              textCapitalization: TextCapitalization.words,
-              decoration: field(l.rideDriver),
+            TbLabelled(
+              label: l.rideDriver,
+              base: const InputDecoration(border: OutlineInputBorder()),
+              field: (d) => TextField(
+                key: const Key('ride-driver'),
+                controller: _driver,
+                textCapitalization: TextCapitalization.words,
+                decoration: d,
+              ),
             ),
             const SizedBox(height: TbSpace.gap),
             Text(

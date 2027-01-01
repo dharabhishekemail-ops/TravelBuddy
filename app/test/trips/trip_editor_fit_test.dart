@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show ByteData, FontLoader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:travelbuddy/app.dart';
@@ -86,6 +89,19 @@ void main() {
   testWidgets('at normal text the dropdowns are as tall as the place field', (
     tester,
   ) async {
+    // Measured in the app's own font: the test font draws every letter as a
+    // full square, so no label would fit inside its field.
+    await tester.runAsync(() async {
+      final inter = FontLoader('Inter')
+        ..addFont(
+          Future.value(
+            ByteData.sublistView(
+              File('assets/fonts/Inter-Variable.ttf').readAsBytesSync(),
+            ),
+          ),
+        );
+      await inter.load();
+    });
     await open(tester, scale: 1.0);
     final place = tester.getSize(find.byKey(const Key('trip-place'))).height;
     final reply = tester

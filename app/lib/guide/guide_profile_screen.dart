@@ -147,31 +147,63 @@ class GuideProfileScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Text(l.toneLabel, style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<GuideTone>(
-                key: const Key('lina-tone'),
-                segments: [
-                  ButtonSegment(
-                    value: GuideTone.friendly,
-                    label: Text(l.toneFriendly),
-                  ),
-                  ButtonSegment(
-                    value: GuideTone.professional,
-                    label: Text(l.toneProfessional),
-                  ),
-                  ButtonSegment(
-                    value: GuideTone.playful,
-                    label: Text(l.tonePlayful),
-                  ),
-                ],
-                selected: {profile.tone},
-                onSelectionChanged: (s) => runSafely(
+            // One row while every word fits whole; chips that wrap when
+            // they would not (long languages, large text, narrow phones).
+            LayoutBuilder(
+              builder: (context, box) {
+                final tones = {
+                  GuideTone.friendly: l.toneFriendly,
+                  GuideTone.professional: l.toneProfessional,
+                  GuideTone.playful: l.tonePlayful,
+                };
+                void choose(GuideTone t) => runSafely(
                   context,
-                  () =>
-                      actions.perform('guide.setTone', {'tone': s.single.name}),
-                ),
-              ),
+                  () => actions.perform('guide.setTone', {'tone': t.name}),
+                );
+                final style = theme.textTheme.labelLarge;
+                final scaler = MediaQuery.textScalerOf(context);
+                var widest = 0.0;
+                for (final label in tones.values) {
+                  final painter = TextPainter(
+                    text: TextSpan(text: label, style: style),
+                    textDirection: Directionality.of(context),
+                    textScaler: scaler,
+                    maxLines: 1,
+                  )..layout();
+                  widest = widest < painter.width ? painter.width : widest;
+                  painter.dispose();
+                }
+                // Each segment: its label, a check mark and padding.
+                final fits = tones.length * (widest + 64) <= box.maxWidth;
+                if (fits) {
+                  return SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<GuideTone>(
+                      key: const Key('lina-tone'),
+                      segments: [
+                        for (final e in tones.entries)
+                          ButtonSegment(value: e.key, label: Text(e.value)),
+                      ],
+                      selected: {profile.tone},
+                      onSelectionChanged: (s) => choose(s.single),
+                    ),
+                  );
+                }
+                return Wrap(
+                  key: const Key('lina-tone'),
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final e in tones.entries)
+                      ChoiceChip(
+                        key: Key('lina-tone-${e.key.name}'),
+                        label: Text(e.value),
+                        selected: profile.tone == e.key,
+                        onSelected: (_) => choose(e.key),
+                      ),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 6),
             Text(

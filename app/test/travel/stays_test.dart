@@ -15,6 +15,7 @@ import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/screens/trip_screen.dart' show openBookingLink;
 import 'package:travelbuddy/shell/home_shell.dart';
+import 'package:travelbuddy/trips/models.dart';
 import 'package:travelbuddy/travel/flight_screens.dart';
 import 'package:travelbuddy/travel/flights.dart';
 import 'package:travelbuddy/travel/stays.dart';
@@ -22,6 +23,7 @@ import 'package:travelbuddy/wallet/wallet_book.dart';
 
 import '../helpers.dart';
 import '../wallet/wallet_test.dart' show MemoryPhotos;
+import 'flights_test.dart' show FakeSupply;
 
 DateTime _inDays(int n) {
   final now = DateTime.now();
@@ -210,9 +212,11 @@ void main() {
     WidgetTester tester, {
     Widget? home,
     double width = 402,
+    Future<void> Function()? before,
   }) async {
     phoneSurface(tester, width: width);
     final settings = await freshSettings({'welcome.seen': true});
+    await before?.call();
     final wallet = await WalletBook.load(photos: MemoryPhotos());
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
@@ -660,6 +664,53 @@ void main() {
       expect(tester.takeException(), isNull, reason: '${page.runtimeType}');
     }
   });
+
+  testWidgets(
+    'the trip card says where each row goes, and the hand-off note only '
+    'while both rows hand off',
+    (tester) async {
+      addTearDown(() => flightSupply = null);
+      const note = 'TravelBuddy is not part of the booking';
+      Future<void> trips() => app(
+        tester,
+        home: const HomeShell(initialTab: HomeTab.trip),
+        // After the storage is reset for the new tree.
+        before: () async => (await currentBook()).createTrip(
+          title: 'Winter',
+          destination: 'RU',
+          place: 'Moscow',
+          start: CalendarDate.fromDateTime(_inDays(10)),
+          end: CalendarDate.fromDateTime(_inDays(13)),
+        ),
+      );
+
+      // Hotels in the app, flights not yet: flights say Google Flights.
+      await trips();
+      expect(find.text('Open Google Flights'), findsOneWidget);
+      expect(find.text('Open Booking.com'), findsNothing);
+      expect(find.textContaining(note), findsNothing);
+      // And the hotel row opens the app's own search, the city filled in.
+      final trip = (await currentBook()).trips.single;
+      await tester.tap(find.byKey(Key('trip-stays-${trip.id}')));
+      await tester.pumpAndSettle();
+      expect(find.byType(StaySearchScreen), findsOneWidget);
+      expect(find.text('Moscow'), findsOneWidget);
+
+      // Flights in the app, hotels not yet: hotels say Booking.com.
+      staySupply = null;
+      flightSupply = FakeSupply();
+      await trips();
+      expect(find.text('Open Booking.com'), findsOneWidget);
+      expect(find.text('Open Google Flights'), findsNothing);
+      expect(find.textContaining(note), findsNothing);
+
+      // Both hand off: the note, no per-row label.
+      flightSupply = null;
+      await trips();
+      expect(find.textContaining(note), findsOneWidget);
+      expect(find.text('Open Booking.com'), findsNothing);
+    },
+  );
 
   test('the server\'s answers are read carefully', () {
     expect(StayOption.fromJson({'id': 'x'}), isNull);

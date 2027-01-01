@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_field.dart';
 import '../theme/tb_dropdown.dart';
 import '../theme/tb_layout.dart';
 import '../core/busy_page.dart';
@@ -323,13 +324,16 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                           ),
                         ),
                       const SizedBox(height: 16),
-                      TextField(
-                        key: const Key('trip-place'),
-                        controller: _place,
-                        decoration: InputDecoration(
-                          labelText: l.tripPlace,
+                      TbLabelled(
+                        label: l.tripPlace,
+                        base: InputDecoration(
                           hintText: l.tripPlaceHint,
                           border: const OutlineInputBorder(),
+                        ),
+                        field: (d) => TextField(
+                          key: const Key('trip-place'),
+                          controller: _place,
+                          decoration: d,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -398,71 +402,73 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      DropdownButtonFormField<String>(
-                        key: const Key('trip-reply-language'),
-                        isExpanded: true,
-                        itemHeight: null,
-                        isDense: false,
-                        initialValue: _replyLanguage ?? '',
-                        decoration: tbDropDecoration(
-                          context,
-                          InputDecoration(
-                            labelText: l.tripReplyLanguage,
-                            border: const OutlineInputBorder(),
-                          ),
+                      TbLabelled(
+                        label: l.tripReplyLanguage,
+                        dropdown: true,
+                        base: const InputDecoration(
+                          border: OutlineInputBorder(),
                         ),
-                        items: [
-                          DropdownMenuItem(
-                            value: '',
-                            child: TbChoice(l.languageSameAsApp),
-                          ),
-                          for (final u in kUiLocales)
+                        field: (d) => DropdownButtonFormField<String>(
+                          key: const Key('trip-reply-language'),
+                          isExpanded: true,
+                          itemHeight: null,
+                          isDense: false,
+                          initialValue: _replyLanguage ?? '',
+                          decoration: tbDropDecoration(context, d),
+                          items: [
                             DropdownMenuItem(
-                              value: u.tag,
-                              child: TbChoice(u.nativeName),
+                              value: '',
+                              child: TbChoice(l.languageSameAsApp),
                             ),
-                          // Lina also speaks the other languages Gemini Live
-                          // lists, though the screens stay in the app's.
-                          for (final e in interpreterLanguages.entries)
-                            if (!_uiBases.contains(e.key))
+                            for (final u in kUiLocales)
                               DropdownMenuItem(
-                                value: e.key,
-                                child: TbChoice(e.value),
+                                value: u.tag,
+                                child: TbChoice(u.nativeName),
                               ),
-                          // A value saved by a newer version stays shown.
-                          if (_replyLanguage case final r?
-                              when !kUiLocales.any((u) => u.tag == r) &&
-                                  !interpreterLanguages.containsKey(r))
-                            DropdownMenuItem(value: r, child: TbChoice(r)),
-                        ],
-                        onChanged: (v) => setState(
-                          () => _replyLanguage = (v == null || v.isEmpty)
-                              ? null
-                              : v,
+                            // Lina also speaks the other languages Gemini Live
+                            // lists, though the screens stay in the app's.
+                            for (final e in interpreterLanguages.entries)
+                              if (!_uiBases.contains(e.key))
+                                DropdownMenuItem(
+                                  value: e.key,
+                                  child: TbChoice(e.value),
+                                ),
+                            // A value saved by a newer version stays shown.
+                            if (_replyLanguage case final r?
+                                when !kUiLocales.any((u) => u.tag == r) &&
+                                    !interpreterLanguages.containsKey(r))
+                              DropdownMenuItem(value: r, child: TbChoice(r)),
+                          ],
+                          onChanged: (v) => setState(
+                            () => _replyLanguage = (v == null || v.isEmpty)
+                                ? null
+                                : v,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 16),
-                      DropdownButtonFormField<String>(
-                        key: ValueKey('trip-local-language-$_destination'),
-                        isExpanded: true,
-                        itemHeight: null,
-                        isDense: false,
-                        initialValue: localValue,
-                        decoration: tbDropDecoration(
-                          context,
-                          InputDecoration(
-                            labelText: l.tripLocalLanguage,
-                            border: const OutlineInputBorder(),
-                          ),
+                      TbLabelled(
+                        label: l.tripLocalLanguage,
+                        dropdown: true,
+                        base: const InputDecoration(
+                          border: OutlineInputBorder(),
                         ),
-                        items: [
-                          for (final tag in localOptions)
-                            DropdownMenuItem(
-                              value: tag,
-                              child: TbChoice(reg.language(tag)?.name ?? tag),
-                            ),
-                        ],
-                        onChanged: (v) => setState(() => _localLanguage = v),
+                        field: (d) => DropdownButtonFormField<String>(
+                          key: ValueKey('trip-local-language-$_destination'),
+                          isExpanded: true,
+                          itemHeight: null,
+                          isDense: false,
+                          initialValue: localValue,
+                          decoration: tbDropDecoration(context, d),
+                          items: [
+                            for (final tag in localOptions)
+                              DropdownMenuItem(
+                                value: tag,
+                                child: TbChoice(reg.language(tag)?.name ?? tag),
+                              ),
+                          ],
+                          onChanged: (v) => setState(() => _localLanguage = v),
+                        ),
                       ),
                       const SizedBox(height: 24),
                       FilledButton.icon(

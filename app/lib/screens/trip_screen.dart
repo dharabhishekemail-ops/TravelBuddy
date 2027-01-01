@@ -301,6 +301,10 @@ class _TripCardState extends State<_TripCard> {
             key: Key('trip-flights-${trip.id}'),
             icon: Icons.flight_outlined,
             title: l.tripFindFlights,
+            // Where it goes, when the other row books in the app.
+            subtitle: flightSupply == null && staySupply != null
+                ? l.flightsOpenGoogle
+                : null,
             // In the app when the server has a travel provider (WP-39);
             // otherwise Google Flights with the trip filled in.
             onTap: () => flightSupply == null
@@ -319,6 +323,9 @@ class _TripCardState extends State<_TripCard> {
             key: Key('trip-stays-${trip.id}'),
             icon: Icons.hotel_outlined,
             title: l.tripFindStays,
+            subtitle: staySupply == null && flightSupply != null
+                ? l.staysOpenBookingCom
+                : null,
             // In the app when the server has hotels on (WP-39); otherwise
             // Booking.com with the trip filled in.
             onTap: () => staySupply == null
@@ -360,15 +367,18 @@ class _TripCardState extends State<_TripCard> {
             onTap: () => push(BudgetScreen(tripId: trip.id)),
           ),
           divider(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 12, 18, 4),
-            child: Text(
-              l.tripHandoffNote,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+          // Only true while both rows hand off; the pages in the app say
+          // who is paid themselves.
+          if (flightSupply == null && staySupply == null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 4),
+              child: Text(
+                l.tripHandoffNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ),
-          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
             child: Wrap(

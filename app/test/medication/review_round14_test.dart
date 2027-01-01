@@ -44,7 +44,12 @@ void main() {
     final t = book.trips.single;
     await scrollAndTap(tester, Key('trip-edit-${t.id}'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const Key('trip-save')));
+    // Scrolled into view first (the editor's list builds lazily).
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('trip-save')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('trip-save')));
     await tester.tap(find.byKey(const Key('trip-save')), warnIfMissed: false);

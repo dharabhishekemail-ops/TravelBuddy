@@ -5,6 +5,7 @@ library;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/tb_field.dart';
 import '../theme/tb_dropdown.dart';
 import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
@@ -572,32 +573,54 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
               decoration: field(l.costWhat),
             ),
             const SizedBox(height: TbSpace.gap),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: TextField(
-                    key: const Key('cost-amount'),
-                    controller: _amount,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: field(l.costAmount),
+            // Side by side while both labels fit their columns; stacked at
+            // large text or in long languages, so neither is cut off.
+            LayoutBuilder(
+              builder: (context, box) {
+                final amount = TextField(
+                  key: const Key('cost-amount'),
+                  controller: _amount,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
                   ),
-                ),
-                const SizedBox(width: TbSpace.gap),
-                Expanded(
-                  flex: 2,
-                  child: CurrencyField(
-                    key: ValueKey('cost-currency-$_currency'),
-                    value: _currency,
-                    label: l.budgetCurrency,
-                    preferred: [?_settle],
-                    onChanged: (c) => setState(() => _currency = c),
-                  ),
-                ),
-              ],
+                  decoration: field(l.costAmount),
+                );
+                final currency = CurrencyField(
+                  key: ValueKey('cost-currency-$_currency'),
+                  value: _currency,
+                  label: l.budgetCurrency,
+                  preferred: [?_settle],
+                  onChanged: (c) => setState(() => _currency = c),
+                );
+                final column = (box.maxWidth - TbSpace.gap) / 5;
+                final sideBySide =
+                    TbLabelled.fits(context, l.costAmount, column * 3) &&
+                    TbLabelled.fits(
+                      context,
+                      l.budgetCurrency,
+                      column * 2,
+                      dropdown: true,
+                    ) &&
+                    MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+                if (!sideBySide) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      amount,
+                      const SizedBox(height: TbSpace.gap),
+                      currency,
+                    ],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 3, child: amount),
+                    const SizedBox(width: TbSpace.gap),
+                    Expanded(flex: 2, child: currency),
+                  ],
+                );
+              },
             ),
             if (_foreign) ...[
               const SizedBox(height: TbSpace.gap),

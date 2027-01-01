@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../theme/tb_field.dart';
 import '../theme/tb_layout.dart';
 import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
@@ -658,14 +659,15 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  TextField(
-                    key: const Key('med-label'),
-                    controller: _label,
-                    decoration: InputDecoration(
-                      labelText: l.medLabel,
-                      border: const OutlineInputBorder(),
+                  TbLabelled(
+                    label: l.medLabel,
+                    base: const InputDecoration(border: OutlineInputBorder()),
+                    field: (d) => TextField(
+                      key: const Key('med-label'),
+                      controller: _label,
+                      decoration: d,
+                      onChanged: (_) => setState(() {}),
                     ),
-                    onChanged: (_) => setState(() {}),
                   ),
                   if (similar.isNotEmpty)
                     Padding(
@@ -679,16 +681,19 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
                       ),
                     ),
                   const SizedBox(height: 12),
-                  TextField(
-                    key: const Key('med-instructions'),
-                    controller: _instructions,
-                    minLines: 2,
-                    maxLines: 6,
-                    decoration: InputDecoration(
-                      labelText: l.medInstructions,
+                  TbLabelled(
+                    label: l.medInstructions,
+                    base: InputDecoration(
                       helperText: l.medInstructionsHint,
                       helperMaxLines: 3,
                       border: const OutlineInputBorder(),
+                    ),
+                    field: (d) => TextField(
+                      key: const Key('med-instructions'),
+                      controller: _instructions,
+                      minLines: 2,
+                      maxLines: 6,
+                      decoration: d,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -834,15 +839,16 @@ class _ScheduleFieldsState extends State<_ScheduleFields> {
             if (controller.text != widget.zone.text && !focus.hasFocus) {
               controller.text = widget.zone.text;
             }
-            return TextField(
-              key: Key('${keyPrefix}med-zone-field'),
-              controller: controller,
-              focusNode: focus,
-              decoration: InputDecoration(
-                labelText: l.medZone,
-                border: const OutlineInputBorder(),
+            return TbLabelled(
+              label: l.medZone,
+              base: const InputDecoration(border: OutlineInputBorder()),
+              field: (d) => TextField(
+                key: Key('${keyPrefix}med-zone-field'),
+                controller: controller,
+                focusNode: focus,
+                decoration: d,
+                onChanged: (v) => widget.zone.text = v.trim(),
               ),
-              onChanged: (v) => widget.zone.text = v.trim(),
             );
           },
         ),
