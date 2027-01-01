@@ -482,20 +482,23 @@ class _TabItem extends StatelessWidget {
               Icon(icon, color: color),
               const SizedBox(height: 4),
               // Whole, never "Сего…": the label grows at most 1.3 times (as
-              // the system's own tab bars do) and shrinks to fit its tab,
-              // keeping a gap to its neighbours.
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
-                child: TbFitText(
-                  label,
-                  maxLines: 1,
-                  textScaler: MediaQuery.textScalerOf(context)
-                      .clamp(maxScaleFactor: 1.3),
-                  minScale: 0.5,
-                  style: weighted(
-                    theme.textTheme.labelSmall,
-                    selected ? FontWeight.w700 : FontWeight.w500,
-                  ).copyWith(color: color),
+              // the system's own tab bars do), takes a second line when that
+              // lets it stay larger ("Chuyến / đi") and otherwise shrinks to
+              // fit its tab, keeping a gap to its neighbours.
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: TbFitText(
+                    label,
+                    textAlign: TextAlign.center,
+                    textScaler: MediaQuery.textScalerOf(context)
+                        .clamp(maxScaleFactor: 1.3),
+                    minScale: 0.5,
+                    style: weighted(
+                      theme.textTheme.labelSmall,
+                      selected ? FontWeight.w700 : FontWeight.w500,
+                    ).copyWith(color: color),
+                  ),
                 ),
               ),
             ],

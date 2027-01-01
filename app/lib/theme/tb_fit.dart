@@ -15,8 +15,9 @@ import 'package:material_ui/material_ui.dart';
 import 'tb_layout.dart' show breakableParts;
 
 /// Text that keeps to [maxLines] with every word whole: when it would need
-/// more lines, or one word is wider than the space, it is set smaller, just
-/// enough (never below [minScale] of its size; past that it ends in "…").
+/// more lines or more height than it has, or one word is wider than the
+/// space, it is set smaller, just enough (never below [minScale] of its size;
+/// past that it ends in "…").
 class TbFitText extends StatelessWidget {
   const TbFitText(
     this.text, {
@@ -53,7 +54,10 @@ class TbFitText extends StatelessWidget {
             textScaler: scaler,
             maxLines: maxLines,
           )..layout(maxWidth: box.maxWidth);
-          final over = painter.didExceedMaxLines;
+          // Within the height it is given too (a tab's label under its icon).
+          final over =
+              painter.didExceedMaxLines ||
+              (box.maxHeight.isFinite && painter.height > box.maxHeight + 0.5);
           painter.dispose();
           if (over) return false;
           var widest = 0.0;

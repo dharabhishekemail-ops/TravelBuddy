@@ -207,4 +207,27 @@ void main() {
     expect(breakableParts('Ambulance · Fire'), ['Ambulance', '·', 'Fire']);
     expect(breakableParts('A/B  c'), ['A/', 'B', 'c']);
   });
+
+  testWidgets('two words take a second line when that keeps them larger, '
+      'within the height given', (tester) async {
+    // 'Chuy di' in 80 x 40: one line (7 letters = 140 at 20) would need
+    // size 11; two lines of 4 letters fit 80 wide at 19, 2 x 19 = 38 high.
+    await tester.pumpWidget(
+      host(
+        80,
+        const SizedBox(
+          height: 40,
+          child: TbFitText(
+            'Chuy di',
+            minScale: 0.3,
+            style: TextStyle(fontSize: 20, height: 1),
+          ),
+        ),
+      ),
+    );
+    final size = fontSizeOf(tester, 'Chuy di');
+    expect(size, greaterThan(11), reason: 'two lines beat one shrunk line');
+    expect(size * 2, lessThanOrEqualTo(40), reason: 'within the height');
+    expect(tester.takeException(), isNull);
+  });
 }
