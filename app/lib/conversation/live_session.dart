@@ -75,7 +75,49 @@ enum LiveEnd {
 
   /// Idle too long (the Live API closes a quiet session after 120 s).
   idle,
+
+  /// Asked to continue an earlier conversation, and the Live API did not
+  /// take it up (its handle had expired or was refused).  Nothing was said.
+  notContinued,
 }
+
+/// A conversation with Lina that ended and can be continued (WP-28, HUM-01:
+/// she remembers the conversation within the trip).  The Live API keeps a
+/// session for two hours after it ends and resumes it from its last handle,
+/// so she picks up with everything said and done in it; the app keeps only
+/// the handle and her last words, in memory, never on the phone's storage.
+class LivePause {
+  const LivePause({
+    required this.handle,
+    required this.endedAt,
+    required this.linaSaid,
+    this.tripId,
+  });
+
+  /// Google's limit is two hours; ten minutes are kept in hand.
+  static const keep = Duration(minutes: 110);
+
+  final String handle;
+  final DateTime endedAt;
+
+  /// Her last words, to remind the traveler what they were talking about.
+  final String linaSaid;
+
+  /// The trip it was about: a conversation is continued only in its trip.
+  final String? tripId;
+
+  bool canContinue(DateTime now, String? trip) =>
+      trip == tripId && now.difference(endedAt) < keep;
+}
+
+/// Replaces the connection to the Live API in end-to-end tests of the whole
+/// app, whose pages make their own sessions.  Null in the app.
+@visibleForTesting
+Future<LiveTransport> Function(String token)? liveConnectForTests;
+
+/// The last conversation with Lina that can be continued, in memory only.
+/// Delete everything clears it.
+LivePause? pausedTalk;
 
 class LiveSession extends ChangeNotifier {
   LiveSession({
@@ -88,7 +130,9 @@ class LiveSession extends ChangeNotifier {
     this.onAudio,
     this.onInterrupted,
     this.onTurnComplete,
-  }) : _connect = connect ?? WebSocketTransport.connect;
+    this.continueFrom,
+  }) : _connect = connect ?? liveConnectForTests ?? WebSocketTransport.connect,
+       _resumeHandle = continueFrom;
 
   final ActionRegistry actions;
   final WorkerClient worker;
@@ -109,6 +153,14 @@ class LiveSession extends ChangeNotifier {
   /// Lina finished a turn: all of its audio has arrived.
   final VoidCallback? onTurnComplete;
 
+  /// The handle of an earlier conversation to continue ([LivePause]).
+  final String? continueFrom;
+
+  /// The handle that resumes this conversation later, once the Live API has
+  /// given one; null before that.
+  String? get handle => _becameReady ? _resumeHandle : null;
+  bool _becameReady = false;
+
   LiveTransport? _transport;
   StreamSubscription<String>? _sub;
   LiveTicket? _ticket;
@@ -125,6 +177,10 @@ class LiveSession extends ChangeNotifier {
 
   /// What Lina is saying in this turn, and what the traveler said.
   String linaCaption = '';
+
+  /// Her latest words in this conversation, kept when a new turn clears
+  /// [linaCaption] (what a continued conversation is reminded of).
+  String lastLinaWords = '';
   String travelerCaption = '';
 
   /// When Lina searched Google for this turn: the pages her answer used and
@@ -173,7 +229,7 @@ class LiveSession extends ChangeNotifier {
     try {
       _transport = await _connect(ticket.token);
     } on Object {
-      return _end(LiveEnd.lost);
+      return _end(_failed);
     }
     _ready = Completer<void>();
     _sub = _transport!.incoming.listen(
@@ -194,9 +250,15 @@ class LiveSession extends ChangeNotifier {
       await _ready!.future.timeout(const Duration(seconds: 15));
     } on TimeoutException {
       await _transport?.close();
-      return _end(LiveEnd.lost);
+      return _end(_failed);
     }
   }
+
+  /// Why a connection that never became ready ended: an earlier
+  /// conversation that could not be continued, or a lost connection.
+  LiveEnd get _failed => continueFrom != null && !_becameReady
+      ? LiveEnd.notContinued
+      : LiveEnd.lost;
 
   void _send(Map<String, Object?> message) =>
       _transport?.send(jsonEncode(message));
@@ -269,6 +331,7 @@ class LiveSession extends ChangeNotifier {
     }
     if (m.containsKey('setupComplete')) {
       status = LiveStatus.ready;
+      _becameReady = true;
       if (!(_ready?.isCompleted ?? true)) _ready!.complete();
       notifyListeners();
     }
@@ -305,6 +368,7 @@ class LiveSession extends ChangeNotifier {
     }
     if (said != null && said.isNotEmpty) {
       linaCaption += said;
+      lastLinaWords = linaCaption;
       notifyListeners();
     }
     final parts = ((c['modelTurn'] as Map?)?['parts'] as List?) ?? const [];
@@ -486,9 +550,7 @@ class LiveSession extends ChangeNotifier {
     if (_resuming || _closing || status == LiveStatus.ended) return;
     final code = _transport?.closeCode;
     if (!(_ready?.isCompleted ?? true)) _ready!.complete();
-    _end(
-      code == 1008 && status == LiveStatus.ready ? LiveEnd.idle : LiveEnd.lost,
-    );
+    _end(code == 1008 && status == LiveStatus.ready ? LiveEnd.idle : _failed);
   }
 
   void _end(LiveEnd why) {

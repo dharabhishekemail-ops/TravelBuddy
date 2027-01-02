@@ -3192,4 +3192,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'Pointage : pendant qu\'il est actif, votre nom, le nom et l\'e-mail de votre contact, votre programme et, si vous le souhaitez, votre position vont au serveur de TravelBuddy. Si vous le manquez, votre contact les reçoit dans un e-mail. Le serveur supprime le pointage à sa fin (un pointage manqué, un jour après) et oublie l\'adresse du contact après un an sans usage, ou aussitôt s\'il arrête les e-mails.';
+
+  @override
+  String get convContinueTitle => 'Reprendre là où vous en étiez';
+
+  @override
+  String convContinueLast(String said) {
+    return 'Derniers mots : « $said »';
+  }
+
+  @override
+  String get convContinue => 'Reprendre la conversation';
+
+  @override
+  String get convStartNew => 'Commencer une nouvelle conversation';
+
+  @override
+  String get convContinueNote =>
+      'Une conversation peut être reprise jusqu\'à 2 heures après sa fin. La reprendre compte comme une des conversations du jour.';
+
+  @override
+  String get convNotContinued =>
+      'La conversation précédente n\'a pas pu être reprise. Commencez-en une nouvelle.';
+
+  @override
+  String get stepperLess => 'retirer un';
+
+  @override
+  String get stepperMore => 'ajouter un';
 }

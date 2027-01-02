@@ -30,6 +30,7 @@ Future<Rig> rig({
   FakeWorker? worker,
   void Function(Uint8List, String)? onAudio,
   void Function()? onInterrupted,
+  String? continueFrom,
 }) async {
   SharedPreferences.setMockInitialValues({'welcome.seen': true});
   final trips = await currentBook();
@@ -47,6 +48,7 @@ Future<Rig> rig({
     connect: (token) async => transports.last..connectedWith = token,
     onAudio: onAudio,
     onInterrupted: onInterrupted,
+    continueFrom: continueFrom,
   );
   transports.add(FakeTransport());
   return Rig(trips, actions, w, session, transports);
@@ -261,6 +263,46 @@ void main() {
     r.session.sendText('   ');
     expect(r.t.sent, hasLength(3), reason: 'nothing empty is sent');
   });
+
+  test('continuing (WP-28): the earlier handle in the setup; its handle is '
+      'offered only once the session was ready', () async {
+    final r = await rig(continueFrom: 'h-1');
+    expect(r.session.handle, isNull);
+    await started(r);
+    expect(r.t.sent.first['setup'], {
+      'model': 'models/gemini-4-live',
+      'sessionResumption': {'handle': 'h-1'},
+    });
+    expect(r.session.handle, 'h-1');
+    r.t.server({
+      'sessionResumptionUpdate': {'newHandle': 'h-2', 'resumable': true},
+    });
+    // Not resumable at this point: the last good handle stays.
+    r.t.server({
+      'sessionResumptionUpdate': {'newHandle': 'h-3', 'resumable': false},
+    });
+    await pumpUntil(() => r.session.handle == 'h-2');
+  });
+
+  test(
+    'continuing refused before setup ends as notContinued, not lost',
+    () async {
+      final r = await rig(continueFrom: 'old');
+      final f = r.session.start();
+      await pumpUntil(() => r.t.sent.isNotEmpty);
+      await r.t.drop(1008);
+      await f;
+      expect(r.session.ended, LiveEnd.notContinued);
+      expect(r.session.handle, isNull);
+      // A new conversation that breaks before setup is simply lost.
+      final n = await rig();
+      final g = n.session.start();
+      await pumpUntil(() => n.t.sent.isNotEmpty);
+      await n.t.drop(1011);
+      await g;
+      expect(n.session.ended, LiveEnd.lost);
+    },
+  );
 
   test('a refused pass ends before connecting, with the reason', () async {
     final r = await rig(

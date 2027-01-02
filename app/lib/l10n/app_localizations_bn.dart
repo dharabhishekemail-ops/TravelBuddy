@@ -3145,4 +3145,32 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'চেক-ইন: চলার সময় আপনার নাম, আপনার পরিচিতজনের নাম ও ইমেল, আপনার পরিকল্পনা এবং চাইলে আপনার অবস্থান TravelBuddy সার্ভারে যায়। চেক-ইন না করলে আপনার পরিচিতজন এগুলো একটি ইমেলে পান। চেক-ইন শেষ হলে সার্ভার তা মুছে দেয় (না করা চেক-ইন এক দিন পরে), আর এক বছর ব্যবহার না হলে বা ইমেল বন্ধ করলে সঙ্গে সঙ্গে পরিচিতজনের ঠিকানা ভুলে যায়।';
+
+  @override
+  String get convContinueTitle => 'যেখানে থেমেছিলেন সেখান থেকে চালিয়ে যান';
+
+  @override
+  String convContinueLast(String said) {
+    return 'শেষ কথা: “$said”';
+  }
+
+  @override
+  String get convContinue => 'কথোপকথন চালিয়ে যান';
+
+  @override
+  String get convStartNew => 'নতুন কথোপকথন শুরু করুন';
+
+  @override
+  String get convContinueNote =>
+      'কথোপকথন শেষ হওয়ার পর ২ ঘণ্টা পর্যন্ত তা চালিয়ে যাওয়া যায়। চালিয়ে গেলে তা আজকের কথোপকথনগুলোর একটি হিসেবে গোনা হয়।';
+
+  @override
+  String get convNotContinued =>
+      'আগের কথোপকথন চালিয়ে যাওয়া গেল না। নতুন একটি শুরু করুন।';
+
+  @override
+  String get stepperLess => 'একটি কমান';
+
+  @override
+  String get stepperMore => 'একটি যোগ করুন';
 }

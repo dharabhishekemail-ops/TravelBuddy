@@ -105,6 +105,21 @@ class _AskingLocator implements Locator {
 }
 
 _AskingLocator? _asking;
+final List<FakeTransport> _talks = [];
+String? _lastTyped;
+
+/// Lets the conversation page's real asynchronous work run: the pass, the
+/// connection, her audio.
+Future<void> _talkPump(WidgetTester t, {bool Function()? until}) async {
+  for (var i = 0; i < 20; i++) {
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await t.pump(const Duration(milliseconds: 50));
+    if (until != null && until()) break;
+  }
+  if (until != null) expect(until(), isTrue, reason: 'timed out');
+}
 
 /// Back to the top of the check-in page, as a swipe down would.  (A drag in
 /// the test could start on a text field and select text instead.)
@@ -1444,6 +1459,139 @@ final workflowSteps = <StepDef>[
       }
       expect(shown, said);
       expect(shown, hasLength(5));
+    },
+  ),
+  // CON-02, CON-05: pause and continue a conversation, on the real page
+  // over a stand-in for the Live API.
+  StepDef(RegExp(r'^I talk with Lina and she starts "(.+)"$'), (t, a) async {
+    w.worker = FakeWorker();
+    _talks.clear();
+    liveConnectForTests = (_) async {
+      final c = FakeTransport();
+      _talks.add(c);
+      return c;
+    };
+    addTearDown(() {
+      liveConnectForTests = null;
+      pausedTalk = null;
+    });
+    openConversation(shell(t), worker: w.worker!.client());
+    await t.pumpAndSettle();
+    await scrollAndTap(t, const Key('conv-start'));
+    await _talkPump(
+      t,
+      until: () => _talks.isNotEmpty && _talks.last.sent.isNotEmpty,
+    );
+    _talks.last
+      ..server({'setupComplete': {}})
+      ..server({
+        'sessionResumptionUpdate': {'newHandle': 'h-1', 'resumable': true},
+      });
+    await _talkPump(t);
+    // Her voice: three seconds of audio with the words she is saying.
+    _talks.last.server({
+      'serverContent': {
+        'modelTurn': {
+          'parts': [
+            {
+              'inlineData': {
+                'mimeType': 'audio/pcm;rate=24000',
+                'data': base64Encode(Uint8List(3000 * 48)),
+              },
+            },
+          ],
+        },
+        'outputTranscription': {'text': a[0]},
+      },
+    });
+    await _talkPump(t);
+    await _show(t, const Key('conv-interrupt'));
+  }),
+  StepDef(RegExp(r'^I tap Interrupt$'), (t, a) async {
+    await _tap(t, const Key('conv-interrupt'));
+    await _talkPump(t);
+  }),
+  StepDef(RegExp(r'^she stops at once$'), (t, a) async {
+    expect(find.byKey(const Key('conv-interrupt')), findsNothing);
+    expect(find.textContaining('is speaking'), findsNothing);
+    // What she said so far stays on the screen.
+    expect(find.byKey(const Key('conv-lina')), findsOneWidget);
+  }),
+  StepDef(RegExp(r'^I type "(.+)"$'), (t, a) async {
+    await _type(t, const Key('conv-text'), a[0]);
+    await _tap(t, const Key('conv-send'));
+    await _talkPump(t);
+    _lastTyped = a[0];
+  }),
+  StepDef(
+    RegExp(
+      r'^Lina is asked to go on, and her rules say to carry on from where she stopped$',
+    ),
+    (t, a) async {
+      final texts = [
+        for (final m in _talks.last.sent)
+          if ((m['realtimeInput'] as Map?)?['text'] case final String x) x,
+      ];
+      expect(texts.last, _lastTyped);
+      final rules = _linaRules();
+      expect(rules, contains('carry on from where you stopped'));
+      expect(rules, contains('do not repeat what you already said'));
+    },
+  ),
+  StepDef(RegExp(r'^she carries on "(.+)"$'), (t, a) async {
+    _talks.last
+      ..server({
+        'serverContent': {
+          'outputTranscription': {'text': a[0]},
+        },
+      })
+      ..server({
+        'serverContent': {'turnComplete': true},
+      });
+    await _talkPump(t);
+    await _show(t, const Key('conv-lina'));
+    expect(t.widget<Text>(find.byKey(const Key('conv-lina'))).data, a[0]);
+  }),
+  StepDef(RegExp(r'^I open Talk with Lina again$'), (t, a) async {
+    openConversation(shell(t), worker: w.worker!.client());
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(r'^the page offers to continue, with her last words "(.+)"$'),
+    (t, a) async {
+      await _show(t, const Key('conv-continue-card'));
+      expect(
+        t.widget<Text>(find.byKey(const Key('conv-continue-last'))).data,
+        contains(a[0]),
+      );
+      await _show(t, const Key('conv-start'));
+      expect(find.text('Start a new conversation'), findsOneWidget);
+    },
+  ),
+  StepDef(RegExp(r'^I tap Continue$'), (t, a) async {
+    await _tap(t, const Key('conv-continue'));
+    await _talkPump(
+      t,
+      until: () => _talks.length == 2 && _talks.last.sent.isNotEmpty,
+    );
+    _talks.last.server({'setupComplete': {}});
+    await _talkPump(t);
+  }),
+  StepDef(
+    RegExp(
+      r"^the same conversation is picked up with a new pass, counted as one of today's conversations$",
+    ),
+    (t, a) async {
+      final setup = _talks.last.sent.first['setup']! as Map;
+      expect((setup['sessionResumption']! as Map)['handle'], 'h-1');
+      expect(
+        w.worker!.calls.where((c) => c.$2.path == '/v1/live/token'),
+        hasLength(2),
+      );
+      await _show(t, const Key('conv-end'));
+      expect(find.byKey(const Key('conv-continue-card')), findsNothing);
+      await _tap(t, const Key('conv-end'));
+      await _talkPump(t);
     },
   ),
   // SOL-01: the check-in timer, against a stand-in for the server.  The

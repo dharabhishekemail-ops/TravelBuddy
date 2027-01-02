@@ -3162,4 +3162,32 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'Lapor aman: selama berjalan, nama Anda, nama dan email kontak Anda, rencana Anda, dan lokasi Anda jika Anda mau, dikirim ke server TravelBuddy. Jika Anda tidak lapor, kontak Anda menerimanya dalam satu email. Server menghapus lapor aman saat berakhir (yang terlewat sehari kemudian) dan melupakan alamat kontak setelah setahun tidak dipakai, atau langsung jika ia menghentikan email.';
+
+  @override
+  String get convContinueTitle => 'Lanjutkan dari yang terakhir';
+
+  @override
+  String convContinueLast(String said) {
+    return 'Kata terakhir: “$said”';
+  }
+
+  @override
+  String get convContinue => 'Lanjutkan percakapan';
+
+  @override
+  String get convStartNew => 'Mulai percakapan baru';
+
+  @override
+  String get convContinueNote =>
+      'Percakapan bisa dilanjutkan hingga 2 jam setelah berakhir. Melanjutkan dihitung sebagai salah satu percakapan hari ini.';
+
+  @override
+  String get convNotContinued =>
+      'Percakapan sebelumnya tidak bisa dilanjutkan. Mulai yang baru.';
+
+  @override
+  String get stepperLess => 'kurangi satu';
+
+  @override
+  String get stepperMore => 'tambah satu';
 }

@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "Il server è occupato. Non è cambiato nulla: riprova tra poco.",
   "checkInTroubleRejected": "Non ha funzionato. Non è cambiato nulla.",
   "checkInDeleteNote": "Prima verrà terminato il tuo check-in: {contact} non riceverà e-mail.",
-  "privacyCheckIn": "Check-in: finché è attivo, il tuo nome, il nome e l'e-mail del tuo contatto, il tuo programma e, se vuoi, la tua posizione vanno al server di TravelBuddy. Se lo salti, il tuo contatto li riceve in un'e-mail. Il server cancella il check-in quando finisce (uno saltato, un giorno dopo) e dimentica l'indirizzo del contatto dopo un anno senza uso, o subito se blocca le e-mail."
+  "privacyCheckIn": "Check-in: finché è attivo, il tuo nome, il nome e l'e-mail del tuo contatto, il tuo programma e, se vuoi, la tua posizione vanno al server di TravelBuddy. Se lo salti, il tuo contatto li riceve in un'e-mail. Il server cancella il check-in quando finisce (uno saltato, un giorno dopo) e dimentica l'indirizzo del contatto dopo un anno senza uso, o subito se blocca le e-mail.",
+  "convContinueTitle": "Riprendi da dove eri rimasto",
+  "convContinueLast": "Ultime parole: «{said}»",
+  "convContinue": "Riprendi la conversazione",
+  "convStartNew": "Inizia una nuova conversazione",
+  "convContinueNote": "Una conversazione si può riprendere fino a 2 ore dopo la fine. Riprenderla conta come una delle conversazioni di oggi.",
+  "convNotContinued": "Non è stato possibile riprendere la conversazione precedente. Iniziane una nuova.",
+  "stepperLess": "togli uno",
+  "stepperMore": "aggiungi uno"
 }

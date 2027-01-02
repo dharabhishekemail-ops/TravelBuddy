@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "Der Server ist ausgelastet. Nichts wurde geändert: Versuch es gleich noch mal.",
   "checkInTroubleRejected": "Das hat nicht geklappt. Nichts wurde geändert.",
   "checkInDeleteNote": "Dein Check-in wird zuerst beendet: {contact} bekommt keine E-Mail.",
-  "privacyCheckIn": "Check-in: Solange einer läuft, gehen dein Name, Name und E-Mail deines Kontakts, dein Plan und, wenn du willst, dein Standort an den TravelBuddy-Server. Meldest du dich nicht, bekommt dein Kontakt sie in einer E-Mail. Der Server löscht einen Check-in, wenn er endet (einen verpassten einen Tag später), und vergisst die Adresse eines Kontakts nach einem Jahr ohne Nutzung oder sofort, wenn E-Mails abbestellt werden."
+  "privacyCheckIn": "Check-in: Solange einer läuft, gehen dein Name, Name und E-Mail deines Kontakts, dein Plan und, wenn du willst, dein Standort an den TravelBuddy-Server. Meldest du dich nicht, bekommt dein Kontakt sie in einer E-Mail. Der Server löscht einen Check-in, wenn er endet (einen verpassten einen Tag später), und vergisst die Adresse eines Kontakts nach einem Jahr ohne Nutzung oder sofort, wenn E-Mails abbestellt werden.",
+  "convContinueTitle": "Dort weitermachen, wo du aufgehört hast",
+  "convContinueLast": "Letzte Worte: „{said}“",
+  "convContinue": "Gespräch fortsetzen",
+  "convStartNew": "Neues Gespräch beginnen",
+  "convContinueNote": "Ein Gespräch kann bis zu 2 Stunden nach seinem Ende fortgesetzt werden. Das Fortsetzen zählt als eines der heutigen Gespräche.",
+  "convNotContinued": "Das frühere Gespräch konnte nicht fortgesetzt werden. Beginne ein neues.",
+  "stepperLess": "eins weniger",
+  "stepperMore": "eins mehr"
 }

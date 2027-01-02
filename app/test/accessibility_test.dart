@@ -6,6 +6,20 @@ library;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:travelbuddy/conversation/live_session.dart'
+    show LivePause, pausedTalk;
+import 'package:travelbuddy/safety/checkin.dart';
+import 'package:travelbuddy/safety/checkin_screen.dart';
+import 'package:travelbuddy/screens/family_screen.dart';
+import 'package:travelbuddy/screens/lost_screen.dart';
+import 'package:travelbuddy/travel/flight_screens.dart';
+import 'package:travelbuddy/travel/flights.dart';
+import 'package:travelbuddy/travel/stays.dart';
+
+import 'safety/fake_checkin.dart';
+import 'travel/flights_test.dart' show FakeSupply;
+import 'travel/stays_test.dart' show FakeStays;
+
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/guide/conversation_screen.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
@@ -49,10 +63,12 @@ void main() {
 
     Future<String> show(
       WidgetTester tester,
-      Widget Function(String) home,
-    ) async {
+      Widget Function(String) home, {
+      Future<void> Function()? before,
+    }) async {
       phoneSurface(tester, height: 2000);
       final settings = await freshSettings();
+      await before?.call();
       await settings.setThemeMode(dark ? ThemeMode.dark : ThemeMode.light);
       final book = await currentBook();
       final trip = await book.createTrip(
@@ -202,6 +218,110 @@ void main() {
       await meetsAll(tester);
       await tester.tap(find.byKey(const Key('cost-add')));
       await tester.pumpAndSettle();
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    // Pages added on 2-Jan-2027: lost wallet, family, flights, stays,
+    // check-in (form, running, missed) and continuing a conversation.
+    testWidgets('lost wallet steps ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await show(tester, (_) => const LostScreen());
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('family needs ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await show(tester, (_) => const FamilyScreen());
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('flight search ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      flightSupply = FakeSupply();
+      addTearDown(() => flightSupply = null);
+      await show(tester, (_) => const FlightSearchScreen());
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('stay search ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      staySupply = FakeStays();
+      addTearDown(() => staySupply = null);
+      await show(tester, (_) => const StaySearchScreen());
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    for (final state in ['form', 'running', 'missed']) {
+      testWidgets('check-in, $state ($mode)', (tester) async {
+        final handle = tester.ensureSemantics();
+        final fake = FakeCheckIn()..state = ContactState.confirmed;
+        checkInService = fake;
+        checkInOpen = true;
+        checkInZone = () async => 'UTC';
+        CheckInBook.resetShared();
+        addTearDown(() {
+          checkInService = null;
+          checkInOpen = false;
+          CheckInBook.resetShared();
+        });
+        Future<void> seed() async {
+          final b = await CheckInBook.shared();
+          await b.keepContact(
+            const CheckInContact(
+              name: 'Rita',
+              email: 'rita@example.com',
+              travelerName: 'Nusrat',
+            ),
+          );
+          if (state != 'form') {
+            final now = DateTime.now().toUtc();
+            final due = state == 'missed'
+                ? now.subtract(const Duration(minutes: 20))
+                : now.add(const Duration(hours: 1));
+            fake.due = due;
+            if (state == 'missed') {
+              fake
+                ..alerted = true
+                ..sentAt = due.add(const Duration(minutes: 15));
+            }
+            await b.keep(
+              ActiveCheckIn(
+                id: 'AAAAAAAAAAAAAAAAAAAAAA',
+                secret: 'S' * 43,
+                dueAt: due,
+                graceMinutes: 15,
+                contact: b.contact!,
+                startedAt: now,
+              ),
+            );
+          }
+        }
+
+        await show(tester, (_) => const CheckInScreen(), before: seed);
+        await meetsAll(tester);
+        handle.dispose();
+      });
+    }
+
+    testWidgets('continuing a conversation ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      addTearDown(() => pausedTalk = null);
+      await show(tester, (id) {
+        // Kept from a conversation about this trip a minute ago.
+        pausedTalk ??= LivePause(
+          handle: 'h',
+          endedAt: DateTime.now(),
+          linaSaid: 'The gates open at dawn.',
+          tripId: id,
+        );
+        return ConversationScreen(worker: FakeWorker().client());
+      });
+      expect(find.byKey(const Key('conv-continue-card')), findsOneWidget);
       await meetsAll(tester);
       handle.dispose();
     });

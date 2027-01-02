@@ -93,7 +93,9 @@ class TbNotice extends StatelessWidget {
                       foregroundColor: accent,
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       alignment: AlignmentDirectional.centerStart,
-                      visualDensity: VisualDensity.compact,
+                      // At least 48 x 48 to tap (Android and iOS guidance).
+                      minimumSize: const Size(48, 48),
+                      tapTargetSize: MaterialTapTargetSize.padded,
                     ),
                     icon: Icon(
                       actionIcon ?? Icons.arrow_forward,

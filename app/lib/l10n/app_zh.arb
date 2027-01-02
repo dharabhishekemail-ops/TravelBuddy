@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "服务器繁忙。未做任何更改：请稍后再试。",
   "checkInTroubleRejected": "操作未成功。未做任何更改。",
   "checkInDeleteNote": "会先结束你的报平安：{contact}不会收到邮件。",
-  "privacyCheckIn": "报平安：进行期间，你的名字、联系人的名字和邮箱、你的计划，以及你选择附上的位置会发送到 TravelBuddy 服务器。如果你错过报平安，联系人会在一封邮件中收到这些信息。报平安结束后服务器会删除它（错过的在一天后删除）；联系人的邮箱在一年未使用后，或对方停止接收邮件时立即被删除。"
+  "privacyCheckIn": "报平安：进行期间，你的名字、联系人的名字和邮箱、你的计划，以及你选择附上的位置会发送到 TravelBuddy 服务器。如果你错过报平安，联系人会在一封邮件中收到这些信息。报平安结束后服务器会删除它（错过的在一天后删除）；联系人的邮箱在一年未使用后，或对方停止接收邮件时立即被删除。",
+  "convContinueTitle": "从上次中断处继续",
+  "convContinueLast": "最后一句：“{said}”",
+  "convContinue": "继续对话",
+  "convStartNew": "开始新的对话",
+  "convContinueNote": "对话结束后 2 小时内可以继续。继续对话会计为今天的一次对话。",
+  "convNotContinued": "无法继续之前的对话。请开始新的对话。",
+  "stepperLess": "减少一个",
+  "stepperMore": "增加一个"
 }

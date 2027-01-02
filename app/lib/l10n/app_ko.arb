@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "서버가 바쁩니다. 바뀐 것은 없습니다. 잠시 후 다시 시도하세요.",
   "checkInTroubleRejected": "실패했습니다. 바뀐 것은 없습니다.",
   "checkInDeleteNote": "체크인이 먼저 종료됩니다: {contact}님에게 이메일이 가지 않습니다.",
-  "privacyCheckIn": "안부 체크인: 진행 중에는 내 이름, 연락처의 이름과 이메일, 일정, 원하면 위치가 TravelBuddy 서버로 전송됩니다. 체크인을 놓치면 연락처에게 이메일 한 통으로 전달됩니다. 서버는 체크인이 끝나면 삭제하고(놓친 경우 하루 뒤), 연락처 주소는 1년간 쓰이지 않거나 이메일을 차단하면 즉시 삭제합니다."
+  "privacyCheckIn": "안부 체크인: 진행 중에는 내 이름, 연락처의 이름과 이메일, 일정, 원하면 위치가 TravelBuddy 서버로 전송됩니다. 체크인을 놓치면 연락처에게 이메일 한 통으로 전달됩니다. 서버는 체크인이 끝나면 삭제하고(놓친 경우 하루 뒤), 연락처 주소는 1년간 쓰이지 않거나 이메일을 차단하면 즉시 삭제합니다.",
+  "convContinueTitle": "이어서 대화하기",
+  "convContinueLast": "마지막 말: “{said}”",
+  "convContinue": "대화 이어가기",
+  "convStartNew": "새 대화 시작",
+  "convContinueNote": "대화는 끝난 뒤 2시간까지 이어갈 수 있습니다. 이어가면 오늘의 대화 1회로 계산됩니다.",
+  "convNotContinued": "이전 대화를 이어갈 수 없었습니다. 새 대화를 시작하세요.",
+  "stepperLess": "하나 줄이기",
+  "stepperMore": "하나 늘리기"
 }

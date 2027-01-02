@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "Server sedang sibuk. Tidak ada yang berubah: coba lagi sebentar lagi.",
   "checkInTroubleRejected": "Tidak berhasil. Tidak ada yang berubah.",
   "checkInDeleteNote": "Lapor aman Anda akan diakhiri dulu: {contact} tidak akan dikirimi email.",
-  "privacyCheckIn": "Lapor aman: selama berjalan, nama Anda, nama dan email kontak Anda, rencana Anda, dan lokasi Anda jika Anda mau, dikirim ke server TravelBuddy. Jika Anda tidak lapor, kontak Anda menerimanya dalam satu email. Server menghapus lapor aman saat berakhir (yang terlewat sehari kemudian) dan melupakan alamat kontak setelah setahun tidak dipakai, atau langsung jika ia menghentikan email."
+  "privacyCheckIn": "Lapor aman: selama berjalan, nama Anda, nama dan email kontak Anda, rencana Anda, dan lokasi Anda jika Anda mau, dikirim ke server TravelBuddy. Jika Anda tidak lapor, kontak Anda menerimanya dalam satu email. Server menghapus lapor aman saat berakhir (yang terlewat sehari kemudian) dan melupakan alamat kontak setelah setahun tidak dipakai, atau langsung jika ia menghentikan email.",
+  "convContinueTitle": "Lanjutkan dari yang terakhir",
+  "convContinueLast": "Kata terakhir: “{said}”",
+  "convContinue": "Lanjutkan percakapan",
+  "convStartNew": "Mulai percakapan baru",
+  "convContinueNote": "Percakapan bisa dilanjutkan hingga 2 jam setelah berakhir. Melanjutkan dihitung sebagai salah satu percakapan hari ini.",
+  "convNotContinued": "Percakapan sebelumnya tidak bisa dilanjutkan. Mulai yang baru.",
+  "stepperLess": "kurangi satu",
+  "stepperMore": "tambah satu"
 }

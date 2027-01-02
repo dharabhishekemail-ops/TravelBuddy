@@ -3164,4 +3164,32 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'चेक-इन: चलते समय आपका नाम, आपके संपर्क का नाम और ईमेल, आपकी योजना और, आप चाहें तो, आपकी जगह TravelBuddy सर्वर पर जाती है। चेक-इन छूटने पर आपके संपर्क को ये एक ईमेल में मिलते हैं। चेक-इन ख़त्म होने पर सर्वर उसे मिटा देता है (छूटा हुआ एक दिन बाद), और संपर्क का पता एक साल इस्तेमाल न होने पर या ईमेल बंद करने पर तुरंत भूल जाता है।';
+
+  @override
+  String get convContinueTitle => 'जहाँ छोड़ा था वहीं से जारी रखें';
+
+  @override
+  String convContinueLast(String said) {
+    return 'आख़िरी शब्द: “$said”';
+  }
+
+  @override
+  String get convContinue => 'बातचीत जारी रखें';
+
+  @override
+  String get convStartNew => 'नई बातचीत शुरू करें';
+
+  @override
+  String get convContinueNote =>
+      'बातचीत ख़त्म होने के 2 घंटे तक उसे जारी रखा जा सकता है। जारी रखना आज की बातचीतों में से एक गिना जाता है।';
+
+  @override
+  String get convNotContinued =>
+      'पिछली बातचीत जारी नहीं रखी जा सकी। नई बातचीत शुरू करें।';
+
+  @override
+  String get stepperLess => 'एक कम करें';
+
+  @override
+  String get stepperMore => 'एक जोड़ें';
 }

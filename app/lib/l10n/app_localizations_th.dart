@@ -3133,4 +3133,32 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'เช็กอินความปลอดภัย: ระหว่างที่ทำงานอยู่ ชื่อของคุณ ชื่อและอีเมลของผู้ติดต่อ แผนของคุณ และตำแหน่งหากคุณเลือก จะถูกส่งไปยังเซิร์ฟเวอร์ TravelBuddy หากคุณพลาดการเช็กอิน ผู้ติดต่อจะได้รับข้อมูลเหล่านี้ในอีเมลหนึ่งฉบับ เซิร์ฟเวอร์จะลบการเช็กอินเมื่อจบ (ที่พลาดจะลบหลังจากหนึ่งวัน) และลืมที่อยู่ของผู้ติดต่อเมื่อไม่ได้ใช้หนึ่งปี หรือทันทีหากเขาหยุดรับอีเมล';
+
+  @override
+  String get convContinueTitle => 'คุยต่อจากที่ค้างไว้';
+
+  @override
+  String convContinueLast(String said) {
+    return 'คำสุดท้าย: “$said”';
+  }
+
+  @override
+  String get convContinue => 'คุยต่อ';
+
+  @override
+  String get convStartNew => 'เริ่มบทสนทนาใหม่';
+
+  @override
+  String get convContinueNote =>
+      'คุยต่อได้ภายใน 2 ชั่วโมงหลังบทสนทนาจบ การคุยต่อนับเป็นหนึ่งในบทสนทนาของวันนี้';
+
+  @override
+  String get convNotContinued =>
+      'ไม่สามารถคุยต่อจากบทสนทนาก่อนหน้าได้ โปรดเริ่มบทสนทนาใหม่';
+
+  @override
+  String get stepperLess => 'ลดหนึ่ง';
+
+  @override
+  String get stepperMore => 'เพิ่มหนึ่ง';
 }

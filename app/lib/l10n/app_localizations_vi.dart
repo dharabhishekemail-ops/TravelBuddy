@@ -3151,4 +3151,32 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'Báo an toàn: trong khi đang chạy, tên bạn, tên và email của liên hệ, kế hoạch của bạn và, nếu bạn muốn, vị trí của bạn được gửi tới máy chủ TravelBuddy. Nếu bạn không báo, liên hệ sẽ nhận những thông tin đó trong một email. Máy chủ xóa lần báo khi kết thúc (lần bị lỡ thì sau một ngày) và quên địa chỉ liên hệ sau một năm không dùng, hoặc ngay lập tức nếu họ chặn email.';
+
+  @override
+  String get convContinueTitle => 'Tiếp tục từ chỗ đã dừng';
+
+  @override
+  String convContinueLast(String said) {
+    return 'Lời cuối: “$said”';
+  }
+
+  @override
+  String get convContinue => 'Tiếp tục cuộc trò chuyện';
+
+  @override
+  String get convStartNew => 'Bắt đầu cuộc trò chuyện mới';
+
+  @override
+  String get convContinueNote =>
+      'Có thể tiếp tục một cuộc trò chuyện trong vòng 2 giờ sau khi kết thúc. Tiếp tục được tính là một trong các cuộc trò chuyện hôm nay.';
+
+  @override
+  String get convNotContinued =>
+      'Không thể tiếp tục cuộc trò chuyện trước. Hãy bắt đầu cuộc mới.';
+
+  @override
+  String get stepperLess => 'bớt một';
+
+  @override
+  String get stepperMore => 'thêm một';
 }

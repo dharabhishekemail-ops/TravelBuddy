@@ -37,6 +37,7 @@ import '../core/action_registry.dart';
 import '../l10n/app_localizations.dart';
 import '../registry/registry.dart';
 import '../theme/tb_layout.dart';
+import '../theme/tb_theme.dart' show weighted;
 import '../settings/app_settings.dart';
 import '../trips/trip_book.dart';
 import 'guide_face.dart';
@@ -233,9 +234,28 @@ class _ConversationScreenState extends State<ConversationScreen> {
     }
   }
 
-  Future<void> _start() async {
+  /// The trip this conversation is about: it is continued only in it.
+  String? _tripId;
+
+  /// Continue was tapped after the earlier conversation had expired.
+  bool _tooLate = false;
+
+  /// Starts a conversation, or continues the earlier one ([pausedTalk]).
+  Future<void> _start({bool continuing = false}) async {
     if (_phase == _Phase.connecting || _phase == _Phase.talking) return;
     if (widget.interpreter && !_languagesReady) return;
+    _tripId = TripScope.maybeOf(context)?.active?.id;
+    _tooLate = false;
+    if (continuing && _continuable(context) == null) {
+      // The page stayed open past the time the Live API keeps it: say so,
+      // without using a pass.
+      pausedTalk = null;
+      setState(() => _tooLate = true);
+      return;
+    }
+    final from = continuing && !widget.interpreter ? pausedTalk?.handle : null;
+    // Either way the earlier one is used up: continued, or left for a new one.
+    if (!widget.interpreter) pausedTalk = null;
     setState(() {
       _phase = _Phase.connecting;
       _micDenied = false;
@@ -290,6 +310,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       onAudio: _onAudio,
       onInterrupted: _stopPlayback,
       onTurnComplete: _onTurnComplete,
+      continueFrom: from,
     )..addListener(_changed);
     await live.start();
     if (_closed) return;
@@ -507,7 +528,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
     _ticker = null;
     _speakingNow = false;
     await _stopMic();
-    await _live?.close();
+    final live = _live;
+    await live?.close();
+    if (live != null) _keepForLater(live);
     await _face?.stop();
     if (_outputOpen) {
       _outputOpen = false;
@@ -531,6 +554,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final live = _live;
     _live = null;
     if (live != null) {
+      _keepForLater(live);
       live.removeListener(_changed);
       unawaited(live.close().whenComplete(live.dispose));
     }
@@ -543,6 +567,29 @@ class _ConversationScreenState extends State<ConversationScreen> {
     if (_outputOpen) unawaited(_output.close().catchError((Object _) {}));
     _text.dispose();
     super.dispose();
+  }
+
+  /// A conversation with Lina that the Live API can resume is kept, in
+  /// memory, so the traveler can continue it (WP-28).  Not the Interpreter.
+  void _keepForLater(LiveSession live) {
+    if (widget.interpreter) return;
+    final handle = live.handle;
+    if (handle == null) return;
+    pausedTalk = LivePause(
+      handle: handle,
+      endedAt: _clock(),
+      linaSaid: live.lastLinaWords.trim(),
+      tripId: _tripId,
+    );
+  }
+
+  /// The earlier conversation, if it can be continued here and now.
+  LivePause? _continuable(BuildContext context) {
+    if (widget.interpreter) return null;
+    if (_phase == _Phase.connecting || _phase == _Phase.talking) return null;
+    final p = pausedTalk;
+    final trip = TripScope.maybeOf(context)?.active?.id;
+    return p != null && p.canContinue(_clock(), trip) ? p : null;
   }
 
   /// Today's conversations are used up: say when new ones start and open
@@ -559,8 +606,54 @@ class _ConversationScreenState extends State<ConversationScreen> {
         };
   }
 
+  /// Offers to continue the earlier conversation: her last words, how long
+  /// it can be continued and that it counts as a conversation.
+  Widget _continueCard(AppLocalizations l, ThemeData theme, LivePause p) {
+    final muted = theme.textTheme.bodyMedium?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return Card(
+      key: const Key('conv-continue-card'),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(TbSpace.card),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l.convContinueTitle,
+              style: weighted(theme.textTheme.titleMedium, FontWeight.w600),
+            ),
+            if (p.linaSaid.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                l.convContinueLast(p.linaSaid),
+                key: const Key('conv-continue-last'),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodyLarge,
+              ),
+            ],
+            const SizedBox(height: 6),
+            Text(l.convContinueNote, style: muted),
+            const SizedBox(height: TbSpace.gap),
+            FilledButton.icon(
+              key: const Key('conv-continue'),
+              icon: const Icon(Icons.replay),
+              label: Text(l.convContinue),
+              onPressed: () => _start(continuing: true),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   String? _status(AppLocalizations l, String name) {
     final live = _live;
+    if (_tooLate && _phase != _Phase.connecting && _phase != _Phase.talking) {
+      return l.convNotContinued;
+    }
     switch (_phase) {
       case _Phase.idle:
         return null;
@@ -585,6 +678,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
           };
         }
         if (live?.ended == LiveEnd.lost) return l.convUnavailable(name);
+        if (live?.ended == LiveEnd.notContinued) return l.convNotContinued;
         return l.convEnded;
     }
   }
@@ -1108,7 +1202,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
             label: Text(l.convEnd),
             onPressed: _end,
           )
-        else
+        else if (_continuable(context) case final paused?) ...[
+          _continueCard(l, theme, paused),
+          const SizedBox(height: TbSpace.gap),
+          OutlinedButton.icon(
+            key: const Key('conv-start'),
+            icon: const Icon(Icons.add_comment_outlined),
+            label: Text(l.convStartNew),
+            onPressed: _start,
+          ),
+        ] else
           FilledButton.icon(
             key: const Key('conv-start'),
             icon: const Icon(Icons.mic_none),

@@ -450,6 +450,8 @@ class _Stepper extends StatelessWidget {
           ),
           IconButton.outlined(
             key: Key('$keyName-less'),
+            // Read out with what it changes: "Adults: remove one".
+            tooltip: '$label: ${AppLocalizations.of(context).stepperLess}',
             icon: const Icon(Icons.remove),
             onPressed: value > min ? () => onChanged(value - 1) : null,
           ),
@@ -464,6 +466,7 @@ class _Stepper extends StatelessWidget {
           ),
           IconButton.outlined(
             key: Key('$keyName-more'),
+            tooltip: '$label: ${AppLocalizations.of(context).stepperMore}',
             icon: const Icon(Icons.add),
             onPressed: value < max ? () => onChanged(value + 1) : null,
           ),

@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/conversation/live_session.dart'
+    show LivePause, pausedTalk;
 import 'package:travelbuddy/conversation/mic_input.dart';
 import 'package:travelbuddy/conversation/voice_output.dart';
 import 'package:travelbuddy/conversation/worker_client.dart';
@@ -89,7 +91,7 @@ class Rig {
   final FakeWorker worker;
   final FakeMic mic;
   final FakeOutput output;
-  final FakeTransport live;
+  FakeTransport live;
   final FakeLink link;
   final FakeRoom room;
   final Clock clock;
@@ -122,6 +124,7 @@ Future<Rig> show(
   Future<Uint8List?> Function(ImageSource source)? photo,
 }) async {
   SharedPreferences.setMockInitialValues({'welcome.seen': true});
+  pausedTalk = null;
   phoneSurface(tester, height: 1600);
   final a = await actions(tester);
   final r = Rig(
@@ -1183,6 +1186,187 @@ void main() {
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
     expect(r.live.sent.length, before);
+  });
+
+  group('continue where you left off (WP-28)', () {
+    const handle = {
+      'sessionResumptionUpdate': {'newHandle': 'h-2', 'resumable': true},
+    };
+
+    /// A conversation in which she answered and the Live API gave a handle,
+    /// then the traveler tapped End.
+    Future<Rig> talkedAndEnded(WidgetTester tester, {TripBook? trips}) async {
+      final r = await show(tester, trips: trips);
+      await startTalking(tester, r);
+      r.live.server(handle);
+      r.live.server(voice(200, said: 'The Fushimi Inari gates open at dawn.'));
+      r.live.server(turnDone);
+      await settle(tester, r.clock, 30);
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester, r.clock);
+      return r;
+    }
+
+    Map<String, Object?> setupOf(FakeTransport t) =>
+        (t.sent.first['setup']! as Map).cast<String, Object?>();
+
+    testWidgets('after End: her last words, Continue resumes the same '
+        'conversation with a new pass', (tester) async {
+      final r = await talkedAndEnded(tester);
+      expect(find.byKey(const Key('conv-continue-card')), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.byKey(const Key('conv-continue-last'))).data,
+        'Last words: “The Fushimi Inari gates open at dawn.”',
+      );
+      expect(find.textContaining('up to 2 hours'), findsOneWidget);
+      expect(find.text('Start a new conversation'), findsOneWidget);
+
+      final first = r.live;
+      r.live = FakeTransport();
+      await tester.tap(find.byKey(const Key('conv-continue')));
+      await settle(tester);
+      expect((setupOf(r.live)['sessionResumption']! as Map)['handle'], 'h-2');
+      expect(setupOf(first)['sessionResumption'], isEmpty);
+      // A pass of its own: continuing counts as a conversation.
+      expect(
+        r.worker.calls.where((c) => c.$2.path == '/v1/live/token'),
+        hasLength(2),
+      );
+      r.live.server({'setupComplete': {}});
+      await settle(tester);
+      expect(find.byKey(const Key('conv-end')), findsOneWidget);
+      expect(find.byKey(const Key('conv-continue-card')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Start a new conversation: no handle, and the earlier one is '
+        'not offered again', (tester) async {
+      final r = await talkedAndEnded(tester);
+      r.live = FakeTransport();
+      await tester.tap(find.byKey(const Key('conv-start')));
+      await settle(tester);
+      expect(setupOf(r.live)['sessionResumption'], isEmpty);
+      r.live.server({'setupComplete': {}});
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('conv-end')));
+      await settle(tester);
+      // This one gave no handle: nothing to continue.
+      expect(find.byKey(const Key('conv-continue-card')), findsNothing);
+      expect(pausedTalk, isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('the Live API no longer has it: said plainly, then a new one', (
+      tester,
+    ) async {
+      final r = await talkedAndEnded(tester);
+      r.live = FakeTransport();
+      await tester.tap(find.byKey(const Key('conv-continue')));
+      await settle(tester);
+      await r.live.drop(1008);
+      await settle(tester);
+      expect(
+        status(tester),
+        'The earlier conversation could not be continued. Start a new one.',
+      );
+      expect(find.byKey(const Key('conv-continue-card')), findsNothing);
+      expect(find.text('Start talking'), findsOneWidget);
+      expect(find.byKey(const Key('conv-end')), findsNothing);
+      expect(pausedTalk, isNull, reason: 'not offered again');
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('offered for 110 minutes, in the same trip only', (
+      tester,
+    ) async {
+      final trips = await (() async {
+        late TripBook b;
+        await tester.runAsync(() async {
+          b = await currentBook();
+          await b.createTrip(title: 'Kyoto', destination: 'JP');
+        });
+        return b;
+      })();
+      final r = await talkedAndEnded(tester, trips: trips);
+      expect(pausedTalk!.tripId, trips.active!.id);
+      r.clock.now = r.clock.now.add(const Duration(minutes: 109));
+      await tester.pump();
+      expect(find.byKey(const Key('conv-continue-card')), findsOneWidget);
+      // The page stayed open past it: Continue says so, and uses no pass.
+      r.clock.now = r.clock.now.add(const Duration(minutes: 2));
+      await tester.tap(find.byKey(const Key('conv-continue')));
+      await settle(tester);
+      expect(
+        status(tester),
+        'The earlier conversation could not be continued. Start a new one.',
+      );
+      expect(
+        r.worker.calls.where((c) => c.$2.path == '/v1/live/token'),
+        hasLength(1),
+      );
+      expect(find.byKey(const Key('conv-continue-card')), findsNothing);
+      expect(find.text('Start talking'), findsOneWidget);
+      // Another trip: not this conversation's.
+      expect(
+        LivePause(
+          handle: 'h',
+          endedAt: r.clock.now,
+          linaSaid: '',
+          tripId: 'a',
+        ).canContinue(r.clock.now, 'b'),
+        isFalse,
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('leaving the page while talking keeps it to continue', (
+      tester,
+    ) async {
+      final r = await show(tester);
+      await startTalking(tester, r);
+      r.live.server(handle);
+      await settle(tester);
+      await tester.pumpWidget(const SizedBox());
+      expect(pausedTalk?.handle, 'h-2');
+    });
+
+    testWidgets('never in the Interpreter', (tester) async {
+      pausedTalk = LivePause(
+        handle: 'h',
+        endedAt: DateTime.utc(2027, 1, 1, 9),
+        linaSaid: 'Hello',
+      );
+      late TripBook trips;
+      await tester.runAsync(() async {
+        trips = await currentBook();
+        await trips.createTrip(
+          title: 'Trip',
+          destination: 'JP',
+          localLanguage: 'ja',
+        );
+      });
+      final r = await show(tester, interpreter: true, trips: trips);
+      pausedTalk = LivePause(
+        handle: 'h',
+        endedAt: r.clock.now,
+        linaSaid: 'Hello',
+        tripId: trips.active!.id,
+      );
+      await tester.pump();
+      expect(find.byKey(const Key('conv-continue-card')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('the card fits a 320-wide phone at 2x text', (tester) async {
+      await talkedAndEnded(tester);
+      tester.view.physicalSize = const Size(320, 1400);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
   });
 
   testWidgets('camera help is not in the Interpreter', (tester) async {

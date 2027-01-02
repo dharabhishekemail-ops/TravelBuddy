@@ -5291,6 +5291,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check-in: while one runs, your name, your contact\'s name and e-mail, your plan and, if you choose, your location go to TravelBuddy\'s server. If you miss it, your contact gets them in one e-mail. The server deletes a check-in when it ends (a missed one a day later), and forgets a contact\'s address after a year without use or at once if they stop the e-mails.'**
   String get privacyCheckIn;
+
+  /// Conversation page: card title offering to continue the last conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue where you left off'**
+  String get convContinueTitle;
+
+  /// Conversation page: the guide's last words in the earlier conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Last words: “{said}”'**
+  String convContinueLast(String said);
+
+  /// Conversation page: button that continues the earlier conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the conversation'**
+  String get convContinue;
+
+  /// Conversation page: button that starts afresh instead of continuing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new conversation'**
+  String get convStartNew;
+
+  /// Conversation page: how long continuing works and what it costs.
+  ///
+  /// In en, this message translates to:
+  /// **'A conversation can be continued for up to 2 hours after it ends. Continuing counts as one of today\'s conversations.'**
+  String get convContinueNote;
+
+  /// Conversation page: continuing failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The earlier conversation could not be continued. Start a new one.'**
+  String get convNotContinued;
+
+  /// Spoken label of a minus button after the thing it counts, e.g. 'Adults: remove one'.
+  ///
+  /// In en, this message translates to:
+  /// **'remove one'**
+  String get stepperLess;
+
+  /// Spoken label of a plus button after the thing it counts, e.g. 'Adults: add one'.
+  ///
+  /// In en, this message translates to:
+  /// **'add one'**
+  String get stepperMore;
 }
 
 class _AppLocalizationsDelegate

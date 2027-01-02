@@ -3159,4 +3159,32 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'Güvenlik bildirimi: sürerken adın, kişinin adı ve e-postası, planın ve istersen konumun TravelBuddy sunucusuna gider. Bildirimi kaçırırsan kişi bunları tek bir e-postayla alır. Sunucu, bildirim bitince onu siler (kaçırılanı bir gün sonra) ve kişinin adresini bir yıl kullanılmazsa ya da e-postaları durdurursa hemen unutur.';
+
+  @override
+  String get convContinueTitle => 'Kaldığın yerden devam et';
+
+  @override
+  String convContinueLast(String said) {
+    return 'Son sözler: “$said”';
+  }
+
+  @override
+  String get convContinue => 'Sohbete devam et';
+
+  @override
+  String get convStartNew => 'Yeni sohbet başlat';
+
+  @override
+  String get convContinueNote =>
+      'Bir sohbete, bittikten sonra 2 saate kadar devam edilebilir. Devam etmek bugünkü sohbetlerden biri sayılır.';
+
+  @override
+  String get convNotContinued =>
+      'Önceki sohbete devam edilemedi. Yeni bir sohbet başlat.';
+
+  @override
+  String get stepperLess => 'bir azalt';
+
+  @override
+  String get stepperMore => 'bir ekle';
 }

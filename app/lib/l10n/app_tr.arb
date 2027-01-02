@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "Sunucu meşgul. Hiçbir şey değişmedi: biraz sonra tekrar dene.",
   "checkInTroubleRejected": "Olmadı. Hiçbir şey değişmedi.",
   "checkInDeleteNote": "Önce bildirimin bitirilecek: {contact} e-posta almayacak.",
-  "privacyCheckIn": "Güvenlik bildirimi: sürerken adın, kişinin adı ve e-postası, planın ve istersen konumun TravelBuddy sunucusuna gider. Bildirimi kaçırırsan kişi bunları tek bir e-postayla alır. Sunucu, bildirim bitince onu siler (kaçırılanı bir gün sonra) ve kişinin adresini bir yıl kullanılmazsa ya da e-postaları durdurursa hemen unutur."
+  "privacyCheckIn": "Güvenlik bildirimi: sürerken adın, kişinin adı ve e-postası, planın ve istersen konumun TravelBuddy sunucusuna gider. Bildirimi kaçırırsan kişi bunları tek bir e-postayla alır. Sunucu, bildirim bitince onu siler (kaçırılanı bir gün sonra) ve kişinin adresini bir yıl kullanılmazsa ya da e-postaları durdurursa hemen unutur.",
+  "convContinueTitle": "Kaldığın yerden devam et",
+  "convContinueLast": "Son sözler: “{said}”",
+  "convContinue": "Sohbete devam et",
+  "convStartNew": "Yeni sohbet başlat",
+  "convContinueNote": "Bir sohbete, bittikten sonra 2 saate kadar devam edilebilir. Devam etmek bugünkü sohbetlerden biri sayılır.",
+  "convNotContinued": "Önceki sohbete devam edilemedi. Yeni bir sohbet başlat.",
+  "stepperLess": "bir azalt",
+  "stepperMore": "bir ekle"
 }

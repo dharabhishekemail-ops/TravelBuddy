@@ -3163,4 +3163,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'Check-in: while one runs, your name, your contact\'s name and e-mail, your plan and, if you choose, your location go to TravelBuddy\'s server. If you miss it, your contact gets them in one e-mail. The server deletes a check-in when it ends (a missed one a day later), and forgets a contact\'s address after a year without use or at once if they stop the e-mails.';
+
+  @override
+  String get convContinueTitle => 'Continue where you left off';
+
+  @override
+  String convContinueLast(String said) {
+    return 'Last words: “$said”';
+  }
+
+  @override
+  String get convContinue => 'Continue the conversation';
+
+  @override
+  String get convStartNew => 'Start a new conversation';
+
+  @override
+  String get convContinueNote =>
+      'A conversation can be continued for up to 2 hours after it ends. Continuing counts as one of today\'s conversations.';
+
+  @override
+  String get convNotContinued =>
+      'The earlier conversation could not be continued. Start a new one.';
+
+  @override
+  String get stepperLess => 'remove one';
+
+  @override
+  String get stepperMore => 'add one';
 }

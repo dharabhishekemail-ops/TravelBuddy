@@ -3213,4 +3213,32 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'Отметка: пока она идёт, ваше имя, имя и e-mail контакта, ваш план и, если хотите, ваше место передаются на сервер TravelBuddy. Если вы не отметитесь, контакт получит их в одном письме. Сервер удаляет отметку, когда она завершается (пропущенную — через сутки), и забывает адрес контакта через год без использования или сразу, если контакт отказывается от писем.';
+
+  @override
+  String get convContinueTitle => 'Продолжить с того же места';
+
+  @override
+  String convContinueLast(String said) {
+    return 'Последние слова: «$said»';
+  }
+
+  @override
+  String get convContinue => 'Продолжить разговор';
+
+  @override
+  String get convStartNew => 'Начать новый разговор';
+
+  @override
+  String get convContinueNote =>
+      'Разговор можно продолжить в течение 2 часов после его окончания. Продолжение считается одним из сегодняшних разговоров.';
+
+  @override
+  String get convNotContinued =>
+      'Не удалось продолжить прежний разговор. Начните новый.';
+
+  @override
+  String get stepperLess => 'убрать одного';
+
+  @override
+  String get stepperMore => 'добавить одного';
 }

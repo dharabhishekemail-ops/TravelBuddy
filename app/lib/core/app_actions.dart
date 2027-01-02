@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../conversation/live_session.dart' show pausedTalk;
 import '../conversation/shown_photo.dart';
 import '../conversation/worker_client.dart';
 import '../guide/guide_profile.dart';
@@ -2028,6 +2029,8 @@ List<AppAction> privacyActions({
       // A running check-in is ended on the server first (SOL-01): otherwise
       // the contact would be e-mailed about a phone that deleted it.
       await (await CheckInBook.shared()).eraseAll(service: checkInService);
+      // A conversation kept for continuing (WP-28) is forgotten too.
+      pausedTalk = null;
       // Medicines first: their reminders are cancelled with them.
       await medication.eraseAll();
       await wallet?.eraseAll();

@@ -3051,4 +3051,30 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'チェックイン：実行中は、あなたの名前、連絡先の名前とメールアドレス、予定、希望すれば現在地がTravelBuddyのサーバーに送られます。チェックインしなかった場合、連絡先はそれを1通のメールで受け取ります。サーバーはチェックインが終わると削除し（未チェックインの場合は1日後）、連絡先のアドレスは1年間使われないか、メールが停止されるとすぐに消去します。';
+
+  @override
+  String get convContinueTitle => '前回の続きから';
+
+  @override
+  String convContinueLast(String said) {
+    return '最後の言葉：「$said」';
+  }
+
+  @override
+  String get convContinue => '会話を続ける';
+
+  @override
+  String get convStartNew => '新しい会話を始める';
+
+  @override
+  String get convContinueNote => '会話は終了後2時間まで続けられます。続けると、今日の会話の1回として数えられます。';
+
+  @override
+  String get convNotContinued => '前回の会話を続けられませんでした。新しい会話を始めてください。';
+
+  @override
+  String get stepperLess => '1つ減らす';
+
+  @override
+  String get stepperMore => '1つ増やす';
 }

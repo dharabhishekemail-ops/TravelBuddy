@@ -3020,6 +3020,32 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       '报平安：进行期间，你的名字、联系人的名字和邮箱、你的计划，以及你选择附上的位置会发送到 TravelBuddy 服务器。如果你错过报平安，联系人会在一封邮件中收到这些信息。报平安结束后服务器会删除它（错过的在一天后删除）；联系人的邮箱在一年未使用后，或对方停止接收邮件时立即被删除。';
+
+  @override
+  String get convContinueTitle => '从上次中断处继续';
+
+  @override
+  String convContinueLast(String said) {
+    return '最后一句：“$said”';
+  }
+
+  @override
+  String get convContinue => '继续对话';
+
+  @override
+  String get convStartNew => '开始新的对话';
+
+  @override
+  String get convContinueNote => '对话结束后 2 小时内可以继续。继续对话会计为今天的一次对话。';
+
+  @override
+  String get convNotContinued => '无法继续之前的对话。请开始新的对话。';
+
+  @override
+  String get stepperLess => '减少一个';
+
+  @override
+  String get stepperMore => '增加一个';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -6037,4 +6063,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get privacyCheckIn =>
       '報平安：進行期間，你的名字、聯絡人的名字和電子郵件、你的計畫，以及你選擇附上的位置會傳送到 TravelBuddy 伺服器。如果你錯過報平安，聯絡人會在一封郵件中收到這些資訊。報平安結束後伺服器會刪除它（錯過的在一天後刪除）；聯絡人的電子郵件在一年未使用後，或對方停止接收郵件時立即被刪除。';
+
+  @override
+  String get convContinueTitle => '從上次中斷處繼續';
+
+  @override
+  String convContinueLast(String said) {
+    return '最後一句：「$said」';
+  }
+
+  @override
+  String get convContinue => '繼續對話';
+
+  @override
+  String get convStartNew => '開始新的對話';
+
+  @override
+  String get convContinueNote => '對話結束後 2 小時內可以繼續。繼續對話會算作今天的一次對話。';
+
+  @override
+  String get convNotContinued => '無法繼續之前的對話。請開始新的對話。';
+
+  @override
+  String get stepperLess => '減少一個';
+
+  @override
+  String get stepperMore => '增加一個';
 }

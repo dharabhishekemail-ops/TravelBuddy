@@ -3180,4 +3180,32 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'Aviso de llegada: mientras está activo, tu nombre, el nombre y el correo de tu contacto, tu plan y, si quieres, tu ubicación van al servidor de TravelBuddy. Si no confirmas, tu contacto los recibe en un correo. El servidor borra el aviso al terminar (uno incumplido, un día después) y olvida la dirección del contacto tras un año sin uso o al instante si deja de recibir correos.';
+
+  @override
+  String get convContinueTitle => 'Continuar donde lo dejaste';
+
+  @override
+  String convContinueLast(String said) {
+    return 'Últimas palabras: «$said»';
+  }
+
+  @override
+  String get convContinue => 'Continuar la conversación';
+
+  @override
+  String get convStartNew => 'Empezar una conversación nueva';
+
+  @override
+  String get convContinueNote =>
+      'Puedes continuar una conversación hasta 2 horas después de que termine. Continuar cuenta como una de las conversaciones de hoy.';
+
+  @override
+  String get convNotContinued =>
+      'No se pudo continuar la conversación anterior. Empieza una nueva.';
+
+  @override
+  String get stepperLess => 'quitar uno';
+
+  @override
+  String get stepperMore => 'añadir uno';
 }

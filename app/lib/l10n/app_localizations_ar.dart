@@ -3185,4 +3185,32 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       'تسجيل الوصول: أثناء سريانه، يُرسل اسمك واسم جهة اتصالك وبريدها وخطتك، وموقعك إن أردت، إلى خادم TravelBuddy. إن فاتك التسجيل، تتلقاها جهة اتصالك في رسالة بريد واحدة. يحذف الخادم التسجيل عند انتهائه (والفائت بعد يوم)، وينسى عنوان جهة الاتصال بعد سنة دون استخدام أو فورًا إن أوقفت الرسائل.';
+
+  @override
+  String get convContinueTitle => 'تابع من حيث توقفت';
+
+  @override
+  String convContinueLast(String said) {
+    return 'آخر ما قيل: «$said»';
+  }
+
+  @override
+  String get convContinue => 'متابعة المحادثة';
+
+  @override
+  String get convStartNew => 'بدء محادثة جديدة';
+
+  @override
+  String get convContinueNote =>
+      'يمكن متابعة المحادثة حتى ساعتين بعد انتهائها. وتُحتسب المتابعة محادثةً من محادثات اليوم.';
+
+  @override
+  String get convNotContinued =>
+      'تعذّرت متابعة المحادثة السابقة. ابدأ محادثة جديدة.';
+
+  @override
+  String get stepperLess => 'إزالة واحد';
+
+  @override
+  String get stepperMore => 'إضافة واحد';
 }

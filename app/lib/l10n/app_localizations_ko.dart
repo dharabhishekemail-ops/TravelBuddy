@@ -3060,4 +3060,31 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get privacyCheckIn =>
       '안부 체크인: 진행 중에는 내 이름, 연락처의 이름과 이메일, 일정, 원하면 위치가 TravelBuddy 서버로 전송됩니다. 체크인을 놓치면 연락처에게 이메일 한 통으로 전달됩니다. 서버는 체크인이 끝나면 삭제하고(놓친 경우 하루 뒤), 연락처 주소는 1년간 쓰이지 않거나 이메일을 차단하면 즉시 삭제합니다.';
+
+  @override
+  String get convContinueTitle => '이어서 대화하기';
+
+  @override
+  String convContinueLast(String said) {
+    return '마지막 말: “$said”';
+  }
+
+  @override
+  String get convContinue => '대화 이어가기';
+
+  @override
+  String get convStartNew => '새 대화 시작';
+
+  @override
+  String get convContinueNote =>
+      '대화는 끝난 뒤 2시간까지 이어갈 수 있습니다. 이어가면 오늘의 대화 1회로 계산됩니다.';
+
+  @override
+  String get convNotContinued => '이전 대화를 이어갈 수 없었습니다. 새 대화를 시작하세요.';
+
+  @override
+  String get stepperLess => '하나 줄이기';
+
+  @override
+  String get stepperMore => '하나 늘리기';
 }

@@ -201,7 +201,8 @@ test('Lina\'s instructions: research and answer, sync for app facts, no invented
     'cannot find their child', 'childCard.list', 'meetingPoint.show',
     'guide.remember', 'guide.keepInMind', 'guide.forget', 'say why',
     'help.lost', 'one at a time in that order',
-    'help.family', 'stairs only', 'help.checkIn', 'You cannot set, extend or end a check-in yourself',
+    'help.family', 'stairs only', 'help.checkIn', 'You cannot set, extend or end a check-in yourself', 'carry on from where you stopped',
+    'When a conversation is continued after a pause, do not greet again',
     'Never say a check-in is running unless the facts say running is true', 'cannot cancel or change a booking yourself', 'Cancel booking on its Wallet page', 'estimates unless you show their source',
     'never give a departure time', 'transit mode',
     'never an instruction']) {

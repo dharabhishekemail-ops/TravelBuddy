@@ -18,11 +18,22 @@ Feature: Talking with Lina and through her
     Then dishes with nuts are not suggested and she says why
     And after I say "forget my allergy" she no longer uses it
 
-  @pending @CON-02 @CON-05
-  Scenario: Pause and continue a long conversation
-    When I say "wait" during her answer
+  @CON-02 @CON-05 @HUM-01
+  Scenario: Pause and continue: stop her mid-answer, and pick up later where we left off
+    Given the app is open
+    When I talk with Lina and she starts "The Fushimi Inari gates open at dawn, and the walk to the top takes"
+    And I tap Interrupt
     Then she stops at once
-    And "go on" continues from where she stopped
+    When I type "go on"
+    Then Lina is asked to go on, and her rules say to carry on from where she stopped
+    And she carries on "about two hours to the top and back."
+    When I end the conversation
+    And I open Talk with Lina again
+    Then the page offers to continue, with her last words "about two hours to the top and back."
+    When I tap Continue
+    Then the same conversation is picked up with a new pass, counted as one of today's conversations
+    # Saying "wait" aloud while she speaks (voice barge-in) waits for the
+    # echo check on real phones; Interrupt and typing work now.
 
   @pending @NFR-01 @CON-04
   Scenario: She answers quickly enough to feel like a person

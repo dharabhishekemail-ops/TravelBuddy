@@ -6,6 +6,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:travelbuddy/conversation/live_session.dart'
+    show LivePause, pausedTalk;
 import 'package:travelbuddy/core/data_export.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -351,6 +353,11 @@ void main() {
     await tester.pumpWidget(w.app());
     await tester.pumpAndSettle();
     expect(w.reminders.scheduled, isNotEmpty, reason: 'reminders were set');
+    pausedTalk = LivePause(
+      handle: 'h',
+      endedAt: DateTime.now(),
+      linaSaid: 'Kyoto',
+    );
     await tester.scrollUntilVisible(
       find.byKey(const Key('privacy-delete')),
       200,
@@ -365,6 +372,7 @@ void main() {
 
     expect(w.trips.trips, isEmpty);
     expect(w.trips.travelers, isEmpty, reason: 'names of travelers too');
+    expect(pausedTalk, isNull, reason: 'the conversation kept to continue');
     expect(w.medication.plans, isEmpty);
     expect(w.reminders.scheduled, isEmpty, reason: 'reminders cancelled');
     expect(w.cards.cards, isEmpty);

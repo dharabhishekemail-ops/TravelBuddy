@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "El servidor está ocupado. No cambió nada: inténtalo en un momento.",
   "checkInTroubleRejected": "No funcionó. No cambió nada.",
   "checkInDeleteNote": "Primero se terminará tu aviso de llegada: {contact} no recibirá ningún correo.",
-  "privacyCheckIn": "Aviso de llegada: mientras está activo, tu nombre, el nombre y el correo de tu contacto, tu plan y, si quieres, tu ubicación van al servidor de TravelBuddy. Si no confirmas, tu contacto los recibe en un correo. El servidor borra el aviso al terminar (uno incumplido, un día después) y olvida la dirección del contacto tras un año sin uso o al instante si deja de recibir correos."
+  "privacyCheckIn": "Aviso de llegada: mientras está activo, tu nombre, el nombre y el correo de tu contacto, tu plan y, si quieres, tu ubicación van al servidor de TravelBuddy. Si no confirmas, tu contacto los recibe en un correo. El servidor borra el aviso al terminar (uno incumplido, un día después) y olvida la dirección del contacto tras un año sin uso o al instante si deja de recibir correos.",
+  "convContinueTitle": "Continuar donde lo dejaste",
+  "convContinueLast": "Últimas palabras: «{said}»",
+  "convContinue": "Continuar la conversación",
+  "convStartNew": "Empezar una conversación nueva",
+  "convContinueNote": "Puedes continuar una conversación hasta 2 horas después de que termine. Continuar cuenta como una de las conversaciones de hoy.",
+  "convNotContinued": "No se pudo continuar la conversación anterior. Empieza una nueva.",
+  "stepperLess": "quitar uno",
+  "stepperMore": "añadir uno"
 }

@@ -4396,5 +4396,42 @@
   "privacyCheckIn": "Check-in: while one runs, your name, your contact's name and e-mail, your plan and, if you choose, your location go to TravelBuddy's server. If you miss it, your contact gets them in one e-mail. The server deletes a check-in when it ends (a missed one a day later), and forgets a contact's address after a year without use or at once if they stop the e-mails.",
   "@privacyCheckIn": {
     "description": "Privacy page: what the check-in sends and keeps."
+  },
+  "convContinueTitle": "Continue where you left off",
+  "@convContinueTitle": {
+    "description": "Conversation page: card title offering to continue the last conversation."
+  },
+  "convContinueLast": "Last words: “{said}”",
+  "@convContinueLast": {
+    "description": "Conversation page: the guide's last words in the earlier conversation.",
+    "placeholders": {
+      "said": {
+        "type": "String"
+      }
+    }
+  },
+  "convContinue": "Continue the conversation",
+  "@convContinue": {
+    "description": "Conversation page: button that continues the earlier conversation."
+  },
+  "convStartNew": "Start a new conversation",
+  "@convStartNew": {
+    "description": "Conversation page: button that starts afresh instead of continuing."
+  },
+  "convContinueNote": "A conversation can be continued for up to 2 hours after it ends. Continuing counts as one of today's conversations.",
+  "@convContinueNote": {
+    "description": "Conversation page: how long continuing works and what it costs."
+  },
+  "convNotContinued": "The earlier conversation could not be continued. Start a new one.",
+  "@convNotContinued": {
+    "description": "Conversation page: continuing failed."
+  },
+  "stepperLess": "remove one",
+  "@stepperLess": {
+    "description": "Spoken label of a minus button after the thing it counts, e.g. 'Adults: remove one'."
+  },
+  "stepperMore": "add one",
+  "@stepperMore": {
+    "description": "Spoken label of a plus button after the thing it counts, e.g. 'Adults: add one'."
   }
 }

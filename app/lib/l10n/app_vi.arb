@@ -860,5 +860,13 @@
   "checkInTroubleBusy": "Máy chủ đang bận. Không có gì thay đổi: hãy thử lại sau ít phút.",
   "checkInTroubleRejected": "Không thành công. Không có gì thay đổi.",
   "checkInDeleteNote": "Lần báo an toàn sẽ được kết thúc trước: {contact} sẽ không nhận email.",
-  "privacyCheckIn": "Báo an toàn: trong khi đang chạy, tên bạn, tên và email của liên hệ, kế hoạch của bạn và, nếu bạn muốn, vị trí của bạn được gửi tới máy chủ TravelBuddy. Nếu bạn không báo, liên hệ sẽ nhận những thông tin đó trong một email. Máy chủ xóa lần báo khi kết thúc (lần bị lỡ thì sau một ngày) và quên địa chỉ liên hệ sau một năm không dùng, hoặc ngay lập tức nếu họ chặn email."
+  "privacyCheckIn": "Báo an toàn: trong khi đang chạy, tên bạn, tên và email của liên hệ, kế hoạch của bạn và, nếu bạn muốn, vị trí của bạn được gửi tới máy chủ TravelBuddy. Nếu bạn không báo, liên hệ sẽ nhận những thông tin đó trong một email. Máy chủ xóa lần báo khi kết thúc (lần bị lỡ thì sau một ngày) và quên địa chỉ liên hệ sau một năm không dùng, hoặc ngay lập tức nếu họ chặn email.",
+  "convContinueTitle": "Tiếp tục từ chỗ đã dừng",
+  "convContinueLast": "Lời cuối: “{said}”",
+  "convContinue": "Tiếp tục cuộc trò chuyện",
+  "convStartNew": "Bắt đầu cuộc trò chuyện mới",
+  "convContinueNote": "Có thể tiếp tục một cuộc trò chuyện trong vòng 2 giờ sau khi kết thúc. Tiếp tục được tính là một trong các cuộc trò chuyện hôm nay.",
+  "convNotContinued": "Không thể tiếp tục cuộc trò chuyện trước. Hãy bắt đầu cuộc mới.",
+  "stepperLess": "bớt một",
+  "stepperMore": "thêm một"
 }
