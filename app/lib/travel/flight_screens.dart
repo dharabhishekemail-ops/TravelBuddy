@@ -7,6 +7,8 @@
 /// ([flightSupply]); the trip page then keeps its Google Flights hand-off.
 library;
 
+import '../core/done_typing.dart';
+
 import 'dart:async';
 
 import 'package:flutter/services.dart';
@@ -190,6 +192,8 @@ class _FlightSearchScreenState extends State<FlightSearchScreen> {
 
   Future<void> _pickDate(bool back) async {
     final first = back ? _date : _today();
+    doneTyping();
+
     final got = await showDatePicker(
       context: context,
       firstDate: first,
@@ -1498,6 +1502,8 @@ class _FlightCheckoutScreenState extends State<FlightCheckoutScreen> {
                 borderRadius: BorderRadius.circular(12),
                 onTap: () async {
                   final now = DateTime.now();
+                  doneTyping();
+
                   final got = await showDatePicker(
                     context: context,
                     initialDatePickerMode: DatePickerMode.year,

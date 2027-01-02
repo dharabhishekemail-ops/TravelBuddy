@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../core/done_typing.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/timezone.dart' as tz;
 
@@ -783,9 +785,14 @@ class _ScheduleFieldsState extends State<_ScheduleFields> {
 
   /// Sets the zone in the stored value and in the visible field, so the two
   /// can never disagree.
+  FocusNode? _zoneFocus;
+
   void _setZone(String z) {
     widget.zone.text = z;
     _field?.text = z;
+    // The field itself lets go, so closing a dialog later (the time picker)
+    // does not give it focus back and open its list and the keyboard again.
+    _zoneFocus?.unfocus();
     FocusScope.of(context).unfocus();
     widget.onChanged();
   }
@@ -823,6 +830,8 @@ class _ScheduleFieldsState extends State<_ScheduleFields> {
                 avatar: true,
               ),
               onPressed: () async {
+                doneTyping();
+
                 final picked = await showTimePicker(
                   context: context,
                   initialTime: const TimeOfDay(hour: 8, minute: 0),
@@ -847,6 +856,7 @@ class _ScheduleFieldsState extends State<_ScheduleFields> {
           onSelected: _setZone,
           fieldViewBuilder: (context, controller, focus, onSubmit) {
             _field = controller;
+            _zoneFocus = focus;
             if (controller.text != widget.zone.text && !focus.hasFocus) {
               controller.text = widget.zone.text;
             }

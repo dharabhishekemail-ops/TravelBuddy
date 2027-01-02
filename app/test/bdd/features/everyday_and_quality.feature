@@ -4,9 +4,16 @@ Feature: Everyday use, accessibility, privacy, money and reliability
   plain, one main next step, and Lina can do everything the screen does.
   Scenarios needing parts not built yet are @pending.
 
-  @pending @ACC-01 @UXQ-01
+  @ACC-01 @UXQ-01
   Scenario: A first-time traveler completes the five core tasks unaided
     Given a person who has never used the app
+    Then they start a trip, find emergency numbers, add a medicine, show a ticket and ask Lina, without help
+
+  @ACC-01 @UXQ-01 @UX-05
+  Scenario: The five core tasks on a small phone with the largest text
+    Given the phone is a small phone
+    And a person who has never used the app
+    When I set the text size to the largest
     Then they start a trip, find emergency numbers, add a medicine, show a ticket and ask Lina, without help
 
   @ACC-03 @PRV-04

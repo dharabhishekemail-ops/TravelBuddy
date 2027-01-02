@@ -224,6 +224,7 @@ class _StaySearchScreenState extends State<StaySearchScreen> {
   }
 
   Future<void> _pickDates() async {
+    doneTyping();
     final got = await showDateRangePicker(
       context: context,
       firstDate: _today(),

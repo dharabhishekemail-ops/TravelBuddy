@@ -1,4 +1,7 @@
 import 'dart:async';
+
+import '../core/done_typing.dart';
+
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -256,6 +259,8 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
   Future<void> _pickDates() async {
     if (_busy) return;
     final now = DateTime.now();
+    doneTyping();
+
     final picked = await showDateRangePicker(
       context: context,
       firstDate: DateTime(now.year - 1),

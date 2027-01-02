@@ -1,4 +1,7 @@
 import 'dart:async';
+
+import '../core/done_typing.dart';
+
 import 'dart:math' as math;
 import 'dart:io';
 
@@ -750,6 +753,8 @@ class _WalletEditorScreenState extends State<WalletEditorScreen> {
     final now = DateTime.now();
     final from = _from;
     final until = _until;
+    doneTyping();
+
     final picked = await showDateRangePicker(
       context: context,
       firstDate: DateTime(now.year - 2),

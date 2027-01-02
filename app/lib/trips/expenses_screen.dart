@@ -2,6 +2,8 @@
 /// payments that settle everyone, and the expenses themselves.
 library;
 
+import '../core/done_typing.dart';
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -718,6 +720,8 @@ class _ExpenseEditorScreenState extends State<ExpenseEditorScreen> {
               ),
               onPressed: () async {
                 final now = DateTime.now();
+                doneTyping();
+
                 final picked = await showDatePicker(
                   context: context,
                   firstDate: DateTime(now.year - 2),

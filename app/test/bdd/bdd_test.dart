@@ -10,6 +10,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show ByteData, FontLoader;
+import 'package:flutter/rendering.dart' show SemanticsNode;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -30,6 +31,7 @@ import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/trips/models.dart' show CalendarDate, tripDays;
 import 'package:travelbuddy/trips/trip_book.dart';
 import 'package:travelbuddy/trips/trip_editor.dart' show TripEditorScreen;
+import 'package:travelbuddy/guide/guide_screen.dart' show GuideScreen;
 import 'package:travelbuddy/wallet/wallet_book.dart';
 import 'package:travelbuddy/wallet/wallet_screens.dart';
 import 'package:url_launcher_platform_interface/link.dart';

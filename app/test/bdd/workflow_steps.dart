@@ -1566,6 +1566,33 @@ final workflowSteps = <StepDef>[
       expect((mind['facts']! as Map)['keepInMind'], isEmpty);
     },
   ),
+  // ACC-01, UXQ-01: the five core tasks, done from a fresh install by what
+  // is on the screen.  Every control used must be visible when reached,
+  // not covered, and say what it does (what a person and a screen reader
+  // read); each task fits in a few taps and none needs a hidden gesture.
+  StepDef(RegExp(r'^a person who has never used the app$'), (t, a) async {
+    SharedPreferences.setMockInitialValues({});
+    w
+      ..trips = await TripBook.load()
+      ..settings = await AppSettings.load()
+      ..wallet = await WalletBook.load(photos: NoPhotos())
+      ..medication = await currentMedication(w.reminders);
+    await ensureApp(t);
+  }),
+  StepDef(
+    RegExp(
+      r'^they start a trip, find emergency numbers, add a medicine, show a '
+      r'ticket and ask Lina, without help$',
+    ),
+    (t, a) async {
+      final semantics = t.ensureSemantics();
+      try {
+        await _fiveCoreTasks(t);
+      } finally {
+        semantics.dispose();
+      }
+    },
+  ),
   StepDef(RegExp(r'^I start a conversation with Lina$'), (t, a) async {
     openConversation(shell(t), worker: FakeWorker().client());
     await t.pumpAndSettle();
@@ -1859,3 +1886,131 @@ const _rollbackStores = [
   (WalletBook.storeKey, 'items'),
   (MedicationBook.storeKey, 'plans'),
 ];
+
+/// What a screen reader says for [node] and what it holds: its label,
+/// value, hint and tooltip and those of the nodes inside it.
+String _said(SemanticsNode node) {
+  final parts = <String>[node.label, node.value, node.hint, node.tooltip];
+  node.visitChildren((c) {
+    parts.add(_said(c));
+    return true;
+  });
+  return parts.join(' ').trim();
+}
+
+Future<void> _fiveCoreTasks(WidgetTester t) async {
+  var taps = 0;
+  Future<void> plain(Key key) async {
+    await _show(t, key);
+    final f = find.byKey(key).first;
+    expect(f.hitTestable(), findsOneWidget, reason: '$key is covered');
+    expect(
+      _said(t.getSemantics(f)),
+      isNotEmpty,
+      reason: '$key says nothing that can be read',
+    );
+    await t.tap(f);
+    await t.pumpAndSettle();
+    taps++;
+  }
+
+  Future<void> typed(Key key, String text) async {
+    await _show(t, key);
+    expect(
+      _said(t.getSemantics(find.byKey(key).first)),
+      isNotEmpty,
+      reason: '$key has no label',
+    );
+    await t.enterText(find.byKey(key).first, text);
+    await t.pumpAndSettle();
+  }
+
+  void budget(String task, int most) {
+    expect(taps, lessThanOrEqualTo(most), reason: '$task took $taps taps');
+    taps = 0;
+  }
+
+  // 1. Start a trip: from the welcome, a country and a place.
+  await plain(const Key('welcome-start'));
+  await plain(const Key('trip-destination'));
+  await _files(t);
+  await typed(const Key('country-search'), 'Japan');
+  await t.tap(find.byType(ListTile).first);
+  await t.pumpAndSettle();
+  taps++;
+  await typed(const Key('trip-place'), 'Kyoto');
+  await plain(const Key('trip-save'));
+  await _files(t);
+  expect(w.trips.active?.destination, 'JP');
+  budget('starting a trip', 5);
+
+  // 2. Emergency numbers: one tap, and the numbers are on the screen.
+  await plain(const Key('tab-help'));
+  expect(find.byKey(const Key('help-call-110')).hitTestable(), findsOne);
+  budget('finding emergency numbers', 1);
+
+  // 3. A medicine, read back and confirmed.
+  await plain(const Key('help-medication'));
+  await plain(const Key('med-add'));
+  await typed(const Key('med-label'), 'Metformin 500 mg');
+  await typed(const Key('med-instructions'), 'One tablet with breakfast.');
+  final zone = find.byKey(const Key('med-zone-field'));
+  if (t.widget<TextField>(zone).controller!.text.isEmpty) {
+    await typed(const Key('med-zone-field'), 'Asia/Tokyo');
+    await t.tap(find.text('Asia/Tokyo').last);
+    await t.pumpAndSettle();
+    taps++;
+  }
+  await plain(const Key('med-add-time'));
+  final ok = MaterialLocalizations.of(t.element(find.byType(Dialog).last))
+      .okButtonLabel;
+  await t.tap(find.text(ok).last);
+  await t.pumpAndSettle();
+  taps++;
+  // Closing the time picker gives no focus back to the zone field: its
+  // list and the keyboard stay closed (they used to open again and cover
+  // the form).
+  expect(
+    FocusManager.instance.primaryFocus?.context?.widget,
+    isNot(isA<EditableText>()),
+  );
+  expect(find.text('Asia/Tokyo').evaluate().length, lessThanOrEqualTo(1));
+  await plain(const Key('med-save'));
+  await plain(const Key('med-confirm'));
+  await _files(t);
+  expect(w.medication.plans.single.isConfirmed, isTrue);
+  budget('adding a medicine', 8);
+
+  // 4. A ticket, saved and shown.
+  await t.pageBack();
+  await t.pumpAndSettle();
+  await plain(const Key('tab-wallet'));
+  await plain(const Key('wallet-add'));
+  await typed(const Key('wallet-title'), 'Shinkansen Nozomi 21');
+  await plain(const Key('wallet-save'));
+  await _files(t);
+  // Saving opens the ticket, ready to show.
+  if (find.byType(WalletItemView).evaluate().isEmpty) {
+    await plain(Key('wallet-item-${w.wallet.items.single.id}'));
+  }
+  expect(find.byType(WalletItemView), findsOneWidget);
+  expect(find.text('Shinkansen Nozomi 21').hitTestable(), findsWidgets);
+  budget('showing a ticket', 4);
+
+  // 5. Lina: the talk button is on every tab, and she answers.
+  await t.pageBack();
+  await t.pumpAndSettle();
+  await plain(const Key('tab-guide'));
+  expect(find.byType(GuideScreen), findsOneWidget);
+  // Talk needs the app's Lina server, which test builds leave out;
+  // the store builds have it.  Either way her page opens at a button.
+  final talk = find.byKey(const Key('guide-talk')).evaluate().isEmpty
+      ? const Key('guide-hear')
+      : const Key('guide-talk');
+  await _show(t, talk);
+  expect(find.byKey(talk).hitTestable(), findsOne);
+  expect(_said(t.getSemantics(find.byKey(talk))), isNotEmpty);
+  budget('reaching Lina', 1);
+  final reply = await _askLina(t, "What's the police number?");
+  expect(reply.text, contains('110'));
+}
