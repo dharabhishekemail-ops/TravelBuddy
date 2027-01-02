@@ -266,6 +266,21 @@ abstract class CheckInService {
   Future<CheckInStatus> status(ActiveCheckIn c);
 }
 
+/// What a server refusal means, for check-ins and the discreet SOS alike.
+CheckInTrouble checkInTroubleOf(WorkerRefused e) => switch (e.detail) {
+  'checkin-off' => CheckInTrouble.off,
+  'contact-not-confirmed' => CheckInTrouble.notConfirmed,
+  'checkin-gone' => CheckInTrouble.gone,
+  'checkin-alerted' => CheckInTrouble.alerted,
+  'install-cap' => CheckInTrouble.limit,
+  _ => switch (e.reason) {
+    LiveRefusal.offline => CheckInTrouble.offline,
+    LiveRefusal.busy || LiveRefusal.notConfigured => CheckInTrouble.busy,
+    LiveRefusal.off => CheckInTrouble.off,
+    _ => CheckInTrouble.rejected,
+  },
+};
+
 /// The app's check-in server: set at start while the server has it on.
 CheckInService? checkInService;
 
@@ -284,19 +299,7 @@ class ServerCheckIn implements CheckInService {
     try {
       return await worker.post('/v1/checkin/$path', body);
     } on WorkerRefused catch (e) {
-      throw CheckInRefused(switch (e.detail) {
-        'checkin-off' => CheckInTrouble.off,
-        'contact-not-confirmed' => CheckInTrouble.notConfirmed,
-        'checkin-gone' => CheckInTrouble.gone,
-        'checkin-alerted' => CheckInTrouble.alerted,
-        'install-cap' => CheckInTrouble.limit,
-        _ => switch (e.reason) {
-          LiveRefusal.offline => CheckInTrouble.offline,
-          LiveRefusal.busy || LiveRefusal.notConfigured => CheckInTrouble.busy,
-          LiveRefusal.off => CheckInTrouble.off,
-          _ => CheckInTrouble.rejected,
-        },
-      });
+      throw CheckInRefused(checkInTroubleOf(e));
     }
   }
 

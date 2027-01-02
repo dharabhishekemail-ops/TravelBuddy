@@ -23,6 +23,9 @@ import 'location/here.dart';
 import 'safety/checkin.dart';
 import 'safety/checkin_screen.dart';
 import 'safety/ride_book.dart';
+import 'safety/sos.dart';
+import 'safety/sos_screen.dart' show sosLocate;
+import 'safety/sos_shortcut.dart';
 import 'settings/app_settings.dart';
 import 'theme/fonts.dart';
 import 'trips/group_vote.dart';
@@ -99,6 +102,22 @@ Future<void> main() async {
             return null;
           }
         },
+      ).attach(),
+    ),
+  );
+  // Discreet SOS (WSF-01): the icon's shortcut, and a running share kept
+  // going while the app is open (or a trigger made offline sent later).
+  sosShortcut = PhoneSosShortcut();
+  sosService = ServerSos(worker);
+  unawaited(
+    SosBook.shared().then(
+      (book) => SosKeeper(
+        book: book,
+        service: sosService!,
+        contact: () async => (await CheckInBook.shared()).contact,
+        locate: () =>
+            sosLocate(WidgetsBinding.instance.platformDispatcher.locale),
+        zone: () => checkInZone(),
       ).attach(),
     ),
   );

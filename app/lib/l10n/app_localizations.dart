@@ -6365,6 +6365,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TravelBuddy does not know this trip\'s country yet, so there is no briefing.'**
   String get arrivalNoCountry;
+
+  /// Discreet SOS page title and the app icon shortcut; deliberately plain.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick help'**
+  String get sosTitle;
+
+  /// Help row and page title: setting up the discreet SOS.
+  ///
+  /// In en, this message translates to:
+  /// **'Discreet SOS'**
+  String get sosSetupTitle;
+
+  /// Help: note under the Discreet SOS row.
+  ///
+  /// In en, this message translates to:
+  /// **'A hidden way to share where you are, a fake call, emergency numbers'**
+  String get sosHelpNote;
+
+  /// Discreet SOS setup: what it does.
+  ///
+  /// In en, this message translates to:
+  /// **'For when you cannot call openly. Quick help shares where you are with your safety contact for a limited time, can show a fake incoming call to help you leave, and puts the emergency numbers one tap away. It makes no sound and never calls anyone by itself.'**
+  String get sosIntro;
+
+  /// Discreet SOS setup: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'How to open Quick help'**
+  String get sosHowTitle;
+
+  /// Discreet SOS setup: the app icon shortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold the TravelBuddy icon on your home screen, then choose Quick help'**
+  String get sosHowIcon;
+
+  /// Discreet SOS setup: the hidden gesture.
+  ///
+  /// In en, this message translates to:
+  /// **'Or press and hold Help at the bottom of the app'**
+  String get sosHowHelp;
+
+  /// Discreet SOS setup: heading of the safety contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is told'**
+  String get sosWhoTitle;
+
+  /// Discreet SOS setup: no contact.
+  ///
+  /// In en, this message translates to:
+  /// **'No safety contact yet. Add one: they confirm their e-mail address once, then get a link to your location if you use Quick help.'**
+  String get sosNoContactSetup;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a safety contact'**
+  String get sosSetUp;
+
+  /// Discreet SOS setup: the server feature is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing by e-mail is not switched on yet. Until it is, Quick help offers to send your location by message.'**
+  String get sosShareOffSetup;
+
+  /// Discreet SOS setup: heading of 15/30/60 minute choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location for'**
+  String get sosShareFor;
+
+  /// A duration in minutes, on a chip.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String sosMinutes(int minutes);
+
+  /// Discreet SOS setup: heading of the fake caller's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake call from'**
+  String get sosCallerTitle;
+
+  /// The fake call's caller when the traveller chose no name.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get sosCallerDefault;
+
+  /// Discreet SOS setup: field help.
+  ///
+  /// In en, this message translates to:
+  /// **'The name the fake call shows'**
+  String get sosCallerHint;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the fake call'**
+  String get sosTryCall;
+
+  /// Button: rehearsal of the discreet SOS page.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Quick help (nothing is sent)'**
+  String get sosTry;
+
+  /// Quick help: button that shows a fake call.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake incoming call'**
+  String get sosFakeCall;
+
+  /// Quick help: footnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here calls anyone by itself, and the page makes no sound.'**
+  String get sosNeverDials;
+
+  /// Quick help: countdown before sharing; seconds is 5, 4, 3...
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location with {name} in {seconds} s'**
+  String sosCounting(String name, int seconds);
+
+  /// Quick help: cancel before anything is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get sosCancel;
+
+  /// Quick help: cancelled in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Nothing was sent.'**
+  String get sosCancelled;
+
+  /// Quick help: sending to the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location…'**
+  String get sosStarting;
+
+  /// Quick help: sharing is on; time is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location with {name} until {time}'**
+  String sosSharing(String name, String time);
+
+  /// Quick help: the contact's e-mail went out.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was e-mailed a link to it at {time}.'**
+  String sosSent(String name, String time);
+
+  /// Quick help: the e-mail failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The e-mail to {name} could not be sent. Send your location by message as well.'**
+  String sosNotSent(String name);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get sosStop;
+
+  /// Quick help: sharing ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing stopped. Nothing more is sent.'**
+  String get sosEnded;
+
+  /// Quick help: queued offline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your location will be shared as soon as there is one, while TravelBuddy is open.'**
+  String get sosQueued;
+
+  /// Quick help: no contact.
+  ///
+  /// In en, this message translates to:
+  /// **'No safety contact is set up, so your location cannot be shared by e-mail.'**
+  String get sosNoContact;
+
+  /// Quick help: the contact has not confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has not confirmed their e-mail address yet, so nothing can be sent to them.'**
+  String sosNotConfirmed(String name);
+
+  /// Quick help: the server feature is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing by e-mail is not switched on yet.'**
+  String get sosShareOff;
+
+  /// Quick help: another server problem.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing did not work this time.'**
+  String get sosShareFailed;
+
+  /// Quick help: the fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send your location yourself, through your messaging app.'**
+  String get sosMessageNote;
+
+  /// Button: opens the share sheet with the position.
+  ///
+  /// In en, this message translates to:
+  /// **'Send my location by message'**
+  String get sosSendMessage;
+
+  /// The message the traveller sends; link is a maps link, time a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'I need help. This is where I am: {link} (at {time}, accurate to about {meters} m).'**
+  String sosMessage(String link, String time, int meters);
+
+  /// The message when there is no position.
+  ///
+  /// In en, this message translates to:
+  /// **'I need help. My phone could not find where I am.'**
+  String get sosMessageNoPlace;
+
+  /// Quick help opened from setup to try it.
+  ///
+  /// In en, this message translates to:
+  /// **'A rehearsal: nothing is sent to anyone. This is what Quick help looks like.'**
+  String get sosTrialNote;
+
+  /// Fake call: state while ringing.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call'**
+  String get fakeIncoming;
+
+  /// Fake call: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get fakeAccept;
+
+  /// Fake call: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get fakeDecline;
+
+  /// Fake call: button that ends the call.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get fakeEnd;
+
+  /// Privacy page: what the discreet SOS sends.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick help, only when you use it: your position goes to TravelBuddy\'s server and your safety contact gets one e-mail with a link to it, updated while the app is open, until the time you chose. Then it is deleted.'**
+  String get privacySos;
 }
 
 class _AppLocalizationsDelegate

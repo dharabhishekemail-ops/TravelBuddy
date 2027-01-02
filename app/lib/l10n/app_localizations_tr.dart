@@ -3846,4 +3846,162 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy bu seyahatin ülkesini henüz bilmiyor, bu yüzden varış özeti yok.';
+
+  @override
+  String get sosTitle => 'Hızlı yardım';
+
+  @override
+  String get sosSetupTitle => 'Gizli SOS';
+
+  @override
+  String get sosHelpNote =>
+      'Konumunu gizlice paylaşmanın yolu, sahte arama, acil numaralar';
+
+  @override
+  String get sosIntro =>
+      'Açıkça arayamadığın anlar için. Hızlı yardım, konumunu sınırlı bir süre güvenlik kişinle paylaşır, oradan ayrılmana yardım etmek için sahte bir gelen arama gösterebilir ve acil numaraları bir dokunuş uzağa koyar. Ses çıkarmaz ve kendiliğinden hiç kimseyi aramaz.';
+
+  @override
+  String get sosHowTitle => 'Hızlı yardım nasıl açılır';
+
+  @override
+  String get sosHowIcon =>
+      'Ana ekrandaki TravelBuddy simgesine basılı tut, sonra Hızlı yardım\'ı seç';
+
+  @override
+  String get sosHowHelp => 'Ya da uygulamanın altındaki Yardım\'a basılı tut';
+
+  @override
+  String get sosWhoTitle => 'Kime haber verilir';
+
+  @override
+  String get sosNoContactSetup =>
+      'Henüz güvenlik kişisi yok. Bir kişi ekle: e-posta adresini bir kez onaylar, sonra Hızlı yardım\'ı kullanırsan konumunun bağlantısını alır.';
+
+  @override
+  String get sosSetUp => 'Güvenlik kişisi ekle';
+
+  @override
+  String get sosShareOffSetup =>
+      'E-postayla paylaşım henüz açık değil. O zamana kadar Hızlı yardım konumunu mesajla göndermeyi önerir.';
+
+  @override
+  String get sosShareFor => 'Konumumu şu süre paylaş';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get sosCallerTitle => 'Sahte arayan';
+
+  @override
+  String get sosCallerDefault => 'Ev';
+
+  @override
+  String get sosCallerHint => 'Sahte aramada görünecek ad';
+
+  @override
+  String get sosTryCall => 'Sahte aramayı dene';
+
+  @override
+  String get sosTry => 'Hızlı yardımı dene (hiçbir şey gönderilmez)';
+
+  @override
+  String get sosFakeCall => 'Sahte gelen arama';
+
+  @override
+  String get sosNeverDials =>
+      'Buradaki hiçbir şey kendiliğinden kimseyi aramaz ve sayfa ses çıkarmaz.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'Konumun $seconds sn sonra paylaşılacak. Kime: $name';
+  }
+
+  @override
+  String get sosCancel => 'İptal';
+
+  @override
+  String get sosCancelled => 'İptal edildi. Hiçbir şey gönderilmedi.';
+
+  @override
+  String get sosStarting => 'Konumun paylaşılıyor…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'Konumun şu saate kadar paylaşılıyor: $time. Kime: $name';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return 'Bağlantı e-postayla gönderildi, saat: $time. Kime: $name.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'E-posta gönderilemedi. Kime: $name. Konumunu mesajla da gönder.';
+  }
+
+  @override
+  String get sosStop => 'Paylaşımı durdur';
+
+  @override
+  String get sosEnded => 'Paylaşım durdu. Başka bir şey gönderilmiyor.';
+
+  @override
+  String get sosQueued =>
+      'Bağlantı yok. TravelBuddy açık olduğu sürece bağlantı gelir gelmez konumun paylaşılacak.';
+
+  @override
+  String get sosNoContact =>
+      'Güvenlik kişisi ayarlanmadı, bu yüzden konumun e-postayla paylaşılamıyor.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return 'E-posta adresi henüz onaylanmadı, bu yüzden hiçbir şey gönderilemiyor. Kişi: $name.';
+  }
+
+  @override
+  String get sosShareOff => 'E-postayla paylaşım henüz açık değil.';
+
+  @override
+  String get sosShareFailed => 'Paylaşım bu kez olmadı.';
+
+  @override
+  String get sosMessageNote =>
+      'Konumunu mesajlaşma uygulamanla kendin gönderebilirsin.';
+
+  @override
+  String get sosSendMessage => 'Konumumu mesajla gönder';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'Yardıma ihtiyacım var. Buradayım: $link (saat $time, yaklaşık $meters m doğrulukla).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'Yardıma ihtiyacım var. Telefonum nerede olduğumu bulamadı.';
+
+  @override
+  String get sosTrialNote =>
+      'Bir prova: kimseye hiçbir şey gönderilmez. Hızlı yardım böyle görünür.';
+
+  @override
+  String get fakeIncoming => 'Gelen arama';
+
+  @override
+  String get fakeAccept => 'Kabul et';
+
+  @override
+  String get fakeDecline => 'Reddet';
+
+  @override
+  String get fakeEnd => 'Bitir';
+
+  @override
+  String get privacySos =>
+      'Hızlı yardım, yalnızca kullandığında: konumun TravelBuddy sunucusuna gider ve güvenlik kişin, uygulama açıkken güncellenen, seçtiğin saate kadar geçerli bir bağlantı içeren tek bir e-posta alır. Sonra silinir.';
 }

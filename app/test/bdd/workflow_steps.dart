@@ -139,6 +139,8 @@ Future<void> _checkInTop(WidgetTester t) async {
 }
 
 FakeCheckIn? _checkIns;
+FakeSosServer? _sos;
+List<String> _ttsCalls = [];
 FakeReminderPlatform? _checkInPhone;
 
 // ----------------------------------------------------------- GRP-01
@@ -2174,6 +2176,158 @@ final workflowSteps = <StepDef>[
       await _talkPump(t);
     },
   ),
+  // WSF-01: the discreet SOS, against a stand-in for the server.
+  StepDef(
+    RegExp(r'^my safety contact "(\w+)" has confirmed, and sharing is on$'),
+    (t, a) async {
+      _sos = FakeSosServer();
+      sosService = _sos;
+      checkInOpen = true;
+      checkInZone = () async => 'Asia/Tokyo';
+      locator = _FakeLocator(
+        Here(
+          latitude: 35.658034,
+          longitude: 139.701636,
+          accuracyMeters: 12,
+          at: DateTime.now().toUtc(),
+        ),
+      );
+      _ttsCalls = [];
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('flutter_tts'),
+        (call) async {
+          _ttsCalls.add(call.method);
+          return 1;
+        },
+      );
+      addTearDown(() {
+        sosService = null;
+        checkInOpen = false;
+        locator = PhoneLocator();
+        t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          const MethodChannel('flutter_tts'),
+          null,
+        );
+      });
+      await t.runAsync(
+        () async => (await CheckInBook.shared()).keepContact(
+          CheckInContact(
+            name: a[0],
+            email: '${a[0].toLowerCase()}@example.com',
+            travelerName: 'Nusrat',
+          ),
+        ),
+      );
+    },
+  ),
+  StepDef(RegExp(r'^I press and hold Help at the bottom of the screen$'), (
+    t,
+    a,
+  ) async {
+    _ttsCalls.clear();
+    await t.longPress(find.byKey(const Key('tab-help')));
+    await t.pump();
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    await t.pump();
+  }),
+  StepDef(
+    RegExp(
+      r'^Quick help counts down 5 seconds to share with (\w+), with Cancel$',
+    ),
+    (t, a) async {
+      expect(find.byType(SosScreen), findsOneWidget);
+      expect(find.byKey(const Key('sos-status-counting')), findsOneWidget);
+      expect(
+        find.text('Sharing your location with ${a[0]} in 5 s'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('sos-cancel')), findsOneWidget);
+      expect(_sos!.started, isEmpty);
+    },
+  ),
+  StepDef(RegExp(r'^Lina says nothing aloud$'), (t, a) async {
+    expect(_ttsCalls, contains('stop'));
+    expect(_ttsCalls, isNot(contains('speak')));
+  }),
+  StepDef(RegExp(r'^I let the countdown run out$'), (t, a) async {
+    await t.pump(const Duration(seconds: 5));
+    for (var i = 0; i < 5 && _sos!.started.isEmpty; i++) {
+      await t.runAsync(() => Future<void>.delayed(Duration.zero));
+      await t.pump();
+    }
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(r'^(\w+) is e-mailed a link to where I am until the time I chose$'),
+    (t, a) async {
+      final s = _sos!.started.single;
+      expect(s.email, '${a[0].toLowerCase()}@example.com');
+      expect(s.minutes, 30);
+      expect(s.at!.lat, closeTo(35.658, 0.001));
+      expect(find.byKey(const Key('sos-status-sharing')), findsOneWidget);
+      expect(
+        find.textContaining('Sharing your location with ${a[0]} until'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('${a[0]} was e-mailed a link to it at'),
+        findsOneWidget,
+      );
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^the emergency numbers and a fake call are one tap away, and nothing dials by itself$',
+    ),
+    (t, a) async {
+      await _show(t, const Key('sos-fake-call'));
+      await _show(t, const Key('sos-never-dials'));
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              ((w.key! as ValueKey<String>).value.startsWith('sos-call-') ||
+                  (w.key! as ValueKey<String>).value == 'sos-emergency-none'),
+        ),
+        findsWidgets,
+      );
+      expect(w.launcher.opened, isEmpty, reason: 'nothing dialled');
+      await _showAbove(t, const Key('sos-stop'));
+    },
+  ),
+  StepDef(RegExp(r'^I tap Stop sharing$'), (t, a) async {
+    await _tap(t, const Key('sos-stop'));
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(r'^the share is ended on the server and nothing more is sent$'),
+    (t, a) async {
+      expect(_sos!.ended, hasLength(1));
+      expect(
+        find.text('Sharing stopped. Nothing more is sent.'),
+        findsOneWidget,
+      );
+      expect((await SosBook.shared()).active, isNull);
+    },
+  ),
+  StepDef(RegExp(r'^I press and hold Help again and tap Cancel at once$'), (
+    t,
+    a,
+  ) async {
+    await t.pageBack();
+    await t.pumpAndSettle();
+    await t.longPress(find.byKey(const Key('tab-help')));
+    await t.pump();
+    await t.runAsync(() => Future<void>.delayed(Duration.zero));
+    await t.pump();
+    await t.tap(find.byKey(const Key('sos-cancel')));
+    await t.pump(const Duration(seconds: 10));
+  }),
+  StepDef(RegExp(r'^nothing is sent to (\w+)$'), (t, a) async {
+    expect(_sos!.started, hasLength(1), reason: 'only the first, stopped one');
+    expect(find.text('Cancelled. Nothing was sent.'), findsOneWidget);
+  }),
   // SOL-01: the check-in timer, against a stand-in for the server.  The
   // traveler sets it; Lina only opens the page.
   StepDef(RegExp(r'^check-in alerts are on$'), (t, a) async {
@@ -2785,10 +2939,12 @@ final workflowSteps = <StepDef>[
       // positions members chose to show and the meeting point (GRP-03),
       // each deleted when its time ends; the group's vote and members'
       // needs for group choices (GRP-04), gone a day after the count, on
-      // leaving or with the trip.
+      // leaving or with the trip; a discreet SOS share (WSF-01), deleted
+      // when its time ends or it is stopped (delete everything stops it
+      // first).
       const stored = {
         'limits.js': {'usage'},
-        'checkin.js': {'contact', 'stopToken', 'checkin'},
+        'checkin.js': {'contact', 'stopToken', 'checkin', 'sos'},
         'group.js': {'group', 'where', 'vote'},
       };
       for (final f in Directory('../worker/src').listSync().whereType<File>()) {

@@ -372,3 +372,98 @@ test('a check-in whose phone stayed in touch says when it was last heard from, n
   assert.match(m.text, /No location was shared/);
   assert.ok(!m.text.includes('Their plan'));
 });
+
+// ---- WSF-01: discreet SOS ----------------------------------------------------------------------------------
+
+const here = (lat, at) => ({ lat, lng: 135.76488, accuracy: 12, at: new Date(at).toISOString() });
+const viewOf = (text) => new URL(/(https:\/\/\S+\/v1\/sos\/view\?\S+)/.exec(text)[1]);
+
+test('SOS: one e-mail at once with a live page; the page follows the phone and says when it went quiet; it ends ' +
+  'on time and nothing is kept', async () => {
+  const w = world();
+  const t = await w.register();
+  await confirmed(w, t);
+  const start = await w.ask('POST', '/v1/sos/start', { ...contact, minutes: 30, zone: 'Asia/Tokyo',
+    location: here(35.005, NOW) }, t);
+  assert.equal(start.status, 200);
+  assert.equal(start.json.endsAt, new Date(NOW + 30 * 60000).toISOString());
+  assert.ok(start.json.sentAt);
+  const mail = w.mail.sent.at(-1);
+  assert.equal(mail.to, 'mum@example.com');
+  assert.equal(mail.subject, 'Nusrat pressed their SOS');
+  assert.match(mail.text, /may feel unsafe and be unable to call/);
+  assert.match(mail.text, /query=35.005,135.76488/);
+  assert.match(mail.text, /\/v1\/checkin\/stop\?/);
+  assert.doesNotMatch(mail.text, /secret/i);
+
+  const view = viewOf(mail.text);
+  let page = (await w.ask('GET', `${view.pathname}${view.search}`)).text;
+  assert.match(page, /Nusrat's location/);
+  assert.match(page, /query=35.005,135.76488/);
+  assert.match(page, /http-equiv="refresh" content="30"/);
+  assert.match(page, /phone is sending updates/);
+
+  w.now = NOW + 60000;
+  const ping = await w.ask('POST', '/v1/sos/ping', { id: start.json.id, secret: start.json.secret,
+    location: here(35.01, w.now) }, t);
+  assert.equal(ping.status, 200);
+  page = (await w.ask('GET', `${view.pathname}${view.search}`)).text;
+  assert.match(page, /query=35.01,135.76488/);
+
+  // A wrong token shows nothing of the traveller.
+  page = (await w.ask('GET', `${view.pathname}?s=${view.searchParams.get('s')}&t=${'x'.repeat(43)}`)).text;
+  assert.match(page, /Sharing has ended/);
+  assert.doesNotMatch(page, /Nusrat/);
+
+  w.now = NOW + 10 * 60000;
+  page = (await w.ask('GET', `${view.pathname}${view.search}`)).text;
+  assert.match(page, /No update from their phone since/);
+
+  w.now = NOW + 31 * 60000;
+  await w.env.CHECKINS.tick();
+  page = (await w.ask('GET', `${view.pathname}${view.search}`)).text;
+  assert.match(page, /Sharing has ended/);
+  const sos = w.env.CHECKINS.objects.get(`sos:${start.json.id}`);
+  assert.equal(sos.storage.data.size, 0, 'nothing kept');
+  assert.equal((await w.ask('POST', '/v1/sos/ping', { id: start.json.id, secret: start.json.secret }, t)).json.error,
+    'checkin-gone');
+  assert.equal(w.mail.sent.filter((m) => m.subject.includes('SOS')).length, 1, 'one e-mail, never a second');
+});
+
+test('SOS: stopping sends nothing and deletes everything; only a confirmed contact, only 15/30/60 minutes; off ' +
+  'without the switch, but stopping still works', async () => {
+  const w = world();
+  const t = await w.register();
+  assert.equal((await w.ask('POST', '/v1/sos/start', { ...contact, minutes: 30 }, t)).json.error,
+    'contact-not-confirmed');
+  await confirmed(w, t);
+  const before = w.mail.sent.length;
+  assert.equal((await w.ask('POST', '/v1/sos/start', { ...contact, minutes: 45 }, t)).status, 400);
+  const start = await w.ask('POST', '/v1/sos/start', { ...contact, minutes: 15 }, t);
+  assert.equal(w.mail.sent.length, before + 1);
+  const view = viewOf(w.mail.sent.at(-1).text);
+  assert.match((await w.ask('GET', `${view.pathname}${view.search}`)).text, /has not sent a position yet/);
+  assert.equal((await w.ask('POST', '/v1/sos/end', { id: start.json.id, secret: 'y'.repeat(43) }, t)).json.error,
+    'checkin-gone', 'someone else cannot stop it');
+  w.env.CHECKIN_ENABLED = 'false';
+  assert.equal((await w.ask('POST', '/v1/sos/start', { ...contact, minutes: 15 }, t)).json.error, 'checkin-off');
+  const end = await w.ask('POST', '/v1/sos/end', { id: start.json.id, secret: start.json.secret }, t);
+  assert.deepEqual(end.json, { ok: true, ended: true });
+  assert.equal(w.mail.sent.length, before + 1, 'stopping sends nothing');
+  assert.match((await w.ask('GET', `${view.pathname}${view.search}`)).text, /Sharing has ended/);
+  assert.equal(w.env.CHECKINS.objects.get(`sos:${start.json.id}`).storage.data.size, 0);
+});
+
+test('SOS: a contact who pressed Stop gets nothing; the confirmation says an SOS may come', async () => {
+  const w = world();
+  const t = await w.register();
+  await w.ask('POST', '/v1/checkin/contact', contact, t);
+  assert.match(w.mail.sent.at(-1).text, /discreet SOS, you will get one e-mail with a link to their location/);
+  const link = linkOf(w.mail.sent.at(-1).text, 'confirm');
+  assert.match((await w.ask('GET', `${link.pathname}${link.search}`)).text, /discreet SOS/);
+  await w.form('/v1/checkin/confirm', { c: link.searchParams.get('c'), t: link.searchParams.get('t') });
+  const stop = linkOf(w.mail.sent.at(-1).text, 'stop');
+  await w.form('/v1/checkin/stop', { c: stop.searchParams.get('c'), t: stop.searchParams.get('t') });
+  assert.equal((await w.ask('POST', '/v1/sos/start', { ...contact, minutes: 15 }, t)).json.error,
+    'contact-not-confirmed');
+});

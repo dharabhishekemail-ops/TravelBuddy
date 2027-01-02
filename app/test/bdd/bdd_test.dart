@@ -9,7 +9,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/services.dart' show ByteData, FontLoader;
+import 'package:flutter/services.dart' show ByteData, FontLoader, MethodChannel;
 import 'package:flutter/rendering.dart' show SemanticsNode;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,6 +51,7 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 
 import '../helpers.dart';
 import '../safety/fake_checkin.dart';
+import '../safety/fake_sos.dart';
 import '../conversation/fakes.dart';
 import 'gherkin.dart';
 
@@ -67,6 +68,8 @@ import 'package:travelbuddy/kids/child_card_screens.dart'
 import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
+import 'package:travelbuddy/safety/sos.dart';
+import 'package:travelbuddy/safety/sos_screen.dart';
 import 'package:travelbuddy/safety/ride_screens.dart'
     show RideView, ridePicker, rideSharer;
 import 'package:travelbuddy/trips/costs.dart';
@@ -802,6 +805,8 @@ void main() {
     setUpWorld: (t) async {
       SharedPreferences.setMockInitialValues({'welcome.seen': true});
       CheckInBook.resetShared();
+      SosBook.resetShared();
+      sosService = null;
       GroupBook.resetShared();
       groupSync = null;
       groupWhere = null;

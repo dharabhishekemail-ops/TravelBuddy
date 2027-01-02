@@ -3922,4 +3922,162 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy ne connaît pas encore le pays de ce voyage ; il n\'y a donc pas de fiche d\'arrivée.';
+
+  @override
+  String get sosTitle => 'Aide rapide';
+
+  @override
+  String get sosSetupTitle => 'SOS discret';
+
+  @override
+  String get sosHelpNote =>
+      'Un moyen caché de partager où vous êtes, un faux appel, les numéros d\'urgence';
+
+  @override
+  String get sosIntro =>
+      'Pour quand vous ne pouvez pas appeler ouvertement. L\'aide rapide partage où vous êtes avec votre contact de sécurité pendant un temps limité, peut afficher un faux appel entrant pour vous aider à partir et met les numéros d\'urgence à portée d\'un toucher. Elle ne fait aucun bruit et n\'appelle jamais personne d\'elle-même.';
+
+  @override
+  String get sosHowTitle => 'Ouvrir l\'aide rapide';
+
+  @override
+  String get sosHowIcon =>
+      'Appuyez longuement sur l\'icône TravelBuddy de l\'écran d\'accueil, puis choisissez Aide rapide';
+
+  @override
+  String get sosHowHelp => 'Ou appuyez longuement sur Aide en bas de l\'app';
+
+  @override
+  String get sosWhoTitle => 'Qui est prévenu';
+
+  @override
+  String get sosNoContactSetup =>
+      'Pas encore de contact de sécurité. Ajoutez-en un : il confirme son adresse e-mail une fois, puis reçoit un lien vers votre position si vous utilisez l\'aide rapide.';
+
+  @override
+  String get sosSetUp => 'Ajouter un contact de sécurité';
+
+  @override
+  String get sosShareOffSetup =>
+      'Le partage par e-mail n\'est pas encore activé. En attendant, l\'aide rapide vous propose d\'envoyer votre position par message.';
+
+  @override
+  String get sosShareFor => 'Partager ma position pendant';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get sosCallerTitle => 'Faux appel de';
+
+  @override
+  String get sosCallerDefault => 'Maison';
+
+  @override
+  String get sosCallerHint => 'Le nom affiché par le faux appel';
+
+  @override
+  String get sosTryCall => 'Essayer le faux appel';
+
+  @override
+  String get sosTry => 'Essayer l\'aide rapide (rien n\'est envoyé)';
+
+  @override
+  String get sosFakeCall => 'Faux appel entrant';
+
+  @override
+  String get sosNeverDials =>
+      'Rien ici n\'appelle personne de soi-même, et la page ne fait aucun bruit.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'Partage de votre position avec $name dans $seconds s';
+  }
+
+  @override
+  String get sosCancel => 'Annuler';
+
+  @override
+  String get sosCancelled => 'Annulé. Rien n\'a été envoyé.';
+
+  @override
+  String get sosStarting => 'Partage de votre position…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'Votre position est partagée avec $name jusqu\'à $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$name a reçu un lien par e-mail à $time.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'L\'e-mail à $name n\'a pas pu être envoyé. Envoyez aussi votre position par message.';
+  }
+
+  @override
+  String get sosStop => 'Arrêter le partage';
+
+  @override
+  String get sosEnded => 'Partage arrêté. Plus rien n\'est envoyé.';
+
+  @override
+  String get sosQueued =>
+      'Pas de connexion. Votre position sera partagée dès qu\'il y en aura une, tant que TravelBuddy est ouverte.';
+
+  @override
+  String get sosNoContact =>
+      'Aucun contact de sécurité n\'est défini : votre position ne peut pas être partagée par e-mail.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name n\'a pas encore confirmé son adresse e-mail : rien ne peut lui être envoyé.';
+  }
+
+  @override
+  String get sosShareOff => 'Le partage par e-mail n\'est pas encore activé.';
+
+  @override
+  String get sosShareFailed => 'Le partage n\'a pas fonctionné cette fois.';
+
+  @override
+  String get sosMessageNote =>
+      'Vous pouvez envoyer votre position vous-même, depuis votre app de messagerie.';
+
+  @override
+  String get sosSendMessage => 'Envoyer ma position par message';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'J\'ai besoin d\'aide. Je suis ici : $link (à $time, précision d\'environ $meters m).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'J\'ai besoin d\'aide. Mon téléphone n\'a pas trouvé où je suis.';
+
+  @override
+  String get sosTrialNote =>
+      'Un essai : rien n\'est envoyé à personne. Voici à quoi ressemble l\'aide rapide.';
+
+  @override
+  String get fakeIncoming => 'Appel entrant';
+
+  @override
+  String get fakeAccept => 'Accepter';
+
+  @override
+  String get fakeDecline => 'Refuser';
+
+  @override
+  String get fakeEnd => 'Raccrocher';
+
+  @override
+  String get privacySos =>
+      'L\'aide rapide, seulement quand vous l\'utilisez : votre position va au serveur de TravelBuddy et votre contact de sécurité reçoit un e-mail avec un lien vers elle, mise à jour tant que l\'app est ouverte, jusqu\'à l\'heure choisie. Ensuite, elle est supprimée.';
 }

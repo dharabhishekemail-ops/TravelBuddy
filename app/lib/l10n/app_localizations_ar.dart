@@ -3934,4 +3934,161 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'لا يعرف TravelBuddy بلد هذه الرحلة بعد، لذلك لا توجد معلومات وصول.';
+
+  @override
+  String get sosTitle => 'مساعدة سريعة';
+
+  @override
+  String get sosSetupTitle => 'استغاثة خفية';
+
+  @override
+  String get sosHelpNote =>
+      'طريقة خفية لمشاركة مكانك، ومكالمة وهمية، وأرقام الطوارئ';
+
+  @override
+  String get sosIntro =>
+      'لحين لا تستطيع الاتصال علنًا. تشارك المساعدة السريعة مكانك مع جهة اتصال الأمان لمدة محدودة، ويمكنها عرض مكالمة واردة وهمية لتساعدك على المغادرة، وتضع أرقام الطوارئ على بعد لمسة. لا تصدر أي صوت ولا تتصل بأحد من تلقاء نفسها أبدًا.';
+
+  @override
+  String get sosHowTitle => 'كيف تفتح المساعدة السريعة';
+
+  @override
+  String get sosHowIcon =>
+      'اضغط مطولًا على أيقونة TravelBuddy في الشاشة الرئيسية، ثم اختر مساعدة سريعة';
+
+  @override
+  String get sosHowHelp => 'أو اضغط مطولًا على «مساعدة» أسفل التطبيق';
+
+  @override
+  String get sosWhoTitle => 'من يتم إبلاغه';
+
+  @override
+  String get sosNoContactSetup =>
+      'لا توجد جهة اتصال أمان بعد. أضف واحدة: تؤكد عنوان بريدها مرة واحدة، ثم تتلقى رابطًا لمكانك إذا استخدمت المساعدة السريعة.';
+
+  @override
+  String get sosSetUp => 'إضافة جهة اتصال أمان';
+
+  @override
+  String get sosShareOffSetup =>
+      'المشاركة بالبريد الإلكتروني غير مفعّلة بعد. حتى ذلك الحين، تعرض المساعدة السريعة إرسال مكانك برسالة.';
+
+  @override
+  String get sosShareFor => 'مشاركة مكاني لمدة';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String get sosCallerTitle => 'مكالمة وهمية من';
+
+  @override
+  String get sosCallerDefault => 'المنزل';
+
+  @override
+  String get sosCallerHint => 'الاسم الذي تعرضه المكالمة الوهمية';
+
+  @override
+  String get sosTryCall => 'جرّب المكالمة الوهمية';
+
+  @override
+  String get sosTry => 'جرّب المساعدة السريعة (لا يُرسل شيء)';
+
+  @override
+  String get sosFakeCall => 'مكالمة واردة وهمية';
+
+  @override
+  String get sosNeverDials =>
+      'لا شيء هنا يتصل بأحد من تلقاء نفسه، والصفحة لا تصدر أي صوت.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'مشاركة مكانك مع $name خلال $seconds ث';
+  }
+
+  @override
+  String get sosCancel => 'إلغاء';
+
+  @override
+  String get sosCancelled => 'تم الإلغاء. لم يُرسل شيء.';
+
+  @override
+  String get sosStarting => 'جارٍ مشاركة مكانك…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'تتم مشاركة مكانك مع $name حتى $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return 'أُرسل إلى $name رابط بالبريد الإلكتروني في $time.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'تعذّر إرسال البريد إلى $name. أرسل مكانك برسالة أيضًا.';
+  }
+
+  @override
+  String get sosStop => 'إيقاف المشاركة';
+
+  @override
+  String get sosEnded => 'توقفت المشاركة. لن يُرسل شيء آخر.';
+
+  @override
+  String get sosQueued =>
+      'لا يوجد اتصال. ستتم مشاركة مكانك فور توفره، ما دام TravelBuddy مفتوحًا.';
+
+  @override
+  String get sosNoContact =>
+      'لا توجد جهة اتصال أمان، لذا لا يمكن مشاركة مكانك بالبريد الإلكتروني.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return 'لم يؤكد $name عنوان بريده بعد، لذا لا يمكن إرسال شيء إليه.';
+  }
+
+  @override
+  String get sosShareOff => 'المشاركة بالبريد الإلكتروني غير مفعّلة بعد.';
+
+  @override
+  String get sosShareFailed => 'لم تنجح المشاركة هذه المرة.';
+
+  @override
+  String get sosMessageNote => 'يمكنك إرسال مكانك بنفسك عبر تطبيق الرسائل.';
+
+  @override
+  String get sosSendMessage => 'إرسال مكاني برسالة';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'أحتاج إلى مساعدة. هذا مكاني: $link (في $time، بدقة نحو $meters م).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'أحتاج إلى مساعدة. لم يتمكن هاتفي من معرفة مكاني.';
+
+  @override
+  String get sosTrialNote =>
+      'تجربة: لا يُرسل شيء إلى أحد. هكذا تبدو المساعدة السريعة.';
+
+  @override
+  String get fakeIncoming => 'مكالمة واردة';
+
+  @override
+  String get fakeAccept => 'قبول';
+
+  @override
+  String get fakeDecline => 'رفض';
+
+  @override
+  String get fakeEnd => 'إنهاء';
+
+  @override
+  String get privacySos =>
+      'المساعدة السريعة، فقط عند استخدامها: يذهب موقعك إلى خادم TravelBuddy وتتلقى جهة اتصال الأمان رسالة بريد واحدة برابط إليه، يتحدث ما دام التطبيق مفتوحًا، حتى الوقت الذي اخترته. ثم يُحذف.';
 }

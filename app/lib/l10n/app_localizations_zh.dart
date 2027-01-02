@@ -3674,6 +3674,155 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get arrivalNoCountry => 'TravelBuddy 还不认识这次旅行的国家，因此没有抵达须知。';
+
+  @override
+  String get sosTitle => '快速求助';
+
+  @override
+  String get sosSetupTitle => '隐秘求救';
+
+  @override
+  String get sosHelpNote => '隐秘地分享位置、假来电、紧急电话';
+
+  @override
+  String get sosIntro =>
+      '用于无法公开打电话的时候。快速求助会在有限时间内与您的安全联系人分享您的位置，可以显示一个假来电帮您脱身，并让紧急电话一点即拨。它不发出任何声音，也从不自行拨打任何电话。';
+
+  @override
+  String get sosHowTitle => '如何打开快速求助';
+
+  @override
+  String get sosHowIcon => '在主屏幕上长按 TravelBuddy 图标，然后选择“快速求助”';
+
+  @override
+  String get sosHowHelp => '或长按应用底部的“求助”';
+
+  @override
+  String get sosWhoTitle => '通知谁';
+
+  @override
+  String get sosNoContactSetup =>
+      '还没有安全联系人。添加一位：对方确认一次邮箱地址，之后您使用快速求助时，对方会收到您位置的链接。';
+
+  @override
+  String get sosSetUp => '添加安全联系人';
+
+  @override
+  String get sosShareOffSetup => '邮件分享尚未开启。在此之前，快速求助会提供通过消息发送位置。';
+
+  @override
+  String get sosShareFor => '分享我的位置时长';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String get sosCallerTitle => '假来电来自';
+
+  @override
+  String get sosCallerDefault => '家';
+
+  @override
+  String get sosCallerHint => '假来电显示的名字';
+
+  @override
+  String get sosTryCall => '试试假来电';
+
+  @override
+  String get sosTry => '试试快速求助（不发送任何内容）';
+
+  @override
+  String get sosFakeCall => '假来电';
+
+  @override
+  String get sosNeverDials => '这里不会自行拨打任何电话，页面也不发出声音。';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return '$seconds 秒后与$name分享您的位置';
+  }
+
+  @override
+  String get sosCancel => '取消';
+
+  @override
+  String get sosCancelled => '已取消，未发送任何内容。';
+
+  @override
+  String get sosStarting => '正在分享您的位置…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return '正在与$name分享您的位置，直到 $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '已于 $time 通过邮件向$name发送链接。';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return '无法向$name发送邮件。请同时通过消息发送您的位置。';
+  }
+
+  @override
+  String get sosStop => '停止分享';
+
+  @override
+  String get sosEnded => '已停止分享，不再发送任何内容。';
+
+  @override
+  String get sosQueued => '没有网络。TravelBuddy 打开期间，一旦联网就会分享您的位置。';
+
+  @override
+  String get sosNoContact => '未设置安全联系人，因此无法通过邮件分享您的位置。';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name尚未确认邮箱地址，因此无法发送任何内容。';
+  }
+
+  @override
+  String get sosShareOff => '邮件分享尚未开启。';
+
+  @override
+  String get sosShareFailed => '这次分享没有成功。';
+
+  @override
+  String get sosMessageNote => '您可以通过消息应用自己发送位置。';
+
+  @override
+  String get sosSendMessage => '通过消息发送我的位置';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return '我需要帮助。我在这里：$link（$time，精度约 $meters 米）。';
+  }
+
+  @override
+  String get sosMessageNoPlace => '我需要帮助。我的手机无法确定我的位置。';
+
+  @override
+  String get sosTrialNote => '演练：不会向任何人发送内容。快速求助就是这个样子。';
+
+  @override
+  String get fakeIncoming => '来电';
+
+  @override
+  String get fakeAccept => '接听';
+
+  @override
+  String get fakeDecline => '拒绝';
+
+  @override
+  String get fakeEnd => '挂断';
+
+  @override
+  String get privacySos =>
+      '快速求助，仅在您使用时：您的位置发送到 TravelBuddy 的服务器，您的安全联系人会收到一封包含其链接的邮件；应用打开期间会更新，直到您选择的时间，之后删除。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7345,4 +7494,153 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get arrivalNoCountry => 'TravelBuddy 還不認識這趟旅行的國家，因此沒有抵達須知。';
+
+  @override
+  String get sosTitle => '快速求助';
+
+  @override
+  String get sosSetupTitle => '隱密求救';
+
+  @override
+  String get sosHelpNote => '隱密分享位置、假來電、緊急電話';
+
+  @override
+  String get sosIntro =>
+      '用於無法公開打電話的時候。快速求助會在有限時間內與你的安全聯絡人分享你的位置，可以顯示一通假來電幫你脫身，並讓緊急電話一點即撥。它不發出任何聲音，也從不自行撥打任何電話。';
+
+  @override
+  String get sosHowTitle => '如何開啟快速求助';
+
+  @override
+  String get sosHowIcon => '在主畫面上長按 TravelBuddy 圖示，然後選擇「快速求助」';
+
+  @override
+  String get sosHowHelp => '或長按 App 底部的「求助」';
+
+  @override
+  String get sosWhoTitle => '通知誰';
+
+  @override
+  String get sosNoContactSetup =>
+      '還沒有安全聯絡人。新增一位：對方確認一次電子郵件地址，之後你使用快速求助時，對方會收到你位置的連結。';
+
+  @override
+  String get sosSetUp => '新增安全聯絡人';
+
+  @override
+  String get sosShareOffSetup => '電子郵件分享尚未開啟。在此之前，快速求助會提供透過訊息傳送位置。';
+
+  @override
+  String get sosShareFor => '分享我的位置時間';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String get sosCallerTitle => '假來電來自';
+
+  @override
+  String get sosCallerDefault => '家';
+
+  @override
+  String get sosCallerHint => '假來電顯示的名字';
+
+  @override
+  String get sosTryCall => '試試假來電';
+
+  @override
+  String get sosTry => '試試快速求助（不傳送任何內容）';
+
+  @override
+  String get sosFakeCall => '假來電';
+
+  @override
+  String get sosNeverDials => '這裡不會自行撥打任何電話，頁面也不發出聲音。';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return '$seconds 秒後與$name分享你的位置';
+  }
+
+  @override
+  String get sosCancel => '取消';
+
+  @override
+  String get sosCancelled => '已取消，未傳送任何內容。';
+
+  @override
+  String get sosStarting => '正在分享你的位置…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return '正在與$name分享你的位置，直到 $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '已於 $time 透過電子郵件傳送連結給$name。';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return '無法傳送電子郵件給$name。請同時透過訊息傳送你的位置。';
+  }
+
+  @override
+  String get sosStop => '停止分享';
+
+  @override
+  String get sosEnded => '已停止分享，不再傳送任何內容。';
+
+  @override
+  String get sosQueued => '沒有網路。TravelBuddy 開啟期間，一旦連線就會分享你的位置。';
+
+  @override
+  String get sosNoContact => '未設定安全聯絡人，因此無法透過電子郵件分享你的位置。';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name尚未確認電子郵件地址，因此無法傳送任何內容。';
+  }
+
+  @override
+  String get sosShareOff => '電子郵件分享尚未開啟。';
+
+  @override
+  String get sosShareFailed => '這次分享沒有成功。';
+
+  @override
+  String get sosMessageNote => '你可以透過訊息 App 自己傳送位置。';
+
+  @override
+  String get sosSendMessage => '透過訊息傳送我的位置';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return '我需要幫助。我在這裡：$link（$time，精確度約 $meters 公尺）。';
+  }
+
+  @override
+  String get sosMessageNoPlace => '我需要幫助。我的手機無法確定我的位置。';
+
+  @override
+  String get sosTrialNote => '演練：不會傳送任何內容給任何人。快速求助就是這個樣子。';
+
+  @override
+  String get fakeIncoming => '來電';
+
+  @override
+  String get fakeAccept => '接聽';
+
+  @override
+  String get fakeDecline => '拒絕';
+
+  @override
+  String get fakeEnd => '掛斷';
+
+  @override
+  String get privacySos =>
+      '快速求助，僅在你使用時：你的位置會傳到 TravelBuddy 的伺服器，你的安全聯絡人會收到一封附有連結的電子郵件；App 開啟期間會更新，直到你選擇的時間，之後刪除。';
 }

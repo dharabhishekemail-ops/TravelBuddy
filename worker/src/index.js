@@ -19,6 +19,8 @@
 //   POST /v1/checkin/contact(/status)  a safety contact asked to confirm their address once (SOL-01)
 //   GET/POST /v1/checkin/confirm|stop  the contact's own links: a page with a button
 //   POST /v1/checkin/start|ping|extend|end|status  one check-in, alerting the contact once if missed
+//   POST /v1/sos/start|ping|end        a discreet SOS: the contact gets one e-mail with a live page (WSF-01)
+//   GET  /v1/sos/view                  that page: the last position, until sharing ends
 //   POST /v1/group/share|join|invite|sync|leave  a trip shared across phones by invitation (GRP-01)
 //   POST /v1/group/where|point            where members chose to show they are, and a meeting point (GRP-03)
 //   POST /v1/group/vote                   the group's vote and members' needs for group choices (GRP-04)
@@ -27,7 +29,7 @@
 
 import { FaceError, faceIdOf, faceRequest, mintFaceToken } from './face.js';
 import { CheckIn, CheckInError, CONTACT_KEY, SECRET_FORMAT, checkContact, checkDue, checkEmail, checkHandle,
-  checkLocation, checkStart, contactKey, page, randomToken } from './checkin.js';
+  checkLocation, checkSos, checkStart, contactKey, page, randomToken, sosPage } from './checkin.js';
 import { GroupError, SharedTrip, checkAccess, checkChanges, checkItems, checkName, inviteText, newCode,
   newGroupId, newMemberId, newSecret, parseInvite, checkPosition, checkPoint, checkPoll, checkNeeds } from './group.js';
 import { installOf, newInstall, orderToken, orderTokenOk } from './install.js';
@@ -142,6 +144,8 @@ const REFUSED = {
   checkinmail: [429, 'install-cap', 'This address has been asked already today. Try again tomorrow.'],
   checkincontact: [429, 'install-cap', 'This phone has asked enough contacts today.'],
   checkinping: [429, 'install-cap', 'Too many check-in updates from this phone today.'],
+  sosstart: [429, 'install-cap', 'This phone has started enough SOS shares today.'],
+  sosping: [429, 'install-cap', 'Too many SOS updates from this phone today.'],
   groupshare: [429, 'install-cap', 'This phone has shared enough trips today.'],
   groupjoin: [429, 'install-cap', 'Too many invitations tried today.'],
   groupsync: [429, 'install-cap', 'Too many shared-trip updates from this phone today.'],
@@ -643,6 +647,68 @@ async function checkin(request, env, deps, kind) {
   }
 }
 
+// ---- Discreet SOS (WSF-01) ------------------------------------------------------------------------------------
+
+async function sos(request, env, deps, kind) {
+  const s = settings(env);
+  // Like check-ins: the switch stops new ones; one already sharing can always be updated or ended.
+  if (!env.CHECKINS || (kind === 'start' && !s.checkinEnabled)) {
+    return problem(503, 'checkin-off', 'Check-in alerts are not switched on yet.');
+  }
+  if (!env.INSTALL_SIGNING_KEY || !env.USAGE) return problem(503, 'not-configured', 'The server is not set up for this yet.');
+  const install = await installFrom(request, env, deps);
+  if (!install) return problem(401, 'no-install', 'Register this install (again).');
+  const { body, error } = await readJson(request);
+  if (error) return error;
+  const now = deps.now();
+  const origin = new URL(request.url).origin;
+  try {
+    if (kind === 'start') {
+      const c = checkSos(body, now);
+      const key = await contactKey(c.email);
+      const usable = await doCall(env, `contact:${key}`, '/contact/usable');
+      if (!usable.ok) return problem(409, 'contact-not-confirmed', 'The contact has not confirmed their address yet.');
+      const taken = await take(env.USAGE, [{ key: `sosstart:${install}`, cap: 10 }], now);
+      if (!taken.ok) return refused(taken.key);
+      const id = randomToken(16);
+      const secret = randomToken(32);
+      const viewToken = randomToken(32);
+      const r = await doCall(env, `sos:${id}`, '/sos/start', { ...c, secret, viewToken, key,
+        viewUrl: `${origin}/v1/sos/view?s=${id}&t=${viewToken}`,
+        stopUrl: `${origin}/v1/checkin/stop?c=${key}&t=${usable.stopToken}` });
+      if (!r.ok) return problem(409, 'checkin-exists', 'Try again.');
+      return json(200, { id, secret, endsAt: r.endsAt, sentAt: r.sentAt });
+    }
+    const h = checkHandle(body);
+    if (kind === 'ping') {
+      const taken = await take(env.USAGE, [{ key: `sosping:${install}`, cap: 600 }], now);
+      if (!taken.ok) return refused(taken.key);
+    }
+    const extra = kind === 'ping' ? { location: checkLocation(body.location) } : {};
+    const r = await doCall(env, `sos:${h.id}`, `/sos/${kind}`, { secret: h.secret, ...extra });
+    if (!r.ok && r.error === 'gone') return problem(404, 'checkin-gone', 'This SOS has ended.');
+    return json(200, r);
+  } catch (e) {
+    if (e instanceof CheckInError) return problem(e.status, e.code, e.message);
+    throw e;
+  }
+}
+
+/** The contact's live page.  Read-only, so an e-mail scanner opening it changes nothing. */
+async function sosLink(env, url, now) {
+  const id = url.searchParams.get('s');
+  const t = url.searchParams.get('t');
+  if (!env.CHECKINS || !id || !/^[A-Za-z0-9_-]{22}$/.test(id) || !t || !SECRET_FORMAT.test(t)) {
+    return sosPage(null, now);
+  }
+  try {
+    const r = await doCall(env, `sos:${id}`, '/sos/view', { token: t });
+    return sosPage(r.ok ? r : null, now);
+  } catch {
+    return page('Please try again', 'The service did not answer. Reload this page in a moment.');
+  }
+}
+
 /** The contact's links: GET shows a page with a button; only its POST confirms or stops. */
 async function contactLink(request, env, url) {
   const stop = url.pathname.endsWith('/stop');
@@ -661,7 +727,8 @@ async function contactLink(request, env, url) {
       ? page('Stop TravelBuddy e-mail?', 'Press the button and no TravelBuddy e-mail will be sent to this address ' +
         'again, including check-in alerts.', { c, t, label: 'Stop all e-mail' })
       : page('Be a safety contact?', 'Press Confirm to agree: if the traveler who added you misses a check-in, you ' +
-        'will get one e-mail with their last known location and plan. Nothing else is sent.',
+        'will get one e-mail with their last known location and plan; if they press their discreet SOS, one ' +
+        'e-mail with a link to their location for up to an hour. Nothing else is sent.',
       { c, t, label: 'Confirm' });
   }
   let r;
@@ -673,7 +740,8 @@ async function contactLink(request, env, url) {
   if (!r.ok) return page('This link is not valid', 'It may have expired or been used. Nothing was changed.');
   return stop
     ? page('Stopped', 'No TravelBuddy e-mail will be sent to this address again.')
-    : page('Confirmed', 'Thank you. You will only hear from TravelBuddy if the traveler misses a check-in.');
+    : page('Confirmed', 'Thank you. You will only hear from TravelBuddy if the traveler misses a check-in or ' +
+      'presses their SOS.');
 }
 
 export async function handle(request, env, deps = {}) {
@@ -754,6 +822,12 @@ export async function handle(request, env, deps = {}) {
     case 'GET /v1/checkin/stop':
     case 'POST /v1/checkin/stop':
       return contactLink(request, env, url);
+    case 'POST /v1/sos/start':
+    case 'POST /v1/sos/ping':
+    case 'POST /v1/sos/end':
+      return sos(request, env, d, url.pathname.slice('/v1/sos/'.length));
+    case 'GET /v1/sos/view':
+      return sosLink(env, url, d.now());
     case 'POST /v1/group/share':
     case 'POST /v1/group/join':
     case 'POST /v1/group/invite':
@@ -779,7 +853,7 @@ export async function handle(request, env, deps = {}) {
         '/v1/travel/stays/book', '/v1/checkin/contact', '/v1/checkin/contact/status', '/v1/checkin/start',
         '/v1/checkin/ping', '/v1/checkin/extend', '/v1/checkin/end', '/v1/checkin/status', '/v1/group/share',
         '/v1/group/join', '/v1/group/invite', '/v1/group/sync', '/v1/group/leave', '/v1/group/where',
-        '/v1/group/point', '/v1/group/vote'];
+        '/v1/group/point', '/v1/group/vote', '/v1/sos/start', '/v1/sos/ping', '/v1/sos/end', '/v1/sos/view'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

@@ -3818,4 +3818,160 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy ยังไม่รู้จักประเทศของทริปนี้ จึงไม่มีข้อมูลเมื่อเดินทางถึง';
+
+  @override
+  String get sosTitle => 'ความช่วยเหลือด่วน';
+
+  @override
+  String get sosSetupTitle => 'SOS แบบลับ';
+
+  @override
+  String get sosHelpNote => 'วิธีแชร์ตำแหน่งแบบลับ สายโทรปลอม เบอร์ฉุกเฉิน';
+
+  @override
+  String get sosIntro =>
+      'สำหรับตอนที่โทรออกอย่างเปิดเผยไม่ได้ ความช่วยเหลือด่วนจะแชร์ตำแหน่งของคุณกับผู้ติดต่อเพื่อความปลอดภัยในเวลาจำกัด แสดงสายเรียกเข้าปลอมเพื่อช่วยให้คุณปลีกตัวได้ และวางเบอร์ฉุกเฉินไว้ในแตะเดียว ไม่มีเสียงและไม่โทรหาใครเองเด็ดขาด';
+
+  @override
+  String get sosHowTitle => 'วิธีเปิดความช่วยเหลือด่วน';
+
+  @override
+  String get sosHowIcon =>
+      'แตะค้างที่ไอคอน TravelBuddy บนหน้าจอหลัก แล้วเลือกความช่วยเหลือด่วน';
+
+  @override
+  String get sosHowHelp => 'หรือแตะค้างที่ช่วยเหลือด้านล่างของแอป';
+
+  @override
+  String get sosWhoTitle => 'ใครจะได้รับแจ้ง';
+
+  @override
+  String get sosNoContactSetup =>
+      'ยังไม่มีผู้ติดต่อเพื่อความปลอดภัย เพิ่มสักคน: เขายืนยันอีเมลครั้งเดียว แล้วจะได้รับลิงก์ตำแหน่งของคุณเมื่อคุณใช้ความช่วยเหลือด่วน';
+
+  @override
+  String get sosSetUp => 'เพิ่มผู้ติดต่อเพื่อความปลอดภัย';
+
+  @override
+  String get sosShareOffSetup =>
+      'ยังไม่ได้เปิดการแชร์ทางอีเมล ระหว่างนี้ความช่วยเหลือด่วนจะเสนอให้ส่งตำแหน่งทางข้อความ';
+
+  @override
+  String get sosShareFor => 'แชร์ตำแหน่งของฉันเป็นเวลา';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes นาที';
+  }
+
+  @override
+  String get sosCallerTitle => 'สายปลอมจาก';
+
+  @override
+  String get sosCallerDefault => 'บ้าน';
+
+  @override
+  String get sosCallerHint => 'ชื่อที่สายปลอมจะแสดง';
+
+  @override
+  String get sosTryCall => 'ลองสายปลอม';
+
+  @override
+  String get sosTry => 'ลองความช่วยเหลือด่วน (ไม่มีการส่งอะไร)';
+
+  @override
+  String get sosFakeCall => 'สายเรียกเข้าปลอม';
+
+  @override
+  String get sosNeverDials =>
+      'ไม่มีอะไรในหน้านี้โทรหาใครเอง และหน้านี้ไม่มีเสียง';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'จะแชร์ตำแหน่งของคุณกับ $name ใน $seconds วินาที';
+  }
+
+  @override
+  String get sosCancel => 'ยกเลิก';
+
+  @override
+  String get sosCancelled => 'ยกเลิกแล้ว ไม่มีการส่งอะไร';
+
+  @override
+  String get sosStarting => 'กำลังแชร์ตำแหน่งของคุณ…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'กำลังแชร์ตำแหน่งของคุณกับ $name ถึง $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return 'ส่งลิงก์ทางอีเมลถึง $name แล้วเมื่อ $time';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'ส่งอีเมลถึง $name ไม่ได้ ส่งตำแหน่งทางข้อความด้วย';
+  }
+
+  @override
+  String get sosStop => 'หยุดแชร์';
+
+  @override
+  String get sosEnded => 'หยุดแชร์แล้ว จะไม่มีการส่งอะไรอีก';
+
+  @override
+  String get sosQueued =>
+      'ไม่มีการเชื่อมต่อ ตำแหน่งของคุณจะถูกแชร์ทันทีที่เชื่อมต่อได้ ขณะที่ TravelBuddy เปิดอยู่';
+
+  @override
+  String get sosNoContact =>
+      'ยังไม่ได้ตั้งผู้ติดต่อเพื่อความปลอดภัย จึงแชร์ตำแหน่งทางอีเมลไม่ได้';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name ยังไม่ได้ยืนยันอีเมล จึงส่งอะไรไปไม่ได้';
+  }
+
+  @override
+  String get sosShareOff => 'ยังไม่ได้เปิดการแชร์ทางอีเมล';
+
+  @override
+  String get sosShareFailed => 'ครั้งนี้แชร์ไม่สำเร็จ';
+
+  @override
+  String get sosMessageNote => 'คุณส่งตำแหน่งเองได้ผ่านแอปส่งข้อความ';
+
+  @override
+  String get sosSendMessage => 'ส่งตำแหน่งของฉันทางข้อความ';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'ฉันต้องการความช่วยเหลือ ฉันอยู่ที่นี่: $link (เวลา $time แม่นยำประมาณ $meters ม.)';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'ฉันต้องการความช่วยเหลือ โทรศัพท์หาตำแหน่งของฉันไม่ได้';
+
+  @override
+  String get sosTrialNote =>
+      'การซ้อม: ไม่มีการส่งอะไรถึงใคร ความช่วยเหลือด่วนมีหน้าตาแบบนี้';
+
+  @override
+  String get fakeIncoming => 'สายเรียกเข้า';
+
+  @override
+  String get fakeAccept => 'รับสาย';
+
+  @override
+  String get fakeDecline => 'ปฏิเสธ';
+
+  @override
+  String get fakeEnd => 'วางสาย';
+
+  @override
+  String get privacySos =>
+      'ความช่วยเหลือด่วน เฉพาะเมื่อคุณใช้: ตำแหน่งของคุณไปยังเซิร์ฟเวอร์ของ TravelBuddy และผู้ติดต่อเพื่อความปลอดภัยจะได้รับอีเมลหนึ่งฉบับพร้อมลิงก์ ซึ่งอัปเดตขณะที่แอปเปิดอยู่ จนถึงเวลาที่คุณเลือก จากนั้นจะถูกลบ';
 }

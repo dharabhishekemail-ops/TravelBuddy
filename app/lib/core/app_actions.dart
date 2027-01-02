@@ -40,6 +40,7 @@ import '../screens/family_screen.dart';
 import '../screens/lost_screen.dart';
 import '../safety/checkin.dart';
 import '../safety/checkin_screen.dart' show checkInOpen;
+import '../safety/sos.dart';
 import '../l10n/app_localizations.dart';
 import 'stored_changes.dart';
 import '../location/directions.dart';
@@ -2490,6 +2491,7 @@ List<AppAction> privacyActions({
           'and their '
           'reminders, what Lina remembers and the names chosen for her and '
           'the traveler, the check-in contact (a running check-in is ended '
+          'first), the discreet SOS settings (a running share is ended '
           'first), shared trips (this phone stops sharing each one first), '
           'and the random install code the server counts use '
           'by.  Settings stay.  It cannot be undone.',
@@ -2499,6 +2501,8 @@ List<AppAction> privacyActions({
       // A running check-in is ended on the server first (SOL-01): otherwise
       // the contact would be e-mailed about a phone that deleted it.
       await (await CheckInBook.shared()).eraseAll(service: checkInService);
+      // A discreet SOS share is ended on the server first too (WSF-01).
+      await (await SosBook.shared()).eraseAll(service: sosService);
       // A conversation kept for continuing (WP-28) is forgotten too.
       pausedTalk = null;
       // Shared trips (GRP-01): this phone leaves each group first, so the

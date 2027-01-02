@@ -11,6 +11,12 @@
 // * Off unless CHECKIN_ENABLED is exactly "true", the CHECKINS binding exists and an e-mail provider key is set
 //   (EMAIL_API_KEY, a Worker secret; the provider account is Abhishek's).  SMS is never claimed: "not available".
 //
+// Discreet SOS (WSF-01): the traveler's hidden trigger shares their position with the same confirmed contact
+// for a limited time (15, 30 or 60 minutes).  One e-mail goes out at once with a link to a page that shows the
+// last position the phone sent (while the app is open) and when sharing ends.  Ending it (or a false trigger the
+// traveler cancels) deletes everything and sends nothing more; the page then says sharing has ended.  Nothing
+// dials emergency services.  Each SOS is one Durable Object ("sos:<id>") with an alarm at its end.
+//
 // E-mail goes through one small sender, so the provider is a server change.  The first adapter is Resend's HTTP
 // API (POST https://api.resend.com/emails); the sender address is support@radarsuite.org (decision 11).
 
@@ -23,6 +29,7 @@ export const MIN_LEAD_MS = 5 * 60 * 1000;
 export const MAX_LEAD_MS = 24 * 3600 * 1000;
 export const KEEP_AFTER_ALERT_MS = 24 * 3600 * 1000;
 export const CONTACT_TTL_MS = 365 * 24 * 3600 * 1000;
+export const SOS_MINUTES = [15, 30, 60];
 
 export class CheckInError extends Error {
   constructor(status, code, message) {
@@ -128,6 +135,18 @@ export function checkStart(body, now) {
   };
 }
 
+/** A discreet SOS: the contact, how long to share, the zone and the first position. */
+export function checkSos(body, now) {
+  const contact = checkContact(body);
+  if (!SOS_MINUTES.includes(body.minutes)) throw bad('minutes must be 15, 30 or 60.');
+  return {
+    ...contact,
+    endsAt: now + body.minutes * 60000,
+    zone: checkZone(body.zone ?? 'UTC'),
+    location: checkLocation(body.location),
+  };
+}
+
 /** { id, secret } naming a check-in, as its start answer gave them. */
 export function checkHandle(body) {
   if (typeof body.id !== 'string' || !ID.test(body.id)) throw bad('id is not a check-in.');
@@ -174,6 +193,9 @@ export function confirmEmail({ contactName, travelerName, confirmUrl, stopUrl })
       '',
       `To agree, open this link and press Confirm: ${confirmUrl}`,
       '',
+      `If ${travelerName} presses their discreet SOS, you will get one e-mail with a link to their location, ` +
+        'for up to an hour.',
+      '',
       'If you do not know them or do not want this, ignore this e-mail: nothing will be sent to you.',
       `Stop all TravelBuddy e-mail to this address: ${stopUrl}`,
     ].join('\n'),
@@ -214,6 +236,30 @@ export function alertEmail(c, { stopUrl, now }) {
   return { subject: `${c.travelerName} has not checked in`, text: lines.join('\n') };
 }
 
+/** The one e-mail of a discreet SOS: who, the link to the live page, until when, and what to do. */
+export function sosEmail(c, { viewUrl, stopUrl, now }) {
+  const loc = c.location;
+  const lines = [
+    `Hello ${c.contactName},`,
+    '',
+    `${c.travelerName} pressed the discreet SOS in TravelBuddy. They may feel unsafe and be unable to call.`,
+    '',
+    `Their location, updated while TravelBuddy is open on their phone, until ${when(c.endsAt, c.zone)}:`,
+    viewUrl,
+  ];
+  if (loc) {
+    lines.push('', `Where they were at ${when(Date.parse(loc.at), c.zone)}, accurate to about ${loc.accuracy} m:`,
+      `https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`);
+  }
+  lines.push('',
+    'What to do: try calling or messaging them. If you think they are in danger, call the emergency number of ' +
+      'the country they are in.',
+    '',
+    `This is the only e-mail about this SOS. Sent ${when(now, c.zone)}.`,
+    `Stop all TravelBuddy e-mail to this address: ${stopUrl}`);
+  return { subject: `${c.travelerName} pressed their SOS`, text: lines.join('\n') };
+}
+
 // ---- The Durable Object ---------------------------------------------------------------------------------------
 
 /**
@@ -242,6 +288,10 @@ export class CheckIn {
       '/extend': () => this.extend(body),
       '/end': () => this.end(body),
       '/status': () => this.status(body),
+      '/sos/start': () => this.sosStart(body),
+      '/sos/ping': () => this.sosPing(body),
+      '/sos/end': () => this.sosEnd(body),
+      '/sos/view': () => this.sosView(body),
     }[path];
     if (!handler) return new Response('not found', { status: 404 });
     return Response.json(await handler());
@@ -367,6 +417,55 @@ export class CheckIn {
     return { ok: true, ...view(c) };
   }
 
+  // -- discreet SOS --
+
+  async sosStart(c) {
+    if (await this.storage.get('sos')) return { ok: false, error: 'exists' };
+    const now = this.now();
+    const record = { ...c, secretHash: await sha256hex(c.secret), viewHash: await sha256hex(c.viewToken),
+      sentAt: null, lastSeen: now };
+    delete record.secret;
+    delete record.viewToken;
+    await this.storage.put('sos', record);
+    await this.storage.setAlarm(c.endsAt);
+    const sent = await this.contactStillAgrees(c.key) && await sendEmail(this.env, this.fetchFn,
+      { to: c.email, ...sosEmail(c, { viewUrl: c.viewUrl, stopUrl: c.stopUrl, now }) });
+    record.sentAt = sent ? now : null;
+    await this.storage.put('sos', record);
+    return { ok: true, ...sosView(record) };
+  }
+
+  async sosOwn(secret) {
+    const c = await this.storage.get('sos');
+    if (!c || !same(await sha256hex(secret ?? ''), c.secretHash)) return null;
+    return c;
+  }
+
+  async sosPing({ secret, location }) {
+    const c = await this.sosOwn(secret);
+    if (!c || c.endsAt <= this.now()) return { ok: false, error: 'gone' };
+    c.lastSeen = this.now();
+    if (location) c.location = location;
+    await this.storage.put('sos', c);
+    return { ok: true, ...sosView(c) };
+  }
+
+  async sosEnd({ secret }) {
+    const c = await this.sosOwn(secret);
+    if (!c) return { ok: false, error: 'gone' };
+    await this.storage.deleteAlarm();
+    await this.storage.deleteAll();
+    return { ok: true, ended: true };
+  }
+
+  /** What the contact's page shows; only with the link's own token. */
+  async sosView({ token }) {
+    const c = await this.storage.get('sos');
+    if (!c || c.endsAt <= this.now() || !same(await sha256hex(token ?? ''), c.viewHash)) return { ok: false };
+    return { ok: true, travelerName: c.travelerName, zone: c.zone, endsAt: c.endsAt, lastSeen: c.lastSeen,
+      location: c.location ?? null };
+  }
+
   /** The contact has not pressed Stop since the check-in began; asked live.  Unanswered: still sent (safety). */
   async contactStillAgrees(key) {
     const ns = this.env.CHECKINS;
@@ -390,6 +489,11 @@ export class CheckIn {
       if (contact.stopped) return;
       if ((contact.touched ?? 0) + CONTACT_TTL_MS <= now) await this.storage.deleteAll();
       else await this.storage.setAlarm((contact.touched ?? now) + CONTACT_TTL_MS);
+      return;
+    }
+    if (await this.storage.get('sos')) {
+      // Sharing ends on time: nothing is kept.
+      await this.storage.deleteAll();
       return;
     }
     const c = await this.storage.get('checkin');
@@ -425,6 +529,44 @@ function view(c) {
     sentAt: c.sentAt ? new Date(c.sentAt).toISOString() : null,
     emailFailed: Boolean(c.emailFailed),
   };
+}
+
+/** What the traveler's phone sees of its SOS. */
+function sosView(c) {
+  return { endsAt: new Date(c.endsAt).toISOString(), sentAt: c.sentAt ? new Date(c.sentAt).toISOString() : null };
+}
+
+/** The contact's live page: the last position, its time, and until when; it reloads itself every 30 seconds. */
+export function sosPage(v, now) {
+  const head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" ' +
+    'content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">' +
+    (v ? '<meta http-equiv="refresh" content="30">' : '') +
+    '<style>body{font:17px/1.5 system-ui,sans-serif;max-width:34em;margin:3em auto;padding:0 1.2em;' +
+    'color:#1c1b1f;background:#f6f1ea}h1{font-size:1.5em}a.b{display:inline-block;padding:.7em 1.4em;' +
+    'border-radius:2em;background:#1c1b1f;color:#fff;text-decoration:none}small{color:#5d5a60}</style>';
+  const headers = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store',
+    'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY' };
+  if (!v) {
+    return new Response(`${head}<title>Sharing has ended</title></head><body><h1>Sharing has ended</h1><p>This ` +
+      'location is no longer shared: the time ran out or the traveler stopped it. Nothing is kept.</p>' +
+      '</body></html>', { headers });
+  }
+  const name = esc(v.travelerName);
+  let body = `<h1>${name}'s location</h1>`;
+  if (v.location) {
+    const l = v.location;
+    body += `<p>At ${esc(when(Date.parse(l.at), v.zone))}, accurate to about ${l.accuracy} m.</p>` +
+      `<p><a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=${l.lat},${l.lng}">` +
+      'Open in maps</a></p>';
+  } else {
+    body += '<p>Their phone has not sent a position yet.</p>';
+  }
+  const quiet = now - v.lastSeen > 2 * 60000;
+  body += `<p>${quiet ? `No update from their phone since ${esc(when(v.lastSeen, v.zone))}: TravelBuddy may be ` +
+    'closed, or the phone out of signal or battery.' : 'Their phone is sending updates.'}</p>` +
+    `<p><small>Shared until ${esc(when(v.endsAt, v.zone))}. This page updates itself every 30 seconds. If you ` +
+    'think they are in danger, call the emergency number of the country they are in.</small></p>';
+  return new Response(`${head}<title>${name}'s location</title></head><body>${body}</body></html>`, { headers });
 }
 
 // ---- Pages for the contact's links ----------------------------------------------------------------------------

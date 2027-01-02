@@ -3838,4 +3838,162 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy chưa biết quốc gia của chuyến đi này nên chưa có thông tin khi đến nơi.';
+
+  @override
+  String get sosTitle => 'Trợ giúp nhanh';
+
+  @override
+  String get sosSetupTitle => 'SOS kín đáo';
+
+  @override
+  String get sosHelpNote =>
+      'Cách bí mật để chia sẻ vị trí, cuộc gọi giả, số khẩn cấp';
+
+  @override
+  String get sosIntro =>
+      'Dành cho lúc bạn không thể gọi công khai. Trợ giúp nhanh chia sẻ vị trí của bạn với người liên hệ an toàn trong thời gian giới hạn, có thể hiện một cuộc gọi đến giả để giúp bạn rời đi, và đặt số khẩn cấp chỉ cách một lần chạm. Không phát âm thanh và không bao giờ tự gọi ai.';
+
+  @override
+  String get sosHowTitle => 'Cách mở Trợ giúp nhanh';
+
+  @override
+  String get sosHowIcon =>
+      'Nhấn giữ biểu tượng TravelBuddy trên màn hình chính, rồi chọn Trợ giúp nhanh';
+
+  @override
+  String get sosHowHelp => 'Hoặc nhấn giữ Trợ giúp ở cuối ứng dụng';
+
+  @override
+  String get sosWhoTitle => 'Ai được báo';
+
+  @override
+  String get sosNoContactSetup =>
+      'Chưa có người liên hệ an toàn. Hãy thêm một người: họ xác nhận e-mail một lần, rồi nhận liên kết đến vị trí của bạn nếu bạn dùng Trợ giúp nhanh.';
+
+  @override
+  String get sosSetUp => 'Thêm người liên hệ an toàn';
+
+  @override
+  String get sosShareOffSetup =>
+      'Chia sẻ qua e-mail chưa được bật. Trong lúc chờ, Trợ giúp nhanh đề nghị gửi vị trí của bạn bằng tin nhắn.';
+
+  @override
+  String get sosShareFor => 'Chia sẻ vị trí trong';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String get sosCallerTitle => 'Cuộc gọi giả từ';
+
+  @override
+  String get sosCallerDefault => 'Nhà';
+
+  @override
+  String get sosCallerHint => 'Tên hiện trên cuộc gọi giả';
+
+  @override
+  String get sosTryCall => 'Thử cuộc gọi giả';
+
+  @override
+  String get sosTry => 'Thử Trợ giúp nhanh (không gửi gì)';
+
+  @override
+  String get sosFakeCall => 'Cuộc gọi đến giả';
+
+  @override
+  String get sosNeverDials =>
+      'Không gì ở đây tự gọi ai, và trang không phát âm thanh.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'Chia sẻ vị trí với $name sau $seconds giây';
+  }
+
+  @override
+  String get sosCancel => 'Hủy';
+
+  @override
+  String get sosCancelled => 'Đã hủy. Không có gì được gửi.';
+
+  @override
+  String get sosStarting => 'Đang chia sẻ vị trí…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'Đang chia sẻ vị trí với $name đến $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$name đã nhận liên kết qua e-mail lúc $time.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'Không gửi được e-mail cho $name. Hãy gửi cả vị trí bằng tin nhắn.';
+  }
+
+  @override
+  String get sosStop => 'Dừng chia sẻ';
+
+  @override
+  String get sosEnded => 'Đã dừng chia sẻ. Không gửi thêm gì nữa.';
+
+  @override
+  String get sosQueued =>
+      'Không có kết nối. Vị trí sẽ được chia sẻ ngay khi có, miễn là TravelBuddy đang mở.';
+
+  @override
+  String get sosNoContact =>
+      'Chưa có người liên hệ an toàn nên không thể chia sẻ vị trí qua e-mail.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name chưa xác nhận e-mail nên không thể gửi gì cho họ.';
+  }
+
+  @override
+  String get sosShareOff => 'Chia sẻ qua e-mail chưa được bật.';
+
+  @override
+  String get sosShareFailed => 'Lần này chia sẻ không thành công.';
+
+  @override
+  String get sosMessageNote =>
+      'Bạn có thể tự gửi vị trí qua ứng dụng nhắn tin.';
+
+  @override
+  String get sosSendMessage => 'Gửi vị trí bằng tin nhắn';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'Tôi cần giúp đỡ. Tôi đang ở đây: $link (lúc $time, chính xác khoảng $meters m).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'Tôi cần giúp đỡ. Điện thoại không tìm được vị trí của tôi.';
+
+  @override
+  String get sosTrialNote =>
+      'Diễn tập: không gửi gì cho ai. Trợ giúp nhanh trông như thế này.';
+
+  @override
+  String get fakeIncoming => 'Cuộc gọi đến';
+
+  @override
+  String get fakeAccept => 'Nghe';
+
+  @override
+  String get fakeDecline => 'Từ chối';
+
+  @override
+  String get fakeEnd => 'Kết thúc';
+
+  @override
+  String get privacySos =>
+      'Trợ giúp nhanh, chỉ khi bạn dùng: vị trí của bạn đến máy chủ TravelBuddy và người liên hệ an toàn nhận một e-mail có liên kết đến vị trí đó, cập nhật khi ứng dụng đang mở, đến thời điểm bạn chọn. Sau đó bị xóa.';
 }

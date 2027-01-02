@@ -3911,4 +3911,162 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy kennt das Land dieser Reise noch nicht, deshalb gibt es keine Ankunftsinfo.';
+
+  @override
+  String get sosTitle => 'Schnelle Hilfe';
+
+  @override
+  String get sosSetupTitle => 'Diskreter Notruf';
+
+  @override
+  String get sosHelpNote =>
+      'Ein versteckter Weg, deinen Standort zu teilen, ein Scheinanruf, Notrufnummern';
+
+  @override
+  String get sosIntro =>
+      'Für Momente, in denen du nicht offen telefonieren kannst. Die schnelle Hilfe teilt deinen Standort für eine begrenzte Zeit mit deinem Notfallkontakt, kann einen Scheinanruf zeigen, damit du gehen kannst, und legt die Notrufnummern einen Tipp entfernt bereit. Sie macht kein Geräusch und ruft nie von selbst jemanden an.';
+
+  @override
+  String get sosHowTitle => 'So öffnest du die schnelle Hilfe';
+
+  @override
+  String get sosHowIcon =>
+      'Halte das TravelBuddy-Symbol auf dem Startbildschirm gedrückt und wähle Schnelle Hilfe';
+
+  @override
+  String get sosHowHelp => 'Oder halte unten in der App Hilfe gedrückt';
+
+  @override
+  String get sosWhoTitle => 'Wer benachrichtigt wird';
+
+  @override
+  String get sosNoContactSetup =>
+      'Noch kein Notfallkontakt. Füge einen hinzu: Er bestätigt seine E-Mail-Adresse einmal und bekommt dann einen Link zu deinem Standort, wenn du die schnelle Hilfe nutzt.';
+
+  @override
+  String get sosSetUp => 'Notfallkontakt hinzufügen';
+
+  @override
+  String get sosShareOffSetup =>
+      'Teilen per E-Mail ist noch nicht eingeschaltet. Bis dahin bietet die schnelle Hilfe an, deinen Standort per Nachricht zu senden.';
+
+  @override
+  String get sosShareFor => 'Standort teilen für';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes Min.';
+  }
+
+  @override
+  String get sosCallerTitle => 'Scheinanruf von';
+
+  @override
+  String get sosCallerDefault => 'Zuhause';
+
+  @override
+  String get sosCallerHint => 'Der Name, den der Scheinanruf zeigt';
+
+  @override
+  String get sosTryCall => 'Scheinanruf ausprobieren';
+
+  @override
+  String get sosTry => 'Schnelle Hilfe ausprobieren (nichts wird gesendet)';
+
+  @override
+  String get sosFakeCall => 'Scheinanruf';
+
+  @override
+  String get sosNeverDials =>
+      'Nichts hier ruft von selbst jemanden an, und die Seite macht kein Geräusch.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'Dein Standort wird in $seconds s mit $name geteilt';
+  }
+
+  @override
+  String get sosCancel => 'Abbrechen';
+
+  @override
+  String get sosCancelled => 'Abgebrochen. Nichts wurde gesendet.';
+
+  @override
+  String get sosStarting => 'Standort wird geteilt …';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'Dein Standort wird bis $time mit $name geteilt';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$name hat um $time einen Link per E-Mail bekommen.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'Die E-Mail an $name konnte nicht gesendet werden. Sende deinen Standort zusätzlich per Nachricht.';
+  }
+
+  @override
+  String get sosStop => 'Teilen beenden';
+
+  @override
+  String get sosEnded => 'Teilen beendet. Es wird nichts mehr gesendet.';
+
+  @override
+  String get sosQueued =>
+      'Keine Verbindung. Dein Standort wird geteilt, sobald es eine gibt, solange TravelBuddy geöffnet ist.';
+
+  @override
+  String get sosNoContact =>
+      'Kein Notfallkontakt eingerichtet, daher kann dein Standort nicht per E-Mail geteilt werden.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name hat die E-Mail-Adresse noch nicht bestätigt, daher kann nichts gesendet werden.';
+  }
+
+  @override
+  String get sosShareOff => 'Teilen per E-Mail ist noch nicht eingeschaltet.';
+
+  @override
+  String get sosShareFailed => 'Das Teilen hat diesmal nicht geklappt.';
+
+  @override
+  String get sosMessageNote =>
+      'Du kannst deinen Standort selbst über deine Nachrichten-App senden.';
+
+  @override
+  String get sosSendMessage => 'Standort per Nachricht senden';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'Ich brauche Hilfe. Hier bin ich: $link (um $time, auf etwa $meters m genau).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'Ich brauche Hilfe. Mein Handy konnte nicht feststellen, wo ich bin.';
+
+  @override
+  String get sosTrialNote =>
+      'Eine Probe: Es wird nichts an niemanden gesendet. So sieht die schnelle Hilfe aus.';
+
+  @override
+  String get fakeIncoming => 'Eingehender Anruf';
+
+  @override
+  String get fakeAccept => 'Annehmen';
+
+  @override
+  String get fakeDecline => 'Ablehnen';
+
+  @override
+  String get fakeEnd => 'Beenden';
+
+  @override
+  String get privacySos =>
+      'Schnelle Hilfe, nur wenn du sie nutzt: Dein Standort geht an den Server von TravelBuddy, und dein Notfallkontakt bekommt eine E-Mail mit einem Link dazu, aktualisiert, solange die App geöffnet ist, bis zur gewählten Zeit. Danach wird er gelöscht.';
 }

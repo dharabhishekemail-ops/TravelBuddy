@@ -37,6 +37,8 @@ import 'package:travelbuddy/kids/child_card_screens.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
 import 'package:travelbuddy/safety/ride_screens.dart';
+import 'package:travelbuddy/safety/sos.dart';
+import 'package:travelbuddy/safety/sos_screen.dart';
 import 'package:travelbuddy/screens/help_screen.dart';
 import 'package:travelbuddy/screens/settings_screen.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
@@ -50,6 +52,7 @@ import 'package:travelbuddy/wallet/wallet_screens.dart';
 
 import 'conversation/fakes.dart';
 import 'helpers.dart';
+import 'safety/fake_sos.dart';
 
 class NoPhotos implements PhotoStore {
   @override
@@ -612,6 +615,74 @@ void main() {
         },
       );
     }
+
+    // WSF-01: the discreet SOS pages.
+    testWidgets('discreet SOS setup, no contact yet ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await show(tester, (_) => const SosSetupScreen());
+      expect(find.byKey(const Key('sos-intro')), findsOneWidget);
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('quick help, no contact: offers the message ($mode)', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      checkInOpen = true;
+      addTearDown(() => checkInOpen = false);
+      await show(tester, (_) => const SosScreen());
+      expect(find.byKey(const Key('sos-status-unavailable')), findsOneWidget);
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('quick help, sharing with the contact ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      final original = locator;
+      addTearDown(() {
+        sosService = null;
+        checkInOpen = false;
+        locator = original;
+      });
+      await show(
+        tester,
+        (_) => const SosScreen(),
+        before: () async {
+          sosService = FakeSosServer();
+          checkInOpen = true;
+          locator = _StillLocator();
+          await (await CheckInBook.shared()).keepContact(
+            const CheckInContact(
+              name: 'Rita',
+              email: 'rita@example.com',
+              travelerName: 'Nusrat',
+            ),
+          );
+        },
+      );
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('sos-status-sharing')), findsOneWidget);
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('fake incoming call ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await show(tester, (_) => const FakeCallScreen(caller: 'Mum'));
+      await meetsAll(tester);
+      await tester.tap(find.byKey(const Key('fake-accept')));
+      await tester.pump(const Duration(seconds: 2));
+      await meetsAll(tester);
+      await tester.tap(find.byKey(const Key('fake-end')));
+      await tester.pumpAndSettle();
+      handle.dispose();
+    });
 
     testWidgets('your data and privacy ($mode)', (tester) async {
       final handle = tester.ensureSemantics();

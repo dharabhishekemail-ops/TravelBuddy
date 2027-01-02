@@ -28,6 +28,7 @@ when a library that collects data is used without the matching declaration in th
 | image_picker | Apache-2.0 / BSD-3 | child card photo, wallet photos | privacy manifest; camera and photo purpose texts | - |
 | share_plus | BSD-3 | sharing a child card | privacy manifest | - |
 | flutter_tts | MIT | Lina's voice when offline (phone voice) | no privacy manifest (not on Apple's list) | last release 2026-01; uses the old Kotlin Gradle plugin that a future Flutter will refuse: replace or update before that Flutter |
+| quick_actions | BSD-3 | the app icon's Quick help shortcut (discreet SOS, WSF-01): press and hold the icon | Flutter team; no data collected, no permission, no required-reason API; iOS through UIScene (quick_actions_ios 1.2.4+) and Swift Package Manager; Android dynamic shortcuts | - |
 | livekit_client (+ flutter_webrtc, livekit_ffi) | Apache-2.0 | Lina's video face (Simli's media room) | no privacy manifest (not on Apple's list); camera and microphone purpose texts (WebRTC contains that code) | flutter_webrtc uses the old Kotlin Gradle plugin: same as above |
 | flutter_pcm_sound | Unlicense | plays Lina's live voice | no privacy manifest (not on Apple's list); builds against Android 33 (raised by the app's Gradle file) | last release 2025-10: replace with a maintained player if it is not updated |
 | record | BSD-3 | microphone for Talk with Lina | privacy manifest; microphone purpose text; RECORD_AUDIO on Android; audio declared in our manifest | - |

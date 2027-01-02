@@ -3834,4 +3834,162 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy এখনো এই ভ্রমণের দেশটি চেনে না, তাই কোনো তথ্য নেই।';
+
+  @override
+  String get sosTitle => 'দ্রুত সাহায্য';
+
+  @override
+  String get sosSetupTitle => 'গোপন SOS';
+
+  @override
+  String get sosHelpNote =>
+      'গোপনে আপনার অবস্থান শেয়ার করার উপায়, নকল কল, জরুরি নম্বর';
+
+  @override
+  String get sosIntro =>
+      'যখন খোলাখুলি কল করা যায় না। দ্রুত সাহায্য সীমিত সময়ের জন্য আপনার নিরাপত্তা পরিচিতির সঙ্গে আপনার অবস্থান শেয়ার করে, সেখান থেকে সরে যেতে সাহায্য করতে একটি নকল ইনকামিং কল দেখাতে পারে, এবং জরুরি নম্বর এক ট্যাপ দূরে রাখে। এটি কোনো শব্দ করে না এবং নিজে থেকে কখনো কাউকে কল করে না।';
+
+  @override
+  String get sosHowTitle => 'দ্রুত সাহায্য কীভাবে খুলবেন';
+
+  @override
+  String get sosHowIcon =>
+      'হোম স্ক্রিনে TravelBuddy আইকন চেপে ধরে রাখুন, তারপর দ্রুত সাহায্য বেছে নিন';
+
+  @override
+  String get sosHowHelp => 'অথবা অ্যাপের নিচে সাহায্য চেপে ধরে রাখুন';
+
+  @override
+  String get sosWhoTitle => 'কাকে জানানো হয়';
+
+  @override
+  String get sosNoContactSetup =>
+      'এখনো কোনো নিরাপত্তা পরিচিতি নেই। একজন যোগ করুন: তিনি একবার তাঁর ইমেল ঠিকানা নিশ্চিত করবেন, তারপর আপনি দ্রুত সাহায্য ব্যবহার করলে আপনার অবস্থানের লিংক পাবেন।';
+
+  @override
+  String get sosSetUp => 'নিরাপত্তা পরিচিতি যোগ করুন';
+
+  @override
+  String get sosShareOffSetup =>
+      'ইমেলে শেয়ার করা এখনো চালু হয়নি। ততদিন দ্রুত সাহায্য মেসেজে আপনার অবস্থান পাঠানোর সুযোগ দেয়।';
+
+  @override
+  String get sosShareFor => 'আমার অবস্থান শেয়ার করুন';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes মিনিট';
+  }
+
+  @override
+  String get sosCallerTitle => 'নকল কল যার কাছ থেকে';
+
+  @override
+  String get sosCallerDefault => 'বাড়ি';
+
+  @override
+  String get sosCallerHint => 'নকল কলে যে নাম দেখাবে';
+
+  @override
+  String get sosTryCall => 'নকল কল চেষ্টা করুন';
+
+  @override
+  String get sosTry => 'দ্রুত সাহায্য চেষ্টা করুন (কিছুই পাঠানো হয় না)';
+
+  @override
+  String get sosFakeCall => 'নকল ইনকামিং কল';
+
+  @override
+  String get sosNeverDials =>
+      'এখানে কিছুই নিজে থেকে কাউকে কল করে না, আর পাতাটি কোনো শব্দ করে না।';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return '$seconds সেকেন্ডে $name-এর সঙ্গে আপনার অবস্থান শেয়ার হবে';
+  }
+
+  @override
+  String get sosCancel => 'বাতিল';
+
+  @override
+  String get sosCancelled => 'বাতিল হয়েছে। কিছুই পাঠানো হয়নি।';
+
+  @override
+  String get sosStarting => 'আপনার অবস্থান শেয়ার হচ্ছে…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return '$time পর্যন্ত $name-এর সঙ্গে আপনার অবস্থান শেয়ার হচ্ছে';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$name-কে $time-এ ইমেলে একটি লিংক পাঠানো হয়েছে।';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return '$name-কে ইমেল পাঠানো যায়নি। মেসেজেও আপনার অবস্থান পাঠান।';
+  }
+
+  @override
+  String get sosStop => 'শেয়ার করা বন্ধ করুন';
+
+  @override
+  String get sosEnded => 'শেয়ার করা বন্ধ হয়েছে। আর কিছু পাঠানো হয় না।';
+
+  @override
+  String get sosQueued =>
+      'সংযোগ নেই। TravelBuddy খোলা থাকলে সংযোগ পাওয়ামাত্র আপনার অবস্থান শেয়ার হবে।';
+
+  @override
+  String get sosNoContact =>
+      'কোনো নিরাপত্তা পরিচিতি নেই, তাই ইমেলে আপনার অবস্থান শেয়ার করা যাচ্ছে না।';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name এখনো ইমেল ঠিকানা নিশ্চিত করেননি, তাই তাঁকে কিছু পাঠানো যাচ্ছে না।';
+  }
+
+  @override
+  String get sosShareOff => 'ইমেলে শেয়ার করা এখনো চালু হয়নি।';
+
+  @override
+  String get sosShareFailed => 'এবার শেয়ার করা গেল না।';
+
+  @override
+  String get sosMessageNote =>
+      'আপনি নিজের মেসেজিং অ্যাপ দিয়ে নিজেই অবস্থান পাঠাতে পারেন।';
+
+  @override
+  String get sosSendMessage => 'মেসেজে আমার অবস্থান পাঠান';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'আমার সাহায্য দরকার। আমি এখানে: $link ($time-এ, প্রায় $meters মি. নির্ভুল)।';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'আমার সাহায্য দরকার। আমার ফোন বুঝতে পারেনি আমি কোথায়।';
+
+  @override
+  String get sosTrialNote =>
+      'একটি মহড়া: কাউকে কিছুই পাঠানো হয় না। দ্রুত সাহায্য দেখতে এমন।';
+
+  @override
+  String get fakeIncoming => 'ইনকামিং কল';
+
+  @override
+  String get fakeAccept => 'গ্রহণ';
+
+  @override
+  String get fakeDecline => 'প্রত্যাখ্যান';
+
+  @override
+  String get fakeEnd => 'শেষ';
+
+  @override
+  String get privacySos =>
+      'দ্রুত সাহায্য, শুধু আপনি ব্যবহার করলে: আপনার অবস্থান TravelBuddy-এর সার্ভারে যায় এবং আপনার নিরাপত্তা পরিচিতি তার লিংকসহ একটি ইমেল পান, যা অ্যাপ খোলা থাকলে আপনার বেছে নেওয়া সময় পর্যন্ত হালনাগাদ হয়। তারপর তা মুছে ফেলা হয়।';
 }

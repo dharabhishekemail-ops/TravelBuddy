@@ -3725,4 +3725,154 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get arrivalNoCountry => 'TravelBuddy가 아직 이 여행의 국가를 알지 못해 안내가 없습니다.';
+
+  @override
+  String get sosTitle => '빠른 도움';
+
+  @override
+  String get sosSetupTitle => '조용한 SOS';
+
+  @override
+  String get sosHelpNote => '위치를 몰래 공유하는 방법, 가짜 전화, 긴급 번호';
+
+  @override
+  String get sosIntro =>
+      '드러내 놓고 전화할 수 없을 때를 위해. 빠른 도움은 정해진 시간 동안 안전 연락처와 위치를 공유하고, 자리를 뜰 수 있도록 가짜 수신 전화를 보여 주며, 긴급 번호를 한 번의 탭으로 준비합니다. 소리를 내지 않으며 스스로 누구에게도 전화하지 않습니다.';
+
+  @override
+  String get sosHowTitle => '빠른 도움 여는 방법';
+
+  @override
+  String get sosHowIcon => '홈 화면의 TravelBuddy 아이콘을 길게 누른 다음 빠른 도움을 선택하세요';
+
+  @override
+  String get sosHowHelp => '또는 앱 아래쪽의 도움을 길게 누르세요';
+
+  @override
+  String get sosWhoTitle => '알림 받는 사람';
+
+  @override
+  String get sosNoContactSetup =>
+      '아직 안전 연락처가 없습니다. 추가하세요: 상대가 이메일 주소를 한 번 확인하면, 빠른 도움을 사용할 때 내 위치 링크를 받습니다.';
+
+  @override
+  String get sosSetUp => '안전 연락처 추가';
+
+  @override
+  String get sosShareOffSetup =>
+      '이메일 공유가 아직 켜지지 않았습니다. 그때까지 빠른 도움은 메시지로 위치를 보내도록 제안합니다.';
+
+  @override
+  String get sosShareFor => '위치 공유 시간';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String get sosCallerTitle => '가짜 전화 발신자';
+
+  @override
+  String get sosCallerDefault => '집';
+
+  @override
+  String get sosCallerHint => '가짜 전화에 표시할 이름';
+
+  @override
+  String get sosTryCall => '가짜 전화 체험';
+
+  @override
+  String get sosTry => '빠른 도움 체험(아무것도 보내지 않음)';
+
+  @override
+  String get sosFakeCall => '가짜 수신 전화';
+
+  @override
+  String get sosNeverDials => '여기서는 아무것도 스스로 전화하지 않으며 페이지는 소리를 내지 않습니다.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return '$seconds초 후 $name님과 위치를 공유합니다';
+  }
+
+  @override
+  String get sosCancel => '취소';
+
+  @override
+  String get sosCancelled => '취소했습니다. 아무것도 보내지 않았습니다.';
+
+  @override
+  String get sosStarting => '위치를 공유하는 중…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return '$time까지 $name님과 위치를 공유하는 중';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$time에 $name님에게 이메일로 링크를 보냈습니다.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return '$name님에게 이메일을 보내지 못했습니다. 메시지로도 위치를 보내세요.';
+  }
+
+  @override
+  String get sosStop => '공유 중지';
+
+  @override
+  String get sosEnded => '공유를 중지했습니다. 더 이상 보내지 않습니다.';
+
+  @override
+  String get sosQueued => '연결이 없습니다. TravelBuddy가 열려 있는 동안 연결되는 즉시 위치를 공유합니다.';
+
+  @override
+  String get sosNoContact => '안전 연락처가 없어 이메일로 위치를 공유할 수 없습니다.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name님이 아직 이메일 주소를 확인하지 않아 아무것도 보낼 수 없습니다.';
+  }
+
+  @override
+  String get sosShareOff => '이메일 공유가 아직 켜지지 않았습니다.';
+
+  @override
+  String get sosShareFailed => '이번에는 공유하지 못했습니다.';
+
+  @override
+  String get sosMessageNote => '메시지 앱으로 직접 위치를 보낼 수 있습니다.';
+
+  @override
+  String get sosSendMessage => '메시지로 위치 보내기';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return '도움이 필요해요. 여기 있어요: $link ($time 기준, 약 ${meters}m 정확도).';
+  }
+
+  @override
+  String get sosMessageNoPlace => '도움이 필요해요. 휴대폰이 제 위치를 찾지 못했어요.';
+
+  @override
+  String get sosTrialNote => '연습입니다. 누구에게도 아무것도 보내지 않습니다. 빠른 도움은 이렇게 보입니다.';
+
+  @override
+  String get fakeIncoming => '수신 전화';
+
+  @override
+  String get fakeAccept => '받기';
+
+  @override
+  String get fakeDecline => '거절';
+
+  @override
+  String get fakeEnd => '종료';
+
+  @override
+  String get privacySos =>
+      '빠른 도움은 사용할 때만: 위치가 TravelBuddy 서버로 가고, 안전 연락처는 그 링크가 담긴 이메일 한 통을 받습니다. 위치는 앱이 열려 있는 동안 선택한 시간까지 업데이트되며 그 후 삭제됩니다.';
 }

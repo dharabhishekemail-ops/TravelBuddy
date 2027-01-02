@@ -111,12 +111,23 @@ Feature: Safety for solo travelers, women, children, families and groups
     # The e-mail is built (SOL-01, above).  SMS waits for a provider and a
     # monthly cap that Abhishek approves (decision 11).
 
-  @pending @WSF-01
-  Scenario: A discreet SOS that does not show on the screen
-    Given I feel unsafe in a taxi
-    When I press the side button three times
-    Then my trusted contact gets my live position without any visible alert on my screen
+  @WSF-01 @SOL-01
+  Scenario: A discreet SOS: hold Help, a silent countdown, my contact gets a live link; a false press sends nothing
+    # Neither store lets an app listen to the side or volume buttons, so the
+    # discreet triggers are a long press on Help and the app icon's "Quick
+    # help" shortcut (tested in sos_test.dart).  Nothing dials by itself.
+    Given the app is open
+    And my safety contact "Rita" has confirmed, and sharing is on
+    When I press and hold Help at the bottom of the screen
+    Then Quick help counts down 5 seconds to share with Rita, with Cancel
     And Lina says nothing aloud
+    When I let the countdown run out
+    Then Rita is e-mailed a link to where I am until the time I chose
+    And the emergency numbers and a fake call are one tap away, and nothing dials by itself
+    When I tap Stop sharing
+    Then the share is ended on the server and nothing more is sent
+    When I press and hold Help again and tap Cancel at once
+    Then nothing is sent to Rita
 
   @WSF-02
   Scenario: A ride record kept with my trip

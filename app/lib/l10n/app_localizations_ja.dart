@@ -3712,4 +3712,154 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get arrivalNoCountry => 'TravelBuddyはこの旅行の国をまだ知らないため、案内はありません。';
+
+  @override
+  String get sosTitle => 'クイックヘルプ';
+
+  @override
+  String get sosSetupTitle => 'ひそかなSOS';
+
+  @override
+  String get sosHelpNote => '居場所をひそかに共有、偽の着信、緊急番号';
+
+  @override
+  String get sosIntro =>
+      '堂々と電話できないときのために。クイックヘルプは、限られた時間だけ居場所を安全連絡先と共有し、その場を離れるための偽の着信を表示でき、緊急番号をワンタップで使えるようにします。音は出さず、自分から誰かに電話することはありません。';
+
+  @override
+  String get sosHowTitle => 'クイックヘルプの開き方';
+
+  @override
+  String get sosHowIcon => 'ホーム画面のTravelBuddyアイコンを長押しして、クイックヘルプを選びます';
+
+  @override
+  String get sosHowHelp => 'またはアプリ下部の「ヘルプ」を長押しします';
+
+  @override
+  String get sosWhoTitle => '知らせる相手';
+
+  @override
+  String get sosNoContactSetup =>
+      '安全連絡先がまだありません。追加すると、相手がメールアドレスを一度確認し、クイックヘルプを使ったときに居場所へのリンクを受け取ります。';
+
+  @override
+  String get sosSetUp => '安全連絡先を追加';
+
+  @override
+  String get sosShareOffSetup =>
+      'メールでの共有はまだオンになっていません。それまでは、クイックヘルプがメッセージで居場所を送ることを提案します。';
+
+  @override
+  String get sosShareFor => '居場所を共有する時間';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String get sosCallerTitle => '偽の着信の発信者';
+
+  @override
+  String get sosCallerDefault => '自宅';
+
+  @override
+  String get sosCallerHint => '偽の着信に表示する名前';
+
+  @override
+  String get sosTryCall => '偽の着信を試す';
+
+  @override
+  String get sosTry => 'クイックヘルプを試す（何も送信されません）';
+
+  @override
+  String get sosFakeCall => '偽の着信';
+
+  @override
+  String get sosNeverDials => 'ここから自動で電話をかけることはなく、このページは音を出しません。';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return '$seconds秒後に$nameと居場所を共有します';
+  }
+
+  @override
+  String get sosCancel => 'キャンセル';
+
+  @override
+  String get sosCancelled => 'キャンセルしました。何も送信されていません。';
+
+  @override
+  String get sosStarting => '居場所を共有しています…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return '$timeまで$nameと居場所を共有中';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$timeに$nameへメールでリンクを送りました。';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return '$nameへのメールを送れませんでした。メッセージでも居場所を送ってください。';
+  }
+
+  @override
+  String get sosStop => '共有をやめる';
+
+  @override
+  String get sosEnded => '共有をやめました。これ以上何も送信されません。';
+
+  @override
+  String get sosQueued => '接続がありません。TravelBuddyを開いている間、接続され次第、居場所を共有します。';
+
+  @override
+  String get sosNoContact => '安全連絡先が設定されていないため、メールで居場所を共有できません。';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$nameがまだメールアドレスを確認していないため、何も送れません。';
+  }
+
+  @override
+  String get sosShareOff => 'メールでの共有はまだオンになっていません。';
+
+  @override
+  String get sosShareFailed => '今回は共有できませんでした。';
+
+  @override
+  String get sosMessageNote => 'メッセージアプリから自分で居場所を送ることができます。';
+
+  @override
+  String get sosSendMessage => 'メッセージで居場所を送る';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return '助けが必要です。今ここにいます: $link（$time時点、精度約$meters m）。';
+  }
+
+  @override
+  String get sosMessageNoPlace => '助けが必要です。電話で現在地がわかりませんでした。';
+
+  @override
+  String get sosTrialNote => '練習です。誰にも何も送信されません。クイックヘルプはこのように表示されます。';
+
+  @override
+  String get fakeIncoming => '着信';
+
+  @override
+  String get fakeAccept => '応答';
+
+  @override
+  String get fakeDecline => '拒否';
+
+  @override
+  String get fakeEnd => '終了';
+
+  @override
+  String get privacySos =>
+      'クイックヘルプは使ったときだけ：位置がTravelBuddyのサーバーに送られ、安全連絡先にそのリンク付きのメールが1通届きます。位置はアプリを開いている間、選んだ時刻まで更新され、その後削除されます。';
 }

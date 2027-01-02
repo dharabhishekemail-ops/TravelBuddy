@@ -3889,4 +3889,162 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy does not know this trip\'s country yet, so there is no briefing.';
+
+  @override
+  String get sosTitle => 'Quick help';
+
+  @override
+  String get sosSetupTitle => 'Discreet SOS';
+
+  @override
+  String get sosHelpNote =>
+      'A hidden way to share where you are, a fake call, emergency numbers';
+
+  @override
+  String get sosIntro =>
+      'For when you cannot call openly. Quick help shares where you are with your safety contact for a limited time, can show a fake incoming call to help you leave, and puts the emergency numbers one tap away. It makes no sound and never calls anyone by itself.';
+
+  @override
+  String get sosHowTitle => 'How to open Quick help';
+
+  @override
+  String get sosHowIcon =>
+      'Press and hold the TravelBuddy icon on your home screen, then choose Quick help';
+
+  @override
+  String get sosHowHelp => 'Or press and hold Help at the bottom of the app';
+
+  @override
+  String get sosWhoTitle => 'Who is told';
+
+  @override
+  String get sosNoContactSetup =>
+      'No safety contact yet. Add one: they confirm their e-mail address once, then get a link to your location if you use Quick help.';
+
+  @override
+  String get sosSetUp => 'Add a safety contact';
+
+  @override
+  String get sosShareOffSetup =>
+      'Sharing by e-mail is not switched on yet. Until it is, Quick help offers to send your location by message.';
+
+  @override
+  String get sosShareFor => 'Share my location for';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get sosCallerTitle => 'Fake call from';
+
+  @override
+  String get sosCallerDefault => 'Home';
+
+  @override
+  String get sosCallerHint => 'The name the fake call shows';
+
+  @override
+  String get sosTryCall => 'Try the fake call';
+
+  @override
+  String get sosTry => 'Try Quick help (nothing is sent)';
+
+  @override
+  String get sosFakeCall => 'Fake incoming call';
+
+  @override
+  String get sosNeverDials =>
+      'Nothing here calls anyone by itself, and the page makes no sound.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'Sharing your location with $name in $seconds s';
+  }
+
+  @override
+  String get sosCancel => 'Cancel';
+
+  @override
+  String get sosCancelled => 'Cancelled. Nothing was sent.';
+
+  @override
+  String get sosStarting => 'Sharing your location…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'Sharing your location with $name until $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$name was e-mailed a link to it at $time.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'The e-mail to $name could not be sent. Send your location by message as well.';
+  }
+
+  @override
+  String get sosStop => 'Stop sharing';
+
+  @override
+  String get sosEnded => 'Sharing stopped. Nothing more is sent.';
+
+  @override
+  String get sosQueued =>
+      'No connection. Your location will be shared as soon as there is one, while TravelBuddy is open.';
+
+  @override
+  String get sosNoContact =>
+      'No safety contact is set up, so your location cannot be shared by e-mail.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name has not confirmed their e-mail address yet, so nothing can be sent to them.';
+  }
+
+  @override
+  String get sosShareOff => 'Sharing by e-mail is not switched on yet.';
+
+  @override
+  String get sosShareFailed => 'Sharing did not work this time.';
+
+  @override
+  String get sosMessageNote =>
+      'You can send your location yourself, through your messaging app.';
+
+  @override
+  String get sosSendMessage => 'Send my location by message';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'I need help. This is where I am: $link (at $time, accurate to about $meters m).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'I need help. My phone could not find where I am.';
+
+  @override
+  String get sosTrialNote =>
+      'A rehearsal: nothing is sent to anyone. This is what Quick help looks like.';
+
+  @override
+  String get fakeIncoming => 'Incoming call';
+
+  @override
+  String get fakeAccept => 'Accept';
+
+  @override
+  String get fakeDecline => 'Decline';
+
+  @override
+  String get fakeEnd => 'End';
+
+  @override
+  String get privacySos =>
+      'Quick help, only when you use it: your position goes to TravelBuddy\'s server and your safety contact gets one e-mail with a link to it, updated while the app is open, until the time you chose. Then it is deleted.';
 }

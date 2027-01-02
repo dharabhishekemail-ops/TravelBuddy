@@ -3935,4 +3935,163 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy пока не знает страну этой поездки, поэтому сводки нет.';
+
+  @override
+  String get sosTitle => 'Быстрая помощь';
+
+  @override
+  String get sosSetupTitle => 'Скрытый SOS';
+
+  @override
+  String get sosHelpNote =>
+      'Скрытый способ поделиться местоположением, ложный звонок, экстренные номера';
+
+  @override
+  String get sosIntro =>
+      'Для случаев, когда нельзя позвонить открыто. Быстрая помощь на ограниченное время делится вашим местоположением с контактом для безопасности, может показать ложный входящий звонок, чтобы вы могли уйти, и держит экстренные номера в одном касании. Она не издаёт звуков и никогда никому не звонит сама.';
+
+  @override
+  String get sosHowTitle => 'Как открыть быструю помощь';
+
+  @override
+  String get sosHowIcon =>
+      'Нажмите и удерживайте значок TravelBuddy на главном экране, затем выберите «Быстрая помощь»';
+
+  @override
+  String get sosHowHelp =>
+      'Или нажмите и удерживайте «Помощь» внизу приложения';
+
+  @override
+  String get sosWhoTitle => 'Кому сообщается';
+
+  @override
+  String get sosNoContactSetup =>
+      'Контакта для безопасности пока нет. Добавьте его: он один раз подтвердит адрес e-mail и получит ссылку на ваше местоположение, если вы воспользуетесь быстрой помощью.';
+
+  @override
+  String get sosSetUp => 'Добавить контакт для безопасности';
+
+  @override
+  String get sosShareOffSetup =>
+      'Отправка по e-mail пока не включена. До тех пор быстрая помощь предложит отправить местоположение сообщением.';
+
+  @override
+  String get sosShareFor => 'Делиться местоположением';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String get sosCallerTitle => 'Ложный звонок от';
+
+  @override
+  String get sosCallerDefault => 'Дом';
+
+  @override
+  String get sosCallerHint => 'Имя, которое покажет ложный звонок';
+
+  @override
+  String get sosTryCall => 'Попробовать ложный звонок';
+
+  @override
+  String get sosTry => 'Попробовать быструю помощь (ничего не отправляется)';
+
+  @override
+  String get sosFakeCall => 'Ложный входящий звонок';
+
+  @override
+  String get sosNeverDials =>
+      'Здесь ничто не звонит само, а страница не издаёт звуков.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'Отправка местоположения через $seconds с. Кому: $name';
+  }
+
+  @override
+  String get sosCancel => 'Отмена';
+
+  @override
+  String get sosCancelled => 'Отменено. Ничего не отправлено.';
+
+  @override
+  String get sosStarting => 'Отправка местоположения…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'Местоположение видно до $time. Кому: $name';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return 'Ссылка отправлена по e-mail в $time. Кому: $name.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'Не удалось отправить e-mail. Кому: $name. Отправьте местоположение и сообщением.';
+  }
+
+  @override
+  String get sosStop => 'Прекратить';
+
+  @override
+  String get sosEnded => 'Отправка прекращена. Больше ничего не отправляется.';
+
+  @override
+  String get sosQueued =>
+      'Нет связи. Местоположение отправится, как только появится связь, пока TravelBuddy открыт.';
+
+  @override
+  String get sosNoContact =>
+      'Контакт для безопасности не задан, поэтому местоположение нельзя отправить по e-mail.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return 'Адрес e-mail ещё не подтверждён, поэтому отправить ничего нельзя. Контакт: $name.';
+  }
+
+  @override
+  String get sosShareOff => 'Отправка по e-mail пока не включена.';
+
+  @override
+  String get sosShareFailed => 'В этот раз отправить не удалось.';
+
+  @override
+  String get sosMessageNote =>
+      'Вы можете сами отправить местоположение через мессенджер.';
+
+  @override
+  String get sosSendMessage => 'Отправить местоположение сообщением';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'Мне нужна помощь. Я здесь: $link (в $time, точность около $meters м).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'Мне нужна помощь. Телефон не смог определить, где я.';
+
+  @override
+  String get sosTrialNote =>
+      'Репетиция: никому ничего не отправляется. Так выглядит быстрая помощь.';
+
+  @override
+  String get fakeIncoming => 'Входящий звонок';
+
+  @override
+  String get fakeAccept => 'Ответить';
+
+  @override
+  String get fakeDecline => 'Отклонить';
+
+  @override
+  String get fakeEnd => 'Завершить';
+
+  @override
+  String get privacySos =>
+      'Быстрая помощь, только когда вы ею пользуетесь: ваше местоположение уходит на сервер TravelBuddy, а контакт для безопасности получает одно письмо со ссылкой на него; оно обновляется, пока приложение открыто, до выбранного времени. Затем оно удаляется.';
 }

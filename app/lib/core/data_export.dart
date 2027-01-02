@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../guide/guide_profile.dart';
 import '../safety/checkin.dart';
+import '../safety/sos.dart';
 import '../kids/child_card_book.dart';
 import '../kids/meeting_point_book.dart';
 import '../medication/medication_book.dart';
@@ -48,6 +49,7 @@ DataExport buildExport({
   MeetingPointBook? meetingPoints,
   GuideProfile? guide,
   CheckInBook? checkIn,
+  SosBook? sos,
   GroupBook? groups,
   required DateTime now,
   required String appVersion,
@@ -122,6 +124,19 @@ DataExport buildExport({
           'running': {
             for (final e in c.toJson().entries)
               if (e.key != 'secret' && e.key != 'id') e.key: e.value,
+          },
+      },
+    // WSF-01: the discreet SOS settings and a running share, without its
+    // keys.
+    if (sos != null)
+      'discreetSos': {
+        'shareMinutes': sos.minutes,
+        if (sos.caller.isNotEmpty) 'fakeCaller': sos.caller,
+        if (sos.active case final s?)
+          'sharing': {
+            'until': s.endsAt.toIso8601String(),
+            'contact': s.contactName,
+            'emailedAt': s.sentAt?.toIso8601String(),
           },
       },
   };

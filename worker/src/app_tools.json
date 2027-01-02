@@ -1321,7 +1321,7 @@
   },
   {
     "name": "privacy.deleteAll",
-    "description": "Deletes everything kept on this phone: trips and travelers, wallet items, ride records and child cards with their photos, medicines and their reminders, what Lina remembers and the names chosen for her and the traveler, the check-in contact (a running check-in is ended first), shared trips (this phone stops sharing each one first), and the random install code the server counts use by.  Settings stay.  It cannot be undone. The traveler must tap to confirm; say it is prepared, not done.",
+    "description": "Deletes everything kept on this phone: trips and travelers, wallet items, ride records and child cards with their photos, medicines and their reminders, what Lina remembers and the names chosen for her and the traveler, the check-in contact (a running check-in is ended first), the discreet SOS settings (a running share is ended first), shared trips (this phone stops sharing each one first), and the random install code the server counts use by.  Settings stay.  It cannot be undone. The traveler must tap to confirm; say it is prepared, not done.",
     "parameters": {
       "type": "object",
       "properties": {},

@@ -64,7 +64,8 @@
       "distKm",
       "distMiles",
       "voteNeedReason",
-      "needHalal"
+      "needHalal",
+      "sosMinutes"
     ],
     "fr": [
       "emergencyPolice",
@@ -97,7 +98,8 @@
       "needHalal",
       "voteNewQuestion",
       "voteNewOptions",
-      "voteNewOption"
+      "voteNewOption",
+      "sosMinutes"
     ],
     "it": [
       "valueNo",
@@ -126,7 +128,8 @@
       "distKm",
       "distMiles",
       "voteNeedReason",
-      "needHalal"
+      "needHalal",
+      "sosMinutes"
     ],
     "pt": [
       "fieldCapital",
@@ -147,7 +150,8 @@
       "distKm",
       "distMiles",
       "voteNeedReason",
-      "needHalal"
+      "needHalal",
+      "sosMinutes"
     ],
     "id": [
       "walletKindPass",

@@ -3850,4 +3850,162 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get arrivalNoCountry =>
       'TravelBuddy belum mengenal negara perjalanan ini, jadi belum ada info kedatangan.';
+
+  @override
+  String get sosTitle => 'Bantuan cepat';
+
+  @override
+  String get sosSetupTitle => 'SOS diam-diam';
+
+  @override
+  String get sosHelpNote =>
+      'Cara tersembunyi untuk berbagi lokasi, panggilan palsu, nomor darurat';
+
+  @override
+  String get sosIntro =>
+      'Untuk saat Anda tidak bisa menelepon terang-terangan. Bantuan cepat membagikan lokasi Anda kepada kontak keamanan untuk waktu terbatas, bisa menampilkan panggilan masuk palsu agar Anda bisa pergi, dan menaruh nomor darurat satu ketukan saja. Tidak berbunyi dan tidak pernah menelepon siapa pun dengan sendirinya.';
+
+  @override
+  String get sosHowTitle => 'Cara membuka bantuan cepat';
+
+  @override
+  String get sosHowIcon =>
+      'Tekan lama ikon TravelBuddy di layar utama, lalu pilih Bantuan cepat';
+
+  @override
+  String get sosHowHelp => 'Atau tekan lama Bantuan di bagian bawah aplikasi';
+
+  @override
+  String get sosWhoTitle => 'Siapa yang diberi tahu';
+
+  @override
+  String get sosNoContactSetup =>
+      'Belum ada kontak keamanan. Tambahkan satu: mereka mengonfirmasi alamat e-mail sekali, lalu menerima tautan ke lokasi Anda jika Anda memakai bantuan cepat.';
+
+  @override
+  String get sosSetUp => 'Tambahkan kontak keamanan';
+
+  @override
+  String get sosShareOffSetup =>
+      'Berbagi lewat e-mail belum diaktifkan. Sampai saat itu, bantuan cepat menawarkan untuk mengirim lokasi Anda lewat pesan.';
+
+  @override
+  String get sosShareFor => 'Bagikan lokasi saya selama';
+
+  @override
+  String sosMinutes(int minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String get sosCallerTitle => 'Panggilan palsu dari';
+
+  @override
+  String get sosCallerDefault => 'Rumah';
+
+  @override
+  String get sosCallerHint => 'Nama yang ditampilkan panggilan palsu';
+
+  @override
+  String get sosTryCall => 'Coba panggilan palsu';
+
+  @override
+  String get sosTry => 'Coba bantuan cepat (tidak ada yang dikirim)';
+
+  @override
+  String get sosFakeCall => 'Panggilan masuk palsu';
+
+  @override
+  String get sosNeverDials =>
+      'Tidak ada yang di sini menelepon siapa pun dengan sendirinya, dan halaman ini tidak berbunyi.';
+
+  @override
+  String sosCounting(String name, int seconds) {
+    return 'Membagikan lokasi Anda kepada $name dalam $seconds dtk';
+  }
+
+  @override
+  String get sosCancel => 'Batal';
+
+  @override
+  String get sosCancelled => 'Dibatalkan. Tidak ada yang dikirim.';
+
+  @override
+  String get sosStarting => 'Membagikan lokasi Anda…';
+
+  @override
+  String sosSharing(String name, String time) {
+    return 'Lokasi Anda dibagikan kepada $name hingga $time';
+  }
+
+  @override
+  String sosSent(String name, String time) {
+    return '$name dikirimi tautan lewat e-mail pukul $time.';
+  }
+
+  @override
+  String sosNotSent(String name) {
+    return 'E-mail ke $name tidak dapat dikirim. Kirim juga lokasi Anda lewat pesan.';
+  }
+
+  @override
+  String get sosStop => 'Berhenti berbagi';
+
+  @override
+  String get sosEnded => 'Berbagi dihentikan. Tidak ada lagi yang dikirim.';
+
+  @override
+  String get sosQueued =>
+      'Tidak ada koneksi. Lokasi Anda akan dibagikan begitu ada koneksi, selama TravelBuddy terbuka.';
+
+  @override
+  String get sosNoContact =>
+      'Belum ada kontak keamanan, jadi lokasi Anda tidak dapat dibagikan lewat e-mail.';
+
+  @override
+  String sosNotConfirmed(String name) {
+    return '$name belum mengonfirmasi alamat e-mail, jadi tidak ada yang bisa dikirim.';
+  }
+
+  @override
+  String get sosShareOff => 'Berbagi lewat e-mail belum diaktifkan.';
+
+  @override
+  String get sosShareFailed => 'Berbagi tidak berhasil kali ini.';
+
+  @override
+  String get sosMessageNote =>
+      'Anda dapat mengirim lokasi sendiri lewat aplikasi pesan.';
+
+  @override
+  String get sosSendMessage => 'Kirim lokasi saya lewat pesan';
+
+  @override
+  String sosMessage(String link, String time, int meters) {
+    return 'Saya butuh bantuan. Saya di sini: $link (pukul $time, akurat sekitar $meters m).';
+  }
+
+  @override
+  String get sosMessageNoPlace =>
+      'Saya butuh bantuan. Ponsel saya tidak bisa menemukan lokasi saya.';
+
+  @override
+  String get sosTrialNote =>
+      'Latihan: tidak ada yang dikirim ke siapa pun. Seperti inilah bantuan cepat.';
+
+  @override
+  String get fakeIncoming => 'Panggilan masuk';
+
+  @override
+  String get fakeAccept => 'Terima';
+
+  @override
+  String get fakeDecline => 'Tolak';
+
+  @override
+  String get fakeEnd => 'Akhiri';
+
+  @override
+  String get privacySos =>
+      'Bantuan cepat, hanya saat Anda memakainya: posisi Anda dikirim ke server TravelBuddy dan kontak keamanan Anda menerima satu e-mail berisi tautannya, diperbarui selama aplikasi terbuka, hingga waktu yang Anda pilih. Setelah itu dihapus.';
 }

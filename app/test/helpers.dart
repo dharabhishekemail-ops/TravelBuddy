@@ -8,6 +8,7 @@ import 'package:travelbuddy/trips/group_vote.dart';
 import 'package:travelbuddy/trips/group_where.dart';
 import 'package:travelbuddy/trips/shared_trip.dart';
 import 'package:travelbuddy/safety/checkin.dart';
+import 'package:travelbuddy/safety/sos.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/l10n/ui_locales.g.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
@@ -34,6 +35,8 @@ Future<AppSettings> freshSettings([Map<String, Object> prefs = const {}]) {
   SharedPreferences.setMockInitialValues({TripBook.welcomeKey: true, ...prefs});
   // The check-in store is loaded once per app run; a fresh phone has none.
   CheckInBook.resetShared();
+  SosBook.resetShared();
+  sosService = null;
   GroupBook.resetShared();
   groupSync = null;
   groupWhere = null;

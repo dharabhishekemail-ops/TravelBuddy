@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/action_registry.dart';
 import '../core/data_export.dart';
 import '../safety/checkin.dart';
+import '../safety/sos.dart';
 import '../guide/guide_name.dart';
 import '../guide/guide_profile.dart';
 import '../screens/settings_screen.dart' show SettingsScreen;
@@ -51,6 +52,7 @@ class PrivacyScreen extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final now = DateTime.now();
     final checkIn = await CheckInBook.shared();
+    final sos = await SosBook.shared();
     final groups = await GroupBook.shared();
     if (!context.mounted) return;
     final export = buildExport(
@@ -62,6 +64,7 @@ class PrivacyScreen extends StatelessWidget {
       meetingPoints: MeetingPointScope.maybeOf(context),
       guide: GuideProfileScope.maybeOf(context),
       checkIn: checkIn,
+      sos: sos,
       groups: groups,
       now: now,
       appVersion: SettingsScreen.appVersion,
@@ -204,6 +207,7 @@ class PrivacyScreen extends StatelessWidget {
             sent('server', Icons.dns_outlined, l.privacyServer),
             sent('booking', Icons.open_in_new, l.privacyBooking),
             sent('checkin', Icons.timer_outlined, l.privacyCheckIn),
+            sent('sos', Icons.shield_outlined, l.privacySos),
             sent('groups', Icons.group_outlined, l.privacySharedTrips),
             sent('group-where', Icons.share_location, l.privacyGroupLocation),
             sent('group-vote', Icons.how_to_vote_outlined, l.privacyGroupVote),

@@ -42,6 +42,8 @@ import '../trips/plan_screen.dart';
 import '../location/directions.dart';
 import '../location/place_card.dart';
 import '../wallet/incoming_tickets.dart';
+import '../safety/sos_screen.dart';
+import '../safety/sos_shortcut.dart';
 import '../location/here.dart';
 
 /// The top-level destinations (direction B, DESIGN.md): Today, Trips, the
@@ -79,6 +81,22 @@ class _HomeShellState extends State<HomeShell> {
       _addIncoming();
     });
   }
+
+  /// WSF-01: the discreet SOS, from the icon's shortcut or a long press on
+  /// Help.  One page at a time.
+  bool _sosOpen = false;
+  Future<void> _openSos() async {
+    if (_sosOpen || !mounted) return;
+    _sosOpen = true;
+    try {
+      await Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const SosScreen()));
+    } finally {
+      _sosOpen = false;
+    }
+  }
+
+  String? _shortcutTitle;
 
   /// A new trip half typed when the phone closed the app (ACC-04): its
   /// editor opens again with what was entered, and can start over.
@@ -121,6 +139,12 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // The icon's shortcut, titled in the app's language.
+    final title = AppLocalizations.of(context).sosTitle;
+    if (title != _shortcutTitle) {
+      _shortcutTitle = title;
+      unawaited(sosShortcut?.install(title, () => unawaited(_openSos())));
+    }
     // Listened to, not depended on: a request opens a page, it does not
     // rebuild the shell.
     final p = context.getInheritedWidgetOfExactType<PresenterScope>()?.notifier;
@@ -363,6 +387,7 @@ class _HomeShellState extends State<HomeShell> {
           current: _tab,
           onSelect: _go,
           onTalk: () => openGuide(context),
+          onHelpHeld: () => unawaited(_openSos()),
         ),
       ),
     );
@@ -374,11 +399,15 @@ class _TabBar extends StatelessWidget {
     required this.current,
     required this.onSelect,
     required this.onTalk,
+    this.onHelpHeld,
   });
 
   final HomeTab current;
   final ValueChanged<HomeTab> onSelect;
   final VoidCallback onTalk;
+
+  /// WSF-01: a long press on Help opens the discreet SOS.
+  final VoidCallback? onHelpHeld;
 
   @override
   Widget build(BuildContext context) {
@@ -393,6 +422,7 @@ class _TabBar extends StatelessWidget {
             selected: current == tab,
             emergency: tab == HomeTab.help,
             onTap: () => onSelect(tab),
+            onLongPress: tab == HomeTab.help ? onHelpHeld : null,
           ),
         );
     // A floating bar (direction B): raised, rounded, over the page colour.
@@ -488,6 +518,7 @@ class _TabItem extends StatelessWidget {
     required this.selected,
     required this.emergency,
     required this.onTap,
+    this.onLongPress,
   });
 
   final IconData icon;
@@ -495,6 +526,7 @@ class _TabItem extends StatelessWidget {
   final bool selected;
   final bool emergency;
   final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -512,6 +544,7 @@ class _TabItem extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: onTap,
+        onLongPress: onLongPress,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 56),
           child: Column(

@@ -65,6 +65,8 @@ APPROVED_PACKAGES = {
     "google_maps_flutter": "BSD-3-Clause, Flutter team, over Google's own Maps SDKs (Swift Package Manager on iOS, "
     "privacy manifests in both); the in-app route map, drawn only when the build has a key and the server has routes "
     "on (RELEASE_SETUP G)",
+    "quick_actions": "BSD-3-Clause, Flutter team (150/150 pub points, release 2026-09); the app icon's Quick help "
+    "shortcut for the discreet SOS (WSF-01); Swift Package Manager and UIScene on iOS, no data collected",
 }
 
 # Data the privacy manifest must declare while a package that collects it is used (NSPrivacyCollectedDataTypes).
