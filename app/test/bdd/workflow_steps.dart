@@ -1393,6 +1393,51 @@ final workflowSteps = <StepDef>[
   // the server give her: the note kept only on the traveler's tap, handed
   // to her before she suggests food, the rule to leave out what does not
   // fit and say why, and the note gone for good once forgotten.
+  // SAF-02: a lost wallet.  Lina's rule sends her to help.lost, which
+  // opens the steps; she is given the same list the screen shows.
+  StepDef(RegExp(r'^I tell Lina "I lost my wallet"$'), (t, a) async {
+    final rules = File('../worker/src/lina.js').readAsStringSync();
+    expect(rules, contains('lost a wallet'));
+    expect(rules, contains('call help.lost'));
+    w.liveFacts = await _liveCall(t, 'help.lost', const {});
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(
+      r'^she gives the steps one at a time and the screen shows the same list$',
+    ),
+    (t, a) async {
+      final rules = File('../worker/src/lina.js').readAsStringSync();
+      expect(rules, contains('one at a time in that order'));
+      expect(w.liveFacts!['status'], 'done');
+      final said = [
+        for (final s in ((w.liveFacts!['facts']! as Map)['steps']! as List))
+          (s as Map)['text'],
+      ];
+      expect(find.byType(LostScreen), findsOneWidget);
+      final shown = <String>[];
+      for (final (id, _) in lostSteps(
+        lookupAppLocalizations(const Locale('en')),
+      )) {
+        await _show(t, Key('lost-text-$id'));
+        shown.add(t.widget<Text>(find.byKey(Key('lost-text-$id'))).data!);
+      }
+      expect(shown, said);
+      expect(shown, hasLength(5));
+    },
+  ),
+  StepDef(
+    RegExp(
+      r"^the nearest police station is one tap away, in the phone's maps app$",
+    ),
+    (t, a) async {
+      await _tap(t, const Key('lost-police'));
+      final u = Uri.parse(w.launcher.opened.last);
+      expect(u.host, 'www.google.com');
+      expect(u.path, '/maps/search/');
+      expect(u.queryParameters['query'], 'police station');
+    },
+  ),
   StepDef(RegExp(r'^I told Lina "(.+)"$'), (t, a) async {
     final told = await _liveCall(t, 'guide.remember', {'text': a[0]});
     expect(told['status'], 'waiting-for-tap');

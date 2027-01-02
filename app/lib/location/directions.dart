@@ -91,6 +91,29 @@ Future<bool> openRoute(TravelRoute r, TargetPlatform platform) async {
   return openHereLink(google ? r.googleAppLink : r.appleLink);
 }
 
+/// Opens the traveler's maps app searching near where they are for
+/// [query] (for example "police station"): Google Maps first; on an iPhone
+/// without it, Apple Maps.  The maps app, not TravelBuddy, reads the
+/// location and names the places.
+Future<bool> openNearby(String query, TargetPlatform platform) async {
+  final google = Uri.https('www.google.com', '/maps/search/', {
+    'api': '1',
+    'query': query,
+  });
+  if (platform != TargetPlatform.iOS) return openHereLink(google);
+  bool app;
+  try {
+    app = await hasGoogleMapsApp();
+  } on Object {
+    app = false;
+  }
+  return openHereLink(
+    app
+        ? Uri(scheme: 'comgooglemaps', queryParameters: {'q': query})
+        : Uri.https('maps.apple.com', '/', {'q': query}),
+  );
+}
+
 /// The route on screen; Lina's action sets it, the screen reads it.
 class DirectionsState extends ChangeNotifier {
   TravelRoute? route;

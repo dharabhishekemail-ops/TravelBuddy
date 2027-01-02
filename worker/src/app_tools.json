@@ -28,6 +28,7 @@
             "settings",
             "country",
             "here",
+            "lost",
             "directions",
             "place",
             "flights",
@@ -275,6 +276,15 @@
           "description": "ISO 3166 two-letter code or English name; empty for the active trip's country."
         }
       },
+      "required": []
+    }
+  },
+  {
+    "name": "help.lost",
+    "description": "When the traveler has lost a wallet, bank cards or a passport: opens the steps on the screen and returns them in order.  Give them one at a time, in this order; the screen shows the same list.  The nearest police station: the page's button opens the phone's maps app; do not name one from memory.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
       "required": []
     }
   },

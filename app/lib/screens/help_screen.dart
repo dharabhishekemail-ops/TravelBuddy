@@ -8,6 +8,7 @@ import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_screens.dart';
+import 'lost_screen.dart';
 import '../registry/dial.dart';
 import '../registry/extra_numbers_view.dart';
 import '../registry/coverage_screen.dart';
@@ -82,6 +83,13 @@ class _HelpScreenState extends State<HelpScreen> {
               title: l.hereTitle,
               subtitle: l.hereSubtitle,
               onTap: () => _push(const HereScreen()),
+            ),
+            TbRow(
+              key: const Key('help-lost'),
+              icon: Icons.credit_card_off_outlined,
+              title: l.lostTitle,
+              subtitle: l.lostSubtitle,
+              onTap: () => _push(const LostScreen()),
             ),
             TbRow(
               key: const Key('help-medication'),

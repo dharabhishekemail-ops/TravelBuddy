@@ -4589,6 +4589,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go ahead'**
   String get tapGoAhead;
+
+  /// Title of the Help page for a lost wallet, bank cards or passport.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost wallet or cards'**
+  String get lostTitle;
+
+  /// Subtitle of that page's row on the Help tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm steps, in order'**
+  String get lostSubtitle;
+
+  /// Line above the numbered steps.
+  ///
+  /// In en, this message translates to:
+  /// **'One step at a time. Tap a step when it is done.'**
+  String get lostIntro;
+
+  /// Notice at the top of the page.
+  ///
+  /// In en, this message translates to:
+  /// **'In danger or hurt? Call the emergency number first.'**
+  String get lostDanger;
+
+  /// Button on that notice: back to the Help tab, where the emergency numbers are.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency numbers'**
+  String get lostEmergencyNumbers;
+
+  /// Button: opens the phone's maps app searching for police stations nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest police station'**
+  String get lostFindPolice;
+
+  /// Step 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your bags and pockets, then think back to where you last paid. If it was a shop or a taxi, call them.'**
+  String get lostStepSearch;
+
+  /// Step 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Block your cards now, even if the wallet may turn up: in your bank\'s app, or on the phone number on its website.'**
+  String get lostStepBlock;
+
+  /// Step 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Report it at the nearest police station and ask for a report number: banks and insurers ask for it.'**
+  String get lostStepPolice;
+
+  /// Step 4.
+  ///
+  /// In en, this message translates to:
+  /// **'If your passport or ID was in it, contact your country\'s embassy or consulate for a replacement.'**
+  String get lostStepPassport;
+
+  /// Step 5: the app's Wallet tab (use the tab's name), not the lost wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tickets, passes and bookings in TravelBuddy\'s Wallet are still on this phone.'**
+  String get lostStepWallet;
 }
 
 class _AppLocalizationsDelegate

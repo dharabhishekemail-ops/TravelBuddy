@@ -2699,4 +2699,42 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'এগিয়ে যান';
+
+  @override
+  String get lostTitle => 'মানিব্যাগ বা কার্ড হারিয়েছে';
+
+  @override
+  String get lostSubtitle => 'শান্ত ধাপ, ক্রম অনুযায়ী';
+
+  @override
+  String get lostIntro => 'একবারে একটি ধাপ। ধাপ শেষ হলে সেটিতে ট্যাপ করুন।';
+
+  @override
+  String get lostDanger => 'বিপদে আছেন বা আহত? আগে জরুরি নম্বরে ফোন করুন।';
+
+  @override
+  String get lostEmergencyNumbers => 'জরুরি নম্বর';
+
+  @override
+  String get lostFindPolice => 'সবচেয়ে কাছের থানা';
+
+  @override
+  String get lostStepSearch =>
+      'ব্যাগ আর পকেট দেখুন, তারপর মনে করুন শেষবার কোথায় টাকা দিয়েছিলেন। দোকান বা ট্যাক্সি হলে তাদের ফোন করুন।';
+
+  @override
+  String get lostStepBlock =>
+      'মানিব্যাগ ফিরে পেতে পারলেও এখনই কার্ড ব্লক করুন: ব্যাংকের অ্যাপে, বা তার ওয়েবসাইটে দেওয়া ফোন নম্বরে।';
+
+  @override
+  String get lostStepPolice =>
+      'সবচেয়ে কাছের থানায় জানান এবং রিপোর্ট নম্বর নিন: ব্যাংক ও বিমা কোম্পানি এটি চায়।';
+
+  @override
+  String get lostStepPassport =>
+      'পাসপোর্ট বা পরিচয়পত্র তাতে থাকলে, নতুনটির জন্য আপনার দেশের দূতাবাস বা কনস্যুলেটে যোগাযোগ করুন।';
+
+  @override
+  String get lostStepWallet =>
+      'ওয়ালেটে আপনার টিকিট, পাস আর বুকিং এখনও এই ফোনে আছে।';
 }

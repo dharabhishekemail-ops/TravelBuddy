@@ -2732,4 +2732,43 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Weiter';
+
+  @override
+  String get lostTitle => 'Geldbörse oder Karten verloren';
+
+  @override
+  String get lostSubtitle => 'Ruhige Schritte, der Reihe nach';
+
+  @override
+  String get lostIntro =>
+      'Ein Schritt nach dem anderen. Tippe auf einen Schritt, wenn er erledigt ist.';
+
+  @override
+  String get lostDanger => 'In Gefahr oder verletzt? Ruf zuerst den Notruf an.';
+
+  @override
+  String get lostEmergencyNumbers => 'Notrufnummern';
+
+  @override
+  String get lostFindPolice => 'Nächste Polizeiwache';
+
+  @override
+  String get lostStepSearch =>
+      'Sieh in deinen Taschen nach und überlege, wo du zuletzt bezahlt hast. War es ein Geschäft oder ein Taxi, ruf dort an.';
+
+  @override
+  String get lostStepBlock =>
+      'Sperr deine Karten jetzt, auch wenn die Geldbörse wieder auftauchen könnte: in der App deiner Bank oder über die Nummer auf ihrer Website.';
+
+  @override
+  String get lostStepPolice =>
+      'Melde es bei der nächsten Polizeiwache und lass dir eine Vorgangsnummer geben: Banken und Versicherungen fragen danach.';
+
+  @override
+  String get lostStepPassport =>
+      'Waren dein Pass oder Ausweis darin, wende dich an die Botschaft oder das Konsulat deines Landes für einen Ersatz.';
+
+  @override
+  String get lostStepWallet =>
+      'Deine Tickets, Pässe und Buchungen in der Wallet sind weiter auf diesem Telefon.';
 }

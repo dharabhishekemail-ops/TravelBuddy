@@ -53,11 +53,12 @@ Feature: Safety for solo travelers, women, children, families and groups
     Then everyone's screen shows the new point and time
     And Lina tells each person in their own language
 
-  @pending @SAF-02
+  @SAF-02
   Scenario: A lost wallet: calm steps, in order
+    Given a trip to JP called "Kyoto"
     When I tell Lina "I lost my wallet"
     Then she gives the steps one at a time and the screen shows the same list
-    And the nearest police box is named on both
+    And the nearest police station is one tap away, in the phone's maps app
 
   @pending @SAF-04
   Scenario: A trusted contact without the app still gets the alert

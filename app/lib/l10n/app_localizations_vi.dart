@@ -2704,4 +2704,43 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Tiếp tục';
+
+  @override
+  String get lostTitle => 'Mất ví hoặc thẻ';
+
+  @override
+  String get lostSubtitle => 'Từng bước bình tĩnh, theo thứ tự';
+
+  @override
+  String get lostIntro => 'Mỗi lần một bước. Chạm vào bước khi đã làm xong.';
+
+  @override
+  String get lostDanger =>
+      'Đang gặp nguy hiểm hoặc bị thương? Hãy gọi số khẩn cấp trước.';
+
+  @override
+  String get lostEmergencyNumbers => 'Số khẩn cấp';
+
+  @override
+  String get lostFindPolice => 'Đồn cảnh sát gần nhất';
+
+  @override
+  String get lostStepSearch =>
+      'Kiểm tra túi xách và túi áo quần, rồi nhớ lại nơi bạn trả tiền lần cuối. Nếu là cửa hàng hoặc taxi, hãy gọi cho họ.';
+
+  @override
+  String get lostStepBlock =>
+      'Khóa thẻ ngay bây giờ, kể cả khi ví có thể tìm lại được: trong ứng dụng ngân hàng, hoặc qua số điện thoại trên trang web của ngân hàng.';
+
+  @override
+  String get lostStepPolice =>
+      'Trình báo ở đồn cảnh sát gần nhất và xin số biên bản: ngân hàng và công ty bảo hiểm sẽ hỏi.';
+
+  @override
+  String get lostStepPassport =>
+      'Nếu hộ chiếu hoặc giấy tờ tùy thân ở trong đó, hãy liên hệ đại sứ quán hoặc lãnh sự quán của nước bạn để làm lại.';
+
+  @override
+  String get lostStepWallet =>
+      'Vé, thẻ đi lại và đặt chỗ trong mục Ví của TravelBuddy vẫn còn trên điện thoại này.';
 }

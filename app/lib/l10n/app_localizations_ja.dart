@@ -2627,4 +2627,39 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tapGoAhead => '続ける';
+
+  @override
+  String get lostTitle => '財布やカードをなくしたとき';
+
+  @override
+  String get lostSubtitle => '落ち着いて、順番に';
+
+  @override
+  String get lostIntro => '一つずつ進めます。済んだ手順をタップしてください。';
+
+  @override
+  String get lostDanger => '危険な状況やけががあるときは、まず緊急番号に電話してください。';
+
+  @override
+  String get lostEmergencyNumbers => '緊急番号';
+
+  @override
+  String get lostFindPolice => '最寄りの警察署';
+
+  @override
+  String get lostStepSearch =>
+      'かばんとポケットを確かめ、最後に支払った場所を思い出してください。店やタクシーなら、そこに電話しましょう。';
+
+  @override
+  String get lostStepBlock =>
+      '財布が見つかるかもしれなくても、今すぐカードを止めてください。銀行のアプリか、銀行のウェブサイトにある電話番号で。';
+
+  @override
+  String get lostStepPolice => '最寄りの警察署に届け出て、受理番号をもらってください。銀行や保険会社に聞かれます。';
+
+  @override
+  String get lostStepPassport => 'パスポートや身分証明書が入っていたら、自国の大使館か領事館に再発行を相談してください。';
+
+  @override
+  String get lostStepWallet => 'ウォレットのチケット、パス、予約はこの電話にそのまま残っています。';
 }

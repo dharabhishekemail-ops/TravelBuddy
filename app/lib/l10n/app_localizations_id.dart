@@ -2713,4 +2713,44 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Lanjutkan';
+
+  @override
+  String get lostTitle => 'Dompet atau kartu hilang';
+
+  @override
+  String get lostSubtitle => 'Langkah tenang, berurutan';
+
+  @override
+  String get lostIntro =>
+      'Satu langkah setiap kali. Ketuk langkah yang sudah selesai.';
+
+  @override
+  String get lostDanger =>
+      'Dalam bahaya atau terluka? Hubungi nomor darurat dulu.';
+
+  @override
+  String get lostEmergencyNumbers => 'Nomor darurat';
+
+  @override
+  String get lostFindPolice => 'Kantor polisi terdekat';
+
+  @override
+  String get lostStepSearch =>
+      'Periksa tas dan saku Anda, lalu ingat di mana terakhir kali Anda membayar. Jika di toko atau taksi, telepon mereka.';
+
+  @override
+  String get lostStepBlock =>
+      'Blokir kartu Anda sekarang, meski dompet mungkin ditemukan: di aplikasi bank Anda, atau lewat nomor telepon di situs webnya.';
+
+  @override
+  String get lostStepPolice =>
+      'Laporkan ke kantor polisi terdekat dan minta nomor laporan: bank dan asuransi memintanya.';
+
+  @override
+  String get lostStepPassport =>
+      'Jika paspor atau kartu identitas Anda ada di dalamnya, hubungi kedutaan atau konsulat negara Anda untuk penggantinya.';
+
+  @override
+  String get lostStepWallet =>
+      'Tiket, pass, dan pemesanan Anda di Dompet TravelBuddy masih ada di ponsel ini.';
 }

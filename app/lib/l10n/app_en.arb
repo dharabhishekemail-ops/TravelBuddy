@@ -3765,5 +3765,49 @@
   "tapGoAhead": "Go ahead",
   "@tapGoAhead": {
     "description": "What the card asks when no better words exist."
+  },
+  "lostTitle": "Lost wallet or cards",
+  "@lostTitle": {
+    "description": "Title of the Help page for a lost wallet, bank cards or passport."
+  },
+  "lostSubtitle": "Calm steps, in order",
+  "@lostSubtitle": {
+    "description": "Subtitle of that page's row on the Help tab."
+  },
+  "lostIntro": "One step at a time. Tap a step when it is done.",
+  "@lostIntro": {
+    "description": "Line above the numbered steps."
+  },
+  "lostDanger": "In danger or hurt? Call the emergency number first.",
+  "@lostDanger": {
+    "description": "Notice at the top of the page."
+  },
+  "lostEmergencyNumbers": "Emergency numbers",
+  "@lostEmergencyNumbers": {
+    "description": "Button on that notice: back to the Help tab, where the emergency numbers are."
+  },
+  "lostFindPolice": "Nearest police station",
+  "@lostFindPolice": {
+    "description": "Button: opens the phone's maps app searching for police stations nearby."
+  },
+  "lostStepSearch": "Check your bags and pockets, then think back to where you last paid. If it was a shop or a taxi, call them.",
+  "@lostStepSearch": {
+    "description": "Step 1."
+  },
+  "lostStepBlock": "Block your cards now, even if the wallet may turn up: in your bank's app, or on the phone number on its website.",
+  "@lostStepBlock": {
+    "description": "Step 2."
+  },
+  "lostStepPolice": "Report it at the nearest police station and ask for a report number: banks and insurers ask for it.",
+  "@lostStepPolice": {
+    "description": "Step 3."
+  },
+  "lostStepPassport": "If your passport or ID was in it, contact your country's embassy or consulate for a replacement.",
+  "@lostStepPassport": {
+    "description": "Step 4."
+  },
+  "lostStepWallet": "Your tickets, passes and bookings in TravelBuddy's Wallet are still on this phone.",
+  "@lostStepWallet": {
+    "description": "Step 5: the app's Wallet tab (use the tab's name), not the lost wallet."
   }
 }

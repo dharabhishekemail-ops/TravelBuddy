@@ -2603,6 +2603,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tapGoAhead => '继续';
+
+  @override
+  String get lostTitle => '钱包或银行卡丢失';
+
+  @override
+  String get lostSubtitle => '冷静地按顺序处理';
+
+  @override
+  String get lostIntro => '一次一步。完成一步就点一下。';
+
+  @override
+  String get lostDanger => '遇到危险或受伤？先拨打紧急电话。';
+
+  @override
+  String get lostEmergencyNumbers => '紧急电话';
+
+  @override
+  String get lostFindPolice => '最近的派出所';
+
+  @override
+  String get lostStepSearch => '检查包和口袋，回想最后一次付款的地方。如果是商店或出租车，给他们打电话。';
+
+  @override
+  String get lostStepBlock => '现在就冻结银行卡，即使钱包可能找回：在银行的应用里，或拨打其网站上的电话。';
+
+  @override
+  String get lostStepPolice => '到最近的派出所报案，并索取报案编号：银行和保险公司会要。';
+
+  @override
+  String get lostStepPassport => '如果护照或身份证件在里面，请联系本国大使馆或领事馆补办。';
+
+  @override
+  String get lostStepWallet => '票夹里的车票、通行证和预订仍在这部手机上。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5203,4 +5236,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tapGoAhead => '繼續';
+
+  @override
+  String get lostTitle => '錢包或卡片遺失';
+
+  @override
+  String get lostSubtitle => '冷靜地按順序處理';
+
+  @override
+  String get lostIntro => '一次一步。完成一步就點一下。';
+
+  @override
+  String get lostDanger => '遇到危險或受傷？先撥打緊急電話。';
+
+  @override
+  String get lostEmergencyNumbers => '緊急電話';
+
+  @override
+  String get lostFindPolice => '最近的警察局';
+
+  @override
+  String get lostStepSearch => '檢查包包和口袋，回想最後一次付款的地方。如果是商店或計程車，打電話給他們。';
+
+  @override
+  String get lostStepBlock => '現在就停用卡片，即使錢包可能找回：在銀行的應用程式裡，或撥打其網站上的電話。';
+
+  @override
+  String get lostStepPolice => '到最近的警察局報案，並索取報案編號：銀行和保險公司會要。';
+
+  @override
+  String get lostStepPassport => '如果護照或身分證件在裡面，請聯絡本國大使館或領事館補發。';
+
+  @override
+  String get lostStepWallet => '票夾裡的車票、通行證和預訂仍在這支手機上。';
 }

@@ -743,5 +743,16 @@
   "tapSetting": "Cambia un'impostazione",
   "tapDeleteAll": "Elimina tutto su questo telefono",
   "tapDiscardSetAside": "Elimina la copia tenuta dopo un ripristino",
-  "tapGoAhead": "Procedi"
+  "tapGoAhead": "Procedi",
+  "lostTitle": "Portafoglio o carte smarriti",
+  "lostSubtitle": "Passi calmi, in ordine",
+  "lostIntro": "Un passo alla volta. Tocca un passo quando è fatto.",
+  "lostDanger": "In pericolo o ferito? Chiama prima il numero di emergenza.",
+  "lostEmergencyNumbers": "Numeri di emergenza",
+  "lostFindPolice": "Stazione di polizia più vicina",
+  "lostStepSearch": "Controlla borse e tasche, poi ripensa a dove hai pagato l'ultima volta. Se era un negozio o un taxi, chiamali.",
+  "lostStepBlock": "Blocca subito le carte, anche se il portafoglio potrebbe ricomparire: nell'app della tua banca o al numero sul suo sito.",
+  "lostStepPolice": "Denuncialo alla stazione di polizia più vicina e chiedi il numero della denuncia: banche e assicurazioni lo chiedono.",
+  "lostStepPassport": "Se c'erano il passaporto o un documento d'identità, contatta l'ambasciata o il consolato del tuo paese per sostituirli.",
+  "lostStepWallet": "I tuoi biglietti, abbonamenti e prenotazioni nel Portafoglio di TravelBuddy sono ancora su questo telefono."
 }

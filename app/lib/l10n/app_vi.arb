@@ -743,5 +743,16 @@
   "tapSetting": "Đổi một cài đặt",
   "tapDeleteAll": "Xóa mọi thứ trên điện thoại này",
   "tapDiscardSetAside": "Xóa bản sao giữ lại sau khi khôi phục",
-  "tapGoAhead": "Tiếp tục"
+  "tapGoAhead": "Tiếp tục",
+  "lostTitle": "Mất ví hoặc thẻ",
+  "lostSubtitle": "Từng bước bình tĩnh, theo thứ tự",
+  "lostIntro": "Mỗi lần một bước. Chạm vào bước khi đã làm xong.",
+  "lostDanger": "Đang gặp nguy hiểm hoặc bị thương? Hãy gọi số khẩn cấp trước.",
+  "lostEmergencyNumbers": "Số khẩn cấp",
+  "lostFindPolice": "Đồn cảnh sát gần nhất",
+  "lostStepSearch": "Kiểm tra túi xách và túi áo quần, rồi nhớ lại nơi bạn trả tiền lần cuối. Nếu là cửa hàng hoặc taxi, hãy gọi cho họ.",
+  "lostStepBlock": "Khóa thẻ ngay bây giờ, kể cả khi ví có thể tìm lại được: trong ứng dụng ngân hàng, hoặc qua số điện thoại trên trang web của ngân hàng.",
+  "lostStepPolice": "Trình báo ở đồn cảnh sát gần nhất và xin số biên bản: ngân hàng và công ty bảo hiểm sẽ hỏi.",
+  "lostStepPassport": "Nếu hộ chiếu hoặc giấy tờ tùy thân ở trong đó, hãy liên hệ đại sứ quán hoặc lãnh sự quán của nước bạn để làm lại.",
+  "lostStepWallet": "Vé, thẻ đi lại và đặt chỗ trong mục Ví của TravelBuddy vẫn còn trên điện thoại này."
 }

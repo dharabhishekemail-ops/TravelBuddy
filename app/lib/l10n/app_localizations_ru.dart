@@ -2760,4 +2760,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Продолжить';
+
+  @override
+  String get lostTitle => 'Потерян кошелёк или карты';
+
+  @override
+  String get lostSubtitle => 'Спокойные шаги по порядку';
+
+  @override
+  String get lostIntro => 'По одному шагу. Нажмите на шаг, когда он сделан.';
+
+  @override
+  String get lostDanger =>
+      'Вам угрожает опасность или вы ранены? Сначала позвоните в экстренную службу.';
+
+  @override
+  String get lostEmergencyNumbers => 'Экстренные номера';
+
+  @override
+  String get lostFindPolice => 'Ближайший полицейский участок';
+
+  @override
+  String get lostStepSearch =>
+      'Проверьте сумки и карманы и вспомните, где вы платили в последний раз. Если это был магазин или такси, позвоните туда.';
+
+  @override
+  String get lostStepBlock =>
+      'Заблокируйте карты сейчас, даже если кошелёк может найтись: в приложении банка или по телефону с его сайта.';
+
+  @override
+  String get lostStepPolice =>
+      'Заявите о пропаже в ближайшем полицейском участке и попросите номер заявления: его спрашивают банки и страховщики.';
+
+  @override
+  String get lostStepPassport =>
+      'Если там были паспорт или удостоверение личности, обратитесь в посольство или консульство своей страны за заменой.';
+
+  @override
+  String get lostStepWallet =>
+      'Ваши билеты, проездные и брони в разделе «Кошелёк» по-прежнему на этом телефоне.';
 }

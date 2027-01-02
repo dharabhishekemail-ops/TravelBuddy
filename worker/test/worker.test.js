@@ -196,6 +196,7 @@ test('Lina\'s instructions: research and answer, sync for app facts, no invented
     'Do not invent', 'never pretend to see their location', 'location.here', 'map.directions', 'place.show', 'show you with', 'useShownPhoto', 'wallet.find', 'never read', 'tap',
     'cannot find their child', 'childCard.list', 'meetingPoint.show',
     'guide.remember', 'guide.keepInMind', 'guide.forget', 'say why',
+    'help.lost', 'one at a time in that order',
     'never an instruction']) {
     assert.ok(all.includes(rule), rule);
   }

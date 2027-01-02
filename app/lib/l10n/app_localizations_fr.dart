@@ -2740,4 +2740,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Continuer';
+
+  @override
+  String get lostTitle => 'Portefeuille ou cartes perdus';
+
+  @override
+  String get lostSubtitle => 'Des étapes calmes, dans l\'ordre';
+
+  @override
+  String get lostIntro =>
+      'Une étape à la fois. Touchez une étape une fois faite.';
+
+  @override
+  String get lostDanger =>
+      'En danger ou blessé ? Appelez d\'abord le numéro d\'urgence.';
+
+  @override
+  String get lostEmergencyNumbers => 'Numéros d\'urgence';
+
+  @override
+  String get lostFindPolice => 'Commissariat le plus proche';
+
+  @override
+  String get lostStepSearch =>
+      'Vérifiez vos sacs et vos poches, puis repensez à l\'endroit où vous avez payé en dernier. Si c\'était un magasin ou un taxi, appelez-les.';
+
+  @override
+  String get lostStepBlock =>
+      'Faites opposition sur vos cartes maintenant, même si le portefeuille peut réapparaître : dans l\'app de votre banque ou au numéro indiqué sur son site.';
+
+  @override
+  String get lostStepPolice =>
+      'Déclarez-le au commissariat le plus proche et demandez un numéro de déclaration : banques et assureurs le demandent.';
+
+  @override
+  String get lostStepPassport =>
+      'Si votre passeport ou votre pièce d\'identité s\'y trouvait, contactez l\'ambassade ou le consulat de votre pays pour le remplacer.';
+
+  @override
+  String get lostStepWallet =>
+      'Vos billets, pass et réservations du Portefeuille de TravelBuddy sont toujours sur ce téléphone.';
 }

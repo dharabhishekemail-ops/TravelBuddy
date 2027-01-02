@@ -2716,4 +2716,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'आगे बढ़ें';
+
+  @override
+  String get lostTitle => 'बटुआ या कार्ड खो गए';
+
+  @override
+  String get lostSubtitle => 'शांत कदम, क्रम से';
+
+  @override
+  String get lostIntro => 'एक बार में एक कदम। कदम पूरा होने पर उसे टैप करें।';
+
+  @override
+  String get lostDanger =>
+      'ख़तरे में हैं या चोट लगी है? पहले आपातकालीन नंबर पर कॉल करें।';
+
+  @override
+  String get lostEmergencyNumbers => 'आपातकालीन नंबर';
+
+  @override
+  String get lostFindPolice => 'सबसे पास का पुलिस स्टेशन';
+
+  @override
+  String get lostStepSearch =>
+      'अपने बैग और जेबें देखें, फिर याद करें कि आख़िरी बार कहाँ भुगतान किया था। अगर दुकान या टैक्सी थी, तो उन्हें फ़ोन करें।';
+
+  @override
+  String get lostStepBlock =>
+      'अपने कार्ड अभी ब्लॉक करें, भले ही बटुआ मिल सकता हो: अपने बैंक के ऐप में, या उसकी वेबसाइट पर दिए फ़ोन नंबर से।';
+
+  @override
+  String get lostStepPolice =>
+      'सबसे पास के पुलिस स्टेशन में रिपोर्ट करें और रिपोर्ट नंबर लें: बैंक और बीमा कंपनियाँ इसे माँगती हैं।';
+
+  @override
+  String get lostStepPassport =>
+      'अगर उसमें आपका पासपोर्ट या पहचान पत्र था, तो नया बनवाने के लिए अपने देश के दूतावास या वाणिज्य दूतावास से संपर्क करें।';
+
+  @override
+  String get lostStepWallet =>
+      'वॉलेट में आपके टिकट, पास और बुकिंग अब भी इस फ़ोन पर हैं।';
 }

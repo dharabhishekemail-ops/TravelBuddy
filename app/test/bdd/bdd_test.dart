@@ -32,6 +32,7 @@ import 'package:travelbuddy/trips/models.dart' show CalendarDate, tripDays;
 import 'package:travelbuddy/trips/trip_book.dart';
 import 'package:travelbuddy/trips/trip_editor.dart' show TripEditorScreen;
 import 'package:travelbuddy/guide/guide_screen.dart' show GuideScreen;
+import 'package:travelbuddy/screens/lost_screen.dart';
 import 'package:travelbuddy/wallet/wallet_book.dart';
 import 'package:travelbuddy/wallet/wallet_screens.dart';
 import 'package:url_launcher_platform_interface/link.dart';
@@ -172,6 +173,7 @@ Type screenFor(AppScreen s) => switch (s) {
   AppScreen.country => CoverageCard,
   AppScreen.childCard => ChildCardView,
   AppScreen.here => HereScreen,
+  AppScreen.lost => LostScreen,
   AppScreen.childCards => ChildCardListScreen,
   _ => throw TestFailure('no screen mapping for $s'),
 };

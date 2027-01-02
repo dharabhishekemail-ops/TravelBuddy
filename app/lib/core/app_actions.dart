@@ -30,6 +30,8 @@ import '../trips/models.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
 import 'action_registry.dart';
+import '../screens/lost_screen.dart';
+import '../l10n/app_localizations.dart';
 import 'stored_changes.dart';
 import '../location/directions.dart';
 import '../location/place_card.dart';
@@ -55,6 +57,7 @@ ActionRegistry buildAppActions({
     ..registerAll(flightActions())
     ..registerAll(stayActions())
     ..registerAll(helpActions(trips))
+    ..register(lostAction(locale ?? () => const Locale('en')))
     ..registerAll(tripActions(trips))
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
@@ -129,6 +132,33 @@ List<AppAction> appActions() => [
 /// Emergency numbers for Lina (SAF-01, HUM-03): the same registry entry and
 /// the same grouping as the Help card, so her answer and the screen agree.
 /// The active trip's country opens Help; another country opens its card.
+/// A lost wallet, cards or passport (SAF-02): the same steps as the page,
+/// in the app's language, for Lina to give one at a time.
+AppAction lostAction(Locale Function() locale) => AppAction(
+  const ActionSpec(
+    name: 'help.lost',
+    description:
+        'When the traveler has lost a wallet, bank cards or a passport: '
+        'opens the steps on the screen and returns them in order.  Give '
+        'them one at a time, in this order; the screen shows the same '
+        'list.  The nearest police station: the page\'s button opens the '
+        'phone\'s maps app; do not name one from memory.',
+    risk: ActionRisk.look,
+  ),
+  (a) async {
+    final l = lookupAppLocalizations(locale());
+    return ActionResult(
+      facts: {
+        'steps': [
+          for (final (id, text) in lostSteps(l)) {'id': id, 'text': text},
+        ],
+        'police': 'the page has a button for the nearest police station',
+      },
+      show: const Presentation(AppScreen.lost),
+    );
+  },
+);
+
 List<AppAction> helpActions(TripBook book) => [
   AppAction(
     const ActionSpec(

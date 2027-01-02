@@ -2716,4 +2716,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Go ahead';
+
+  @override
+  String get lostTitle => 'Lost wallet or cards';
+
+  @override
+  String get lostSubtitle => 'Calm steps, in order';
+
+  @override
+  String get lostIntro => 'One step at a time. Tap a step when it is done.';
+
+  @override
+  String get lostDanger =>
+      'In danger or hurt? Call the emergency number first.';
+
+  @override
+  String get lostEmergencyNumbers => 'Emergency numbers';
+
+  @override
+  String get lostFindPolice => 'Nearest police station';
+
+  @override
+  String get lostStepSearch =>
+      'Check your bags and pockets, then think back to where you last paid. If it was a shop or a taxi, call them.';
+
+  @override
+  String get lostStepBlock =>
+      'Block your cards now, even if the wallet may turn up: in your bank\'s app, or on the phone number on its website.';
+
+  @override
+  String get lostStepPolice =>
+      'Report it at the nearest police station and ask for a report number: banks and insurers ask for it.';
+
+  @override
+  String get lostStepPassport =>
+      'If your passport or ID was in it, contact your country\'s embassy or consulate for a replacement.';
+
+  @override
+  String get lostStepWallet =>
+      'Your tickets, passes and bookings in TravelBuddy\'s Wallet are still on this phone.';
 }

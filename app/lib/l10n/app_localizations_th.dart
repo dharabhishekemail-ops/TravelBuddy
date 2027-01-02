@@ -2692,4 +2692,42 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'ดำเนินการต่อ';
+
+  @override
+  String get lostTitle => 'กระเป๋าสตางค์หรือบัตรหาย';
+
+  @override
+  String get lostSubtitle => 'ค่อย ๆ ทำทีละขั้น ตามลำดับ';
+
+  @override
+  String get lostIntro => 'ทำทีละขั้น แตะขั้นที่ทำเสร็จแล้ว';
+
+  @override
+  String get lostDanger => 'ตกอยู่ในอันตรายหรือบาดเจ็บ? โทรเบอร์ฉุกเฉินก่อน';
+
+  @override
+  String get lostEmergencyNumbers => 'เบอร์ฉุกเฉิน';
+
+  @override
+  String get lostFindPolice => 'สถานีตำรวจที่ใกล้ที่สุด';
+
+  @override
+  String get lostStepSearch =>
+      'ตรวจกระเป๋าและกระเป๋ากางเกง แล้วนึกถึงที่ที่จ่ายเงินครั้งล่าสุด ถ้าเป็นร้านค้าหรือแท็กซี่ ให้โทรหาพวกเขา';
+
+  @override
+  String get lostStepBlock =>
+      'อายัดบัตรตอนนี้เลย แม้กระเป๋าสตางค์อาจหาเจอ: ในแอปของธนาคาร หรือโทรตามเบอร์บนเว็บไซต์ของธนาคาร';
+
+  @override
+  String get lostStepPolice =>
+      'แจ้งความที่สถานีตำรวจที่ใกล้ที่สุด และขอเลขที่ใบแจ้งความ: ธนาคารและบริษัทประกันจะถามหา';
+
+  @override
+  String get lostStepPassport =>
+      'ถ้ามีหนังสือเดินทางหรือบัตรประจำตัวอยู่ด้วย ให้ติดต่อสถานทูตหรือสถานกงสุลของประเทศคุณเพื่อขอทำใหม่';
+
+  @override
+  String get lostStepWallet =>
+      'ตั๋ว บัตรผ่าน และการจองในแท็บกระเป๋าของ TravelBuddy ยังอยู่ในโทรศัพท์เครื่องนี้';
 }

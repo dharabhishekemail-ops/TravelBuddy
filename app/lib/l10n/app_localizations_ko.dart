@@ -2637,4 +2637,39 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tapGoAhead => '계속';
+
+  @override
+  String get lostTitle => '지갑이나 카드를 잃어버렸을 때';
+
+  @override
+  String get lostSubtitle => '차분하게, 순서대로';
+
+  @override
+  String get lostIntro => '한 번에 한 단계씩. 끝난 단계를 탭하세요.';
+
+  @override
+  String get lostDanger => '위험하거나 다쳤나요? 먼저 긴급 번호로 전화하세요.';
+
+  @override
+  String get lostEmergencyNumbers => '긴급 번호';
+
+  @override
+  String get lostFindPolice => '가장 가까운 경찰서';
+
+  @override
+  String get lostStepSearch =>
+      '가방과 주머니를 확인하고, 마지막으로 결제한 곳을 떠올려 보세요. 가게나 택시였다면 그곳에 전화하세요.';
+
+  @override
+  String get lostStepBlock =>
+      '지갑을 찾을 수도 있더라도 지금 카드를 정지하세요. 은행 앱에서, 또는 은행 웹사이트의 전화번호로.';
+
+  @override
+  String get lostStepPolice => '가장 가까운 경찰서에 신고하고 신고 번호를 받으세요. 은행과 보험사가 요구합니다.';
+
+  @override
+  String get lostStepPassport => '여권이나 신분증이 들어 있었다면 자국 대사관이나 영사관에 재발급을 문의하세요.';
+
+  @override
+  String get lostStepWallet => 'TravelBuddy 지갑 탭의 티켓, 패스, 예약은 이 휴대폰에 그대로 있습니다.';
 }

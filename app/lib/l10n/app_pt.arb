@@ -743,5 +743,16 @@
   "tapSetting": "Mudar uma configuração",
   "tapDeleteAll": "Excluir tudo neste telefone",
   "tapDiscardSetAside": "Excluir a cópia guardada após uma recuperação",
-  "tapGoAhead": "Continuar"
+  "tapGoAhead": "Continuar",
+  "lostTitle": "Carteira ou cartões perdidos",
+  "lostSubtitle": "Passos calmos, em ordem",
+  "lostIntro": "Um passo de cada vez. Toque num passo quando estiver feito.",
+  "lostDanger": "Em perigo ou ferido? Ligue primeiro para o número de emergência.",
+  "lostEmergencyNumbers": "Números de emergência",
+  "lostFindPolice": "Delegacia mais próxima",
+  "lostStepSearch": "Verifique suas bolsas e bolsos e pense onde pagou pela última vez. Se foi numa loja ou num táxi, ligue para eles.",
+  "lostStepBlock": "Bloqueie seus cartões agora, mesmo que a carteira possa aparecer: no app do seu banco ou pelo telefone do site dele.",
+  "lostStepPolice": "Registre a ocorrência na delegacia mais próxima e peça o número do boletim: bancos e seguradoras pedem.",
+  "lostStepPassport": "Se seu passaporte ou documento estava nela, contate a embaixada ou o consulado do seu país para substituí-lo.",
+  "lostStepWallet": "Suas passagens, passes e reservas na Carteira do TravelBuddy continuam neste telefone."
 }

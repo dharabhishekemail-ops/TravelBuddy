@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../screens/lost_screen.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../travel/flight_screens.dart';
@@ -215,6 +217,8 @@ class _HomeShellState extends State<HomeShell> {
           push(WalletItemView(itemId: id!));
         case AppScreen.here:
           push(const HereScreen());
+        case AppScreen.lost:
+          push(const LostScreen());
         case AppScreen.directions:
           push(const DirectionsScreen());
         case AppScreen.place:

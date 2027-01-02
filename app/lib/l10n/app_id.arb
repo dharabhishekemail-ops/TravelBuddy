@@ -743,5 +743,16 @@
   "tapSetting": "Ubah setelan",
   "tapDeleteAll": "Hapus semua di ponsel ini",
   "tapDiscardSetAside": "Hapus salinan yang disimpan setelah pemulihan",
-  "tapGoAhead": "Lanjutkan"
+  "tapGoAhead": "Lanjutkan",
+  "lostTitle": "Dompet atau kartu hilang",
+  "lostSubtitle": "Langkah tenang, berurutan",
+  "lostIntro": "Satu langkah setiap kali. Ketuk langkah yang sudah selesai.",
+  "lostDanger": "Dalam bahaya atau terluka? Hubungi nomor darurat dulu.",
+  "lostEmergencyNumbers": "Nomor darurat",
+  "lostFindPolice": "Kantor polisi terdekat",
+  "lostStepSearch": "Periksa tas dan saku Anda, lalu ingat di mana terakhir kali Anda membayar. Jika di toko atau taksi, telepon mereka.",
+  "lostStepBlock": "Blokir kartu Anda sekarang, meski dompet mungkin ditemukan: di aplikasi bank Anda, atau lewat nomor telepon di situs webnya.",
+  "lostStepPolice": "Laporkan ke kantor polisi terdekat dan minta nomor laporan: bank dan asuransi memintanya.",
+  "lostStepPassport": "Jika paspor atau kartu identitas Anda ada di dalamnya, hubungi kedutaan atau konsulat negara Anda untuk penggantinya.",
+  "lostStepWallet": "Tiket, pass, dan pemesanan Anda di Dompet TravelBuddy masih ada di ponsel ini."
 }

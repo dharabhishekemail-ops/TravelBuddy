@@ -743,5 +743,16 @@
   "tapSetting": "Eine Einstellung ändern",
   "tapDeleteAll": "Alles auf diesem Telefon löschen",
   "tapDiscardSetAside": "Die nach einer Wiederherstellung aufbewahrte Kopie löschen",
-  "tapGoAhead": "Weiter"
+  "tapGoAhead": "Weiter",
+  "lostTitle": "Geldbörse oder Karten verloren",
+  "lostSubtitle": "Ruhige Schritte, der Reihe nach",
+  "lostIntro": "Ein Schritt nach dem anderen. Tippe auf einen Schritt, wenn er erledigt ist.",
+  "lostDanger": "In Gefahr oder verletzt? Ruf zuerst den Notruf an.",
+  "lostEmergencyNumbers": "Notrufnummern",
+  "lostFindPolice": "Nächste Polizeiwache",
+  "lostStepSearch": "Sieh in deinen Taschen nach und überlege, wo du zuletzt bezahlt hast. War es ein Geschäft oder ein Taxi, ruf dort an.",
+  "lostStepBlock": "Sperr deine Karten jetzt, auch wenn die Geldbörse wieder auftauchen könnte: in der App deiner Bank oder über die Nummer auf ihrer Website.",
+  "lostStepPolice": "Melde es bei der nächsten Polizeiwache und lass dir eine Vorgangsnummer geben: Banken und Versicherungen fragen danach.",
+  "lostStepPassport": "Waren dein Pass oder Ausweis darin, wende dich an die Botschaft oder das Konsulat deines Landes für einen Ersatz.",
+  "lostStepWallet": "Deine Tickets, Pässe und Buchungen in der Wallet sind weiter auf diesem Telefon."
 }

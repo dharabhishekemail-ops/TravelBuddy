@@ -203,6 +203,9 @@ enum AppScreen {
 
   /// Where the traveler is now (location.here).
   here,
+
+  /// A lost wallet, cards or passport: the steps, in order (SAF-02).
+  lost,
   directions,
   place,
 

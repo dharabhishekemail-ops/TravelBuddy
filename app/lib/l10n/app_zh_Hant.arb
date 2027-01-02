@@ -743,5 +743,16 @@
   "tapSetting": "變更設定",
   "tapDeleteAll": "刪除這支手機上的所有內容",
   "tapDiscardSetAside": "刪除復原後保留的副本",
-  "tapGoAhead": "繼續"
+  "tapGoAhead": "繼續",
+  "lostTitle": "錢包或卡片遺失",
+  "lostSubtitle": "冷靜地按順序處理",
+  "lostIntro": "一次一步。完成一步就點一下。",
+  "lostDanger": "遇到危險或受傷？先撥打緊急電話。",
+  "lostEmergencyNumbers": "緊急電話",
+  "lostFindPolice": "最近的警察局",
+  "lostStepSearch": "檢查包包和口袋，回想最後一次付款的地方。如果是商店或計程車，打電話給他們。",
+  "lostStepBlock": "現在就停用卡片，即使錢包可能找回：在銀行的應用程式裡，或撥打其網站上的電話。",
+  "lostStepPolice": "到最近的警察局報案，並索取報案編號：銀行和保險公司會要。",
+  "lostStepPassport": "如果護照或身分證件在裡面，請聯絡本國大使館或領事館補發。",
+  "lostStepWallet": "票夾裡的車票、通行證和預訂仍在這支手機上。"
 }

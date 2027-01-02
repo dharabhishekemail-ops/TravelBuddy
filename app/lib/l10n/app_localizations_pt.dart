@@ -2725,4 +2725,44 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Continuar';
+
+  @override
+  String get lostTitle => 'Carteira ou cartões perdidos';
+
+  @override
+  String get lostSubtitle => 'Passos calmos, em ordem';
+
+  @override
+  String get lostIntro =>
+      'Um passo de cada vez. Toque num passo quando estiver feito.';
+
+  @override
+  String get lostDanger =>
+      'Em perigo ou ferido? Ligue primeiro para o número de emergência.';
+
+  @override
+  String get lostEmergencyNumbers => 'Números de emergência';
+
+  @override
+  String get lostFindPolice => 'Delegacia mais próxima';
+
+  @override
+  String get lostStepSearch =>
+      'Verifique suas bolsas e bolsos e pense onde pagou pela última vez. Se foi numa loja ou num táxi, ligue para eles.';
+
+  @override
+  String get lostStepBlock =>
+      'Bloqueie seus cartões agora, mesmo que a carteira possa aparecer: no app do seu banco ou pelo telefone do site dele.';
+
+  @override
+  String get lostStepPolice =>
+      'Registre a ocorrência na delegacia mais próxima e peça o número do boletim: bancos e seguradoras pedem.';
+
+  @override
+  String get lostStepPassport =>
+      'Se seu passaporte ou documento estava nela, contate a embaixada ou o consulado do seu país para substituí-lo.';
+
+  @override
+  String get lostStepWallet =>
+      'Suas passagens, passes e reservas na Carteira do TravelBuddy continuam neste telefone.';
 }

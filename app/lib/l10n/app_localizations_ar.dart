@@ -2743,4 +2743,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'متابعة';
+
+  @override
+  String get lostTitle => 'فقدان المحفظة أو البطاقات';
+
+  @override
+  String get lostSubtitle => 'خطوات هادئة بالترتيب';
+
+  @override
+  String get lostIntro => 'خطوة واحدة في كل مرة. انقر على الخطوة عند إنجازها.';
+
+  @override
+  String get lostDanger => 'في خطر أو مصاب؟ اتصل برقم الطوارئ أولًا.';
+
+  @override
+  String get lostEmergencyNumbers => 'أرقام الطوارئ';
+
+  @override
+  String get lostFindPolice => 'أقرب مركز شرطة';
+
+  @override
+  String get lostStepSearch =>
+      'تحقّق من حقائبك وجيوبك، ثم تذكّر آخر مكان دفعت فيه. إن كان متجرًا أو سيارة أجرة فاتصل بهم.';
+
+  @override
+  String get lostStepBlock =>
+      'أوقف بطاقاتك الآن حتى لو قد تظهر المحفظة: من تطبيق مصرفك أو عبر رقم الهاتف على موقعه.';
+
+  @override
+  String get lostStepPolice =>
+      'أبلغ عنها في أقرب مركز شرطة واطلب رقم البلاغ: تطلبه المصارف وشركات التأمين.';
+
+  @override
+  String get lostStepPassport =>
+      'إن كان جواز سفرك أو بطاقة هويتك فيها، فاتصل بسفارة بلدك أو قنصليته لاستبداله.';
+
+  @override
+  String get lostStepWallet =>
+      'تذاكرك وبطاقات التنقل والحجوزات في محفظة TravelBuddy ما زالت على هذا الهاتف.';
 }

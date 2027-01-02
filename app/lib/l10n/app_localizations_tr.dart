@@ -2712,4 +2712,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tapGoAhead => 'Devam et';
+
+  @override
+  String get lostTitle => 'Kaybolan cüzdan veya kartlar';
+
+  @override
+  String get lostSubtitle => 'Sakin adımlar, sırayla';
+
+  @override
+  String get lostIntro => 'Her seferinde bir adım. Biten adıma dokunun.';
+
+  @override
+  String get lostDanger =>
+      'Tehlikede misiniz ya da yaralı mısınız? Önce acil durum numarasını arayın.';
+
+  @override
+  String get lostEmergencyNumbers => 'Acil durum numaraları';
+
+  @override
+  String get lostFindPolice => 'En yakın karakol';
+
+  @override
+  String get lostStepSearch =>
+      'Çantalarınıza ve ceplerinize bakın, sonra en son nerede ödeme yaptığınızı düşünün. Bir mağaza ya da taksiyse onları arayın.';
+
+  @override
+  String get lostStepBlock =>
+      'Cüzdan bulunabilecek olsa bile kartlarınızı şimdi bloke edin: bankanızın uygulamasından ya da web sitesindeki telefon numarasından.';
+
+  @override
+  String get lostStepPolice =>
+      'En yakın karakola bildirin ve bir tutanak numarası isteyin: bankalar ve sigortacılar bunu sorar.';
+
+  @override
+  String get lostStepPassport =>
+      'Pasaportunuz ya da kimliğiniz içindeyse, yenisi için ülkenizin büyükelçiliği ya da konsolosluğuyla iletişime geçin.';
+
+  @override
+  String get lostStepWallet =>
+      'TravelBuddy Cüzdan\'ındaki biletleriniz, kartlarınız ve rezervasyonlarınız hâlâ bu telefonda.';
 }
