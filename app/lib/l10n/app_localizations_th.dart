@@ -2733,4 +2733,20 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => 'รูปที่คุณแสดงจะถูกเก็บไว้เป็นต้นฉบับ';
+
+  @override
+  String get staysWho => 'ผู้เข้าพัก';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ผู้เข้าพัก $count คน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => 'กรอกชื่อผู้เข้าพักเพื่อจอง';
 }

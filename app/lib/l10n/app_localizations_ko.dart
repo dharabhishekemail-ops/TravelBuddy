@@ -2675,4 +2675,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => '보여 준 사진이 원본으로 저장됩니다.';
+
+  @override
+  String get staysWho => '투숙객';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '투숙객 $count명',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => '예약하려면 투숙객 이름을 입력하세요.';
 }

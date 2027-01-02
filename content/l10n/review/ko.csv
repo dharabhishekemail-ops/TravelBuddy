@@ -755,3 +755,6 @@ lostStepPolice,Step 3.,Report it at the nearest police station and ask for a rep
 lostStepPassport,Step 4.,"If your passport or ID was in it, contact your country's embassy or consulate for a replacement.",여권이나 신분증이 들어 있었다면 자국 대사관이나 영사관에 재발급을 문의하세요.,,
 lostStepWallet,"Step 5: the app's Wallet tab (use the tab's name), not the lost wallet.","Your tickets, passes and bookings in TravelBuddy's Wallet are still on this phone.","TravelBuddy 지갑 탭의 티켓, 패스, 예약은 이 휴대폰에 그대로 있습니다.",,
 tapKeepsPhoto,"Line on the card that asks to save a ticket to the Wallet: the camera photo the traveler showed the guide is kept with it, to show at the gate.",The photo you showed is kept as the original.,보여 준 사진이 원본으로 저장됩니다.,,
+staysWho,Section heading on the hotel search form: who is staying (adults and children).,Guests,투숙객,,
+staysGuestCount,"How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').","{count, plural, =1{1 guest} other{{count} guests}}","{count, plural, other{투숙객 {count}명}}",,
+staysMissing,Shown on the hotel checkout when the lead guest's given name or family name is missing.,Fill in the guest's name to book.,예약하려면 투숙객 이름을 입력하세요.,,

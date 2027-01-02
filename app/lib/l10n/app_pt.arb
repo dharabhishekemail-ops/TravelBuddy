@@ -755,5 +755,8 @@
   "lostStepPolice": "Registre a ocorrência na delegacia mais próxima e peça o número do boletim: bancos e seguradoras pedem.",
   "lostStepPassport": "Se seu passaporte ou documento estava nela, contate a embaixada ou o consulado do seu país para substituí-lo.",
   "lostStepWallet": "Suas passagens, passes e reservas na Carteira do TravelBuddy continuam neste telefone.",
-  "tapKeepsPhoto": "A foto que você mostrou fica guardada como original."
+  "tapKeepsPhoto": "A foto que você mostrou fica guardada como original.",
+  "staysWho": "Hóspedes",
+  "staysGuestCount": "{count, plural, =1{1 hóspede} other{{count} hóspedes}}",
+  "staysMissing": "Preencha o nome do hóspede para reservar."
 }

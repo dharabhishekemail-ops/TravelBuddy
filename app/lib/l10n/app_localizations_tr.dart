@@ -2754,4 +2754,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => 'Gösterdiğiniz fotoğraf asıl olarak saklanır.';
+
+  @override
+  String get staysWho => 'Misafirler';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count misafir',
+      one: '1 misafir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing =>
+      'Rezervasyon için misafirin adını ve soyadını yazın.';
 }

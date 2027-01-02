@@ -2759,4 +2759,21 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get tapKeepsPhoto =>
       'आपने जो फ़ोटो दिखाई, वह मूल के रूप में रखी जाती है।';
+
+  @override
+  String get staysWho => 'मेहमान';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count मेहमान',
+      one: '1 मेहमान',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => 'बुक करने के लिए मेहमान का नाम भरें।';
 }

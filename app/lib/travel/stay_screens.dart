@@ -65,7 +65,7 @@ String refundText(StayRate r, BuildContext context, String tag) {
 }
 
 String _guestsText(StaySearch s, AppLocalizations l) => [
-  l.flightsTravelers(s.guests),
+  l.staysGuestCount(s.guests),
   if (s.rooms > 1) l.staysRooms(s.rooms),
 ].join(kDotSeparator);
 
@@ -321,7 +321,7 @@ class _StaySearchScreenState extends State<StaySearchScreen> {
               ],
             ),
             const SizedBox(height: TbSpace.section),
-            TbSectionLabel(l.flightsWho),
+            TbSectionLabel(l.staysWho),
             TbRowGroup(
               children: [
                 _Stepper(
@@ -1002,7 +1002,7 @@ class _StayCheckoutScreenState extends State<StayCheckoutScreen> {
 
   String? _problem(AppLocalizations l) {
     if (_given.text.trim().isEmpty || _family.text.trim().isEmpty) {
-      return l.flightsMissing;
+      return l.staysMissing;
     }
     if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$')
         .hasMatch(_email.text.trim())) {

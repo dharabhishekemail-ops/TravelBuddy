@@ -2741,4 +2741,20 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get tapKeepsPhoto =>
       'আপনি যে ছবি দেখিয়েছেন সেটি মূল হিসেবে রাখা হয়।';
+
+  @override
+  String get staysWho => 'অতিথি';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন অতিথি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => 'বুক করতে অতিথির নাম লিখুন।';
 }

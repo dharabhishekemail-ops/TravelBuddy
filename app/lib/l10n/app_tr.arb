@@ -755,5 +755,8 @@
   "lostStepPolice": "En yakın karakola bildirin ve bir tutanak numarası isteyin: bankalar ve sigortacılar bunu sorar.",
   "lostStepPassport": "Pasaportunuz ya da kimliğiniz içindeyse, yenisi için ülkenizin büyükelçiliği ya da konsolosluğuyla iletişime geçin.",
   "lostStepWallet": "TravelBuddy Cüzdan'ındaki biletleriniz, kartlarınız ve rezervasyonlarınız hâlâ bu telefonda.",
-  "tapKeepsPhoto": "Gösterdiğiniz fotoğraf asıl olarak saklanır."
+  "tapKeepsPhoto": "Gösterdiğiniz fotoğraf asıl olarak saklanır.",
+  "staysWho": "Misafirler",
+  "staysGuestCount": "{count, plural, =1{1 misafir} other{{count} misafir}}",
+  "staysMissing": "Rezervasyon için misafirin adını ve soyadını yazın."
 }

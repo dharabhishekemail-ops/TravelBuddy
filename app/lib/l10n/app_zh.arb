@@ -755,5 +755,8 @@
   "lostStepPolice": "到最近的派出所报案，并索取报案编号：银行和保险公司会要。",
   "lostStepPassport": "如果护照或身份证件在里面，请联系本国大使馆或领事馆补办。",
   "lostStepWallet": "票夹里的车票、通行证和预订仍在这部手机上。",
-  "tapKeepsPhoto": "你展示的照片会作为原件保存。"
+  "tapKeepsPhoto": "你展示的照片会作为原件保存。",
+  "staysWho": "入住人",
+  "staysGuestCount": "{count, plural, other{{count} 位入住人}}",
+  "staysMissing": "请填写入住人姓名后预订。"
 }

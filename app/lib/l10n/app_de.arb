@@ -755,5 +755,8 @@
   "lostStepPolice": "Melde es bei der nächsten Polizeiwache und lass dir eine Vorgangsnummer geben: Banken und Versicherungen fragen danach.",
   "lostStepPassport": "Waren dein Pass oder Ausweis darin, wende dich an die Botschaft oder das Konsulat deines Landes für einen Ersatz.",
   "lostStepWallet": "Deine Tickets, Pässe und Buchungen in der Wallet sind weiter auf diesem Telefon.",
-  "tapKeepsPhoto": "Das Foto, das du gezeigt hast, wird als Original gespeichert."
+  "tapKeepsPhoto": "Das Foto, das du gezeigt hast, wird als Original gespeichert.",
+  "staysWho": "Gäste",
+  "staysGuestCount": "{count, plural, =1{1 Gast} other{{count} Gäste}}",
+  "staysMissing": "Gib den Namen des Gastes ein, um zu buchen."
 }

@@ -2803,4 +2803,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tapKeepsPhoto =>
       'Фото, которое вы показали, сохраняется как оригинал.';
+
+  @override
+  String get staysWho => 'Гости';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count гостя',
+      many: '$count гостей',
+      few: '$count гостя',
+      one: '$count гость',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing =>
+      'Укажите имя и фамилию гостя, чтобы забронировать.';
 }

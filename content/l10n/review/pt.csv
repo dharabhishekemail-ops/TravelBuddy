@@ -755,3 +755,6 @@ lostStepPolice,Step 3.,Report it at the nearest police station and ask for a rep
 lostStepPassport,Step 4.,"If your passport or ID was in it, contact your country's embassy or consulate for a replacement.","Se seu passaporte ou documento estava nela, contate a embaixada ou o consulado do seu país para substituí-lo.",,
 lostStepWallet,"Step 5: the app's Wallet tab (use the tab's name), not the lost wallet.","Your tickets, passes and bookings in TravelBuddy's Wallet are still on this phone.","Suas passagens, passes e reservas na Carteira do TravelBuddy continuam neste telefone.",,
 tapKeepsPhoto,"Line on the card that asks to save a ticket to the Wallet: the camera photo the traveler showed the guide is kept with it, to show at the gate.",The photo you showed is kept as the original.,A foto que você mostrou fica guardada como original.,,
+staysWho,Section heading on the hotel search form: who is staying (adults and children).,Guests,Hóspedes,,
+staysGuestCount,"How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').","{count, plural, =1{1 guest} other{{count} guests}}","{count, plural, =1{1 hóspede} other{{count} hóspedes}}",,
+staysMissing,Shown on the hotel checkout when the lead guest's given name or family name is missing.,Fill in the guest's name to book.,Preencha o nome do hóspede para reservar.,,

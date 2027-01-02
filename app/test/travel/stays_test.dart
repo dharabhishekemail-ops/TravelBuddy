@@ -10,6 +10,7 @@ library;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
@@ -425,6 +426,23 @@ void main() {
       expect(find.byKey(const Key('stays-saved-wallet')), findsOneWidget);
     },
   );
+
+  testWidgets('hotel pages speak of guests, not flight passengers', (
+    tester,
+  ) async {
+    await app(tester, home: StayResultsScreen(search: family()));
+    // Kept whole with a no-break space.
+    expect(find.textContaining('3\u00A0guests'), findsOneWidget);
+    expect(find.textContaining('travelers'), findsNothing);
+    await app(tester, home: const StaySearchScreen());
+    expect(find.text('Guests'), findsOneWidget);
+    expect(find.text('Travelers'), findsNothing);
+    // In Russian a flight traveller is a passenger; a hotel guest is not.
+    final ru = lookupAppLocalizations(const Locale('ru'));
+    expect(ru.staysWho, 'Гости');
+    expect(ru.staysGuestCount(3), '3 гостя');
+    expect(ru.staysMissing, isNot(contains('пассажир')));
+  });
 
   testWidgets('a rate gone, a price changed, a booking not confirmed', (
     tester,

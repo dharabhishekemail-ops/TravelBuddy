@@ -2757,4 +2757,20 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get tapKeepsPhoto =>
       'Foto yang Anda tunjukkan disimpan sebagai aslinya.';
+
+  @override
+  String get staysWho => 'Tamu';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tamu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => 'Isi nama tamu untuk memesan.';
 }

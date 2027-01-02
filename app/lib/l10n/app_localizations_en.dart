@@ -2758,4 +2758,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => 'The photo you showed is kept as the original.';
+
+  @override
+  String get staysWho => 'Guests';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count guests',
+      one: '1 guest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => 'Fill in the guest\'s name to book.';
 }

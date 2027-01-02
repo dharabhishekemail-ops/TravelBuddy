@@ -755,5 +755,8 @@
   "lostStepPolice": "最寄りの警察署に届け出て、受理番号をもらってください。銀行や保険会社に聞かれます。",
   "lostStepPassport": "パスポートや身分証明書が入っていたら、自国の大使館か領事館に再発行を相談してください。",
   "lostStepWallet": "ウォレットのチケット、パス、予約はこの電話にそのまま残っています。",
-  "tapKeepsPhoto": "見せた写真は原本として保存されます。"
+  "tapKeepsPhoto": "見せた写真は原本として保存されます。",
+  "staysWho": "宿泊者",
+  "staysGuestCount": "{count, plural, other{宿泊者{count}名}}",
+  "staysMissing": "予約するには宿泊者の氏名を入力してください。"
 }

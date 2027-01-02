@@ -755,5 +755,8 @@
   "lostStepPolice": "Laporkan ke kantor polisi terdekat dan minta nomor laporan: bank dan asuransi memintanya.",
   "lostStepPassport": "Jika paspor atau kartu identitas Anda ada di dalamnya, hubungi kedutaan atau konsulat negara Anda untuk penggantinya.",
   "lostStepWallet": "Tiket, pass, dan pemesanan Anda di Dompet TravelBuddy masih ada di ponsel ini.",
-  "tapKeepsPhoto": "Foto yang Anda tunjukkan disimpan sebagai aslinya."
+  "tapKeepsPhoto": "Foto yang Anda tunjukkan disimpan sebagai aslinya.",
+  "staysWho": "Tamu",
+  "staysGuestCount": "{count, plural, other{{count} tamu}}",
+  "staysMissing": "Isi nama tamu untuk memesan."
 }

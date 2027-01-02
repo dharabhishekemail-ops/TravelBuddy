@@ -2639,6 +2639,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => '你展示的照片会作为原件保存。';
+
+  @override
+  String get staysWho => '入住人';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 位入住人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => '请填写入住人姓名后预订。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5275,4 +5291,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tapKeepsPhoto => '你展示的照片會作為原件保存。';
+
+  @override
+  String get staysWho => '入住人';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 位入住人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => '請填寫入住人姓名後預訂。';
 }

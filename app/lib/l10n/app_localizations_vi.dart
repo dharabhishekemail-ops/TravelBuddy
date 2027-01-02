@@ -2746,4 +2746,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => 'Ảnh bạn đã cho xem được giữ làm bản gốc.';
+
+  @override
+  String get staysWho => 'Khách';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count khách',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => 'Điền tên của khách để đặt phòng.';
 }

@@ -2665,4 +2665,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => '見せた写真は原本として保存されます。';
+
+  @override
+  String get staysWho => '宿泊者';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '宿泊者$count名',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => '予約するには宿泊者の氏名を入力してください。';
 }

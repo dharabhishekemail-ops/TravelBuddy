@@ -2784,4 +2784,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tapKeepsPhoto => 'تُحفظ الصورة التي عرضتها بوصفها الأصل.';
+
+  @override
+  String get staysWho => 'النزلاء';
+
+  @override
+  String staysGuestCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نزيل',
+      many: '$count نزيلًا',
+      few: '$count نزلاء',
+      two: 'نزيلان',
+      one: 'نزيل واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get staysMissing => 'أدخل اسم النزيل لإتمام الحجز.';
 }

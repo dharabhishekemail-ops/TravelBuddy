@@ -755,5 +755,8 @@
   "lostStepPolice": "Denuncialo alla stazione di polizia più vicina e chiedi il numero della denuncia: banche e assicurazioni lo chiedono.",
   "lostStepPassport": "Se c'erano il passaporto o un documento d'identità, contatta l'ambasciata o il consolato del tuo paese per sostituirli.",
   "lostStepWallet": "I tuoi biglietti, abbonamenti e prenotazioni nel Portafoglio di TravelBuddy sono ancora su questo telefono.",
-  "tapKeepsPhoto": "La foto che hai mostrato viene conservata come originale."
+  "tapKeepsPhoto": "La foto che hai mostrato viene conservata come originale.",
+  "staysWho": "Ospiti",
+  "staysGuestCount": "{count, plural, =1{1 ospite} other{{count} ospiti}}",
+  "staysMissing": "Inserisci il nome dell'ospite per prenotare."
 }

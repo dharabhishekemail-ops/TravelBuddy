@@ -755,3 +755,6 @@ lostStepPolice,Step 3.,Report it at the nearest police station and ask for a rep
 lostStepPassport,Step 4.,"If your passport or ID was in it, contact your country's embassy or consulate for a replacement.","अगर उसमें आपका पासपोर्ट या पहचान पत्र था, तो नया बनवाने के लिए अपने देश के दूतावास या वाणिज्य दूतावास से संपर्क करें।",,
 lostStepWallet,"Step 5: the app's Wallet tab (use the tab's name), not the lost wallet.","Your tickets, passes and bookings in TravelBuddy's Wallet are still on this phone.","वॉलेट में आपके टिकट, पास और बुकिंग अब भी इस फ़ोन पर हैं।",,
 tapKeepsPhoto,"Line on the card that asks to save a ticket to the Wallet: the camera photo the traveler showed the guide is kept with it, to show at the gate.",The photo you showed is kept as the original.,"आपने जो फ़ोटो दिखाई, वह मूल के रूप में रखी जाती है।",,
+staysWho,Section heading on the hotel search form: who is staying (adults and children).,Guests,मेहमान,,
+staysGuestCount,"How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').","{count, plural, =1{1 guest} other{{count} guests}}","{count, plural, =1{1 मेहमान} other{{count} मेहमान}}",,
+staysMissing,Shown on the hotel checkout when the lead guest's given name or family name is missing.,Fill in the guest's name to book.,बुक करने के लिए मेहमान का नाम भरें।,,

@@ -755,5 +755,8 @@
   "lostStepPolice": "Trình báo ở đồn cảnh sát gần nhất và xin số biên bản: ngân hàng và công ty bảo hiểm sẽ hỏi.",
   "lostStepPassport": "Nếu hộ chiếu hoặc giấy tờ tùy thân ở trong đó, hãy liên hệ đại sứ quán hoặc lãnh sự quán của nước bạn để làm lại.",
   "lostStepWallet": "Vé, thẻ đi lại và đặt chỗ trong mục Ví của TravelBuddy vẫn còn trên điện thoại này.",
-  "tapKeepsPhoto": "Ảnh bạn đã cho xem được giữ làm bản gốc."
+  "tapKeepsPhoto": "Ảnh bạn đã cho xem được giữ làm bản gốc.",
+  "staysWho": "Khách",
+  "staysGuestCount": "{count, plural, other{{count} khách}}",
+  "staysMissing": "Điền tên của khách để đặt phòng."
 }

@@ -4661,6 +4661,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The photo you showed is kept as the original.'**
   String get tapKeepsPhoto;
+
+  /// Section heading on the hotel search form: who is staying (adults and children).
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get staysWho;
+
+  /// How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 guest} other{{count} guests}}'**
+  String staysGuestCount(int count);
+
+  /// Shown on the hotel checkout when the lead guest's given name or family name is missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the guest\'s name to book.'**
+  String get staysMissing;
 }
 
 class _AppLocalizationsDelegate
