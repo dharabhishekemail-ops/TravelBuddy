@@ -3595,4 +3595,187 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       'Nerede olduğunuz, yalnızca bunu paylaşılan bir geziye gösterdiğiniz sürece: konumunuz o geziyi paylaşan kişiler için TravelBuddy\'nin sunucusuna gider ve seçtiğiniz süre bitince, göstermeyi bırakınca ya da geziden ayrılınca silinir. Bir buluşma noktası, saatinden 3 saat sonra (saati yoksa bir gün sonra) silinir.';
+
+  @override
+  String get voteTitle => 'Grup kararları';
+
+  @override
+  String get voteRowNote => 'Gruba sorun, herkes kendi telefonundan oy versin';
+
+  @override
+  String get voteNone =>
+      'Grup için henüz bir soru yok. Bir soru sorun, herkes kendi telefonundan oy versin.';
+
+  @override
+  String get voteAsk => 'Gruba sor';
+
+  @override
+  String get voteAskNew => 'Yeni bir şey sor';
+
+  @override
+  String voteAskedBy(String name) {
+    return 'Soran: $name';
+  }
+
+  @override
+  String get voteAskedByYou => 'Soran: siz';
+
+  @override
+  String voteClosesAt(String time) {
+    return 'Oylamanın bitişi: $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => 'Biri oyları sayana kadar açık';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return 'Sayan: $name, saat $time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return 'Kapanış: $time';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return 'Karar: $option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return 'Eşitlik: $options';
+  }
+
+  @override
+  String get voteNoVotes => 'Kimse oy vermedi';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return 'Verilen oy: $voted / $total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return 'Henüz oy vermeyenler: $names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oy',
+      zero: 'Oy yok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return 'Sayıma katılmıyor · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name: $need';
+  }
+
+  @override
+  String get voteYourChoice => 'Sizin oyunuz';
+
+  @override
+  String get voteWithdraw => 'Oyumu geri al';
+
+  @override
+  String get voteCount => 'Oyları şimdi say';
+
+  @override
+  String get voteNeedsTitle => 'Grup seçimleri için ihtiyaçlar';
+
+  @override
+  String get voteNeedsNote =>
+      'Bu geziyi paylaştığınız kişiler bunları görür. Bunlara uygun olmadığı işaretlenen bir seçenek sayıma katılmaz.';
+
+  @override
+  String get needStepFree => 'Basamaksız erişim';
+
+  @override
+  String get needVegetarian => 'Vejetaryen';
+
+  @override
+  String get needVegan => 'Vegan';
+
+  @override
+  String get needHalal => 'Helal';
+
+  @override
+  String get needGlutenFree => 'Glütensiz';
+
+  @override
+  String get voteChanged => 'Siz bakarken oylama değişti. En son hali bu.';
+
+  @override
+  String get voteStillOpen =>
+      'Başka birinin sorusu hâlâ açık. Önce onu sayın ya da kapanmasını bekleyin.';
+
+  @override
+  String get voteNewTitle => 'Gruba sor';
+
+  @override
+  String get voteNewQuestion => 'Soru';
+
+  @override
+  String get voteNewQuestionHint => 'Örneğin: bu akşam nerede yiyelim?';
+
+  @override
+  String get voteNewOptions => 'Seçenekler';
+
+  @override
+  String voteNewOption(int n) {
+    return 'Seçenek $n';
+  }
+
+  @override
+  String get voteNewRemove => 'Bu seçeneği kaldır';
+
+  @override
+  String get voteNewDoesNotSuit => 'Uygun değil:';
+
+  @override
+  String get voteNewNeedQuestion => 'Soruyu yazın, en fazla 120 karakter.';
+
+  @override
+  String get voteNewNeedOptions =>
+      'En az iki farklı seçenek yazın, her biri en fazla 80 karakter.';
+
+  @override
+  String get voteNewAdd => 'Seçenek ekle';
+
+  @override
+  String get voteNewOpenFor => 'Oylamanın bitişi';
+
+  @override
+  String get voteForCounted => 'Sayılınca';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return '$minutes dakika sonra';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return '$hours saat sonra';
+  }
+
+  @override
+  String get voteNewSend => 'Gruba gönder';
+
+  @override
+  String get privacyGroupVote =>
+      'Oylarınız ve grup seçimleri için ihtiyaçlarınız, yalnızca paylaşılan bir gezide: o geziyi paylaşan kişiler için TravelBuddy sunucusuna gider. Bir oylama sayıldıktan bir gün sonra silinir; ihtiyaçlarınız, onları değiştirdiğinizde, geziden ayrıldığınızda ya da geziyle birlikte.';
+
+  @override
+  String get tapAskGroup => 'Gruptan oy iste';
 }

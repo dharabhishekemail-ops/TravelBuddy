@@ -14,6 +14,8 @@ import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart' show weighted;
 import '../widgets/tb_notice.dart';
 import '../widgets/tb_rows.dart';
+import 'group_vote.dart';
+import 'group_vote_screen.dart';
 import 'group_where.dart';
 import 'group_where_screen.dart';
 import 'models.dart';
@@ -49,6 +51,7 @@ String groupTroubleText(AppLocalizations l, GroupTrouble t) => switch (t) {
   GroupTrouble.limit => l.groupLimit,
   GroupTrouble.busy => l.groupBusy,
   GroupTrouble.rejected => l.groupFailed,
+  GroupTrouble.voteChanged => l.voteChanged,
 };
 
 /// What the traveller sees of one shared trip on the trip card: who it is
@@ -602,6 +605,33 @@ class _SharedTripScreenState extends State<SharedTripScreen> {
             );
           },
         ),
+      // GRP-04: the group's vote.
+      if (groupVote != null) ...[
+        const SizedBox(height: TbSpace.gap),
+        ListenableBuilder(
+          listenable: groupVote!,
+          builder: (context, _) {
+            final p = groupVote!.last(widget.tripId)?.poll;
+            return TbRowGroup(
+              children: [
+                TbRow(
+                  key: const Key('group-vote'),
+                  icon: Icons.how_to_vote_outlined,
+                  title: l.voteTitle,
+                  subtitle: p == null
+                      ? l.voteRowNote
+                      : '${p.question} · ${p.closed ? voteResultText(l, p) : l.voteProgress(link.members.length - p.waiting.length, link.members.length)}',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => GroupVoteScreen(tripId: widget.tripId),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ],
       const SizedBox(height: TbSpace.section),
       _heading(theme, l.groupMembers),
       TbRowGroup(

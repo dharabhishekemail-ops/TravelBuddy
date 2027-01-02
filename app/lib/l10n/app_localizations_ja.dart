@@ -3468,4 +3468,183 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       '居場所（共有した旅行に表示している間だけ）：位置情報はその旅行を共有している人のためにTravelBuddyのサーバーに送られ、選んだ時間が終わったとき、表示をやめたとき、旅行から抜けたときに削除されます。集合場所は集合時刻の3時間後（時刻がなければ1日後）に削除されます。';
+
+  @override
+  String get voteTitle => 'グループで決める';
+
+  @override
+  String get voteRowNote => 'グループに質問すると、みんなが自分の電話から投票できます';
+
+  @override
+  String get voteNone => 'グループへの質問はまだありません。質問すると、みんなが自分の電話から投票できます。';
+
+  @override
+  String get voteAsk => 'グループに聞く';
+
+  @override
+  String get voteAskNew => '別のことを聞く';
+
+  @override
+  String voteAskedBy(String name) {
+    return '質問:$nameさん';
+  }
+
+  @override
+  String get voteAskedByYou => '質問:あなた';
+
+  @override
+  String voteClosesAt(String time) {
+    return '投票の締め切り $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => '誰かが集計するまで受付中';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return '集計:$nameさん($time)';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return '$timeに締め切り';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return '決定:$option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return '同数:$options';
+  }
+
+  @override
+  String get voteNoVotes => '投票はありませんでした';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return '投票済み:$total人中$voted人';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return '未投票:$names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count票',
+      zero: '0票',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return '集計の対象外 · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name:$need';
+  }
+
+  @override
+  String get voteYourChoice => 'あなたの票';
+
+  @override
+  String get voteWithdraw => '自分の票を取り消す';
+
+  @override
+  String get voteCount => '今すぐ集計する';
+
+  @override
+  String get voteNeedsTitle => 'グループで選ぶときの条件';
+
+  @override
+  String get voteNeedsNote => 'この旅行を共有している人に表示されます。合わないと示された選択肢は集計の対象外になります。';
+
+  @override
+  String get needStepFree => '段差なし';
+
+  @override
+  String get needVegetarian => 'ベジタリアン';
+
+  @override
+  String get needVegan => 'ヴィーガン';
+
+  @override
+  String get needHalal => 'ハラール';
+
+  @override
+  String get needGlutenFree => 'グルテンフリー';
+
+  @override
+  String get voteChanged => '見ている間に投票が変わりました。これが最新の状態です。';
+
+  @override
+  String get voteStillOpen => 'ほかの人の質問がまだ受付中です。先に集計するか、締め切りまでお待ちください。';
+
+  @override
+  String get voteNewTitle => 'グループに聞く';
+
+  @override
+  String get voteNewQuestion => '質問';
+
+  @override
+  String get voteNewQuestionHint => '例:今夜はどこで食べる?';
+
+  @override
+  String get voteNewOptions => '選択肢';
+
+  @override
+  String voteNewOption(int n) {
+    return '選択肢 $n';
+  }
+
+  @override
+  String get voteNewRemove => 'この選択肢を削除';
+
+  @override
+  String get voteNewDoesNotSuit => '合わない条件:';
+
+  @override
+  String get voteNewNeedQuestion => '質問を120文字以内で書いてください。';
+
+  @override
+  String get voteNewNeedOptions => '異なる選択肢を2つ以上、それぞれ80文字以内で書いてください。';
+
+  @override
+  String get voteNewAdd => '選択肢を追加';
+
+  @override
+  String get voteNewOpenFor => '投票の締め切り';
+
+  @override
+  String get voteForCounted => '集計したとき';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return '$minutes分後';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return '$hours時間後';
+  }
+
+  @override
+  String get voteNewSend => 'グループに送る';
+
+  @override
+  String get privacyGroupVote =>
+      'あなたの票と、グループで選ぶときの条件(共有した旅行のみ):その旅行を共有している人のために TravelBuddy のサーバーに送られます。投票は集計の1日後に、条件は変更したとき、旅行から抜けたとき、または旅行と一緒に削除されます。';
+
+  @override
+  String get tapAskGroup => 'グループに投票してもらう';
 }

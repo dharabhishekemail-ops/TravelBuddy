@@ -3585,4 +3585,189 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       'Vị trí của bạn, chỉ khi bạn cho một chuyến đi chung thấy: vị trí của bạn được gửi đến máy chủ của TravelBuddy cho những người cùng chia sẻ chuyến đi đó, và bị xóa khi hết thời gian bạn chọn, khi bạn ngừng hoặc khi bạn rời chuyến đi. Điểm hẹn bị xóa 3 giờ sau giờ hẹn (một ngày nếu không có giờ hẹn).';
+
+  @override
+  String get voteTitle => 'Quyết định của nhóm';
+
+  @override
+  String get voteRowNote =>
+      'Hỏi cả nhóm, mỗi người bình chọn từ điện thoại của mình';
+
+  @override
+  String get voteNone =>
+      'Chưa có câu hỏi nào cho nhóm. Hãy hỏi một câu, mỗi người sẽ bình chọn từ điện thoại của mình.';
+
+  @override
+  String get voteAsk => 'Hỏi cả nhóm';
+
+  @override
+  String get voteAskNew => 'Hỏi điều khác';
+
+  @override
+  String voteAskedBy(String name) {
+    return '$name hỏi';
+  }
+
+  @override
+  String get voteAskedByYou => 'Bạn hỏi';
+
+  @override
+  String voteClosesAt(String time) {
+    return 'Bình chọn kết thúc lúc $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => 'Mở cho đến khi có người đếm phiếu';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return '$name đếm lúc $time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return 'Kết thúc lúc $time';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return 'Đã quyết: $option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return 'Hòa: $options';
+  }
+
+  @override
+  String get voteNoVotes => 'Không ai bình chọn';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return 'Đã bình chọn: $voted/$total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return 'Chưa bình chọn: $names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phiếu',
+      zero: 'Chưa có phiếu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return 'Không tính · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name: $need';
+  }
+
+  @override
+  String get voteYourChoice => 'Phiếu của bạn';
+
+  @override
+  String get voteWithdraw => 'Rút phiếu của tôi';
+
+  @override
+  String get voteCount => 'Đếm phiếu ngay';
+
+  @override
+  String get voteNeedsTitle => 'Nhu cầu khi nhóm lựa chọn';
+
+  @override
+  String get voteNeedsNote =>
+      'Những người cùng chia sẻ chuyến đi này với bạn sẽ thấy. Lựa chọn được đánh dấu là không phù hợp sẽ không được tính.';
+
+  @override
+  String get needStepFree => 'Lối đi không bậc thang';
+
+  @override
+  String get needVegetarian => 'Ăn chay';
+
+  @override
+  String get needVegan => 'Thuần chay';
+
+  @override
+  String get needHalal => 'Halal';
+
+  @override
+  String get needGlutenFree => 'Không gluten';
+
+  @override
+  String get voteChanged =>
+      'Cuộc bình chọn đã thay đổi trong lúc bạn xem. Đây là bản mới nhất.';
+
+  @override
+  String get voteStillOpen =>
+      'Câu hỏi của người khác vẫn đang mở. Hãy đếm phiếu trước, hoặc chờ đến khi kết thúc.';
+
+  @override
+  String get voteNewTitle => 'Hỏi cả nhóm';
+
+  @override
+  String get voteNewQuestion => 'Câu hỏi';
+
+  @override
+  String get voteNewQuestionHint => 'Ví dụ: tối nay ăn ở đâu?';
+
+  @override
+  String get voteNewOptions => 'Lựa chọn';
+
+  @override
+  String voteNewOption(int n) {
+    return 'Lựa chọn $n';
+  }
+
+  @override
+  String get voteNewRemove => 'Bỏ lựa chọn này';
+
+  @override
+  String get voteNewDoesNotSuit => 'Không phù hợp:';
+
+  @override
+  String get voteNewNeedQuestion => 'Viết câu hỏi, tối đa 120 ký tự.';
+
+  @override
+  String get voteNewNeedOptions =>
+      'Viết ít nhất hai lựa chọn khác nhau, mỗi lựa chọn tối đa 80 ký tự.';
+
+  @override
+  String get voteNewAdd => 'Thêm lựa chọn';
+
+  @override
+  String get voteNewOpenFor => 'Bình chọn kết thúc';
+
+  @override
+  String get voteForCounted => 'Khi đếm phiếu';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return 'Sau $minutes phút';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return 'Sau $hours giờ';
+  }
+
+  @override
+  String get voteNewSend => 'Gửi cho nhóm';
+
+  @override
+  String get privacyGroupVote =>
+      'Phiếu của bạn và nhu cầu của bạn khi nhóm lựa chọn, chỉ trong chuyến đi chia sẻ: được gửi đến máy chủ của TravelBuddy cho những người cùng chia sẻ chuyến đi đó. Cuộc bình chọn bị xóa một ngày sau khi đếm; nhu cầu của bạn bị xóa khi bạn đổi, khi bạn rời chuyến đi hoặc cùng với chuyến đi.';
+
+  @override
+  String get tapAskGroup => 'Đề nghị nhóm bình chọn';
 }

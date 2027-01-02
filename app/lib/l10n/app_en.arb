@@ -5002,5 +5002,276 @@
   "privacyGroupLocation": "Where you are, only while you show it to a shared trip: your position goes to TravelBuddy's server for the people sharing that trip, and is deleted when the time you chose ends, when you stop or when you leave the trip. A meeting point is deleted 3 hours after its time (a day if it has none).",
   "@privacyGroupLocation": {
     "description": "Privacy page: what showing one's position to a shared trip stores on the server."
+  },
+  "voteTitle": "Group decisions",
+  "@voteTitle": {
+    "description": "Sharing page: row and page title for the group's votes."
+  },
+  "voteRowNote": "Ask the group, and everyone votes from their own phone",
+  "@voteRowNote": {
+    "description": "Sharing page: note under the row when there is no vote."
+  },
+  "voteNone": "No question for the group yet. Ask one, and everyone votes from their own phone.",
+  "@voteNone": {
+    "description": "Group decisions: no vote yet."
+  },
+  "voteAsk": "Ask the group",
+  "@voteAsk": {
+    "description": "Group decisions: button that starts a new question."
+  },
+  "voteAskNew": "Ask something new",
+  "@voteAskNew": {
+    "description": "Group decisions: button that replaces the question with a new one."
+  },
+  "voteAskedBy": "Asked by {name}",
+  "@voteAskedBy": {
+    "description": "Group decisions: who asked the question.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "voteAskedByYou": "Asked by you",
+  "@voteAskedByYou": {
+    "description": "Group decisions: the traveller asked the question."
+  },
+  "voteClosesAt": "Votes close at {time}",
+  "@voteClosesAt": {
+    "description": "Group decisions: when voting ends; time is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voteOpenUntilCounted": "Open until someone counts the votes",
+  "@voteOpenUntilCounted": {
+    "description": "Group decisions: the vote has no closing time."
+  },
+  "voteCountedBy": "Counted by {name} at {time}",
+  "@voteCountedBy": {
+    "description": "Group decisions: who ended the vote and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voteClosedAt": "Closed at {time}",
+  "@voteClosedAt": {
+    "description": "Group decisions: the vote ended on its time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "voteDecided": "Decided: {option}",
+  "@voteDecided": {
+    "description": "Group decisions: the option with the most votes.",
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "voteTie": "A tie: {options}",
+  "@voteTie": {
+    "description": "Group decisions: options level on votes; options are names separated by dots.",
+    "placeholders": {
+      "options": {
+        "type": "String"
+      }
+    }
+  },
+  "voteNoVotes": "Nobody voted",
+  "@voteNoVotes": {
+    "description": "Group decisions: the vote ended with no votes."
+  },
+  "voteProgress": "Votes in: {voted} of {total}",
+  "@voteProgress": {
+    "description": "Group decisions: how many members have voted.",
+    "placeholders": {
+      "voted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "voteWaitingFor": "Still to vote: {names}",
+  "@voteWaitingFor": {
+    "description": "Group decisions: members who have not voted; names separated by commas.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "voteVotes": "{count, plural, =0{No votes} =1{1 vote} other{{count} votes}}",
+  "@voteVotes": {
+    "description": "Group decisions: votes for one option.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voteRuledOut": "Left out of the count · {reasons}",
+  "@voteRuledOut": {
+    "description": "Group decisions: an option that does not meet a member's need; reasons are like 'Rita: Step-free access'.",
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "voteNeedReason": "{name}: {need}",
+  "@voteNeedReason": {
+    "description": "Group decisions: whose need an option does not meet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "voteYourChoice": "Your vote",
+  "@voteYourChoice": {
+    "description": "Group decisions: the option the traveller voted for."
+  },
+  "voteWithdraw": "Take back my vote",
+  "@voteWithdraw": {
+    "description": "Group decisions: button."
+  },
+  "voteCount": "Count the votes now",
+  "@voteCount": {
+    "description": "Group decisions: button that ends the vote."
+  },
+  "voteNeedsTitle": "Needs for group choices",
+  "@voteNeedsTitle": {
+    "description": "Group decisions: heading of the traveller's declared needs."
+  },
+  "voteNeedsNote": "The people you share this trip with see these. An option marked as not meeting them is left out of the count.",
+  "@voteNeedsNote": {
+    "description": "Group decisions: what declaring a need does."
+  },
+  "needStepFree": "Step-free access",
+  "@needStepFree": {
+    "description": "A need: no stairs or steps."
+  },
+  "needVegetarian": "Vegetarian",
+  "@needVegetarian": {
+    "description": "A need: vegetarian food."
+  },
+  "needVegan": "Vegan",
+  "@needVegan": {
+    "description": "A need: vegan food."
+  },
+  "needHalal": "Halal",
+  "@needHalal": {
+    "description": "A need: halal food."
+  },
+  "needGlutenFree": "Gluten-free",
+  "@needGlutenFree": {
+    "description": "A need: gluten-free food."
+  },
+  "voteChanged": "The vote changed while you were on it. This is the latest.",
+  "@voteChanged": {
+    "description": "Group decisions: someone else changed the vote first."
+  },
+  "voteStillOpen": "Someone else's question is still open. Count it first, or wait until it closes.",
+  "@voteStillOpen": {
+    "description": "Ask the group: another member's vote is still open."
+  },
+  "voteNewTitle": "Ask the group",
+  "@voteNewTitle": {
+    "description": "Page title: a new question for the group."
+  },
+  "voteNewQuestion": "Question",
+  "@voteNewQuestion": {
+    "description": "Ask the group: field label."
+  },
+  "voteNewQuestionHint": "For example: where shall we eat tonight?",
+  "@voteNewQuestionHint": {
+    "description": "Ask the group: example question."
+  },
+  "voteNewOptions": "Options",
+  "@voteNewOptions": {
+    "description": "Ask the group: heading."
+  },
+  "voteNewOption": "Option {n}",
+  "@voteNewOption": {
+    "description": "Ask the group: field label; n is 1, 2, 3...",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "voteNewRemove": "Remove this option",
+  "@voteNewRemove": {
+    "description": "Ask the group: button."
+  },
+  "voteNewDoesNotSuit": "Does not suit:",
+  "@voteNewDoesNotSuit": {
+    "description": "Ask the group: label before the needs an option does not meet."
+  },
+  "voteNewNeedQuestion": "Write the question, up to 120 characters.",
+  "@voteNewNeedQuestion": {
+    "description": "Ask the group: the question is missing or too long."
+  },
+  "voteNewNeedOptions": "Write at least two different options, up to 80 characters each.",
+  "@voteNewNeedOptions": {
+    "description": "Ask the group: not enough options."
+  },
+  "voteNewAdd": "Add an option",
+  "@voteNewAdd": {
+    "description": "Ask the group: button."
+  },
+  "voteNewOpenFor": "Votes close",
+  "@voteNewOpenFor": {
+    "description": "Ask the group: heading of when voting ends."
+  },
+  "voteForCounted": "When counted",
+  "@voteForCounted": {
+    "description": "Ask the group: no closing time; the vote ends when someone counts it."
+  },
+  "voteForMinutes": "{minutes, plural, =1{In 1 minute} other{In {minutes} minutes}}",
+  "@voteForMinutes": {
+    "description": "Ask the group: voting ends after this long.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "voteForHours": "{hours, plural, =1{In 1 hour} other{In {hours} hours}}",
+  "@voteForHours": {
+    "description": "Ask the group: voting ends after this long.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "voteNewSend": "Send to the group",
+  "@voteNewSend": {
+    "description": "Ask the group: button."
+  },
+  "privacyGroupVote": "Your votes and your needs for group choices, only in a shared trip: they go to TravelBuddy's server for the people sharing that trip. A vote is deleted a day after it is counted; your needs when you change them, when you leave the trip or with the trip.",
+  "@privacyGroupVote": {
+    "description": "Privacy page: what votes and declared needs store on the server."
+  },
+  "tapAskGroup": "Ask the group to vote",
+  "@tapAskGroup": {
+    "description": "Confirmation card: Lina wants to ask the group a question."
   }
 }

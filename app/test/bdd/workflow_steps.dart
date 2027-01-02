@@ -161,6 +161,23 @@ Future<Map<String, Object?>> _ritaSees() => _groups!.call('sync', {
   'changes': const <Object>[],
 });
 
+/// Swipes down, as a person does, until [key] (above) is on the screen.
+Future<void> _showAbove(WidgetTester t, Key key) async {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  for (
+    var i = 0;
+    i < 10 && find.byKey(key).hitTestable().evaluate().isEmpty;
+    i++
+  ) {
+    await t.dragFrom(
+      Offset(size.width / 2, size.height * 0.4),
+      const Offset(0, 240),
+    );
+    await t.pumpAndSettle();
+  }
+  await _show(t, key);
+}
+
 DateTime _serverNow() =>
     DateTime.fromMillisecondsSinceEpoch(_groups!.now, isUtc: true);
 
@@ -357,6 +374,111 @@ final groupSteps = <StepDef>[
   StepDef(RegExp(r'^I stop showing where I am$'), (t, a) async {
     await _tap(t, const Key('where-stop'));
     await _show(t, const Key('where-not-showing'));
+  }),
+  StepDef(
+    RegExp(
+      r'^Rita declares that she needs step-free access for group choices$',
+    ),
+    (t, a) async {
+      groupVote = GroupVoteService(sync: groupSync!, now: _serverNow);
+      await _groups!.call('vote', {
+        ..._ritaAccess(),
+        'op': 'needs',
+        'needs': ['stepFree'],
+      });
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^Lina proposes asking the group "(.+)" between three restaurants '
+      r'open now, one of them not step-free, and I tap to send it$',
+    ),
+    (t, a) async {
+      final args = {
+        'question': a[0],
+        'options': ['Izakaya Torikizoku', 'Ippudo Nishiki', 'Shigetsu'],
+        'notes': [
+          'Open till 23:00 · 6 min walk',
+          'Open till 22:00 · 4 min walk',
+          'Open till 21:00 · 12 min walk',
+        ],
+        'notSuitableFor': ['stepFree', '', ''],
+        'closesInMinutes': 60,
+      };
+      final asked = await actions(t)
+          .invoke('group.askVote', args, origin: ActionOrigin.model);
+      expect(asked, isA<ActionNeedsTap>());
+      expect(
+        _groups!.groups.values.single.poll,
+        isNull,
+        reason: 'nothing reaches the group before the tap',
+      );
+      await actions(t).invoke(
+        'group.askVote',
+        args,
+        origin: ActionOrigin.model,
+        confirmationId: (asked as ActionNeedsTap).confirmation.id,
+      );
+      await t.pumpAndSettle();
+      expect(find.byType(GroupVoteScreen), findsOneWidget);
+      expect(find.text(a[0]), findsOneWidget);
+    },
+  ),
+  StepDef(
+    RegExp(
+      r"^the not step-free restaurant is left out of the count, saying it is "
+      r"Rita's need$",
+    ),
+    (t, a) async {
+      await _show(t, const Key('vote-option-0'));
+      expect(
+        find.text('Left out of the count · Rita: Step-free access'),
+        findsOneWidget,
+      );
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^Rita votes for "(.+)" on her phone and I vote for "(.+)" on the page$',
+    ),
+    (t, a) async {
+      final p = groupVote!.last(w.trips.active!.id)!.poll!;
+      int index(String label) => p.options.indexWhere((o) => o.label == label);
+      await _groups!.call('vote', {
+        ..._ritaAccess(),
+        'op': 'cast',
+        'pollId': p.id,
+        'option': index(a[0]),
+      });
+      await _tap(t, Key('vote-option-${index(a[1])}'));
+    },
+  ),
+  StepDef(RegExp(r'^I count the votes$'), (t, a) async {
+    await _tap(t, const Key('vote-count'));
+  }),
+  StepDef(RegExp(r'^the page shows each vote and "(.+)"$'), (t, a) async {
+    await _showAbove(t, const Key('vote-result'));
+    expect(find.text(a[0]), findsOneWidget);
+    await _show(t, const Key('vote-option-2'));
+    expect(
+      find.text('2 votes · Rita, Nusrat (you) · Your vote'),
+      findsOneWidget,
+    );
+  }),
+  StepDef(RegExp(r'^Lina announces only the winner the screen shows$'), (
+    t,
+    a,
+  ) async {
+    final o = await actions(t)
+        .invoke('group.vote', const {}, origin: ActionOrigin.model);
+    await t.pumpAndSettle();
+    final vote = (o as ActionDone).facts['vote']! as Map;
+    final result = vote['result']! as Map;
+    // She is handed the server's count, not the ballots to count herself.
+    expect(result['decided'], 'Shigetsu');
+    expect(result['tiedBetween'], isEmpty);
+    await _showAbove(t, const Key('vote-result'));
+    expect(find.text('Decided: ${result['decided']}'), findsOneWidget);
   }),
   StepDef(RegExp(r'^Rita no longer sees where I am$'), (t, a) async {
     final seen = await _groups!.call('where', _ritaAccess());
@@ -2533,11 +2655,13 @@ final workflowSteps = <StepDef>[
       // (delete everything takes this phone out of it first) and is deleted
       // when the last one leaves or 30 days after the trip; with it, the
       // positions members chose to show and the meeting point (GRP-03),
-      // each deleted when its time ends.
+      // each deleted when its time ends; the group's vote and members'
+      // needs for group choices (GRP-04), gone a day after the count, on
+      // leaving or with the trip.
       const stored = {
         'limits.js': {'usage'},
         'checkin.js': {'contact', 'stopToken', 'checkin'},
-        'group.js': {'group', 'where'},
+        'group.js': {'group', 'where', 'vote'},
       };
       for (final f in Directory('../worker/src').listSync().whereType<File>()) {
         if (!f.path.endsWith('.js')) continue;

@@ -332,3 +332,129 @@ test('GRP-03: inputs are checked; switched off, nobody starts showing a position
   assert.equal(r.status, 200);
   assert.deepEqual(r.json.positions, []);
 });
+
+// GRP-04: group decisions.
+const dinner = {
+  question: 'Dinner tonight?',
+  options: [
+    { label: 'Izakaya Torikizoku', note: 'Open till 23:00 · 6 min walk', fails: ['stepFree'] },
+    { label: 'Ippudo Nishiki', note: 'Open till 22:00 · 4 min walk', fails: ['vegetarian'] },
+    { label: 'Shigetsu', note: 'Open till 21:00 · 12 min walk' },
+  ],
+};
+
+async function three(w) {
+  const g = await shared(w);
+  const c = await w.register();
+  const inv = await w.ask('/v1/group/invite', { ...g.A }, g.a);
+  const j = await w.ask('/v1/group/join', { name: 'Arjun', invite: inv.json.invite }, c);
+  const C = { groupId: j.json.groupId, memberId: j.json.memberId, secret: j.json.secret };
+  return { ...g, c, C };
+}
+
+test('GRP-04: votes are counted exactly; a declared need rules an option out with the reason; a tie is a tie',
+  async () => {
+    const w = world();
+    const { a, b, c, A, B, C } = await three(w);
+    const vote = (who, tok, body) => w.ask('/v1/group/vote', { ...who, ...body }, tok);
+    let r = await vote(B, b, { op: 'needs', needs: ['stepFree'] });
+    assert.equal(r.status, 200, JSON.stringify(r.json));
+    assert.deepEqual(r.json.needs, [{ id: B.memberId, name: 'Rita', needs: ['stepFree'] }]);
+    r = await vote(A, a, { op: 'open', poll: { ...dinner, closesAt: iso(NOW + HOUR) } });
+    assert.equal(r.status, 200, JSON.stringify(r.json));
+    const p = r.json.poll;
+    assert.equal(p.byName, 'Nusrat');
+    assert.equal(p.closed, false);
+    assert.deepEqual(p.options[0].ruledOut, [{ id: B.memberId, name: 'Rita', need: 'stepFree' }]);
+    assert.deepEqual(p.options[1].ruledOut, []);
+    // A vote for an option ruled out is refused; the others are counted, one each, and can change.
+    assert.equal((await vote(A, a, { op: 'cast', pollId: p.id, option: 0 })).json.error, 'group-vote-changed');
+    await vote(A, a, { op: 'cast', pollId: p.id, option: 1 });
+    await vote(B, b, { op: 'cast', pollId: p.id, option: 2 });
+    r = await vote(C, c, { op: 'cast', pollId: p.id, option: 1 });
+    assert.deepEqual(r.json.poll.result, { counted: 3, winner: 1, tied: [], waiting: [] });
+    assert.deepEqual(r.json.poll.options[1].votes.map((v) => v.name), ['Nusrat', 'Arjun']);
+    r = await vote(C, c, { op: 'cast', pollId: p.id, option: 2 });
+    assert.deepEqual(r.json.poll.result, { counted: 3, winner: 2, tied: [], waiting: [] });
+    // Withdrawn: that member is waiting again, and two options are level.
+    r = await vote(B, b, { op: 'cast', pollId: p.id, option: null });
+    assert.deepEqual(r.json.poll.result, { counted: 2, winner: null, tied: [1, 2],
+      waiting: [{ id: B.memberId, name: 'Rita' }] });
+    // A need declared after a vote was cast: that vote stops counting.
+    await vote(B, b, { op: 'cast', pollId: p.id, option: 2 });
+    r = await vote(A, a, { op: 'needs', needs: ['vegetarian', 'stepFree'] });
+    assert.deepEqual(r.json.needs.find((n) => n.name === 'Nusrat').needs, ['stepFree', 'vegetarian']);
+    r = await vote(B, b, {});
+    assert.deepEqual(r.json.poll.options[1].ruledOut.map((x) => x.name), ['Nusrat']);
+    assert.deepEqual(r.json.poll.result, { counted: 2, winner: 2, tied: [],
+      waiting: [{ id: A.memberId, name: 'Nusrat' }] });
+    // Counted by a member: no more votes; everyone reads who counted it.
+    r = await vote(B, b, { op: 'close', pollId: p.id });
+    assert.equal(r.json.poll.closed, true);
+    assert.equal(r.json.poll.closedByName, 'Rita');
+    assert.equal((await vote(A, a, { op: 'cast', pollId: p.id, option: 2 })).json.error, 'group-vote-changed');
+    assert.equal((await vote(C, c, {})).json.poll.result.winner, 2);
+  });
+
+test('GRP-04: one open vote at a time; it closes on its time and goes a day later; leaving takes needs and vote away',
+  async () => {
+    const w = world();
+    const { a, b, A, B } = await shared(w);
+    const vote = (who, tok, body) => w.ask('/v1/group/vote', { ...who, ...body }, tok);
+    const p = (await vote(A, a, { op: 'open', poll: { ...dinner, closesAt: iso(NOW + HOUR) } })).json.poll;
+    // Nobody else replaces an open vote; the one who asked can.
+    assert.equal((await vote(B, b, { op: 'open', poll: dinner })).json.error, 'group-vote-changed');
+    const p2 = (await vote(A, a, { op: 'open', poll: { ...dinner, closesAt: iso(NOW + HOUR) } })).json.poll;
+    assert.notEqual(p2.id, p.id);
+    assert.equal((await vote(B, b, { op: 'cast', pollId: p.id, option: 2 })).json.error, 'group-vote-changed');
+    await vote(B, b, { op: 'cast', pollId: p2.id, option: 2 });
+    await vote(B, b, { op: 'needs', needs: ['halal'] });
+    // Its time passes: counted, with nobody's hand on it.
+    w.now += HOUR;
+    let r = await vote(A, a, {});
+    assert.equal(r.json.poll.closed, true);
+    assert.equal(r.json.poll.closedAt, iso(NOW + HOUR));
+    assert.equal(r.json.poll.closedByName, null);
+    assert.equal(r.json.poll.result.winner, 2);
+    // Then anyone may ask something new.
+    assert.equal((await vote(B, b, { op: 'open', poll: dinner })).status, 200);
+    await vote(B, b, { op: 'close', pollId: (await vote(B, b, {})).json.poll.id });
+    // A day after it was counted, it is gone.
+    w.now += 24 * HOUR + 1;
+    await w.env.GROUPS.tick();
+    assert.equal((await vote(A, a, {})).json.poll, null);
+    // Leaving takes a member's needs and vote.
+    const p3 = (await vote(A, a, { op: 'open', poll: dinner })).json.poll;
+    await vote(B, b, { op: 'cast', pollId: p3.id, option: 0 });
+    await w.ask('/v1/group/leave', { ...B }, b);
+    r = await vote(A, a, {});
+    assert.deepEqual(r.json.needs, []);
+    assert.deepEqual(r.json.poll.options[0].votes, []);
+    assert.equal((await vote(B, b, {})).json.error, 'group-gone');
+  });
+
+test('GRP-04: inputs are checked; switched off, nobody opens a vote, but reading, voting and counting work',
+  async () => {
+    const w = world();
+    const { a, A } = await shared(w);
+    const err = async (body) => (await w.ask('/v1/group/vote', { ...A, ...body }, a)).json.error;
+    const opt = (label) => ({ label });
+    assert.equal(await err({ op: 'open', poll: { question: 'Q', options: [opt('One')] } }), 'bad-group');
+    assert.equal(await err({ op: 'open', poll: { question: 'Q', options: [1, 2, 3, 4, 5, 6, 7].map((n) => opt(`O${n}`)) } }),
+      'bad-group');
+    assert.equal(await err({ op: 'open', poll: { question: '', options: [opt('A'), opt('B')] } }), 'bad-group');
+    assert.equal(await err({ op: 'open', poll: { question: 'Q', options: [opt('Same'), opt('same')] } }), 'bad-group');
+    assert.equal(await err({ op: 'open', poll: { question: 'Q', options: [opt('A'), { label: 'B', fails: ['nuts'] }] } }),
+      'bad-group');
+    assert.equal(await err({ op: 'open', poll: { question: 'Q', options: [opt('A'), opt('B')],
+      closesAt: iso(w.now + 3 * 86400000) } }), 'bad-group');
+    assert.equal(await err({ op: 'needs', needs: ['kosher'] }), 'bad-group');
+    assert.equal(await err({ op: 'cast', pollId: 'x', option: 0 }), 'bad-group');
+    assert.equal(await err({ op: 'shout' }), 'bad-group');
+    const p = (await w.ask('/v1/group/vote', { ...A, op: 'open', poll: dinner }, a)).json.poll;
+    w.env.GROUPS_ENABLED = 'false';
+    assert.equal(await err({ op: 'open', poll: dinner }), 'group-off');
+    const r = await w.ask('/v1/group/vote', { ...A, op: 'cast', pollId: p.id, option: 2 }, a);
+    assert.equal(r.status, 200);
+    assert.equal((await w.ask('/v1/group/vote', { ...A, op: 'close', pollId: p.id }, a)).json.poll.result.winner, 2);
+  });

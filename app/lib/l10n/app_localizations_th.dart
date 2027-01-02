@@ -3567,4 +3567,188 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       'ตำแหน่งของคุณ เฉพาะตอนที่คุณแสดงให้ทริปที่แชร์เห็น: ตำแหน่งจะไปยังเซิร์ฟเวอร์ของ TravelBuddy สำหรับคนที่แชร์ทริปนั้น และถูกลบเมื่อหมดเวลาที่คุณเลือก เมื่อคุณหยุด หรือเมื่อคุณออกจากทริป จุดนัดพบจะถูกลบ 3 ชั่วโมงหลังเวลานัด (หนึ่งวันถ้าไม่มีเวลานัด)';
+
+  @override
+  String get voteTitle => 'การตัดสินใจของกลุ่ม';
+
+  @override
+  String get voteRowNote => 'ถามกลุ่ม แล้วทุกคนโหวตจากโทรศัพท์ของตัวเอง';
+
+  @override
+  String get voteNone =>
+      'ยังไม่มีคำถามสำหรับกลุ่ม ถามสักข้อ แล้วทุกคนจะโหวตจากโทรศัพท์ของตัวเอง';
+
+  @override
+  String get voteAsk => 'ถามกลุ่ม';
+
+  @override
+  String get voteAskNew => 'ถามเรื่องใหม่';
+
+  @override
+  String voteAskedBy(String name) {
+    return 'ถามโดย $name';
+  }
+
+  @override
+  String get voteAskedByYou => 'ถามโดยคุณ';
+
+  @override
+  String voteClosesAt(String time) {
+    return 'ปิดโหวตเวลา $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => 'เปิดจนกว่าจะมีคนนับคะแนน';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return 'นับโดย $name เวลา $time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return 'ปิดเวลา $time';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return 'ได้ข้อสรุป: $option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return 'คะแนนเท่ากัน: $options';
+  }
+
+  @override
+  String get voteNoVotes => 'ไม่มีใครโหวต';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return 'โหวตแล้ว: $voted จาก $total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return 'ยังไม่ได้โหวต: $names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count โหวต',
+      zero: 'ยังไม่มีโหวต',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return 'ไม่นับคะแนน · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name: $need';
+  }
+
+  @override
+  String get voteYourChoice => 'โหวตของคุณ';
+
+  @override
+  String get voteWithdraw => 'ถอนโหวตของฉัน';
+
+  @override
+  String get voteCount => 'นับคะแนนตอนนี้';
+
+  @override
+  String get voteNeedsTitle => 'ความต้องการสำหรับการเลือกของกลุ่ม';
+
+  @override
+  String get voteNeedsNote =>
+      'คนที่คุณแชร์ทริปนี้ด้วยจะเห็นข้อมูลนี้ ตัวเลือกที่ระบุว่าไม่เหมาะจะไม่ถูกนับ';
+
+  @override
+  String get needStepFree => 'ไม่มีขั้นบันได';
+
+  @override
+  String get needVegetarian => 'มังสวิรัติ';
+
+  @override
+  String get needVegan => 'วีแกน';
+
+  @override
+  String get needHalal => 'ฮาลาล';
+
+  @override
+  String get needGlutenFree => 'ปลอดกลูเตน';
+
+  @override
+  String get voteChanged =>
+      'การโหวตเปลี่ยนไประหว่างที่คุณดูอยู่ นี่คือข้อมูลล่าสุด';
+
+  @override
+  String get voteStillOpen =>
+      'คำถามของคนอื่นยังเปิดอยู่ นับคะแนนก่อน หรือรอจนกว่าจะปิด';
+
+  @override
+  String get voteNewTitle => 'ถามกลุ่ม';
+
+  @override
+  String get voteNewQuestion => 'คำถาม';
+
+  @override
+  String get voteNewQuestionHint => 'เช่น คืนนี้กินข้าวที่ไหนดี';
+
+  @override
+  String get voteNewOptions => 'ตัวเลือก';
+
+  @override
+  String voteNewOption(int n) {
+    return 'ตัวเลือกที่ $n';
+  }
+
+  @override
+  String get voteNewRemove => 'ลบตัวเลือกนี้';
+
+  @override
+  String get voteNewDoesNotSuit => 'ไม่เหมาะสำหรับ:';
+
+  @override
+  String get voteNewNeedQuestion => 'เขียนคำถาม ไม่เกิน 120 ตัวอักษร';
+
+  @override
+  String get voteNewNeedOptions =>
+      'เขียนตัวเลือกที่ต่างกันอย่างน้อยสองข้อ ข้อละไม่เกิน 80 ตัวอักษร';
+
+  @override
+  String get voteNewAdd => 'เพิ่มตัวเลือก';
+
+  @override
+  String get voteNewOpenFor => 'ปิดโหวต';
+
+  @override
+  String get voteForCounted => 'เมื่อนับคะแนน';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return 'ใน $minutes นาที';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return 'ใน $hours ชั่วโมง';
+  }
+
+  @override
+  String get voteNewSend => 'ส่งให้กลุ่ม';
+
+  @override
+  String get privacyGroupVote =>
+      'โหวตของคุณและความต้องการของคุณสำหรับการเลือกของกลุ่ม เฉพาะในทริปที่แชร์: จะส่งไปยังเซิร์ฟเวอร์ของ TravelBuddy สำหรับคนที่แชร์ทริปนั้น การโหวตจะถูกลบหนึ่งวันหลังนับคะแนน ส่วนความต้องการของคุณจะถูกลบเมื่อคุณเปลี่ยน ออกจากทริป หรือพร้อมกับทริป';
+
+  @override
+  String get tapAskGroup => 'ขอให้กลุ่มโหวต';
 }

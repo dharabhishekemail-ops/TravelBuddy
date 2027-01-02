@@ -5969,6 +5969,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where you are, only while you show it to a shared trip: your position goes to TravelBuddy\'s server for the people sharing that trip, and is deleted when the time you chose ends, when you stop or when you leave the trip. A meeting point is deleted 3 hours after its time (a day if it has none).'**
   String get privacyGroupLocation;
+
+  /// Sharing page: row and page title for the group's votes.
+  ///
+  /// In en, this message translates to:
+  /// **'Group decisions'**
+  String get voteTitle;
+
+  /// Sharing page: note under the row when there is no vote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the group, and everyone votes from their own phone'**
+  String get voteRowNote;
+
+  /// Group decisions: no vote yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No question for the group yet. Ask one, and everyone votes from their own phone.'**
+  String get voteNone;
+
+  /// Group decisions: button that starts a new question.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the group'**
+  String get voteAsk;
+
+  /// Group decisions: button that replaces the question with a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask something new'**
+  String get voteAskNew;
+
+  /// Group decisions: who asked the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked by {name}'**
+  String voteAskedBy(String name);
+
+  /// Group decisions: the traveller asked the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked by you'**
+  String get voteAskedByYou;
+
+  /// Group decisions: when voting ends; time is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Votes close at {time}'**
+  String voteClosesAt(String time);
+
+  /// Group decisions: the vote has no closing time.
+  ///
+  /// In en, this message translates to:
+  /// **'Open until someone counts the votes'**
+  String get voteOpenUntilCounted;
+
+  /// Group decisions: who ended the vote and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted by {name} at {time}'**
+  String voteCountedBy(String name, String time);
+
+  /// Group decisions: the vote ended on its time.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed at {time}'**
+  String voteClosedAt(String time);
+
+  /// Group decisions: the option with the most votes.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided: {option}'**
+  String voteDecided(String option);
+
+  /// Group decisions: options level on votes; options are names separated by dots.
+  ///
+  /// In en, this message translates to:
+  /// **'A tie: {options}'**
+  String voteTie(String options);
+
+  /// Group decisions: the vote ended with no votes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody voted'**
+  String get voteNoVotes;
+
+  /// Group decisions: how many members have voted.
+  ///
+  /// In en, this message translates to:
+  /// **'Votes in: {voted} of {total}'**
+  String voteProgress(int voted, int total);
+
+  /// Group decisions: members who have not voted; names separated by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to vote: {names}'**
+  String voteWaitingFor(String names);
+
+  /// Group decisions: votes for one option.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No votes} =1{1 vote} other{{count} votes}}'**
+  String voteVotes(int count);
+
+  /// Group decisions: an option that does not meet a member's need; reasons are like 'Rita: Step-free access'.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out of the count · {reasons}'**
+  String voteRuledOut(String reasons);
+
+  /// Group decisions: whose need an option does not meet.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {need}'**
+  String voteNeedReason(String name, String need);
+
+  /// Group decisions: the option the traveller voted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Your vote'**
+  String get voteYourChoice;
+
+  /// Group decisions: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Take back my vote'**
+  String get voteWithdraw;
+
+  /// Group decisions: button that ends the vote.
+  ///
+  /// In en, this message translates to:
+  /// **'Count the votes now'**
+  String get voteCount;
+
+  /// Group decisions: heading of the traveller's declared needs.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs for group choices'**
+  String get voteNeedsTitle;
+
+  /// Group decisions: what declaring a need does.
+  ///
+  /// In en, this message translates to:
+  /// **'The people you share this trip with see these. An option marked as not meeting them is left out of the count.'**
+  String get voteNeedsNote;
+
+  /// A need: no stairs or steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-free access'**
+  String get needStepFree;
+
+  /// A need: vegetarian food.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get needVegetarian;
+
+  /// A need: vegan food.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegan'**
+  String get needVegan;
+
+  /// A need: halal food.
+  ///
+  /// In en, this message translates to:
+  /// **'Halal'**
+  String get needHalal;
+
+  /// A need: gluten-free food.
+  ///
+  /// In en, this message translates to:
+  /// **'Gluten-free'**
+  String get needGlutenFree;
+
+  /// Group decisions: someone else changed the vote first.
+  ///
+  /// In en, this message translates to:
+  /// **'The vote changed while you were on it. This is the latest.'**
+  String get voteChanged;
+
+  /// Ask the group: another member's vote is still open.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else\'s question is still open. Count it first, or wait until it closes.'**
+  String get voteStillOpen;
+
+  /// Page title: a new question for the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the group'**
+  String get voteNewTitle;
+
+  /// Ask the group: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get voteNewQuestion;
+
+  /// Ask the group: example question.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: where shall we eat tonight?'**
+  String get voteNewQuestionHint;
+
+  /// Ask the group: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get voteNewOptions;
+
+  /// Ask the group: field label; n is 1, 2, 3...
+  ///
+  /// In en, this message translates to:
+  /// **'Option {n}'**
+  String voteNewOption(int n);
+
+  /// Ask the group: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this option'**
+  String get voteNewRemove;
+
+  /// Ask the group: label before the needs an option does not meet.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not suit:'**
+  String get voteNewDoesNotSuit;
+
+  /// Ask the group: the question is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the question, up to 120 characters.'**
+  String get voteNewNeedQuestion;
+
+  /// Ask the group: not enough options.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least two different options, up to 80 characters each.'**
+  String get voteNewNeedOptions;
+
+  /// Ask the group: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an option'**
+  String get voteNewAdd;
+
+  /// Ask the group: heading of when voting ends.
+  ///
+  /// In en, this message translates to:
+  /// **'Votes close'**
+  String get voteNewOpenFor;
+
+  /// Ask the group: no closing time; the vote ends when someone counts it.
+  ///
+  /// In en, this message translates to:
+  /// **'When counted'**
+  String get voteForCounted;
+
+  /// Ask the group: voting ends after this long.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{In 1 minute} other{In {minutes} minutes}}'**
+  String voteForMinutes(int minutes);
+
+  /// Ask the group: voting ends after this long.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{In 1 hour} other{In {hours} hours}}'**
+  String voteForHours(int hours);
+
+  /// Ask the group: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the group'**
+  String get voteNewSend;
+
+  /// Privacy page: what votes and declared needs store on the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your votes and your needs for group choices, only in a shared trip: they go to TravelBuddy\'s server for the people sharing that trip. A vote is deleted a day after it is counted; your needs when you change them, when you leave the trip or with the trip.'**
+  String get privacyGroupVote;
+
+  /// Confirmation card: Lina wants to ask the group a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the group to vote'**
+  String get tapAskGroup;
 }
 
 class _AppLocalizationsDelegate

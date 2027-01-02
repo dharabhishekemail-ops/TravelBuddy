@@ -28,6 +28,7 @@ import '../trips/booking_links.dart';
 import '../travel/flight_actions.dart';
 import '../travel/stay_actions.dart';
 import '../trips/costs.dart';
+import '../trips/group_vote.dart';
 import '../trips/group_where.dart';
 import '../trips/models.dart';
 import '../trips/shared_trip.dart';
@@ -562,6 +563,229 @@ List<AppAction> tripActions(TripBook book, [Locale Function()? locale]) => [
           'trouble': ?trouble,
         },
         show: Presentation(AppScreen.groupWhere, id: trip.id),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'group.vote',
+      description:
+          'The group\'s vote on a shared trip (the active one when no tripId): '
+          'opens the page Group decisions.  Gives the question, each option '
+          'with its votes and who cast them, options left out of the count '
+          'because they do not meet a need a member declared (and whose), the '
+          'result as counted by TravelBuddy\'s server (decided, a tie, or '
+          'still open with who has not voted), and the needs members '
+          'declared.  Announce only the result given here and explain it '
+          'from these facts; never count or guess it.  Read it before '
+          'proposing options, to mark the needs each does not meet.  You '
+          'cannot vote for anyone.',
+      risk: ActionRisk.look,
+      params: [
+        ParamSpec(
+          'tripId',
+          ParamKind.text,
+          'The trip; the active one if not given.',
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.get<String>('tripId');
+      final trip = id == null ? book.active : book.trip(id);
+      if (trip == null) {
+        return const ActionResult(
+          facts: {'found': false, 'reason': 'no such trip or no active trip'},
+        );
+      }
+      final link = (await GroupBook.shared()).link(trip.id);
+      final service = groupVote;
+      if (link == null || link.gone || service == null) {
+        return ActionResult(
+          facts: {'found': true, 'trip': trip.title, 'shared': false},
+          show: Presentation(AppScreen.sharedTrip, id: trip.id),
+        );
+      }
+      GroupVote? v;
+      String? trouble;
+      try {
+        v = await service.refresh(trip.id);
+      } on GroupRefused catch (e) {
+        v = service.last(trip.id);
+        trouble = e.trouble.name;
+      }
+      String who(String memberId, String name) =>
+          memberId == link.memberId ? 'you' : name;
+      final p = v?.poll;
+      return ActionResult(
+        facts: {
+          'found': true,
+          'trip': trip.title,
+          'shared': true,
+          'needsDeclared': [
+            for (final m in v?.needs ?? const <MemberNeeds>[])
+              {
+                'name': who(m.memberId, m.name),
+                'needs': [for (final n in m.needs) n.name],
+              },
+          ],
+          'vote': p == null
+              ? null
+              : {
+                  'question': p.question,
+                  'askedBy': who(p.by, p.byName),
+                  'open': !p.closed,
+                  'closesAtLocal': p.closesAt?.toLocal().toIso8601String(),
+                  'options': [
+                    for (final o in p.options)
+                      {
+                        'label': o.label,
+                        'note': ?o.note,
+                        'votes': o.isRuledOut ? 0 : o.votes.length,
+                        'votedBy': [for (final x in o.votes) who(x.id, x.name)],
+                        if (o.isRuledOut)
+                          'leftOutBecause': [
+                            for (final r in o.ruledOut)
+                              {
+                                'name': who(r.memberId, r.name),
+                                'need': r.need.name,
+                              },
+                          ],
+                      },
+                  ],
+                  'result': {
+                    'countedVotes': p.counted,
+                    'decided': p.closed && p.winner != null
+                        ? p.options[p.winner!].label
+                        : null,
+                    'leading': !p.closed && p.winner != null
+                        ? p.options[p.winner!].label
+                        : null,
+                    'tiedBetween': [for (final i in p.tied) p.options[i].label],
+                    'stillToVote': [
+                      for (final w in p.waiting) who(w.id, w.name),
+                    ],
+                  },
+                },
+          'trouble': ?trouble,
+        },
+        show: Presentation(AppScreen.groupVote, id: trip.id),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'group.askVote',
+      description:
+          'Asks the people sharing a trip (the active one when no tripId) to '
+          'vote: a question and two to six options, each with an optional '
+          'note (opening hours, walking time, price) and the needs it does '
+          'not meet, from what you found.  Read group.vote first for the '
+          'needs members declared; an option marked as not meeting one is '
+          'left out of the count.  Sent only when the traveller taps; it '
+          'replaces a vote they asked and is refused while someone else\'s '
+          'is open.',
+      risk: ActionRisk.commit,
+      params: [
+        ParamSpec(
+          'tripId',
+          ParamKind.text,
+          'The trip; the active one if not given.',
+        ),
+        ParamSpec(
+          'question',
+          ParamKind.text,
+          'Up to 120 characters, in the traveller\'s language.',
+          required: true,
+        ),
+        ParamSpec(
+          'options',
+          ParamKind.textList,
+          'Two to six different option names, up to 80 characters each.',
+          required: true,
+        ),
+        ParamSpec(
+          'notes',
+          ParamKind.textList,
+          'One note per option, in the same order (empty for none), up to 120 '
+              'characters each.',
+        ),
+        ParamSpec(
+          'notSuitableFor',
+          ParamKind.textList,
+          'One entry per option, in the same order: the needs it does not '
+              'meet, comma-separated, from stepFree, vegetarian, vegan, '
+              'halal, glutenFree (empty for none).',
+        ),
+        ParamSpec(
+          'closesInMinutes',
+          ParamKind.number,
+          'How long votes are taken (5 to 2880); until someone counts them '
+              'if not given.',
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.get<String>('tripId');
+      final trip = id == null ? book.active : book.trip(id);
+      final service = groupVote;
+      if (trip == null) throw ArgumentError.value(id, 'tripId');
+      if (service == null) throw StateError('sharing is not set up');
+      final labels = [
+        for (final o in a.need<List<String>>('options')) o.trim(),
+      ];
+      final notes = a.get<List<String>>('notes') ?? const [];
+      final fails = a.get<List<String>>('notSuitableFor') ?? const [];
+      if (labels.length < 2 ||
+          labels.length > 6 ||
+          labels.any((t) => !voteTextOk(t, 80)) ||
+          labels.map((t) => t.toLowerCase()).toSet().length != labels.length) {
+        throw ArgumentError.value(labels, 'options');
+      }
+      if ((notes.isNotEmpty && notes.length != labels.length) ||
+          (fails.isNotEmpty && fails.length != labels.length)) {
+        throw ArgumentError('notes and notSuitableFor need one per option');
+      }
+      final question = a.need<String>('question');
+      if (!voteTextOk(question, 120)) {
+        throw ArgumentError.value(question, 'question');
+      }
+      final minutes = a.get<num>('closesInMinutes')?.round();
+      if (minutes != null && (minutes < 5 || minutes > 2880)) {
+        throw ArgumentError.value(minutes, 'closesInMinutes');
+      }
+      final options = [
+        for (final (i, label) in labels.indexed)
+          VoteOption(
+            label: label,
+            note: notes.isEmpty || notes[i].trim().isEmpty
+                ? null
+                : notes[i].trim(),
+            fails: fails.isEmpty
+                ? const []
+                : [
+                    for (final n in fails[i].split(','))
+                      if (n.trim().isNotEmpty)
+                        GroupNeed.byWire(n.trim()) ??
+                            (throw ArgumentError.value(n, 'notSuitableFor')),
+                  ],
+          ),
+      ];
+      final v = await service.ask(
+        trip.id,
+        question,
+        options,
+        open: minutes == null ? null : Duration(minutes: minutes),
+      );
+      return ActionResult(
+        facts: {
+          'asked': true,
+          'question': v.poll?.question,
+          'leftOut': [
+            for (final o in v.poll?.options ?? const <VoteOption>[])
+              if (o.isRuledOut) o.label,
+          ],
+        },
+        show: Presentation(AppScreen.groupVote, id: trip.id),
       );
     },
   ),

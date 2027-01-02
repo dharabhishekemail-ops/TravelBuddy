@@ -12,6 +12,13 @@
 // present.  A meeting point (a place the member setting it stands at, a label and an optional time) is kept until
 // three hours after its time (a day when it has none).  Positions and the point live apart from the shared items
 // ('where'), are never versioned, and go when their time ends, when a member stops or leaves, or with the trip.
+//
+// GRP-04: group decisions.  A member asks the group a question with two to six options (Lina can draft them); each
+// member has one vote and can change it until the vote is counted.  Members may declare needs for group choices
+// (step-free access, vegetarian, vegan, halal, gluten-free); an option marked as not meeting a need a current member
+// declared is ruled out, with the reason, and votes for it are not counted.  The result is worked out here, once,
+// so every phone and Lina show the same count: the most votes among the options not ruled out, or a tie.  A vote
+// is kept a day after it is counted (or closes); needs go when the member leaves, or with the trip.
 import { randomToken, sha256hex } from './checkin.js';
 
 export class GroupError extends Error {
@@ -150,6 +157,44 @@ export function checkPoint(p, now) {
   };
 }
 
+export const NEEDS = ['stepFree', 'vegetarian', 'vegan', 'halal', 'glutenFree'];
+const MAX_VOTE_DAYS = 2;
+const KEEP_COUNTED = DAY;
+
+const text = (v, lo, hi, what) => {
+  const t = typeof v === 'string' ? v.trim() : '';
+  if (t.length < lo || t.length > hi || /[\u0000-\u001f\u007f]/.test(t)) throw bad(`${what}: ${lo} to ${hi} characters.`);
+  return t;
+};
+
+/** A member's needs for group choices: a subset of NEEDS, in NEEDS' order. */
+export function checkNeeds(v) {
+  if (!Array.isArray(v) || v.some((n) => !NEEDS.includes(n))) throw bad(`needs: any of ${NEEDS.join(', ')}.`);
+  return NEEDS.filter((n) => v.includes(n));
+}
+
+/** A question for the group: 2-6 options, each naming the needs it does not meet. */
+export function checkPoll(p, now) {
+  if (typeof p !== 'object' || p === null) throw bad('vote must be an object.');
+  const question = text(p.question, 1, 120, 'question');
+  if (!Array.isArray(p.options) || p.options.length < 2 || p.options.length > 6) throw bad('options: 2 to 6.');
+  const options = p.options.map((o) => {
+    if (typeof o !== 'object' || o === null) throw bad('option must be an object.');
+    const note = o.note === undefined || o.note === null || o.note === '' ? null : text(o.note, 1, 120, 'note');
+    return { label: text(o.label, 1, 80, 'label'), note, fails: checkNeeds(o.fails ?? []) };
+  });
+  const labels = new Set(options.map((o) => o.label.toLowerCase()));
+  if (labels.size !== options.length) throw bad('options must differ.');
+  let closesAt = null;
+  if (p.closesAt !== undefined && p.closesAt !== null) {
+    closesAt = Date.parse(p.closesAt);
+    if (!Number.isFinite(closesAt) || closesAt <= now || closesAt > now + MAX_VOTE_DAYS * DAY) {
+      throw bad('closesAt must be within the next two days.');
+    }
+  }
+  return { question, options, closesAt };
+}
+
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 export class SharedTrip {
@@ -170,6 +215,7 @@ export class SharedTrip {
       '/leave': () => this.leave(body),
       '/where': () => this.where(body),
       '/point': () => this.point(body),
+      '/vote': () => this.vote(body),
     }[path];
     if (!handler) return Response.json({ ok: false, error: 'unknown' }, { status: 404 });
     return Response.json(await handler());
@@ -284,6 +330,12 @@ export class SharedTrip {
       delete w.positions[b.memberId];
       await this.saveWhere(w, g);
     }
+    const v = await this.voteState();
+    if (v.needs[b.memberId] || v.poll?.ballots[b.memberId] !== undefined) {
+      delete v.needs[b.memberId];
+      if (v.poll) delete v.poll.ballots[b.memberId];
+      await this.saveVote(v, g);
+    }
     if (Object.keys(g.members).length === 0) {
       await this.storage.deleteAll();
       await this.storage.deleteAlarm();
@@ -297,8 +349,18 @@ export class SharedTrip {
   async alarm() {
     const g = await this.state();
     if (!g || g.expiresAt <= this.now()) return this.storage.deleteAll();
-    // Positions and a meeting point past their time go now, not at the next visit.
+    // Positions, a meeting point and a counted vote past their time go now, not at the next visit.
     await this.saveWhere(await this.whereState(), g);
+    await this.saveVote(await this.voteState(), g);
+  }
+
+  /** Sets the alarm for the first of: the trip's end, a position or point's end, a counted vote's end. */
+  async arm(g) {
+    const w = (await this.storage.get('where')) ?? { positions: {}, point: null };
+    const v = await this.storage.get('vote');
+    const ends = [...Object.values(w.positions).map((p) => p.until), ...(w.point ? [w.point.ends] : []),
+      ...(v?.poll ? [pollEnds(v.poll)] : [])];
+    await this.storage.setAlarm(Math.min(g.expiresAt, ...ends));
   }
 
   /** Positions and the meeting point, without anything past its time. */
@@ -315,7 +377,97 @@ export class SharedTrip {
     const ends = [...Object.values(w.positions).map((p) => p.until), ...(w.point ? [w.point.ends] : [])];
     if (ends.length === 0) await this.storage.delete('where');
     else await this.storage.put('where', w);
-    await this.storage.setAlarm(Math.min(g.expiresAt, ...ends));
+    await this.arm(g);
+  }
+
+  /** Members' needs and the group's vote, without a vote past its time. */
+  async voteState() {
+    const v = (await this.storage.get('vote')) ?? { needs: {}, poll: null };
+    if (v.poll && pollEnds(v.poll) <= this.now()) v.poll = null;
+    return v;
+  }
+
+  async saveVote(v, g) {
+    if (!v.poll && Object.keys(v.needs).length === 0) await this.storage.delete('vote');
+    else await this.storage.put('vote', v);
+    await this.arm(g);
+  }
+
+  voteView(g, v) {
+    const now = this.now();
+    const names = (id) => g.members[id]?.name;
+    const needs = Object.entries(v.needs)
+      .filter(([id, n]) => g.members[id] && n.length)
+      .map(([id, n]) => ({ id, name: names(id), needs: n }));
+    const p = v.poll;
+    if (!p) return { needs, poll: null };
+    const closed = p.closedAt !== null || (p.closesAt !== null && p.closesAt <= now);
+    const options = p.options.map((o, i) => {
+      const ruledOut = [];
+      for (const m of needs) for (const n of o.fails) if (m.needs.includes(n)) ruledOut.push({ id: m.id, name: m.name, need: n });
+      const votes = Object.entries(p.ballots)
+        .filter(([id, c]) => c === i && g.members[id])
+        .map(([id]) => ({ id, name: names(id) }));
+      return { label: o.label, note: o.note, fails: o.fails, ruledOut, votes };
+    });
+    // Counted: votes for options not ruled out.  The most votes wins; equal most is a tie.
+    const counts = options.map((o) => (o.ruledOut.length ? 0 : o.votes.length));
+    const top = Math.max(...counts);
+    const leaders = top > 0 ? counts.flatMap((c, i) => (c === top ? [i] : [])) : [];
+    const counted = counts.reduce((a, c) => a + c, 0);
+    const voted = new Set(options.flatMap((o) => (o.ruledOut.length ? [] : o.votes.map((x) => x.id))));
+    return {
+      needs,
+      poll: {
+        id: p.id, question: p.question, by: p.by, byName: names(p.by) ?? p.byName,
+        at: new Date(p.at).toISOString(),
+        closesAt: p.closesAt === null ? null : new Date(p.closesAt).toISOString(),
+        closed,
+        closedAt: closed ? new Date(p.closedAt ?? p.closesAt).toISOString() : null,
+        closedBy: p.closedBy ?? null, closedByName: p.closedBy ? (names(p.closedBy) ?? p.closedByName) : null,
+        options,
+        result: {
+          counted,
+          winner: leaders.length === 1 ? leaders[0] : null,
+          tied: leaders.length > 1 ? leaders : [],
+          waiting: Object.entries(g.members).filter(([id]) => !voted.has(id)).map(([id, m]) => ({ id, name: m.name })),
+        },
+      },
+    };
+  }
+
+  /** Reads the vote, or: opens a new one, casts (or withdraws) this member's vote, counts it, sets needs. */
+  async vote(b) {
+    const g = await this.state();
+    const m = await this.member(g, b.memberId, b.secret);
+    if (!m) return { ok: false, error: 'gone' };
+    const v = await this.voteState();
+    const now = this.now();
+    const view = () => this.voteView(g, v).poll;
+    if (b.op === 'needs') {
+      if (b.needs.length) v.needs[b.memberId] = b.needs;
+      else delete v.needs[b.memberId];
+    } else if (b.op === 'open') {
+      const cur = view();
+      if (cur && !cur.closed && cur.by !== b.memberId) return { ok: false, error: 'vote-changed' };
+      v.poll = { id: randomToken(6), ...b.poll, by: b.memberId, byName: m.name, at: now,
+        closedAt: null, closedBy: null, closedByName: null, ballots: {} };
+    } else if (b.op === 'cast' || b.op === 'close') {
+      const cur = view();
+      if (!cur || cur.id !== b.pollId || cur.closed) return { ok: false, error: 'vote-changed' };
+      if (b.op === 'close') {
+        Object.assign(v.poll, { closedAt: now, closedBy: b.memberId, closedByName: m.name });
+      } else if (b.option === null) {
+        delete v.poll.ballots[b.memberId];
+      } else {
+        if (b.option >= cur.options.length || cur.options[b.option].ruledOut.length) {
+          return { ok: false, error: 'vote-changed' };
+        }
+        v.poll.ballots[b.memberId] = b.option;
+      }
+    }
+    await this.saveVote(v, g);
+    return { ok: true, ...this.voteView(g, v) };
   }
 
   whereView(g, w) {
@@ -362,6 +514,11 @@ export class SharedTrip {
     await this.saveWhere(w, g);
     return { ok: true, ...this.whereView(g, w) };
   }
+}
+
+/** When a vote is deleted: a day after it was counted or closed (two days plus one when it never is). */
+function pollEnds(p) {
+  return (p.closedAt ?? p.closesAt ?? p.at + MAX_VOTE_DAYS * DAY) + KEEP_COUNTED;
 }
 
 /** Fresh identifiers for a new shared trip, member and invitation. */

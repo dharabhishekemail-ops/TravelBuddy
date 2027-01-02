@@ -25,6 +25,7 @@ import 'safety/checkin_screen.dart';
 import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
 import 'theme/fonts.dart';
+import 'trips/group_vote.dart';
 import 'trips/group_where.dart';
 import 'trips/shared_trip.dart';
 import 'trips/trip_book.dart';
@@ -109,6 +110,8 @@ Future<void> main() async {
       // Where everyone is (GRP-03): only while the traveller shows it and
       // the app is open.
       groupWhere = GroupWhereService(sync: groupSync!);
+      // Group decisions (GRP-04): read when their page is open.
+      groupVote = GroupVoteService(sync: groupSync!);
       WhereKeeper(
         groupWhere!,
         () => WidgetsBinding.instance.platformDispatcher.locale,

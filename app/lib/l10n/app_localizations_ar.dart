@@ -3661,4 +3661,210 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       'مكانك، فقط ما دمت تُظهره لرحلة مشتركة: يذهب موقعك إلى خادم TravelBuddy للأشخاص الذين يشاركون تلك الرحلة، ويُحذف عند انتهاء المدة التي اخترتها، أو عندما تتوقف، أو عندما تغادر الرحلة. تُحذف نقطة اللقاء بعد 3 ساعات من موعدها (بعد يوم إن لم يكن لها موعد).';
+
+  @override
+  String get voteTitle => 'قرارات المجموعة';
+
+  @override
+  String get voteRowNote => 'اسأل المجموعة، ويصوّت كل واحد من هاتفه';
+
+  @override
+  String get voteNone =>
+      'لا يوجد سؤال للمجموعة بعد. اطرح سؤالًا، ويصوّت كل واحد من هاتفه.';
+
+  @override
+  String get voteAsk => 'اسأل المجموعة';
+
+  @override
+  String get voteAskNew => 'اسأل عن شيء جديد';
+
+  @override
+  String voteAskedBy(String name) {
+    return 'سؤال من $name';
+  }
+
+  @override
+  String get voteAskedByYou => 'سؤالك';
+
+  @override
+  String voteClosesAt(String time) {
+    return 'ينتهي التصويت الساعة $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => 'مفتوح حتى يعدّ أحدٌ الأصوات';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return 'عدّها $name الساعة $time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return 'انتهى الساعة $time';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return 'تقرّر: $option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return 'تعادل: $options';
+  }
+
+  @override
+  String get voteNoVotes => 'لم يصوّت أحد';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return 'الأصوات: $voted من $total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return 'لم يصوّت بعد: $names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صوت',
+      many: '$count صوتًا',
+      few: '$count أصوات',
+      two: 'صوتان',
+      one: 'صوت واحد',
+      zero: 'لا أصوات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return 'خارج العدّ · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name: $need';
+  }
+
+  @override
+  String get voteYourChoice => 'صوتك';
+
+  @override
+  String get voteWithdraw => 'سحب صوتي';
+
+  @override
+  String get voteCount => 'عدّ الأصوات الآن';
+
+  @override
+  String get voteNeedsTitle => 'الاحتياجات في اختيارات المجموعة';
+
+  @override
+  String get voteNeedsNote =>
+      'يراها من تشاركهم هذه الرحلة. الخيار المُعلَّم بأنه لا يناسبها يُستبعد من العدّ.';
+
+  @override
+  String get needStepFree => 'دخول بلا درجات';
+
+  @override
+  String get needVegetarian => 'نباتي';
+
+  @override
+  String get needVegan => 'نباتي صرف';
+
+  @override
+  String get needHalal => 'حلال';
+
+  @override
+  String get needGlutenFree => 'خالٍ من الغلوتين';
+
+  @override
+  String get voteChanged =>
+      'تغيّر التصويت بينما كنت تنظر إليه. هذا أحدث ما فيه.';
+
+  @override
+  String get voteStillOpen =>
+      'سؤال شخص آخر ما زال مفتوحًا. عُدّ أصواته أولًا، أو انتظر حتى ينتهي.';
+
+  @override
+  String get voteNewTitle => 'اسأل المجموعة';
+
+  @override
+  String get voteNewQuestion => 'السؤال';
+
+  @override
+  String get voteNewQuestionHint => 'مثلًا: أين نتعشى الليلة؟';
+
+  @override
+  String get voteNewOptions => 'الخيارات';
+
+  @override
+  String voteNewOption(int n) {
+    return 'الخيار $n';
+  }
+
+  @override
+  String get voteNewRemove => 'إزالة هذا الخيار';
+
+  @override
+  String get voteNewDoesNotSuit => 'لا يناسب:';
+
+  @override
+  String get voteNewNeedQuestion => 'اكتب السؤال، حتى 120 حرفًا.';
+
+  @override
+  String get voteNewNeedOptions =>
+      'اكتب خيارين مختلفين على الأقل، حتى 80 حرفًا لكل منهما.';
+
+  @override
+  String get voteNewAdd => 'إضافة خيار';
+
+  @override
+  String get voteNewOpenFor => 'ينتهي التصويت';
+
+  @override
+  String get voteForCounted => 'عند العدّ';
+
+  @override
+  String voteForMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'بعد $minutes دقيقة',
+      many: 'بعد $minutes دقيقة',
+      few: 'بعد $minutes دقائق',
+      two: 'بعد دقيقتين',
+      one: 'بعد دقيقة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'بعد $hours ساعة',
+      many: 'بعد $hours ساعة',
+      few: 'بعد $hours ساعات',
+      two: 'بعد ساعتين',
+      one: 'بعد ساعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voteNewSend => 'إرسال إلى المجموعة';
+
+  @override
+  String get privacyGroupVote =>
+      'أصواتك واحتياجاتك في اختيارات المجموعة، في رحلة مشتركة فقط: تذهب إلى خادم TravelBuddy للأشخاص الذين يشاركون تلك الرحلة. يُحذف التصويت بعد يوم من عدّه، وتُحذف احتياجاتك عندما تغيّرها أو تغادر الرحلة أو مع الرحلة.';
+
+  @override
+  String get tapAskGroup => 'اطلب من المجموعة التصويت';
 }

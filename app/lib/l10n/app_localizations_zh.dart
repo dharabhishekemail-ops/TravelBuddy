@@ -3431,6 +3431,185 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       '你的位置（仅在你向共享旅行显示时）：你的位置会发送到 TravelBuddy 的服务器，供共享该旅行的人查看；在你选定的时间结束、你停止显示或离开旅行时删除。集合点在集合时间 3 小时后删除（没有时间则一天后）。';
+
+  @override
+  String get voteTitle => '小组决定';
+
+  @override
+  String get voteRowNote => '向小组提问,每个人用自己的手机投票';
+
+  @override
+  String get voteNone => '还没有向小组提出的问题。提一个问题,每个人用自己的手机投票。';
+
+  @override
+  String get voteAsk => '问问小组';
+
+  @override
+  String get voteAskNew => '问别的问题';
+
+  @override
+  String voteAskedBy(String name) {
+    return '提问人:$name';
+  }
+
+  @override
+  String get voteAskedByYou => '提问人:你';
+
+  @override
+  String voteClosesAt(String time) {
+    return '投票截止于 $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => '开放至有人计票';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return '计票人:$name,$time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return '$time 截止';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return '已决定:$option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return '平票:$options';
+  }
+
+  @override
+  String get voteNoVotes => '没有人投票';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return '已投票:$voted/$total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return '尚未投票:$names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 票',
+      zero: '无人投票',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return '不计入 · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name:$need';
+  }
+
+  @override
+  String get voteYourChoice => '你的选择';
+
+  @override
+  String get voteWithdraw => '撤回我的投票';
+
+  @override
+  String get voteCount => '现在计票';
+
+  @override
+  String get voteNeedsTitle => '小组选择时的需求';
+
+  @override
+  String get voteNeedsNote => '与你共享此行程的人可以看到。标明不符合这些需求的选项不计入票数。';
+
+  @override
+  String get needStepFree => '无台阶通行';
+
+  @override
+  String get needVegetarian => '素食';
+
+  @override
+  String get needVegan => '纯素';
+
+  @override
+  String get needHalal => '清真';
+
+  @override
+  String get needGlutenFree => '无麸质';
+
+  @override
+  String get voteChanged => '你查看时投票有了变化。这是最新情况。';
+
+  @override
+  String get voteStillOpen => '别人的问题还在投票中。请先计票,或等它截止。';
+
+  @override
+  String get voteNewTitle => '问问小组';
+
+  @override
+  String get voteNewQuestion => '问题';
+
+  @override
+  String get voteNewQuestionHint => '例如:今晚在哪儿吃饭?';
+
+  @override
+  String get voteNewOptions => '选项';
+
+  @override
+  String voteNewOption(int n) {
+    return '选项 $n';
+  }
+
+  @override
+  String get voteNewRemove => '删除此选项';
+
+  @override
+  String get voteNewDoesNotSuit => '不适合:';
+
+  @override
+  String get voteNewNeedQuestion => '请写下问题,最多 120 个字符。';
+
+  @override
+  String get voteNewNeedOptions => '请写至少两个不同的选项,每个最多 80 个字符。';
+
+  @override
+  String get voteNewAdd => '添加选项';
+
+  @override
+  String get voteNewOpenFor => '投票截止';
+
+  @override
+  String get voteForCounted => '计票时';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return '$minutes 分钟后';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return '$hours 小时后';
+  }
+
+  @override
+  String get voteNewSend => '发送给小组';
+
+  @override
+  String get privacyGroupVote =>
+      '你的投票和你在小组选择时的需求,仅限共享行程:会发送到 TravelBuddy 的服务器,供共享该行程的人查看。投票在计票一天后删除;你的需求在你更改、离开行程时或随行程一起删除。';
+
+  @override
+  String get tapAskGroup => '请小组投票';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -6859,4 +7038,183 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get privacyGroupLocation =>
       '你的位置（僅在你向共享旅行顯示時）：你的位置會傳送到 TravelBuddy 的伺服器，供共享該旅行的人查看；在你選定的時間結束、你停止顯示或離開旅行時刪除。集合點在集合時間 3 小時後刪除（沒有時間則一天後）。';
+
+  @override
+  String get voteTitle => '群組決定';
+
+  @override
+  String get voteRowNote => '向群組提問，每個人用自己的手機投票';
+
+  @override
+  String get voteNone => '還沒有向群組提出的問題。提一個問題，每個人用自己的手機投票。';
+
+  @override
+  String get voteAsk => '問問群組';
+
+  @override
+  String get voteAskNew => '問別的問題';
+
+  @override
+  String voteAskedBy(String name) {
+    return '提問人：$name';
+  }
+
+  @override
+  String get voteAskedByYou => '提問人：你';
+
+  @override
+  String voteClosesAt(String time) {
+    return '投票截止於 $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => '開放至有人計票';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return '計票人：$name，$time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return '$time 截止';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return '已決定：$option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return '平手：$options';
+  }
+
+  @override
+  String get voteNoVotes => '沒有人投票';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return '已投票：$voted/$total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return '尚未投票：$names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 票',
+      zero: '無人投票',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return '不計入 · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name：$need';
+  }
+
+  @override
+  String get voteYourChoice => '你的選擇';
+
+  @override
+  String get voteWithdraw => '撤回我的投票';
+
+  @override
+  String get voteCount => '現在計票';
+
+  @override
+  String get voteNeedsTitle => '群組選擇時的需求';
+
+  @override
+  String get voteNeedsNote => '與你共享此行程的人可以看到。標明不符合這些需求的選項不計入票數。';
+
+  @override
+  String get needStepFree => '無階梯通行';
+
+  @override
+  String get needVegetarian => '素食';
+
+  @override
+  String get needVegan => '全素';
+
+  @override
+  String get needHalal => '清真';
+
+  @override
+  String get needGlutenFree => '無麩質';
+
+  @override
+  String get voteChanged => '你查看時投票有了變化。這是最新情況。';
+
+  @override
+  String get voteStillOpen => '別人的問題還在投票中。請先計票，或等它截止。';
+
+  @override
+  String get voteNewTitle => '問問群組';
+
+  @override
+  String get voteNewQuestion => '問題';
+
+  @override
+  String get voteNewQuestionHint => '例如：今晚在哪裡吃飯？';
+
+  @override
+  String get voteNewOptions => '選項';
+
+  @override
+  String voteNewOption(int n) {
+    return '選項 $n';
+  }
+
+  @override
+  String get voteNewRemove => '刪除此選項';
+
+  @override
+  String get voteNewDoesNotSuit => '不適合：';
+
+  @override
+  String get voteNewNeedQuestion => '請寫下問題，最多 120 個字元。';
+
+  @override
+  String get voteNewNeedOptions => '請寫至少兩個不同的選項，每個最多 80 個字元。';
+
+  @override
+  String get voteNewAdd => '新增選項';
+
+  @override
+  String get voteNewOpenFor => '投票截止';
+
+  @override
+  String get voteForCounted => '計票時';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return '$minutes 分鐘後';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return '$hours 小時後';
+  }
+
+  @override
+  String get voteNewSend => '傳送給群組';
+
+  @override
+  String get privacyGroupVote =>
+      '你的投票和你在群組選擇時的需求，僅限共享行程：會傳送到 TravelBuddy 的伺服器，供共享該行程的人查看。投票在計票一天後刪除；你的需求在你變更、離開行程時或隨行程一起刪除。';
+
+  @override
+  String get tapAskGroup => '請群組投票';
 }

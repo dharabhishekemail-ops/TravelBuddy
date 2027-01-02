@@ -36,7 +36,11 @@
       "groupPartBudget",
       "distMeters",
       "distKm",
-      "distMiles"
+      "distMiles",
+      "voteNeedReason",
+      "needVegan",
+      "needHalal",
+      "voteNewOption"
     ],
     "es": [
       "fieldCapital",
@@ -58,7 +62,9 @@
       "groupPartPlan",
       "distMeters",
       "distKm",
-      "distMiles"
+      "distMiles",
+      "voteNeedReason",
+      "needHalal"
     ],
     "fr": [
       "emergencyPolice",
@@ -87,7 +93,11 @@
       "groupJoinCode",
       "distMeters",
       "distKm",
-      "distMiles"
+      "distMiles",
+      "needHalal",
+      "voteNewQuestion",
+      "voteNewOptions",
+      "voteNewOption"
     ],
     "it": [
       "valueNo",
@@ -114,7 +124,9 @@
       "groupPartBudget",
       "distMeters",
       "distKm",
-      "distMiles"
+      "distMiles",
+      "voteNeedReason",
+      "needHalal"
     ],
     "pt": [
       "fieldCapital",
@@ -133,7 +145,9 @@
       "checkInChannelEmailAny",
       "distMeters",
       "distKm",
-      "distMiles"
+      "distMiles",
+      "voteNeedReason",
+      "needHalal"
     ],
     "id": [
       "walletKindPass",
@@ -146,7 +160,11 @@
       "flightsTitleMiss",
       "flightsTitleDr",
       "distMeters",
-      "distKm"
+      "distKm",
+      "voteNeedReason",
+      "needVegetarian",
+      "needVegan",
+      "needHalal"
     ],
     "tr": [
       "tripPlan",
@@ -159,7 +177,9 @@
       "flightsTitleDr",
       "groupPartPlan",
       "distMeters",
-      "distKm"
+      "distKm",
+      "voteNeedReason",
+      "needVegan"
     ],
     "vi": [
       "flightsEmail",
@@ -169,28 +189,33 @@
       "flightsTitleMiss",
       "flightsTitleDr",
       "distMeters",
-      "distKm"
+      "distKm",
+      "voteNeedReason",
+      "needHalal"
     ],
     "ar": [
       "flightsTitleMr",
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "voteNeedReason"
     ],
     "bn": [
       "flightsTitleMr",
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "voteNeedReason"
     ],
     "hi": [
       "flightsTitleMr",
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "voteNeedReason"
     ],
     "ja": [
       "flightsTitleMr",
@@ -206,21 +231,24 @@
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "voteNeedReason"
     ],
     "ru": [
       "flightsTitleMr",
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "voteNeedReason"
     ],
     "th": [
       "flightsTitleMr",
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "voteNeedReason"
     ],
     "zh": [
       "flightsTitleMr",

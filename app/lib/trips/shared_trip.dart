@@ -476,6 +476,10 @@ enum GroupTrouble {
   limit,
   busy,
   rejected,
+
+  /// GRP-04: the vote changed on the server first (counted, replaced, or the
+  /// option ruled out): the latest is read again.
+  voteChanged,
 }
 
 class GroupRefused implements Exception {
@@ -517,6 +521,7 @@ class GroupSync {
         'group-invite-invalid' => GroupTrouble.invite,
         'group-full' => GroupTrouble.full,
         'group-too-large' => GroupTrouble.tooLarge,
+        'group-vote-changed' => GroupTrouble.voteChanged,
         'install-cap' || 'address-cap' => GroupTrouble.limit,
         _ => switch (e.reason) {
           LiveRefusal.offline => GroupTrouble.offline,

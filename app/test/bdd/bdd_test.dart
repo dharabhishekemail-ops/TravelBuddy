@@ -15,7 +15,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/trips/group_vote.dart';
 import 'package:travelbuddy/trips/group_where.dart';
+import 'package:travelbuddy/trips/group_vote_screen.dart';
 import 'package:travelbuddy/trips/group_where_screen.dart';
 import 'package:travelbuddy/trips/shared_trip.dart';
 import 'package:travelbuddy/app.dart';
@@ -803,6 +805,7 @@ void main() {
       GroupBook.resetShared();
       groupSync = null;
       groupWhere = null;
+      groupVote = null;
       groupsOpen = false;
       phoneSurface(t);
       final reminders = FakeReminderPlatform();

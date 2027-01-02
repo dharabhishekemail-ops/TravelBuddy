@@ -2,8 +2,10 @@
 /// rules as worker/src/group.js: versions per item, a change on an older
 /// version is a conflict, invitations expire after 7 days, leaving ends
 /// access; positions end on their time (at most 12 hours), the meeting
-/// point 3 hours after its time (a day without one).  Phones reach it
-/// through [WorkerClient]'s send.
+/// point 3 hours after its time (a day without one); one vote at a time,
+/// counted among the options no member's declared need rules out, kept a
+/// day after it is counted (GRP-04).  Phones reach it through
+/// [WorkerClient]'s send.
 library;
 
 import 'dart:convert';
@@ -33,7 +35,13 @@ class FakeGroup {
   final Map<String, Map<String, Object?>> positions = {};
   Map<String, Object?>? point;
   int pointEnds = 0;
+
+  /// GRP-04: members' needs for group choices, and the vote.
+  final Map<String, List<String>> needs = {};
+  Map<String, Object?>? poll;
 }
+
+const groupNeeds = ['stepFree', 'vegetarian', 'vegan', 'halal', 'glutenFree'];
 
 class FakeGroupServer {
   FakeGroupServer({this.enabled = true});
@@ -109,7 +117,8 @@ class FakeGroupServer {
             kind == 'join' ||
             kind == 'invite' ||
             (kind == 'where' && b['position'] != null) ||
-            (kind == 'point' && b['point'] != null))) {
+            (kind == 'point' && b['point'] != null) ||
+            (kind == 'vote' && b['op'] == 'open'))) {
       return _no(503, 'group-off');
     }
     switch (kind) {
@@ -247,9 +256,13 @@ class FakeGroupServer {
           g.point = null;
         }
         return _ok(_whereView(g));
+      case 'vote':
+        return _vote(g, memberId, me.$1, b);
       case 'leave':
         g.members.remove(memberId);
         g.positions.remove(memberId);
+        g.needs.remove(memberId);
+        (g.poll?['ballots'] as Map?)?.remove(memberId);
         g.left.add({'id': memberId, 'name': me.$1, 'at': now});
         if (g.members.isEmpty) groups.remove(b['groupId']);
         return _ok({'left': true, 'deleted': g.members.isEmpty});
@@ -257,7 +270,162 @@ class FakeGroupServer {
     return _no(404, 'not-found');
   }
 
+  (int, String) _vote(
+    FakeGroup g,
+    String memberId,
+    String name,
+    Map<String, Object?> b,
+  ) {
+    _prune(g);
+    final op = b['op'] as String? ?? 'read';
+    if (op == 'needs') {
+      final n = [
+        for (final x in groupNeeds)
+          if ((b['needs']! as List).contains(x)) x,
+      ];
+      if (n.isEmpty) {
+        g.needs.remove(memberId);
+      } else {
+        g.needs[memberId] = n;
+      }
+    } else if (op == 'open') {
+      final cur = _pollView(g);
+      if (cur != null && cur['closed'] != true && cur['by'] != memberId) {
+        return _no(409, 'group-vote-changed');
+      }
+      final p = (b['poll']! as Map).cast<String, Object?>();
+      g.poll = {
+        'id': _id(8),
+        'question': '${p['question']}'.trim(),
+        'options': [
+          for (final o in p['options']! as List)
+            {
+              'label': '${(o as Map)['label']}'.trim(),
+              'note': o['note'],
+              'fails': [
+                for (final x in groupNeeds)
+                  if (((o['fails'] as List?) ?? const []).contains(x)) x,
+              ],
+            },
+        ],
+        'closesAt': p['closesAt'] == null
+            ? null
+            : DateTime.parse(p['closesAt']! as String).millisecondsSinceEpoch,
+        'by': memberId,
+        'byName': name,
+        'at': now,
+        'closedAt': null,
+        'closedBy': null,
+        'ballots': <String, int>{},
+      };
+    } else if (op == 'cast' || op == 'close') {
+      final cur = _pollView(g);
+      if (cur == null || cur['id'] != b['pollId'] || cur['closed'] == true) {
+        return _no(409, 'group-vote-changed');
+      }
+      final ballots = g.poll!['ballots']! as Map<String, int>;
+      if (op == 'close') {
+        g.poll!['closedAt'] = now;
+        g.poll!['closedBy'] = memberId;
+      } else if (b['option'] == null) {
+        ballots.remove(memberId);
+      } else {
+        final i = b['option']! as int;
+        final options = cur['options']! as List;
+        if (i >= options.length ||
+            ((options[i] as Map)['ruledOut']! as List).isNotEmpty) {
+          return _no(409, 'group-vote-changed');
+        }
+        ballots[memberId] = i;
+      }
+    }
+    return _ok(_voteView(g));
+  }
+
+  int _pollEnds(Map<String, Object?> p) =>
+      ((p['closedAt'] ?? p['closesAt'] ?? (p['at']! as int) + 2 * 86400000)
+          as int) +
+      86400000;
+
+  List<Map<String, Object?>> _needsView(FakeGroup g) => [
+    for (final e in g.needs.entries)
+      if (g.members[e.key] case final m?)
+        {'id': e.key, 'name': m.$1, 'needs': e.value},
+  ];
+
+  Map<String, Object?> _voteView(FakeGroup g) => {
+    'needs': _needsView(g),
+    'poll': _pollView(g),
+  };
+
+  Map<String, Object?>? _pollView(FakeGroup g) {
+    final p = g.poll;
+    if (p == null) return null;
+    final needs = _needsView(g);
+    final ballots = p['ballots']! as Map<String, int>;
+    final closesAt = p['closesAt'] as int?;
+    final closed =
+        p['closedAt'] != null || (closesAt != null && closesAt <= now);
+    final options = [
+      for (final (i, o) in (p['options']! as List).indexed)
+        {
+          ...(o as Map).cast<String, Object?>(),
+          'ruledOut': [
+            for (final m in needs)
+              for (final n in o['fails']! as List)
+                if ((m['needs']! as List).contains(n))
+                  {'id': m['id'], 'name': m['name'], 'need': n},
+          ],
+          'votes': [
+            for (final e in ballots.entries)
+              if (e.value == i && g.members[e.key] != null)
+                {'id': e.key, 'name': g.members[e.key]!.$1},
+          ],
+        },
+    ];
+    final counts = [
+      for (final o in options)
+        (o['ruledOut']! as List).isNotEmpty ? 0 : (o['votes']! as List).length,
+    ];
+    final top = counts.fold(0, max);
+    final leaders = top == 0
+        ? <int>[]
+        : [
+            for (final (i, c) in counts.indexed)
+              if (c == top) i,
+          ];
+    final voted = {
+      for (final o in options)
+        if ((o['ruledOut']! as List).isEmpty)
+          for (final v in o['votes']! as List) (v as Map)['id'],
+    };
+    final closedBy = p['closedBy'] as String?;
+    return {
+      'id': p['id'],
+      'question': p['question'],
+      'by': p['by'],
+      'byName': g.members[p['by']]?.$1 ?? p['byName'],
+      'at': _iso(p['at']! as int),
+      'closesAt': closesAt == null ? null : _iso(closesAt),
+      'closed': closed,
+      'closedAt': closed ? _iso((p['closedAt'] ?? closesAt)! as int) : null,
+      'closedBy': closedBy,
+      'closedByName': closedBy == null ? null : g.members[closedBy]?.$1,
+      'options': options,
+      'result': {
+        'counted': counts.fold(0, (a, c) => a + c),
+        'winner': leaders.length == 1 ? leaders.single : null,
+        'tied': leaders.length > 1 ? leaders : <int>[],
+        'waiting': [
+          for (final e in g.members.entries)
+            if (!voted.contains(e.key)) {'id': e.key, 'name': e.value.$1},
+        ],
+      },
+    };
+  }
+
   void _prune(FakeGroup g) {
+    if (g.poll case final p? when _pollEnds(p) <= now) g.poll = null;
     g.positions.removeWhere((_, p) => (p['until']! as int) <= now);
     if (g.point != null && g.pointEnds <= now) g.point = null;
   }

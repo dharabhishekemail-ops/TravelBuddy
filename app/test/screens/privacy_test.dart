@@ -339,6 +339,7 @@ void main() {
       'checkin',
       'groups',
       'group-where',
+      'group-vote',
     ]) {
       await tester.scrollUntilVisible(find.byKey(Key('privacy-sent-$k')), 200);
       expect(find.byKey(Key('privacy-sent-$k')), findsOneWidget, reason: k);

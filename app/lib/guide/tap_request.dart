@@ -64,6 +64,17 @@ TapSummary tapSummary(BuildContext context, ActionNeedsTap request) {
     'guide.forgetAll' => (l.tapForgetAll, const [], true),
     'trip.addTraveler' => (l.tapAddTraveler, [text('name')], false),
     'trip.delete' => (l.tapDeleteTrip, [trip(text('tripId'))], true),
+    'group.askVote' => (
+      l.tapAskGroup,
+      [
+        text('question'),
+        switch (a['options']) {
+          final List<Object?> o => o.whereType<String>().join(' · '),
+          _ => null,
+        },
+      ],
+      false,
+    ),
     'wallet.save' => (
       l.tapSaveWallet,
       [

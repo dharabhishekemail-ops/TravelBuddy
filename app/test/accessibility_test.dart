@@ -10,6 +10,8 @@ import 'package:travelbuddy/conversation/live_session.dart'
     show LivePause, pausedTalk;
 import 'package:travelbuddy/safety/checkin.dart';
 import 'package:travelbuddy/safety/checkin_screen.dart';
+import 'package:travelbuddy/trips/group_vote.dart';
+import 'package:travelbuddy/trips/group_vote_screen.dart';
 import 'package:travelbuddy/trips/group_where.dart';
 import 'package:travelbuddy/trips/group_where_screen.dart';
 import 'package:travelbuddy/location/here.dart';
@@ -501,6 +503,68 @@ void main() {
           await tester.pumpAndSettle();
           expect(
             find.byKey(Key(full ? 'where-point' : 'where-point-none')),
+            findsOneWidget,
+          );
+          await meetsAll(tester);
+          handle.dispose();
+        },
+      );
+    }
+
+    for (final full in [false, true]) {
+      testWidgets(
+        'group decisions, ${full ? 'counted with an option left out' : 'no question yet'} ($mode)',
+        (tester) async {
+          final handle = tester.ensureSemantics();
+          final server = FakeGroupServer();
+          addTearDown(() {
+            groupsOpen = false;
+            groupSync = null;
+            groupVote = null;
+          });
+          await show(
+            tester,
+            (id) => GroupVoteScreen(tripId: id),
+            withTrip: (id) async {
+              groupsOpen = true;
+              groupSync = GroupSync(
+                book: await currentBook(),
+                groups: await GroupBook.shared(),
+                worker: server.client(),
+              );
+              groupVote = GroupVoteService(sync: groupSync!);
+              final link = await groupSync!.share(id, 'Nusrat');
+              final rita = await server.call('join', {
+                'invite': link.invite,
+                'name': 'Rita',
+              });
+              await groupSync!.sync(id);
+              if (!full) return;
+              final access = {
+                'groupId': rita['groupId'],
+                'memberId': rita['memberId'],
+                'secret': rita['secret'],
+              };
+              await server.call('vote', {
+                ...access,
+                'op': 'needs',
+                'needs': ['stepFree'],
+              });
+              final v = await groupVote!.ask(id, 'Dinner tonight?', const [
+                VoteOption(
+                  label: 'Izakaya Torikizoku',
+                  note: 'Open till 23:00',
+                  fails: [GroupNeed.stepFree],
+                ),
+                VoteOption(label: 'Shigetsu', note: 'Open till 21:00'),
+              ]);
+              await groupVote!.cast(id, v.poll!.id, 1);
+              await groupVote!.count(id, v.poll!.id);
+            },
+          );
+          await tester.pumpAndSettle();
+          expect(
+            find.byKey(Key(full ? 'vote-poll' : 'vote-none')),
             findsOneWidget,
           );
           await meetsAll(tester);

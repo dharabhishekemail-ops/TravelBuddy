@@ -33,6 +33,7 @@
             "checkIn",
             "sharedTrip",
             "groupWhere",
+            "groupVote",
             "directions",
             "place",
             "flights",
@@ -336,6 +337,66 @@
         }
       },
       "required": []
+    }
+  },
+  {
+    "name": "group.vote",
+    "description": "The group's vote on a shared trip (the active one when no tripId): opens the page Group decisions.  Gives the question, each option with its votes and who cast them, options left out of the count because they do not meet a need a member declared (and whose), the result as counted by TravelBuddy's server (decided, a tie, or still open with who has not voted), and the needs members declared.  Announce only the result given here and explain it from these facts; never count or guess it.  Read it before proposing options, to mark the needs each does not meet.  You cannot vote for anyone.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip; the active one if not given."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "group.askVote",
+    "description": "Asks the people sharing a trip (the active one when no tripId) to vote: a question and two to six options, each with an optional note (opening hours, walking time, price) and the needs it does not meet, from what you found.  Read group.vote first for the needs members declared; an option marked as not meeting one is left out of the count.  Sent only when the traveller taps; it replaces a vote they asked and is refused while someone else's is open. The traveler must tap to confirm; say it is prepared, not done.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip; the active one if not given."
+        },
+        "question": {
+          "type": "string",
+          "description": "Up to 120 characters, in the traveller's language."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Two to six different option names, up to 80 characters each."
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "One note per option, in the same order (empty for none), up to 120 characters each."
+        },
+        "notSuitableFor": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "One entry per option, in the same order: the needs it does not meet, comma-separated, from stepFree, vegetarian, vegan, halal, glutenFree (empty for none)."
+        },
+        "closesInMinutes": {
+          "type": "number",
+          "description": "How long votes are taken (5 to 2880); until someone counts them if not given."
+        }
+      },
+      "required": [
+        "question",
+        "options"
+      ]
     }
   },
   {

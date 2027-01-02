@@ -129,7 +129,16 @@ Feature: Safety for solo travelers, women, children, families and groups
     Then each owes 3,000 yen, the screen shows the same split
     And the currency and the exchange rate used are named with their date
 
-  @pending @GRP-04
+  @GRP-04 @HUM-03
   Scenario: A group decision is counted, not guessed
-    Given the group votes between two restaurants, both open now
-    Then the result shows each vote, and Lina announces only the winner the screen shows
+    Given a trip to JP called "Kyoto" from 2027-04-12 to 2027-04-18
+    And sharing trips is on
+    When I share the trip from its card as "Nusrat" and send the invitation
+    And "Rita" joins it on her phone
+    And Rita declares that she needs step-free access for group choices
+    And Lina proposes asking the group "Dinner tonight?" between three restaurants open now, one of them not step-free, and I tap to send it
+    Then the not step-free restaurant is left out of the count, saying it is Rita's need
+    When Rita votes for "Shigetsu" on her phone and I vote for "Shigetsu" on the page
+    And I count the votes
+    Then the page shows each vote and "Decided: Shigetsu"
+    And Lina announces only the winner the screen shows

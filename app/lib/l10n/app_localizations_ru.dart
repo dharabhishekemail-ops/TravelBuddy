@@ -3662,4 +3662,209 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       'Где вы находитесь — только пока вы показываете это участникам общей поездки: ваше местоположение идёт на сервер TravelBuddy для людей, с которыми вы делите поездку, и удаляется, когда выбранное время заканчивается, когда вы перестаёте показывать его или выходите из поездки. Место встречи удаляется через 3 часа после назначенного времени (через сутки, если времени нет).';
+
+  @override
+  String get voteTitle => 'Решения группы';
+
+  @override
+  String get voteRowNote =>
+      'Спросите группу — каждый голосует со своего телефона';
+
+  @override
+  String get voteNone =>
+      'Вопросов для группы пока нет. Задайте вопрос — каждый проголосует со своего телефона.';
+
+  @override
+  String get voteAsk => 'Спросить группу';
+
+  @override
+  String get voteAskNew => 'Спросить о другом';
+
+  @override
+  String voteAskedBy(String name) {
+    return 'Спрашивает: $name';
+  }
+
+  @override
+  String get voteAskedByYou => 'Спрашиваете вы';
+
+  @override
+  String voteClosesAt(String time) {
+    return 'Голосование до $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted =>
+      'Открыто, пока кто-нибудь не подсчитает голоса';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return 'Подсчитано: $name, $time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return 'Закрыто в $time';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return 'Решено: $option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return 'Ничья: $options';
+  }
+
+  @override
+  String get voteNoVotes => 'Никто не проголосовал';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return 'Проголосовали: $voted из $total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return 'Ещё не проголосовали: $names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count голоса',
+      many: '$count голосов',
+      few: '$count голоса',
+      one: '$count голос',
+      zero: 'Нет голосов',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return 'Не учитывается · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name: $need';
+  }
+
+  @override
+  String get voteYourChoice => 'Ваш голос';
+
+  @override
+  String get voteWithdraw => 'Отозвать мой голос';
+
+  @override
+  String get voteCount => 'Подсчитать голоса сейчас';
+
+  @override
+  String get voteNeedsTitle => 'Потребности при выборе группы';
+
+  @override
+  String get voteNeedsNote =>
+      'Их видят те, с кем вы делите эту поездку. Вариант, отмеченный как неподходящий для них, не учитывается.';
+
+  @override
+  String get needStepFree => 'Без ступенек';
+
+  @override
+  String get needVegetarian => 'Вегетарианское';
+
+  @override
+  String get needVegan => 'Веганское';
+
+  @override
+  String get needHalal => 'Халяль';
+
+  @override
+  String get needGlutenFree => 'Без глютена';
+
+  @override
+  String get voteChanged =>
+      'Голосование изменилось, пока вы его смотрели. Вот последняя версия.';
+
+  @override
+  String get voteStillOpen =>
+      'Вопрос другого участника ещё открыт. Сначала подсчитайте голоса или дождитесь закрытия.';
+
+  @override
+  String get voteNewTitle => 'Спросить группу';
+
+  @override
+  String get voteNewQuestion => 'Вопрос';
+
+  @override
+  String get voteNewQuestionHint => 'Например: где поужинаем сегодня?';
+
+  @override
+  String get voteNewOptions => 'Варианты';
+
+  @override
+  String voteNewOption(int n) {
+    return 'Вариант $n';
+  }
+
+  @override
+  String get voteNewRemove => 'Убрать этот вариант';
+
+  @override
+  String get voteNewDoesNotSuit => 'Не подходит:';
+
+  @override
+  String get voteNewNeedQuestion => 'Напишите вопрос, не больше 120 символов.';
+
+  @override
+  String get voteNewNeedOptions =>
+      'Напишите хотя бы два разных варианта, каждый не больше 80 символов.';
+
+  @override
+  String get voteNewAdd => 'Добавить вариант';
+
+  @override
+  String get voteNewOpenFor => 'Голосование закроется';
+
+  @override
+  String get voteForCounted => 'При подсчёте';
+
+  @override
+  String voteForMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Через $minutes минуты',
+      many: 'Через $minutes минут',
+      few: 'Через $minutes минуты',
+      one: 'Через $minutes минуту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Через $hours часа',
+      many: 'Через $hours часов',
+      few: 'Через $hours часа',
+      one: 'Через $hours час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get voteNewSend => 'Отправить группе';
+
+  @override
+  String get privacyGroupVote =>
+      'Ваши голоса и потребности при выборе группы, только в общей поездке: они попадают на сервер TravelBuddy для тех, кто делит эту поездку. Голосование удаляется через день после подсчёта; ваши потребности — когда вы их меняете, выходите из поездки или вместе с поездкой.';
+
+  @override
+  String get tapAskGroup => 'Предложить группе проголосовать';
 }

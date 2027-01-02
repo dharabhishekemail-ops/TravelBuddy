@@ -206,6 +206,7 @@ class PrivacyScreen extends StatelessWidget {
             sent('checkin', Icons.timer_outlined, l.privacyCheckIn),
             sent('groups', Icons.group_outlined, l.privacySharedTrips),
             sent('group-where', Icons.share_location, l.privacyGroupLocation),
+            sent('group-vote', Icons.how_to_vote_outlined, l.privacyGroupVote),
             heading(l.privacyPermissions),
             Text(l.privacyPermissionsText, style: muted),
             const SizedBox(height: 8),

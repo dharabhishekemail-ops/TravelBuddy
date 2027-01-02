@@ -3581,4 +3581,189 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       'আপনি কোথায়, শুধু যতক্ষণ আপনি কোনো শেয়ার করা ভ্রমণকে তা দেখান: আপনার অবস্থান সেই ভ্রমণের সঙ্গীদের জন্য TravelBuddy-র সার্ভারে যায়, আর আপনার বেছে নেওয়া সময় শেষ হলে, দেখানো বন্ধ করলে বা ভ্রমণ ছেড়ে দিলে মুছে যায়। দেখা করার জায়গা তার সময়ের ৩ ঘণ্টা পরে মুছে যায় (সময় না থাকলে এক দিন পরে)।';
+
+  @override
+  String get voteTitle => 'দলের সিদ্ধান্ত';
+
+  @override
+  String get voteRowNote =>
+      'দলকে জিজ্ঞেস করুন, প্রত্যেকে নিজের ফোন থেকে ভোট দেবেন';
+
+  @override
+  String get voteNone =>
+      'দলের জন্য এখনও কোনো প্রশ্ন নেই। একটি জিজ্ঞেস করুন, প্রত্যেকে নিজের ফোন থেকে ভোট দেবেন।';
+
+  @override
+  String get voteAsk => 'দলকে জিজ্ঞেস করুন';
+
+  @override
+  String get voteAskNew => 'নতুন কিছু জিজ্ঞেস করুন';
+
+  @override
+  String voteAskedBy(String name) {
+    return 'প্রশ্ন করেছেন: $name';
+  }
+
+  @override
+  String get voteAskedByYou => 'প্রশ্ন করেছেন আপনি';
+
+  @override
+  String voteClosesAt(String time) {
+    return 'ভোট বন্ধ হবে $time-এ';
+  }
+
+  @override
+  String get voteOpenUntilCounted => 'কেউ ভোট গোনা পর্যন্ত খোলা';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return 'গুনেছেন: $name, $time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return 'বন্ধ হয়েছে $time-এ';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return 'ঠিক হলো: $option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return 'সমান ভোট: $options';
+  }
+
+  @override
+  String get voteNoVotes => 'কেউ ভোট দেননি';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return 'ভোট পড়েছে: $total-এর মধ্যে $voted';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return 'এখনও ভোট বাকি: $names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি ভোট',
+      zero: 'কোনো ভোট নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return 'গণনার বাইরে · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name: $need';
+  }
+
+  @override
+  String get voteYourChoice => 'আপনার ভোট';
+
+  @override
+  String get voteWithdraw => 'আমার ভোট ফিরিয়ে নিন';
+
+  @override
+  String get voteCount => 'এখনই ভোট গুনুন';
+
+  @override
+  String get voteNeedsTitle => 'দলের বাছাইয়ে প্রয়োজন';
+
+  @override
+  String get voteNeedsNote =>
+      'যাঁদের সঙ্গে আপনি এই ভ্রমণ ভাগ করেন, তাঁরা এগুলো দেখেন। যে বিকল্প এগুলোর উপযুক্ত নয় বলে চিহ্নিত, সেটি গণনার বাইরে থাকে।';
+
+  @override
+  String get needStepFree => 'সিঁড়ি ছাড়া প্রবেশ';
+
+  @override
+  String get needVegetarian => 'নিরামিষ';
+
+  @override
+  String get needVegan => 'ভিগান';
+
+  @override
+  String get needHalal => 'হালাল';
+
+  @override
+  String get needGlutenFree => 'গ্লুটেনমুক্ত';
+
+  @override
+  String get voteChanged =>
+      'আপনি দেখার সময় ভোট বদলে গেছে। এটি সর্বশেষ অবস্থা।';
+
+  @override
+  String get voteStillOpen =>
+      'অন্য একজনের প্রশ্ন এখনও খোলা। আগে সেটি গুনুন, বা বন্ধ হওয়া পর্যন্ত অপেক্ষা করুন।';
+
+  @override
+  String get voteNewTitle => 'দলকে জিজ্ঞেস করুন';
+
+  @override
+  String get voteNewQuestion => 'প্রশ্ন';
+
+  @override
+  String get voteNewQuestionHint => 'যেমন: আজ রাতে কোথায় খাব?';
+
+  @override
+  String get voteNewOptions => 'বিকল্প';
+
+  @override
+  String voteNewOption(int n) {
+    return 'বিকল্প $n';
+  }
+
+  @override
+  String get voteNewRemove => 'এই বিকল্প সরান';
+
+  @override
+  String get voteNewDoesNotSuit => 'উপযুক্ত নয়:';
+
+  @override
+  String get voteNewNeedQuestion => 'প্রশ্ন লিখুন, সর্বোচ্চ ১২০ অক্ষর।';
+
+  @override
+  String get voteNewNeedOptions =>
+      'অন্তত দুটি আলাদা বিকল্প লিখুন, প্রতিটি সর্বোচ্চ ৮০ অক্ষর।';
+
+  @override
+  String get voteNewAdd => 'বিকল্প যোগ করুন';
+
+  @override
+  String get voteNewOpenFor => 'ভোট বন্ধ হবে';
+
+  @override
+  String get voteForCounted => 'গোনার সময়';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return '$minutes মিনিট পরে';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return '$hours ঘণ্টা পরে';
+  }
+
+  @override
+  String get voteNewSend => 'দলকে পাঠান';
+
+  @override
+  String get privacyGroupVote =>
+      'আপনার ভোট ও দলের বাছাইয়ে আপনার প্রয়োজন, শুধু ভাগ করা ভ্রমণে: সেই ভ্রমণ যাঁরা ভাগ করেন, তাঁদের জন্য TravelBuddy-র সার্ভারে যায়। ভোট গোনার এক দিন পরে মুছে যায়; আপনার প্রয়োজন, যখন আপনি বদলান, ভ্রমণ ছেড়ে দেন বা ভ্রমণের সঙ্গে।';
+
+  @override
+  String get tapAskGroup => 'দলকে ভোট দিতে বলুন';
 }

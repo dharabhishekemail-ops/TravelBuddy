@@ -3596,4 +3596,190 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get privacyGroupLocation =>
       'Lokasi Anda, hanya selama Anda menunjukkannya kepada perjalanan bersama: posisi Anda dikirim ke server TravelBuddy untuk orang-orang yang berbagi perjalanan itu, dan dihapus saat waktu yang Anda pilih berakhir, saat Anda berhenti, atau saat Anda keluar dari perjalanan. Titik kumpul dihapus 3 jam setelah jamnya (satu hari jika tidak ada jam).';
+
+  @override
+  String get voteTitle => 'Keputusan grup';
+
+  @override
+  String get voteRowNote =>
+      'Tanya grup, dan semua memilih dari ponsel masing-masing';
+
+  @override
+  String get voteNone =>
+      'Belum ada pertanyaan untuk grup. Ajukan satu, dan semua memilih dari ponsel masing-masing.';
+
+  @override
+  String get voteAsk => 'Tanya grup';
+
+  @override
+  String get voteAskNew => 'Tanya hal lain';
+
+  @override
+  String voteAskedBy(String name) {
+    return 'Ditanyakan oleh $name';
+  }
+
+  @override
+  String get voteAskedByYou => 'Ditanyakan oleh Anda';
+
+  @override
+  String voteClosesAt(String time) {
+    return 'Pemungutan suara ditutup pukul $time';
+  }
+
+  @override
+  String get voteOpenUntilCounted => 'Terbuka sampai ada yang menghitung suara';
+
+  @override
+  String voteCountedBy(String name, String time) {
+    return 'Dihitung oleh $name pukul $time';
+  }
+
+  @override
+  String voteClosedAt(String time) {
+    return 'Ditutup pukul $time';
+  }
+
+  @override
+  String voteDecided(String option) {
+    return 'Diputuskan: $option';
+  }
+
+  @override
+  String voteTie(String options) {
+    return 'Seri: $options';
+  }
+
+  @override
+  String get voteNoVotes => 'Tidak ada yang memilih';
+
+  @override
+  String voteProgress(int voted, int total) {
+    return 'Suara masuk: $voted dari $total';
+  }
+
+  @override
+  String voteWaitingFor(String names) {
+    return 'Belum memilih: $names';
+  }
+
+  @override
+  String voteVotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count suara',
+      zero: 'Tidak ada suara',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String voteRuledOut(String reasons) {
+    return 'Tidak dihitung · $reasons';
+  }
+
+  @override
+  String voteNeedReason(String name, String need) {
+    return '$name: $need';
+  }
+
+  @override
+  String get voteYourChoice => 'Pilihan Anda';
+
+  @override
+  String get voteWithdraw => 'Tarik pilihan saya';
+
+  @override
+  String get voteCount => 'Hitung suara sekarang';
+
+  @override
+  String get voteNeedsTitle => 'Kebutuhan untuk pilihan grup';
+
+  @override
+  String get voteNeedsNote =>
+      'Orang-orang yang berbagi perjalanan ini dengan Anda melihatnya. Opsi yang ditandai tidak sesuai tidak ikut dihitung.';
+
+  @override
+  String get needStepFree => 'Akses tanpa tangga';
+
+  @override
+  String get needVegetarian => 'Vegetarian';
+
+  @override
+  String get needVegan => 'Vegan';
+
+  @override
+  String get needHalal => 'Halal';
+
+  @override
+  String get needGlutenFree => 'Bebas gluten';
+
+  @override
+  String get voteChanged =>
+      'Pemungutan suara berubah saat Anda melihatnya. Ini yang terbaru.';
+
+  @override
+  String get voteStillOpen =>
+      'Pertanyaan orang lain masih terbuka. Hitung dulu, atau tunggu sampai ditutup.';
+
+  @override
+  String get voteNewTitle => 'Tanya grup';
+
+  @override
+  String get voteNewQuestion => 'Pertanyaan';
+
+  @override
+  String get voteNewQuestionHint => 'Misalnya: makan malam di mana nanti?';
+
+  @override
+  String get voteNewOptions => 'Opsi';
+
+  @override
+  String voteNewOption(int n) {
+    return 'Opsi $n';
+  }
+
+  @override
+  String get voteNewRemove => 'Hapus opsi ini';
+
+  @override
+  String get voteNewDoesNotSuit => 'Tidak sesuai untuk:';
+
+  @override
+  String get voteNewNeedQuestion =>
+      'Tulis pertanyaannya, maksimal 120 karakter.';
+
+  @override
+  String get voteNewNeedOptions =>
+      'Tulis minimal dua opsi yang berbeda, masing-masing maksimal 80 karakter.';
+
+  @override
+  String get voteNewAdd => 'Tambah opsi';
+
+  @override
+  String get voteNewOpenFor => 'Pemungutan suara ditutup';
+
+  @override
+  String get voteForCounted => 'Saat dihitung';
+
+  @override
+  String voteForMinutes(int minutes) {
+    return '$minutes menit lagi';
+  }
+
+  @override
+  String voteForHours(int hours) {
+    return '$hours jam lagi';
+  }
+
+  @override
+  String get voteNewSend => 'Kirim ke grup';
+
+  @override
+  String get privacyGroupVote =>
+      'Pilihan Anda dan kebutuhan Anda untuk pilihan grup, hanya dalam perjalanan bersama: dikirim ke server TravelBuddy untuk orang-orang yang berbagi perjalanan itu. Pemungutan suara dihapus sehari setelah dihitung; kebutuhan Anda saat Anda mengubahnya, keluar dari perjalanan, atau bersama perjalanannya.';
+
+  @override
+  String get tapAskGroup => 'Minta grup memilih';
 }
