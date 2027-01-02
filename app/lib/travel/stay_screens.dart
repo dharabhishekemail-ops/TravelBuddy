@@ -889,9 +889,10 @@ class _RateCard extends StatelessWidget {
             Text(
               [
                 l.staysTotalFor(nights),
+                // Its own line, as on the results: a second fact.
                 if (rate.dueAtProperty case final d?)
                   l.staysPlusAtHotel(formatMoney(d, tag)),
-              ].join(kDotSeparator),
+              ].join('\n'),
               textAlign: TextAlign.end,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
@@ -899,7 +900,7 @@ class _RateCard extends StatelessWidget {
             FilledButton.tonal(
               key: Key('stay-choose-${rate.id}'),
               onPressed: onChoose,
-              child: Text(l.staysChoose),
+              child: Text(l.staysChoose, textAlign: TextAlign.center),
             ),
           ],
         ),

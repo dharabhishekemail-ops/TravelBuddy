@@ -896,16 +896,15 @@ class FlightOfferCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              // Side by side when both fit; with large text the price
+              // moves under the airline rather than break its name.
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 4,
                 children: [
-                  Expanded(
-                    child: Text(
-                      offer.airline,
-                      style: theme.textTheme.titleSmall,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
+                  Text(offer.airline, style: theme.textTheme.titleSmall),
                   Text(
                     formatMoney(offer.total, tag),
                     key: Key('flight-price-${offer.id}'),
