@@ -716,5 +716,7 @@
   "hereTypeHint": "街道、車站或地標，並寫上城市",
   "hereTypeUse": "使用這個地點",
   "hereTypedNote": "這是你輸入的地點。在允許手機定位之前，{name}會使用它。",
-  "hereTypeAgain": "輸入其他地點"
+  "hereTypeAgain": "輸入其他地點",
+  "tripDraftRestored": "TravelBuddy 關閉時你正在新增這次旅行。你輸入的內容都還在。",
+  "tripDraftStartOver": "重新開始"
 }

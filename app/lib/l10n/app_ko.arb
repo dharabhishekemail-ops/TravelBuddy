@@ -716,5 +716,7 @@
   "hereTypeHint": "거리, 역 또는 랜드마크와 도시",
   "hereTypeUse": "이 장소 사용",
   "hereTypedNote": "직접 입력한 장소입니다. 휴대전화 위치가 허용될 때까지 {name}이(가) 이 장소를 사용합니다.",
-  "hereTypeAgain": "다른 장소 입력"
+  "hereTypeAgain": "다른 장소 입력",
+  "tripDraftRestored": "TravelBuddy가 닫힐 때 이 여행을 추가하던 중이었습니다. 입력한 내용은 모두 그대로 있습니다.",
+  "tripDraftStartOver": "처음부터 다시"
 }

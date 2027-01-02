@@ -17,6 +17,7 @@ import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
 import '../screens/settings_screen.dart';
 import '../trips/trip_book.dart';
+import '../trips/trip_editor.dart';
 import '../guide/conversation_screen.dart';
 import '../guide/lina_call.dart';
 import '../l10n/app_localizations.dart';
@@ -65,7 +66,23 @@ class _HomeShellState extends State<HomeShell> {
     // Tickets opened or shared into the app: waiting ones at start, new
     // ones as they arrive.
     _arrivals = incomingTickets?.arrived.listen((_) => _addIncoming());
-    WidgetsBinding.instance.addPostFrameCallback((_) => _addIncoming());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _resumeDraft();
+      _addIncoming();
+    });
+  }
+
+  /// A new trip half typed when the phone closed the app (ACC-04): its
+  /// editor opens again with what was entered, and can start over.
+  void _resumeDraft() {
+    if (!mounted) return;
+    final book = TripScope.maybeOf(context);
+    if (book?.draft == null) return;
+    unawaited(
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const TripEditorScreen())),
+    );
   }
 
   /// Opens the Wallet's add screen for each ticket handed over, in turn.

@@ -716,5 +716,7 @@
   "hereTypeHint": "Một con phố, nhà ga hoặc địa danh, kèm thành phố",
   "hereTypeUse": "Dùng nơi này",
   "hereTypedNote": "Bạn đã nhập nơi này. {name} dùng nơi này cho đến khi vị trí của điện thoại được cho phép.",
-  "hereTypeAgain": "Nhập nơi khác"
+  "hereTypeAgain": "Nhập nơi khác",
+  "tripDraftRestored": "Bạn đang thêm chuyến đi này khi TravelBuddy bị đóng. Mọi thứ bạn đã nhập vẫn còn đây.",
+  "tripDraftStartOver": "Bắt đầu lại"
 }

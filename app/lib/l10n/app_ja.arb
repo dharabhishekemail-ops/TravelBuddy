@@ -716,5 +716,7 @@
   "hereTypeHint": "通り、駅、目印と都市名",
   "hereTypeUse": "この場所を使う",
   "hereTypedNote": "入力した場所です。スマートフォンの位置情報が許可されるまで、{name}はこの場所を使います。",
-  "hereTypeAgain": "別の場所を入力"
+  "hereTypeAgain": "別の場所を入力",
+  "tripDraftRestored": "TravelBuddy が閉じたとき、この旅行を追加している途中でした。入力した内容はすべて残っています。",
+  "tripDraftStartOver": "最初からやり直す"
 }

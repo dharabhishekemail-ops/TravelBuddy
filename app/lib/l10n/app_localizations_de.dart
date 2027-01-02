@@ -2642,4 +2642,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hereTypeAgain => 'Anderen Ort eingeben';
+
+  @override
+  String get tripDraftRestored =>
+      'Du hast diese Reise gerade angelegt, als TravelBuddy geschlossen wurde. Alles, was du eingegeben hast, ist noch da.';
+
+  @override
+  String get tripDraftStartOver => 'Neu beginnen';
 }

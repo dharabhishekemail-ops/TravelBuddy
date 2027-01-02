@@ -2550,4 +2550,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hereTypeAgain => '다른 장소 입력';
+
+  @override
+  String get tripDraftRestored =>
+      'TravelBuddy가 닫힐 때 이 여행을 추가하던 중이었습니다. 입력한 내용은 모두 그대로 있습니다.';
+
+  @override
+  String get tripDraftStartOver => '처음부터 다시';
 }

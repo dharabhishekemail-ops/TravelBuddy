@@ -2540,4 +2540,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hereTypeAgain => '別の場所を入力';
+
+  @override
+  String get tripDraftRestored =>
+      'TravelBuddy が閉じたとき、この旅行を追加している途中でした。入力した内容はすべて残っています。';
+
+  @override
+  String get tripDraftStartOver => '最初からやり直す';
 }

@@ -716,5 +716,7 @@
   "hereTypeHint": "Una calle, estación o lugar conocido, con la ciudad",
   "hereTypeUse": "Usar este lugar",
   "hereTypedNote": "Escribiste este lugar. {name} lo usa hasta que se permita la ubicación del teléfono.",
-  "hereTypeAgain": "Escribir otro lugar"
+  "hereTypeAgain": "Escribir otro lugar",
+  "tripDraftRestored": "Estabas añadiendo este viaje cuando TravelBuddy se cerró. Todo lo que escribiste sigue aquí.",
+  "tripDraftStartOver": "Empezar de nuevo"
 }

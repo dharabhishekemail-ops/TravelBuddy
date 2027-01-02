@@ -2517,6 +2517,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hereTypeAgain => '输入其他地点';
+
+  @override
+  String get tripDraftRestored => 'TravelBuddy 关闭时你正在添加这次旅行。你输入的内容都还在。';
+
+  @override
+  String get tripDraftStartOver => '重新开始';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5031,4 +5037,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hereTypeAgain => '輸入其他地點';
+
+  @override
+  String get tripDraftRestored => 'TravelBuddy 關閉時你正在新增這次旅行。你輸入的內容都還在。';
+
+  @override
+  String get tripDraftStartOver => '重新開始';
 }

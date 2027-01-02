@@ -2624,4 +2624,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hereTypeAgain => 'Başka bir yer yazın';
+
+  @override
+  String get tripDraftRestored =>
+      'TravelBuddy kapandığında bu geziyi ekliyordunuz. Girdiğiniz her şey hâlâ burada.';
+
+  @override
+  String get tripDraftStartOver => 'Baştan başla';
 }

@@ -716,5 +716,7 @@
   "hereTypeHint": "Şehriyle birlikte bir cadde, istasyon veya simge yapı",
   "hereTypeUse": "Bu yeri kullan",
   "hereTypedNote": "Bu yeri siz yazdınız. Telefonun konumuna izin verilene kadar {name} bunu kullanır.",
-  "hereTypeAgain": "Başka bir yer yazın"
+  "hereTypeAgain": "Başka bir yer yazın",
+  "tripDraftRestored": "TravelBuddy kapandığında bu geziyi ekliyordunuz. Girdiğiniz her şey hâlâ burada.",
+  "tripDraftStartOver": "Baştan başla"
 }

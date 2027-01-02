@@ -2617,4 +2617,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hereTypeAgain => 'Nhập nơi khác';
+
+  @override
+  String get tripDraftRestored =>
+      'Bạn đang thêm chuyến đi này khi TravelBuddy bị đóng. Mọi thứ bạn đã nhập vẫn còn đây.';
+
+  @override
+  String get tripDraftStartOver => 'Bắt đầu lại';
 }

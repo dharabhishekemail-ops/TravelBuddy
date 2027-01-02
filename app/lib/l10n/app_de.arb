@@ -716,5 +716,7 @@
   "hereTypeHint": "Eine Straße, ein Bahnhof oder ein Wahrzeichen, mit der Stadt",
   "hereTypeUse": "Diesen Ort verwenden",
   "hereTypedNote": "Du hast diesen Ort eingegeben. {name} nutzt ihn, bis der Standort des Telefons erlaubt ist.",
-  "hereTypeAgain": "Anderen Ort eingeben"
+  "hereTypeAgain": "Anderen Ort eingeben",
+  "tripDraftRestored": "Du hast diese Reise gerade angelegt, als TravelBuddy geschlossen wurde. Alles, was du eingegeben hast, ist noch da.",
+  "tripDraftStartOver": "Neu beginnen"
 }

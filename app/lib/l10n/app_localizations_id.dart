@@ -2625,4 +2625,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hereTypeAgain => 'Ketik tempat lain';
+
+  @override
+  String get tripDraftRestored =>
+      'Anda sedang menambahkan perjalanan ini saat TravelBuddy tertutup. Semua yang Anda isi masih ada.';
+
+  @override
+  String get tripDraftStartOver => 'Mulai dari awal';
 }

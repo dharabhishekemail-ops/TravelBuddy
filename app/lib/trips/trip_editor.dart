@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/tb_dropdown.dart';
 import '../theme/tb_field.dart';
 import '../theme/tb_layout.dart';
+import '../widgets/tb_notice.dart';
 import '../core/busy_page.dart';
 import '../core/stored_changes.dart';
 import '../guide/interpreter_languages.dart';
@@ -57,6 +59,9 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
       _travelerIds.addAll(trip.travelerIds);
       _replyLanguage = trip.replyLanguage;
       _localLanguage = trip.localLanguage;
+    } else if (book.draft case final d?) {
+      // Half typed when the app was closed (ACC-04): carry on from there.
+      _restoreDraft(d, book);
     } else if (book.self != null) {
       _travelerIds.add(book.self!.id);
     } else {
@@ -69,6 +74,85 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
         }, onError: (Object _) {}),
       );
     }
+  }
+
+  /// Whether the fields came from a draft (the notice says so).
+  bool _fromDraft = false;
+
+  void _restoreDraft(Map<String, Object?> d, TripBook book) {
+    CalendarDate? date(Object? v) {
+      try {
+        return v is String ? CalendarDate.parse(v) : null;
+      } on FormatException {
+        return null;
+      }
+    }
+
+    _fromDraft = true;
+    _destination = d['destination'] as String?;
+    _place.text = (d['place'] as String?) ?? '';
+    _start = date(d['start']);
+    _end = date(d['end']);
+    // Only travellers still in the book.
+    for (final id
+        in (d['travelerIds'] as List?)?.whereType<String>() ??
+            const <String>[]) {
+      if (book.travelers.any((t) => t.id == id)) _travelerIds.add(id);
+    }
+    _replyLanguage = d['replyLanguage'] as String?;
+    _localLanguage = d['localLanguage'] as String?;
+  }
+
+  /// The new trip's fields, kept as they change so a trip half typed when
+  /// the phone closes the app is not lost.  Nothing is kept until something
+  /// was entered; editing an existing trip keeps nothing.
+  String? _lastDraft;
+  void _keepDraft() {
+    if (widget.tripId != null || _createdId != null || !mounted) return;
+    final fields = <String, Object?>{
+      'destination': _destination,
+      'place': _place.text,
+      'start': _start?.toString(),
+      'end': _end?.toString(),
+      'travelerIds': _travelerIds.toList(),
+      'replyLanguage': _replyLanguage,
+      'localLanguage': _localLanguage,
+    };
+    final entered =
+        _destination != null ||
+        _place.text.trim().isNotEmpty ||
+        _start != null ||
+        _end != null;
+    final json = jsonEncode(fields);
+    if (!entered || json == _lastDraft) return;
+    _lastDraft = json;
+    unawaited(
+      TripScope.of(context).saveDraft(fields).then((_) {}, onError: (_) {}),
+    );
+  }
+
+  void _startOver() {
+    final book = TripScope.of(context);
+    setState(() {
+      _fromDraft = false;
+      _destination = null;
+      _place.clear();
+      _start = null;
+      _end = null;
+      _travelerIds
+        ..clear()
+        ..addAll([?book.self?.id]);
+      _replyLanguage = null;
+      _localLanguage = null;
+      _lastDraft = null;
+    });
+    unawaited(book.clearDraft().then((_) {}, onError: (_) {}));
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _place.addListener(_keepDraft);
   }
 
   @override
@@ -115,6 +199,9 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     final failed = AppLocalizations.of(context).saveFailed;
     try {
       await _store(book, actions, reg);
+      if (widget.tripId == null) {
+        unawaited(book.clearDraft().then((_) {}, onError: (_) {}));
+      }
     } on StorageRefused {
       // The book kept its previous state; the editor stays open to retry.
       messenger.showSnackBar(SnackBar(content: Text(failed)));
@@ -243,8 +330,17 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
     // or by a screen Lina opens (UX-01).
     // Nothing on it can be used meanwhile either: a picker or dialog opened
     // mid-save would keep the page from closing once it is saved.
+    // Keeps the new trip's fields after every change (ACC-04).
+    WidgetsBinding.instance.addPostFrameCallback((_) => _keepDraft());
     return PopScope(
       canPop: !_busy,
+      // Left on purpose (back): the half-typed trip is not kept.
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop && widget.tripId == null) {
+          _lastDraft = '';
+          unawaited(book.clearDraft().then((_) {}, onError: (_) {}));
+        }
+      },
       child: IgnorePointer(
         ignoring: _busy,
         // Nor by keyboard: focus leaves the page while it saves.
@@ -284,6 +380,19 @@ class _TripEditorScreenState extends State<TripEditorScreen> {
                   return ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
+                      if (_fromDraft) ...[
+                        TbNotice(
+                          message: l.tripDraftRestored,
+                          tone: TbNoticeTone.info,
+                          icon: Icons.history,
+                          messageKey: const Key('trip-draft-notice'),
+                          actionLabel: l.tripDraftStartOver,
+                          actionIcon: Icons.restart_alt,
+                          actionKey: const Key('trip-draft-start-over'),
+                          onAction: _startOver,
+                        ),
+                        const SizedBox(height: TbSpace.card),
+                      ],
                       Text(
                         l.tripDestination,
                         style: Theme.of(context).textTheme.titleSmall,

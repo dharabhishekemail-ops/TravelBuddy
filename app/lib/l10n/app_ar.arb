@@ -716,5 +716,7 @@
   "hereTypeHint": "شارع أو محطة أو معلم، مع المدينة",
   "hereTypeUse": "استخدم هذا المكان",
   "hereTypedNote": "كتبت هذا المكان. تستخدمه {name} حتى يُسمح بموقع الهاتف.",
-  "hereTypeAgain": "اكتب مكانًا آخر"
+  "hereTypeAgain": "اكتب مكانًا آخر",
+  "tripDraftRestored": "كنت تضيف هذه الرحلة عندما أُغلق TravelBuddy. كل ما أدخلته ما زال هنا.",
+  "tripDraftStartOver": "البدء من جديد"
 }

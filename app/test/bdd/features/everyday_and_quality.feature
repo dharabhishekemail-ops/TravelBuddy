@@ -15,7 +15,7 @@ Feature: Everyday use, accessibility, privacy, money and reliability
     Then location permission is asked then, with its purpose in plain words
     And if I decline, I can type the place instead
 
-  @pending @ACC-04
+  @ACC-04
   Scenario: Resume after the app was closed
     Given I was half way through adding a trip when the phone closed the app
     When I open it again

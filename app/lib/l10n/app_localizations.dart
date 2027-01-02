@@ -4427,6 +4427,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type another place'**
   String get hereTypeAgain;
+
+  /// Notice at the top of the New trip screen when it reopens with the fields of a trip that was being typed when the phone closed the app.
+  ///
+  /// In en, this message translates to:
+  /// **'You were adding this trip when TravelBuddy closed. Everything you entered is still here.'**
+  String get tripDraftRestored;
+
+  /// Button in that notice: clears the fields to begin a new trip from nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get tripDraftStartOver;
 }
 
 class _AppLocalizationsDelegate

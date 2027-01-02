@@ -2642,4 +2642,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hereTypeAgain => 'Escribir otro lugar';
+
+  @override
+  String get tripDraftRestored =>
+      'Estabas añadiendo este viaje cuando TravelBuddy se cerró. Todo lo que escribiste sigue aquí.';
+
+  @override
+  String get tripDraftStartOver => 'Empezar de nuevo';
 }

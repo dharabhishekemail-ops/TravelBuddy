@@ -886,6 +886,59 @@ final workflowSteps = <StepDef>[
     await ensureApp(t);
   }),
 
+  StepDef(
+    RegExp(
+      r'^I was half way through adding a trip when the phone closed the app$',
+    ),
+    (t, a) async {
+      await ensureApp(t);
+      await t.tap(find.byKey(const Key('tab-trip')));
+      await t.pumpAndSettle();
+      await _tap(t, const Key('trip-new'));
+      await _files(t);
+      await _tap(t, const Key('trip-destination'));
+      await _files(t);
+      await t.enterText(find.byKey(const Key('country-search')), 'Japan');
+      await t.pumpAndSettle();
+      await t.tap(find.byType(ListTile).first);
+      await t.pumpAndSettle();
+      await _type(t, const Key('trip-place'), 'Kyoto');
+      await t.pumpAndSettle();
+      // The phone ends the app: every screen goes, and on the next start
+      // the trips are read again from the phone's storage.
+      await t.pumpWidget(const SizedBox());
+      await t.pumpAndSettle();
+      w.trips = await TripBook.load();
+    },
+  ),
+  StepDef(RegExp(r'^I open it again$'), (t, a) async {
+    await ensureApp(t);
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I continue where I was$'), (t, a) async {
+    expect(find.byType(TripEditorScreen).hitTestable(), findsOneWidget);
+    await _show(t, const Key('trip-draft-notice'));
+    expect(
+      t.widget<TextField>(find.byKey(const Key('trip-place'))).controller!.text,
+      'Kyoto',
+    );
+    await _show(t, const Key('trip-destination'));
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('trip-destination')),
+        matching: find.text('Japan'),
+      ),
+      findsOneWidget,
+    );
+    // Saved from there, it is one trip and the draft is gone.
+    final before = w.trips.trips.length;
+    await _tap(t, const Key('trip-save'));
+    await _files(t);
+    expect(w.trips.trips.length, before + 1);
+    expect(w.trips.active!.place, 'Kyoto');
+    expect(w.trips.active!.destination, 'JP');
+    expect(w.trips.draft, isNull);
+  }),
   // ------------------------------------------------------------- When
   StepDef(RegExp(r'^I start my first trip$'), (t, a) async {
     await _tap(t, const Key('welcome-start'));

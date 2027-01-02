@@ -716,3 +716,5 @@ hereTypeHint,Hint under that field.,"A street, station or landmark, with the cit
 hereTypeUse,Button that uses the typed place as where the traveler is.,Use this place,Gunakan tempat ini,,
 hereTypedNote,Note under a typed place on the Where you are screen. {name} is the guide's name (default Lina); keep it in a form that needs no grammatical case.,You typed this place. {name} uses it until the phone's location is allowed.,Anda mengetik tempat ini. {name} memakainya sampai lokasi ponsel diizinkan.,,
 hereTypeAgain,Button to change the typed place.,Type another place,Ketik tempat lain,,
+tripDraftRestored,Notice at the top of the New trip screen when it reopens with the fields of a trip that was being typed when the phone closed the app.,You were adding this trip when TravelBuddy closed. Everything you entered is still here.,Anda sedang menambahkan perjalanan ini saat TravelBuddy tertutup. Semua yang Anda isi masih ada.,,
+tripDraftStartOver,Button in that notice: clears the fields to begin a new trip from nothing.,Start over,Mulai dari awal,,

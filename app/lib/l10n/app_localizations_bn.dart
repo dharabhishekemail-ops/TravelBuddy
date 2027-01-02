@@ -2612,4 +2612,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get hereTypeAgain => 'অন্য জায়গা লিখুন';
+
+  @override
+  String get tripDraftRestored =>
+      'TravelBuddy বন্ধ হওয়ার সময় আপনি এই ভ্রমণটি যোগ করছিলেন। আপনি যা লিখেছিলেন সবই এখানে আছে।';
+
+  @override
+  String get tripDraftStartOver => 'আবার শুরু করুন';
 }

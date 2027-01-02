@@ -36,6 +36,7 @@ class TripBook extends ChangeNotifier {
   static const storeKey = 'trips.v1';
   static const corruptKey = 'trips.v1.corrupt';
   static const welcomeKey = 'welcome.seen';
+  static const draftKey = 'trips.draft.v1';
 
   final SharedPreferences _prefs;
   final Random _random = Random.secure();
@@ -50,6 +51,23 @@ class TripBook extends ChangeNotifier {
   Trip? get active => _activeId == null
       ? null
       : _trips.where((t) => t.id == _activeId).firstOrNull;
+
+  /// A new trip half typed when the app was closed (ACC-04): the editor's
+  /// fields, kept on this phone until the trip is saved or left on purpose.
+  Map<String, Object?>? get draft {
+    final raw = _prefs.getString(draftKey);
+    if (raw == null) return null;
+    try {
+      return (jsonDecode(raw) as Map).cast<String, Object?>();
+    } on Object {
+      return null; // An unreadable draft is not offered.
+    }
+  }
+
+  Future<void> saveDraft(Map<String, Object?> fields) =>
+      _prefs.setString(draftKey, jsonEncode(fields));
+
+  Future<void> clearDraft() => removeStored(_prefs, draftKey);
 
   /// True once after start-up if stored data could not be read.
   bool get recoveredFromCorruption => _recoveredFromCorruption;
@@ -261,6 +279,7 @@ class TripBook extends ChangeNotifier {
       _activeId = null;
     });
     await discardSetAside();
+    await clearDraft();
     _welcomeSeenNow = false;
     await removeStored(_prefs, welcomeKey);
     notifyListeners();

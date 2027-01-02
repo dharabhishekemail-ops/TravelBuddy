@@ -28,6 +28,7 @@ import 'package:travelbuddy/settings/app_settings.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/trips/models.dart' show CalendarDate, tripDays;
 import 'package:travelbuddy/trips/trip_book.dart';
+import 'package:travelbuddy/trips/trip_editor.dart' show TripEditorScreen;
 import 'package:travelbuddy/wallet/wallet_book.dart';
 import 'package:travelbuddy/wallet/wallet_screens.dart';
 import 'package:url_launcher_platform_interface/link.dart';
