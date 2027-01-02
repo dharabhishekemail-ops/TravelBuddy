@@ -243,6 +243,49 @@ final workflowSteps = <StepDef>[
     await t.pumpAndSettle();
     await expectVisible(t, a[0]);
   }),
+  // AGT-04: a rate the provider does not let the app book (paid at the
+  // hotel) hands off to Booking.com with the chosen hotel, its dates and
+  // the party filled in, and the page says who the booking is with.
+  StepDef(RegExp(r'^I choose the rate paid at the hotel$'), (t, a) async {
+    const key = Key('stay-choose-rat_0000HOTEL9');
+    await _show(t, key);
+    await t.tap(find.byKey(key));
+    await t.pumpAndSettle();
+  }),
+  StepDef(RegExp(r'^I tap Book on Booking\.com$'), (t, a) async {
+    await _show(t, const Key('stays-booking-off'));
+    expect(find.byKey(const Key('stays-book')), findsNothing);
+    expect(find.byKey(const Key('stays-given')), findsNothing);
+    await _tap(t, const Key('stays-open-booking'));
+  }),
+  StepDef(
+    RegExp(
+      r'^Booking\.com opens with "(.+)", the dates of "(.+)" and the family filled in$',
+    ),
+    (t, a) async {
+      final u = Uri.parse(w.launcher.opened.last);
+      final trip = w.trips.trips.firstWhere((x) => x.title == a[1]);
+      expect(u.host, 'www.booking.com');
+      expect(u.queryParameters['ss'], startsWith(a[0]));
+      expect(u.queryParameters['checkin'], '${trip.start}');
+      expect(u.queryParameters['checkout'], '${trip.end}');
+      expect(u.queryParameters['group_adults'], '2');
+      expect(u.queryParametersAll['age'], ['7']);
+    },
+  ),
+  StepDef(RegExp(r'^the page says it is paid and booked with the hotel$'), (
+    t,
+    a,
+  ) async {
+    final l = AppLocalizations.of(t.element(find.byType(Scaffold).last));
+    // The notice's message is the Text under its key.
+    expect(
+      t.widget<Text>(find.byKey(const Key('stays-booking-off'))).data,
+      l.staysPayAtHotelNote,
+    );
+    expect(staySupply is FakeStays, isTrue);
+    expect((staySupply! as FakeStays).booked, isEmpty);
+  }),
   StepDef(RegExp(r'^I choose the room with breakfast and free cancellation$'), (
     t,
     a,
@@ -1593,6 +1636,111 @@ final workflowSteps = <StepDef>[
       }
     },
   ),
+  // AGT-04, HUM-03: Lina finds the fare and opens its review; only the
+  // traveller's tap books, at the price on the screen, and it is shown as
+  // booked only once the provider has confirmed it.
+  StepDef(RegExp(r'^flights can be booked in test mode$'), (t, a) async {
+    final supply = FakeSupply();
+    w.flights = supply;
+    flightSupply = supply;
+    flightState
+      ..search = null
+      ..results = null;
+    addTearDown(() => flightSupply = null);
+    await ensureApp(t);
+  }),
+  StepDef(
+    RegExp(
+      r'^I ask Lina to book the (\d\d:\d\d) flight from (\w{3}) to (\w{3})$',
+    ),
+    (t, a) async {
+      final day = DateTime.now().add(const Duration(days: 14));
+      final found = await _liveCall(t, 'flights.search', {
+        'from': a[1],
+        'to': a[2],
+        'date': FlightSearch.day(day),
+      });
+      final offers = ((found['facts']! as Map)['cheapest']! as List)
+          .cast<Map>();
+      final pick = offers.firstWhere(
+        (o) => (o['departs']! as List).contains('${a[1]} ${a[0]}'),
+        orElse: () => throw TestFailure('no ${a[0]} fare in $offers'),
+      );
+      final review = await _liveCall(t, 'booking.prepare', {
+        'offerId': pick['offerId'],
+      });
+      expect(review['status'], 'done');
+      await _files(t);
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^the screen shows the full price with every fee, the cancellation '
+      r'terms, the baggage and the traveler names$',
+    ),
+    (t, a) async {
+      await _show(t, const Key('flights-checkout-total'));
+      expect(find.text(r'Includes $40.00 in taxes and fees'), findsOneWidget);
+      await _seeText(t, r'Allowed, fee $50.00');
+      await _seeText(t, '1 checked bag');
+      await _show(t, const Key('flights-conditions'));
+      await _show(t, const Key('flights-p0-given'));
+      await _show(t, const Key('flights-p0-family'));
+      expect(find.text(r'Book for $455.50'), findsOneWidget);
+    },
+  ),
+  StepDef(RegExp(r'^nothing is booked until I tap to confirm$'), (t, a) async {
+    expect(w.flights!.booked, isEmpty);
+    // None of Lina's actions can book or pay: finding and reviewing only.
+    for (final spec in actions(t).specs) {
+      if (spec.name.startsWith('flights.') ||
+          spec.name.startsWith('booking.')) {
+        expect(spec.risk, ActionRisk.look, reason: spec.name);
+      }
+      expect(spec.name, isNot(matches(RegExp(r'pay|purchase|buy'))));
+    }
+    // Filled in and accepted, it is still not booked before the tap.
+    await _tap(t, const Key('flights-p0-title'));
+    await t.tap(find.text('Ms').last);
+    await t.pumpAndSettle();
+    await _type(t, const Key('flights-p0-given'), 'Nusrat');
+    await _type(t, const Key('flights-p0-family'), 'Jahan');
+    await _tap(t, const Key('flights-p0-born'));
+    await t.tap(find.text('OK'));
+    await t.pumpAndSettle();
+    await _tap(t, const Key('flights-p0-sex-f'));
+    await _type(t, const Key('flights-email'), 'nusrat@example.com');
+    await _type(t, const Key('flights-phone'), '+880 1711 000000');
+    await _tap(t, const Key('flights-accept'));
+    expect(w.flights!.booked, isEmpty);
+  }),
+  StepDef(
+    RegExp(
+      r'^a booking is shown as booked only after the provider confirms it$',
+    ),
+    (t, a) async {
+      // The provider refuses: not booked, nothing in the Wallet.
+      w.flights!.bookFails = FlightTrouble.refused;
+      await _tap(t, const Key('flights-book'));
+      await _files(t);
+      expect(find.byKey(const Key('flights-booked')), findsNothing);
+      expect(
+        w.wallet.items.where((i) => i.kind == WalletKind.booking),
+        isEmpty,
+      );
+      expect(w.flights!.booked, isEmpty);
+      // It confirms: booked, at the price that was on the screen.
+      w.flights!.bookFails = null;
+      await _tap(t, const Key('flights-book'));
+      await _files(t);
+      expect(find.byKey(const Key('flights-booked')), findsOneWidget);
+      expect(w.flights!.booked.single.$1.total, const Money('455.50', 'USD'));
+      expect(
+        w.wallet.items.where((i) => i.kind == WalletKind.booking),
+        hasLength(1),
+      );
+    },
+  ),
   StepDef(RegExp(r'^I start a conversation with Lina$'), (t, a) async {
     openConversation(shell(t), worker: FakeWorker().client());
     await t.pumpAndSettle();
@@ -2013,4 +2161,23 @@ Future<void> _fiveCoreTasks(WidgetTester t) async {
   budget('reaching Lina', 1);
   final reply = await _askLina(t, "What's the police number?");
   expect(reply.text, contains('110'));
+}
+
+/// Swipes, as a person does, until [text] is on the screen.
+Future<void> _seeText(WidgetTester t, String text) async {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  final f = find.textContaining(text);
+  for (var i = 0; i < 25 && f.hitTestable().evaluate().isEmpty; i++) {
+    if (f.evaluate().isNotEmpty) {
+      await t.ensureVisible(f.first);
+      await t.pumpAndSettle();
+      break;
+    }
+    await t.dragFrom(
+      Offset(size.width / 2, size.height * 0.6),
+      const Offset(0, -240),
+    );
+    await t.pumpAndSettle();
+  }
+  expect(f.hitTestable(), findsWidgets, reason: 'no "$text" on the screen');
 }

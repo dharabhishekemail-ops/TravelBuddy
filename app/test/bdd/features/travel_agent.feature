@@ -82,20 +82,25 @@ Feature: Lina as travel agent: plan, choose, book, and offers without app releas
     And the stay dates and the total are updated at once
     And the previous flight can be restored with one tap
 
-  @pending @AGT-04 @HUM-03
+  @AGT-04 @HUM-03
   Scenario: Nothing is booked without my tap on the full price and terms
-    Given I have chosen a flight and a stay
-    When I ask Lina to book them
+    Given flights can be booked in test mode
+    When I ask Lina to book the 09:00 flight from DAC to MOW
     Then the screen shows the full price with every fee, the cancellation terms, the baggage and the traveler names
     And nothing is booked until I tap to confirm
     And a booking is shown as booked only after the provider confirms it
 
-  @pending @AGT-04
+  @AGT-04 @KID-01
   Scenario: A provider without in-app booking hands off with my choice filled in
-    Given my chosen stay's provider does not allow booking through its API
-    When I tap Book
-    Then the provider's own site or app opens with my dates and stay filled in
-    And the screen says I am booking with that provider
+    Given hotel booking is on in the provider's test mode with hotels in Moscow
+    And a family trip to Moscow called "Winter" with a child of 7
+    When I open the Trips tab
+    And I tap Find stays on the trip "Winter"
+    And I search hotels and open "Hotel Tverskaya"
+    And I choose the rate paid at the hotel
+    And I tap Book on Booking.com
+    Then Booking.com opens with "Hotel Tverskaya", the dates of "Winter" and the family filled in
+    And the page says it is paid and booked with the hotel
 
   @pending @AGT-05 @AGT-04
   Scenario: The airline moves my flight and the trip follows

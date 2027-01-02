@@ -7,10 +7,14 @@ part of 'flight_screens.dart';
 // is shown but booked with the hotel.
 
 /// Booking.com with the stay filled in, for when booking in the app is not
-/// open (the same public link as the trip's hand-off).
-Uri bookingComFor(StaySearch s, String tag) =>
+/// open (the same public link as the trip's hand-off).  With [hotel], the
+/// one the traveler chose is searched for by name, so it is not looked for
+/// again.
+Uri bookingComFor(StaySearch s, String tag, {String? hotel}) =>
     Uri.https('www.booking.com', '/searchresults.html', {
-      'ss': _placeName(s.place),
+      'ss': hotel == null || hotel.trim().isEmpty
+          ? _placeName(s.place)
+          : '${hotel.trim()}, ${_placeName(s.place)}',
       'checkin': FlightSearch.day(s.checkIn),
       'checkout': FlightSearch.day(s.checkOut),
       'group_adults': '${s.adults}',
@@ -1358,7 +1362,13 @@ class _StayCheckoutScreenState extends State<StayCheckoutScreen> {
               buttonKey: const Key('stays-open-booking'),
               icon: Icons.open_in_new,
               label: l.staysOpenBookingCom,
-              onPressed: () => openBookingLink(bookingComFor(s, tag)),
+              onPressed: () => openBookingLink(
+                bookingComFor(
+                  s,
+                  tag,
+                  hotel: (_quote?.hotel ?? widget.option.hotel).name,
+                ),
+              ),
             ),
       body: PageColumn(
         child: ListView(

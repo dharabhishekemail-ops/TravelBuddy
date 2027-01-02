@@ -514,7 +514,11 @@ void main() {
     await tester.pumpAndSettle();
     final q = opened.single.queryParametersAll;
     expect(opened.single.host, 'www.booking.com');
-    expect(q['ss'], ['Moscow']);
+    // The chosen hotel by name, with its dates and party: not searched
+    // for again.
+    expect(q['ss'], ['${option.hotel.name}, Moscow']);
+    expect(q['checkin'], [FlightSearch.day(s.checkIn)]);
+    expect(q['checkout'], [FlightSearch.day(s.checkOut)]);
     expect(q['group_adults'], ['2']);
     expect(q['group_children'], ['1']);
     expect(q['age'], ['7']);

@@ -132,6 +132,7 @@ class World {
   late GuideProfile guide;
   late MeetingPointBook meeting;
   late FakeLauncher launcher;
+  FakeSupply? flights;
   State? conversation;
   Reply? reply;
   double textScale = 1;
