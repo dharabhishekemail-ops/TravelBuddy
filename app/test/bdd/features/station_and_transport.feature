@@ -55,9 +55,9 @@ Feature: At the station: kiosk, fare, platform, the right train, disruption
     And a place is not offered if the total leaves less than 10 minutes spare
     And Lina names the leave-by time, the same time the screen shows
 
-  @pending @TRP-05 @DAT-06
+  @TRP-05 @DAT-06
   Scenario: A mode or city without data says so instead of inventing
-    Given I am in a town where the registry has no transit data
+    Given a trip to PG called "Goroka"
     When I ask Lina "When is the next bus?"
     Then Lina says she has no timetable here and shows where to ask locally
     And nothing on screen shows a made-up time
