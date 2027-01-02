@@ -758,5 +758,9 @@
   "tapKeepsPhoto": "Ảnh bạn đã cho xem được giữ làm bản gốc.",
   "staysWho": "Khách",
   "staysGuestCount": "{count, plural, other{{count} khách}}",
-  "staysMissing": "Điền tên của khách để đặt phòng."
+  "staysMissing": "Điền tên của khách để đặt phòng.",
+  "privacyExport": "Xuất dữ liệu của tôi",
+  "privacyExportText": "Một tệp gồm chuyến đi, người đi cùng, ví, thẻ trẻ em, chuyến xe, thuốc và những điều {name} ghi nhớ, kèm ảnh. Bạn chọn nơi lưu hoặc gửi; TravelBuddy không gửi tệp đi đâu cả.",
+  "privacyExportSubject": "Dữ liệu TravelBuddy của tôi",
+  "privacyExportFailed": "Không tạo được tệp. Hãy thử lại."
 }

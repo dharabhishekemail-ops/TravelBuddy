@@ -758,3 +758,7 @@ tapKeepsPhoto,"Line on the card that asks to save a ticket to the Wallet: the ca
 staysWho,Section heading on the hotel search form: who is staying (adults and children).,Guests,투숙객,,
 staysGuestCount,"How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').","{count, plural, =1{1 guest} other{{count} guests}}","{count, plural, other{투숙객 {count}명}}",,
 staysMissing,Shown on the hotel checkout when the lead guest's given name or family name is missing.,Fill in the guest's name to book.,예약하려면 투숙객 이름을 입력하세요.,,
+privacyExport,Heading and button on the Your data page: save or send a copy of everything the app keeps on this phone.,Export my data,내 데이터 내보내기,,
+privacyExportText,Under the Export heading. {name} is the guide's name (Lina by default).,"A file with your trips, travellers, wallet, child cards, rides, medicines and what {name} remembers, with their photos. You choose where to save or send it; TravelBuddy sends it nowhere.","여행, 동행자, 지갑, 아이 카드, 승차 기록, 약, {name}이(가) 기억하는 내용을 사진과 함께 하나의 파일로 만듭니다. 저장하거나 보낼 곳은 직접 고르세요. TravelBuddy는 어디에도 보내지 않습니다.",,
+privacyExportSubject,Subject line when the export is shared by e-mail.,My TravelBuddy data,내 TravelBuddy 데이터,,
+privacyExportFailed,Shown briefly when writing the export file failed.,The file could not be made. Try again.,파일을 만들지 못했습니다. 다시 시도하세요.,,

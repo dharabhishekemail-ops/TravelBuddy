@@ -2655,6 +2655,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get staysMissing => '请填写入住人姓名后预订。';
+
+  @override
+  String get privacyExport => '导出我的数据';
+
+  @override
+  String privacyExportText(String name) {
+    return '一个文件，包含你的行程、同行者、票夹、儿童卡、乘车记录、药品以及$name记住的内容，并附照片。由你选择保存或发送到哪里；TravelBuddy 不会把它发送到任何地方。';
+  }
+
+  @override
+  String get privacyExportSubject => '我的 TravelBuddy 数据';
+
+  @override
+  String get privacyExportFailed => '无法生成文件，请重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5307,4 +5321,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get staysMissing => '請填寫入住人姓名後預訂。';
+
+  @override
+  String get privacyExport => '匯出我的資料';
+
+  @override
+  String privacyExportText(String name) {
+    return '一個檔案，包含你的行程、同行者、票夾、兒童卡、乘車紀錄、藥品以及$name記得的內容，並附照片。由你選擇儲存或傳送到哪裡；TravelBuddy 不會把它傳送到任何地方。';
+  }
+
+  @override
+  String get privacyExportSubject => '我的 TravelBuddy 資料';
+
+  @override
+  String get privacyExportFailed => '無法產生檔案，請再試一次。';
 }

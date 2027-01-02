@@ -1,6 +1,7 @@
 /// Your data and privacy (WP-23; PRV-01, PRV-02): what is kept on this phone,
 /// what leaves it and to whom (only when the traveler uses that feature), the
-/// phone's permission settings, and deleting everything.  Every statement
+/// phone's permission settings, a copy of everything (export), and deleting
+/// everything.  Every statement
 /// here is checked against the code: no analytics or tracking library is in
 /// the app, the video face publishes nothing from the phone.
 library;
@@ -9,8 +10,10 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/action_registry.dart';
+import '../core/data_export.dart';
 import '../guide/guide_name.dart';
 import '../guide/guide_profile.dart';
+import '../screens/settings_screen.dart' show SettingsScreen;
 import '../kids/child_card_book.dart';
 import '../kids/meeting_point_book.dart';
 import '../l10n/app_localizations.dart';
@@ -32,8 +35,42 @@ Future<bool> Function() openPhoneSettings = () async {
   }
 };
 
+/// The share sheet for the export; tests replace it.
+@visibleForTesting
+ExportSharer exportSharer = shareExport;
+
 class PrivacyScreen extends StatelessWidget {
   const PrivacyScreen({super.key});
+
+  /// Builds the file from every store the app holds and opens the share
+  /// sheet; a failure is said on the page, never silently dropped.
+  Future<void> _export(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final now = DateTime.now();
+    final export = buildExport(
+      trips: TripScope.of(context),
+      medication: MedicationScope.of(context),
+      wallet: WalletScope.maybeOf(context),
+      childCards: ChildCardScope.maybeOf(context),
+      rides: RideScope.maybeOf(context),
+      meetingPoints: MeetingPointScope.maybeOf(context),
+      guide: GuideProfileScope.maybeOf(context),
+      now: now,
+      appVersion: SettingsScreen.appVersion,
+    );
+    try {
+      final file = await writeExport(export, now);
+      await exportSharer(file, export.photos, l.privacyExportSubject);
+    } on Object {
+      messenger.showSnackBar(
+        SnackBar(
+          key: const Key('privacy-export-failed'),
+          content: Text(l.privacyExportFailed),
+        ),
+      );
+    }
+  }
 
   Future<void> _deleteAll(BuildContext context) async {
     final l = AppLocalizations.of(context);
@@ -161,6 +198,22 @@ class PrivacyScreen extends StatelessWidget {
                 icon: const Icon(Icons.settings_outlined),
                 label: Text(l.privacyOpenSettings),
                 onPressed: () => openPhoneSettings(),
+              ),
+            ),
+            heading(l.privacyExport),
+            Text(
+              l.privacyExportText(name),
+              key: const Key('privacy-export-text'),
+              style: muted,
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton.icon(
+                key: const Key('privacy-export'),
+                icon: const Icon(Icons.ios_share),
+                label: Text(l.privacyExport),
+                onPressed: () => _export(context),
               ),
             ),
             heading(l.privacyDelete),

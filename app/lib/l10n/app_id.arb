@@ -758,5 +758,9 @@
   "tapKeepsPhoto": "Foto yang Anda tunjukkan disimpan sebagai aslinya.",
   "staysWho": "Tamu",
   "staysGuestCount": "{count, plural, other{{count} tamu}}",
-  "staysMissing": "Isi nama tamu untuk memesan."
+  "staysMissing": "Isi nama tamu untuk memesan.",
+  "privacyExport": "Ekspor data saya",
+  "privacyExportText": "Satu file berisi perjalanan, rekan perjalanan, dompet, kartu anak, perjalanan taksi, obat, dan hal yang diingat {name}, beserta fotonya. Anda yang memilih tempat menyimpan atau mengirimnya; TravelBuddy tidak mengirimnya ke mana pun.",
+  "privacyExportSubject": "Data TravelBuddy saya",
+  "privacyExportFailed": "File tidak dapat dibuat. Coba lagi."
 }

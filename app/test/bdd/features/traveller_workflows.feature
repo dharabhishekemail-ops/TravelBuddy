@@ -140,6 +140,15 @@ Feature: A traveller's whole journey, tapped and typed through the real screens
     And I tap Delete everything and confirm
     Then nothing of mine is left on the phone
 
+  @PRV-01 @PRV-02
+  Scenario: I take a copy of everything the app keeps, and nothing else leaves the phone
+    Given a trip to JP called "Kyoto"
+    And the app is open
+    When I add the ticket "Shinkansen" valid today
+    And I tap Export my data
+    Then the share sheet offers one file with the trip "Kyoto" and the ticket "Shinkansen"
+    And the trip "Kyoto" is still on the phone
+
   @HUM-03 @DAT-04 @AGT-02
   Scenario: What Lina changes can be undone in one tap
     Given a trip to JP called "Tokyo"

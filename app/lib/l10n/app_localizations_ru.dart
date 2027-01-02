@@ -2823,4 +2823,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get staysMissing =>
       'Укажите имя и фамилию гостя, чтобы забронировать.';
+
+  @override
+  String get privacyExport => 'Экспорт моих данных';
+
+  @override
+  String privacyExportText(String name) {
+    return 'Файл с вашими поездками, путешественниками, кошельком, карточками детей, поездками на такси, лекарствами и тем, что помнит $name, вместе с фото. Вы сами решаете, где сохранить или куда отправить; TravelBuddy никуда его не отправляет.';
+  }
+
+  @override
+  String get privacyExportSubject => 'Мои данные TravelBuddy';
+
+  @override
+  String get privacyExportFailed =>
+      'Не удалось создать файл. Попробуйте ещё раз.';
 }

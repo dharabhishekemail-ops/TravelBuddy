@@ -758,5 +758,9 @@
   "tapKeepsPhoto": "見せた写真は原本として保存されます。",
   "staysWho": "宿泊者",
   "staysGuestCount": "{count, plural, other{宿泊者{count}名}}",
-  "staysMissing": "予約するには宿泊者の氏名を入力してください。"
+  "staysMissing": "予約するには宿泊者の氏名を入力してください。",
+  "privacyExport": "データを書き出す",
+  "privacyExportText": "旅行、同行者、ウォレット、子どもカード、乗車記録、薬、{name}が覚えていることを写真とともに1つのファイルにします。保存先や送り先はあなたが選びます。TravelBuddyはどこにも送信しません。",
+  "privacyExportSubject": "TravelBuddyのデータ",
+  "privacyExportFailed": "ファイルを作成できませんでした。もう一度お試しください。"
 }

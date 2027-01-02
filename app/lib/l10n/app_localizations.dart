@@ -4679,6 +4679,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill in the guest\'s name to book.'**
   String get staysMissing;
+
+  /// Heading and button on the Your data page: save or send a copy of everything the app keeps on this phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my data'**
+  String get privacyExport;
+
+  /// Under the Export heading. {name} is the guide's name (Lina by default).
+  ///
+  /// In en, this message translates to:
+  /// **'A file with your trips, travellers, wallet, child cards, rides, medicines and what {name} remembers, with their photos. You choose where to save or send it; TravelBuddy sends it nowhere.'**
+  String privacyExportText(String name);
+
+  /// Subject line when the export is shared by e-mail.
+  ///
+  /// In en, this message translates to:
+  /// **'My TravelBuddy data'**
+  String get privacyExportSubject;
+
+  /// Shown briefly when writing the export file failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be made. Try again.'**
+  String get privacyExportFailed;
 }
 
 class _AppLocalizationsDelegate

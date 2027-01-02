@@ -2762,4 +2762,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get staysMissing => 'Điền tên của khách để đặt phòng.';
+
+  @override
+  String get privacyExport => 'Xuất dữ liệu của tôi';
+
+  @override
+  String privacyExportText(String name) {
+    return 'Một tệp gồm chuyến đi, người đi cùng, ví, thẻ trẻ em, chuyến xe, thuốc và những điều $name ghi nhớ, kèm ảnh. Bạn chọn nơi lưu hoặc gửi; TravelBuddy không gửi tệp đi đâu cả.';
+  }
+
+  @override
+  String get privacyExportSubject => 'Dữ liệu TravelBuddy của tôi';
+
+  @override
+  String get privacyExportFailed => 'Không tạo được tệp. Hãy thử lại.';
 }

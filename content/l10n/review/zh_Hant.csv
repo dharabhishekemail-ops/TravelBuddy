@@ -758,3 +758,7 @@ tapKeepsPhoto,"Line on the card that asks to save a ticket to the Wallet: the ca
 staysWho,Section heading on the hotel search form: who is staying (adults and children).,Guests,入住人,,
 staysGuestCount,"How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').","{count, plural, =1{1 guest} other{{count} guests}}","{count, plural, other{{count} 位入住人}}",,
 staysMissing,Shown on the hotel checkout when the lead guest's given name or family name is missing.,Fill in the guest's name to book.,請填寫入住人姓名後預訂。,,
+privacyExport,Heading and button on the Your data page: save or send a copy of everything the app keeps on this phone.,Export my data,匯出我的資料,,
+privacyExportText,Under the Export heading. {name} is the guide's name (Lina by default).,"A file with your trips, travellers, wallet, child cards, rides, medicines and what {name} remembers, with their photos. You choose where to save or send it; TravelBuddy sends it nowhere.",一個檔案，包含你的行程、同行者、票夾、兒童卡、乘車紀錄、藥品以及{name}記得的內容，並附照片。由你選擇儲存或傳送到哪裡；TravelBuddy 不會把它傳送到任何地方。,,
+privacyExportSubject,Subject line when the export is shared by e-mail.,My TravelBuddy data,我的 TravelBuddy 資料,,
+privacyExportFailed,Shown briefly when writing the export file failed.,The file could not be made. Try again.,無法產生檔案，請再試一次。,,

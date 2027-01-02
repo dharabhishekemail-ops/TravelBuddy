@@ -758,5 +758,9 @@
   "tapKeepsPhoto": "Gösterdiğiniz fotoğraf asıl olarak saklanır.",
   "staysWho": "Misafirler",
   "staysGuestCount": "{count, plural, =1{1 misafir} other{{count} misafir}}",
-  "staysMissing": "Rezervasyon için misafirin adını ve soyadını yazın."
+  "staysMissing": "Rezervasyon için misafirin adını ve soyadını yazın.",
+  "privacyExport": "Verilerimi dışa aktar",
+  "privacyExportText": "Gezilerinizi, yol arkadaşlarınızı, cüzdanınızı, çocuk kartlarını, yolculukları, ilaçları ve {name} adlı rehberin hatırladıklarını fotoğraflarıyla birlikte içeren bir dosya. Nereye kaydedeceğinizi veya göndereceğinizi siz seçersiniz; TravelBuddy onu hiçbir yere göndermez.",
+  "privacyExportSubject": "TravelBuddy verilerim",
+  "privacyExportFailed": "Dosya oluşturulamadı. Tekrar deneyin."
 }

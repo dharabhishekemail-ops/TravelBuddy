@@ -758,5 +758,9 @@
   "tapKeepsPhoto": "你展示的照片會作為原件保存。",
   "staysWho": "入住人",
   "staysGuestCount": "{count, plural, other{{count} 位入住人}}",
-  "staysMissing": "請填寫入住人姓名後預訂。"
+  "staysMissing": "請填寫入住人姓名後預訂。",
+  "privacyExport": "匯出我的資料",
+  "privacyExportText": "一個檔案，包含你的行程、同行者、票夾、兒童卡、乘車紀錄、藥品以及{name}記得的內容，並附照片。由你選擇儲存或傳送到哪裡；TravelBuddy 不會把它傳送到任何地方。",
+  "privacyExportSubject": "我的 TravelBuddy 資料",
+  "privacyExportFailed": "無法產生檔案，請再試一次。"
 }

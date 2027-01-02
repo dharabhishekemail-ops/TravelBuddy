@@ -2102,6 +2102,23 @@ final workflowSteps = <StepDef>[
     await _files(t);
   }),
 
+  StepDef(RegExp(r'^I tap Export my data$'), (t, a) async {
+    final back = find.byType(BackButton);
+    while (back.evaluate().isNotEmpty) {
+      await t.tap(back.first);
+      await t.pumpAndSettle();
+    }
+    _exported = null;
+    final original = exportSharer;
+    exportSharer = (f, p, s) async => _exported = f;
+    addTearDown(() => exportSharer = original);
+    await _openMore(t, 'more-privacy');
+    await _tap(t, const Key('privacy-export'));
+    for (var i = 0; i < 40 && _exported == null; i++) {
+      await _files(t);
+    }
+  }),
+
   // ------------------------------------------------------------- Then
   StepDef(RegExp(r'^the app speaks "(.+)"$'), (t, a) async {
     final ctx = find.byType(HomeShell, skipOffstage: false).evaluate().isEmpty
@@ -2252,6 +2269,21 @@ final workflowSteps = <StepDef>[
     expect(find.byType(ConversationScreen, skipOffstage: false), findsNothing);
     expect(find.byKey(const Key('lina-bubble')), findsNothing);
   }),
+  StepDef(
+    RegExp(
+      r'^the share sheet offers one file with the trip "(.+)" and the ticket "(.+)"$',
+    ),
+    (t, a) async {
+      expect(_exported, isNotNull, reason: 'the share sheet opened');
+      final text = (await t.runAsync(() => File(_exported!).readAsString()))!;
+      final j = jsonDecode(text) as Map;
+      expect(j['trips'], contains(containsPair('title', a[0])));
+      expect(j['wallet'], contains(containsPair('title', a[1])));
+    },
+  ),
+  StepDef(RegExp(r'^the trip "(.+)" is still on the phone$'), (t, a) async {
+    expect(w.trips.trips.map((x) => x.title), contains(a[0]));
+  }),
   StepDef(RegExp(r'^nothing of mine is left on the phone$'), (t, a) async {
     expect(w.trips.trips, isEmpty);
     expect(w.wallet.items, isEmpty);
@@ -2265,6 +2297,8 @@ Future<void> _openMore(WidgetTester t, String key) async {
   await t.pumpAndSettle();
   await _tap(t, Key(key));
 }
+
+String? _exported;
 
 final List<(String, List<String>)> _rideShared = [];
 

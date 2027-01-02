@@ -2,7 +2,11 @@
 /// deleting everything, on the traveler's tap only.
 library;
 
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:travelbuddy/core/data_export.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:travelbuddy/app.dart';
@@ -143,7 +147,155 @@ class World {
   );
 }
 
+/// Photos kept as real files in a folder, so the export can attach them.
+class DirPhotos implements PhotoStore {
+  DirPhotos(this.dir);
+  final Directory dir;
+  @override
+  Future<void> init() async {}
+  @override
+  String? fileFor(String name) => '${dir.path}/$name';
+  @override
+  Future<String> keep(String sourcePath, String recordId) async =>
+      '$recordId.jpg';
+  @override
+  Future<void> remove(String name) async {}
+  @override
+  Future<void> sweep(bool Function(String) inUse, DateTime before) async {}
+}
+
+Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
+  for (var i = 0; i < 40 && !done(); i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+}
+
 void main() {
+  group('export my data (PRV-01, PRV-02)', () {
+    testWidgets('every kind of data goes into one readable file, shared only '
+        'through the share sheet', (tester) async {
+      phoneSurface(tester, height: 1600);
+      final w = await World.make();
+      String? file;
+      List<String>? photos;
+      String? subject;
+      final original = exportSharer;
+      exportSharer = (f, p, s) async {
+        file = f;
+        photos = p;
+        subject = s;
+      };
+      addTearDown(() => exportSharer = original);
+      await tester.pumpWidget(w.app());
+      await tester.pumpAndSettle();
+      final button = find.byKey(const Key('privacy-export'));
+      await tester.scrollUntilVisible(button, 200);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<Text>(find.byKey(const Key('privacy-export-text'))).data,
+        contains('Lina remembers'),
+      );
+      await tester.tap(button);
+      await _pumpUntil(tester, () => file != null);
+      expect(subject, 'My TravelBuddy data');
+      expect(file!.split('/').last, startsWith('travelbuddy-data-'));
+      expect(file, endsWith('.json'));
+      final text = (await tester.runAsync(() => File(file!).readAsString()))!;
+      final j = jsonDecode(text) as Map<String, Object?>;
+      expect(j['app'], 'TravelBuddy');
+      expect(j['trips'], contains(containsPair('title', 'Kyoto')));
+      expect(j['travelers'], contains(containsPair('name', 'Mum')));
+      expect(
+        (j['medicines']! as List).single,
+        containsPair('label', 'Metformin'),
+      );
+      expect((j['wallet']! as List).single, containsPair('title', 'Train'));
+      expect((j['childCards']! as List).single, containsPair('name', 'Ana'));
+      expect((j['rides']! as List).single, containsPair('plate', 'KA01AB1234'));
+      expect(
+        (j['meetingPoints']! as List).single,
+        containsPair('place', 'Big clock'),
+      );
+      final guide = j['guide']! as Map;
+      expect(guide['callMe'], 'Abhi');
+      expect(
+        (guide['memories']! as List).single,
+        containsPair('text', 'Likes window seats'),
+      );
+      expect(text, contains('\n  "trips": ['), reason: 'readable, indented');
+      expect(photos, isEmpty, reason: 'no photo files exist in this world');
+      expect(
+        (j['trips']! as List).length,
+        w.trips.trips.length,
+        reason: 'every trip',
+      );
+    });
+
+    test('the photos a record names are attached when they exist', () async {
+      await freshSettings();
+      final dir = await Directory.systemTemp.createTemp('photos');
+      addTearDown(() => dir.delete(recursive: true));
+      File('${dir.path}/train.jpg').writeAsBytesSync([1, 2, 3]);
+      final wallet = await WalletBook.load(photos: DirPhotos(dir));
+      for (final (title, photo) in [
+        ('Train', 'train.jpg'),
+        ('Lost photo', 'gone.jpg'),
+      ]) {
+        await wallet.save(
+          WalletItem(
+            id: wallet.newId(),
+            kind: WalletKind.ticket,
+            title: title,
+            photo: photo,
+          ),
+        );
+      }
+      final e = buildExport(
+        trips: await currentBook(),
+        medication: await currentMedication(FakeReminderPlatform()),
+        wallet: wallet,
+        now: DateTime.utc(2027, 1, 2),
+        appVersion: '0.1.0',
+      );
+      expect(e.photos, [
+        '${dir.path}/train.jpg',
+      ], reason: 'a missing file is left out');
+      final j = jsonDecode(e.json) as Map;
+      expect((j['wallet']! as List).map((i) => (i as Map)['title']), [
+        'Train',
+        'Lost photo',
+      ]);
+      expect(j.containsKey('childCards'), isFalse, reason: 'not loaded');
+      expect(
+        DataExport.fileName(DateTime(2027, 1, 2)),
+        'travelbuddy-data-2027-01-02.json',
+      );
+    });
+
+    testWidgets('a failure is said on the page', (tester) async {
+      phoneSurface(tester, height: 1600);
+      final w = await World.make();
+      final original = exportSharer;
+      exportSharer = (f, p, s) async => throw StateError('no share sheet');
+      addTearDown(() => exportSharer = original);
+      await tester.pumpWidget(w.app());
+      await tester.pumpAndSettle();
+      final button = find.byKey(const Key('privacy-export'));
+      await tester.scrollUntilVisible(button, 200);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      final failed = find.byKey(const Key('privacy-export-failed'));
+      await _pumpUntil(tester, () => failed.evaluate().isNotEmpty);
+      expect(
+        find.text('The file could not be made. Try again.'),
+        findsOneWidget,
+      );
+    });
+  });
+
   testWidgets('the page counts what the phone keeps and says what leaves it', (
     tester,
   ) async {

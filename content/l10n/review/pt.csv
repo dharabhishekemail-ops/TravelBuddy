@@ -758,3 +758,7 @@ tapKeepsPhoto,"Line on the card that asks to save a ticket to the Wallet: the ca
 staysWho,Section heading on the hotel search form: who is staying (adults and children).,Guests,Hóspedes,,
 staysGuestCount,"How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').","{count, plural, =1{1 guest} other{{count} guests}}","{count, plural, =1{1 hóspede} other{{count} hóspedes}}",,
 staysMissing,Shown on the hotel checkout when the lead guest's given name or family name is missing.,Fill in the guest's name to book.,Preencha o nome do hóspede para reservar.,,
+privacyExport,Heading and button on the Your data page: save or send a copy of everything the app keeps on this phone.,Export my data,Exportar meus dados,,
+privacyExportText,Under the Export heading. {name} is the guide's name (Lina by default).,"A file with your trips, travellers, wallet, child cards, rides, medicines and what {name} remembers, with their photos. You choose where to save or send it; TravelBuddy sends it nowhere.","Um arquivo com suas viagens, viajantes, carteira, cartões das crianças, corridas, medicamentos e o que {name} lembra, com as fotos. Você escolhe onde salvar ou enviar; o TravelBuddy não o envia a lugar nenhum.",,
+privacyExportSubject,Subject line when the export is shared by e-mail.,My TravelBuddy data,Meus dados do TravelBuddy,,
+privacyExportFailed,Shown briefly when writing the export file failed.,The file could not be made. Try again.,Não foi possível criar o arquivo. Tente de novo.,,

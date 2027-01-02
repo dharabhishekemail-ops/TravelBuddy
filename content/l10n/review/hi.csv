@@ -758,3 +758,7 @@ tapKeepsPhoto,"Line on the card that asks to save a ticket to the Wallet: the ca
 staysWho,Section heading on the hotel search form: who is staying (adults and children).,Guests,मेहमान,,
 staysGuestCount,"How many people stay in the hotel, in the summary line under the search ('3 nights · 3 guests').","{count, plural, =1{1 guest} other{{count} guests}}","{count, plural, =1{1 मेहमान} other{{count} मेहमान}}",,
 staysMissing,Shown on the hotel checkout when the lead guest's given name or family name is missing.,Fill in the guest's name to book.,बुक करने के लिए मेहमान का नाम भरें।,,
+privacyExport,Heading and button on the Your data page: save or send a copy of everything the app keeps on this phone.,Export my data,मेरा डेटा निर्यात करें,,
+privacyExportText,Under the Export heading. {name} is the guide's name (Lina by default).,"A file with your trips, travellers, wallet, child cards, rides, medicines and what {name} remembers, with their photos. You choose where to save or send it; TravelBuddy sends it nowhere.","आपकी यात्राओं, सहयात्रियों, वॉलेट, बच्चों के कार्ड, सवारियों, दवाओं और {name} को जो याद है, उनकी तस्वीरों के साथ एक फ़ाइल। इसे कहाँ सहेजना या भेजना है, यह आप चुनते हैं; TravelBuddy इसे कहीं नहीं भेजता।",,
+privacyExportSubject,Subject line when the export is shared by e-mail.,My TravelBuddy data,मेरा TravelBuddy डेटा,,
+privacyExportFailed,Shown briefly when writing the export file failed.,The file could not be made. Try again.,फ़ाइल नहीं बन सकी। फिर से कोशिश करें।,,

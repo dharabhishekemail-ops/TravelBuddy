@@ -2772,4 +2772,18 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get staysMissing =>
       'Rezervasyon için misafirin adını ve soyadını yazın.';
+
+  @override
+  String get privacyExport => 'Verilerimi dışa aktar';
+
+  @override
+  String privacyExportText(String name) {
+    return 'Gezilerinizi, yol arkadaşlarınızı, cüzdanınızı, çocuk kartlarını, yolculukları, ilaçları ve $name adlı rehberin hatırladıklarını fotoğraflarıyla birlikte içeren bir dosya. Nereye kaydedeceğinizi veya göndereceğinizi siz seçersiniz; TravelBuddy onu hiçbir yere göndermez.';
+  }
+
+  @override
+  String get privacyExportSubject => 'TravelBuddy verilerim';
+
+  @override
+  String get privacyExportFailed => 'Dosya oluşturulamadı. Tekrar deneyin.';
 }

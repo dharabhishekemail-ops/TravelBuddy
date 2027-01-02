@@ -2773,4 +2773,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get staysMissing => 'Isi nama tamu untuk memesan.';
+
+  @override
+  String get privacyExport => 'Ekspor data saya';
+
+  @override
+  String privacyExportText(String name) {
+    return 'Satu file berisi perjalanan, rekan perjalanan, dompet, kartu anak, perjalanan taksi, obat, dan hal yang diingat $name, beserta fotonya. Anda yang memilih tempat menyimpan atau mengirimnya; TravelBuddy tidak mengirimnya ke mana pun.';
+  }
+
+  @override
+  String get privacyExportSubject => 'Data TravelBuddy saya';
+
+  @override
+  String get privacyExportFailed => 'File tidak dapat dibuat. Coba lagi.';
 }

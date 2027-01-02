@@ -758,5 +758,9 @@
   "tapKeepsPhoto": "A foto que você mostrou fica guardada como original.",
   "staysWho": "Hóspedes",
   "staysGuestCount": "{count, plural, =1{1 hóspede} other{{count} hóspedes}}",
-  "staysMissing": "Preencha o nome do hóspede para reservar."
+  "staysMissing": "Preencha o nome do hóspede para reservar.",
+  "privacyExport": "Exportar meus dados",
+  "privacyExportText": "Um arquivo com suas viagens, viajantes, carteira, cartões das crianças, corridas, medicamentos e o que {name} lembra, com as fotos. Você escolhe onde salvar ou enviar; o TravelBuddy não o envia a lugar nenhum.",
+  "privacyExportSubject": "Meus dados do TravelBuddy",
+  "privacyExportFailed": "Não foi possível criar o arquivo. Tente de novo."
 }

@@ -2749,4 +2749,18 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get staysMissing => 'กรอกชื่อผู้เข้าพักเพื่อจอง';
+
+  @override
+  String get privacyExport => 'ส่งออกข้อมูลของฉัน';
+
+  @override
+  String privacyExportText(String name) {
+    return 'ไฟล์ที่มีทริป ผู้ร่วมเดินทาง กระเป๋า บัตรเด็ก การโดยสาร ยา และสิ่งที่$nameจำไว้ พร้อมรูปภาพ คุณเลือกเองว่าจะบันทึกหรือส่งไปที่ใด TravelBuddy ไม่ส่งไปที่ใดเลย';
+  }
+
+  @override
+  String get privacyExportSubject => 'ข้อมูล TravelBuddy ของฉัน';
+
+  @override
+  String get privacyExportFailed => 'สร้างไฟล์ไม่สำเร็จ ลองอีกครั้ง';
 }

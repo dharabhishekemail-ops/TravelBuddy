@@ -758,5 +758,9 @@
   "tapKeepsPhoto": "تُحفظ الصورة التي عرضتها بوصفها الأصل.",
   "staysWho": "النزلاء",
   "staysGuestCount": "{count, plural, =1{نزيل واحد} =2{نزيلان} few{{count} نزلاء} many{{count} نزيلًا} other{{count} نزيل}}",
-  "staysMissing": "أدخل اسم النزيل لإتمام الحجز."
+  "staysMissing": "أدخل اسم النزيل لإتمام الحجز.",
+  "privacyExport": "تصدير بياناتي",
+  "privacyExportText": "ملف يضم رحلاتك والمسافرين والمحفظة وبطاقات الأطفال والمشاوير والأدوية وما تتذكره {name}، مع الصور. أنت تختار أين تحفظه أو إلى أين ترسله؛ ولا يرسله TravelBuddy إلى أي مكان.",
+  "privacyExportSubject": "بياناتي في TravelBuddy",
+  "privacyExportFailed": "تعذّر إنشاء الملف. حاول مرة أخرى."
 }

@@ -2691,4 +2691,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get staysMissing => '예약하려면 투숙객 이름을 입력하세요.';
+
+  @override
+  String get privacyExport => '내 데이터 내보내기';
+
+  @override
+  String privacyExportText(String name) {
+    return '여행, 동행자, 지갑, 아이 카드, 승차 기록, 약, $name이(가) 기억하는 내용을 사진과 함께 하나의 파일로 만듭니다. 저장하거나 보낼 곳은 직접 고르세요. TravelBuddy는 어디에도 보내지 않습니다.';
+  }
+
+  @override
+  String get privacyExportSubject => '내 TravelBuddy 데이터';
+
+  @override
+  String get privacyExportFailed => '파일을 만들지 못했습니다. 다시 시도하세요.';
 }

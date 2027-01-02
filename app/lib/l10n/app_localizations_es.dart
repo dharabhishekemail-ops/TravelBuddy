@@ -2791,4 +2791,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get staysMissing => 'Escribe el nombre del huésped para reservar.';
+
+  @override
+  String get privacyExport => 'Exportar mis datos';
+
+  @override
+  String privacyExportText(String name) {
+    return 'Un archivo con tus viajes, viajeros, cartera, tarjetas infantiles, trayectos, medicamentos y lo que $name recuerda, con sus fotos. Tú eliges dónde guardarlo o enviarlo; TravelBuddy no lo envía a ningún sitio.';
+  }
+
+  @override
+  String get privacyExportSubject => 'Mis datos de TravelBuddy';
+
+  @override
+  String get privacyExportFailed =>
+      'No se pudo crear el archivo. Inténtalo de nuevo.';
 }
