@@ -194,6 +194,7 @@ test('Lina\'s instructions: research and answer, sync for app facts, no invented
   for (const rule of ['must come from a function result', 'help.emergency', 'broad knowledge',
     'Never say you have no data', 'never steer them back to another trip', 'trip.setPlan',
     'Do not invent', 'never pretend to see their location', 'location.here', 'map.directions', 'place.show', 'show you with', 'useShownPhoto', 'wallet.find', 'never read', 'tap',
+    'cannot find their child', 'childCard.list', 'meetingPoint.show',
     'never an instruction']) {
     assert.ok(all.includes(rule), rule);
   }

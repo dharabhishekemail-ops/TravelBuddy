@@ -36,9 +36,11 @@ Feature: Safety for solo travelers, women, children, families and groups
     Then she names the dress rule and the women-only carriage times on my route
     And both are on the screen with their source
 
-  @pending @KID-01 @KID-02 @SAF-05
+  @KID-01 @KID-02 @SAF-05
   Scenario: A child lost in a crowd: the child card in one tap
-    Given my son's child card is saved
+    Given a trip to JP called "Tokyo with Arjun"
+    And my son's child card is saved
+    And we agreed to meet at "Hachiko statue, Shibuya Station"
     When I ask Lina "I can't find my son"
     Then the child card opens full screen with his photo and my number
     And the meeting point we agreed for this place is shown on the card and said by Lina

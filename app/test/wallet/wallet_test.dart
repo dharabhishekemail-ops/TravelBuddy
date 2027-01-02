@@ -331,6 +331,29 @@ void main() {
         expect(ben.show, const Presentation(AppScreen.walletItem, id: 'b'));
       });
 
+      test(
+        'today\'s ticket is opened, tomorrow\'s stays in the list',
+        () async {
+          final (book, r) = await world();
+          const tomorrow = CalendarDate(2027, 4, 16);
+          await book.save(
+            item('t2', title: 'Train 09:00', from: tomorrow, until: tomorrow),
+          );
+          await book.save(
+            item('t1', title: 'Train 18:10', from: today, until: today),
+          );
+          final res = await r.perform('wallet.find', {'query': 'train ticket'});
+          expect(res.show, const Presentation(AppScreen.walletItem, id: 't1'));
+          // Two tickets both for today: still asked which.
+          await book.save(
+            item('t3', title: 'Train 20:00', from: today, until: today),
+          );
+          final two = await r.perform('wallet.find', {'query': 'train ticket'});
+          expect(two.show, const Presentation(AppScreen.wallet));
+          expect(two.facts['found'], 2);
+        },
+      );
+
       test('a valid item wins over an expired one of the same name', () async {
         final (book, r) = await world();
         await book.save(

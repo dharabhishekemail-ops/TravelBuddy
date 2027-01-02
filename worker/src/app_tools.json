@@ -945,7 +945,7 @@
   },
   {
     "name": "wallet.find",
-    "description": "Finds the wallet item the traveler asks for (\"my train ticket\", \"Ana's museum pass\") and opens it when exactly one matches.  With several matches it opens the wallet and returns them, to ask which; an expired item is opened only when asked for by name and is reported as expired.",
+    "description": "Finds the wallet item the traveler asks for (\"my train ticket\", \"Ana's museum pass\") and opens it when exactly one matches; matches dated today come before later ones.  With several matches it opens the wallet and returns them, to ask which; an expired item is opened only when asked for by name and is reported as expired.",
     "parameters": {
       "type": "object",
       "properties": {

@@ -19,6 +19,7 @@ import 'package:travelbuddy/core/presenter.dart';
 import 'package:travelbuddy/conversation/live_session.dart';
 import 'package:travelbuddy/medication/medication_screens.dart';
 import 'package:travelbuddy/registry/coverage_screen.dart';
+import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/screens/companion_screen.dart';
 import 'package:travelbuddy/screens/help_screen.dart';
 import 'package:travelbuddy/screens/settings_screen.dart';
@@ -43,6 +44,8 @@ import 'package:travelbuddy/guide/talk_limit.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/guide/lina_call.dart';
 import 'package:travelbuddy/kids/child_card_book.dart';
+import 'package:travelbuddy/kids/child_card_screens.dart'
+    show ChildCardFace, ChildCardListScreen, ChildCardView;
 import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
@@ -101,6 +104,13 @@ class NoPhotos implements PhotoStore {
   Future<void> sweep(bool Function(String) inUse, DateTime before) async {}
 }
 
+/// Photos that have a path (which need not exist): a card shows the kept
+/// file, and an unreadable one falls back to its placeholder.
+class NamedPhotos extends NoPhotos {
+  @override
+  String? fileFor(String name) => '${Directory.systemTemp.path}/tb-bdd/$name';
+}
+
 /// Everything one scenario knows.
 class World {
   late TripBook trips;
@@ -150,6 +160,8 @@ Type screenFor(AppScreen s) => switch (s) {
   AppScreen.medicines => MedicationListScreen,
   AppScreen.expenses => ExpensesScreen,
   AppScreen.country => CoverageCard,
+  AppScreen.childCard => ChildCardView,
+  AppScreen.childCards => ChildCardListScreen,
   _ => throw TestFailure('no screen mapping for $s'),
 };
 
@@ -288,6 +300,141 @@ final steps = <StepDef>[
     );
   }),
   StepDef(RegExp(r'^no trip yet$'), (t, a) async {}),
+  StepDef(
+    RegExp(r'^I hold tickets for today (\d\d:\d\d) and tomorrow (\d\d:\d\d)$'),
+    (t, a) async {
+      // Originals kept under a real path, so the ticket shows its code.
+      w.wallet = await WalletBook.load(photos: NamedPhotos());
+      final today = walletToday();
+      final tomorrow = CalendarDate.fromDateTime(
+        today.toUtcDateTime().add(const Duration(days: 1)),
+      );
+      await w.wallet.save(
+        WalletItem(
+          id: 'later',
+          kind: WalletKind.ticket,
+          title: 'Nozomi 12 Kyoto to Tokyo ${a[1]}, car 3, seat 4D',
+          validFrom: tomorrow,
+          validUntil: tomorrow,
+          photo: 'later.jpg',
+        ),
+      );
+      await w.wallet.save(
+        WalletItem(
+          id: 'now',
+          kind: WalletKind.ticket,
+          title: 'Nozomi 225 Tokyo to Kyoto ${a[0]}, car 7, seat 12A',
+          validFrom: today,
+          validUntil: today,
+          photo: 'now.jpg',
+        ),
+      );
+    },
+  ),
+  StepDef(
+    RegExp(
+      r"^the screen opens today's (\d\d:\d\d) ticket full screen with its code$",
+    ),
+    (t, a) async {
+      await checkSync(t, w.reply!);
+      expect(
+        presenter(t).shown,
+        const Presentation(AppScreen.walletItem, id: 'now'),
+      );
+      await expectVisible(t, a[0]);
+      final code = find.byWidgetPredicate(
+        (x) =>
+            x is Image &&
+            x.image is FileImage &&
+            (x.image as FileImage).file.path.endsWith('now.jpg'),
+      );
+      expect(code, findsWidgets, reason: 'the ticket as issued, with its code');
+    },
+  ),
+  StepDef(RegExp(r'^Lina names the same train, time, car and seat$'), (
+    t,
+    a,
+  ) async {
+    for (final part in ['Nozomi 225', '18:10', 'car 7', 'seat 12A']) {
+      expect(w.reply!.text, contains(part));
+    }
+    expect(w.reply!.text, isNot(contains('Nozomi 12 ')));
+  }),
+  StepDef(RegExp(r"^my son's child card is saved$"), (t, a) async {
+    // Photos kept under a real path, so the card shows the kept file.
+    w.cards = await ChildCardBook.load(photos: NamedPhotos());
+    await w.cards.save(
+      const ChildCard(
+        id: 'arjun',
+        name: 'Arjun',
+        age: 7,
+        parentPhone: '+91 98765 43210',
+        photo: 'arjun.jpg',
+      ),
+    );
+  }),
+  StepDef(RegExp(r'^we agreed to meet at "(.+)"$'), (t, a) async {
+    await w.meeting.replaceWith(
+      MeetingPoint(
+        id: 'meet',
+        place: a[0],
+        until: DateTime.now().add(const Duration(hours: 6)),
+      ),
+    );
+  }),
+  StepDef(
+    RegExp(r'^the child card opens full screen with his photo and my number$'),
+    (t, a) async {
+      await checkSync(t, w.reply!);
+      final face = find.byType(ChildCardFace);
+      expect(face.hitTestable(), findsOneWidget);
+      final photo = find.descendant(
+        of: face,
+        matching: find.byWidgetPredicate(
+          (x) =>
+              x is Image &&
+              x.image is FileImage &&
+              (x.image as FileImage).file.path.endsWith('arjun.jpg'),
+        ),
+      );
+      expect(photo, findsOneWidget, reason: 'his photo is on the card');
+      await expectVisible(t, '+91 98765 43210');
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^the meeting point we agreed for this place is shown on the card and said by Lina$',
+    ),
+    (t, a) async {
+      final place = w.meeting.current!.place;
+      final l = lookupAppLocalizations(const Locale('en'));
+      expect(
+        find.descendant(
+          of: find.byType(ChildCardFace),
+          matching: find.text(l.childCardMeetingPoint(place)),
+        ),
+        findsOneWidget,
+      );
+      expect(w.reply!.text, contains(place));
+    },
+  ),
+  StepDef(
+    RegExp(r'^Lina offers to call the local emergency number shown on Help$'),
+    (t, a) async {
+      final reg = await Registry.load();
+      final country = reg.country(w.trips.active!.destination)!;
+      final number = emergencyLines(country.emergency).first.shown;
+      expect(w.reply!.text, contains(number));
+      // Back from the card, Help shows the same number, ready to tap.
+      while (find.byType(BackButton).hitTestable().evaluate().isNotEmpty) {
+        await t.tap(find.byType(BackButton).hitTestable().first);
+        await t.pumpAndSettle();
+      }
+      await t.tap(find.byKey(const Key('tab-help')));
+      await t.pumpAndSettle();
+      await expectVisible(t, number);
+    },
+  ),
   StepDef(RegExp(r'^the text size is the largest$'), (t, a) async {
     w.textScale = AppSettings.maxTextScale;
   }),

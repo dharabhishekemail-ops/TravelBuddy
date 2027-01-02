@@ -12,7 +12,7 @@ Feature: Wallet: tickets, passes, bookings, documents, and buying them
     Then date, train, car and seat are shown for me to confirm before saving
     And the original image is kept
 
-  @pending @WAL-02 @WAL-07 @HUM-03
+  @WAL-02 @WAL-07 @HUM-03
   Scenario: "Show my train ticket" shows the right one, now
     Given I hold tickets for today 18:10 and tomorrow 09:00
     When I ask Lina "Show my train ticket"

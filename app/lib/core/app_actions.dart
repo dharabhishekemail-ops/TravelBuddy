@@ -1421,7 +1421,8 @@ List<AppAction> walletActions(
         name: 'wallet.find',
         description:
             'Finds the wallet item the traveler asks for ("my train ticket", '
-            '"Ana\'s museum pass") and opens it when exactly one matches.  '
+            '"Ana\'s museum pass") and opens it when exactly one matches; '
+            'matches dated today come before later ones.  '
             'With several matches it opens the wallet and returns them, to '
             'ask which; an expired item is opened only when asked for by '
             'name and is reported as expired.',
@@ -1468,6 +1469,15 @@ List<AppAction> walletActions(
               i,
         ];
         if (usable.isNotEmpty) top = usable;
+        // "Show my train ticket" at the station: matches dated today are the
+        // ones wanted now; one is opened, several are asked about.
+        final today = [
+          for (final i in top)
+            if (i.statusOn(d) == WalletStatus.valid &&
+                (i.validFrom == d || i.validUntil == d))
+              i,
+        ];
+        if (today.isNotEmpty) top = today;
         if (top.length == 1) {
           final i = top.single;
           return ActionResult(

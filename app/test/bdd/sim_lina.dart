@@ -106,6 +106,35 @@ class SimLina {
       );
     }
 
+    // A child is missing (KID-01, KID-02, SAF-05): the card first, then the
+    // meeting point, then the emergency number to call from Help.
+    if (m(r"^i can'?t find my (?:son|daughter|child|kid)\b") != null) {
+      final list = await _call('childCard.list', {}, keep);
+      final cards = ((list?['cards'] as List?) ?? const [])
+          .cast<Map<String, Object?>>();
+      final em = await _call('help.emergency', {}, keep);
+      final lines = ((em?['lines'] as List?) ?? const [])
+          .cast<Map<String, Object?>>();
+      final number = lines.isEmpty ? null : '${lines.first['number']}';
+      final call = number == null
+          ? ''
+          : ' The emergency number here is $number: shall I open Help so '
+                'you can tap it?';
+      if (cards.isEmpty) {
+        return Reply('There is no child card saved.$call', outcome: last);
+      }
+      final meet = await _call('meetingPoint.show', {}, keep);
+      final card = cards.first;
+      await _call('app.open', {'screen': 'childCard', 'id': card['id']}, keep);
+      final place = meet?['set'] == true ? '${meet!['place']}' : null;
+      return Reply(
+        "Here is ${card['name']}'s card: show it to staff or police."
+        '${place == null ? '' : ' You agreed to meet at $place.'}$call',
+        quoted: ['${card['name']}', ?place],
+        outcome: last,
+      );
+    }
+
     final active =
         m(r'^make (?:my )?(.+?) (?:trip )?(?:my )?active(?: trip)?$') ??
         m(r'^(.+?)の旅行に切り替えて$');
