@@ -113,7 +113,18 @@ jobs:
           python3 -I ../tools/journeys/report.py --check
 
       - name: Build debug APK
-        run: flutter build apk --debug --build-number ${{ github.run_number }}
+        # 2-Jan-2027: the runner's NDK download arrived damaged ("Error reading Zip content") and failed a
+        # commit that built fine as a release.  One retry after removing the partial NDK; a real build error
+        # fails both tries the same way.
+        run: |
+          if ! flutter build apk --debug --build-number ${{ github.run_number }}; then
+            echo "::warning::Debug APK failed once; removing any partial NDK download and trying again."
+            rm -rf "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/ndk/"*.temp "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/.temp" || true
+            for d in "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/ndk/*/; do
+              [ -f "$d/source.properties" ] || rm -rf "$d"
+            done
+            flutter build apk --debug --build-number ${{ github.run_number }}
+          fi
 
       - name: Upload debug APK (install this on the Android phone)
         uses: actions/upload-artifact@v4
@@ -133,7 +144,9 @@ jobs:
     concurrency:
       group: ci-ios-${{ github.ref }}
       cancel-in-progress: false
-    runs-on: macos-latest
+    # 2-Jan-2027: GitHub found no free Apple-silicon Mac for this job ("not acquired by Runner ... capacity
+    # constraints"); the Intel image is the one the TestFlight release already builds on.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
