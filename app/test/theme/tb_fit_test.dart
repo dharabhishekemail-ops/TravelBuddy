@@ -83,10 +83,8 @@ void main() {
             children: [
               ChoiceChip(
                 key: const Key('chip'),
-                label: TbChipLabel(
-                  'Am besten bewertet und sehr beliebt',
-                  maxWidth: tbChipRowWidth(context),
-                ),
+                // 18 letters x 14 = 252 in 320 - 76 = 244: two lines.
+                label: TbChipLabel('Am besten bewertet', maxWidth: 320),
                 selected: true,
                 onSelected: (_) {},
               ),
@@ -98,13 +96,34 @@ void main() {
     expect(tester.takeException(), isNull);
     final chip = tester.getRect(find.byKey(const Key('chip')));
     expect(chip.width, lessThanOrEqualTo(320));
-    expect(find.byType(FittedBox), findsOneWidget);
-    expect(
-      tester
-          .widget<Text>(find.text('Am besten bewertet und sehr beliebt'))
-          .maxLines,
-      1,
+    // Several words: two lines between words before any shrinking.
+    expect(tester.widget<Text>(find.text('Am besten bewertet')).style, isNull);
+    expect(tester.widget<Text>(find.text('Am besten bewertet')).maxLines, 2);
+  });
+
+  testWidgets('a single word too long even for two lines is scaled, whole', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(
+        200,
+        Builder(
+          builder: (context) => Wrap(
+            children: [
+              ChoiceChip(
+                // One word, 14 x 14 = 196 in 124: scaled to fit.
+                label: TbChipLabel('Verkehrsmittel', maxWidth: 200),
+                selected: false,
+                onSelected: (_) {},
+              ),
+            ],
+          ),
+        ),
+      ),
     );
+    expect(tester.takeException(), isNull);
+    final t = tester.widget<Text>(find.text('Verkehrsmittel'));
+    expect(t.style!.fontSize! * 14, lessThanOrEqualTo(124), reason: 'fits');
   });
 
   testWidgets('the chip row is the screen less its edges, at most 600', (

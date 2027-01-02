@@ -17,6 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/action_registry.dart';
 import '../guide/guide_name.dart';
 import '../l10n/app_localizations.dart';
+import '../theme/tb_fit.dart';
 import '../theme/tb_layout.dart';
 import 'here.dart' show openHereLink, shareHere;
 import 'route_map.dart';
@@ -261,7 +262,11 @@ class DirectionsScreen extends StatelessWidget {
                       ChoiceChip(
                         key: Key('dir-mode-${m.name}'),
                         avatar: Icon(modeIcon(m), size: 18),
-                        label: Text(modeLabel(m)),
+                        label: TbChipLabel(
+                          modeLabel(m),
+                          maxWidth: tbChipRowWidth(context),
+                          avatar: true,
+                        ),
                         selected: route.mode == m,
                         onSelected: (_) =>
                             directionsState.show(route.withMode(m)),

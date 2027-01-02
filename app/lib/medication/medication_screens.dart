@@ -813,6 +813,7 @@ class _ScheduleFieldsState extends State<_ScheduleFields> {
               label: TbChipLabel(
                 l.medAddTime,
                 maxWidth: tbChipRowWidth(context),
+                avatar: true,
               ),
               onPressed: () async {
                 final picked = await showTimePicker(

@@ -728,7 +728,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String childCardDeleteConfirm(String name) {
-    return 'Удалить карточку $name? Фото тоже будет удалено.';
+    return 'Удалить карточку: $name? Фото тоже будет удалено.';
   }
 
   @override
@@ -940,7 +940,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String faceTestOpen(String name) {
-    return 'Попробовать видеолицо $name (тест)';
+    return 'Видеолицо: $name (тест)';
   }
 
   @override
@@ -948,7 +948,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String faceTestNote(String name, int minutes) {
-    return 'Тест реалистичного лица, которое говорит живым голосом $name. Нужен интернет, сеанс длится не больше $minutes минут.';
+    return 'Тест реалистичного лица: $name говорит живым голосом. Нужен интернет, сеанс длится не больше $minutes минут.';
   }
 
   @override
@@ -956,7 +956,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String faceTestSayHello(String name) {
-    return 'Попросить $name поздороваться';
+    return 'Пусть $name поздоровается';
   }
 
   @override
@@ -988,7 +988,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String convTalk(String name) {
-    return 'Поговорить с $name';
+    return '$name: разговор';
   }
 
   @override
@@ -1016,7 +1016,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String convUnavailable(String name) {
-    return 'Сейчас нельзя поговорить с $name. Попробуйте позже.';
+    return 'Разговор сейчас недоступен: $name не отвечает. Попробуйте позже.';
   }
 
   @override
@@ -1025,12 +1025,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String convMicDenied(String name) {
-    return 'Микрофон для TravelBuddy выключен. Можно написать $name или разрешить микрофон в настройках телефона.';
+    return 'Микрофон для TravelBuddy выключен. Можно писать: $name прочитает. Или разрешите микрофон в настройках телефона.';
   }
 
   @override
   String convTypeHint(String name) {
-    return 'Напишите $name';
+    return 'Сообщение — $name прочитает';
   }
 
   @override
@@ -1378,12 +1378,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return 'Разговор с $name и переводчик: сказанное отправляется в Gemini от Google для ответа или перевода. Сервер TravelBuddy его не получает.';
+    return 'Разговор (вы и $name) и переводчик: сказанное отправляется в Gemini от Google для ответа или перевода. Сервер TravelBuddy его не получает.';
   }
 
   @override
   String privacyFace(String name) {
-    return 'Видеолицо $name: в Simli уходит только собственный голос $name, чтобы двигать её лицо. Ваш голос — нет.';
+    return 'Видеолицо: $name — в Simli уходит только её собственный голос, чтобы двигать лицо. Ваш голос — нет.';
   }
 
   @override
@@ -1754,7 +1754,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String convShowLina(String name) {
-    return 'Показать $name';
+    return '$name, посмотри';
   }
 
   @override
@@ -1774,12 +1774,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String privacyCamera(String name) {
-    return 'Фото, которые вы показываете $name: отправляются в Gemini от Google, только когда вы нажимаете «Показать», и не хранятся.';
+    return 'Фото, которые вы показываете (их видит $name): отправляются в Gemini от Google, только когда вы нажимаете «Показать», и не хранятся.';
   }
 
   @override
   String guideVideoFace(String name) {
-    return 'Видеолицо $name';
+    return 'Видеолицо: $name';
   }
 
   @override
@@ -1815,7 +1815,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String dirNote(String name) {
-    return 'Заметка $name';
+    return '$name советует';
   }
 
   @override
@@ -1824,7 +1824,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String walletShareTip(String name) {
-    return 'Билеты в почте или файлах: поделитесь ими с TravelBuddy или покажите $name камерой.';
+    return 'Билеты в почте или файлах: поделитесь ими с TravelBuddy или покажите в камеру — $name их увидит.';
   }
 
   @override

@@ -52,6 +52,8 @@ class _CoverageScreenState extends State<CoverageScreen> {
                       decoration: InputDecoration(
                         prefixIcon: const Icon(Icons.search),
                         hintText: l.coverageSearchHint,
+                        // Whole at large text, not "Search a cou…".
+                        hintMaxLines: 3,
                         border: const OutlineInputBorder(),
                       ),
                       onChanged: (v) => setState(() => _query = v),

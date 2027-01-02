@@ -12,6 +12,7 @@ import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart';
 import '../widgets/run_safely.dart';
+import '../widgets/tb_page.dart';
 import '../widgets/value_row.dart';
 import '../widgets/currency_field.dart';
 import 'costs.dart';
@@ -131,26 +132,13 @@ class ExpensesScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: PageTitle(l.costTitle)),
-      // The one action stays in reach however long the list is.
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(TbSpace.page, 8, TbSpace.page, 12),
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: kMaxContentWidth),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  key: const Key('cost-add'),
-                  icon: const Icon(Icons.add),
-                  label: Text(l.costAdd),
-                  onPressed: () => _edit(context),
-                ),
-              ),
-            ),
-          ),
-        ),
+      // The one action stays in reach however long the list is: the shared
+      // bar, with its edge, so the list never seems to run under the button.
+      bottomNavigationBar: TbBottomAction(
+        buttonKey: const Key('cost-add'),
+        icon: Icons.add,
+        label: l.costAdd,
+        onPressed: () => _edit(context),
       ),
       body: PageColumn(
         child: ListView(

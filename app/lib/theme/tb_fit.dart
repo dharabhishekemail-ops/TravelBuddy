@@ -102,24 +102,86 @@ class TbFitText extends StatelessWidget {
 }
 
 /// A chip's label that is never wider than [maxWidth] allows: the chip's own
-/// padding and check mark are kept, and the text is scaled down only when it
-/// would not fit on the screen at all.
+/// padding and check mark are kept; a label too long for one line takes a
+/// second line between its words ("Общественный / транспорт"), and only one
+/// that still would not fit is scaled down.  Measured here rather than with a
+/// LayoutBuilder, because a chip measures its label before laying it out.
 class TbChipLabel extends StatelessWidget {
-  const TbChipLabel(this.text, {super.key, required this.maxWidth});
+  const TbChipLabel(
+    this.text, {
+    super.key,
+    required this.maxWidth,
+    this.avatar = false,
+  });
 
   final String text;
 
   /// The width the chip may take (its row's width).
   final double maxWidth;
 
+  /// Whether the chip shows an icon before its label (it grows with the
+  /// text size, and the check mark of a selected chip takes its place).
+  final bool avatar;
+
   /// The chip's padding on both sides and its check mark.
   static const double _chrome = 76;
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(maxWidth: math.max(40, maxWidth - _chrome)),
-    child: FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1)),
-  );
+  Widget build(BuildContext context) {
+    final style = DefaultTextStyle.of(context).style;
+    final scaler = MediaQuery.textScalerOf(context);
+    final room = math.max(
+      40.0,
+      // A selected chip's check mark grows with the text and is wider
+      // than the icon it replaces: reserve its full size.
+      maxWidth - _chrome - (avatar ? scaler.scale(24) + 16 : 0),
+    );
+    final direction = Directionality.of(context);
+    // A chip sets its label on one line with a fade (softWrap off): ask for
+    // wrapping explicitly, so a label wraps between words instead of being
+    // cut; a word wider than the chip sets the label just small enough for
+    // that word (never below half), still on up to two lines.
+    // Measured again at the size chosen: Inter draws small sizes relatively
+    // wider (its optical size), so scaling is not proportional.
+    final size = style.fontSize;
+    final parts = breakableParts(text);
+    double widestAt(double f) {
+      final scaled = size == null ? style : style.copyWith(fontSize: size * f);
+      var m = 0.0;
+      for (final w in parts) {
+        final p = TextPainter(
+          text: TextSpan(text: w, style: scaled),
+          textDirection: direction,
+          textScaler: scaler,
+          maxLines: 1,
+        )..layout();
+        m = math.max(m, p.width);
+        p.dispose();
+      }
+      return m;
+    }
+
+    var fit = 1.0;
+    if (size != null) {
+      var widest = widestAt(1);
+      for (var i = 0; i < 6 && widest > room * 0.97 && fit > 0.5; i++) {
+        fit = math.max(0.5, fit * room * 0.97 / widest);
+        widest = widestAt(fit);
+      }
+    }
+    final Widget child = Text(
+      text,
+      maxLines: 2,
+      softWrap: true,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.center,
+      style: fit < 1 && size != null ? TextStyle(fontSize: size * fit) : null,
+    );
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: room),
+      child: child,
+    );
+  }
 }
 
 /// The width a row of chips on a page has: the screen less the page edges,
