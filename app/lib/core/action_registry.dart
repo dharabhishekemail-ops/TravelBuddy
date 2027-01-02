@@ -210,6 +210,9 @@ enum AppScreen {
 
   /// The check-in timer (SOL-01).
   checkIn,
+
+  /// Sharing a trip with companions' phones (GRP-01).
+  sharedTrip,
   directions,
   place,
 

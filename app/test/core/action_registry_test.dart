@@ -465,6 +465,11 @@ void main() {
       'medication/medication_screens.dart': ['savePlan'],
       // Housekeeping of the traveler's own trip editor before a save.
       'trips/trip_editor.dart': ['ensureSelf'],
+      // GRP-01: the sync engine is a store, not a screen: it writes what the
+      // other members changed, and the version the traveller chose on the
+      // sharing page.  Lina cannot share, join or choose (trip.share only
+      // opens the page).
+      'trips/shared_trip.dart': ['ensureSelf', 'createTrip', 'updateTrip'],
       // AGT-04/05: the provider's order, kept on the booking item that
       // wallet.save made, and a cancellation the airline confirmed.  Both
       // come only from the provider's answer to the traveler's own tap;

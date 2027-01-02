@@ -21,6 +21,7 @@ import '../l10n/app_localizations.dart';
 import '../medication/medication_book.dart';
 import '../safety/ride_book.dart';
 import '../theme/tb_layout.dart';
+import '../trips/shared_trip.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
 import '../widgets/run_safely.dart';
@@ -50,6 +51,7 @@ class PrivacyScreen extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final now = DateTime.now();
     final checkIn = await CheckInBook.shared();
+    final groups = await GroupBook.shared();
     if (!context.mounted) return;
     final export = buildExport(
       trips: TripScope.of(context),
@@ -60,6 +62,7 @@ class PrivacyScreen extends StatelessWidget {
       meetingPoints: MeetingPointScope.maybeOf(context),
       guide: GuideProfileScope.maybeOf(context),
       checkIn: checkIn,
+      groups: groups,
       now: now,
       appVersion: SettingsScreen.appVersion,
     );
@@ -201,6 +204,7 @@ class PrivacyScreen extends StatelessWidget {
             sent('server', Icons.dns_outlined, l.privacyServer),
             sent('booking', Icons.open_in_new, l.privacyBooking),
             sent('checkin', Icons.timer_outlined, l.privacyCheckIn),
+            sent('groups', Icons.group_outlined, l.privacySharedTrips),
             heading(l.privacyPermissions),
             Text(l.privacyPermissionsText, style: muted),
             const SizedBox(height: 8),

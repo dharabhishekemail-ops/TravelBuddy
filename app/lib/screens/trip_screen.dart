@@ -14,6 +14,8 @@ import '../trips/budget_screen.dart';
 import '../trips/expenses_screen.dart';
 import '../trips/models.dart';
 import '../trips/traveler_names.dart';
+import '../trips/shared_trip.dart';
+import '../trips/shared_trip_screen.dart';
 import '../trips/trip_book.dart';
 import '../trips/trip_editor.dart';
 import '../core/action_registry.dart';
@@ -58,6 +60,8 @@ class TripScreen extends StatelessWidget {
             label: Text(l.tripNew),
             onPressed: () => openEditor(context),
           ),
+          const SizedBox(height: TbSpace.gap),
+          const _JoinButton(),
         ],
       );
     }
@@ -92,10 +96,75 @@ class TripScreen extends StatelessWidget {
             label: Text(l.tripNew),
             onPressed: () => openEditor(context),
           ),
+          const SizedBox(height: 4),
+          const _JoinButton(),
         ],
       ),
     );
   }
+}
+
+/// GRP-01: who the trip is shared with, or the way to share it; a choice
+/// waiting between two phones' edits is shown here too.
+class _ShareRow extends StatelessWidget {
+  const _ShareRow({required this.tripId, required this.onTap});
+  final String tripId;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    return FutureBuilder<GroupBook>(
+      future: GroupBook.shared(),
+      builder: (context, snap) {
+        final groups = snap.data;
+        Widget row(GroupLink? link) {
+          final summary = sharedSummary(l, link);
+          final waiting = link != null && link.conflicts.isNotEmpty;
+          final others = [
+            for (final m in link?.members ?? const <GroupMember>[])
+              if (m.id != link!.memberId) m.name,
+          ];
+          return TbRow(
+            key: Key('trip-share-$tripId'),
+            icon: summary == null ? Icons.group_add_outlined : Icons.group,
+            iconColor: waiting ? scheme.tertiary : null,
+            title: summary ?? l.tripShareRow,
+            // A choice waiting still says with whom the trip is shared.
+            subtitle: summary == null
+                ? l.tripShareRowNote
+                : waiting && others.isNotEmpty
+                ? l.tripSharedWith(others.join(', '))
+                : null,
+            onTap: onTap,
+          );
+        }
+
+        if (groups == null) return row(null);
+        return ListenableBuilder(
+          listenable: groups,
+          builder: (context, _) => row(groups.link(tripId)),
+        );
+      },
+    );
+  }
+}
+
+/// GRP-01: join a trip a companion shared.
+class _JoinButton extends StatelessWidget {
+  const _JoinButton();
+
+  @override
+  Widget build(BuildContext context) => TextButton.icon(
+    key: const Key('trip-join'),
+    style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+    icon: const Icon(Icons.group_add_outlined),
+    label: Text(AppLocalizations.of(context).tripJoin),
+    onPressed: () => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<String>(builder: (_) => const JoinTripScreen())),
+  );
 }
 
 class _RecoveredBanner extends StatelessWidget {
@@ -365,6 +434,11 @@ class _TripCardState extends State<_TripCard> {
             icon: Icons.savings_outlined,
             title: budgetSummary(context, trip) ?? l.budgetOpen,
             onTap: () => push(BudgetScreen(tripId: trip.id)),
+          ),
+          divider(),
+          _ShareRow(
+            tripId: trip.id,
+            onTap: () => push(SharedTripScreen(tripId: trip.id)),
           ),
           divider(),
           // Only true while both rows hand off; the pages in the app say

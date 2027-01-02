@@ -69,6 +69,9 @@ TRAVEL_BOOK_INSTALL_DAILY = "3"
 CHECKIN_ENABLED = "false"
 CHECKIN_INSTALL_DAILY = "10"
 EMAIL_FROM = "TravelBuddy <support@radarsuite.org>"
+# GRP-01: trips shared across phones by invitation.  Free plan (one small SQLite-backed Durable Object per shared
+# trip, deleted 30 days after the trip ends).  "false" stops new shares and joins; members can still sync and leave.
+GROUPS_ENABLED = "true"
 
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]
@@ -80,6 +83,11 @@ class_name = "Usage"
 name = "CHECKINS"
 class_name = "CheckIn"
 
+# Shared trips: one Durable Object each, with an alarm that deletes it when it expires.
+[[durable_objects.bindings]]
+name = "GROUPS"
+class_name = "SharedTrip"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Usage"]
@@ -87,3 +95,7 @@ new_sqlite_classes = ["Usage"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["CheckIn"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["SharedTrip"]

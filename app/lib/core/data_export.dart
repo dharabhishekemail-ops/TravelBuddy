@@ -15,6 +15,7 @@ import '../kids/child_card_book.dart';
 import '../kids/meeting_point_book.dart';
 import '../medication/medication_book.dart';
 import '../safety/ride_book.dart';
+import '../trips/shared_trip.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
 import 'photo_record_book.dart';
@@ -47,6 +48,7 @@ DataExport buildExport({
   MeetingPointBook? meetingPoints,
   GuideProfile? guide,
   CheckInBook? checkIn,
+  GroupBook? groups,
   required DateTime now,
   required String appVersion,
 }) {
@@ -90,6 +92,23 @@ DataExport buildExport({
         'tone': guide.tone.name,
         'memories': [for (final m in guide.memories) m.toJson()],
       },
+    // GRP-01: which trips are shared, as whom and with whom; never the
+    // secret that lets this phone sync them.
+    if (groups != null && groups.links.isNotEmpty)
+      'sharedTrips': [
+        for (final g in groups.links)
+          {
+            'tripId': g.tripId,
+            'myName': g.myName,
+            'sharedWith': [
+              for (final m in g.members)
+                if (m.id != g.memberId) m.name,
+            ],
+            'stillShared': !g.gone,
+            'lastSync': g.lastSync?.toIso8601String(),
+            'deletedFromServerBy': g.expiresAt?.toIso8601String(),
+          },
+      ],
     // SOL-01: the contact and a running check-in, without its secret (the
     // key that answers it on the server stays on the phone).
     if (checkIn != null && (checkIn.contact != null || checkIn.active != null))

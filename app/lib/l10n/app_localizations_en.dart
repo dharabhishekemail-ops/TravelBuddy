@@ -3191,4 +3191,237 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepperMore => 'add one';
+
+  @override
+  String get tripShareRow => 'Share with travel companions';
+
+  @override
+  String get tripShareRowNote =>
+      'They see the trip on their phones and can change it too';
+
+  @override
+  String tripSharedWith(String names) {
+    return 'Shared with $names';
+  }
+
+  @override
+  String get tripJoin => 'Join a shared trip';
+
+  @override
+  String get groupTitle => 'Share this trip';
+
+  @override
+  String get groupIntro =>
+      'People you invite see this trip on their phones and can change it too. Changes reach everyone when their phones are online.';
+
+  @override
+  String get groupWhatShared => 'What is shared';
+
+  @override
+  String get groupShared =>
+      'The trip\'s title, place and dates, its plan and budget, the travellers\' names and the shared costs.';
+
+  @override
+  String get groupNotShared =>
+      'Never shared: your wallet, medicines, child cards, check-ins and conversations with Lina.';
+
+  @override
+  String get groupKeptBefore =>
+      'The shared copy stays on TravelBuddy\'s server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.';
+
+  @override
+  String groupKept(String date) {
+    return 'The shared copy is deleted from TravelBuddy\'s server on $date, or as soon as everyone has stopped sharing.';
+  }
+
+  @override
+  String get groupYourName => 'Your name, as the others will see it';
+
+  @override
+  String get groupNameInvalid =>
+      'Use 1 to 40 letters, numbers, spaces, dots or hyphens.';
+
+  @override
+  String get groupShareButton => 'Share this trip';
+
+  @override
+  String get groupInvite => 'Invitation';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'Send it only to the people you are inviting: anyone who has it can join until $date.';
+  }
+
+  @override
+  String get groupInviteSend => 'Send the invitation';
+
+  @override
+  String get groupInviteCopy => 'Copy';
+
+  @override
+  String get groupInviteCopied => 'Invitation copied';
+
+  @override
+  String get groupInviteNew => 'Make a new invitation';
+
+  @override
+  String get groupInviteNewNote => 'The earlier invitation stops working.';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'Join my trip “$trip” in TravelBuddy: on the Trip tab choose “Join a shared trip” and paste this invitation: $code';
+  }
+
+  @override
+  String get groupMembers => 'Sharing this trip';
+
+  @override
+  String groupMe(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'Stopped sharing: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'Sync now';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'Up to date · synced at $time';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting to be sent',
+      one: '1 change waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'No connection. Your changes stay on this phone and are sent when it is back online.';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'Last change: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'Changed on two phones';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'Also changed by $who. Choose which version everyone keeps.';
+  }
+
+  @override
+  String get groupPartTrip => 'Title, place and dates';
+
+  @override
+  String get groupPartPlan => 'Plan';
+
+  @override
+  String get groupPartBudget => 'Budget';
+
+  @override
+  String get groupPartCosts => 'Currency of the costs';
+
+  @override
+  String get groupPartTraveler => 'Traveller';
+
+  @override
+  String get groupPartExpense => 'Expense';
+
+  @override
+  String groupMine(String value) {
+    return 'Mine: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'Theirs: $value';
+  }
+
+  @override
+  String get groupDeleted => 'deleted';
+
+  @override
+  String get groupKeepMine => 'Keep mine';
+
+  @override
+  String get groupUseTheirs => 'Use theirs';
+
+  @override
+  String get groupLeave => 'Stop sharing on this phone';
+
+  @override
+  String get groupLeaveTitle => 'Stop sharing this trip?';
+
+  @override
+  String get groupLeaveBody =>
+      'You will no longer get the others\' changes, and they will no longer get yours. The trip stays on this phone as it is now.';
+
+  @override
+  String get groupLeaveYes => 'Stop sharing';
+
+  @override
+  String get groupGone =>
+      'This trip is no longer shared: everyone else stopped sharing, or the shared copy was deleted after the trip. Your copy stays on this phone.';
+
+  @override
+  String get groupOff =>
+      'Sharing trips is not available right now. Trips already shared keep syncing.';
+
+  @override
+  String get groupBusy =>
+      'TravelBuddy\'s server is busy. Try again in a minute.';
+
+  @override
+  String get groupLimit =>
+      'This phone has shared or joined as many trips as it can today. Try again tomorrow.';
+
+  @override
+  String get groupInviteInvalid =>
+      'This invitation does not work. It may be mistyped, replaced by a newer one, or more than 7 days old. Ask for a new one.';
+
+  @override
+  String get groupFull =>
+      'This trip already has 12 people sharing it, the most a shared trip can have.';
+
+  @override
+  String get groupTooLarge =>
+      'This trip is too large to share: its plan or its list of costs is very long.';
+
+  @override
+  String get groupFailed => 'That did not work. Try again.';
+
+  @override
+  String get groupJoinIntro =>
+      'Paste the invitation a travel companion sent you. The trip then appears on your phone, and changes reach everyone.';
+
+  @override
+  String get groupJoinCode => 'Invitation';
+
+  @override
+  String get groupJoinButton => 'Join the trip';
+
+  @override
+  String get groupJoinBadCode =>
+      'That is not a TravelBuddy invitation. It starts with TB1-.';
+
+  @override
+  String groupJoined(String trip) {
+    return 'You joined “$trip”.';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'Shared trips: a shared trip\'s title, place, dates, plan, budget, travellers\' names and costs, and the names of the people sharing it, are on TravelBuddy\'s server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.';
 }

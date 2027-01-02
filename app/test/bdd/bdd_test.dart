@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/trips/shared_trip.dart';
 import 'package:travelbuddy/app.dart';
 import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/presenter.dart';
@@ -76,9 +77,11 @@ import 'package:travelbuddy/location/here.dart';
 import 'package:travelbuddy/travel/flight_screens.dart';
 import 'package:travelbuddy/travel/flights.dart';
 import 'package:travelbuddy/travel/stays.dart';
+import 'package:travelbuddy/trips/shared_trip_screen.dart';
 
 import '../travel/flights_test.dart' show FakeSupply;
 import '../travel/stays_test.dart' show FakeStays;
+import '../trips/fake_group_server.dart';
 import 'sim_lina.dart';
 
 part 'workflow_steps.dart';
@@ -795,6 +798,9 @@ void main() {
     setUpWorld: (t) async {
       SharedPreferences.setMockInitialValues({'welcome.seen': true});
       CheckInBook.resetShared();
+      GroupBook.resetShared();
+      groupSync = null;
+      groupsOpen = false;
       phoneSurface(t);
       final reminders = FakeReminderPlatform();
       w = World()

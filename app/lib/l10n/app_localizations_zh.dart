@@ -3046,6 +3046,222 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stepperMore => '增加一个';
+
+  @override
+  String get tripShareRow => '与旅伴共享';
+
+  @override
+  String get tripShareRowNote => '他们会在自己的手机上看到此行程，也可以修改';
+
+  @override
+  String tripSharedWith(String names) {
+    return '已与 $names 共享';
+  }
+
+  @override
+  String get tripJoin => '加入共享行程';
+
+  @override
+  String get groupTitle => '共享此行程';
+
+  @override
+  String get groupIntro => '你邀请的人会在自己的手机上看到此行程，也可以修改。各人手机联网时，修改会同步给所有人。';
+
+  @override
+  String get groupWhatShared => '共享的内容';
+
+  @override
+  String get groupShared => '行程的标题、地点和日期，行程安排和预算，旅行者姓名以及共同费用。';
+
+  @override
+  String get groupNotShared => '绝不共享：你的钱包、药品、儿童卡片、报平安记录以及与 Lina 的对话。';
+
+  @override
+  String get groupKeptBefore =>
+      '共享副本会保存在 TravelBuddy 服务器上，直到行程结束后 30 天（无日期的行程为一年），或直到所有人都停止共享。';
+
+  @override
+  String groupKept(String date) {
+    return '共享副本将于 $date 从 TravelBuddy 服务器删除，或在所有人停止共享后立即删除。';
+  }
+
+  @override
+  String get groupYourName => '你的名字（其他人看到的）';
+
+  @override
+  String get groupNameInvalid => '请使用 1 到 40 个字母、数字、空格、点或连字符。';
+
+  @override
+  String get groupShareButton => '共享此行程';
+
+  @override
+  String get groupInvite => '邀请码';
+
+  @override
+  String groupInviteNote(String date) {
+    return '只发送给你邀请的人：持有邀请码的任何人都可以在 $date 之前加入。';
+  }
+
+  @override
+  String get groupInviteSend => '发送邀请';
+
+  @override
+  String get groupInviteCopy => '复制';
+
+  @override
+  String get groupInviteCopied => '邀请已复制';
+
+  @override
+  String get groupInviteNew => '生成新邀请';
+
+  @override
+  String get groupInviteNewNote => '之前的邀请将失效。';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return '在 TravelBuddy 加入我的行程“$trip”：在“行程”标签中选择“加入共享行程”，然后粘贴此邀请：$code';
+  }
+
+  @override
+  String get groupMembers => '共享此行程的人';
+
+  @override
+  String groupMe(String name) {
+    return '$name（你）';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return '已停止共享：$names';
+  }
+
+  @override
+  String get groupSyncNow => '立即同步';
+
+  @override
+  String groupUpToDate(String time) {
+    return '已是最新 · $time 同步';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 项修改待发送',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline => '没有网络。你的修改保存在本机，恢复联网后会发送。';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return '最后修改：$who，$time';
+  }
+
+  @override
+  String get groupConflictsTitle => '在两部手机上都修改了';
+
+  @override
+  String groupConflictBody(String who) {
+    return '$who 也修改了此项。请选择所有人保留的版本。';
+  }
+
+  @override
+  String get groupPartTrip => '标题、地点和日期';
+
+  @override
+  String get groupPartPlan => '行程安排';
+
+  @override
+  String get groupPartBudget => '预算';
+
+  @override
+  String get groupPartCosts => '费用币种';
+
+  @override
+  String get groupPartTraveler => '旅行者';
+
+  @override
+  String get groupPartExpense => '费用';
+
+  @override
+  String groupMine(String value) {
+    return '我的：$value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return '对方的：$value';
+  }
+
+  @override
+  String get groupDeleted => '已删除';
+
+  @override
+  String get groupKeepMine => '保留我的';
+
+  @override
+  String get groupUseTheirs => '使用对方的';
+
+  @override
+  String get groupLeave => '在本机停止共享';
+
+  @override
+  String get groupLeaveTitle => '停止共享此行程？';
+
+  @override
+  String get groupLeaveBody => '你将不再收到其他人的修改，他们也不会再收到你的修改。行程会以现在的样子保留在本机上。';
+
+  @override
+  String get groupLeaveYes => '停止共享';
+
+  @override
+  String get groupGone => '此行程已不再共享：其他人都已停止共享，或共享副本已在行程结束后删除。你的副本仍保留在本机上。';
+
+  @override
+  String get groupOff => '目前无法共享行程。已共享的行程会继续同步。';
+
+  @override
+  String get groupBusy => 'TravelBuddy 服务器繁忙。请一分钟后再试。';
+
+  @override
+  String get groupLimit => '本机今天共享或加入的行程已达上限。请明天再试。';
+
+  @override
+  String get groupInviteInvalid => '此邀请无效。可能输入有误、已被新邀请取代，或已超过 7 天。请索取新的邀请。';
+
+  @override
+  String get groupFull => '此行程已有 12 人共享，这是共享行程的人数上限。';
+
+  @override
+  String get groupTooLarge => '此行程太大，无法共享：行程安排或费用列表太长。';
+
+  @override
+  String get groupFailed => '操作失败。请重试。';
+
+  @override
+  String get groupJoinIntro => '粘贴旅伴发给你的邀请。行程随后会出现在你的手机上，修改会同步给所有人。';
+
+  @override
+  String get groupJoinCode => '邀请码';
+
+  @override
+  String get groupJoinButton => '加入行程';
+
+  @override
+  String get groupJoinBadCode => '这不是 TravelBuddy 邀请。邀请以 TB1- 开头。';
+
+  @override
+  String groupJoined(String trip) {
+    return '你已加入“$trip”。';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      '共享行程：共享行程的标题、地点、日期、行程安排、预算、旅行者姓名和费用，以及共享者的姓名，会保存在 TravelBuddy 服务器上，直到行程结束后 30 天（无日期的行程为一年），或直到所有人都停止共享。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -6089,4 +6305,220 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get stepperMore => '增加一個';
+
+  @override
+  String get tripShareRow => '與旅伴共享';
+
+  @override
+  String get tripShareRowNote => '他們會在自己的手機上看到此行程，也可以修改';
+
+  @override
+  String tripSharedWith(String names) {
+    return '已與 $names 共享';
+  }
+
+  @override
+  String get tripJoin => '加入共享行程';
+
+  @override
+  String get groupTitle => '共享此行程';
+
+  @override
+  String get groupIntro => '你邀請的人會在自己的手機上看到此行程，也可以修改。各人手機連線時，修改會同步給所有人。';
+
+  @override
+  String get groupWhatShared => '共享的內容';
+
+  @override
+  String get groupShared => '行程的標題、地點和日期，行程安排和預算，旅行者姓名以及共同費用。';
+
+  @override
+  String get groupNotShared => '絕不共享：你的錢包、藥品、兒童卡片、報平安紀錄以及與 Lina 的對話。';
+
+  @override
+  String get groupKeptBefore =>
+      '共享副本會保存在 TravelBuddy 伺服器上，直到行程結束後 30 天（無日期的行程為一年），或直到所有人都停止共享。';
+
+  @override
+  String groupKept(String date) {
+    return '共享副本將於 $date 從 TravelBuddy 伺服器刪除，或在所有人停止共享後立即刪除。';
+  }
+
+  @override
+  String get groupYourName => '你的名字（其他人看到的）';
+
+  @override
+  String get groupNameInvalid => '請使用 1 到 40 個字母、數字、空格、點或連字號。';
+
+  @override
+  String get groupShareButton => '共享此行程';
+
+  @override
+  String get groupInvite => '邀請碼';
+
+  @override
+  String groupInviteNote(String date) {
+    return '只傳送給你邀請的人：持有邀請碼的任何人都可以在 $date 之前加入。';
+  }
+
+  @override
+  String get groupInviteSend => '傳送邀請';
+
+  @override
+  String get groupInviteCopy => '複製';
+
+  @override
+  String get groupInviteCopied => '邀請已複製';
+
+  @override
+  String get groupInviteNew => '產生新邀請';
+
+  @override
+  String get groupInviteNewNote => '之前的邀請將失效。';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return '在 TravelBuddy 加入我的行程「$trip」：在「行程」分頁選擇「加入共享行程」，然後貼上此邀請：$code';
+  }
+
+  @override
+  String get groupMembers => '共享此行程的人';
+
+  @override
+  String groupMe(String name) {
+    return '$name（你）';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return '已停止共享：$names';
+  }
+
+  @override
+  String get groupSyncNow => '立即同步';
+
+  @override
+  String groupUpToDate(String time) {
+    return '已是最新 · $time 同步';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 項修改待傳送',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline => '沒有網路。你的修改保存在本機，恢復連線後會傳送。';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return '最後修改：$who，$time';
+  }
+
+  @override
+  String get groupConflictsTitle => '在兩支手機上都修改了';
+
+  @override
+  String groupConflictBody(String who) {
+    return '$who 也修改了此項。請選擇所有人保留的版本。';
+  }
+
+  @override
+  String get groupPartTrip => '標題、地點和日期';
+
+  @override
+  String get groupPartPlan => '行程安排';
+
+  @override
+  String get groupPartBudget => '預算';
+
+  @override
+  String get groupPartCosts => '費用幣別';
+
+  @override
+  String get groupPartTraveler => '旅行者';
+
+  @override
+  String get groupPartExpense => '費用';
+
+  @override
+  String groupMine(String value) {
+    return '我的：$value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return '對方的：$value';
+  }
+
+  @override
+  String get groupDeleted => '已刪除';
+
+  @override
+  String get groupKeepMine => '保留我的';
+
+  @override
+  String get groupUseTheirs => '使用對方的';
+
+  @override
+  String get groupLeave => '在本機停止共享';
+
+  @override
+  String get groupLeaveTitle => '停止共享此行程？';
+
+  @override
+  String get groupLeaveBody => '你將不再收到其他人的修改，他們也不會再收到你的修改。行程會以現在的樣子保留在本機上。';
+
+  @override
+  String get groupLeaveYes => '停止共享';
+
+  @override
+  String get groupGone => '此行程已不再共享：其他人都已停止共享，或共享副本已在行程結束後刪除。你的副本仍保留在本機上。';
+
+  @override
+  String get groupOff => '目前無法共享行程。已共享的行程會繼續同步。';
+
+  @override
+  String get groupBusy => 'TravelBuddy 伺服器忙碌中。請一分鐘後再試。';
+
+  @override
+  String get groupLimit => '本機今天共享或加入的行程已達上限。請明天再試。';
+
+  @override
+  String get groupInviteInvalid => '此邀請無效。可能輸入有誤、已被新邀請取代，或已超過 7 天。請索取新的邀請。';
+
+  @override
+  String get groupFull => '此行程已有 12 人共享，這是共享行程的人數上限。';
+
+  @override
+  String get groupTooLarge => '此行程太大，無法共享：行程安排或費用清單太長。';
+
+  @override
+  String get groupFailed => '操作失敗。請再試一次。';
+
+  @override
+  String get groupJoinIntro => '貼上旅伴傳給你的邀請。行程隨後會出現在你的手機上，修改會同步給所有人。';
+
+  @override
+  String get groupJoinCode => '邀請碼';
+
+  @override
+  String get groupJoinButton => '加入行程';
+
+  @override
+  String get groupJoinBadCode => '這不是 TravelBuddy 邀請。邀請以 TB1- 開頭。';
+
+  @override
+  String groupJoined(String trip) {
+    return '你已加入「$trip」。';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      '共享行程：共享行程的標題、地點、日期、行程安排、預算、旅行者姓名和費用，以及共享者的姓名，會保存在 TravelBuddy 伺服器上，直到行程結束後 30 天（無日期的行程為一年），或直到所有人都停止共享。';
 }

@@ -20,6 +20,7 @@ import '../medication/medication_book.dart';
 import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
 import '../screens/settings_screen.dart';
+import '../trips/shared_trip_screen.dart';
 import '../trips/trip_book.dart';
 import '../trips/trip_editor.dart';
 import '../guide/conversation_screen.dart';
@@ -225,6 +226,8 @@ class _HomeShellState extends State<HomeShell> {
           push(const FamilyScreen());
         case AppScreen.checkIn:
           push(const CheckInScreen());
+        case AppScreen.sharedTrip:
+          push(SharedTripScreen(tripId: id!));
         case AppScreen.directions:
           push(const DirectionsScreen());
         case AppScreen.place:

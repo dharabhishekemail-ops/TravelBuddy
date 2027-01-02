@@ -3187,4 +3187,237 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stepperMore => 'bir ekle';
+
+  @override
+  String get tripShareRow => 'Yol arkadaşlarınla paylaş';
+
+  @override
+  String get tripShareRowNote =>
+      'Geziyi kendi telefonlarında görür ve değiştirebilirler';
+
+  @override
+  String tripSharedWith(String names) {
+    return 'Paylaşılanlar: $names';
+  }
+
+  @override
+  String get tripJoin => 'Paylaşılan bir geziye katıl';
+
+  @override
+  String get groupTitle => 'Bu geziyi paylaş';
+
+  @override
+  String get groupIntro =>
+      'Davet ettiğin kişiler bu geziyi kendi telefonlarında görür ve değiştirebilir. Değişiklikler, telefonları çevrimiçi olduğunda herkese ulaşır.';
+
+  @override
+  String get groupWhatShared => 'Neler paylaşılır';
+
+  @override
+  String get groupShared =>
+      'Gezinin başlığı, yeri ve tarihleri, planı ve bütçesi, gezginlerin adları ve ortak masraflar.';
+
+  @override
+  String get groupNotShared =>
+      'Asla paylaşılmaz: cüzdanın, ilaçların, çocuk kartları, güvenlik bildirimleri ve Lina ile sohbetler.';
+
+  @override
+  String get groupKeptBefore =>
+      'Paylaşılan kopya, gezi bittikten 30 gün sonrasına kadar (tarihsiz bir gezi için bir yıl) ya da herkes paylaşmayı bırakana kadar TravelBuddy sunucusunda kalır.';
+
+  @override
+  String groupKept(String date) {
+    return 'Paylaşılan kopya $date tarihinde ya da herkes paylaşmayı bırakır bırakmaz TravelBuddy sunucusundan silinir.';
+  }
+
+  @override
+  String get groupYourName => 'Adın, diğerlerinin göreceği şekilde';
+
+  @override
+  String get groupNameInvalid =>
+      '1 ile 40 arasında harf, rakam, boşluk, nokta veya kısa çizgi kullan.';
+
+  @override
+  String get groupShareButton => 'Bu geziyi paylaş';
+
+  @override
+  String get groupInvite => 'Davet';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'Yalnızca davet ettiğin kişilere gönder: elinde olan herkes $date tarihine kadar katılabilir.';
+  }
+
+  @override
+  String get groupInviteSend => 'Daveti gönder';
+
+  @override
+  String get groupInviteCopy => 'Kopyala';
+
+  @override
+  String get groupInviteCopied => 'Davet kopyalandı';
+
+  @override
+  String get groupInviteNew => 'Yeni davet oluştur';
+
+  @override
+  String get groupInviteNewNote => 'Önceki davet artık çalışmaz.';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'TravelBuddy\'de “$trip” gezime katıl: Gezi sekmesinde “Paylaşılan bir geziye katıl”ı seç ve bu daveti yapıştır: $code';
+  }
+
+  @override
+  String get groupMembers => 'Bu geziyi paylaşanlar';
+
+  @override
+  String groupMe(String name) {
+    return '$name (sen)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'Paylaşmayı bırakanlar: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'Şimdi eşitle';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'Güncel · eşitleme saati $time';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gönderilmeyi bekleyen $count değişiklik',
+      one: 'Gönderilmeyi bekleyen 1 değişiklik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'Bağlantı yok. Değişikliklerin bu telefonda kalır ve yeniden çevrimiçi olunca gönderilir.';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'Son değişiklik: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'İki telefonda değiştirildi';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'Bunu değiştiren diğer kişi: $who. Herkesin hangi sürümü tutacağını seç.';
+  }
+
+  @override
+  String get groupPartTrip => 'Başlık, yer ve tarihler';
+
+  @override
+  String get groupPartPlan => 'Plan';
+
+  @override
+  String get groupPartBudget => 'Bütçe';
+
+  @override
+  String get groupPartCosts => 'Masrafların para birimi';
+
+  @override
+  String get groupPartTraveler => 'Gezgin';
+
+  @override
+  String get groupPartExpense => 'Masraf';
+
+  @override
+  String groupMine(String value) {
+    return 'Benimki: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'Diğeri: $value';
+  }
+
+  @override
+  String get groupDeleted => 'silindi';
+
+  @override
+  String get groupKeepMine => 'Benimkini tut';
+
+  @override
+  String get groupUseTheirs => 'Diğerini kullan';
+
+  @override
+  String get groupLeave => 'Bu telefonda paylaşmayı bırak';
+
+  @override
+  String get groupLeaveTitle => 'Bu geziyi paylaşmayı bırakmak mı istiyorsun?';
+
+  @override
+  String get groupLeaveBody =>
+      'Artık diğerlerinin değişikliklerini almayacaksın, onlar da seninkileri almayacak. Gezi bu telefonda şu anki hâliyle kalır.';
+
+  @override
+  String get groupLeaveYes => 'Paylaşmayı bırak';
+
+  @override
+  String get groupGone =>
+      'Bu gezi artık paylaşılmıyor: diğer herkes paylaşmayı bıraktı ya da paylaşılan kopya geziden sonra silindi. Senin kopyan bu telefonda kalır.';
+
+  @override
+  String get groupOff =>
+      'Gezi paylaşma şu anda kullanılamıyor. Zaten paylaşılan geziler eşitlenmeye devam eder.';
+
+  @override
+  String get groupBusy =>
+      'TravelBuddy sunucusu meşgul. Bir dakika sonra yeniden dene.';
+
+  @override
+  String get groupLimit =>
+      'Bu telefon bugün paylaşabileceği ya da katılabileceği gezi sınırına ulaştı. Yarın yeniden dene.';
+
+  @override
+  String get groupInviteInvalid =>
+      'Bu davet çalışmıyor. Yanlış yazılmış, daha yeni bir davetle değiştirilmiş ya da 7 günden eski olabilir. Yeni bir davet iste.';
+
+  @override
+  String get groupFull =>
+      'Bu geziyi zaten 12 kişi paylaşıyor; bu, paylaşılan bir gezi için üst sınır.';
+
+  @override
+  String get groupTooLarge =>
+      'Bu gezi paylaşmak için fazla büyük: planı ya da masraf listesi çok uzun.';
+
+  @override
+  String get groupFailed => 'Olmadı. Yeniden dene.';
+
+  @override
+  String get groupJoinIntro =>
+      'Bir yol arkadaşının gönderdiği daveti yapıştır. Gezi telefonunda görünür ve değişiklikler herkese ulaşır.';
+
+  @override
+  String get groupJoinCode => 'Davet';
+
+  @override
+  String get groupJoinButton => 'Geziye katıl';
+
+  @override
+  String get groupJoinBadCode =>
+      'Bu bir TravelBuddy daveti değil. Davetler TB1- ile başlar.';
+
+  @override
+  String groupJoined(String trip) {
+    return 'Şu geziye katıldın: “$trip”.';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'Paylaşılan geziler: paylaşılan bir gezinin başlığı, yeri, tarihleri, planı, bütçesi, gezginlerin adları ve masrafları ile onu paylaşan kişilerin adları, gezi bittikten 30 gün sonrasına kadar (tarihsiz bir gezi için bir yıl) ya da herkes paylaşmayı bırakana kadar TravelBuddy sunucusunda kalır.';
 }

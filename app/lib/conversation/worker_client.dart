@@ -82,6 +82,7 @@ class LiveConfig {
     this.bookingEnabled = false,
     this.staysEnabled = false,
     this.checkInEnabled = false,
+    this.groupsEnabled = false,
   });
   final bool enabled;
   final String model;
@@ -107,6 +108,10 @@ class LiveConfig {
 
   /// New check-ins can be set (SOL-01): the server can e-mail a contact.
   final bool checkInEnabled;
+
+  /// Trips can be newly shared or joined (GRP-01).  Trips already shared
+  /// sync either way.
+  final bool groupsEnabled;
 }
 
 /// A credit Google requires beside each place photo.
@@ -256,6 +261,7 @@ class WorkerClient {
           on('travel') && (json['travel'] as Map?)?['booking'] == true,
       staysEnabled: on('travel') && (json['travel'] as Map?)?['stays'] == true,
       checkInEnabled: on('checkin'),
+      groupsEnabled: on('groups'),
     );
   }
 

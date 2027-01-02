@@ -4,6 +4,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:math' show Random;
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -28,6 +29,7 @@ import '../travel/flight_actions.dart';
 import '../travel/stay_actions.dart';
 import '../trips/costs.dart';
 import '../trips/models.dart';
+import '../trips/shared_trip.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
 import 'action_registry.dart';
@@ -40,6 +42,9 @@ import 'stored_changes.dart';
 import '../location/directions.dart';
 import '../location/place_card.dart';
 import '../location/here.dart';
+
+/// For ids made on this phone that must not meet another phone's.
+final _rand = Random();
 
 ActionRegistry buildAppActions({
   required TripBook trips,
@@ -411,6 +416,60 @@ Map<String, Object?> _tripFacts(Trip t, Trip? active) => {
 };
 
 List<AppAction> tripActions(TripBook book) => [
+  // GRP-01: Lina opens the sharing page; only the traveler shares, joins or
+  // stops, there (a name and an invitation are theirs to give).
+  AppAction(
+    const ActionSpec(
+      name: 'trip.share',
+      description:
+          'When the traveler wants travel companions to see or change a trip '
+          'on their own phones, or asks who it is shared with or about '
+          'changes made on two phones: opens the sharing page for the trip '
+          '(the active one when no tripId).  The traveler shares it there and '
+          'sends the invitation; a companion joins on the Trip tab with Join '
+          'a shared trip.  You cannot share, join, stop sharing or choose '
+          'between two versions.  Shared: title, place, dates, plan, budget, '
+          'travelers\' names and shared costs; never wallet, medicines, child '
+          'cards, check-ins or conversations.',
+      risk: ActionRisk.look,
+      params: [
+        ParamSpec(
+          'tripId',
+          ParamKind.text,
+          'The trip; the active one if not given.',
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.get<String>('tripId');
+      final trip = id == null ? book.active : book.trip(id);
+      if (trip == null) {
+        return const ActionResult(
+          facts: {'found': false, 'reason': 'no such trip or no active trip'},
+        );
+      }
+      final link = (await GroupBook.shared()).link(trip.id);
+      final shared = link != null && !link.gone;
+      return ActionResult(
+        facts: {
+          'found': true,
+          'trip': trip.title,
+          'sharingAvailable': groupsOpen,
+          'shared': shared,
+          if (shared) ...{
+            'sharedWith': [
+              for (final m in link.members)
+                if (m.id != link.memberId) m.name,
+            ],
+            'changesWaitingToSend': groupSync?.pending(trip.id) ?? 0,
+            'choicesWaiting': link.conflicts.length,
+          },
+          if (link?.gone ?? false) 'noLongerShared': true,
+        },
+        show: Presentation(AppScreen.sharedTrip, id: trip.id),
+      );
+    },
+  ),
   AppAction(
     const ActionSpec(
       name: 'trip.bookingLinks',
@@ -783,7 +842,9 @@ List<AppAction> tripActions(TripBook book) => [
       final expense = TripExpense(
         id:
             old?.id ??
-            'exp-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}',
+            // Random too: phones sharing a trip (GRP-01) make ids apart.
+            'exp-${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}'
+                '-${_rand.nextInt(1 << 30).toRadixString(36)}',
         title: title,
         kind: ExpenseKind.values.byName(kindName),
         amount: amount,
@@ -2021,7 +2082,8 @@ List<AppAction> privacyActions({
           'and their '
           'reminders, what Lina remembers and the names chosen for her and '
           'the traveler, the check-in contact (a running check-in is ended '
-          'first), and the random install code the server counts use '
+          'first), shared trips (this phone stops sharing each one first), '
+          'and the random install code the server counts use '
           'by.  Settings stay.  It cannot be undone.',
       risk: ActionRisk.commit,
     ),
@@ -2031,6 +2093,16 @@ List<AppAction> privacyActions({
       await (await CheckInBook.shared()).eraseAll(service: checkInService);
       // A conversation kept for continuing (WP-28) is forgotten too.
       pausedTalk = null;
+      // Shared trips (GRP-01): this phone leaves each group first, so the
+      // others see it gone; offline, the server deletes them when they end.
+      if (groupSync case final g?) {
+        await g.leaveAll();
+      } else {
+        final groups = await GroupBook.shared();
+        for (final l in [...groups.links]) {
+          await groups.remove(l.tripId);
+        }
+      }
       // Medicines first: their reminders are cancelled with them.
       await medication.eraseAll();
       await wallet?.eraseAll();

@@ -3173,4 +3173,237 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get stepperMore => 'একটি যোগ করুন';
+
+  @override
+  String get tripShareRow => 'ভ্রমণসঙ্গীদের সঙ্গে শেয়ার করুন';
+
+  @override
+  String get tripShareRowNote =>
+      'তাঁরা নিজেদের ফোনে ভ্রমণটি দেখবেন এবং বদলাতেও পারবেন';
+
+  @override
+  String tripSharedWith(String names) {
+    return '$names-এর সঙ্গে শেয়ার করা';
+  }
+
+  @override
+  String get tripJoin => 'শেয়ার করা ভ্রমণে যোগ দিন';
+
+  @override
+  String get groupTitle => 'এই ভ্রমণ শেয়ার করুন';
+
+  @override
+  String get groupIntro =>
+      'আপনি যাঁদের আমন্ত্রণ জানাবেন, তাঁরা নিজেদের ফোনে এই ভ্রমণ দেখবেন এবং বদলাতেও পারবেন। ফোন অনলাইন থাকলে পরিবর্তন সবার কাছে পৌঁছায়।';
+
+  @override
+  String get groupWhatShared => 'কী শেয়ার হয়';
+
+  @override
+  String get groupShared =>
+      'ভ্রমণের শিরোনাম, জায়গা ও তারিখ, পরিকল্পনা ও বাজেট, ভ্রমণকারীদের নাম এবং ভাগের খরচ।';
+
+  @override
+  String get groupNotShared =>
+      'কখনও শেয়ার হয় না: আপনার ওয়ালেট, ওষুধ, শিশুদের কার্ড, চেক-ইন এবং Lina-র সঙ্গে কথোপকথন।';
+
+  @override
+  String get groupKeptBefore =>
+      'শেয়ার করা কপি TravelBuddy-র সার্ভারে ভ্রমণ শেষ হওয়ার ৩০ দিন পর পর্যন্ত (তারিখ ছাড়া ভ্রমণের জন্য এক বছর) বা সবাই শেয়ার করা বন্ধ না করা পর্যন্ত থাকে।';
+
+  @override
+  String groupKept(String date) {
+    return 'শেয়ার করা কপি $date তারিখে, বা সবাই শেয়ার করা বন্ধ করলেই, TravelBuddy-র সার্ভার থেকে মুছে ফেলা হয়।';
+  }
+
+  @override
+  String get groupYourName => 'আপনার নাম, অন্যরা যেভাবে দেখবেন';
+
+  @override
+  String get groupNameInvalid =>
+      '১ থেকে ৪০টি অক্ষর, সংখ্যা, স্পেস, বিন্দু বা হাইফেন ব্যবহার করুন।';
+
+  @override
+  String get groupShareButton => 'এই ভ্রমণ শেয়ার করুন';
+
+  @override
+  String get groupInvite => 'আমন্ত্রণ';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'শুধু যাঁদের আমন্ত্রণ জানাচ্ছেন তাঁদেরই পাঠান: এটি যার কাছে আছে সে-ই $date পর্যন্ত যোগ দিতে পারে।';
+  }
+
+  @override
+  String get groupInviteSend => 'আমন্ত্রণ পাঠান';
+
+  @override
+  String get groupInviteCopy => 'কপি করুন';
+
+  @override
+  String get groupInviteCopied => 'আমন্ত্রণ কপি হয়েছে';
+
+  @override
+  String get groupInviteNew => 'নতুন আমন্ত্রণ তৈরি করুন';
+
+  @override
+  String get groupInviteNewNote => 'আগের আমন্ত্রণটি আর কাজ করবে না।';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'TravelBuddy-তে আমার ভ্রমণ “$trip”-এ যোগ দাও: ভ্রমণ ট্যাবে “শেয়ার করা ভ্রমণে যোগ দিন” বেছে নিয়ে এই আমন্ত্রণটি পেস্ট করো: $code';
+  }
+
+  @override
+  String get groupMembers => 'যাঁরা এই ভ্রমণ শেয়ার করছেন';
+
+  @override
+  String groupMe(String name) {
+    return '$name (আপনি)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'শেয়ার করা বন্ধ করেছেন: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'এখনই সিঙ্ক করুন';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'হালনাগাদ · $time-এ সিঙ্ক হয়েছে';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি পরিবর্তন পাঠানো বাকি',
+      one: '১টি পরিবর্তন পাঠানো বাকি',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'সংযোগ নেই। আপনার পরিবর্তন এই ফোনে থাকে এবং আবার অনলাইন হলে পাঠানো হয়।';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'শেষ পরিবর্তন: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'দুটি ফোনে বদলানো হয়েছে';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'এটি আরও বদলেছেন: $who। সবাই কোন সংস্করণ রাখবেন তা বেছে নিন।';
+  }
+
+  @override
+  String get groupPartTrip => 'শিরোনাম, জায়গা ও তারিখ';
+
+  @override
+  String get groupPartPlan => 'পরিকল্পনা';
+
+  @override
+  String get groupPartBudget => 'বাজেট';
+
+  @override
+  String get groupPartCosts => 'খরচের মুদ্রা';
+
+  @override
+  String get groupPartTraveler => 'ভ্রমণকারী';
+
+  @override
+  String get groupPartExpense => 'খরচ';
+
+  @override
+  String groupMine(String value) {
+    return 'আমার: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'অন্যটি: $value';
+  }
+
+  @override
+  String get groupDeleted => 'মুছে ফেলা';
+
+  @override
+  String get groupKeepMine => 'আমারটা রাখুন';
+
+  @override
+  String get groupUseTheirs => 'অন্যটা নিন';
+
+  @override
+  String get groupLeave => 'এই ফোনে শেয়ার করা বন্ধ করুন';
+
+  @override
+  String get groupLeaveTitle => 'এই ভ্রমণ শেয়ার করা বন্ধ করবেন?';
+
+  @override
+  String get groupLeaveBody =>
+      'আপনি আর অন্যদের পরিবর্তন পাবেন না, আর তাঁরাও আপনার পরিবর্তন পাবেন না। ভ্রমণটি এখন যেমন আছে তেমনই এই ফোনে থাকবে।';
+
+  @override
+  String get groupLeaveYes => 'শেয়ার করা বন্ধ করুন';
+
+  @override
+  String get groupGone =>
+      'এই ভ্রমণ আর শেয়ার করা নেই: বাকি সবাই শেয়ার করা বন্ধ করেছেন, বা ভ্রমণের পর শেয়ার করা কপি মুছে ফেলা হয়েছে। আপনার কপি এই ফোনে থাকে।';
+
+  @override
+  String get groupOff =>
+      'এখন ভ্রমণ শেয়ার করা যাচ্ছে না। আগে থেকে শেয়ার করা ভ্রমণ সিঙ্ক হতে থাকবে।';
+
+  @override
+  String get groupBusy =>
+      'TravelBuddy-র সার্ভার ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get groupLimit =>
+      'এই ফোন আজ যত ভ্রমণ শেয়ার করতে বা যোগ দিতে পারে, তা হয়ে গেছে। কাল আবার চেষ্টা করুন।';
+
+  @override
+  String get groupInviteInvalid =>
+      'এই আমন্ত্রণ কাজ করছে না। হয়তো ভুল লেখা, নতুন আমন্ত্রণে বদলে গেছে বা ৭ দিনের বেশি পুরোনো। নতুন একটি চেয়ে নিন।';
+
+  @override
+  String get groupFull =>
+      'এই ভ্রমণ ইতিমধ্যে ১২ জন শেয়ার করছেন, যা শেয়ার করা ভ্রমণের সর্বোচ্চ সীমা।';
+
+  @override
+  String get groupTooLarge =>
+      'এই ভ্রমণ শেয়ার করার পক্ষে খুব বড়: এর পরিকল্পনা বা খরচের তালিকা অনেক লম্বা।';
+
+  @override
+  String get groupFailed => 'হলো না। আবার চেষ্টা করুন।';
+
+  @override
+  String get groupJoinIntro =>
+      'ভ্রমণসঙ্গী যে আমন্ত্রণ পাঠিয়েছেন তা পেস্ট করুন। তারপর ভ্রমণটি আপনার ফোনে দেখা যাবে এবং পরিবর্তন সবার কাছে পৌঁছাবে।';
+
+  @override
+  String get groupJoinCode => 'আমন্ত্রণ';
+
+  @override
+  String get groupJoinButton => 'ভ্রমণে যোগ দিন';
+
+  @override
+  String get groupJoinBadCode =>
+      'এটি TravelBuddy-র আমন্ত্রণ নয়। আমন্ত্রণ TB1- দিয়ে শুরু হয়।';
+
+  @override
+  String groupJoined(String trip) {
+    return 'আপনি “$trip”-এ যোগ দিয়েছেন।';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'শেয়ার করা ভ্রমণ: শেয়ার করা ভ্রমণের শিরোনাম, জায়গা, তারিখ, পরিকল্পনা, বাজেট, ভ্রমণকারীদের নাম ও খরচ, এবং যাঁরা শেয়ার করছেন তাঁদের নাম TravelBuddy-র সার্ভারে ভ্রমণ শেষ হওয়ার ৩০ দিন পর পর্যন্ত (তারিখ ছাড়া ভ্রমণের জন্য এক বছর) বা সবাই শেয়ার করা বন্ধ না করা পর্যন্ত থাকে।';
 }

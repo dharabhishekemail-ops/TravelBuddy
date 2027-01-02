@@ -390,6 +390,29 @@ class TripBook extends ChangeNotifier {
     return traveler;
   });
 
+  /// Travellers of a shared trip (GRP-01), with the ids the group uses:
+  /// added, or updated when already on the phone.  The phone's owner is
+  /// never changed from another phone.
+  Future<void> putSharedTravelers(List<Traveler> list) => _change(() {
+    for (final t in list) {
+      final i = _travelers.indexWhere((x) => x.id == t.id);
+      if (i >= 0 && _travelers[i].isSelf) continue;
+      final shared = Traveler(
+        id: t.id,
+        name: t.name,
+        label: t.label,
+        stepFree: t.stepFree,
+        childAge: t.childAge,
+        ageNotedOn: t.ageNotedOn,
+      );
+      if (i < 0) {
+        _travelers.add(shared);
+      } else {
+        _travelers[i] = shared;
+      }
+    }
+  });
+
   /// A title no other trip uses, so two similar trips stay distinguishable.
   String uniqueTitle(String wanted, {String? exceptId}) {
     final base = wanted.trim().isEmpty ? '?' : wanted.trim();

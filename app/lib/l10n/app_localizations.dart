@@ -5339,6 +5339,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'add one'**
   String get stepperMore;
+
+  /// Trip card: row that opens the page for sharing the trip with other travellers' phones.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with travel companions'**
+  String get tripShareRow;
+
+  /// Trip card: note under the share row while the trip is not shared.
+  ///
+  /// In en, this message translates to:
+  /// **'They see the trip on their phones and can change it too'**
+  String get tripShareRowNote;
+
+  /// Trip card: the people the trip is shared with, comma separated.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with {names}'**
+  String tripSharedWith(String names);
+
+  /// Trips page: button to join a trip someone shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a shared trip'**
+  String get tripJoin;
+
+  /// Sharing page: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this trip'**
+  String get groupTitle;
+
+  /// Sharing page: what sharing does.
+  ///
+  /// In en, this message translates to:
+  /// **'People you invite see this trip on their phones and can change it too. Changes reach everyone when their phones are online.'**
+  String get groupIntro;
+
+  /// Sharing page: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'What is shared'**
+  String get groupWhatShared;
+
+  /// Sharing page: what is shared.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip\'s title, place and dates, its plan and budget, the travellers\' names and the shared costs.'**
+  String get groupShared;
+
+  /// Sharing page: what is never shared. Lina is the guide's default name.
+  ///
+  /// In en, this message translates to:
+  /// **'Never shared: your wallet, medicines, child cards, check-ins and conversations with Lina.'**
+  String get groupNotShared;
+
+  /// Sharing page: how long the server keeps a shared trip, before it is shared.
+  ///
+  /// In en, this message translates to:
+  /// **'The shared copy stays on TravelBuddy\'s server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.'**
+  String get groupKeptBefore;
+
+  /// Sharing page: when the server deletes this shared trip.
+  ///
+  /// In en, this message translates to:
+  /// **'The shared copy is deleted from TravelBuddy\'s server on {date}, or as soon as everyone has stopped sharing.'**
+  String groupKept(String date);
+
+  /// Sharing page: field for the name shown to the others.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, as the others will see it'**
+  String get groupYourName;
+
+  /// Sharing page: the name typed is not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1 to 40 letters, numbers, spaces, dots or hyphens.'**
+  String get groupNameInvalid;
+
+  /// Sharing page: button that shares the trip and makes an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this trip'**
+  String get groupShareButton;
+
+  /// Sharing page: heading of the invitation code.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation'**
+  String get groupInvite;
+
+  /// Sharing page: who to send the invitation to and until when it works.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it only to the people you are inviting: anyone who has it can join until {date}.'**
+  String groupInviteNote(String date);
+
+  /// Sharing page: button that opens the phone's share sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the invitation'**
+  String get groupInviteSend;
+
+  /// Sharing page: button that copies the invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get groupInviteCopy;
+
+  /// Sharing page: confirmation after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation copied'**
+  String get groupInviteCopied;
+
+  /// Sharing page: button that replaces the invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new invitation'**
+  String get groupInviteNew;
+
+  /// Sharing page: what a new invitation does to the old one.
+  ///
+  /// In en, this message translates to:
+  /// **'The earlier invitation stops working.'**
+  String get groupInviteNewNote;
+
+  /// The message sent with the invitation. TravelBuddy is the app's name; keep the code as is.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my trip “{trip}” in TravelBuddy: on the Trip tab choose “Join a shared trip” and paste this invitation: {code}'**
+  String groupInviteMessage(String trip, String code);
+
+  /// Sharing page: heading of the list of people sharing the trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing this trip'**
+  String get groupMembers;
+
+  /// Sharing page: the phone's owner in the list of people.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String groupMe(String name);
+
+  /// Sharing page: people who stopped sharing, comma separated.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped sharing: {names}'**
+  String groupLeft(String names);
+
+  /// Sharing page: button that sends and fetches changes now.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get groupSyncNow;
+
+  /// Sharing page: everything is sent; the time of the last sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date · synced at {time}'**
+  String groupUpToDate(String time);
+
+  /// Sharing page: changes made on this phone not yet sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change waiting to be sent} other{{count} changes waiting to be sent}}'**
+  String groupPending(int count);
+
+  /// Sharing page: the phone is offline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your changes stay on this phone and are sent when it is back online.'**
+  String get groupOffline;
+
+  /// Sharing page: who changed the trip last and when. 'who' is a person's name or 'You'.
+  ///
+  /// In en, this message translates to:
+  /// **'Last change: {who}, {time}'**
+  String groupLastChange(String who, String time);
+
+  /// Sharing page and trip card: two people changed the same part; a choice is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on two phones'**
+  String get groupConflictsTitle;
+
+  /// Sharing page: another person changed the same part.
+  ///
+  /// In en, this message translates to:
+  /// **'Also changed by {who}. Choose which version everyone keeps.'**
+  String groupConflictBody(String who);
+
+  /// Sharing page: the part of the trip both people changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Title, place and dates'**
+  String get groupPartTrip;
+
+  /// Sharing page: the part both changed: the trip plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get groupPartPlan;
+
+  /// Sharing page: the part both changed: the budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get groupPartBudget;
+
+  /// Sharing page: the part both changed: the currency of the shared costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency of the costs'**
+  String get groupPartCosts;
+
+  /// Sharing page: the part both changed: a traveller's details.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller'**
+  String get groupPartTraveler;
+
+  /// Sharing page: the part both changed: one expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get groupPartExpense;
+
+  /// Sharing page: this phone's version.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine: {value}'**
+  String groupMine(String value);
+
+  /// Sharing page: the other person's version.
+  ///
+  /// In en, this message translates to:
+  /// **'Theirs: {value}'**
+  String groupTheirs(String value);
+
+  /// Sharing page: a version in which the part was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'deleted'**
+  String get groupDeleted;
+
+  /// Sharing page: button that keeps this phone's version.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get groupKeepMine;
+
+  /// Sharing page: button that takes the other version.
+  ///
+  /// In en, this message translates to:
+  /// **'Use theirs'**
+  String get groupUseTheirs;
+
+  /// Sharing page: button to leave the shared trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing on this phone'**
+  String get groupLeave;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing this trip?'**
+  String get groupLeaveTitle;
+
+  /// Dialog: what leaving does.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer get the others\' changes, and they will no longer get yours. The trip stays on this phone as it is now.'**
+  String get groupLeaveBody;
+
+  /// Dialog: confirm leaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get groupLeaveYes;
+
+  /// Sharing page: the shared trip is gone from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is no longer shared: everyone else stopped sharing, or the shared copy was deleted after the trip. Your copy stays on this phone.'**
+  String get groupGone;
+
+  /// Sharing page: the server has sharing switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing trips is not available right now. Trips already shared keep syncing.'**
+  String get groupOff;
+
+  /// Sharing page: server busy.
+  ///
+  /// In en, this message translates to:
+  /// **'TravelBuddy\'s server is busy. Try again in a minute.'**
+  String get groupBusy;
+
+  /// Sharing page: daily limit reached.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has shared or joined as many trips as it can today. Try again tomorrow.'**
+  String get groupLimit;
+
+  /// Join page: the invitation was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation does not work. It may be mistyped, replaced by a newer one, or more than 7 days old. Ask for a new one.'**
+  String get groupInviteInvalid;
+
+  /// Join page: the group is full.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip already has 12 people sharing it, the most a shared trip can have.'**
+  String get groupFull;
+
+  /// Sharing page: the trip is over the size limit.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is too large to share: its plan or its list of costs is very long.'**
+  String get groupTooLarge;
+
+  /// Sharing page: another failure.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Try again.'**
+  String get groupFailed;
+
+  /// Join page: what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the invitation a travel companion sent you. The trip then appears on your phone, and changes reach everyone.'**
+  String get groupJoinIntro;
+
+  /// Join page: field for the invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation'**
+  String get groupJoinCode;
+
+  /// Join page: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the trip'**
+  String get groupJoinButton;
+
+  /// Join page: the text pasted is not an invitation. Keep TB1- as is.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not a TravelBuddy invitation. It starts with TB1-.'**
+  String get groupJoinBadCode;
+
+  /// Confirmation after joining a trip.
+  ///
+  /// In en, this message translates to:
+  /// **'You joined “{trip}”.'**
+  String groupJoined(String trip);
+
+  /// Privacy page: what sharing a trip stores on the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared trips: a shared trip\'s title, place, dates, plan, budget, travellers\' names and costs, and the names of the people sharing it, are on TravelBuddy\'s server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.'**
+  String get privacySharedTrips;
 }
 
 class _AppLocalizationsDelegate

@@ -3077,4 +3077,225 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stepperMore => '1つ増やす';
+
+  @override
+  String get tripShareRow => '旅行仲間と共有';
+
+  @override
+  String get tripShareRowNote => '仲間のスマートフォンにも旅行が表示され、変更もできます';
+
+  @override
+  String tripSharedWith(String names) {
+    return '共有相手：$names';
+  }
+
+  @override
+  String get tripJoin => '共有された旅行に参加';
+
+  @override
+  String get groupTitle => 'この旅行を共有';
+
+  @override
+  String get groupIntro =>
+      '招待した人のスマートフォンにもこの旅行が表示され、変更もできます。変更は各自のスマートフォンがオンラインのときに全員に届きます。';
+
+  @override
+  String get groupWhatShared => '共有される内容';
+
+  @override
+  String get groupShared => '旅行のタイトル・場所・日程、プランと予算、旅行者の名前、共有の費用。';
+
+  @override
+  String get groupNotShared => '共有されないもの：ウォレット、薬、お子さまカード、帰着確認、Linaとの会話。';
+
+  @override
+  String get groupKeptBefore =>
+      '共有コピーは、旅行終了から30日後（日程のない旅行は1年後）まで、または全員が共有をやめるまでTravelBuddyのサーバーに保存されます。';
+
+  @override
+  String groupKept(String date) {
+    return '共有コピーは$dateに、または全員が共有をやめた時点でTravelBuddyのサーバーから削除されます。';
+  }
+
+  @override
+  String get groupYourName => 'ほかの人に表示されるあなたの名前';
+
+  @override
+  String get groupNameInvalid => '文字・数字・スペース・ピリオド・ハイフンを1〜40文字で入力してください。';
+
+  @override
+  String get groupShareButton => 'この旅行を共有';
+
+  @override
+  String get groupInvite => '招待コード';
+
+  @override
+  String groupInviteNote(String date) {
+    return '招待する相手にだけ送ってください。このコードがあれば$dateまで誰でも参加できます。';
+  }
+
+  @override
+  String get groupInviteSend => '招待を送る';
+
+  @override
+  String get groupInviteCopy => 'コピー';
+
+  @override
+  String get groupInviteCopied => '招待をコピーしました';
+
+  @override
+  String get groupInviteNew => '新しい招待を作成';
+
+  @override
+  String get groupInviteNewNote => '以前の招待は使えなくなります。';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'TravelBuddyで私の旅行「$trip」に参加してね。旅行タブで「共有された旅行に参加」を選んで、この招待を貼り付けて：$code';
+  }
+
+  @override
+  String get groupMembers => 'この旅行を共有している人';
+
+  @override
+  String groupMe(String name) {
+    return '$name（あなた）';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return '共有をやめた人：$names';
+  }
+
+  @override
+  String get groupSyncNow => '今すぐ同期';
+
+  @override
+  String groupUpToDate(String time) {
+    return '最新 · $timeに同期';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '未送信の変更$count件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline => '接続がありません。変更はこのスマートフォンに保存され、オンラインに戻ったときに送信されます。';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return '最後の変更：$who、$time';
+  }
+
+  @override
+  String get groupConflictsTitle => '2台のスマートフォンで変更';
+
+  @override
+  String groupConflictBody(String who) {
+    return '変更した人：$who。全員が使うほうを選んでください。';
+  }
+
+  @override
+  String get groupPartTrip => 'タイトル・場所・日程';
+
+  @override
+  String get groupPartPlan => 'プラン';
+
+  @override
+  String get groupPartBudget => '予算';
+
+  @override
+  String get groupPartCosts => '費用の通貨';
+
+  @override
+  String get groupPartTraveler => '旅行者';
+
+  @override
+  String get groupPartExpense => '費用';
+
+  @override
+  String groupMine(String value) {
+    return '自分：$value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return '相手：$value';
+  }
+
+  @override
+  String get groupDeleted => '削除済み';
+
+  @override
+  String get groupKeepMine => '自分のものを残す';
+
+  @override
+  String get groupUseTheirs => '相手のものを使う';
+
+  @override
+  String get groupLeave => 'このスマートフォンでの共有をやめる';
+
+  @override
+  String get groupLeaveTitle => 'この旅行の共有をやめますか？';
+
+  @override
+  String get groupLeaveBody =>
+      'ほかの人の変更は届かなくなり、あなたの変更もほかの人に届かなくなります。旅行は現在の状態のままこのスマートフォンに残ります。';
+
+  @override
+  String get groupLeaveYes => '共有をやめる';
+
+  @override
+  String get groupGone =>
+      'この旅行はもう共有されていません。ほかの全員が共有をやめたか、旅行後に共有コピーが削除されました。あなたのコピーはこのスマートフォンに残ります。';
+
+  @override
+  String get groupOff => '現在、旅行の共有は利用できません。すでに共有中の旅行は引き続き同期されます。';
+
+  @override
+  String get groupBusy => 'TravelBuddyのサーバーが混み合っています。1分後にもう一度お試しください。';
+
+  @override
+  String get groupLimit => 'このスマートフォンは今日、共有や参加ができる上限に達しました。明日もう一度お試しください。';
+
+  @override
+  String get groupInviteInvalid =>
+      'この招待は使えません。入力ミス、新しい招待への置き換え、または7日を過ぎている可能性があります。新しい招待を頼んでください。';
+
+  @override
+  String get groupFull => 'この旅行はすでに12人が共有しています。共有できる人数の上限です。';
+
+  @override
+  String get groupTooLarge => 'この旅行は大きすぎて共有できません。プランまたは費用のリストがとても長くなっています。';
+
+  @override
+  String get groupFailed => 'うまくいきませんでした。もう一度お試しください。';
+
+  @override
+  String get groupJoinIntro =>
+      '旅行仲間から届いた招待を貼り付けてください。旅行があなたのスマートフォンに表示され、変更が全員に届くようになります。';
+
+  @override
+  String get groupJoinCode => '招待コード';
+
+  @override
+  String get groupJoinButton => '旅行に参加';
+
+  @override
+  String get groupJoinBadCode => 'TravelBuddyの招待ではありません。招待はTB1-で始まります。';
+
+  @override
+  String groupJoined(String trip) {
+    return '「$trip」に参加しました。';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      '共有された旅行：共有旅行のタイトル・場所・日程・プラン・予算・旅行者の名前・費用と、共有している人の名前は、旅行終了から30日後（日程のない旅行は1年後）まで、または全員が共有をやめるまでTravelBuddyのサーバーに保存されます。';
 }

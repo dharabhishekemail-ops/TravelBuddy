@@ -3190,4 +3190,236 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get stepperMore => 'tambah satu';
+
+  @override
+  String get tripShareRow => 'Bagikan dengan teman perjalanan';
+
+  @override
+  String get tripShareRowNote =>
+      'Mereka melihat perjalanan di ponsel mereka dan juga bisa mengubahnya';
+
+  @override
+  String tripSharedWith(String names) {
+    return 'Dibagikan dengan $names';
+  }
+
+  @override
+  String get tripJoin => 'Gabung ke perjalanan bersama';
+
+  @override
+  String get groupTitle => 'Bagikan perjalanan ini';
+
+  @override
+  String get groupIntro =>
+      'Orang yang kamu undang melihat perjalanan ini di ponsel mereka dan juga bisa mengubahnya. Perubahan sampai ke semua orang saat ponsel mereka online.';
+
+  @override
+  String get groupWhatShared => 'Yang dibagikan';
+
+  @override
+  String get groupShared =>
+      'Judul, tempat, dan tanggal perjalanan, rencana dan anggarannya, nama para pelancong, dan biaya bersama.';
+
+  @override
+  String get groupNotShared =>
+      'Tidak pernah dibagikan: dompetmu, obat-obatan, kartu anak, check-in, dan percakapan dengan Lina.';
+
+  @override
+  String get groupKeptBefore =>
+      'Salinan bersama disimpan di server TravelBuddy sampai 30 hari setelah perjalanan berakhir (setahun untuk perjalanan tanpa tanggal), atau sampai semua orang berhenti berbagi.';
+
+  @override
+  String groupKept(String date) {
+    return 'Salinan bersama dihapus dari server TravelBuddy pada $date, atau begitu semua orang berhenti berbagi.';
+  }
+
+  @override
+  String get groupYourName => 'Namamu, seperti yang akan dilihat orang lain';
+
+  @override
+  String get groupNameInvalid =>
+      'Gunakan 1 sampai 40 huruf, angka, spasi, titik, atau tanda hubung.';
+
+  @override
+  String get groupShareButton => 'Bagikan perjalanan ini';
+
+  @override
+  String get groupInvite => 'Undangan';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'Kirim hanya ke orang yang kamu undang: siapa pun yang memilikinya bisa bergabung sampai $date.';
+  }
+
+  @override
+  String get groupInviteSend => 'Kirim undangan';
+
+  @override
+  String get groupInviteCopy => 'Salin';
+
+  @override
+  String get groupInviteCopied => 'Undangan disalin';
+
+  @override
+  String get groupInviteNew => 'Buat undangan baru';
+
+  @override
+  String get groupInviteNewNote => 'Undangan sebelumnya tidak berlaku lagi.';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'Gabung ke perjalananku “$trip” di TravelBuddy: di tab Perjalanan pilih “Gabung ke perjalanan bersama” lalu tempel undangan ini: $code';
+  }
+
+  @override
+  String get groupMembers => 'Yang berbagi perjalanan ini';
+
+  @override
+  String groupMe(String name) {
+    return '$name (kamu)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'Berhenti berbagi: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'Sinkronkan sekarang';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'Terbaru · disinkronkan pukul $time';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perubahan menunggu dikirim',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'Tidak ada koneksi. Perubahanmu tetap di ponsel ini dan dikirim saat online lagi.';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'Perubahan terakhir: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'Diubah di dua ponsel';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'Juga diubah oleh: $who. Pilih versi yang dipakai semua orang.';
+  }
+
+  @override
+  String get groupPartTrip => 'Judul, tempat, dan tanggal';
+
+  @override
+  String get groupPartPlan => 'Rencana';
+
+  @override
+  String get groupPartBudget => 'Anggaran';
+
+  @override
+  String get groupPartCosts => 'Mata uang biaya';
+
+  @override
+  String get groupPartTraveler => 'Pelancong';
+
+  @override
+  String get groupPartExpense => 'Pengeluaran';
+
+  @override
+  String groupMine(String value) {
+    return 'Milikku: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'Milik mereka: $value';
+  }
+
+  @override
+  String get groupDeleted => 'dihapus';
+
+  @override
+  String get groupKeepMine => 'Pakai milikku';
+
+  @override
+  String get groupUseTheirs => 'Pakai milik mereka';
+
+  @override
+  String get groupLeave => 'Berhenti berbagi di ponsel ini';
+
+  @override
+  String get groupLeaveTitle => 'Berhenti berbagi perjalanan ini?';
+
+  @override
+  String get groupLeaveBody =>
+      'Kamu tidak akan lagi menerima perubahan orang lain, dan mereka tidak akan lagi menerima perubahanmu. Perjalanan tetap di ponsel ini seperti sekarang.';
+
+  @override
+  String get groupLeaveYes => 'Berhenti berbagi';
+
+  @override
+  String get groupGone =>
+      'Perjalanan ini tidak lagi dibagikan: semua orang lain berhenti berbagi, atau salinan bersama dihapus setelah perjalanan. Salinanmu tetap di ponsel ini.';
+
+  @override
+  String get groupOff =>
+      'Berbagi perjalanan sedang tidak tersedia. Perjalanan yang sudah dibagikan tetap disinkronkan.';
+
+  @override
+  String get groupBusy =>
+      'Server TravelBuddy sedang sibuk. Coba lagi dalam satu menit.';
+
+  @override
+  String get groupLimit =>
+      'Ponsel ini sudah mencapai batas berbagi atau bergabung ke perjalanan hari ini. Coba lagi besok.';
+
+  @override
+  String get groupInviteInvalid =>
+      'Undangan ini tidak berlaku. Mungkin salah ketik, sudah diganti undangan yang lebih baru, atau lebih dari 7 hari. Minta undangan baru.';
+
+  @override
+  String get groupFull =>
+      'Perjalanan ini sudah dibagikan oleh 12 orang, batas maksimum perjalanan bersama.';
+
+  @override
+  String get groupTooLarge =>
+      'Perjalanan ini terlalu besar untuk dibagikan: rencana atau daftar biayanya sangat panjang.';
+
+  @override
+  String get groupFailed => 'Tidak berhasil. Coba lagi.';
+
+  @override
+  String get groupJoinIntro =>
+      'Tempel undangan yang dikirim teman perjalananmu. Perjalanan lalu muncul di ponselmu, dan perubahan sampai ke semua orang.';
+
+  @override
+  String get groupJoinCode => 'Undangan';
+
+  @override
+  String get groupJoinButton => 'Gabung ke perjalanan';
+
+  @override
+  String get groupJoinBadCode =>
+      'Itu bukan undangan TravelBuddy. Undangan diawali TB1-.';
+
+  @override
+  String groupJoined(String trip) {
+    return 'Kamu sudah bergabung ke “$trip”.';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'Perjalanan bersama: judul, tempat, tanggal, rencana, anggaran, nama pelancong, dan biaya perjalanan bersama, serta nama orang yang berbagi, disimpan di server TravelBuddy sampai 30 hari setelah perjalanan berakhir (setahun untuk perjalanan tanpa tanggal), atau sampai semua orang berhenti berbagi.';
 }

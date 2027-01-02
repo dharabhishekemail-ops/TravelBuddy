@@ -25,6 +25,7 @@ import 'safety/checkin_screen.dart';
 import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
 import 'theme/fonts.dart';
+import 'trips/shared_trip.dart';
 import 'trips/trip_book.dart';
 import 'wallet/wallet_book.dart';
 
@@ -66,6 +67,8 @@ Future<void> main() async {
       // Check-in alerts (SOL-01): new check-ins only while the server can
       // e-mail; a running one can always be answered.
       checkInOpen = c?.checkInEnabled ?? false;
+      // Shared trips (GRP-01): new shares and joins only while on.
+      groupsOpen = c?.groupsEnabled ?? false;
       // Hotels: their own switch (the provider grants them separately).
       if (c != null && c.staysEnabled) {
         staySupply = ServerStaySupply(worker, bookingOpen: c.bookingEnabled);
@@ -96,6 +99,13 @@ Future<void> main() async {
         },
       ).attach(),
     ),
+  );
+  // Shared trips keep in step while the app is open (GRP-01).
+  unawaited(
+    GroupBook.shared().then((groups) {
+      groupSync = GroupSync(book: book, groups: groups, worker: worker);
+      GroupKeeper(groupSync!, book);
+    }),
   );
   routeLine = (route, language) => routeFromServer(worker, route, language);
   placeLookup = (query, language) async =>

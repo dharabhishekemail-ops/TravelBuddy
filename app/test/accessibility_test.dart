@@ -10,6 +10,8 @@ import 'package:travelbuddy/conversation/live_session.dart'
     show LivePause, pausedTalk;
 import 'package:travelbuddy/safety/checkin.dart';
 import 'package:travelbuddy/safety/checkin_screen.dart';
+import 'package:travelbuddy/trips/shared_trip.dart';
+import 'package:travelbuddy/trips/shared_trip_screen.dart';
 import 'package:travelbuddy/screens/family_screen.dart';
 import 'package:travelbuddy/screens/lost_screen.dart';
 import 'package:travelbuddy/travel/flight_screens.dart';
@@ -17,6 +19,7 @@ import 'package:travelbuddy/travel/flights.dart';
 import 'package:travelbuddy/travel/stays.dart';
 
 import 'safety/fake_checkin.dart';
+import 'trips/fake_group_server.dart';
 import 'travel/flights_test.dart' show FakeSupply;
 import 'travel/stays_test.dart' show FakeStays;
 
@@ -65,6 +68,7 @@ void main() {
       WidgetTester tester,
       Widget Function(String) home, {
       Future<void> Function()? before,
+      Future<void> Function(String tripId)? withTrip,
     }) async {
       phoneSurface(tester, height: 2000);
       final settings = await freshSettings();
@@ -85,6 +89,7 @@ void main() {
                   const TripBudget(currency: 'USD', flightsPerPerson: 900),
             ),
       );
+      await withTrip?.call(trip.id);
       final wallet = await WalletBook.load(photos: NoPhotos());
       await wallet.save(
         WalletItem(
@@ -322,6 +327,104 @@ void main() {
         return ConversationScreen(worker: FakeWorker().client());
       });
       expect(find.byKey(const Key('conv-continue-card')), findsOneWidget);
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    // GRP-01: sharing a trip (before, and shared with a choice waiting) and
+    // joining one.
+    testWidgets('sharing a trip, before ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      groupsOpen = true;
+      addTearDown(() {
+        groupsOpen = false;
+        groupSync = null;
+      });
+      await show(
+        tester,
+        (id) => SharedTripScreen(tripId: id),
+        before: () async {
+          groupsOpen = true;
+          groupSync = GroupSync(
+            book: await currentBook(),
+            groups: await GroupBook.shared(),
+            worker: FakeGroupServer().client(),
+          );
+        },
+      );
+      expect(find.byKey(const Key('group-share')), findsOneWidget);
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('sharing a trip, shared, a choice waiting ($mode)', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      groupsOpen = true;
+      addTearDown(() => groupsOpen = false);
+      await show(
+        tester,
+        (id) => SharedTripScreen(tripId: id),
+        withTrip: (id) async {
+          groupsOpen = true;
+          final groups = await GroupBook.shared();
+          final at = DateTime.now().toUtc();
+          await groups.keep(
+            GroupLink(
+              tripId: id,
+              groupId: 'g' * 22,
+              memberId: 'me',
+              secret: 's',
+              myName: 'Nusrat',
+              members: const [
+                GroupMember(id: 'me', name: 'Nusrat'),
+                GroupMember(id: 'r', name: 'Rita'),
+              ],
+              synced: {'trip': SyncedItem(v: 3, by: 'r', at: at)},
+              conflicts: {
+                'trip': GroupConflict(
+                  key: 'trip',
+                  mine: const {'title': 'Kyoto trip'},
+                  theirs: const {'title': 'Kyoto & Nara'},
+                  theirsV: 3,
+                  by: 'r',
+                  at: at,
+                ),
+              },
+              invite: 'TB1-${'g' * 22}-${'c' * 16}',
+              inviteExpires: at.add(const Duration(days: 7)),
+              lastSync: at,
+              expiresAt: at.add(const Duration(days: 60)),
+            ),
+          );
+        },
+      );
+      expect(find.byKey(const Key('group-conflict-trip')), findsOneWidget);
+      await meetsAll(tester);
+      handle.dispose();
+    });
+
+    testWidgets('joining a shared trip ($mode)', (tester) async {
+      final handle = tester.ensureSemantics();
+      groupsOpen = true;
+      addTearDown(() {
+        groupsOpen = false;
+        groupSync = null;
+      });
+      await show(
+        tester,
+        (_) => const JoinTripScreen(),
+        before: () async {
+          groupsOpen = true;
+          groupSync = GroupSync(
+            book: await currentBook(),
+            groups: await GroupBook.shared(),
+            worker: FakeGroupServer().client(),
+          );
+        },
+      );
+      expect(find.byKey(const Key('join-go')), findsOneWidget);
       await meetsAll(tester);
       handle.dispose();
     });

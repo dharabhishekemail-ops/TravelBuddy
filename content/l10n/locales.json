@@ -31,7 +31,9 @@
       "flightsTitleDr",
       "staysTitle",
       "staysAllInclusive",
-      "checkInTitle"
+      "checkInTitle",
+      "groupPartPlan",
+      "groupPartBudget"
     ],
     "es": [
       "fieldCapital",
@@ -49,7 +51,8 @@
       "flightsTitleDr",
       "flightsHours",
       "checkInChipMinutes",
-      "checkInChipHours"
+      "checkInChipHours",
+      "groupPartPlan"
     ],
     "fr": [
       "emergencyPolice",
@@ -72,7 +75,10 @@
       "flightsHours",
       "checkInChipMinutes",
       "checkInChipHours",
-      "checkInChannelEmailAny"
+      "checkInChannelEmailAny",
+      "groupInvite",
+      "groupPartBudget",
+      "groupJoinCode"
     ],
     "it": [
       "valueNo",
@@ -95,7 +101,8 @@
       "staysAllInclusive",
       "checkInChipMinutes",
       "checkInChipHours",
-      "checkInChannelEmailAny"
+      "checkInChannelEmailAny",
+      "groupPartBudget"
     ],
     "pt": [
       "fieldCapital",
@@ -132,7 +139,8 @@
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "groupPartPlan"
     ],
     "vi": [
       "flightsEmail",

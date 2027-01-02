@@ -19,12 +19,15 @@
 //   POST /v1/checkin/contact(/status)  a safety contact asked to confirm their address once (SOL-01)
 //   GET/POST /v1/checkin/confirm|stop  the contact's own links: a page with a button
 //   POST /v1/checkin/start|ping|extend|end|status  one check-in, alerting the contact once if missed
+//   POST /v1/group/share|join|invite|sync|leave  a trip shared across phones by invitation (GRP-01)
 //
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
 import { FaceError, faceIdOf, faceRequest, mintFaceToken } from './face.js';
 import { CheckIn, CheckInError, CONTACT_KEY, SECRET_FORMAT, checkContact, checkDue, checkEmail, checkHandle,
   checkLocation, checkStart, contactKey, page, randomToken } from './checkin.js';
+import { GroupError, SharedTrip, checkAccess, checkChanges, checkItems, checkName, inviteText, newCode,
+  newGroupId, newMemberId, newSecret, parseInvite } from './group.js';
 import { installOf, newInstall, orderToken, orderTokenOk } from './install.js';
 import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
@@ -34,7 +37,7 @@ import { TravelError, checkBooking, checkCancel, checkFlightSearch, checkOffer, 
   checkStayResult, checkStaySearch, duffelStays, duffelSupply, isTestToken } from './travel.js';
 
 // The Durable Object class must be exported by the Worker's main module.
-export { CheckIn, Usage };
+export { CheckIn, SharedTrip, Usage };
 
 export const VERSION = '0.1.0';
 const MAX_BODY = 64 * 1024;
@@ -94,6 +97,8 @@ export function settings(env) {
     // Object exists and an e-mail provider key is set.  SMS and push are not built: never claimed.
     checkinEnabled: env.CHECKIN_ENABLED === 'true' && Boolean(env.EMAIL_API_KEY) && Boolean(env.CHECKINS),
     checkinInstallCap: intVar(env.CHECKIN_INSTALL_DAILY, 0),
+    // GRP-01: only "true" lets trips be shared or joined; members can always sync and leave.
+    groupsEnabled: env.GROUPS_ENABLED === 'true' && Boolean(env.GROUPS),
   };
 }
 
@@ -135,6 +140,9 @@ const REFUSED = {
   checkinmail: [429, 'install-cap', 'This address has been asked already today. Try again tomorrow.'],
   checkincontact: [429, 'install-cap', 'This phone has asked enough contacts today.'],
   checkinping: [429, 'install-cap', 'Too many check-in updates from this phone today.'],
+  groupshare: [429, 'install-cap', 'This phone has shared enough trips today.'],
+  groupjoin: [429, 'install-cap', 'Too many invitations tried today.'],
+  groupsync: [429, 'install-cap', 'Too many shared-trip updates from this phone today.'],
   order: [409, 'booking-pending', 'This offer is already booked or being booked. Check your email before trying again.'],
 };
 
@@ -403,6 +411,98 @@ async function travel(request, env, deps, kind) {
   }
 }
 
+// ---- Shared trips (GRP-01) -----------------------------------------------------------------------------------
+
+async function groupCall(env, groupId, path, body) {
+  const stub = env.GROUPS.get(env.GROUPS.idFromName(`group:${groupId}`));
+  const res = await stub.fetch(`https://group${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body ?? {}),
+  });
+  if (!res.ok) throw new GroupError(503, 'group-unavailable', 'Sharing is busy. Try again in a moment.');
+  return res.json();
+}
+
+const GROUP_REFUSALS = {
+  gone: [404, 'group-gone', 'You are no longer a member of this shared trip.'],
+  invite: [404, 'group-invite-invalid', 'This invitation is not valid or has expired. Ask for a new one.'],
+  full: [409, 'group-full', 'This shared trip already has the most members it can have.'],
+  'too-large': [413, 'group-too-large', 'This trip is too large to share.'],
+  exists: [409, 'group-exists', 'Try again.'],
+};
+
+function groupRefused(r) {
+  const [status, code, message] = GROUP_REFUSALS[r.error] ?? [503, 'group-unavailable', 'Sharing is busy.'];
+  return problem(status, code, message);
+}
+
+async function group(request, env, deps, kind) {
+  const s = settings(env);
+  const opening = kind === 'share' || kind === 'join' || kind === 'invite';
+  if (!env.GROUPS || (opening && !s.groupsEnabled)) {
+    return problem(503, 'group-off', 'Sharing trips is not switched on yet.');
+  }
+  if (!env.INSTALL_SIGNING_KEY || !env.USAGE) return problem(503, 'not-configured', 'The server is not set up for this yet.');
+  const install = await installFrom(request, env, deps);
+  if (!install) return problem(401, 'no-install', 'Register this install (again).');
+  const { body, error } = await readJson(request);
+  if (error) return error;
+  const now = deps.now();
+  try {
+    if (kind === 'share') {
+      const name = checkName(body.name);
+      const items = checkItems(body.items);
+      const taken = await take(env.USAGE, [{ key: `groupshare:${install}`, cap: 10 }], now);
+      if (!taken.ok) return refused(taken.key);
+      const groupId = newGroupId();
+      const memberId = newMemberId();
+      const secret = newSecret();
+      const code = newCode();
+      const r = await groupCall(env, groupId, '/create', { memberId, secret, name, items, code });
+      if (!r.ok) return groupRefused(r);
+      const { ok, ...view } = r;
+      return json(200, { groupId, memberId, secret, invite: inviteText(groupId, code), ...view });
+    }
+    if (kind === 'join') {
+      const name = checkName(body.name);
+      const { groupId, code } = parseInvite(body.invite);
+      // Codes cannot be guessed (96 random bits); the cap only keeps a script from trying.
+      const taken = await take(env.USAGE, [{ key: `groupjoin:${install}`, cap: 20 },
+        { key: `ip:${addressOf(request)}:groupjoin`, cap: 60 }], now);
+      if (!taken.ok) return refused(taken.key);
+      const memberId = newMemberId();
+      const secret = newSecret();
+      const r = await groupCall(env, groupId, '/join', { memberId, secret, name, code });
+      if (!r.ok) return groupRefused(r);
+      const { ok, ...view } = r;
+      return json(200, { groupId, memberId, secret, ...view });
+    }
+    const a = checkAccess(body);
+    if (kind === 'invite') {
+      const code = newCode();
+      const r = await groupCall(env, a.groupId, '/invite', { ...a, code });
+      if (!r.ok) return groupRefused(r);
+      return json(200, { invite: inviteText(a.groupId, code), inviteExpiresAt: r.inviteExpiresAt });
+    }
+    if (kind === 'sync') {
+      const changes = checkChanges(body.changes ?? []);
+      const since = Number.isInteger(body.since) && body.since >= 0 ? body.since : 0;
+      const taken = await take(env.USAGE, [{ key: `groupsync:${install}`, cap: 3000 }], now);
+      if (!taken.ok) return refused(taken.key);
+      const r = await groupCall(env, a.groupId, '/sync', { ...a, changes, since });
+      if (!r.ok) return groupRefused(r);
+      const { ok, ...view } = r;
+      return json(200, view);
+    }
+    const r = await groupCall(env, a.groupId, '/leave', a);
+    return json(200, { left: true, deleted: Boolean(r.deleted) });
+  } catch (e) {
+    if (e instanceof GroupError) return problem(e.status, e.code, e.message);
+    throw e;
+  }
+}
+
 // ---- Check-in timer (SOL-01) ----------------------------------------------------------------------------------
 
 function checkinStub(env, name) {
@@ -536,6 +636,7 @@ export async function handle(request, env, deps = {}) {
           travel: Boolean(env.DUFFEL_ACCESS_TOKEN),
           email: Boolean(env.EMAIL_API_KEY),
           checkins: Boolean(env.CHECKINS),
+          groups: Boolean(env.GROUPS),
         },
       });
     case 'GET /v1/config': {
@@ -543,7 +644,8 @@ export async function handle(request, env, deps = {}) {
       return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled },
         places: { enabled: s.placesEnabled }, routes: { enabled: s.routesEnabled },
         travel: { enabled: s.travelEnabled, booking: s.travelBooking, test: s.travelTest, stays: s.staysEnabled },
-        checkin: { enabled: s.checkinEnabled, email: s.checkinEnabled, sms: false, push: false } });
+        checkin: { enabled: s.checkinEnabled, email: s.checkinEnabled, sms: false, push: false },
+        groups: { enabled: s.groupsEnabled } });
     }
     case 'POST /v1/install': {
       if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
@@ -594,6 +696,12 @@ export async function handle(request, env, deps = {}) {
     case 'GET /v1/checkin/stop':
     case 'POST /v1/checkin/stop':
       return contactLink(request, env, url);
+    case 'POST /v1/group/share':
+    case 'POST /v1/group/join':
+    case 'POST /v1/group/invite':
+    case 'POST /v1/group/sync':
+    case 'POST /v1/group/leave':
+      return group(request, env, d, url.pathname.slice('/v1/group/'.length));
     case 'POST /v1/travel/stays/search':
       return travel(request, env, d, 'stays-search');
     case 'POST /v1/travel/stays/rates':
@@ -608,7 +716,8 @@ export async function handle(request, env, deps = {}) {
         '/v1/travel/flights/book', '/v1/travel/flights/cancel', '/v1/travel/flights/cancel/confirm',
         '/v1/travel/stays/search', '/v1/travel/stays/rates', '/v1/travel/stays/quote',
         '/v1/travel/stays/book', '/v1/checkin/contact', '/v1/checkin/contact/status', '/v1/checkin/start',
-        '/v1/checkin/ping', '/v1/checkin/extend', '/v1/checkin/end', '/v1/checkin/status'];
+        '/v1/checkin/ping', '/v1/checkin/extend', '/v1/checkin/end', '/v1/checkin/status', '/v1/group/share',
+        '/v1/group/join', '/v1/group/invite', '/v1/group/sync', '/v1/group/leave'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

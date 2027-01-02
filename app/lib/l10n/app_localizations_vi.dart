@@ -3179,4 +3179,236 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepperMore => 'thêm một';
+
+  @override
+  String get tripShareRow => 'Chia sẻ với bạn đồng hành';
+
+  @override
+  String get tripShareRowNote =>
+      'Họ thấy chuyến đi trên điện thoại của mình và cũng có thể thay đổi';
+
+  @override
+  String tripSharedWith(String names) {
+    return 'Đã chia sẻ với $names';
+  }
+
+  @override
+  String get tripJoin => 'Tham gia chuyến đi được chia sẻ';
+
+  @override
+  String get groupTitle => 'Chia sẻ chuyến đi này';
+
+  @override
+  String get groupIntro =>
+      'Những người bạn mời sẽ thấy chuyến đi này trên điện thoại của họ và cũng có thể thay đổi. Thay đổi đến với mọi người khi điện thoại của họ có mạng.';
+
+  @override
+  String get groupWhatShared => 'Những gì được chia sẻ';
+
+  @override
+  String get groupShared =>
+      'Tiêu đề, địa điểm và ngày của chuyến đi, kế hoạch và ngân sách, tên những người đi và chi phí chung.';
+
+  @override
+  String get groupNotShared =>
+      'Không bao giờ chia sẻ: ví của bạn, thuốc, thẻ của trẻ, báo an toàn và các cuộc trò chuyện với Lina.';
+
+  @override
+  String get groupKeptBefore =>
+      'Bản sao chia sẻ được giữ trên máy chủ TravelBuddy đến 30 ngày sau khi chuyến đi kết thúc (một năm với chuyến đi không có ngày), hoặc đến khi mọi người đều ngừng chia sẻ.';
+
+  @override
+  String groupKept(String date) {
+    return 'Bản sao chia sẻ sẽ bị xóa khỏi máy chủ TravelBuddy vào $date, hoặc ngay khi mọi người đều ngừng chia sẻ.';
+  }
+
+  @override
+  String get groupYourName => 'Tên của bạn, như người khác sẽ thấy';
+
+  @override
+  String get groupNameInvalid =>
+      'Dùng từ 1 đến 40 chữ cái, chữ số, khoảng trắng, dấu chấm hoặc gạch nối.';
+
+  @override
+  String get groupShareButton => 'Chia sẻ chuyến đi này';
+
+  @override
+  String get groupInvite => 'Lời mời';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'Chỉ gửi cho những người bạn mời: bất kỳ ai có lời mời đều có thể tham gia đến $date.';
+  }
+
+  @override
+  String get groupInviteSend => 'Gửi lời mời';
+
+  @override
+  String get groupInviteCopy => 'Sao chép';
+
+  @override
+  String get groupInviteCopied => 'Đã sao chép lời mời';
+
+  @override
+  String get groupInviteNew => 'Tạo lời mời mới';
+
+  @override
+  String get groupInviteNewNote => 'Lời mời trước sẽ không dùng được nữa.';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'Tham gia chuyến đi “$trip” của mình trên TravelBuddy: ở thẻ Chuyến đi chọn “Tham gia chuyến đi được chia sẻ” rồi dán lời mời này: $code';
+  }
+
+  @override
+  String get groupMembers => 'Những người chia sẻ chuyến đi này';
+
+  @override
+  String groupMe(String name) {
+    return '$name (bạn)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'Đã ngừng chia sẻ: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'Đồng bộ ngay';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'Đã cập nhật · đồng bộ lúc $time';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count thay đổi đang chờ gửi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'Không có kết nối. Thay đổi của bạn được giữ trên điện thoại này và sẽ gửi khi có mạng trở lại.';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'Thay đổi gần nhất: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'Đã thay đổi trên hai điện thoại';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'Cũng được thay đổi bởi: $who. Hãy chọn phiên bản mọi người sẽ giữ.';
+  }
+
+  @override
+  String get groupPartTrip => 'Tiêu đề, địa điểm và ngày';
+
+  @override
+  String get groupPartPlan => 'Kế hoạch';
+
+  @override
+  String get groupPartBudget => 'Ngân sách';
+
+  @override
+  String get groupPartCosts => 'Tiền tệ của chi phí';
+
+  @override
+  String get groupPartTraveler => 'Người đi';
+
+  @override
+  String get groupPartExpense => 'Khoản chi';
+
+  @override
+  String groupMine(String value) {
+    return 'Của tôi: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'Của họ: $value';
+  }
+
+  @override
+  String get groupDeleted => 'đã xóa';
+
+  @override
+  String get groupKeepMine => 'Giữ của tôi';
+
+  @override
+  String get groupUseTheirs => 'Dùng của họ';
+
+  @override
+  String get groupLeave => 'Ngừng chia sẻ trên điện thoại này';
+
+  @override
+  String get groupLeaveTitle => 'Ngừng chia sẻ chuyến đi này?';
+
+  @override
+  String get groupLeaveBody =>
+      'Bạn sẽ không còn nhận thay đổi của người khác và họ cũng không nhận thay đổi của bạn. Chuyến đi vẫn ở trên điện thoại này như hiện tại.';
+
+  @override
+  String get groupLeaveYes => 'Ngừng chia sẻ';
+
+  @override
+  String get groupGone =>
+      'Chuyến đi này không còn được chia sẻ: mọi người khác đã ngừng chia sẻ, hoặc bản sao chia sẻ đã bị xóa sau chuyến đi. Bản của bạn vẫn ở trên điện thoại này.';
+
+  @override
+  String get groupOff =>
+      'Hiện chưa thể chia sẻ chuyến đi. Các chuyến đi đã chia sẻ vẫn tiếp tục đồng bộ.';
+
+  @override
+  String get groupBusy =>
+      'Máy chủ TravelBuddy đang bận. Hãy thử lại sau một phút.';
+
+  @override
+  String get groupLimit =>
+      'Điện thoại này đã chia sẻ hoặc tham gia số chuyến đi tối đa trong hôm nay. Hãy thử lại vào ngày mai.';
+
+  @override
+  String get groupInviteInvalid =>
+      'Lời mời này không dùng được. Có thể bị gõ sai, đã được thay bằng lời mời mới hơn hoặc đã quá 7 ngày. Hãy xin lời mời mới.';
+
+  @override
+  String get groupFull =>
+      'Chuyến đi này đã có 12 người chia sẻ, mức tối đa của một chuyến đi được chia sẻ.';
+
+  @override
+  String get groupTooLarge =>
+      'Chuyến đi này quá lớn để chia sẻ: kế hoạch hoặc danh sách chi phí rất dài.';
+
+  @override
+  String get groupFailed => 'Không thành công. Hãy thử lại.';
+
+  @override
+  String get groupJoinIntro =>
+      'Dán lời mời mà bạn đồng hành gửi cho bạn. Chuyến đi sẽ xuất hiện trên điện thoại của bạn và thay đổi sẽ đến với mọi người.';
+
+  @override
+  String get groupJoinCode => 'Lời mời';
+
+  @override
+  String get groupJoinButton => 'Tham gia chuyến đi';
+
+  @override
+  String get groupJoinBadCode =>
+      'Đó không phải là lời mời của TravelBuddy. Lời mời bắt đầu bằng TB1-.';
+
+  @override
+  String groupJoined(String trip) {
+    return 'Bạn đã tham gia “$trip”.';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'Chuyến đi được chia sẻ: tiêu đề, địa điểm, ngày, kế hoạch, ngân sách, tên người đi và chi phí của chuyến đi được chia sẻ, cùng tên những người chia sẻ, được giữ trên máy chủ TravelBuddy đến 30 ngày sau khi chuyến đi kết thúc (một năm với chuyến đi không có ngày), hoặc đến khi mọi người đều ngừng chia sẻ.';
 }

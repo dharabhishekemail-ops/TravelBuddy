@@ -3204,4 +3204,237 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stepperMore => 'adicionar um';
+
+  @override
+  String get tripShareRow => 'Partilhar com companheiros de viagem';
+
+  @override
+  String get tripShareRowNote =>
+      'Eles veem a viagem nos telemóveis deles e também podem alterá-la';
+
+  @override
+  String tripSharedWith(String names) {
+    return 'Partilhada com $names';
+  }
+
+  @override
+  String get tripJoin => 'Entrar numa viagem partilhada';
+
+  @override
+  String get groupTitle => 'Partilhar esta viagem';
+
+  @override
+  String get groupIntro =>
+      'As pessoas que convidar veem esta viagem nos telemóveis delas e também podem alterá-la. As alterações chegam a todos quando os telemóveis estão online.';
+
+  @override
+  String get groupWhatShared => 'O que é partilhado';
+
+  @override
+  String get groupShared =>
+      'O título, o local e as datas da viagem, o plano e o orçamento, os nomes dos viajantes e as despesas partilhadas.';
+
+  @override
+  String get groupNotShared =>
+      'Nunca partilhados: a sua carteira, medicamentos, fichas das crianças, avisos de chegada e conversas com a Lina.';
+
+  @override
+  String get groupKeptBefore =>
+      'A cópia partilhada fica no servidor da TravelBuddy até 30 dias depois do fim da viagem (um ano para uma viagem sem datas), ou até todos deixarem de partilhar.';
+
+  @override
+  String groupKept(String date) {
+    return 'A cópia partilhada é apagada do servidor da TravelBuddy em $date, ou assim que todos deixarem de partilhar.';
+  }
+
+  @override
+  String get groupYourName => 'O seu nome, tal como os outros o vão ver';
+
+  @override
+  String get groupNameInvalid =>
+      'Use de 1 a 40 letras, números, espaços, pontos ou hífenes.';
+
+  @override
+  String get groupShareButton => 'Partilhar esta viagem';
+
+  @override
+  String get groupInvite => 'Convite';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'Envie-o só às pessoas que está a convidar: quem o tiver pode entrar até $date.';
+  }
+
+  @override
+  String get groupInviteSend => 'Enviar o convite';
+
+  @override
+  String get groupInviteCopy => 'Copiar';
+
+  @override
+  String get groupInviteCopied => 'Convite copiado';
+
+  @override
+  String get groupInviteNew => 'Criar um novo convite';
+
+  @override
+  String get groupInviteNewNote => 'O convite anterior deixa de funcionar.';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'Entra na minha viagem “$trip” na TravelBuddy: no separador Viagem escolhe “Entrar numa viagem partilhada” e cola este convite: $code';
+  }
+
+  @override
+  String get groupMembers => 'Partilham esta viagem';
+
+  @override
+  String groupMe(String name) {
+    return '$name (você)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'Deixaram de partilhar: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'Sincronizar agora';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'Atualizado · sincronizado às $time';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alterações por enviar',
+      one: '1 alteração por enviar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'Sem ligação. As suas alterações ficam neste telemóvel e são enviadas quando voltar a estar online.';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'Última alteração: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'Alterado em dois telemóveis';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'Também alterado por: $who. Escolha a versão que fica para todos.';
+  }
+
+  @override
+  String get groupPartTrip => 'Título, local e datas';
+
+  @override
+  String get groupPartPlan => 'Plano';
+
+  @override
+  String get groupPartBudget => 'Orçamento';
+
+  @override
+  String get groupPartCosts => 'Moeda das despesas';
+
+  @override
+  String get groupPartTraveler => 'Viajante';
+
+  @override
+  String get groupPartExpense => 'Despesa';
+
+  @override
+  String groupMine(String value) {
+    return 'A minha: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'A outra: $value';
+  }
+
+  @override
+  String get groupDeleted => 'apagado';
+
+  @override
+  String get groupKeepMine => 'Manter a minha';
+
+  @override
+  String get groupUseTheirs => 'Usar a outra';
+
+  @override
+  String get groupLeave => 'Deixar de partilhar neste telemóvel';
+
+  @override
+  String get groupLeaveTitle => 'Deixar de partilhar esta viagem?';
+
+  @override
+  String get groupLeaveBody =>
+      'Deixa de receber as alterações dos outros, e eles deixam de receber as suas. A viagem fica neste telemóvel tal como está agora.';
+
+  @override
+  String get groupLeaveYes => 'Deixar de partilhar';
+
+  @override
+  String get groupGone =>
+      'Esta viagem já não está partilhada: todos os outros deixaram de partilhar, ou a cópia partilhada foi apagada depois da viagem. A sua cópia fica neste telemóvel.';
+
+  @override
+  String get groupOff =>
+      'Partilhar viagens não está disponível neste momento. As viagens já partilhadas continuam a sincronizar.';
+
+  @override
+  String get groupBusy =>
+      'O servidor da TravelBuddy está ocupado. Tente novamente dentro de um minuto.';
+
+  @override
+  String get groupLimit =>
+      'Este telemóvel já partilhou ou entrou em todas as viagens que pode hoje. Tente novamente amanhã.';
+
+  @override
+  String get groupInviteInvalid =>
+      'Este convite não funciona. Pode estar mal escrito, ter sido substituído por um mais recente ou ter mais de 7 dias. Peça um novo.';
+
+  @override
+  String get groupFull =>
+      'Esta viagem já é partilhada por 12 pessoas, o máximo para uma viagem partilhada.';
+
+  @override
+  String get groupTooLarge =>
+      'Esta viagem é demasiado grande para partilhar: o plano ou a lista de despesas é muito longo.';
+
+  @override
+  String get groupFailed => 'Não funcionou. Tente novamente.';
+
+  @override
+  String get groupJoinIntro =>
+      'Cole o convite que um companheiro de viagem lhe enviou. A viagem aparece então no seu telemóvel e as alterações chegam a todos.';
+
+  @override
+  String get groupJoinCode => 'Convite';
+
+  @override
+  String get groupJoinButton => 'Entrar na viagem';
+
+  @override
+  String get groupJoinBadCode =>
+      'Isto não é um convite da TravelBuddy. Começa por TB1-.';
+
+  @override
+  String groupJoined(String trip) {
+    return 'Entrou em “$trip”.';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'Viagens partilhadas: o título, o local, as datas, o plano, o orçamento, os nomes dos viajantes e as despesas de uma viagem partilhada, e os nomes das pessoas que a partilham, ficam no servidor da TravelBuddy até 30 dias depois do fim da viagem (um ano para uma viagem sem datas), ou até todos deixarem de partilhar.';
 }

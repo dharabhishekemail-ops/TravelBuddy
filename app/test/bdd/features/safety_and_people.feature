@@ -62,8 +62,25 @@ Feature: Safety for solo travelers, women, children, families and groups
     And the meeting point we agreed for this place is shown on the card and said by Lina
     And Lina offers to call the local emergency number shown on Help
 
-  @pending @GRP-01 @GRP-03
-  Scenario: A group trip keeps everyone on the same plan
+  @GRP-01 @HUM-03
+  Scenario: Two phones share one trip and stay on the same plan
+    Given a trip to JP called "Kyoto" from 2027-04-12 to 2027-04-18
+    And sharing trips is on
+    When I share the trip from its card as "Nusrat" and send the invitation
+    Then the invitation says what to do and carries the code
+    When "Rita" joins it on her phone and moves the dates to 2027-04-13 to 2027-04-19
+    And I sync the shared trip
+    Then my trip runs 2027-04-13 to 2027-04-19 and its card says "Shared with Rita"
+    When Rita renames it "Kyoto & Nara" while I rename it "Kyoto trip"
+    And I sync the shared trip
+    Then the page asks which version everyone keeps, naming Rita
+    When I keep mine
+    Then Rita's phone gets "Kyoto trip"
+    When I stop sharing the trip
+    Then the trip stays on my phone and Rita's phone sees that I left
+
+  @pending @GRP-03
+  Scenario: A group trip keeps everyone on the same meeting point
     Given a group of five on the same trip
     When the meeting point changes
     Then everyone's screen shows the new point and time

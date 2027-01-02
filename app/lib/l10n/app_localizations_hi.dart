@@ -3192,4 +3192,237 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stepperMore => 'एक जोड़ें';
+
+  @override
+  String get tripShareRow => 'साथ यात्रा करने वालों के साथ साझा करें';
+
+  @override
+  String get tripShareRowNote =>
+      'वे अपने फ़ोन पर यात्रा देखेंगे और उसमें बदलाव भी कर सकेंगे';
+
+  @override
+  String tripSharedWith(String names) {
+    return '$names के साथ साझा';
+  }
+
+  @override
+  String get tripJoin => 'साझा यात्रा में शामिल हों';
+
+  @override
+  String get groupTitle => 'यह यात्रा साझा करें';
+
+  @override
+  String get groupIntro =>
+      'जिन्हें आप आमंत्रित करेंगे, वे यह यात्रा अपने फ़ोन पर देखेंगे और उसमें बदलाव भी कर सकेंगे। फ़ोन ऑनलाइन होने पर बदलाव सभी तक पहुँचते हैं।';
+
+  @override
+  String get groupWhatShared => 'क्या साझा होता है';
+
+  @override
+  String get groupShared =>
+      'यात्रा का शीर्षक, जगह और तारीख़ें, उसकी योजना और बजट, यात्रियों के नाम और साझा खर्च।';
+
+  @override
+  String get groupNotShared =>
+      'कभी साझा नहीं होते: आपका वॉलेट, दवाइयाँ, बच्चों के कार्ड, चेक-इन और Lina से बातचीत।';
+
+  @override
+  String get groupKeptBefore =>
+      'साझा कॉपी TravelBuddy के सर्वर पर यात्रा ख़त्म होने के 30 दिन बाद तक (बिना तारीख़ वाली यात्रा के लिए एक साल) या सभी के साझा करना बंद करने तक रहती है।';
+
+  @override
+  String groupKept(String date) {
+    return 'साझा कॉपी $date को, या सभी के साझा करना बंद करते ही, TravelBuddy के सर्वर से हटा दी जाती है।';
+  }
+
+  @override
+  String get groupYourName => 'आपका नाम, जैसा दूसरों को दिखेगा';
+
+  @override
+  String get groupNameInvalid =>
+      '1 से 40 अक्षर, अंक, स्पेस, बिंदु या हाइफ़न इस्तेमाल करें।';
+
+  @override
+  String get groupShareButton => 'यह यात्रा साझा करें';
+
+  @override
+  String get groupInvite => 'आमंत्रण';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'इसे सिर्फ़ उन्हीं को भेजें जिन्हें आप आमंत्रित कर रहे हैं: जिसके पास भी यह है, वह $date तक शामिल हो सकता है।';
+  }
+
+  @override
+  String get groupInviteSend => 'आमंत्रण भेजें';
+
+  @override
+  String get groupInviteCopy => 'कॉपी करें';
+
+  @override
+  String get groupInviteCopied => 'आमंत्रण कॉपी हो गया';
+
+  @override
+  String get groupInviteNew => 'नया आमंत्रण बनाएँ';
+
+  @override
+  String get groupInviteNewNote => 'पिछला आमंत्रण काम करना बंद कर देगा।';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'TravelBuddy में मेरी यात्रा “$trip” में शामिल हों: यात्रा टैब में “साझा यात्रा में शामिल हों” चुनें और यह आमंत्रण पेस्ट करें: $code';
+  }
+
+  @override
+  String get groupMembers => 'यह यात्रा साझा करने वाले';
+
+  @override
+  String groupMe(String name) {
+    return '$name (आप)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'साझा करना बंद किया: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'अभी सिंक करें';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'अप टू डेट · $time पर सिंक हुआ';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बदलाव भेजे जाने बाकी हैं',
+      one: '1 बदलाव भेजा जाना बाकी है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'कनेक्शन नहीं है। आपके बदलाव इस फ़ोन पर रहते हैं और ऑनलाइन होने पर भेज दिए जाते हैं।';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'आख़िरी बदलाव: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'दो फ़ोन पर बदला गया';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'इसे इन्होंने भी बदला: $who। चुनें कि सबके पास कौन-सा रूप रहे।';
+  }
+
+  @override
+  String get groupPartTrip => 'शीर्षक, जगह और तारीख़ें';
+
+  @override
+  String get groupPartPlan => 'योजना';
+
+  @override
+  String get groupPartBudget => 'बजट';
+
+  @override
+  String get groupPartCosts => 'खर्च की मुद्रा';
+
+  @override
+  String get groupPartTraveler => 'यात्री';
+
+  @override
+  String get groupPartExpense => 'खर्च';
+
+  @override
+  String groupMine(String value) {
+    return 'मेरा: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'दूसरा: $value';
+  }
+
+  @override
+  String get groupDeleted => 'हटाया गया';
+
+  @override
+  String get groupKeepMine => 'मेरा रखें';
+
+  @override
+  String get groupUseTheirs => 'दूसरा लें';
+
+  @override
+  String get groupLeave => 'इस फ़ोन पर साझा करना बंद करें';
+
+  @override
+  String get groupLeaveTitle => 'यह यात्रा साझा करना बंद करें?';
+
+  @override
+  String get groupLeaveBody =>
+      'आपको दूसरों के बदलाव नहीं मिलेंगे, और उन्हें आपके बदलाव नहीं मिलेंगे। यात्रा इस फ़ोन पर अभी जैसी है वैसी ही रहेगी।';
+
+  @override
+  String get groupLeaveYes => 'साझा करना बंद करें';
+
+  @override
+  String get groupGone =>
+      'यह यात्रा अब साझा नहीं है: बाकी सभी ने साझा करना बंद कर दिया, या यात्रा के बाद साझा कॉपी हटा दी गई। आपकी कॉपी इस फ़ोन पर रहती है।';
+
+  @override
+  String get groupOff =>
+      'अभी यात्राएँ साझा नहीं की जा सकतीं। पहले से साझा यात्राएँ सिंक होती रहेंगी।';
+
+  @override
+  String get groupBusy =>
+      'TravelBuddy का सर्वर व्यस्त है। एक मिनट बाद फिर कोशिश करें।';
+
+  @override
+  String get groupLimit =>
+      'यह फ़ोन आज जितनी यात्राएँ साझा कर सकता है या जिनमें शामिल हो सकता है, उतनी हो चुकी हैं। कल फिर कोशिश करें।';
+
+  @override
+  String get groupInviteInvalid =>
+      'यह आमंत्रण काम नहीं कर रहा। हो सकता है वह ग़लत लिखा हो, नए आमंत्रण से बदल दिया गया हो या 7 दिन से पुराना हो। नया आमंत्रण माँगें।';
+
+  @override
+  String get groupFull =>
+      'यह यात्रा पहले से 12 लोग साझा कर रहे हैं, जो साझा यात्रा की सीमा है।';
+
+  @override
+  String get groupTooLarge =>
+      'यह यात्रा साझा करने के लिए बहुत बड़ी है: उसकी योजना या खर्च की सूची बहुत लंबी है।';
+
+  @override
+  String get groupFailed => 'यह नहीं हो पाया। फिर कोशिश करें।';
+
+  @override
+  String get groupJoinIntro =>
+      'साथ यात्रा करने वाले ने जो आमंत्रण भेजा है, उसे पेस्ट करें। फिर यात्रा आपके फ़ोन पर दिखेगी और बदलाव सभी तक पहुँचेंगे।';
+
+  @override
+  String get groupJoinCode => 'आमंत्रण';
+
+  @override
+  String get groupJoinButton => 'यात्रा में शामिल हों';
+
+  @override
+  String get groupJoinBadCode =>
+      'यह TravelBuddy का आमंत्रण नहीं है। आमंत्रण TB1- से शुरू होता है।';
+
+  @override
+  String groupJoined(String trip) {
+    return 'आप “$trip” में शामिल हो गए।';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'साझा यात्राएँ: साझा यात्रा का शीर्षक, जगह, तारीख़ें, योजना, बजट, यात्रियों के नाम और खर्च, और उसे साझा करने वालों के नाम TravelBuddy के सर्वर पर यात्रा ख़त्म होने के 30 दिन बाद तक (बिना तारीख़ वाली यात्रा के लिए एक साल) या सभी के साझा करना बंद करने तक रहते हैं।';
 }

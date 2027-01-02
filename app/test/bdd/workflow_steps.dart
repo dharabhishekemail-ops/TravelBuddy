@@ -141,7 +141,196 @@ Future<void> _checkInTop(WidgetTester t) async {
 FakeCheckIn? _checkIns;
 FakeReminderPlatform? _checkInPhone;
 
+// ----------------------------------------------------------- GRP-01
+
+/// The stand-in server and Rita's phone (her access), for the shared trip.
+FakeGroupServer? _groups;
+Map<String, Object?>? _rita;
+List<String> _invitations = [];
+
+Map<String, Object?> _ritaAccess() => {
+  'groupId': _rita!['groupId'],
+  'memberId': _rita!['memberId'],
+  'secret': _rita!['secret'],
+};
+
+/// What Rita's phone gets from the server now.
+Future<Map<String, Object?>> _ritaSees() => _groups!.call('sync', {
+  ..._ritaAccess(),
+  'since': 0,
+  'changes': const <Object>[],
+});
+
+/// Rita's phone sends one change to the trip, on the version it has.
+Future<void> _ritaEdits(Map<String, Object?> Function(Map) change) async {
+  final now = await _ritaSees();
+  final trip = (now['items']! as Map)['trip']! as Map;
+  await _groups!.call('sync', {
+    ..._ritaAccess(),
+    'since': now['seq'],
+    'changes': [
+      {'key': 'trip', 'base': trip['v'], 'data': change(trip['data']! as Map)},
+    ],
+  });
+}
+
+Future<void> _sharedTop(WidgetTester t) async {
+  t
+      .state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(SharedTripScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      )
+      .position
+      .jumpTo(0);
+  await t.pumpAndSettle();
+}
+
+Future<void> _openSharing(WidgetTester t) async {
+  if (find.byType(SharedTripScreen).evaluate().isNotEmpty) {
+    await _sharedTop(t);
+    return;
+  }
+  await ensureApp(t);
+  await t.tap(find.byKey(const Key('tab-trip')));
+  await t.pumpAndSettle();
+  await _tap(t, Key('trip-share-${w.trips.active!.id}'));
+}
+
+final groupSteps = <StepDef>[
+  StepDef(RegExp(r'^a trip to (\w\w) called "(.+)" from (\S+) to (\S+)$'), (
+    t,
+    a,
+  ) async {
+    await w.trips.createTrip(
+      title: a[1],
+      destination: a[0],
+      start: CalendarDate.parse(a[2]),
+      end: CalendarDate.parse(a[3]),
+    );
+  }),
+  StepDef(RegExp(r'^sharing trips is on$'), (t, a) async {
+    _groups = FakeGroupServer();
+    _rita = null;
+    _invitations = [];
+    shareInvitation = (text) async => _invitations.add(text);
+    groupsOpen = true;
+    groupSync = GroupSync(
+      book: w.trips,
+      groups: await GroupBook.shared(),
+      worker: _groups!.client(),
+    );
+  }),
+  StepDef(
+    RegExp(
+      r'^I share the trip from its card as "(.+)" and send the invitation$',
+    ),
+    (t, a) async {
+      await _openSharing(t);
+      // What is and is not shared is on the page before anything is sent.
+      await _show(t, const Key('group-not-shared'));
+      await _type(t, const Key('group-name'), a[0]);
+      await _tap(t, const Key('group-share'));
+      await _tap(t, const Key('group-invite-send'));
+    },
+  ),
+  StepDef(RegExp(r'^the invitation says what to do and carries the code$'), (
+    t,
+    a,
+  ) async {
+    final text = _invitations.single;
+    expect(text, contains('Join a shared trip'));
+    final code = findInvitation(text);
+    expect(code, isNotNull);
+    await _show(t, const Key('group-invite'));
+    expect(find.text(code!), findsOneWidget);
+  }),
+  StepDef(
+    RegExp(
+      r'^"(.+)" joins it on her phone and moves the dates to (\S+) to (\S+)$',
+    ),
+    (t, a) async {
+      _rita = await _groups!.call('join', {
+        'invite': findInvitation(_invitations.single),
+        'name': a[0],
+      });
+      expect(_rita!['error'], isNull);
+      await _ritaEdits((d) => {...d, 'start': a[1], 'end': a[2]});
+    },
+  ),
+  StepDef(RegExp(r'^I sync the shared trip$'), (t, a) async {
+    await _openSharing(t);
+    await _tap(t, const Key('group-sync'));
+  }),
+  StepDef(RegExp(r'^my trip runs (\S+) to (\S+) and its card says "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    final trip = w.trips.active!;
+    expect(trip.start, CalendarDate.parse(a[0]));
+    expect(trip.end, CalendarDate.parse(a[1]));
+    Navigator.of(t.element(find.byType(SharedTripScreen))).pop();
+    await t.pumpAndSettle();
+    await _show(t, Key('trip-share-${trip.id}'));
+    expect(find.text(a[2]), findsOneWidget);
+  }),
+  StepDef(RegExp(r'^Rita renames it "(.+)" while I rename it "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    await _ritaEdits((d) => {...d, 'title': a[0]});
+    await w.trips.updateTrip(w.trips.active!.copyWith(title: a[1]));
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(r'^the page asks which version everyone keeps, naming Rita$'),
+    (t, a) async {
+      await _sharedTop(t);
+      expect(find.byKey(const Key('group-conflict-trip')), findsOneWidget);
+      expect(find.textContaining('Also changed by Rita'), findsOneWidget);
+      expect(find.textContaining('Theirs: Kyoto & Nara'), findsOneWidget);
+      expect(find.textContaining('Mine: Kyoto trip'), findsOneWidget);
+    },
+  ),
+  StepDef(RegExp(r'^I keep mine$'), (t, a) async {
+    await _sharedTop(t);
+    await _tap(t, const Key('group-keep-mine-trip'));
+    expect(find.byKey(const Key('group-conflict-trip')), findsNothing);
+  }),
+  StepDef(RegExp("^Rita's phone gets \"(.+)\"\$"), (t, a) async {
+    final seen = await _ritaSees();
+    final trip = (seen['items']! as Map)['trip']! as Map;
+    expect((trip['data']! as Map)['title'], a[0]);
+    expect(w.trips.active!.title, a[0]);
+  }),
+  StepDef(RegExp(r'^I stop sharing the trip$'), (t, a) async {
+    await _openSharing(t);
+    await _tap(t, const Key('group-leave'));
+    await _tap(t, const Key('group-leave-yes'));
+  }),
+  StepDef(
+    RegExp("^the trip stays on my phone and Rita's phone sees that I left\$"),
+    (t, a) async {
+      expect(w.trips.active, isNotNull);
+      await _show(t, const Key('group-share'));
+      final seen = await _ritaSees();
+      expect(
+        [for (final m in seen['left']! as List) (m as Map)['name']],
+        ['Nusrat'],
+      );
+      expect(
+        [for (final m in seen['members']! as List) (m as Map)['name']],
+        ['Rita'],
+      );
+    },
+  ),
+];
+
 final workflowSteps = <StepDef>[
+  ...groupSteps,
   // ---- Lina books flights (WP-39), against a stand-in for the provider.
   StepDef(
     RegExp(
@@ -2198,10 +2387,14 @@ final workflowSteps = <StepDef>[
       // The service: nothing it stores holds a trip or a memory.  Besides
       // the usage counts, only the check-in (SOL-01) stores anything: a
       // running check-in, deleted when it ends (delete everything ends it
-      // first), and a contact's own confirmation or stop, which is theirs.
+      // first), and a contact's own confirmation or stop, which is theirs;
+      // and a shared trip (GRP-01), which stays for the others sharing it
+      // (delete everything takes this phone out of it first) and is deleted
+      // when the last one leaves or 30 days after the trip.
       const stored = {
         'limits.js': {'usage'},
         'checkin.js': {'contact', 'stopToken', 'checkin'},
+        'group.js': {'group'},
       };
       for (final f in Directory('../worker/src').listSync().whereType<File>()) {
         if (!f.path.endsWith('.js')) continue;

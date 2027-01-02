@@ -3087,4 +3087,226 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get stepperMore => '하나 늘리기';
+
+  @override
+  String get tripShareRow => '여행 동행과 공유';
+
+  @override
+  String get tripShareRowNote => '동행도 자신의 휴대폰에서 여행을 보고 바꿀 수 있습니다';
+
+  @override
+  String tripSharedWith(String names) {
+    return '공유 대상: $names';
+  }
+
+  @override
+  String get tripJoin => '공유된 여행에 참여';
+
+  @override
+  String get groupTitle => '이 여행 공유';
+
+  @override
+  String get groupIntro =>
+      '초대한 사람은 자신의 휴대폰에서 이 여행을 보고 바꿀 수도 있습니다. 변경 사항은 각자의 휴대폰이 온라인일 때 모두에게 전달됩니다.';
+
+  @override
+  String get groupWhatShared => '공유되는 내용';
+
+  @override
+  String get groupShared => '여행 제목, 장소, 날짜, 일정과 예산, 여행자 이름, 공동 경비.';
+
+  @override
+  String get groupNotShared => '공유되지 않는 것: 지갑, 약, 어린이 카드, 귀가 확인, Lina와의 대화.';
+
+  @override
+  String get groupKeptBefore =>
+      '공유 사본은 여행이 끝나고 30일 후까지(날짜 없는 여행은 1년) 또는 모두가 공유를 멈출 때까지 TravelBuddy 서버에 보관됩니다.';
+
+  @override
+  String groupKept(String date) {
+    return '공유 사본은 $date에, 또는 모두가 공유를 멈추는 즉시 TravelBuddy 서버에서 삭제됩니다.';
+  }
+
+  @override
+  String get groupYourName => '다른 사람에게 보일 내 이름';
+
+  @override
+  String get groupNameInvalid => '글자, 숫자, 공백, 점, 하이픈을 1~40자로 입력하세요.';
+
+  @override
+  String get groupShareButton => '이 여행 공유';
+
+  @override
+  String get groupInvite => '초대 코드';
+
+  @override
+  String groupInviteNote(String date) {
+    return '초대하는 사람에게만 보내세요. 이 코드가 있으면 누구나 $date까지 참여할 수 있습니다.';
+  }
+
+  @override
+  String get groupInviteSend => '초대 보내기';
+
+  @override
+  String get groupInviteCopy => '복사';
+
+  @override
+  String get groupInviteCopied => '초대를 복사했습니다';
+
+  @override
+  String get groupInviteNew => '새 초대 만들기';
+
+  @override
+  String get groupInviteNewNote => '이전 초대는 더 이상 작동하지 않습니다.';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'TravelBuddy에서 내 여행 “$trip”에 참여해 줘: 여행 탭에서 “공유된 여행에 참여”를 선택하고 이 초대를 붙여넣어: $code';
+  }
+
+  @override
+  String get groupMembers => '이 여행을 공유하는 사람';
+
+  @override
+  String groupMe(String name) {
+    return '$name (나)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return '공유를 멈춘 사람: $names';
+  }
+
+  @override
+  String get groupSyncNow => '지금 동기화';
+
+  @override
+  String groupUpToDate(String time) {
+    return '최신 상태 · $time에 동기화됨';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '보내지 않은 변경 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline => '연결이 없습니다. 변경 사항은 이 휴대폰에 남아 있다가 다시 온라인이 되면 전송됩니다.';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return '마지막 변경: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => '두 휴대폰에서 변경됨';
+
+  @override
+  String groupConflictBody(String who) {
+    return '변경한 사람: $who. 모두가 사용할 버전을 선택하세요.';
+  }
+
+  @override
+  String get groupPartTrip => '제목, 장소, 날짜';
+
+  @override
+  String get groupPartPlan => '일정';
+
+  @override
+  String get groupPartBudget => '예산';
+
+  @override
+  String get groupPartCosts => '경비 통화';
+
+  @override
+  String get groupPartTraveler => '여행자';
+
+  @override
+  String get groupPartExpense => '경비';
+
+  @override
+  String groupMine(String value) {
+    return '내 것: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return '상대방 것: $value';
+  }
+
+  @override
+  String get groupDeleted => '삭제됨';
+
+  @override
+  String get groupKeepMine => '내 것 유지';
+
+  @override
+  String get groupUseTheirs => '상대방 것 사용';
+
+  @override
+  String get groupLeave => '이 휴대폰에서 공유 멈추기';
+
+  @override
+  String get groupLeaveTitle => '이 여행 공유를 멈출까요?';
+
+  @override
+  String get groupLeaveBody =>
+      '다른 사람의 변경 사항을 더 이상 받지 않고, 다른 사람도 내 변경 사항을 받지 않습니다. 여행은 지금 상태 그대로 이 휴대폰에 남습니다.';
+
+  @override
+  String get groupLeaveYes => '공유 멈추기';
+
+  @override
+  String get groupGone =>
+      '이 여행은 더 이상 공유되지 않습니다. 다른 모든 사람이 공유를 멈췄거나 여행 후 공유 사본이 삭제되었습니다. 내 사본은 이 휴대폰에 남아 있습니다.';
+
+  @override
+  String get groupOff => '지금은 여행 공유를 사용할 수 없습니다. 이미 공유된 여행은 계속 동기화됩니다.';
+
+  @override
+  String get groupBusy => 'TravelBuddy 서버가 바쁩니다. 1분 후에 다시 시도하세요.';
+
+  @override
+  String get groupLimit =>
+      '이 휴대폰은 오늘 공유하거나 참여할 수 있는 여행 수의 한도에 도달했습니다. 내일 다시 시도하세요.';
+
+  @override
+  String get groupInviteInvalid =>
+      '이 초대는 작동하지 않습니다. 잘못 입력했거나, 새 초대로 바뀌었거나, 7일이 지났을 수 있습니다. 새 초대를 요청하세요.';
+
+  @override
+  String get groupFull => '이 여행은 이미 12명이 공유하고 있으며, 공유 여행의 최대 인원입니다.';
+
+  @override
+  String get groupTooLarge => '이 여행은 너무 커서 공유할 수 없습니다. 일정 또는 경비 목록이 너무 깁니다.';
+
+  @override
+  String get groupFailed => '실패했습니다. 다시 시도하세요.';
+
+  @override
+  String get groupJoinIntro =>
+      '여행 동행이 보낸 초대를 붙여넣으세요. 그러면 여행이 내 휴대폰에 나타나고 변경 사항이 모두에게 전달됩니다.';
+
+  @override
+  String get groupJoinCode => '초대 코드';
+
+  @override
+  String get groupJoinButton => '여행에 참여';
+
+  @override
+  String get groupJoinBadCode => 'TravelBuddy 초대가 아닙니다. 초대는 TB1-로 시작합니다.';
+
+  @override
+  String groupJoined(String trip) {
+    return '“$trip”에 참여했습니다.';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      '공유된 여행: 공유 여행의 제목, 장소, 날짜, 일정, 예산, 여행자 이름과 경비, 그리고 공유하는 사람들의 이름은 여행이 끝나고 30일 후까지(날짜 없는 여행은 1년) 또는 모두가 공유를 멈출 때까지 TravelBuddy 서버에 보관됩니다.';
 }

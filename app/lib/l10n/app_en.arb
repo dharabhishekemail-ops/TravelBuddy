@@ -4433,5 +4433,320 @@
   "stepperMore": "add one",
   "@stepperMore": {
     "description": "Spoken label of a plus button after the thing it counts, e.g. 'Adults: add one'."
+  },
+  "tripShareRow": "Share with travel companions",
+  "@tripShareRow": {
+    "description": "Trip card: row that opens the page for sharing the trip with other travellers' phones."
+  },
+  "tripShareRowNote": "They see the trip on their phones and can change it too",
+  "@tripShareRowNote": {
+    "description": "Trip card: note under the share row while the trip is not shared."
+  },
+  "tripSharedWith": "Shared with {names}",
+  "@tripSharedWith": {
+    "description": "Trip card: the people the trip is shared with, comma separated.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "tripJoin": "Join a shared trip",
+  "@tripJoin": {
+    "description": "Trips page: button to join a trip someone shared."
+  },
+  "groupTitle": "Share this trip",
+  "@groupTitle": {
+    "description": "Sharing page: title."
+  },
+  "groupIntro": "People you invite see this trip on their phones and can change it too. Changes reach everyone when their phones are online.",
+  "@groupIntro": {
+    "description": "Sharing page: what sharing does."
+  },
+  "groupWhatShared": "What is shared",
+  "@groupWhatShared": {
+    "description": "Sharing page: heading."
+  },
+  "groupShared": "The trip's title, place and dates, its plan and budget, the travellers' names and the shared costs.",
+  "@groupShared": {
+    "description": "Sharing page: what is shared."
+  },
+  "groupNotShared": "Never shared: your wallet, medicines, child cards, check-ins and conversations with Lina.",
+  "@groupNotShared": {
+    "description": "Sharing page: what is never shared. Lina is the guide's default name."
+  },
+  "groupKeptBefore": "The shared copy stays on TravelBuddy's server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.",
+  "@groupKeptBefore": {
+    "description": "Sharing page: how long the server keeps a shared trip, before it is shared."
+  },
+  "groupKept": "The shared copy is deleted from TravelBuddy's server on {date}, or as soon as everyone has stopped sharing.",
+  "@groupKept": {
+    "description": "Sharing page: when the server deletes this shared trip.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "groupYourName": "Your name, as the others will see it",
+  "@groupYourName": {
+    "description": "Sharing page: field for the name shown to the others."
+  },
+  "groupNameInvalid": "Use 1 to 40 letters, numbers, spaces, dots or hyphens.",
+  "@groupNameInvalid": {
+    "description": "Sharing page: the name typed is not allowed."
+  },
+  "groupShareButton": "Share this trip",
+  "@groupShareButton": {
+    "description": "Sharing page: button that shares the trip and makes an invitation."
+  },
+  "groupInvite": "Invitation",
+  "@groupInvite": {
+    "description": "Sharing page: heading of the invitation code."
+  },
+  "groupInviteNote": "Send it only to the people you are inviting: anyone who has it can join until {date}.",
+  "@groupInviteNote": {
+    "description": "Sharing page: who to send the invitation to and until when it works.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "groupInviteSend": "Send the invitation",
+  "@groupInviteSend": {
+    "description": "Sharing page: button that opens the phone's share sheet."
+  },
+  "groupInviteCopy": "Copy",
+  "@groupInviteCopy": {
+    "description": "Sharing page: button that copies the invitation."
+  },
+  "groupInviteCopied": "Invitation copied",
+  "@groupInviteCopied": {
+    "description": "Sharing page: confirmation after copying."
+  },
+  "groupInviteNew": "Make a new invitation",
+  "@groupInviteNew": {
+    "description": "Sharing page: button that replaces the invitation."
+  },
+  "groupInviteNewNote": "The earlier invitation stops working.",
+  "@groupInviteNewNote": {
+    "description": "Sharing page: what a new invitation does to the old one."
+  },
+  "groupInviteMessage": "Join my trip “{trip}” in TravelBuddy: on the Trip tab choose “Join a shared trip” and paste this invitation: {code}",
+  "@groupInviteMessage": {
+    "description": "The message sent with the invitation. TravelBuddy is the app's name; keep the code as is.",
+    "placeholders": {
+      "trip": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "groupMembers": "Sharing this trip",
+  "@groupMembers": {
+    "description": "Sharing page: heading of the list of people sharing the trip."
+  },
+  "groupMe": "{name} (you)",
+  "@groupMe": {
+    "description": "Sharing page: the phone's owner in the list of people.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupLeft": "Stopped sharing: {names}",
+  "@groupLeft": {
+    "description": "Sharing page: people who stopped sharing, comma separated.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSyncNow": "Sync now",
+  "@groupSyncNow": {
+    "description": "Sharing page: button that sends and fetches changes now."
+  },
+  "groupUpToDate": "Up to date · synced at {time}",
+  "@groupUpToDate": {
+    "description": "Sharing page: everything is sent; the time of the last sync.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPending": "{count, plural, =1{1 change waiting to be sent} other{{count} changes waiting to be sent}}",
+  "@groupPending": {
+    "description": "Sharing page: changes made on this phone not yet sent.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupOffline": "No connection. Your changes stay on this phone and are sent when it is back online.",
+  "@groupOffline": {
+    "description": "Sharing page: the phone is offline."
+  },
+  "groupLastChange": "Last change: {who}, {time}",
+  "@groupLastChange": {
+    "description": "Sharing page: who changed the trip last and when. 'who' is a person's name or 'You'.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupConflictsTitle": "Changed on two phones",
+  "@groupConflictsTitle": {
+    "description": "Sharing page and trip card: two people changed the same part; a choice is needed."
+  },
+  "groupConflictBody": "Also changed by {who}. Choose which version everyone keeps.",
+  "@groupConflictBody": {
+    "description": "Sharing page: another person changed the same part.",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPartTrip": "Title, place and dates",
+  "@groupPartTrip": {
+    "description": "Sharing page: the part of the trip both people changed."
+  },
+  "groupPartPlan": "Plan",
+  "@groupPartPlan": {
+    "description": "Sharing page: the part both changed: the trip plan."
+  },
+  "groupPartBudget": "Budget",
+  "@groupPartBudget": {
+    "description": "Sharing page: the part both changed: the budget."
+  },
+  "groupPartCosts": "Currency of the costs",
+  "@groupPartCosts": {
+    "description": "Sharing page: the part both changed: the currency of the shared costs."
+  },
+  "groupPartTraveler": "Traveller",
+  "@groupPartTraveler": {
+    "description": "Sharing page: the part both changed: a traveller's details."
+  },
+  "groupPartExpense": "Expense",
+  "@groupPartExpense": {
+    "description": "Sharing page: the part both changed: one expense."
+  },
+  "groupMine": "Mine: {value}",
+  "@groupMine": {
+    "description": "Sharing page: this phone's version.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "groupTheirs": "Theirs: {value}",
+  "@groupTheirs": {
+    "description": "Sharing page: the other person's version.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "groupDeleted": "deleted",
+  "@groupDeleted": {
+    "description": "Sharing page: a version in which the part was deleted."
+  },
+  "groupKeepMine": "Keep mine",
+  "@groupKeepMine": {
+    "description": "Sharing page: button that keeps this phone's version."
+  },
+  "groupUseTheirs": "Use theirs",
+  "@groupUseTheirs": {
+    "description": "Sharing page: button that takes the other version."
+  },
+  "groupLeave": "Stop sharing on this phone",
+  "@groupLeave": {
+    "description": "Sharing page: button to leave the shared trip."
+  },
+  "groupLeaveTitle": "Stop sharing this trip?",
+  "@groupLeaveTitle": {
+    "description": "Dialog title."
+  },
+  "groupLeaveBody": "You will no longer get the others' changes, and they will no longer get yours. The trip stays on this phone as it is now.",
+  "@groupLeaveBody": {
+    "description": "Dialog: what leaving does."
+  },
+  "groupLeaveYes": "Stop sharing",
+  "@groupLeaveYes": {
+    "description": "Dialog: confirm leaving."
+  },
+  "groupGone": "This trip is no longer shared: everyone else stopped sharing, or the shared copy was deleted after the trip. Your copy stays on this phone.",
+  "@groupGone": {
+    "description": "Sharing page: the shared trip is gone from the server."
+  },
+  "groupOff": "Sharing trips is not available right now. Trips already shared keep syncing.",
+  "@groupOff": {
+    "description": "Sharing page: the server has sharing switched off."
+  },
+  "groupBusy": "TravelBuddy's server is busy. Try again in a minute.",
+  "@groupBusy": {
+    "description": "Sharing page: server busy."
+  },
+  "groupLimit": "This phone has shared or joined as many trips as it can today. Try again tomorrow.",
+  "@groupLimit": {
+    "description": "Sharing page: daily limit reached."
+  },
+  "groupInviteInvalid": "This invitation does not work. It may be mistyped, replaced by a newer one, or more than 7 days old. Ask for a new one.",
+  "@groupInviteInvalid": {
+    "description": "Join page: the invitation was refused."
+  },
+  "groupFull": "This trip already has 12 people sharing it, the most a shared trip can have.",
+  "@groupFull": {
+    "description": "Join page: the group is full."
+  },
+  "groupTooLarge": "This trip is too large to share: its plan or its list of costs is very long.",
+  "@groupTooLarge": {
+    "description": "Sharing page: the trip is over the size limit."
+  },
+  "groupFailed": "That did not work. Try again.",
+  "@groupFailed": {
+    "description": "Sharing page: another failure."
+  },
+  "groupJoinIntro": "Paste the invitation a travel companion sent you. The trip then appears on your phone, and changes reach everyone.",
+  "@groupJoinIntro": {
+    "description": "Join page: what to do."
+  },
+  "groupJoinCode": "Invitation",
+  "@groupJoinCode": {
+    "description": "Join page: field for the invitation."
+  },
+  "groupJoinButton": "Join the trip",
+  "@groupJoinButton": {
+    "description": "Join page: button."
+  },
+  "groupJoinBadCode": "That is not a TravelBuddy invitation. It starts with TB1-.",
+  "@groupJoinBadCode": {
+    "description": "Join page: the text pasted is not an invitation. Keep TB1- as is."
+  },
+  "groupJoined": "You joined “{trip}”.",
+  "@groupJoined": {
+    "description": "Confirmation after joining a trip.",
+    "placeholders": {
+      "trip": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySharedTrips": "Shared trips: a shared trip's title, place, dates, plan, budget, travellers' names and costs, and the names of the people sharing it, are on TravelBuddy's server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.",
+  "@privacySharedTrips": {
+    "description": "Privacy page: what sharing a trip stores on the server."
   }
 }

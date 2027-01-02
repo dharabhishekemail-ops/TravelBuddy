@@ -3213,4 +3213,239 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stepperMore => 'إضافة واحد';
+
+  @override
+  String get tripShareRow => 'المشاركة مع رفاق السفر';
+
+  @override
+  String get tripShareRowNote =>
+      'يرون الرحلة على هواتفهم ويمكنهم تعديلها أيضًا';
+
+  @override
+  String tripSharedWith(String names) {
+    return 'مُشارَكة مع: $names';
+  }
+
+  @override
+  String get tripJoin => 'الانضمام إلى رحلة مُشارَكة';
+
+  @override
+  String get groupTitle => 'مشاركة هذه الرحلة';
+
+  @override
+  String get groupIntro =>
+      'يرى من تدعوهم هذه الرحلة على هواتفهم ويمكنهم تعديلها أيضًا. تصل التعديلات إلى الجميع عندما تكون هواتفهم متصلة بالإنترنت.';
+
+  @override
+  String get groupWhatShared => 'ما الذي تتم مشاركته';
+
+  @override
+  String get groupShared =>
+      'عنوان الرحلة ومكانها وتواريخها، وخطتها وميزانيتها، وأسماء المسافرين، والتكاليف المشتركة.';
+
+  @override
+  String get groupNotShared =>
+      'لا تُشارَك أبدًا: محفظتك، والأدوية، وبطاقات الأطفال، وتسجيلات الاطمئنان، والمحادثات مع Lina.';
+
+  @override
+  String get groupKeptBefore =>
+      'تبقى النسخة المُشارَكة على خادم TravelBuddy حتى 30 يومًا بعد انتهاء الرحلة (سنة للرحلة بلا تواريخ)، أو حتى يتوقف الجميع عن المشاركة.';
+
+  @override
+  String groupKept(String date) {
+    return 'تُحذف النسخة المُشارَكة من خادم TravelBuddy في $date، أو فور توقف الجميع عن المشاركة.';
+  }
+
+  @override
+  String get groupYourName => 'اسمك كما سيراه الآخرون';
+
+  @override
+  String get groupNameInvalid =>
+      'استخدم من 1 إلى 40 حرفًا أو رقمًا أو مسافة أو نقطة أو شرطة.';
+
+  @override
+  String get groupShareButton => 'مشاركة هذه الرحلة';
+
+  @override
+  String get groupInvite => 'الدعوة';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'أرسلها فقط إلى من تدعوهم: يمكن لأي شخص لديه الدعوة الانضمام حتى $date.';
+  }
+
+  @override
+  String get groupInviteSend => 'إرسال الدعوة';
+
+  @override
+  String get groupInviteCopy => 'نسخ';
+
+  @override
+  String get groupInviteCopied => 'تم نسخ الدعوة';
+
+  @override
+  String get groupInviteNew => 'إنشاء دعوة جديدة';
+
+  @override
+  String get groupInviteNewNote => 'تتوقف الدعوة السابقة عن العمل.';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'انضم إلى رحلتي «$trip» في TravelBuddy: في علامة التبويب «الرحلة» اختر «الانضمام إلى رحلة مُشارَكة» والصق هذه الدعوة: $code';
+  }
+
+  @override
+  String get groupMembers => 'المشاركون في هذه الرحلة';
+
+  @override
+  String groupMe(String name) {
+    return '$name (أنت)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'توقفوا عن المشاركة: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'مزامنة الآن';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'محدَّثة · تمت المزامنة الساعة $time';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعديل بانتظار الإرسال',
+      many: '$count تعديلًا بانتظار الإرسال',
+      few: '$count تعديلات بانتظار الإرسال',
+      two: 'تعديلان بانتظار الإرسال',
+      one: 'تعديل واحد بانتظار الإرسال',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'لا يوجد اتصال. تبقى تعديلاتك على هذا الهاتف وتُرسَل عند عودة الاتصال.';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'آخر تعديل: $who، $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'عُدِّل على هاتفين';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'عدّله أيضًا: $who. اختر النسخة التي يحتفظ بها الجميع.';
+  }
+
+  @override
+  String get groupPartTrip => 'العنوان والمكان والتواريخ';
+
+  @override
+  String get groupPartPlan => 'الخطة';
+
+  @override
+  String get groupPartBudget => 'الميزانية';
+
+  @override
+  String get groupPartCosts => 'عملة التكاليف';
+
+  @override
+  String get groupPartTraveler => 'مسافر';
+
+  @override
+  String get groupPartExpense => 'مصروف';
+
+  @override
+  String groupMine(String value) {
+    return 'نسختي: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'النسخة الأخرى: $value';
+  }
+
+  @override
+  String get groupDeleted => 'محذوف';
+
+  @override
+  String get groupKeepMine => 'الاحتفاظ بنسختي';
+
+  @override
+  String get groupUseTheirs => 'استخدام النسخة الأخرى';
+
+  @override
+  String get groupLeave => 'إيقاف المشاركة على هذا الهاتف';
+
+  @override
+  String get groupLeaveTitle => 'إيقاف مشاركة هذه الرحلة؟';
+
+  @override
+  String get groupLeaveBody =>
+      'لن تصلك تعديلات الآخرين بعد الآن، ولن تصلهم تعديلاتك. تبقى الرحلة على هذا الهاتف كما هي الآن.';
+
+  @override
+  String get groupLeaveYes => 'إيقاف المشاركة';
+
+  @override
+  String get groupGone =>
+      'لم تعد هذه الرحلة مُشارَكة: توقف الآخرون جميعًا عن المشاركة، أو حُذفت النسخة المُشارَكة بعد الرحلة. تبقى نسختك على هذا الهاتف.';
+
+  @override
+  String get groupOff =>
+      'مشاركة الرحلات غير متاحة الآن. تستمر مزامنة الرحلات المُشارَكة مسبقًا.';
+
+  @override
+  String get groupBusy => 'خادم TravelBuddy مشغول. حاول مرة أخرى بعد دقيقة.';
+
+  @override
+  String get groupLimit =>
+      'بلغ هذا الهاتف الحد الأقصى اليوم لمشاركة الرحلات أو الانضمام إليها. حاول مرة أخرى غدًا.';
+
+  @override
+  String get groupInviteInvalid =>
+      'هذه الدعوة لا تعمل. ربما كُتبت بشكل خاطئ، أو استُبدلت بدعوة أحدث، أو مضى عليها أكثر من 7 أيام. اطلب دعوة جديدة.';
+
+  @override
+  String get groupFull =>
+      'يشارك في هذه الرحلة 12 شخصًا بالفعل، وهو الحد الأقصى للرحلة المُشارَكة.';
+
+  @override
+  String get groupTooLarge =>
+      'هذه الرحلة كبيرة جدًا على المشاركة: خطتها أو قائمة تكاليفها طويلة جدًا.';
+
+  @override
+  String get groupFailed => 'لم ينجح ذلك. حاول مرة أخرى.';
+
+  @override
+  String get groupJoinIntro =>
+      'الصق الدعوة التي أرسلها إليك رفيق السفر. ستظهر الرحلة بعدها على هاتفك، وتصل التعديلات إلى الجميع.';
+
+  @override
+  String get groupJoinCode => 'الدعوة';
+
+  @override
+  String get groupJoinButton => 'الانضمام إلى الرحلة';
+
+  @override
+  String get groupJoinBadCode =>
+      'هذه ليست دعوة من TravelBuddy. تبدأ الدعوة بـ TB1-.';
+
+  @override
+  String groupJoined(String trip) {
+    return 'انضممت إلى «$trip».';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'الرحلات المُشارَكة: عنوان الرحلة المُشارَكة ومكانها وتواريخها وخطتها وميزانيتها وأسماء المسافرين وتكاليفها، وأسماء المشاركين فيها، تبقى على خادم TravelBuddy حتى 30 يومًا بعد انتهاء الرحلة (سنة للرحلة بلا تواريخ)، أو حتى يتوقف الجميع عن المشاركة.';
 }

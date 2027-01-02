@@ -29,12 +29,12 @@ test('health says what is configured, never a secret', async () => {
   const text = await res.text();
   assert.deepEqual(JSON.parse(text).configured,
     { gemini: true, installs: true, usage: true, face: true, maps: false, travel: false, email: false,
-      checkins: false });
+      checkins: false, groups: false });
   assert.ok(!text.includes(e.GEMINI_API_KEY) && !text.includes(e.INSTALL_SIGNING_KEY) &&
     !text.includes(e.SIMLI_API_KEY));
   const bare = await (await handle(req('GET', '/health'), {})).json();
   assert.deepEqual(bare.configured, { gemini: false, installs: false, usage: false, face: false, maps: false,
-    travel: false, email: false, checkins: false });
+    travel: false, email: false, checkins: false, groups: false });
 });
 
 test('live conversation is off unless explicitly on, and caps default to none', async () => {
@@ -43,7 +43,7 @@ test('live conversation is off unless explicitly on, and caps default to none', 
     placesEnabled: false, placesDailyCap: 0, placesInstallCap: 0, routesEnabled: false, routesDailyCap: 0,
     routesInstallCap: 0, travelEnabled: false, travelBooking: false, travelTest: false, travelSearchDailyCap: 0,
     travelSearchInstallCap: 0, travelBookInstallCap: 0, staysEnabled: false, checkinEnabled: false,
-    checkinInstallCap: 0 });
+    checkinInstallCap: 0, groupsEnabled: false });
   for (const value of [undefined, '', 'yes', 'TRUE', 'false']) {
     const res = await askToken(env({ LIVE_ENABLED: value }), fakeGoogle());
     assert.equal(res.status, 503, String(value));
@@ -51,12 +51,12 @@ test('live conversation is off unless explicitly on, and caps default to none', 
   assert.deepEqual(await (await handle(req('GET', '/v1/config'), env())).json(),
     { live: { enabled: true, model: 'gemini-4-live' }, face: { enabled: true }, places: { enabled: false },
       routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false },
-      checkin: { enabled: false, email: false, sms: false, push: false } });
+      checkin: { enabled: false, email: false, sms: false, push: false }, groups: { enabled: false } });
   assert.deepEqual(await (await handle(req('GET', '/v1/config'),
     env({ LIVE_ENABLED: 'false', FACE_ENABLED: 'false' }))).json(),
     { live: { enabled: false, model: 'gemini-4-live' }, face: { enabled: false }, places: { enabled: false },
       routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false },
-      checkin: { enabled: false, email: false, sms: false, push: false } });
+      checkin: { enabled: false, email: false, sms: false, push: false }, groups: { enabled: false } });
 });
 
 test('the shipped configuration: live voice and face on for testing, with the agreed limits', async () => {

@@ -3161,4 +3161,236 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get stepperMore => 'เพิ่มหนึ่ง';
+
+  @override
+  String get tripShareRow => 'แชร์กับเพื่อนร่วมทาง';
+
+  @override
+  String get tripShareRowNote =>
+      'เพื่อนจะเห็นทริปในโทรศัพท์ของตนและแก้ไขได้ด้วย';
+
+  @override
+  String tripSharedWith(String names) {
+    return 'แชร์กับ $names';
+  }
+
+  @override
+  String get tripJoin => 'เข้าร่วมทริปที่แชร์';
+
+  @override
+  String get groupTitle => 'แชร์ทริปนี้';
+
+  @override
+  String get groupIntro =>
+      'คนที่คุณเชิญจะเห็นทริปนี้ในโทรศัพท์ของตนและแก้ไขได้ด้วย การเปลี่ยนแปลงจะไปถึงทุกคนเมื่อโทรศัพท์ออนไลน์';
+
+  @override
+  String get groupWhatShared => 'สิ่งที่แชร์';
+
+  @override
+  String get groupShared =>
+      'ชื่อทริป สถานที่และวันที่ แผนและงบประมาณ ชื่อผู้เดินทาง และค่าใช้จ่ายร่วม';
+
+  @override
+  String get groupNotShared =>
+      'ไม่แชร์เด็ดขาด: กระเป๋าสตางค์ ยา บัตรของเด็ก การเช็กอินความปลอดภัย และบทสนทนากับ Lina';
+
+  @override
+  String get groupKeptBefore =>
+      'สำเนาที่แชร์จะเก็บไว้บนเซิร์ฟเวอร์ของ TravelBuddy จนถึง 30 วันหลังจบทริป (หนึ่งปีสำหรับทริปที่ไม่มีวันที่) หรือจนกว่าทุกคนจะเลิกแชร์';
+
+  @override
+  String groupKept(String date) {
+    return 'สำเนาที่แชร์จะถูกลบจากเซิร์ฟเวอร์ของ TravelBuddy ในวันที่ $date หรือทันทีที่ทุกคนเลิกแชร์';
+  }
+
+  @override
+  String get groupYourName => 'ชื่อของคุณที่คนอื่นจะเห็น';
+
+  @override
+  String get groupNameInvalid =>
+      'ใช้ตัวอักษร ตัวเลข ช่องว่าง จุด หรือขีด 1 ถึง 40 ตัว';
+
+  @override
+  String get groupShareButton => 'แชร์ทริปนี้';
+
+  @override
+  String get groupInvite => 'คำเชิญ';
+
+  @override
+  String groupInviteNote(String date) {
+    return 'ส่งให้เฉพาะคนที่คุณเชิญเท่านั้น ใครที่มีคำเชิญนี้เข้าร่วมได้จนถึง $date';
+  }
+
+  @override
+  String get groupInviteSend => 'ส่งคำเชิญ';
+
+  @override
+  String get groupInviteCopy => 'คัดลอก';
+
+  @override
+  String get groupInviteCopied => 'คัดลอกคำเชิญแล้ว';
+
+  @override
+  String get groupInviteNew => 'สร้างคำเชิญใหม่';
+
+  @override
+  String get groupInviteNewNote => 'คำเชิญเดิมจะใช้ไม่ได้อีก';
+
+  @override
+  String groupInviteMessage(String trip, String code) {
+    return 'มาร่วมทริป “$trip” ของฉันใน TravelBuddy: ในแท็บทริป เลือก “เข้าร่วมทริปที่แชร์” แล้ววางคำเชิญนี้: $code';
+  }
+
+  @override
+  String get groupMembers => 'คนที่แชร์ทริปนี้';
+
+  @override
+  String groupMe(String name) {
+    return '$name (คุณ)';
+  }
+
+  @override
+  String groupLeft(String names) {
+    return 'เลิกแชร์แล้ว: $names';
+  }
+
+  @override
+  String get groupSyncNow => 'ซิงก์ตอนนี้';
+
+  @override
+  String groupUpToDate(String time) {
+    return 'เป็นปัจจุบัน · ซิงก์เมื่อ $time';
+  }
+
+  @override
+  String groupPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'มีการเปลี่ยนแปลง $count รายการรอส่ง',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupOffline =>
+      'ไม่มีการเชื่อมต่อ การเปลี่ยนแปลงของคุณจะเก็บไว้ในโทรศัพท์เครื่องนี้และส่งเมื่อกลับมาออนไลน์';
+
+  @override
+  String groupLastChange(String who, String time) {
+    return 'แก้ไขล่าสุด: $who, $time';
+  }
+
+  @override
+  String get groupConflictsTitle => 'ถูกแก้ไขบนโทรศัพท์สองเครื่อง';
+
+  @override
+  String groupConflictBody(String who) {
+    return 'ผู้ที่แก้ไขด้วย: $who เลือกเวอร์ชันที่ทุกคนจะใช้';
+  }
+
+  @override
+  String get groupPartTrip => 'ชื่อ สถานที่ และวันที่';
+
+  @override
+  String get groupPartPlan => 'แผน';
+
+  @override
+  String get groupPartBudget => 'งบประมาณ';
+
+  @override
+  String get groupPartCosts => 'สกุลเงินของค่าใช้จ่าย';
+
+  @override
+  String get groupPartTraveler => 'ผู้เดินทาง';
+
+  @override
+  String get groupPartExpense => 'ค่าใช้จ่าย';
+
+  @override
+  String groupMine(String value) {
+    return 'ของฉัน: $value';
+  }
+
+  @override
+  String groupTheirs(String value) {
+    return 'ของอีกฝ่าย: $value';
+  }
+
+  @override
+  String get groupDeleted => 'ถูกลบ';
+
+  @override
+  String get groupKeepMine => 'ใช้ของฉัน';
+
+  @override
+  String get groupUseTheirs => 'ใช้ของอีกฝ่าย';
+
+  @override
+  String get groupLeave => 'เลิกแชร์บนโทรศัพท์เครื่องนี้';
+
+  @override
+  String get groupLeaveTitle => 'เลิกแชร์ทริปนี้ไหม';
+
+  @override
+  String get groupLeaveBody =>
+      'คุณจะไม่ได้รับการเปลี่ยนแปลงของคนอื่นอีก และพวกเขาจะไม่ได้รับของคุณ ทริปจะยังอยู่ในโทรศัพท์เครื่องนี้ตามที่เป็นอยู่ตอนนี้';
+
+  @override
+  String get groupLeaveYes => 'เลิกแชร์';
+
+  @override
+  String get groupGone =>
+      'ทริปนี้ไม่ได้แชร์แล้ว: คนอื่นทุกคนเลิกแชร์ หรือสำเนาที่แชร์ถูกลบหลังจบทริป สำเนาของคุณยังอยู่ในโทรศัพท์เครื่องนี้';
+
+  @override
+  String get groupOff =>
+      'ขณะนี้ยังแชร์ทริปไม่ได้ ทริปที่แชร์อยู่แล้วจะยังซิงก์ต่อไป';
+
+  @override
+  String get groupBusy =>
+      'เซิร์ฟเวอร์ของ TravelBuddy ไม่ว่าง โปรดลองอีกครั้งในอีกหนึ่งนาที';
+
+  @override
+  String get groupLimit =>
+      'โทรศัพท์เครื่องนี้แชร์หรือเข้าร่วมทริปครบจำนวนที่ทำได้ในวันนี้แล้ว โปรดลองอีกครั้งพรุ่งนี้';
+
+  @override
+  String get groupInviteInvalid =>
+      'คำเชิญนี้ใช้ไม่ได้ อาจพิมพ์ผิด ถูกแทนที่ด้วยคำเชิญใหม่ หรือเกิน 7 วันแล้ว โปรดขอคำเชิญใหม่';
+
+  @override
+  String get groupFull =>
+      'ทริปนี้มีคนแชร์ครบ 12 คนแล้ว ซึ่งเป็นจำนวนสูงสุดของทริปที่แชร์';
+
+  @override
+  String get groupTooLarge =>
+      'ทริปนี้ใหญ่เกินกว่าจะแชร์ได้ เพราะแผนหรือรายการค่าใช้จ่ายยาวมาก';
+
+  @override
+  String get groupFailed => 'ไม่สำเร็จ โปรดลองอีกครั้ง';
+
+  @override
+  String get groupJoinIntro =>
+      'วางคำเชิญที่เพื่อนร่วมทางส่งมา จากนั้นทริปจะปรากฏในโทรศัพท์ของคุณ และการเปลี่ยนแปลงจะไปถึงทุกคน';
+
+  @override
+  String get groupJoinCode => 'คำเชิญ';
+
+  @override
+  String get groupJoinButton => 'เข้าร่วมทริป';
+
+  @override
+  String get groupJoinBadCode =>
+      'นี่ไม่ใช่คำเชิญของ TravelBuddy คำเชิญขึ้นต้นด้วย TB1-';
+
+  @override
+  String groupJoined(String trip) {
+    return 'คุณเข้าร่วม “$trip” แล้ว';
+  }
+
+  @override
+  String get privacySharedTrips =>
+      'ทริปที่แชร์: ชื่อ สถานที่ วันที่ แผน งบประมาณ ชื่อผู้เดินทาง และค่าใช้จ่ายของทริปที่แชร์ รวมถึงชื่อของผู้ที่แชร์ จะเก็บไว้บนเซิร์ฟเวอร์ของ TravelBuddy จนถึง 30 วันหลังจบทริป (หนึ่งปีสำหรับทริปที่ไม่มีวันที่) หรือจนกว่าทุกคนจะเลิกแชร์';
 }
