@@ -640,7 +640,7 @@
   "flightsAcceptFirst": "請勾選以接受航空公司的條款。",
   "flightsBook": "以 {amount} 訂位",
   "flightsBooking": "正在向航空公司訂位…",
-  "flightsBooked": "訂位成功",
+  "flightsBooked": "預訂成功",
   "flightsReference": "訂位代號",
   "flightsReferenceHint": "用於在{airline}辦理報到和管理訂位。",
   "flightsCopy": "複製訂位代號",

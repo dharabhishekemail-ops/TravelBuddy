@@ -640,7 +640,7 @@
   "flightsAcceptFirst": "Setze das Häkchen, um die Bedingungen der Airline zu akzeptieren.",
   "flightsBook": "Für {amount} buchen",
   "flightsBooking": "Buchung bei der Airline…",
-  "flightsBooked": "Du bist gebucht",
+  "flightsBooked": "Gebucht",
   "flightsReference": "Buchungscode",
   "flightsReferenceHint": "Damit checkst du bei {airline} ein und verwaltest die Buchung.",
   "flightsCopy": "Buchungscode kopieren",

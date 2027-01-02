@@ -639,7 +639,7 @@ flightsBadPhone,Error.,Enter the mobile number with + and the country code.,請�
 flightsAcceptFirst,Error when the conditions are not accepted.,Tick the box to accept the airline's conditions.,請勾選以接受航空公司的條款。,,
 flightsBook,Button that books the flight.,Book for {amount},以 {amount} 訂位,,
 flightsBooking,While the booking is made.,Booking with the airline…,正在向航空公司訂位…,,
-flightsBooked,Heading after a booking.,You're booked,訂位成功,,
+flightsBooked,Heading after a booking.,You're booked,預訂成功,,
 flightsReference,Label of the airline's booking reference (PNR).,Booking reference,訂位代號,,
 flightsReferenceHint,Under the booking reference.,Use it to check in and manage the booking with {airline}.,用於在{airline}辦理報到和管理訂位。,,
 flightsCopy,Tooltip.,Copy the booking reference,複製訂位代號,,

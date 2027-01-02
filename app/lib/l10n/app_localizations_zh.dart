@@ -4872,7 +4872,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get flightsBooking => '正在向航空公司訂位…';
 
   @override
-  String get flightsBooked => '訂位成功';
+  String get flightsBooked => '預訂成功';
 
   @override
   String get flightsReference => '訂位代號';

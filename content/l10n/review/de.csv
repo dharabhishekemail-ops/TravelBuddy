@@ -639,7 +639,7 @@ flightsBadPhone,Error.,Enter the mobile number with + and the country code.,Gib 
 flightsAcceptFirst,Error when the conditions are not accepted.,Tick the box to accept the airline's conditions.,"Setze das Häkchen, um die Bedingungen der Airline zu akzeptieren.",,
 flightsBook,Button that books the flight.,Book for {amount},Für {amount} buchen,,
 flightsBooking,While the booking is made.,Booking with the airline…,Buchung bei der Airline…,,
-flightsBooked,Heading after a booking.,You're booked,Du bist gebucht,,
+flightsBooked,Heading after a booking.,You're booked,Gebucht,,
 flightsReference,Label of the airline's booking reference (PNR).,Booking reference,Buchungscode,,
 flightsReferenceHint,Under the booking reference.,Use it to check in and manage the booking with {airline}.,Damit checkst du bei {airline} ein und verwaltest die Buchung.,,
 flightsCopy,Tooltip.,Copy the booking reference,Buchungscode kopieren,,

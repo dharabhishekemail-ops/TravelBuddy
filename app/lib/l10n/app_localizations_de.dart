@@ -2326,7 +2326,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get flightsBooking => 'Buchung bei der Airline…';
 
   @override
-  String get flightsBooked => 'Du bist gebucht';
+  String get flightsBooked => 'Gebucht';
 
   @override
   String get flightsReference => 'Buchungscode';
