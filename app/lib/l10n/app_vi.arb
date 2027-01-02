@@ -762,5 +762,17 @@
   "privacyExport": "Xuất dữ liệu của tôi",
   "privacyExportText": "Một tệp gồm chuyến đi, người đi cùng, ví, thẻ trẻ em, chuyến xe, thuốc và những điều {name} ghi nhớ, kèm ảnh. Bạn chọn nơi lưu hoặc gửi; TravelBuddy không gửi tệp đi đâu cả.",
   "privacyExportSubject": "Dữ liệu TravelBuddy của tôi",
-  "privacyExportFailed": "Không tạo được tệp. Hãy thử lại."
+  "privacyExportFailed": "Không tạo được tệp. Hãy thử lại.",
+  "familyTitle": "Nhu cầu gia đình",
+  "familySubtitle": "Nhà vệ sinh, phòng thay tã, phòng cho con bú gần bạn",
+  "familyIntro": "Mỗi nút mở ứng dụng bản đồ tại những nơi gần bạn. Giờ mở cửa, lối đi và đánh giá theo ứng dụng bản đồ hiển thị; hãy kiểm tra ở đó.",
+  "familyOpensMaps": "Mở ứng dụng bản đồ gần bạn",
+  "familyToilets": "Nhà vệ sinh",
+  "familyChanging": "Phòng thay tã",
+  "familyNursing": "Phòng cho con bú",
+  "familyPharmacy": "Nhà thuốc",
+  "familyPlayground": "Sân chơi",
+  "familyFood": "Quán ăn phù hợp gia đình",
+  "familyStroller": "Đi cùng xe đẩy: hãy nhờ {name} tìm đường. Cô ấy báo ga hoặc lối đi chỉ có cầu thang và nói \"không rõ\" khi nguồn không cho biết có thang máy hay không.",
+  "familyFares": "Giá vé trẻ em và độ tuổi miễn phí khác nhau theo nhà khai thác. {name} ghi giá vé trẻ em là ước tính trừ khi cô ấy đưa ra nguồn."
 }

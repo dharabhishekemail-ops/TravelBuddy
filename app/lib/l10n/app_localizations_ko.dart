@@ -2705,4 +2705,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyExportFailed => '파일을 만들지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get familyTitle => '가족 여행';
+
+  @override
+  String get familySubtitle => '근처 화장실, 기저귀 교환대, 수유실';
+
+  @override
+  String get familyIntro =>
+      '각 버튼은 지도 앱에서 주변 장소를 엽니다. 영업시간, 접근성, 리뷰는 지도 앱에 표시된 대로이니 거기서 확인하세요.';
+
+  @override
+  String get familyOpensMaps => '주변을 지도 앱에서 열기';
+
+  @override
+  String get familyToilets => '화장실';
+
+  @override
+  String get familyChanging => '기저귀 교환실';
+
+  @override
+  String get familyNursing => '수유실';
+
+  @override
+  String get familyPharmacy => '약국';
+
+  @override
+  String get familyPlayground => '놀이터';
+
+  @override
+  String get familyFood => '아이와 함께 식사하기 좋은 곳';
+
+  @override
+  String familyStroller(String name) {
+    return '유모차와 함께라면 $name에게 경로를 물어보세요. 계단만 있는 역이나 경로를 알려 주고, 정보에 엘리베이터 여부가 없으면 \"알 수 없음\"이라고 말합니다.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return '어린이 요금과 무료 나이는 운영사마다 다릅니다. $name은(는) 출처를 보여 주지 않는 한 어린이 요금을 추정치로 표시합니다.';
+  }
 }

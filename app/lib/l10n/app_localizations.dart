@@ -4703,6 +4703,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file could not be made. Try again.'**
   String get privacyExportFailed;
+
+  /// Title of the page for travelling with children: toilets, baby changing and more nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Family needs'**
+  String get familyTitle;
+
+  /// Under the Family needs row on the Help page.
+  ///
+  /// In en, this message translates to:
+  /// **'Toilets, baby changing, nursing rooms nearby'**
+  String get familySubtitle;
+
+  /// Top of the Family needs page.
+  ///
+  /// In en, this message translates to:
+  /// **'Each button opens your maps app at what is near you. Opening hours, access and reviews are as the maps app shows them; check them there.'**
+  String get familyIntro;
+
+  /// Under each family need button.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens your maps app nearby'**
+  String get familyOpensMaps;
+
+  /// Public toilets nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Toilets'**
+  String get familyToilets;
+
+  /// A room to change a baby's nappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby-changing room'**
+  String get familyChanging;
+
+  /// A room for breastfeeding or feeding a baby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursing room'**
+  String get familyNursing;
+
+  /// A chemist's shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get familyPharmacy;
+
+  /// An outdoor play area for children.
+  ///
+  /// In en, this message translates to:
+  /// **'Playground'**
+  String get familyPlayground;
+
+  /// Restaurants suitable for children.
+  ///
+  /// In en, this message translates to:
+  /// **'Family-friendly places to eat'**
+  String get familyFood;
+
+  /// Note on the Family needs page. {name} is the guide's name.
+  ///
+  /// In en, this message translates to:
+  /// **'With a stroller: ask {name} for a route. She flags a station or route with stairs only, and says \"not known\" when the source does not say whether there is a lift.'**
+  String familyStroller(String name);
+
+  /// Note on the Family needs page. {name} is the guide's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Child fares and free ages differ by operator. {name} marks a child fare as an estimate unless she shows its source.'**
+  String familyFares(String name);
 }
 
 class _AppLocalizationsDelegate

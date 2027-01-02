@@ -762,5 +762,17 @@
   "privacyExport": "Verilerimi dışa aktar",
   "privacyExportText": "Gezilerinizi, yol arkadaşlarınızı, cüzdanınızı, çocuk kartlarını, yolculukları, ilaçları ve {name} adlı rehberin hatırladıklarını fotoğraflarıyla birlikte içeren bir dosya. Nereye kaydedeceğinizi veya göndereceğinizi siz seçersiniz; TravelBuddy onu hiçbir yere göndermez.",
   "privacyExportSubject": "TravelBuddy verilerim",
-  "privacyExportFailed": "Dosya oluşturulamadı. Tekrar deneyin."
+  "privacyExportFailed": "Dosya oluşturulamadı. Tekrar deneyin.",
+  "familyTitle": "Aile ihtiyaçları",
+  "familySubtitle": "Yakındaki tuvalet, bebek bakım ve emzirme odaları",
+  "familyIntro": "Her düğme harita uygulamanızı yakınınızdakilerle açar. Çalışma saatleri, erişim ve yorumlar harita uygulamasının gösterdiği gibidir; orada kontrol edin.",
+  "familyOpensMaps": "Harita uygulamanızı yakında açar",
+  "familyToilets": "Tuvalet",
+  "familyChanging": "Bebek bakım odası",
+  "familyNursing": "Emzirme odası",
+  "familyPharmacy": "Eczane",
+  "familyPlayground": "Oyun parkı",
+  "familyFood": "Aileye uygun yemek yerleri",
+  "familyStroller": "Bebek arabasıyla: {name} adlı rehberden rota isteyin. Yalnızca merdiveni olan istasyon veya rotaları belirtir, kaynak asansör olup olmadığını söylemiyorsa \"bilinmiyor\" der.",
+  "familyFares": "Çocuk ücretleri ve ücretsiz yaşlar işletmeciye göre değişir. {name} kaynağını göstermediği sürece çocuk ücretini tahmin olarak belirtir."
 }

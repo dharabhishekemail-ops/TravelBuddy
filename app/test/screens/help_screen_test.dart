@@ -173,6 +173,8 @@ void main() {
     expect(dialled, [Uri(scheme: 'tel', path: '118')]);
     dialled.clear();
 
+    await tester.ensureVisible(find.byKey(const Key('help-call-119')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('help-call-119')));
     expect(dialled, [Uri(scheme: 'tel', path: '119')]);
     // Red belongs to emergencies: the call buttons use it.

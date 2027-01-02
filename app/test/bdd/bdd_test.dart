@@ -23,6 +23,7 @@ import 'package:travelbuddy/medication/medication_screens.dart';
 import 'package:travelbuddy/registry/coverage_screen.dart';
 import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/screens/companion_screen.dart';
+import 'package:travelbuddy/screens/family_screen.dart';
 import 'package:travelbuddy/screens/help_screen.dart';
 import 'package:travelbuddy/screens/settings_screen.dart';
 import 'package:travelbuddy/screens/trip_screen.dart';

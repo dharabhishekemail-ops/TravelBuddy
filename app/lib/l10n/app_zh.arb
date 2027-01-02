@@ -762,5 +762,17 @@
   "privacyExport": "导出我的数据",
   "privacyExportText": "一个文件，包含你的行程、同行者、票夹、儿童卡、乘车记录、药品以及{name}记住的内容，并附照片。由你选择保存或发送到哪里；TravelBuddy 不会把它发送到任何地方。",
   "privacyExportSubject": "我的 TravelBuddy 数据",
-  "privacyExportFailed": "无法生成文件，请重试。"
+  "privacyExportFailed": "无法生成文件，请重试。",
+  "familyTitle": "亲子需求",
+  "familySubtitle": "附近的厕所、母婴室、哺乳室",
+  "familyIntro": "每个按钮都会在地图应用中打开你附近的地点。营业时间、无障碍情况和评价以地图应用显示为准，请在那里确认。",
+  "familyOpensMaps": "在地图应用中打开附近",
+  "familyToilets": "厕所",
+  "familyChanging": "婴儿换尿布室",
+  "familyNursing": "哺乳室",
+  "familyPharmacy": "药店",
+  "familyPlayground": "游乐场",
+  "familyFood": "适合带孩子的餐厅",
+  "familyStroller": "推婴儿车出行：请让{name}规划路线。她会提醒只有楼梯的车站或路线；如果来源没说明有没有电梯，她会说“不清楚”。",
+  "familyFares": "儿童票价和免票年龄因运营方而异。除非{name}给出来源，否则她会把儿童票价标为估计。"
 }

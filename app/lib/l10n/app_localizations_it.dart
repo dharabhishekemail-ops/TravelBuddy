@@ -2801,4 +2801,45 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'Impossibile creare il file. Riprova.';
+
+  @override
+  String get familyTitle => 'Per le famiglie';
+
+  @override
+  String get familySubtitle => 'Bagni, fasciatoi e sale allattamento vicino';
+
+  @override
+  String get familyIntro =>
+      'Ogni pulsante apre la tua app di mappe su ciò che hai vicino. Orari, accessi e recensioni sono quelli mostrati dall\'app di mappe; verificali lì.';
+
+  @override
+  String get familyOpensMaps => 'Apre la tua app di mappe qui vicino';
+
+  @override
+  String get familyToilets => 'Bagni';
+
+  @override
+  String get familyChanging => 'Fasciatoio';
+
+  @override
+  String get familyNursing => 'Sala allattamento';
+
+  @override
+  String get familyPharmacy => 'Farmacia';
+
+  @override
+  String get familyPlayground => 'Parco giochi';
+
+  @override
+  String get familyFood => 'Dove mangiare in famiglia';
+
+  @override
+  String familyStroller(String name) {
+    return 'Con il passeggino: chiedi a $name un percorso. Segnala una stazione o un percorso con sole scale e dice \"non noto\" quando la fonte non dice se c\'è un ascensore.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Tariffe ridotte per bambini ed età gratuite cambiano secondo l\'operatore. $name indica una tariffa bambini come stima, a meno che ne mostri la fonte.';
+  }
 }

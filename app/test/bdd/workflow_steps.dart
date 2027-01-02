@@ -1426,6 +1426,69 @@ final workflowSteps = <StepDef>[
       expect(shown, hasLength(5));
     },
   ),
+  // KID-03: family needs.  Lina's rule sends her to help.family; the page
+  // lists the same needs, each opening the maps app, which is the source.
+  StepDef(RegExp(r'''^I ask Lina "Where's a baby-changing room\?"$'''), (
+    t,
+    a,
+  ) async {
+    final rules = _linaRules();
+    expect(rules, contains('baby-changing'));
+    expect(rules, contains('call help.family'));
+    expect(rules, contains('Do not name such a place from memory'));
+    w.liveFacts = await _liveCall(t, 'help.family', const {});
+    await t.pumpAndSettle();
+  }),
+  StepDef(
+    RegExp(r'^the family page opens with the same list Lina was given$'),
+    (t, a) async {
+      expect(w.liveFacts!['status'], 'done');
+      expect(find.byType(FamilyScreen), findsOneWidget);
+      final l = lookupAppLocalizations(const Locale('en'));
+      final given = [
+        for (final n in ((w.liveFacts!['facts']! as Map)['needs']! as List))
+          (n as Map)['label'],
+      ];
+      expect(given, [
+        for (final (id, _, _) in familyNeeds) familyNeedLabel(l, id),
+      ]);
+      for (final (id, _, _) in familyNeeds) {
+        await _show(t, Key('family-$id'));
+        expect(
+          find.descendant(
+            of: find.byKey(Key('family-$id')),
+            matching: find.text(familyNeedLabel(l, id)),
+          ),
+          findsOneWidget,
+        );
+      }
+    },
+  ),
+  StepDef(
+    RegExp(
+      r"^the baby-changing room is one tap away, in the phone's maps app$",
+    ),
+    (t, a) async {
+      await _tap(t, const Key('family-changing'));
+      final u = Uri.parse(w.launcher.opened.last);
+      expect(u.host, 'www.google.com');
+      expect(u.queryParameters['query'], 'baby changing room');
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^a stairs-only route is flagged and child fares are called estimates$',
+    ),
+    (t, a) async {
+      final rules = _linaRules();
+      expect(rules, contains('stairs only'));
+      expect(rules, contains('"not known"'));
+      expect(rules, contains('estimates unless you show their source'));
+      await _show(t, const Key('family-fares'));
+      expect(find.textContaining('stairs only'), findsOneWidget);
+      expect(find.textContaining('as an estimate unless'), findsOneWidget);
+    },
+  ),
   StepDef(
     RegExp(
       r"^the nearest police station is one tap away, in the phone's maps app$",

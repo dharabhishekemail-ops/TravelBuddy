@@ -2838,4 +2838,46 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacyExportFailed =>
       'Не удалось создать файл. Попробуйте ещё раз.';
+
+  @override
+  String get familyTitle => 'Для семьи';
+
+  @override
+  String get familySubtitle =>
+      'Туалеты, пеленальные и комнаты матери и ребёнка рядом';
+
+  @override
+  String get familyIntro =>
+      'Каждая кнопка открывает ваше приложение карт на том, что рядом. Часы работы, доступ и отзывы — такие, как показывает приложение карт; проверьте их там.';
+
+  @override
+  String get familyOpensMaps => 'Открывает карты рядом с вами';
+
+  @override
+  String get familyToilets => 'Туалеты';
+
+  @override
+  String get familyChanging => 'Пеленальная комната';
+
+  @override
+  String get familyNursing => 'Комната для кормления';
+
+  @override
+  String get familyPharmacy => 'Аптека';
+
+  @override
+  String get familyPlayground => 'Детская площадка';
+
+  @override
+  String get familyFood => 'Где поесть с детьми';
+
+  @override
+  String familyStroller(String name) {
+    return 'С коляской: спросите маршрут — $name предупредит о станции или пути только с лестницами и скажет «неизвестно», если источник не говорит, есть ли лифт.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Детские тарифы и возраст бесплатного проезда зависят от перевозчика. $name помечает детский тариф как оценку, если не показывает источник.';
+  }
 }

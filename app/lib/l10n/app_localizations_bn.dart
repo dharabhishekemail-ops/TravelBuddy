@@ -2771,4 +2771,46 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'ফাইলটি তৈরি করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get familyTitle => 'পরিবারের প্রয়োজন';
+
+  @override
+  String get familySubtitle =>
+      'কাছের শৌচাগার, শিশুর ডায়াপার বদলের ও দুগ্ধদানের ঘর';
+
+  @override
+  String get familyIntro =>
+      'প্রতিটি বোতাম আপনার ম্যাপ অ্যাপে কাছের জায়গা খোলে। খোলার সময়, প্রবেশের সুবিধা ও রিভিউ ম্যাপ অ্যাপ যেমন দেখায় তেমনই; সেখানে মিলিয়ে নিন।';
+
+  @override
+  String get familyOpensMaps => 'কাছাকাছি ম্যাপ অ্যাপ খোলে';
+
+  @override
+  String get familyToilets => 'শৌচাগার';
+
+  @override
+  String get familyChanging => 'শিশুর ডায়াপার বদলের ঘর';
+
+  @override
+  String get familyNursing => 'দুগ্ধদানের ঘর';
+
+  @override
+  String get familyPharmacy => 'ফার্মেসি';
+
+  @override
+  String get familyPlayground => 'খেলার মাঠ';
+
+  @override
+  String get familyFood => 'পরিবার নিয়ে খাওয়ার জায়গা';
+
+  @override
+  String familyStroller(String name) {
+    return 'স্ট্রলার নিয়ে: $name-কে পথ জিজ্ঞেস করুন। শুধু সিঁড়ি আছে এমন স্টেশন বা পথ হলে সে জানায়, আর উৎসে লিফটের কথা না থাকলে \"জানা নেই\" বলে।';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'শিশুদের ভাড়া ও বিনা ভাড়ার বয়স অপারেটর অনুযায়ী আলাদা। উৎস না দেখালে $name শিশুদের ভাড়াকে আনুমানিক বলে চিহ্নিত করে।';
+  }
 }

@@ -762,5 +762,17 @@
   "privacyExport": "Meine Daten exportieren",
   "privacyExportText": "Eine Datei mit deinen Reisen, Mitreisenden, Wallet, Kinderkarten, Fahrten, Medikamenten und dem, was {name} sich merkt, samt Fotos. Du entscheidest, wo du sie speicherst oder hinschickst; TravelBuddy sendet sie nirgendwohin.",
   "privacyExportSubject": "Meine TravelBuddy-Daten",
-  "privacyExportFailed": "Die Datei konnte nicht erstellt werden. Versuche es noch einmal."
+  "privacyExportFailed": "Die Datei konnte nicht erstellt werden. Versuche es noch einmal.",
+  "familyTitle": "Für Familien",
+  "familySubtitle": "Toiletten, Wickelräume, Stillräume in der Nähe",
+  "familyIntro": "Jede Schaltfläche öffnet deine Karten-App bei dem, was in deiner Nähe ist. Öffnungszeiten, Zugang und Bewertungen stammen aus der Karten-App; prüfe sie dort.",
+  "familyOpensMaps": "Öffnet deine Karten-App in der Nähe",
+  "familyToilets": "Toiletten",
+  "familyChanging": "Wickelraum",
+  "familyNursing": "Stillraum",
+  "familyPharmacy": "Apotheke",
+  "familyPlayground": "Spielplatz",
+  "familyFood": "Familienfreundlich essen",
+  "familyStroller": "Mit Kinderwagen: Frag {name} nach einer Route. Sie weist auf Bahnhöfe oder Wege nur mit Treppen hin und sagt „nicht bekannt“, wenn die Quelle nicht sagt, ob es einen Aufzug gibt.",
+  "familyFares": "Kinderpreise und Freialter sind je nach Betreiber verschieden. {name} kennzeichnet einen Kinderpreis als Schätzung, wenn sie keine Quelle zeigt."
 }

@@ -2818,4 +2818,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'تعذّر إنشاء الملف. حاول مرة أخرى.';
+
+  @override
+  String get familyTitle => 'احتياجات العائلة';
+
+  @override
+  String get familySubtitle =>
+      'دورات مياه وغرف تغيير الحفاضات وغرف الرضاعة بالقرب منك';
+
+  @override
+  String get familyIntro =>
+      'كل زر يفتح تطبيق الخرائط على ما هو قريب منك. ساعات العمل وسهولة الوصول والتقييمات كما يعرضها تطبيق الخرائط؛ تحقّق منها هناك.';
+
+  @override
+  String get familyOpensMaps => 'يفتح تطبيق الخرائط بالقرب منك';
+
+  @override
+  String get familyToilets => 'دورات المياه';
+
+  @override
+  String get familyChanging => 'غرفة تغيير الحفاضات';
+
+  @override
+  String get familyNursing => 'غرفة الرضاعة';
+
+  @override
+  String get familyPharmacy => 'صيدلية';
+
+  @override
+  String get familyPlayground => 'ملعب أطفال';
+
+  @override
+  String get familyFood => 'أماكن طعام مناسبة للعائلات';
+
+  @override
+  String familyStroller(String name) {
+    return 'مع عربة أطفال: اطلب من $name مسارًا. تنبّهك إلى محطة أو مسار فيه درج فقط، وتقول «غير معروف» عندما لا يذكر المصدر وجود مصعد.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'تختلف أسعار الأطفال وأعمار الإعفاء حسب المشغّل. تعرض $name سعر الطفل على أنه تقدير ما لم تُظهر مصدره.';
+  }
 }

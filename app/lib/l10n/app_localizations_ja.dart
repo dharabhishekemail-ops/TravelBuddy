@@ -2695,4 +2695,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'ファイルを作成できませんでした。もう一度お試しください。';
+
+  @override
+  String get familyTitle => '家族向け';
+
+  @override
+  String get familySubtitle => '近くのトイレ、おむつ替え、授乳室';
+
+  @override
+  String get familyIntro =>
+      '各ボタンで地図アプリが開き、近くの場所を表示します。営業時間、アクセス、レビューは地図アプリの表示どおりです。そちらで確認してください。';
+
+  @override
+  String get familyOpensMaps => '近くを地図アプリで開く';
+
+  @override
+  String get familyToilets => 'トイレ';
+
+  @override
+  String get familyChanging => 'おむつ替えスペース';
+
+  @override
+  String get familyNursing => '授乳室';
+
+  @override
+  String get familyPharmacy => '薬局';
+
+  @override
+  String get familyPlayground => '公園・遊び場';
+
+  @override
+  String get familyFood => '子ども連れで食事できる店';
+
+  @override
+  String familyStroller(String name) {
+    return 'ベビーカーの場合：$nameにルートを聞いてください。階段しかない駅やルートを知らせ、エレベーターの有無が情報源にないときは「不明」と伝えます。';
+  }
+
+  @override
+  String familyFares(String name) {
+    return '子ども運賃や無料になる年齢は事業者によって異なります。$nameは出典を示さない限り、子ども運賃を目安として表示します。';
+  }
 }

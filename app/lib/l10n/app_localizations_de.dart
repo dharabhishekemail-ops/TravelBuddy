@@ -2807,4 +2807,45 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get privacyExportFailed =>
       'Die Datei konnte nicht erstellt werden. Versuche es noch einmal.';
+
+  @override
+  String get familyTitle => 'Für Familien';
+
+  @override
+  String get familySubtitle => 'Toiletten, Wickelräume, Stillräume in der Nähe';
+
+  @override
+  String get familyIntro =>
+      'Jede Schaltfläche öffnet deine Karten-App bei dem, was in deiner Nähe ist. Öffnungszeiten, Zugang und Bewertungen stammen aus der Karten-App; prüfe sie dort.';
+
+  @override
+  String get familyOpensMaps => 'Öffnet deine Karten-App in der Nähe';
+
+  @override
+  String get familyToilets => 'Toiletten';
+
+  @override
+  String get familyChanging => 'Wickelraum';
+
+  @override
+  String get familyNursing => 'Stillraum';
+
+  @override
+  String get familyPharmacy => 'Apotheke';
+
+  @override
+  String get familyPlayground => 'Spielplatz';
+
+  @override
+  String get familyFood => 'Familienfreundlich essen';
+
+  @override
+  String familyStroller(String name) {
+    return 'Mit Kinderwagen: Frag $name nach einer Route. Sie weist auf Bahnhöfe oder Wege nur mit Treppen hin und sagt „nicht bekannt“, wenn die Quelle nicht sagt, ob es einen Aufzug gibt.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Kinderpreise und Freialter sind je nach Betreiber verschieden. $name kennzeichnet einen Kinderpreis als Schätzung, wenn sie keine Quelle zeigt.';
+  }
 }

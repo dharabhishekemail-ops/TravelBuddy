@@ -2776,4 +2776,46 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'Không tạo được tệp. Hãy thử lại.';
+
+  @override
+  String get familyTitle => 'Nhu cầu gia đình';
+
+  @override
+  String get familySubtitle =>
+      'Nhà vệ sinh, phòng thay tã, phòng cho con bú gần bạn';
+
+  @override
+  String get familyIntro =>
+      'Mỗi nút mở ứng dụng bản đồ tại những nơi gần bạn. Giờ mở cửa, lối đi và đánh giá theo ứng dụng bản đồ hiển thị; hãy kiểm tra ở đó.';
+
+  @override
+  String get familyOpensMaps => 'Mở ứng dụng bản đồ gần bạn';
+
+  @override
+  String get familyToilets => 'Nhà vệ sinh';
+
+  @override
+  String get familyChanging => 'Phòng thay tã';
+
+  @override
+  String get familyNursing => 'Phòng cho con bú';
+
+  @override
+  String get familyPharmacy => 'Nhà thuốc';
+
+  @override
+  String get familyPlayground => 'Sân chơi';
+
+  @override
+  String get familyFood => 'Quán ăn phù hợp gia đình';
+
+  @override
+  String familyStroller(String name) {
+    return 'Đi cùng xe đẩy: hãy nhờ $name tìm đường. Cô ấy báo ga hoặc lối đi chỉ có cầu thang và nói \"không rõ\" khi nguồn không cho biết có thang máy hay không.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Giá vé trẻ em và độ tuổi miễn phí khác nhau theo nhà khai thác. $name ghi giá vé trẻ em là ước tính trừ khi cô ấy đưa ra nguồn.';
+  }
 }

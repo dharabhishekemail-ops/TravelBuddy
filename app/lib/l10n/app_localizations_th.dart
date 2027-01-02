@@ -2763,4 +2763,45 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'สร้างไฟล์ไม่สำเร็จ ลองอีกครั้ง';
+
+  @override
+  String get familyTitle => 'สำหรับครอบครัว';
+
+  @override
+  String get familySubtitle => 'ห้องน้ำ ห้องเปลี่ยนผ้าอ้อม ห้องให้นมใกล้คุณ';
+
+  @override
+  String get familyIntro =>
+      'แต่ละปุ่มจะเปิดแอปแผนที่ไปยังสถานที่ใกล้คุณ เวลาเปิด การเข้าถึง และรีวิวเป็นไปตามที่แอปแผนที่แสดง โปรดตรวจสอบที่นั่น';
+
+  @override
+  String get familyOpensMaps => 'เปิดแอปแผนที่ใกล้คุณ';
+
+  @override
+  String get familyToilets => 'ห้องน้ำ';
+
+  @override
+  String get familyChanging => 'ห้องเปลี่ยนผ้าอ้อม';
+
+  @override
+  String get familyNursing => 'ห้องให้นม';
+
+  @override
+  String get familyPharmacy => 'ร้านขายยา';
+
+  @override
+  String get familyPlayground => 'สนามเด็กเล่น';
+
+  @override
+  String get familyFood => 'ร้านอาหารที่เหมาะกับครอบครัว';
+
+  @override
+  String familyStroller(String name) {
+    return 'ถ้ามีรถเข็นเด็ก: ขอเส้นทางจาก$name เธอจะบอกสถานีหรือเส้นทางที่มีแต่บันได และบอกว่า \"ไม่ทราบ\" เมื่อแหล่งข้อมูลไม่ระบุว่ามีลิฟต์หรือไม่';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'ค่าโดยสารเด็กและอายุที่ไม่ต้องเสียค่าโดยสารแตกต่างกันตามผู้ให้บริการ $nameจะระบุค่าโดยสารเด็กว่าเป็นค่าประมาณ เว้นแต่จะแสดงแหล่งที่มา';
+  }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../screens/family_screen.dart';
 import '../screens/lost_screen.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -219,6 +220,8 @@ class _HomeShellState extends State<HomeShell> {
           push(const HereScreen());
         case AppScreen.lost:
           push(const LostScreen());
+        case AppScreen.family:
+          push(const FamilyScreen());
         case AppScreen.directions:
           push(const DirectionsScreen());
         case AppScreen.place:

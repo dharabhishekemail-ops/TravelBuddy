@@ -2790,4 +2790,45 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'फ़ाइल नहीं बन सकी। फिर से कोशिश करें।';
+
+  @override
+  String get familyTitle => 'परिवार की ज़रूरतें';
+
+  @override
+  String get familySubtitle => 'पास में शौचालय, बेबी चेंजिंग और नर्सिंग रूम';
+
+  @override
+  String get familyIntro =>
+      'हर बटन आपके मैप ऐप में आपके पास की जगहें खोलता है। खुलने का समय, पहुँच और समीक्षाएँ वैसी ही हैं जैसी मैप ऐप दिखाता है; वहीं जाँच लें।';
+
+  @override
+  String get familyOpensMaps => 'पास में मैप ऐप खोलता है';
+
+  @override
+  String get familyToilets => 'शौचालय';
+
+  @override
+  String get familyChanging => 'बेबी चेंजिंग रूम';
+
+  @override
+  String get familyNursing => 'नर्सिंग रूम';
+
+  @override
+  String get familyPharmacy => 'दवा की दुकान';
+
+  @override
+  String get familyPlayground => 'खेल का मैदान';
+
+  @override
+  String get familyFood => 'परिवार के साथ खाने की जगहें';
+
+  @override
+  String familyStroller(String name) {
+    return 'स्ट्रोलर के साथ: $name से रास्ता पूछें। वह केवल सीढ़ियों वाले स्टेशन या रास्ते के बारे में बताती है, और जब स्रोत में लिफ़्ट की जानकारी न हो तो \"पता नहीं\" कहती है।';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'बच्चों का किराया और मुफ़्त उम्र ऑपरेटर के अनुसार अलग होती है। जब तक $name स्रोत न दिखाए, वह बच्चों के किराये को अनुमान बताती है।';
+  }
 }

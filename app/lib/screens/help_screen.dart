@@ -8,6 +8,7 @@ import '../kids/child_card_book.dart';
 import '../kids/child_card_screens.dart';
 import '../l10n/app_localizations.dart';
 import '../medication/medication_screens.dart';
+import 'family_screen.dart';
 import 'lost_screen.dart';
 import '../registry/dial.dart';
 import '../registry/extra_numbers_view.dart';
@@ -90,6 +91,13 @@ class _HelpScreenState extends State<HelpScreen> {
               title: l.lostTitle,
               subtitle: l.lostSubtitle,
               onTap: () => _push(const LostScreen()),
+            ),
+            TbRow(
+              key: const Key('help-family'),
+              icon: Icons.family_restroom_outlined,
+              title: l.familyTitle,
+              subtitle: l.familySubtitle,
+              onTap: () => _push(const FamilyScreen()),
             ),
             TbRow(
               key: const Key('help-medication'),

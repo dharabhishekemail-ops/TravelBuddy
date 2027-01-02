@@ -762,5 +762,17 @@
   "privacyExport": "Esporta i miei dati",
   "privacyExportText": "Un file con i tuoi viaggi, viaggiatori, portafoglio, schede dei bambini, corse, medicinali e ciò che {name} ricorda, con le foto. Scegli tu dove salvarlo o inviarlo; TravelBuddy non lo invia da nessuna parte.",
   "privacyExportSubject": "I miei dati di TravelBuddy",
-  "privacyExportFailed": "Impossibile creare il file. Riprova."
+  "privacyExportFailed": "Impossibile creare il file. Riprova.",
+  "familyTitle": "Per le famiglie",
+  "familySubtitle": "Bagni, fasciatoi e sale allattamento vicino",
+  "familyIntro": "Ogni pulsante apre la tua app di mappe su ciò che hai vicino. Orari, accessi e recensioni sono quelli mostrati dall'app di mappe; verificali lì.",
+  "familyOpensMaps": "Apre la tua app di mappe qui vicino",
+  "familyToilets": "Bagni",
+  "familyChanging": "Fasciatoio",
+  "familyNursing": "Sala allattamento",
+  "familyPharmacy": "Farmacia",
+  "familyPlayground": "Parco giochi",
+  "familyFood": "Dove mangiare in famiglia",
+  "familyStroller": "Con il passeggino: chiedi a {name} un percorso. Segnala una stazione o un percorso con sole scale e dice \"non noto\" quando la fonte non dice se c'è un ascensore.",
+  "familyFares": "Tariffe ridotte per bambini ed età gratuite cambiano secondo l'operatore. {name} indica una tariffa bambini come stima, a meno che ne mostri la fonte."
 }

@@ -29,6 +29,7 @@
             "country",
             "here",
             "lost",
+            "family",
             "directions",
             "place",
             "flights",
@@ -282,6 +283,15 @@
   {
     "name": "help.lost",
     "description": "When the traveler has lost a wallet, bank cards or a passport: opens the steps on the screen and returns them in order.  Give them one at a time, in this order; the screen shows the same list.  The nearest police station: the page's button opens the phone's maps app; do not name one from memory.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "help.family",
+    "description": "When the traveler needs toilets, a baby-changing or nursing room, a pharmacy, a playground or family-friendly food nearby: opens the family page, where each button opens the phone's maps app at that category near them.  Do not name a place from memory; say which button to tap.  With a stroller: flag a route or station with stairs only, and say \"not known\" when the source does not say whether there is a lift or step-free access.  Child fares and free ages: call them estimates unless a source is shown.",
     "parameters": {
       "type": "object",
       "properties": {},

@@ -2669,6 +2669,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyExportFailed => '无法生成文件，请重试。';
+
+  @override
+  String get familyTitle => '亲子需求';
+
+  @override
+  String get familySubtitle => '附近的厕所、母婴室、哺乳室';
+
+  @override
+  String get familyIntro =>
+      '每个按钮都会在地图应用中打开你附近的地点。营业时间、无障碍情况和评价以地图应用显示为准，请在那里确认。';
+
+  @override
+  String get familyOpensMaps => '在地图应用中打开附近';
+
+  @override
+  String get familyToilets => '厕所';
+
+  @override
+  String get familyChanging => '婴儿换尿布室';
+
+  @override
+  String get familyNursing => '哺乳室';
+
+  @override
+  String get familyPharmacy => '药店';
+
+  @override
+  String get familyPlayground => '游乐场';
+
+  @override
+  String get familyFood => '适合带孩子的餐厅';
+
+  @override
+  String familyStroller(String name) {
+    return '推婴儿车出行：请让$name规划路线。她会提醒只有楼梯的车站或路线；如果来源没说明有没有电梯，她会说“不清楚”。';
+  }
+
+  @override
+  String familyFares(String name) {
+    return '儿童票价和免票年龄因运营方而异。除非$name给出来源，否则她会把儿童票价标为估计。';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5335,4 +5376,45 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get privacyExportFailed => '無法產生檔案，請再試一次。';
+
+  @override
+  String get familyTitle => '親子需求';
+
+  @override
+  String get familySubtitle => '附近的廁所、尿布台、哺乳室';
+
+  @override
+  String get familyIntro =>
+      '每個按鈕都會在地圖 App 中打開你附近的地點。營業時間、無障礙情況和評論以地圖 App 顯示為準，請在那裡確認。';
+
+  @override
+  String get familyOpensMaps => '在地圖 App 中打開附近';
+
+  @override
+  String get familyToilets => '廁所';
+
+  @override
+  String get familyChanging => '尿布台';
+
+  @override
+  String get familyNursing => '哺乳室';
+
+  @override
+  String get familyPharmacy => '藥局';
+
+  @override
+  String get familyPlayground => '遊樂場';
+
+  @override
+  String get familyFood => '適合帶孩子的餐廳';
+
+  @override
+  String familyStroller(String name) {
+    return '推嬰兒車出行：請讓$name規劃路線。她會提醒只有樓梯的車站或路線；如果來源沒說明有沒有電梯，她會說「不清楚」。';
+  }
+
+  @override
+  String familyFares(String name) {
+    return '兒童票價和免票年齡因營運者而異。除非$name給出來源，否則她會把兒童票價標為估計。';
+  }
 }

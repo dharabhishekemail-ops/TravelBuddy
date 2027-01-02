@@ -2806,4 +2806,45 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacyExportFailed =>
       'No se pudo crear el archivo. Inténtalo de nuevo.';
+
+  @override
+  String get familyTitle => 'Necesidades familiares';
+
+  @override
+  String get familySubtitle => 'Baños, cambiadores y salas de lactancia cerca';
+
+  @override
+  String get familyIntro =>
+      'Cada botón abre tu app de mapas en lo que tienes cerca. Horarios, accesos y reseñas son los que muestra la app de mapas; compruébalos allí.';
+
+  @override
+  String get familyOpensMaps => 'Abre tu app de mapas cerca';
+
+  @override
+  String get familyToilets => 'Baños';
+
+  @override
+  String get familyChanging => 'Cambiador de bebés';
+
+  @override
+  String get familyNursing => 'Sala de lactancia';
+
+  @override
+  String get familyPharmacy => 'Farmacia';
+
+  @override
+  String get familyPlayground => 'Parque infantil';
+
+  @override
+  String get familyFood => 'Sitios para comer en familia';
+
+  @override
+  String familyStroller(String name) {
+    return 'Con carrito: pide a $name una ruta. Avisa de una estación o ruta solo con escaleras y dice «no se sabe» cuando la fuente no indica si hay ascensor.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Las tarifas infantiles y las edades gratuitas varían según el operador. $name marca una tarifa infantil como estimación salvo que muestre su fuente.';
+  }
 }

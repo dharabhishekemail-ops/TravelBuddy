@@ -2786,4 +2786,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'Dosya oluşturulamadı. Tekrar deneyin.';
+
+  @override
+  String get familyTitle => 'Aile ihtiyaçları';
+
+  @override
+  String get familySubtitle =>
+      'Yakındaki tuvalet, bebek bakım ve emzirme odaları';
+
+  @override
+  String get familyIntro =>
+      'Her düğme harita uygulamanızı yakınınızdakilerle açar. Çalışma saatleri, erişim ve yorumlar harita uygulamasının gösterdiği gibidir; orada kontrol edin.';
+
+  @override
+  String get familyOpensMaps => 'Harita uygulamanızı yakında açar';
+
+  @override
+  String get familyToilets => 'Tuvalet';
+
+  @override
+  String get familyChanging => 'Bebek bakım odası';
+
+  @override
+  String get familyNursing => 'Emzirme odası';
+
+  @override
+  String get familyPharmacy => 'Eczane';
+
+  @override
+  String get familyPlayground => 'Oyun parkı';
+
+  @override
+  String get familyFood => 'Aileye uygun yemek yerleri';
+
+  @override
+  String familyStroller(String name) {
+    return 'Bebek arabasıyla: $name adlı rehberden rota isteyin. Yalnızca merdiveni olan istasyon veya rotaları belirtir, kaynak asansör olup olmadığını söylemiyorsa \"bilinmiyor\" der.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Çocuk ücretleri ve ücretsiz yaşlar işletmeciye göre değişir. $name kaynağını göstermediği sürece çocuk ücretini tahmin olarak belirtir.';
+  }
 }

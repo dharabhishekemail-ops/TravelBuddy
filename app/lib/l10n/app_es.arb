@@ -762,5 +762,17 @@
   "privacyExport": "Exportar mis datos",
   "privacyExportText": "Un archivo con tus viajes, viajeros, cartera, tarjetas infantiles, trayectos, medicamentos y lo que {name} recuerda, con sus fotos. Tú eliges dónde guardarlo o enviarlo; TravelBuddy no lo envía a ningún sitio.",
   "privacyExportSubject": "Mis datos de TravelBuddy",
-  "privacyExportFailed": "No se pudo crear el archivo. Inténtalo de nuevo."
+  "privacyExportFailed": "No se pudo crear el archivo. Inténtalo de nuevo.",
+  "familyTitle": "Necesidades familiares",
+  "familySubtitle": "Baños, cambiadores y salas de lactancia cerca",
+  "familyIntro": "Cada botón abre tu app de mapas en lo que tienes cerca. Horarios, accesos y reseñas son los que muestra la app de mapas; compruébalos allí.",
+  "familyOpensMaps": "Abre tu app de mapas cerca",
+  "familyToilets": "Baños",
+  "familyChanging": "Cambiador de bebés",
+  "familyNursing": "Sala de lactancia",
+  "familyPharmacy": "Farmacia",
+  "familyPlayground": "Parque infantil",
+  "familyFood": "Sitios para comer en familia",
+  "familyStroller": "Con carrito: pide a {name} una ruta. Avisa de una estación o ruta solo con escaleras y dice «no se sabe» cuando la fuente no indica si hay ascensor.",
+  "familyFares": "Las tarifas infantiles y las edades gratuitas varían según el operador. {name} marca una tarifa infantil como estimación salvo que muestre su fuente."
 }

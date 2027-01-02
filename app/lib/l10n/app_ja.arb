@@ -762,5 +762,17 @@
   "privacyExport": "データを書き出す",
   "privacyExportText": "旅行、同行者、ウォレット、子どもカード、乗車記録、薬、{name}が覚えていることを写真とともに1つのファイルにします。保存先や送り先はあなたが選びます。TravelBuddyはどこにも送信しません。",
   "privacyExportSubject": "TravelBuddyのデータ",
-  "privacyExportFailed": "ファイルを作成できませんでした。もう一度お試しください。"
+  "privacyExportFailed": "ファイルを作成できませんでした。もう一度お試しください。",
+  "familyTitle": "家族向け",
+  "familySubtitle": "近くのトイレ、おむつ替え、授乳室",
+  "familyIntro": "各ボタンで地図アプリが開き、近くの場所を表示します。営業時間、アクセス、レビューは地図アプリの表示どおりです。そちらで確認してください。",
+  "familyOpensMaps": "近くを地図アプリで開く",
+  "familyToilets": "トイレ",
+  "familyChanging": "おむつ替えスペース",
+  "familyNursing": "授乳室",
+  "familyPharmacy": "薬局",
+  "familyPlayground": "公園・遊び場",
+  "familyFood": "子ども連れで食事できる店",
+  "familyStroller": "ベビーカーの場合：{name}にルートを聞いてください。階段しかない駅やルートを知らせ、エレベーターの有無が情報源にないときは「不明」と伝えます。",
+  "familyFares": "子ども運賃や無料になる年齢は事業者によって異なります。{name}は出典を示さない限り、子ども運賃を目安として表示します。"
 }

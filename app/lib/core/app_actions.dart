@@ -30,6 +30,7 @@ import '../trips/models.dart';
 import '../trips/trip_book.dart';
 import '../wallet/wallet_book.dart';
 import 'action_registry.dart';
+import '../screens/family_screen.dart';
 import '../screens/lost_screen.dart';
 import '../l10n/app_localizations.dart';
 import 'stored_changes.dart';
@@ -58,6 +59,7 @@ ActionRegistry buildAppActions({
     ..registerAll(stayActions())
     ..registerAll(helpActions(trips))
     ..register(lostAction(locale ?? () => const Locale('en')))
+    ..register(familyAction(locale ?? () => const Locale('en')))
     ..registerAll(tripActions(trips))
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
@@ -155,6 +157,37 @@ AppAction lostAction(Locale Function() locale) => AppAction(
         'police': 'the page has a button for the nearest police station',
       },
       show: const Presentation(AppScreen.lost),
+    );
+  },
+);
+
+/// Family needs nearby (KID-03): the same list as the page, in the app's
+/// language; the maps app finds and sources the places.
+AppAction familyAction(Locale Function() locale) => AppAction(
+  const ActionSpec(
+    name: 'help.family',
+    description:
+        'When the traveler needs toilets, a baby-changing or nursing room, '
+        'a pharmacy, a playground or family-friendly food nearby: opens '
+        'the family page, where each button opens the phone\'s maps app at '
+        'that category near them.  Do not name a place from memory; say '
+        'which button to tap.  With a stroller: flag a route or station '
+        'with stairs only, and say "not known" when the source does not '
+        'say whether there is a lift or step-free access.  Child fares and '
+        'free ages: call them estimates unless a source is shown.',
+    risk: ActionRisk.look,
+  ),
+  (a) async {
+    final l = lookupAppLocalizations(locale());
+    return ActionResult(
+      facts: {
+        'needs': [
+          for (final (id, _, _) in familyNeeds)
+            {'id': id, 'label': familyNeedLabel(l, id)},
+        ],
+        'source': 'each button opens the phone\'s maps app nearby',
+      },
+      show: const Presentation(AppScreen.family),
     );
   },
 );

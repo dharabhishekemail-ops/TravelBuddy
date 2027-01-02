@@ -2787,4 +2787,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'File tidak dapat dibuat. Coba lagi.';
+
+  @override
+  String get familyTitle => 'Kebutuhan keluarga';
+
+  @override
+  String get familySubtitle =>
+      'Toilet, ruang ganti popok, ruang menyusui di dekat Anda';
+
+  @override
+  String get familyIntro =>
+      'Setiap tombol membuka aplikasi peta Anda di tempat terdekat. Jam buka, akses, dan ulasan sesuai yang ditampilkan aplikasi peta; periksa di sana.';
+
+  @override
+  String get familyOpensMaps => 'Membuka aplikasi peta di dekat Anda';
+
+  @override
+  String get familyToilets => 'Toilet';
+
+  @override
+  String get familyChanging => 'Ruang ganti popok';
+
+  @override
+  String get familyNursing => 'Ruang menyusui';
+
+  @override
+  String get familyPharmacy => 'Apotek';
+
+  @override
+  String get familyPlayground => 'Taman bermain';
+
+  @override
+  String get familyFood => 'Tempat makan ramah keluarga';
+
+  @override
+  String familyStroller(String name) {
+    return 'Dengan kereta dorong bayi: minta rute kepada $name. Ia menandai stasiun atau rute yang hanya bertangga, dan bilang \"tidak diketahui\" bila sumber tidak menyebut ada lift.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Tarif anak dan usia gratis berbeda per operator. $name menandai tarif anak sebagai perkiraan kecuali ia menunjukkan sumbernya.';
+  }
 }

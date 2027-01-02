@@ -2789,4 +2789,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyExportFailed => 'The file could not be made. Try again.';
+
+  @override
+  String get familyTitle => 'Family needs';
+
+  @override
+  String get familySubtitle => 'Toilets, baby changing, nursing rooms nearby';
+
+  @override
+  String get familyIntro =>
+      'Each button opens your maps app at what is near you. Opening hours, access and reviews are as the maps app shows them; check them there.';
+
+  @override
+  String get familyOpensMaps => 'Opens your maps app nearby';
+
+  @override
+  String get familyToilets => 'Toilets';
+
+  @override
+  String get familyChanging => 'Baby-changing room';
+
+  @override
+  String get familyNursing => 'Nursing room';
+
+  @override
+  String get familyPharmacy => 'Pharmacy';
+
+  @override
+  String get familyPlayground => 'Playground';
+
+  @override
+  String get familyFood => 'Family-friendly places to eat';
+
+  @override
+  String familyStroller(String name) {
+    return 'With a stroller: ask $name for a route. She flags a station or route with stairs only, and says \"not known\" when the source does not say whether there is a lift.';
+  }
+
+  @override
+  String familyFares(String name) {
+    return 'Child fares and free ages differ by operator. $name marks a child fare as an estimate unless she shows its source.';
+  }
 }

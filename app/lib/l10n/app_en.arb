@@ -3851,5 +3851,63 @@
   "privacyExportFailed": "The file could not be made. Try again.",
   "@privacyExportFailed": {
     "description": "Shown briefly when writing the export file failed."
+  },
+  "familyTitle": "Family needs",
+  "@familyTitle": {
+    "description": "Title of the page for travelling with children: toilets, baby changing and more nearby."
+  },
+  "familySubtitle": "Toilets, baby changing, nursing rooms nearby",
+  "@familySubtitle": {
+    "description": "Under the Family needs row on the Help page."
+  },
+  "familyIntro": "Each button opens your maps app at what is near you. Opening hours, access and reviews are as the maps app shows them; check them there.",
+  "@familyIntro": {
+    "description": "Top of the Family needs page."
+  },
+  "familyOpensMaps": "Opens your maps app nearby",
+  "@familyOpensMaps": {
+    "description": "Under each family need button."
+  },
+  "familyToilets": "Toilets",
+  "@familyToilets": {
+    "description": "Public toilets nearby."
+  },
+  "familyChanging": "Baby-changing room",
+  "@familyChanging": {
+    "description": "A room to change a baby's nappy."
+  },
+  "familyNursing": "Nursing room",
+  "@familyNursing": {
+    "description": "A room for breastfeeding or feeding a baby."
+  },
+  "familyPharmacy": "Pharmacy",
+  "@familyPharmacy": {
+    "description": "A chemist's shop."
+  },
+  "familyPlayground": "Playground",
+  "@familyPlayground": {
+    "description": "An outdoor play area for children."
+  },
+  "familyFood": "Family-friendly places to eat",
+  "@familyFood": {
+    "description": "Restaurants suitable for children."
+  },
+  "familyStroller": "With a stroller: ask {name} for a route. She flags a station or route with stairs only, and says \"not known\" when the source does not say whether there is a lift.",
+  "@familyStroller": {
+    "description": "Note on the Family needs page. {name} is the guide's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyFares": "Child fares and free ages differ by operator. {name} marks a child fare as an estimate unless she shows its source.",
+  "@familyFares": {
+    "description": "Note on the Family needs page. {name} is the guide's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

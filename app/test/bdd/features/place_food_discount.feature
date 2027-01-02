@@ -39,12 +39,21 @@ Feature: The place I am in, food, discounts, like a local guide
     Then travelers with a trip to Asakusa this week can see it
     And nobody else is shown it
 
+  @LOC-04 @KID-03
+  Scenario: Practical services for a family: toilet, baby-changing room, stroller, child fares
+    Given the app is open
+    When I ask Lina "Where's a baby-changing room?"
+    Then the family page opens with the same list Lina was given
+    And the baby-changing room is one tap away, in the phone's maps app
+    And a stairs-only route is flagged and child fares are called estimates
+
   @pending @LOC-04 @KID-03
-  Scenario: Practical services: toilet, lift, baby-changing room
-    Given I travel with a pushchair
+  Scenario: Inside a station: the floor and exit of the lift and baby-changing room
+    Given I travel with a pushchair inside a large station
     When I ask Lina "Where's a lift and a baby-changing room?"
     Then the route avoids stairs and the room is in this station
     And the map and Lina name the same floor and exit
+    # Needs a sourced indoor data provider for stations; none is licensed yet.
 
   @pending @LOC-05
   Scenario: Availability from a partner is labelled as such

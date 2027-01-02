@@ -762,5 +762,17 @@
   "privacyExport": "Ekspor data saya",
   "privacyExportText": "Satu file berisi perjalanan, rekan perjalanan, dompet, kartu anak, perjalanan taksi, obat, dan hal yang diingat {name}, beserta fotonya. Anda yang memilih tempat menyimpan atau mengirimnya; TravelBuddy tidak mengirimnya ke mana pun.",
   "privacyExportSubject": "Data TravelBuddy saya",
-  "privacyExportFailed": "File tidak dapat dibuat. Coba lagi."
+  "privacyExportFailed": "File tidak dapat dibuat. Coba lagi.",
+  "familyTitle": "Kebutuhan keluarga",
+  "familySubtitle": "Toilet, ruang ganti popok, ruang menyusui di dekat Anda",
+  "familyIntro": "Setiap tombol membuka aplikasi peta Anda di tempat terdekat. Jam buka, akses, dan ulasan sesuai yang ditampilkan aplikasi peta; periksa di sana.",
+  "familyOpensMaps": "Membuka aplikasi peta di dekat Anda",
+  "familyToilets": "Toilet",
+  "familyChanging": "Ruang ganti popok",
+  "familyNursing": "Ruang menyusui",
+  "familyPharmacy": "Apotek",
+  "familyPlayground": "Taman bermain",
+  "familyFood": "Tempat makan ramah keluarga",
+  "familyStroller": "Dengan kereta dorong bayi: minta rute kepada {name}. Ia menandai stasiun atau rute yang hanya bertangga, dan bilang \"tidak diketahui\" bila sumber tidak menyebut ada lift.",
+  "familyFares": "Tarif anak dan usia gratis berbeda per operator. {name} menandai tarif anak sebagai perkiraan kecuali ia menunjukkan sumbernya."
 }

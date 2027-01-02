@@ -762,5 +762,17 @@
   "privacyExport": "Exporter mes données",
   "privacyExportText": "Un fichier avec vos voyages, voyageurs, portefeuille, fiches enfants, trajets, médicaments et ce dont {name} se souvient, avec leurs photos. Vous choisissez où l'enregistrer ou l'envoyer ; TravelBuddy ne l'envoie nulle part.",
   "privacyExportSubject": "Mes données TravelBuddy",
-  "privacyExportFailed": "Le fichier n'a pas pu être créé. Réessayez."
+  "privacyExportFailed": "Le fichier n'a pas pu être créé. Réessayez.",
+  "familyTitle": "Besoins des familles",
+  "familySubtitle": "Toilettes, tables à langer, salles d'allaitement à proximité",
+  "familyIntro": "Chaque bouton ouvre votre app de cartes sur ce qui est près de vous. Horaires, accès et avis sont ceux qu'affiche l'app de cartes ; vérifiez-les là-bas.",
+  "familyOpensMaps": "Ouvre votre app de cartes à proximité",
+  "familyToilets": "Toilettes",
+  "familyChanging": "Table à langer",
+  "familyNursing": "Salle d'allaitement",
+  "familyPharmacy": "Pharmacie",
+  "familyPlayground": "Aire de jeux",
+  "familyFood": "Où manger en famille",
+  "familyStroller": "Avec une poussette : demandez un itinéraire à {name}. Elle signale une gare ou un trajet avec seulement des escaliers, et dit « inconnu » quand la source ne précise pas s'il y a un ascenseur.",
+  "familyFares": "Les tarifs enfants et les âges de gratuité varient selon l'opérateur. {name} indique un tarif enfant comme estimation sauf si elle en montre la source."
 }
