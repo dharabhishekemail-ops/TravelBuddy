@@ -711,5 +711,10 @@
   "planNone": "Perjalanan ini belum punya rencana",
   "planNoneBody": "Minta {name} merencanakannya: rencananya, beserta sumbernya, muncul di sini.",
   "costYouPay": "Anda membayar {to} {amount}",
-  "costPaysYou": "{from} membayar Anda {amount}"
+  "costPaysYou": "{from} membayar Anda {amount}",
+  "hereTypeLabel": "Atau ketik lokasi Anda",
+  "hereTypeHint": "Jalan, stasiun, atau tempat terkenal, dengan kotanya",
+  "hereTypeUse": "Gunakan tempat ini",
+  "hereTypedNote": "Anda mengetik tempat ini. {name} memakainya sampai lokasi ponsel diizinkan.",
+  "hereTypeAgain": "Ketik tempat lain"
 }

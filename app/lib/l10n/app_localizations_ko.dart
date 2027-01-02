@@ -2533,4 +2533,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from이(가) 나에게 $amount 지급';
   }
+
+  @override
+  String get hereTypeLabel => '또는 현재 위치를 입력하세요';
+
+  @override
+  String get hereTypeHint => '거리, 역 또는 랜드마크와 도시';
+
+  @override
+  String get hereTypeUse => '이 장소 사용';
+
+  @override
+  String hereTypedNote(String name) {
+    return '직접 입력한 장소입니다. 휴대전화 위치가 허용될 때까지 $name이(가) 이 장소를 사용합니다.';
+  }
+
+  @override
+  String get hereTypeAgain => '다른 장소 입력';
 }

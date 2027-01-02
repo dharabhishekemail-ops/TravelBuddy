@@ -711,5 +711,10 @@
   "planNone": "Bu gezinin planı yok",
   "planNoneBody": "{name} adlı rehberden planlamasını isteyin: planı, kaynaklarıyla birlikte burada görünür.",
   "costYouPay": "Siz ödersiniz: {to}, {amount}",
-  "costPaysYou": "{from} size öder: {amount}"
+  "costPaysYou": "{from} size öder: {amount}",
+  "hereTypeLabel": "Ya da nerede olduğunuzu yazın",
+  "hereTypeHint": "Şehriyle birlikte bir cadde, istasyon veya simge yapı",
+  "hereTypeUse": "Bu yeri kullan",
+  "hereTypedNote": "Bu yeri siz yazdınız. Telefonun konumuna izin verilene kadar {name} bunu kullanır.",
+  "hereTypeAgain": "Başka bir yer yazın"
 }

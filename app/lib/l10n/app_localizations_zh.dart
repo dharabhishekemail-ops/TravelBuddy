@@ -2500,6 +2500,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from 付给你 $amount';
   }
+
+  @override
+  String get hereTypeLabel => '或输入你所在的位置';
+
+  @override
+  String get hereTypeHint => '街道、车站或地标，并写上城市';
+
+  @override
+  String get hereTypeUse => '使用这个地点';
+
+  @override
+  String hereTypedNote(String name) {
+    return '这是你输入的地点。在允许手机定位之前，$name会使用它。';
+  }
+
+  @override
+  String get hereTypeAgain => '输入其他地点';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4997,4 +5014,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String costPaysYou(String from, String amount) {
     return '$from 付給你 $amount';
   }
+
+  @override
+  String get hereTypeLabel => '或輸入你所在的位置';
+
+  @override
+  String get hereTypeHint => '街道、車站或地標，並寫上城市';
+
+  @override
+  String get hereTypeUse => '使用這個地點';
+
+  @override
+  String hereTypedNote(String name) {
+    return '這是你輸入的地點。在允許手機定位之前，$name會使用它。';
+  }
+
+  @override
+  String get hereTypeAgain => '輸入其他地點';
 }

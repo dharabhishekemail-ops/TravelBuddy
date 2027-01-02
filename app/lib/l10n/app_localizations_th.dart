@@ -2588,4 +2588,21 @@ class AppLocalizationsTh extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from จ่ายให้คุณ $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'หรือพิมพ์ว่าคุณอยู่ที่ไหน';
+
+  @override
+  String get hereTypeHint => 'ถนน สถานี หรือจุดสังเกต พร้อมชื่อเมือง';
+
+  @override
+  String get hereTypeUse => 'ใช้สถานที่นี้';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'คุณพิมพ์สถานที่นี้เอง $name จะใช้จนกว่าจะอนุญาตตำแหน่งของโทรศัพท์';
+  }
+
+  @override
+  String get hereTypeAgain => 'พิมพ์สถานที่อื่น';
 }

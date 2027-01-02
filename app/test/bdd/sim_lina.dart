@@ -106,6 +106,21 @@ class SimLina {
       );
     }
 
+    // Where am I (ACC-03): the phone's position, or the place the traveler
+    // typed when location is not allowed; never a guess.
+    if (m(r'^where am i\??$') != null) {
+      final facts = await _call('location.here', {}, keep);
+      if (facts?['known'] == true) {
+        final place = '${facts!['place']}';
+        return Reply('You are at $place.', quoted: [place], outcome: last);
+      }
+      return Reply(
+        "I can't see where you are: TravelBuddy may not use your location. "
+        'Tell me where you are, or type it on this screen.',
+        outcome: last,
+      );
+    }
+
     // A child is missing (KID-01, KID-02, SAF-05): the card first, then the
     // meeting point, then the emergency number to call from Help.
     if (m(r"^i can'?t find my (?:son|daughter|child|kid)\b") != null) {

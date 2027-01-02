@@ -2639,4 +2639,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from يدفع لك مبلغ $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'أو اكتب مكانك';
+
+  @override
+  String get hereTypeHint => 'شارع أو محطة أو معلم، مع المدينة';
+
+  @override
+  String get hereTypeUse => 'استخدم هذا المكان';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'كتبت هذا المكان. تستخدمه $name حتى يُسمح بموقع الهاتف.';
+  }
+
+  @override
+  String get hereTypeAgain => 'اكتب مكانًا آخر';
 }

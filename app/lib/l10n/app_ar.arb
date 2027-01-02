@@ -711,5 +711,10 @@
   "planNone": "لا توجد خطة لهذه الرحلة",
   "planNoneBody": "اطلب من {name} أن تخطط لها: تظهر خطتها مع مصادرها هنا.",
   "costYouPay": "تدفع لـ {to} مبلغ {amount}",
-  "costPaysYou": "{from} يدفع لك مبلغ {amount}"
+  "costPaysYou": "{from} يدفع لك مبلغ {amount}",
+  "hereTypeLabel": "أو اكتب مكانك",
+  "hereTypeHint": "شارع أو محطة أو معلم، مع المدينة",
+  "hereTypeUse": "استخدم هذا المكان",
+  "hereTypedNote": "كتبت هذا المكان. تستخدمه {name} حتى يُسمح بموقع الهاتف.",
+  "hereTypeAgain": "اكتب مكانًا آخر"
 }

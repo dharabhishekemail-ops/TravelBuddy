@@ -2600,4 +2600,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from trả bạn $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'Hoặc nhập nơi bạn đang ở';
+
+  @override
+  String get hereTypeHint => 'Một con phố, nhà ga hoặc địa danh, kèm thành phố';
+
+  @override
+  String get hereTypeUse => 'Dùng nơi này';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'Bạn đã nhập nơi này. $name dùng nơi này cho đến khi vị trí của điện thoại được cho phép.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Nhập nơi khác';
 }

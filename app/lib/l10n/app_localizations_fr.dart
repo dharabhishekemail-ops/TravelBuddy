@@ -2632,4 +2632,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from vous verse $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'Ou saisissez où vous êtes';
+
+  @override
+  String get hereTypeHint =>
+      'Une rue, une gare ou un lieu connu, avec la ville';
+
+  @override
+  String get hereTypeUse => 'Utiliser ce lieu';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'Vous avez saisi ce lieu. $name l\'utilise tant que la localisation du téléphone n\'est pas autorisée.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Saisir un autre lieu';
 }

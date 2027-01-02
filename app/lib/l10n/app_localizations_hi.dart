@@ -2611,4 +2611,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from आपको $amount दें';
   }
+
+  @override
+  String get hereTypeLabel => 'या लिखें कि आप कहाँ हैं';
+
+  @override
+  String get hereTypeHint => 'सड़क, स्टेशन या कोई पहचान की जगह, शहर के साथ';
+
+  @override
+  String get hereTypeUse => 'यह जगह इस्तेमाल करें';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'यह जगह आपने लिखी है। फ़ोन की लोकेशन की अनुमति मिलने तक $name इसी का इस्तेमाल करती है।';
+  }
+
+  @override
+  String get hereTypeAgain => 'दूसरी जगह लिखें';
 }

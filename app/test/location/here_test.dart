@@ -10,6 +10,7 @@ import 'package:travelbuddy/core/action_registry.dart';
 import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/location/here.dart';
 import 'package:travelbuddy/shell/home_shell.dart';
+import 'package:travelbuddy/theme/tb_layout.dart';
 
 import '../helpers.dart';
 
@@ -43,8 +44,10 @@ void main() {
     hereState
       ..here = null
       ..problem = null
+      ..typed = null
       ..finding = false;
     locator = PhoneLocator();
+    openHereLink = (uri) async => true;
   });
 
   Future<ActionRegistry> show(WidgetTester tester) async {
@@ -80,7 +83,7 @@ void main() {
     expect(facts['accuracyMeters'], 18);
     expect(find.byType(HereScreen).hitTestable(), findsOne);
     expect(
-      tester.widget<Text>(find.byKey(const Key('here-place'))).data,
+      tester.widget<FitWordsText>(find.byKey(const Key('here-place'))).text,
       'Dum Dum, Kolkata, West Bengal, India',
     );
     expect(find.textContaining('Within about 18 m'), findsOne);
@@ -131,6 +134,75 @@ void main() {
     await tester.tap(find.byKey(const Key('here-update')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('here-place')), findsOne);
+  });
+
+  testWidgets('refused: asked once, then the traveler types the place; Lina '
+      'uses it, the map searches it, Find me again asks the phone', (
+    tester,
+  ) async {
+    final fake = FakeLocator(const HereUnavailable(HereProblem.denied));
+    locator = fake;
+    final opened = <Uri>[];
+    openHereLink = (uri) async {
+      opened.add(uri);
+      return true;
+    };
+    final actions = await show(tester);
+    expect(fake.asked, 0, reason: 'nothing asked when the app opens');
+    await actions.invoke('location.here', const {}, origin: ActionOrigin.model);
+    await tester.pumpAndSettle();
+    expect(fake.asked, 1, reason: 'the screen does not ask a second time');
+
+    await tester.enterText(find.byKey(const Key('here-type')), '  ');
+    await tester.tap(find.byKey(const Key('here-type-use')));
+    await tester.pumpAndSettle();
+    expect(hereState.typed, isNull, reason: 'blank is not a place');
+    await tester.enterText(
+      find.byKey(const Key('here-type')),
+      'Dum Dum metro station, Kolkata',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('here-typed-note')), findsOne);
+
+    final o = await actions.invoke(
+      'location.here',
+      const {},
+      origin: ActionOrigin.model,
+    );
+    await tester.pumpAndSettle();
+    final facts = (o as ActionDone).facts;
+    expect(facts['known'], isTrue);
+    expect(facts['place'], 'Dum Dum metro station, Kolkata');
+    expect(facts.containsKey('latitude'), isFalse, reason: 'no position');
+    expect(fake.asked, 1, reason: 'a typed place is not asked over');
+
+    await tester.tap(find.byKey(const Key('here-maps')));
+    expect(
+      opened.single.queryParameters['query'],
+      'Dum Dum metro station, Kolkata',
+    );
+
+    // Change it: back to the field, with the place to edit.
+    await tester.tap(find.byKey(const Key('here-type-again')));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<TextField>(find.byKey(const Key('here-type')))
+          .controller!
+          .text,
+      'Dum Dum metro station, Kolkata',
+    );
+    await tester.tap(find.byKey(const Key('here-type-use')));
+    await tester.pumpAndSettle();
+
+    // Allowed in Settings since: Find me again asks the phone.
+    fake.answer = dumDum;
+    await tester.tap(find.byKey(const Key('here-update')));
+    await tester.pumpAndSettle();
+    expect(fake.asked, 2);
+    expect(hereState.typed, isNull);
+    expect(find.text('Dum Dum, Kolkata, West Bengal, India'), findsOne);
   });
 
   testWidgets('Help: "Where you are" finds the place when opened', (

@@ -2523,4 +2523,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$fromからあなたに$amount';
   }
+
+  @override
+  String get hereTypeLabel => 'または現在地を入力';
+
+  @override
+  String get hereTypeHint => '通り、駅、目印と都市名';
+
+  @override
+  String get hereTypeUse => 'この場所を使う';
+
+  @override
+  String hereTypedNote(String name) {
+    return '入力した場所です。スマートフォンの位置情報が許可されるまで、$nameはこの場所を使います。';
+  }
+
+  @override
+  String get hereTypeAgain => '別の場所を入力';
 }

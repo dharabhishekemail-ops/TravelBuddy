@@ -2607,4 +2607,22 @@ class AppLocalizationsId extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from membayar Anda $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'Atau ketik lokasi Anda';
+
+  @override
+  String get hereTypeHint =>
+      'Jalan, stasiun, atau tempat terkenal, dengan kotanya';
+
+  @override
+  String get hereTypeUse => 'Gunakan tempat ini';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'Anda mengetik tempat ini. $name memakainya sampai lokasi ponsel diizinkan.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Ketik tempat lain';
 }

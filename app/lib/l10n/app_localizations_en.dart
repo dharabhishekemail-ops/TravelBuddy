@@ -2611,4 +2611,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from pays you $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'Or type where you are';
+
+  @override
+  String get hereTypeHint => 'A street, station or landmark, with the city';
+
+  @override
+  String get hereTypeUse => 'Use this place';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'You typed this place. $name uses it until the phone\'s location is allowed.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Type another place';
 }

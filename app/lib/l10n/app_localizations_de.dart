@@ -2624,4 +2624,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from zahlt dir $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'Oder gib ein, wo du bist';
+
+  @override
+  String get hereTypeHint =>
+      'Eine Straße, ein Bahnhof oder ein Wahrzeichen, mit der Stadt';
+
+  @override
+  String get hereTypeUse => 'Diesen Ort verwenden';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'Du hast diesen Ort eingegeben. $name nutzt ihn, bis der Standort des Telefons erlaubt ist.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Anderen Ort eingeben';
 }

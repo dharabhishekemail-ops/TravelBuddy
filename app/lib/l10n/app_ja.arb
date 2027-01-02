@@ -711,5 +711,10 @@
   "planNone": "この旅行にはプランがありません",
   "planNoneBody": "{name}にプランを頼むと、出典付きのプランがここに表示されます。",
   "costYouPay": "あなたが{to}に{amount}を払う",
-  "costPaysYou": "{from}からあなたに{amount}"
+  "costPaysYou": "{from}からあなたに{amount}",
+  "hereTypeLabel": "または現在地を入力",
+  "hereTypeHint": "通り、駅、目印と都市名",
+  "hereTypeUse": "この場所を使う",
+  "hereTypedNote": "入力した場所です。スマートフォンの位置情報が許可されるまで、{name}はこの場所を使います。",
+  "hereTypeAgain": "別の場所を入力"
 }

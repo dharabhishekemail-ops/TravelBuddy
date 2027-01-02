@@ -90,6 +90,22 @@ class _FakeLocator implements Locator {
   Future<void> openSettings(HereProblem problem) async {}
 }
 
+/// A phone that asks for location when first used and is told no
+/// (ACC-03): counts the requests.
+class _AskingLocator implements Locator {
+  int asked = 0;
+  @override
+  Future<Here> locate(Locale locale) async {
+    asked++;
+    throw const HereUnavailable(HereProblem.denied);
+  }
+
+  @override
+  Future<void> openSettings(HereProblem problem) async {}
+}
+
+_AskingLocator? _asking;
+
 final workflowSteps = <StepDef>[
   // ---- Lina books flights (WP-39), against a stand-in for the provider.
   StepDef(
@@ -508,6 +524,69 @@ final workflowSteps = <StepDef>[
         ..here = null
         ..problem = null;
     });
+  }),
+  StepDef(RegExp(r'^I first ask "(.+)"$'), (t, a) async {
+    final asking = _asking = _AskingLocator();
+    locator = asking;
+    addTearDown(() {
+      locator = PhoneLocator();
+      hereState
+        ..here = null
+        ..problem = null
+        ..typed = null;
+    });
+    await ensureApp(t);
+    expect(asking.asked, 0, reason: 'nothing asked at start');
+    w.reply = await _askLina(t, a[0]);
+  }),
+  StepDef(
+    RegExp(
+      r'^location permission is asked then, with its purpose in plain words$',
+    ),
+    (t, a) async {
+      expect(_asking!.asked, 1);
+      // The purpose the phone shows with the question (iOS); Android shows
+      // its own plain dialog for "while using the app" only.
+      final plist = File('ios/Runner/Info.plist').readAsStringSync();
+      final purpose = RegExp(
+        r'<key>NSLocationWhenInUseUsageDescription</key>\s*<string>([^<]+)</string>',
+      ).firstMatch(plist)!.group(1)!;
+      expect(purpose, contains('Lina'));
+      expect(purpose, contains('Only while you use the app'));
+      expect(
+        plist,
+        isNot(contains('NSLocationAlwaysAndWhenInUseUsageDescription')),
+      );
+      final manifest = File('android/app/src/main/AndroidManifest.xml')
+          .readAsStringSync();
+      expect(manifest, isNot(contains('ACCESS_BACKGROUND_LOCATION')));
+      await _show(t, const Key('here-problem'));
+    },
+  ),
+  StepDef(RegExp(r'^if I decline, I can type the place instead$'), (
+    t,
+    a,
+  ) async {
+    await t.enterText(
+      find.byKey(const Key('here-type')),
+      'Shibuya Station, Tokyo',
+    );
+    await _tap(t, const Key('here-type-use'));
+    await t.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('here-place')),
+        matching: find.text('Shibuya Station, Tokyo'),
+      ),
+      findsOneWidget,
+    );
+    await _show(t, const Key('here-typed-note'));
+    // Lina now uses the typed place, and asking her does not bring the
+    // permission question back.
+    final again = await _askLina(t, 'Where am I?');
+    expect(again.text, contains('Shibuya Station, Tokyo'));
+    expect(_asking!.asked, 1, reason: 'a typed place is not asked over');
+    await checkSync(t, again);
   }),
   StepDef(RegExp(r"^Lina's action looks up where I am$"), (t, a) async {
     final o = await actions(t)

@@ -2595,4 +2595,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from আপনাকে $amount দেবেন';
   }
+
+  @override
+  String get hereTypeLabel => 'অথবা আপনি কোথায় আছেন লিখুন';
+
+  @override
+  String get hereTypeHint => 'রাস্তা, স্টেশন বা পরিচিত জায়গা, শহরসহ';
+
+  @override
+  String get hereTypeUse => 'এই জায়গাটি ব্যবহার করুন';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'এই জায়গাটি আপনি লিখেছেন। ফোনের লোকেশনের অনুমতি না পাওয়া পর্যন্ত $name এটি ব্যবহার করবে।';
+  }
+
+  @override
+  String get hereTypeAgain => 'অন্য জায়গা লিখুন';
 }

@@ -711,5 +711,10 @@
   "planNone": "Ce voyage n'a pas de programme",
   "planNoneBody": "Demandez à {name} de le préparer : son programme, avec ses sources, s'affiche ici.",
   "costYouPay": "Vous versez {amount} à {to}",
-  "costPaysYou": "{from} vous verse {amount}"
+  "costPaysYou": "{from} vous verse {amount}",
+  "hereTypeLabel": "Ou saisissez où vous êtes",
+  "hereTypeHint": "Une rue, une gare ou un lieu connu, avec la ville",
+  "hereTypeUse": "Utiliser ce lieu",
+  "hereTypedNote": "Vous avez saisi ce lieu. {name} l'utilise tant que la localisation du téléphone n'est pas autorisée.",
+  "hereTypeAgain": "Saisir un autre lieu"
 }

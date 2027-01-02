@@ -4397,6 +4397,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{from} pays you {amount}'**
   String costPaysYou(String from, String amount);
+
+  /// Label of a text field on the Where you are screen, shown when the phone's location is refused or off: the traveler types their place instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type where you are'**
+  String get hereTypeLabel;
+
+  /// Hint under that field.
+  ///
+  /// In en, this message translates to:
+  /// **'A street, station or landmark, with the city'**
+  String get hereTypeHint;
+
+  /// Button that uses the typed place as where the traveler is.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this place'**
+  String get hereTypeUse;
+
+  /// Note under a typed place on the Where you are screen. {name} is the guide's name (default Lina); keep it in a form that needs no grammatical case.
+  ///
+  /// In en, this message translates to:
+  /// **'You typed this place. {name} uses it until the phone\'s location is allowed.'**
+  String hereTypedNote(String name);
+
+  /// Button to change the typed place.
+  ///
+  /// In en, this message translates to:
+  /// **'Type another place'**
+  String get hereTypeAgain;
 }
 
 class _AppLocalizationsDelegate

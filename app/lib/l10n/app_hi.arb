@@ -711,5 +711,10 @@
   "planNone": "इस यात्रा की कोई योजना नहीं है",
   "planNoneBody": "{name} से योजना बनाने को कहें: उसकी योजना, स्रोतों के साथ, यहाँ दिखेगी।",
   "costYouPay": "आप {to} को {amount} दें",
-  "costPaysYou": "{from} आपको {amount} दें"
+  "costPaysYou": "{from} आपको {amount} दें",
+  "hereTypeLabel": "या लिखें कि आप कहाँ हैं",
+  "hereTypeHint": "सड़क, स्टेशन या कोई पहचान की जगह, शहर के साथ",
+  "hereTypeUse": "यह जगह इस्तेमाल करें",
+  "hereTypedNote": "यह जगह आपने लिखी है। फ़ोन की लोकेशन की अनुमति मिलने तक {name} इसी का इस्तेमाल करती है।",
+  "hereTypeAgain": "दूसरी जगह लिखें"
 }

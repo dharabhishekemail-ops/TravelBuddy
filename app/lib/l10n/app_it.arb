@@ -711,5 +711,10 @@
   "planNone": "Questo viaggio non ha un piano",
   "planNoneBody": "Chiedi a {name} di pianificarlo: il suo piano, con le fonti, compare qui.",
   "costYouPay": "Paghi {amount} a {to}",
-  "costPaysYou": "{from} ti paga {amount}"
+  "costPaysYou": "{from} ti paga {amount}",
+  "hereTypeLabel": "Oppure scrivi dove sei",
+  "hereTypeHint": "Una via, una stazione o un luogo noto, con la città",
+  "hereTypeUse": "Usa questo luogo",
+  "hereTypedNote": "Hai scritto questo luogo. {name} lo usa finché la posizione del telefono non è consentita.",
+  "hereTypeAgain": "Scrivi un altro luogo"
 }

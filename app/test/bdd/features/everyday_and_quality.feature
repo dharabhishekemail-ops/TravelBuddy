@@ -9,7 +9,7 @@ Feature: Everyday use, accessibility, privacy, money and reliability
     Given a person who has never used the app
     Then they start a trip, find emergency numbers, add a medicine, show a ticket and ask Lina, without help
 
-  @pending @ACC-03 @PRV-04
+  @ACC-03 @PRV-04
   Scenario: Permissions only when needed, with a way that needs none
     When I first ask "Where am I?"
     Then location permission is asked then, with its purpose in plain words

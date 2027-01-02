@@ -2617,4 +2617,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from paga $amount a você';
   }
+
+  @override
+  String get hereTypeLabel => 'Ou digite onde você está';
+
+  @override
+  String get hereTypeHint =>
+      'Uma rua, estação ou ponto de referência, com a cidade';
+
+  @override
+  String get hereTypeUse => 'Usar este lugar';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'Você digitou este lugar. $name o usa até que a localização do telefone seja permitida.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Digitar outro lugar';
 }

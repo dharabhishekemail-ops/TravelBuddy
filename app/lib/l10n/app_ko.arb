@@ -711,5 +711,10 @@
   "planNone": "이 여행에는 일정이 없습니다",
   "planNoneBody": "{name}에게 일정을 부탁하세요. 출처와 함께 여기에 표시됩니다.",
   "costYouPay": "내가 {to}에게 {amount} 지급",
-  "costPaysYou": "{from}이(가) 나에게 {amount} 지급"
+  "costPaysYou": "{from}이(가) 나에게 {amount} 지급",
+  "hereTypeLabel": "또는 현재 위치를 입력하세요",
+  "hereTypeHint": "거리, 역 또는 랜드마크와 도시",
+  "hereTypeUse": "이 장소 사용",
+  "hereTypedNote": "직접 입력한 장소입니다. 휴대전화 위치가 허용될 때까지 {name}이(가) 이 장소를 사용합니다.",
+  "hereTypeAgain": "다른 장소 입력"
 }

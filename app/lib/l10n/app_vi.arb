@@ -711,5 +711,10 @@
   "planNone": "Chuyến đi này chưa có kế hoạch",
   "planNoneBody": "Hãy nhờ {name} lên kế hoạch: kế hoạch của cô ấy, kèm nguồn, sẽ hiện ở đây.",
   "costYouPay": "Bạn trả {to} {amount}",
-  "costPaysYou": "{from} trả bạn {amount}"
+  "costPaysYou": "{from} trả bạn {amount}",
+  "hereTypeLabel": "Hoặc nhập nơi bạn đang ở",
+  "hereTypeHint": "Một con phố, nhà ga hoặc địa danh, kèm thành phố",
+  "hereTypeUse": "Dùng nơi này",
+  "hereTypedNote": "Bạn đã nhập nơi này. {name} dùng nơi này cho đến khi vị trí của điện thoại được cho phép.",
+  "hereTypeAgain": "Nhập nơi khác"
 }

@@ -3622,5 +3622,30 @@
         "type": "String"
       }
     }
+  },
+  "hereTypeLabel": "Or type where you are",
+  "@hereTypeLabel": {
+    "description": "Label of a text field on the Where you are screen, shown when the phone's location is refused or off: the traveler types their place instead."
+  },
+  "hereTypeHint": "A street, station or landmark, with the city",
+  "@hereTypeHint": {
+    "description": "Hint under that field."
+  },
+  "hereTypeUse": "Use this place",
+  "@hereTypeUse": {
+    "description": "Button that uses the typed place as where the traveler is."
+  },
+  "hereTypedNote": "You typed this place. {name} uses it until the phone's location is allowed.",
+  "@hereTypedNote": {
+    "description": "Note under a typed place on the Where you are screen. {name} is the guide's name (default Lina); keep it in a form that needs no grammatical case.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hereTypeAgain": "Type another place",
+  "@hereTypeAgain": {
+    "description": "Button to change the typed place."
   }
 }

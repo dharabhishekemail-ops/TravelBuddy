@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/action_registry.dart';
 import '../guide/guide_name.dart';
 import '../l10n/app_localizations.dart';
+import '../theme/tb_field.dart';
 import '../theme/tb_layout.dart';
 import '../widgets/run_safely.dart';
 
@@ -143,6 +144,17 @@ class HereState extends ChangeNotifier {
   HereProblem? problem;
   bool finding = false;
 
+  /// Where the traveler said they are, typed on the screen when the phone's
+  /// location is refused, off or failed (ACC-03): used until a position is
+  /// found.  Never sent anywhere by itself.
+  String? typed;
+
+  void useTyped(String place) {
+    final p = place.trim();
+    typed = p.isEmpty ? null : p;
+    notifyListeners();
+  }
+
   Future<Here?> find(Locale locale) async {
     finding = true;
     problem = null;
@@ -172,13 +184,26 @@ List<AppAction> locationActions(Locale Function() locale) => [
           'permission the first time).  Use it when an answer depends on '
           'where they are: the nearest kiosk, exit, toilet, pharmacy, how to '
           'get somewhere from here.  Gives a place name and a position '
-          'rounded to about 100 m, and opens a screen showing it.',
+          'rounded to about 100 m, and opens a screen showing it; when '
+          'location is not allowed it may give the place the traveler typed '
+          'there instead, with no position.',
       risk: ActionRisk.look,
     ),
     (_) async {
-      final here = await hereState.find(locale());
+      // A typed place stands until the traveler taps Find me again: Lina
+      // asking does not bring the permission question back.
+      final typed = hereState.typed;
+      final here = typed == null ? await hereState.find(locale()) : null;
       return ActionResult(
-        facts: here == null
+        facts: here == null && typed != null
+            ? {
+                'known': true,
+                'place': typed,
+                'source':
+                    'typed by the traveler; the phone\'s location is not '
+                    'available, so there is no position',
+              }
+            : here == null
             ? {
                 'known': false,
                 'reason': switch (hereState.problem) {
@@ -213,10 +238,24 @@ class HereScreen extends StatefulWidget {
 }
 
 class _HereScreenState extends State<HereScreen> {
+  final _typed = TextEditingController();
+
+  @override
+  void dispose() {
+    _typed.dispose();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
-    if (hereState.here == null && !hereState.finding) {
+    // Finds the position when opened with none yet, but never asks again
+    // on its own after a refusal or a typed place: the traveler just
+    // answered (Android would show its dialog a second time).
+    if (hereState.here == null &&
+        !hereState.finding &&
+        hereState.problem == null &&
+        hereState.typed == null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_find());
       });
@@ -257,7 +296,7 @@ class _HereScreenState extends State<HereScreen> {
                   ),
                 ),
               ]);
-            } else if (problem != null) {
+            } else if (problem != null && hereState.typed == null) {
               children.addAll([
                 const SizedBox(height: TbSpace.gap),
                 Text(
@@ -277,6 +316,73 @@ class _HereScreenState extends State<HereScreen> {
                     label: Text(l.hereOpenSettings),
                     onPressed: () => locator.openSettings(problem),
                   ),
+                // A way that needs no permission (ACC-03): say where you are.
+                const SizedBox(height: TbSpace.section),
+                TbLabelled(
+                  label: l.hereTypeLabel,
+                  base: InputDecoration(
+                    border: const OutlineInputBorder(),
+                    helperText: l.hereTypeHint,
+                  ),
+                  field: (d) => TextField(
+                    key: const Key('here-type'),
+                    controller: _typed,
+                    decoration: d,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (v) => hereState.useTyped(v),
+                  ),
+                ),
+                const SizedBox(height: TbSpace.gap),
+                FilledButton.icon(
+                  key: const Key('here-type-use'),
+                  icon: const Icon(Icons.check),
+                  label: Text(l.hereTypeUse),
+                  onPressed: () => hereState.useTyped(_typed.text),
+                ),
+              ]);
+            } else if (here == null && hereState.typed != null) {
+              final typed = hereState.typed!;
+              final link = Uri.https('www.google.com', '/maps/search/', {
+                'api': '1',
+                'query': typed,
+              });
+              children.addAll([
+                const SizedBox(height: TbSpace.gap),
+                FitWordsText(
+                  typed,
+                  key: const Key('here-place'),
+                  style: theme.textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l.hereTypedNote(guideNameOf(context)),
+                  key: const Key('here-typed-note'),
+                  style: muted,
+                ),
+                const SizedBox(height: TbSpace.section),
+                FilledButton.icon(
+                  key: const Key('here-maps'),
+                  icon: const Icon(Icons.map_outlined),
+                  label: Text(l.hereOpenMaps),
+                  onPressed: () => openHereLink(link),
+                ),
+                const SizedBox(height: TbSpace.gap),
+                OutlinedButton.icon(
+                  key: const Key('here-share'),
+                  icon: const Icon(Icons.ios_share),
+                  label: Text(l.hereShare),
+                  onPressed: () => shareHere('$typed\n$link'),
+                ),
+                const SizedBox(height: TbSpace.gap),
+                TextButton.icon(
+                  key: const Key('here-type-again'),
+                  icon: const Icon(Icons.edit_location_alt_outlined),
+                  label: Text(l.hereTypeAgain),
+                  onPressed: () {
+                    _typed.text = typed;
+                    hereState.useTyped('');
+                  },
+                ),
               ]);
             } else if (here != null) {
               final time = MaterialLocalizations.of(context).formatTimeOfDay(
@@ -287,7 +393,7 @@ class _HereScreenState extends State<HereScreen> {
               );
               children.addAll([
                 const SizedBox(height: TbSpace.gap),
-                Text(
+                FitWordsText(
                   here.place ?? '${here.lat3}, ${here.lon3}',
                   key: const Key('here-place'),
                   style: theme.textTheme.headlineMedium,
@@ -326,6 +432,7 @@ class _HereScreenState extends State<HereScreen> {
                 onPressed: hereState.finding
                     ? null
                     : () => runSafely(context, () async {
+                        hereState.useTyped('');
                         await _find();
                         return null;
                       }),

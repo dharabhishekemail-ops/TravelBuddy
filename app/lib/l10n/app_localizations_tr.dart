@@ -2606,4 +2606,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from size öder: $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'Ya da nerede olduğunuzu yazın';
+
+  @override
+  String get hereTypeHint =>
+      'Şehriyle birlikte bir cadde, istasyon veya simge yapı';
+
+  @override
+  String get hereTypeUse => 'Bu yeri kullan';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'Bu yeri siz yazdınız. Telefonun konumuna izin verilene kadar $name bunu kullanır.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Başka bir yer yazın';
 }

@@ -711,5 +711,10 @@
   "planNone": "這次旅行還沒有計劃",
   "planNoneBody": "請{name}來規劃：她的計劃和來源會顯示在這裡。",
   "costYouPay": "你付給 {to} {amount}",
-  "costPaysYou": "{from} 付給你 {amount}"
+  "costPaysYou": "{from} 付給你 {amount}",
+  "hereTypeLabel": "或輸入你所在的位置",
+  "hereTypeHint": "街道、車站或地標，並寫上城市",
+  "hereTypeUse": "使用這個地點",
+  "hereTypedNote": "這是你輸入的地點。在允許手機定位之前，{name}會使用它。",
+  "hereTypeAgain": "輸入其他地點"
 }

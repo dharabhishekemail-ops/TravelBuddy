@@ -2653,4 +2653,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String costPaysYou(String from, String amount) {
     return '$from платит вам $amount';
   }
+
+  @override
+  String get hereTypeLabel => 'Или введите, где вы';
+
+  @override
+  String get hereTypeHint => 'Улица, станция или ориентир, с городом';
+
+  @override
+  String get hereTypeUse => 'Использовать это место';
+
+  @override
+  String hereTypedNote(String name) {
+    return 'Вы ввели это место. $name использует его, пока местоположение телефона не разрешено.';
+  }
+
+  @override
+  String get hereTypeAgain => 'Ввести другое место';
 }

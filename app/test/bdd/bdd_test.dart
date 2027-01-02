@@ -161,6 +161,7 @@ Type screenFor(AppScreen s) => switch (s) {
   AppScreen.expenses => ExpensesScreen,
   AppScreen.country => CoverageCard,
   AppScreen.childCard => ChildCardView,
+  AppScreen.here => HereScreen,
   AppScreen.childCards => ChildCardListScreen,
   _ => throw TestFailure('no screen mapping for $s'),
 };
@@ -224,6 +225,29 @@ Future<void> checkSync(WidgetTester t, Reply r) async {
   for (final q in r.quoted) {
     await expectVisible(t, q);
   }
+}
+
+/// Asks the simulated Lina on the test's clock, frame by frame, like the
+/// rest of the app; her reply once the screen has settled.
+Future<Reply> _askLina(WidgetTester t, String request) async {
+  await ensureApp(t);
+  Reply? reply;
+  Object? error;
+  SimLina(actions(t))
+      .ask(request)
+      .then(
+        (r) => reply = r,
+        onError: (Object e) {
+          error = e;
+        },
+      );
+  for (var i = 0; i < 100 && reply == null && error == null; i++) {
+    await t.pump(const Duration(milliseconds: 20));
+  }
+  if (error != null) throw TestFailure('Lina failed: $error');
+  if (reply == null) throw TestFailure('Lina did not answer within 2 s');
+  await t.pumpAndSettle();
+  return reply!;
 }
 
 /// Waits on the test clock for [f] and [until].
@@ -474,25 +498,7 @@ final steps = <StepDef>[
 
   // ------------------------------------------------------------- When
   StepDef(RegExp(r'^I ask Lina "(.+)"$'), (t, a) async {
-    await ensureApp(t);
-    // Runs on the test's clock, like the rest of the app, frame by frame.
-    Reply? reply;
-    Object? error;
-    SimLina(actions(t))
-        .ask(a[0])
-        .then(
-          (r) => reply = r,
-          onError: (Object e) {
-            error = e;
-          },
-        );
-    for (var i = 0; i < 100 && reply == null && error == null; i++) {
-      await t.pump(const Duration(milliseconds: 20));
-    }
-    if (error != null) throw TestFailure('Lina failed: $error');
-    if (reply == null) throw TestFailure('Lina did not answer within 2 s');
-    w.reply = reply;
-    await t.pumpAndSettle();
+    w.reply = await _askLina(t, a[0]);
   }),
   StepDef(RegExp(r'^I open the (\w+) tab$'), (t, a) async {
     await ensureApp(t);

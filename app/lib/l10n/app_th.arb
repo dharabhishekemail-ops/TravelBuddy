@@ -711,5 +711,10 @@
   "planNone": "ทริปนี้ยังไม่มีแผน",
   "planNoneBody": "ขอให้ {name} วางแผนให้ แผนของเธอพร้อมแหล่งที่มาจะแสดงที่นี่",
   "costYouPay": "คุณจ่ายให้ {to} {amount}",
-  "costPaysYou": "{from} จ่ายให้คุณ {amount}"
+  "costPaysYou": "{from} จ่ายให้คุณ {amount}",
+  "hereTypeLabel": "หรือพิมพ์ว่าคุณอยู่ที่ไหน",
+  "hereTypeHint": "ถนน สถานี หรือจุดสังเกต พร้อมชื่อเมือง",
+  "hereTypeUse": "ใช้สถานที่นี้",
+  "hereTypedNote": "คุณพิมพ์สถานที่นี้เอง {name} จะใช้จนกว่าจะอนุญาตตำแหน่งของโทรศัพท์",
+  "hereTypeAgain": "พิมพ์สถานที่อื่น"
 }
