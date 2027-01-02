@@ -1599,7 +1599,7 @@ abstract class AppLocalizations {
   /// Privacy note above the guide's memory list
   ///
   /// In en, this message translates to:
-  /// **'Stored on this phone; TravelBuddy sends them nowhere, but your phone\'s own backup may include them. {name} will use these to help you once she can talk with you. Delete anything at any time.'**
+  /// **'Stored on this phone; your phone\'s own backup may include them. While you talk with {name}, she reads them when they help, and they go to Google\'s Gemini with your conversation. Delete anything at any time.'**
   String memoriesPrivacy(String name);
 
   /// Shown when the memory list is empty
@@ -2403,7 +2403,7 @@ abstract class AppLocalizations {
   /// What the conversation sends where.
   ///
   /// In en, this message translates to:
-  /// **'Talk with {name} and the Interpreter: what you say goes to Google\'s Gemini to be answered or translated. TravelBuddy\'s server does not receive it.'**
+  /// **'Talk with {name} and the Interpreter: what you say goes to Google\'s Gemini to be answered or translated, with what {name} reads from the app to answer you, such as a trip, a ticket, a medicine or what she remembers. TravelBuddy\'s server does not receive it.'**
   String privacyLina(String name);
 
   /// What the video face sends where.
@@ -4463,6 +4463,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Picked up at: {place}'**
   String rideSharePlace(String place);
+
+  /// Heading of a card in the conversation: the guide prepared something that only happens when the traveler taps Confirm. {name} is the guide's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs your OK'**
+  String tapTitle(String name);
+
+  /// Button on that card: do it.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get tapConfirm;
+
+  /// Button on that card: do not do it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get tapNotNow;
+
+  /// What the card asks: keep this note for the guide (an allergy, a preference).
+  ///
+  /// In en, this message translates to:
+  /// **'Remember this'**
+  String get tapRemember;
+
+  /// What the card asks: delete every note the guide keeps.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget everything remembered'**
+  String get tapForgetAll;
+
+  /// What the card asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a traveler to the trip'**
+  String get tapAddTraveler;
+
+  /// What the card asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this trip'**
+  String get tapDeleteTrip;
+
+  /// What the card asks: keep a ticket or pass in the Wallet (use the Wallet tab's name).
+  ///
+  /// In en, this message translates to:
+  /// **'Save to the Wallet'**
+  String get tapSaveWallet;
+
+  /// What the card asks: mark a ticket as used.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as used'**
+  String get tapMarkUsed;
+
+  /// What the card asks: mark a ticket as not used again.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not used'**
+  String get tapMarkNotUsed;
+
+  /// What the card asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete from the Wallet'**
+  String get tapDeleteWallet;
+
+  /// What the card asks (use the child card's name in the app).
+  ///
+  /// In en, this message translates to:
+  /// **'Save the child card'**
+  String get tapSaveChildCard;
+
+  /// What the card asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the child card'**
+  String get tapDeleteChildCard;
+
+  /// What the card asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the medicine and turn on its reminders'**
+  String get tapConfirmMedicine;
+
+  /// What the card asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the medicine and its history'**
+  String get tapDeleteMedicine;
+
+  /// What the card asks: note a medicine dose as taken or skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the dose'**
+  String get tapRecordDose;
+
+  /// What the card asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Change how reminders show medicine names'**
+  String get tapMedicineNames;
+
+  /// What the card asks; the setting and its new value follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Change a setting'**
+  String get tapSetting;
+
+  /// What the card asks: the app's Delete everything.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything on this phone'**
+  String get tapDeleteAll;
+
+  /// What the card asks: delete a copy of unreadable data the app set aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the copy kept after a recovery'**
+  String get tapDiscardSetAside;
+
+  /// What the card asks when no better words exist.
+  ///
+  /// In en, this message translates to:
+  /// **'Go ahead'**
+  String get tapGoAhead;
 }
 
 class _AppLocalizationsDelegate

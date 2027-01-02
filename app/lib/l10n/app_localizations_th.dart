@@ -858,7 +858,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'เก็บไว้ในโทรศัพท์เครื่องนี้ TravelBuddy ไม่ส่งไปที่ใด แต่การสำรองข้อมูลของโทรศัพท์อาจรวมไว้ด้วย $name จะใช้สิ่งเหล่านี้ช่วยคุณเมื่อเธอคุยกับคุณได้ ลบสิ่งใดก็ได้ทุกเมื่อ';
+    return 'เก็บไว้ในโทรศัพท์เครื่องนี้ การสำรองข้อมูลของโทรศัพท์เองอาจรวมไว้ด้วย ระหว่างที่คุณคุยกับ$name เธอจะอ่านเมื่อช่วยได้ และข้อมูลจะส่งไปยัง Gemini ของ Google พร้อมบทสนทนา ลบได้ทุกเมื่อ';
   }
 
   @override
@@ -1358,7 +1358,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return 'คุยกับ $name และล่าม: สิ่งที่คุณพูดจะส่งไปยัง Gemini ของ Google เพื่อตอบหรือแปล เซิร์ฟเวอร์ของ TravelBuddy ไม่ได้รับข้อมูลนั้น';
+    return 'คุยกับ$nameและล่าม: สิ่งที่คุณพูดจะส่งไปยัง Gemini ของ Google เพื่อตอบหรือแปล พร้อมกับสิ่งที่$nameอ่านจากแอปเพื่อตอบคุณ เช่น ทริป ตั๋ว ยา หรือสิ่งที่เธอจำไว้ เซิร์ฟเวอร์ของ TravelBuddy ไม่ได้รับข้อมูลนี้';
   }
 
   @override
@@ -2627,4 +2627,69 @@ class AppLocalizationsTh extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'ขึ้นรถที่: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name รอให้คุณยืนยัน';
+  }
+
+  @override
+  String get tapConfirm => 'ยืนยัน';
+
+  @override
+  String get tapNotNow => 'ไว้ทีหลัง';
+
+  @override
+  String get tapRemember => 'จำสิ่งนี้ไว้';
+
+  @override
+  String get tapForgetAll => 'ลืมทุกอย่างที่จำไว้';
+
+  @override
+  String get tapAddTraveler => 'เพิ่มผู้เดินทางในทริป';
+
+  @override
+  String get tapDeleteTrip => 'ลบทริปนี้';
+
+  @override
+  String get tapSaveWallet => 'บันทึกลงกระเป๋า';
+
+  @override
+  String get tapMarkUsed => 'ทำเครื่องหมายว่าใช้แล้ว';
+
+  @override
+  String get tapMarkNotUsed => 'ทำเครื่องหมายว่ายังไม่ใช้';
+
+  @override
+  String get tapDeleteWallet => 'ลบออกจากกระเป๋า';
+
+  @override
+  String get tapSaveChildCard => 'บันทึกบัตรเด็ก';
+
+  @override
+  String get tapDeleteChildCard => 'ลบบัตรเด็ก';
+
+  @override
+  String get tapConfirmMedicine => 'ยืนยันยาและเปิดการเตือน';
+
+  @override
+  String get tapDeleteMedicine => 'ลบยาและประวัติ';
+
+  @override
+  String get tapRecordDose => 'บันทึกการกินยา';
+
+  @override
+  String get tapMedicineNames => 'เปลี่ยนวิธีแสดงชื่อยาในการเตือน';
+
+  @override
+  String get tapSetting => 'เปลี่ยนการตั้งค่า';
+
+  @override
+  String get tapDeleteAll => 'ลบทุกอย่างในโทรศัพท์เครื่องนี้';
+
+  @override
+  String get tapDiscardSetAside => 'ลบสำเนาที่เก็บไว้หลังการกู้คืน';
+
+  @override
+  String get tapGoAhead => 'ดำเนินการต่อ';
 }

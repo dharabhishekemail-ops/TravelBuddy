@@ -825,7 +825,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return '保存在这部手机上；TravelBuddy 不会发送到任何地方，但手机自身的备份可能会包含。等$name能和你对话时，会用这些来帮助你。随时可以删除任何内容。';
+    return '保存在这部手机上；手机自身的备份可能包含这些内容。你和$name对话时，她会在有帮助时读取，并随对话发送给 Google 的 Gemini。你可以随时删除任何一条。';
   }
 
   @override
@@ -1308,7 +1308,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return '与$name对话和口译：你说的话会发送到 Google 的 Gemini 进行回答或翻译。TravelBuddy 的服务器不会收到。';
+    return '与$name对话和口译：你说的话会发送给 Google 的 Gemini 来回答或翻译，$name为回答你而从应用中读取的内容（例如旅行、票据、药品或她记住的事）也会一并发送。TravelBuddy 的服务器不会收到。';
   }
 
   @override
@@ -2537,6 +2537,71 @@ class AppLocalizationsZh extends AppLocalizations {
   String rideSharePlace(String place) {
     return '上车地点：$place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name需要你的确认';
+  }
+
+  @override
+  String get tapConfirm => '确认';
+
+  @override
+  String get tapNotNow => '暂不';
+
+  @override
+  String get tapRemember => '记住这一条';
+
+  @override
+  String get tapForgetAll => '忘记所有记住的内容';
+
+  @override
+  String get tapAddTraveler => '为旅行添加同行者';
+
+  @override
+  String get tapDeleteTrip => '删除这次旅行';
+
+  @override
+  String get tapSaveWallet => '保存到票夹';
+
+  @override
+  String get tapMarkUsed => '标记为已使用';
+
+  @override
+  String get tapMarkNotUsed => '标记为未使用';
+
+  @override
+  String get tapDeleteWallet => '从票夹删除';
+
+  @override
+  String get tapSaveChildCard => '保存儿童卡片';
+
+  @override
+  String get tapDeleteChildCard => '删除儿童卡片';
+
+  @override
+  String get tapConfirmMedicine => '确认药品并开启提醒';
+
+  @override
+  String get tapDeleteMedicine => '删除药品及其记录';
+
+  @override
+  String get tapRecordDose => '记录服药';
+
+  @override
+  String get tapMedicineNames => '更改提醒中药品名称的显示方式';
+
+  @override
+  String get tapSetting => '更改设置';
+
+  @override
+  String get tapDeleteAll => '删除这部手机上的所有内容';
+
+  @override
+  String get tapDiscardSetAside => '删除恢复后保留的副本';
+
+  @override
+  String get tapGoAhead => '继续';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3359,7 +3424,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String memoriesPrivacy(String name) {
-    return '儲存在這支手機上；TravelBuddy 不會傳送到任何地方，但手機本身的備份可能會包含。等$name能和你對話時，會用這些來幫助你。隨時可以刪除任何內容。';
+    return '儲存在這支手機上；手機本身的備份可能包含這些內容。你和$name對話時，她會在有幫助時讀取，並隨對話傳送給 Google 的 Gemini。你可以隨時刪除任何一條。';
   }
 
   @override
@@ -3842,7 +3907,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String privacyLina(String name) {
-    return '與$name對話和口譯：你說的話會傳送到 Google 的 Gemini 進行回答或翻譯。TravelBuddy 的伺服器不會收到。';
+    return '與$name對話和口譯：你說的話會傳送給 Google 的 Gemini 來回答或翻譯，$name為回答你而從應用程式讀取的內容（例如旅行、票券、藥品或她記住的事）也會一併傳送。TravelBuddy 的伺服器不會收到。';
   }
 
   @override
@@ -5071,4 +5136,69 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String rideSharePlace(String place) {
     return '上車地點：$place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name需要你的確認';
+  }
+
+  @override
+  String get tapConfirm => '確認';
+
+  @override
+  String get tapNotNow => '暫不';
+
+  @override
+  String get tapRemember => '記住這一條';
+
+  @override
+  String get tapForgetAll => '忘記所有記住的內容';
+
+  @override
+  String get tapAddTraveler => '為旅行新增同行者';
+
+  @override
+  String get tapDeleteTrip => '刪除這次旅行';
+
+  @override
+  String get tapSaveWallet => '儲存到票夾';
+
+  @override
+  String get tapMarkUsed => '標記為已使用';
+
+  @override
+  String get tapMarkNotUsed => '標記為未使用';
+
+  @override
+  String get tapDeleteWallet => '從票夾刪除';
+
+  @override
+  String get tapSaveChildCard => '儲存兒童卡片';
+
+  @override
+  String get tapDeleteChildCard => '刪除兒童卡片';
+
+  @override
+  String get tapConfirmMedicine => '確認藥品並開啟提醒';
+
+  @override
+  String get tapDeleteMedicine => '刪除藥品及其紀錄';
+
+  @override
+  String get tapRecordDose => '記錄服藥';
+
+  @override
+  String get tapMedicineNames => '變更提醒中藥品名稱的顯示方式';
+
+  @override
+  String get tapSetting => '變更設定';
+
+  @override
+  String get tapDeleteAll => '刪除這支手機上的所有內容';
+
+  @override
+  String get tapDiscardSetAside => '刪除復原後保留的副本';
+
+  @override
+  String get tapGoAhead => '繼續';
 }

@@ -831,7 +831,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'このスマートフォンに保存されます。TravelBuddy がどこかに送ることはありませんが、スマートフォン本体のバックアップに含まれる場合があります。会話ができるようになると、$nameがあなたを手助けするために使います。いつでも削除できます。';
+    return 'このスマートフォンに保存されます。スマートフォン自体のバックアップに含まれることがあります。$nameと話している間、役立つときに$nameが読み取り、会話とともにGoogleのGeminiに送られます。いつでも削除できます。';
   }
 
   @override
@@ -1319,7 +1319,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return '$nameとの会話と通訳：話した内容は、返答や翻訳のためGoogleのGeminiに送られます。TravelBuddyのサーバーは受け取りません。';
+    return '$nameとの会話と通訳：あなたの話した内容は、回答や翻訳のためにGoogleのGeminiに送られます。$nameが答えるためにアプリから読み取る内容（旅行、チケット、薬、覚えていることなど）も一緒に送られます。TravelBuddyのサーバーには届きません。';
   }
 
   @override
@@ -2561,4 +2561,69 @@ class AppLocalizationsJa extends AppLocalizations {
   String rideSharePlace(String place) {
     return '乗車場所：$place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$nameがあなたの確認を待っています';
+  }
+
+  @override
+  String get tapConfirm => '確定';
+
+  @override
+  String get tapNotNow => '今はしない';
+
+  @override
+  String get tapRemember => 'これを覚えておく';
+
+  @override
+  String get tapForgetAll => '覚えていることをすべて忘れる';
+
+  @override
+  String get tapAddTraveler => '旅行に同行者を追加';
+
+  @override
+  String get tapDeleteTrip => 'この旅行を削除';
+
+  @override
+  String get tapSaveWallet => 'ウォレットに保存';
+
+  @override
+  String get tapMarkUsed => '使用済みにする';
+
+  @override
+  String get tapMarkNotUsed => '未使用に戻す';
+
+  @override
+  String get tapDeleteWallet => 'ウォレットから削除';
+
+  @override
+  String get tapSaveChildCard => '子ども用カードを保存';
+
+  @override
+  String get tapDeleteChildCard => '子ども用カードを削除';
+
+  @override
+  String get tapConfirmMedicine => '薬を確定してリマインダーをオンにする';
+
+  @override
+  String get tapDeleteMedicine => '薬とその履歴を削除';
+
+  @override
+  String get tapRecordDose => '服用を記録';
+
+  @override
+  String get tapMedicineNames => 'リマインダーでの薬の名前の表示を変更';
+
+  @override
+  String get tapSetting => '設定を変更';
+
+  @override
+  String get tapDeleteAll => 'このスマートフォンのすべてを削除';
+
+  @override
+  String get tapDiscardSetAside => '復元時に保管したコピーを削除';
+
+  @override
+  String get tapGoAhead => '続ける';
 }

@@ -1176,7 +1176,7 @@
       }
     }
   },
-  "memoriesPrivacy": "Stored on this phone; TravelBuddy sends them nowhere, but your phone's own backup may include them. {name} will use these to help you once she can talk with you. Delete anything at any time.",
+  "memoriesPrivacy": "Stored on this phone; your phone's own backup may include them. While you talk with {name}, she reads them when they help, and they go to Google's Gemini with your conversation. Delete anything at any time.",
   "@memoriesPrivacy": {
     "description": "Privacy note above the guide's memory list",
     "placeholders": {
@@ -1903,7 +1903,7 @@
   "@privacyLeaves": {
     "description": "Heading above what is sent where."
   },
-  "privacyLina": "Talk with {name} and the Interpreter: what you say goes to Google's Gemini to be answered or translated. TravelBuddy's server does not receive it.",
+  "privacyLina": "Talk with {name} and the Interpreter: what you say goes to Google's Gemini to be answered or translated, with what {name} reads from the app to answer you, such as a trip, a ticket, a medicine or what she remembers. TravelBuddy's server does not receive it.",
   "@privacyLina": {
     "description": "What the conversation sends where.",
     "placeholders": {
@@ -3676,5 +3676,94 @@
         "type": "String"
       }
     }
+  },
+  "tapTitle": "{name} needs your OK",
+  "@tapTitle": {
+    "description": "Heading of a card in the conversation: the guide prepared something that only happens when the traveler taps Confirm. {name} is the guide's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tapConfirm": "Confirm",
+  "@tapConfirm": {
+    "description": "Button on that card: do it."
+  },
+  "tapNotNow": "Not now",
+  "@tapNotNow": {
+    "description": "Button on that card: do not do it."
+  },
+  "tapRemember": "Remember this",
+  "@tapRemember": {
+    "description": "What the card asks: keep this note for the guide (an allergy, a preference)."
+  },
+  "tapForgetAll": "Forget everything remembered",
+  "@tapForgetAll": {
+    "description": "What the card asks: delete every note the guide keeps."
+  },
+  "tapAddTraveler": "Add a traveler to the trip",
+  "@tapAddTraveler": {
+    "description": "What the card asks."
+  },
+  "tapDeleteTrip": "Delete this trip",
+  "@tapDeleteTrip": {
+    "description": "What the card asks."
+  },
+  "tapSaveWallet": "Save to the Wallet",
+  "@tapSaveWallet": {
+    "description": "What the card asks: keep a ticket or pass in the Wallet (use the Wallet tab's name)."
+  },
+  "tapMarkUsed": "Mark as used",
+  "@tapMarkUsed": {
+    "description": "What the card asks: mark a ticket as used."
+  },
+  "tapMarkNotUsed": "Mark as not used",
+  "@tapMarkNotUsed": {
+    "description": "What the card asks: mark a ticket as not used again."
+  },
+  "tapDeleteWallet": "Delete from the Wallet",
+  "@tapDeleteWallet": {
+    "description": "What the card asks."
+  },
+  "tapSaveChildCard": "Save the child card",
+  "@tapSaveChildCard": {
+    "description": "What the card asks (use the child card's name in the app)."
+  },
+  "tapDeleteChildCard": "Delete the child card",
+  "@tapDeleteChildCard": {
+    "description": "What the card asks."
+  },
+  "tapConfirmMedicine": "Confirm the medicine and turn on its reminders",
+  "@tapConfirmMedicine": {
+    "description": "What the card asks."
+  },
+  "tapDeleteMedicine": "Delete the medicine and its history",
+  "@tapDeleteMedicine": {
+    "description": "What the card asks."
+  },
+  "tapRecordDose": "Record the dose",
+  "@tapRecordDose": {
+    "description": "What the card asks: note a medicine dose as taken or skipped."
+  },
+  "tapMedicineNames": "Change how reminders show medicine names",
+  "@tapMedicineNames": {
+    "description": "What the card asks."
+  },
+  "tapSetting": "Change a setting",
+  "@tapSetting": {
+    "description": "What the card asks; the setting and its new value follow."
+  },
+  "tapDeleteAll": "Delete everything on this phone",
+  "@tapDeleteAll": {
+    "description": "What the card asks: the app's Delete everything."
+  },
+  "tapDiscardSetAside": "Delete the copy kept after a recovery",
+  "@tapDiscardSetAside": {
+    "description": "What the card asks: delete a copy of unreadable data the app set aside."
+  },
+  "tapGoAhead": "Go ahead",
+  "@tapGoAhead": {
+    "description": "What the card asks when no better words exist."
   }
 }

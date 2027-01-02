@@ -863,7 +863,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Disimpan di ponsel ini; TravelBuddy tidak mengirimnya ke mana pun, tetapi cadangan ponsel Anda sendiri mungkin menyertakannya. $name akan memakainya untuk membantu Anda setelah ia bisa berbicara dengan Anda. Hapus apa saja kapan saja.';
+    return 'Disimpan di ponsel ini; cadangan ponsel Anda sendiri bisa ikut menyimpannya. Saat Anda bicara dengan $name, ia membacanya bila membantu, dan itu dikirim ke Gemini milik Google bersama percakapan Anda. Hapus apa saja kapan saja.';
   }
 
   @override
@@ -1368,7 +1368,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return 'Bicara dengan $name dan Penerjemah: yang Anda ucapkan dikirim ke Gemini dari Google untuk dijawab atau diterjemahkan. Server TravelBuddy tidak menerimanya.';
+    return 'Bicara dengan $name dan Penerjemah: yang Anda ucapkan dikirim ke Gemini milik Google untuk dijawab atau diterjemahkan, bersama apa yang dibaca $name dari aplikasi untuk menjawab Anda, seperti perjalanan, tiket, obat, atau hal yang ia ingat. Server TravelBuddy tidak menerimanya.';
   }
 
   @override
@@ -2647,4 +2647,70 @@ class AppLocalizationsId extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'Dijemput di: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name perlu persetujuan Anda';
+  }
+
+  @override
+  String get tapConfirm => 'Konfirmasi';
+
+  @override
+  String get tapNotNow => 'Nanti saja';
+
+  @override
+  String get tapRemember => 'Ingat ini';
+
+  @override
+  String get tapForgetAll => 'Lupakan semua yang diingat';
+
+  @override
+  String get tapAddTraveler => 'Tambahkan pelancong ke perjalanan';
+
+  @override
+  String get tapDeleteTrip => 'Hapus perjalanan ini';
+
+  @override
+  String get tapSaveWallet => 'Simpan ke Dompet';
+
+  @override
+  String get tapMarkUsed => 'Tandai sudah dipakai';
+
+  @override
+  String get tapMarkNotUsed => 'Tandai belum dipakai';
+
+  @override
+  String get tapDeleteWallet => 'Hapus dari Dompet';
+
+  @override
+  String get tapSaveChildCard => 'Simpan kartu anak';
+
+  @override
+  String get tapDeleteChildCard => 'Hapus kartu anak';
+
+  @override
+  String get tapConfirmMedicine => 'Konfirmasi obat dan nyalakan pengingatnya';
+
+  @override
+  String get tapDeleteMedicine => 'Hapus obat dan riwayatnya';
+
+  @override
+  String get tapRecordDose => 'Catat dosis';
+
+  @override
+  String get tapMedicineNames => 'Ubah cara pengingat menampilkan nama obat';
+
+  @override
+  String get tapSetting => 'Ubah setelan';
+
+  @override
+  String get tapDeleteAll => 'Hapus semua di ponsel ini';
+
+  @override
+  String get tapDiscardSetAside =>
+      'Hapus salinan yang disimpan setelah pemulihan';
+
+  @override
+  String get tapGoAhead => 'Lanjutkan';
 }

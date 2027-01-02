@@ -23,6 +23,7 @@ import 'package:travelbuddy/guide/guide_screen.dart';
 import 'package:travelbuddy/guide/visemes.dart';
 import 'package:travelbuddy/guide/guide_face.dart';
 import 'package:travelbuddy/guide/talk_limit.dart';
+import 'package:travelbuddy/guide/tap_request.dart';
 import 'package:travelbuddy/trips/trip_book.dart';
 
 import '../conversation/fakes.dart';
@@ -196,6 +197,183 @@ Future<void> startTalking(WidgetTester tester, Rig r) async {
 }
 
 void main() {
+  testWidgets('what Lina prepares waits on a card: Confirm runs it and she is '
+      'told; Not now runs nothing', (tester) async {
+    SharedPreferences.setMockInitialValues({'welcome.seen': true});
+    phoneSurface(tester, height: 1600);
+    late TripBook book;
+    late AppSettings settings;
+    late ActionRegistry a;
+    await tester.runAsync(() async {
+      book = await currentBook();
+      settings = await currentSettings();
+      a = buildAppActions(
+        trips: book,
+        medication: await currentMedication(),
+        settings: settings,
+      );
+    });
+    final trip = (await tester.runAsync(
+      () => book.createTrip(title: 'Rome', destination: 'IT'),
+    ))!;
+    final r = Rig(
+      FakeWorker(),
+      FakeMic(),
+      FakeOutput(),
+      FakeTransport(),
+      FakeLink(),
+      FakeRoom(),
+      Clock(),
+    );
+    await tester.pumpWidget(
+      localized(
+        ActionScope(
+          registry: a,
+          child: TripScope(
+            book: book,
+            child: ConversationScreen(
+              worker: r.worker.client(),
+              mic: r.mic,
+              output: r.output,
+              room: r.room,
+              openFace: (_) async => r.link,
+              connectLive: (_) async => r.live,
+              clock: r.clock.call,
+            ),
+          ),
+        ),
+      ),
+    );
+    await startTalking(tester, r);
+    r.live.server({
+      'toolCall': {
+        'functionCalls': [
+          {
+            'id': 'a',
+            'name': 'settings.theme',
+            'args': {'mode': 'light'},
+          },
+          {
+            'id': 'b',
+            'name': 'trip.delete',
+            'args': {'tripId': trip.id},
+          },
+        ],
+      },
+    });
+    await settle(tester, r.clock);
+    expect(find.byType(TapRequestCard), findsNWidgets(2));
+    expect(find.text('Lina needs your OK'), findsNWidgets(2));
+    expect(find.text('Change a setting'), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Delete this trip'), findsOneWidget);
+    expect(find.text('Rome'), findsOneWidget, reason: 'named, not an id');
+    final before = settings.themeMode;
+    expect(before, isNot(ThemeMode.light));
+
+    Finder inCard(String name, String key) => find.descendant(
+      of: find.byKey(Key('tap-$name')),
+      matching: find.byKey(Key(key)),
+    );
+    String lastNote() =>
+        '${(r.live.sent.last['realtimeInput'] as Map?)?['text']}';
+
+    await tester.tap(inCard('settings.theme', 'tap-confirm'));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await settle(tester, r.clock);
+    expect(settings.themeMode, ThemeMode.light);
+    expect(lastNote(), contains('tapped Confirm for settings.theme'));
+    expect(lastNote(), contains('"status":"done"'));
+    expect(lastNote(), startsWith('(App note, not the traveler speaking'));
+    expect(find.byType(TapRequestCard), findsOneWidget);
+
+    await tester.tap(inCard('trip.delete', 'tap-decline'));
+    await settle(tester, r.clock);
+    expect(book.trip(trip.id), isNotNull);
+    expect(lastNote(), contains('Not now for trip.delete'));
+    expect(find.byType(TapRequestCard), findsNothing);
+    expect(
+      find.byKey(const Key('conv-you')),
+      findsNothing,
+      reason: 'a note to Lina is not shown as the traveler\'s words',
+    );
+  });
+
+  testWidgets('a card confirmed after its two minutes still runs once; the '
+      'same request twice is one card', (tester) async {
+    SharedPreferences.setMockInitialValues({'welcome.seen': true});
+    phoneSurface(tester, height: 1600);
+    final clock = Clock();
+    late TripBook book;
+    late ActionRegistry a;
+    await tester.runAsync(() async {
+      book = await currentBook();
+      a = buildAppActions(
+        trips: book,
+        medication: await currentMedication(),
+        settings: await currentSettings(),
+        clock: clock.call,
+      );
+    });
+    final trip = (await tester.runAsync(
+      () => book.createTrip(title: 'Rome', destination: 'IT'),
+    ))!;
+    final r = Rig(
+      FakeWorker(),
+      FakeMic(),
+      FakeOutput(),
+      FakeTransport(),
+      FakeLink(),
+      FakeRoom(),
+      clock,
+    );
+    await tester.pumpWidget(
+      localized(
+        ActionScope(
+          registry: a,
+          child: TripScope(
+            book: book,
+            child: ConversationScreen(
+              worker: r.worker.client(),
+              mic: r.mic,
+              output: r.output,
+              room: r.room,
+              openFace: (_) async => r.link,
+              connectLive: (_) async => r.live,
+              clock: clock.call,
+            ),
+          ),
+        ),
+      ),
+    );
+    await startTalking(tester, r);
+    for (final id in ['a', 'b']) {
+      r.live.server({
+        'toolCall': {
+          'functionCalls': [
+            {
+              'id': id,
+              'name': 'trip.delete',
+              'args': {'tripId': trip.id},
+            },
+          ],
+        },
+      });
+      await settle(tester, r.clock);
+    }
+    expect(find.byType(TapRequestCard), findsOneWidget);
+    clock.now = clock.now.add(const Duration(minutes: 5));
+    await tester.tap(find.byKey(const Key('tap-confirm')));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await settle(tester);
+    expect(book.trip(trip.id), isNull, reason: 'deleted on the tap');
+    expect(find.byType(TapRequestCard), findsNothing);
+  });
+
   testWidgets(
     'a conversation: she listens, speaks with the mic paused, listens again',
     (tester) async {

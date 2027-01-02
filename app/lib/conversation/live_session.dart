@@ -136,6 +136,10 @@ class LiveSession extends ChangeNotifier {
   /// Action calls Lina made in this conversation, latest last.
   final List<ActionOutcome> outcomes = [];
 
+  /// What Lina prepared that waits for the traveler's tap (DAT-04), oldest
+  /// first.  The conversation page shows each with Confirm and Not now.
+  final List<ActionNeedsTap> waiting = [];
+
   /// Starts a conversation: a pass from the server, then the connection.
   Future<void> start() async {
     if (status == LiveStatus.connecting || status == LiveStatus.ready) return;
@@ -359,6 +363,14 @@ class LiveSession extends ChangeNotifier {
         origin: ActionOrigin.model,
       );
       outcomes.add(outcome);
+      if (outcome is ActionNeedsTap) {
+        // The same request again replaces the one already waiting.
+        waiting
+          ..removeWhere(
+            (w) => w.name == outcome.name && _same(w.args, outcome.args),
+          )
+          ..add(outcome);
+      }
       responses.add({
         'id': fc['id'],
         'name': name,
@@ -368,6 +380,56 @@ class LiveSession extends ChangeNotifier {
     notifyListeners();
     _send({
       'toolResponse': {'functionResponses': responses},
+    });
+  }
+
+  static bool _same(Map<String, Object?> a, Map<String, Object?> b) =>
+      jsonEncode(a) == jsonEncode(b);
+
+  /// The traveler tapped Confirm on something Lina prepared: it runs through
+  /// the same gate with that confirmation, and Lina is told how it went.
+  /// A confirmation that expired while the card was shown is renewed once:
+  /// the tap was on this exact request.
+  Future<ActionOutcome> confirm(ActionNeedsTap request) async {
+    if (!waiting.remove(request)) return ActionRefused('not waiting');
+    notifyListeners();
+    var o = await actions.invoke(
+      request.name,
+      request.args,
+      origin: ActionOrigin.model,
+      confirmationId: request.confirmation.id,
+    );
+    if (o is ActionNeedsTap) {
+      o = await actions.invoke(
+        request.name,
+        request.args,
+        origin: ActionOrigin.model,
+        confirmationId: o.confirmation.id,
+      );
+    }
+    outcomes.add(o);
+    _tellLina(
+      'The traveler tapped Confirm for ${request.name}. '
+      'Result: ${jsonEncode(responseFor(o))}',
+    );
+    notifyListeners();
+    return o;
+  }
+
+  /// The traveler tapped Not now: nothing runs, and Lina is told.
+  void decline(ActionNeedsTap request) {
+    if (!waiting.remove(request)) return;
+    _tellLina(
+      'The traveler tapped Not now for ${request.name}; it was not done.',
+    );
+    notifyListeners();
+  }
+
+  /// A note from the app to Lina, not shown as the traveler's words.
+  void _tellLina(String note) {
+    if (status != LiveStatus.ready) return;
+    _send({
+      'realtimeInput': {'text': '(App note, not the traveler speaking: $note)'},
     });
   }
 

@@ -868,7 +868,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Enregistré sur ce téléphone ; TravelBuddy ne l\'envoie nulle part, mais la sauvegarde de votre téléphone peut l\'inclure. $name s\'en servira pour vous aider dès qu\'elle pourra discuter avec vous. Supprimez ce que vous voulez, quand vous voulez.';
+    return 'Enregistré sur ce téléphone ; la sauvegarde du téléphone peut l\'inclure. Quand vous parlez avec $name, elle le lit quand cela aide, et cela part vers Gemini de Google avec votre conversation. Supprimez ce que vous voulez à tout moment.';
   }
 
   @override
@@ -1379,7 +1379,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return 'Parler avec $name et l\'interprète : ce que vous dites est envoyé à Gemini de Google pour être répondu ou traduit. Le serveur de TravelBuddy ne le reçoit pas.';
+    return 'Parler avec $name et l\'Interprète : ce que vous dites va à Gemini de Google pour être répondu ou traduit, avec ce que $name lit dans l\'app pour vous répondre, comme un voyage, un billet, un médicament ou ce qu\'elle a retenu. Le serveur de TravelBuddy ne le reçoit pas.';
   }
 
   @override
@@ -2672,4 +2672,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'Pris en charge à : $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name attend votre accord';
+  }
+
+  @override
+  String get tapConfirm => 'Confirmer';
+
+  @override
+  String get tapNotNow => 'Pas maintenant';
+
+  @override
+  String get tapRemember => 'Retenir ceci';
+
+  @override
+  String get tapForgetAll => 'Tout oublier';
+
+  @override
+  String get tapAddTraveler => 'Ajouter un voyageur au voyage';
+
+  @override
+  String get tapDeleteTrip => 'Supprimer ce voyage';
+
+  @override
+  String get tapSaveWallet => 'Enregistrer dans le Portefeuille';
+
+  @override
+  String get tapMarkUsed => 'Marquer comme utilisé';
+
+  @override
+  String get tapMarkNotUsed => 'Marquer comme non utilisé';
+
+  @override
+  String get tapDeleteWallet => 'Supprimer du Portefeuille';
+
+  @override
+  String get tapSaveChildCard => 'Enregistrer la carte enfant';
+
+  @override
+  String get tapDeleteChildCard => 'Supprimer la carte enfant';
+
+  @override
+  String get tapConfirmMedicine =>
+      'Confirmer le médicament et activer ses rappels';
+
+  @override
+  String get tapDeleteMedicine => 'Supprimer le médicament et son historique';
+
+  @override
+  String get tapRecordDose => 'Noter la prise';
+
+  @override
+  String get tapMedicineNames =>
+      'Changer l\'affichage des noms de médicaments dans les rappels';
+
+  @override
+  String get tapSetting => 'Modifier un réglage';
+
+  @override
+  String get tapDeleteAll => 'Tout supprimer sur ce téléphone';
+
+  @override
+  String get tapDiscardSetAside =>
+      'Supprimer la copie gardée après une récupération';
+
+  @override
+  String get tapGoAhead => 'Continuer';
 }

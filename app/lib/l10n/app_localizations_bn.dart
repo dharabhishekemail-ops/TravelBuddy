@@ -861,7 +861,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'এই ফোনে রাখা হয়; TravelBuddy এগুলো কোথাও পাঠায় না, তবে আপনার ফোনের নিজস্ব ব্যাকআপে থাকতে পারে। $name আপনার সাথে কথা বলতে পারলে এগুলো দিয়ে আপনাকে সাহায্য করবে। যেকোনো সময় যেকোনো কিছু মুছে ফেলুন।';
+    return 'এই ফোনে সংরক্ষিত; ফোনের নিজস্ব ব্যাকআপে এগুলো থাকতে পারে। $name-এর সঙ্গে কথা বলার সময় কাজে লাগলে সে এগুলো পড়ে, আর এগুলো আপনার কথোপকথনের সঙ্গে Google-এর Gemini-তে যায়। যেকোনো সময় যা খুশি মুছুন।';
   }
 
   @override
@@ -1362,7 +1362,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return '$name-এর সঙ্গে কথা ও দোভাষী: আপনি যা বলেন তা উত্তর বা অনুবাদের জন্য Google-এর Gemini-তে যায়। TravelBuddy-র সার্ভার তা পায় না।';
+    return '$name-এর সঙ্গে কথা ও দোভাষী: আপনি যা বলেন তা উত্তর বা অনুবাদের জন্য Google-এর Gemini-তে যায়, সঙ্গে যায় উত্তর দিতে $name অ্যাপ থেকে যা পড়ে, যেমন কোনো ভ্রমণ, টিকিট, ওষুধ বা সে যা মনে রেখেছে। TravelBuddy-র সার্ভার তা পায় না।';
   }
 
   @override
@@ -2634,4 +2634,69 @@ class AppLocalizationsBn extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'ওঠার জায়গা: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name-এর আপনার সম্মতি দরকার';
+  }
+
+  @override
+  String get tapConfirm => 'নিশ্চিত করুন';
+
+  @override
+  String get tapNotNow => 'এখন নয়';
+
+  @override
+  String get tapRemember => 'এটি মনে রাখুন';
+
+  @override
+  String get tapForgetAll => 'মনে রাখা সব ভুলে যান';
+
+  @override
+  String get tapAddTraveler => 'ভ্রমণে একজন যাত্রী যোগ করুন';
+
+  @override
+  String get tapDeleteTrip => 'এই ভ্রমণ মুছুন';
+
+  @override
+  String get tapSaveWallet => 'ওয়ালেটে সংরক্ষণ করুন';
+
+  @override
+  String get tapMarkUsed => 'ব্যবহৃত হিসেবে চিহ্নিত করুন';
+
+  @override
+  String get tapMarkNotUsed => 'অব্যবহৃত হিসেবে চিহ্নিত করুন';
+
+  @override
+  String get tapDeleteWallet => 'ওয়ালেট থেকে মুছুন';
+
+  @override
+  String get tapSaveChildCard => 'শিশু কার্ড সংরক্ষণ করুন';
+
+  @override
+  String get tapDeleteChildCard => 'শিশু কার্ড মুছুন';
+
+  @override
+  String get tapConfirmMedicine => 'ওষুধ নিশ্চিত করে রিমাইন্ডার চালু করুন';
+
+  @override
+  String get tapDeleteMedicine => 'ওষুধ ও তার ইতিহাস মুছুন';
+
+  @override
+  String get tapRecordDose => 'ডোজ লিখে রাখুন';
+
+  @override
+  String get tapMedicineNames => 'রিমাইন্ডারে ওষুধের নাম দেখানোর ধরন বদলান';
+
+  @override
+  String get tapSetting => 'একটি সেটিং বদলান';
+
+  @override
+  String get tapDeleteAll => 'এই ফোনের সবকিছু মুছুন';
+
+  @override
+  String get tapDiscardSetAside => 'পুনরুদ্ধারের পরে রাখা কপি মুছুন';
+
+  @override
+  String get tapGoAhead => 'এগিয়ে যান';
 }

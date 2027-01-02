@@ -859,7 +859,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Stored on this phone; TravelBuddy sends them nowhere, but your phone\'s own backup may include them. $name will use these to help you once she can talk with you. Delete anything at any time.';
+    return 'Stored on this phone; your phone\'s own backup may include them. While you talk with $name, she reads them when they help, and they go to Google\'s Gemini with your conversation. Delete anything at any time.';
   }
 
   @override
@@ -1365,7 +1365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return 'Talk with $name and the Interpreter: what you say goes to Google\'s Gemini to be answered or translated. TravelBuddy\'s server does not receive it.';
+    return 'Talk with $name and the Interpreter: what you say goes to Google\'s Gemini to be answered or translated, with what $name reads from the app to answer you, such as a trip, a ticket, a medicine or what she remembers. TravelBuddy\'s server does not receive it.';
   }
 
   @override
@@ -2650,4 +2650,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'Picked up at: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name needs your OK';
+  }
+
+  @override
+  String get tapConfirm => 'Confirm';
+
+  @override
+  String get tapNotNow => 'Not now';
+
+  @override
+  String get tapRemember => 'Remember this';
+
+  @override
+  String get tapForgetAll => 'Forget everything remembered';
+
+  @override
+  String get tapAddTraveler => 'Add a traveler to the trip';
+
+  @override
+  String get tapDeleteTrip => 'Delete this trip';
+
+  @override
+  String get tapSaveWallet => 'Save to the Wallet';
+
+  @override
+  String get tapMarkUsed => 'Mark as used';
+
+  @override
+  String get tapMarkNotUsed => 'Mark as not used';
+
+  @override
+  String get tapDeleteWallet => 'Delete from the Wallet';
+
+  @override
+  String get tapSaveChildCard => 'Save the child card';
+
+  @override
+  String get tapDeleteChildCard => 'Delete the child card';
+
+  @override
+  String get tapConfirmMedicine =>
+      'Confirm the medicine and turn on its reminders';
+
+  @override
+  String get tapDeleteMedicine => 'Delete the medicine and its history';
+
+  @override
+  String get tapRecordDose => 'Record the dose';
+
+  @override
+  String get tapMedicineNames => 'Change how reminders show medicine names';
+
+  @override
+  String get tapSetting => 'Change a setting';
+
+  @override
+  String get tapDeleteAll => 'Delete everything on this phone';
+
+  @override
+  String get tapDiscardSetAside => 'Delete the copy kept after a recovery';
+
+  @override
+  String get tapGoAhead => 'Go ahead';
 }

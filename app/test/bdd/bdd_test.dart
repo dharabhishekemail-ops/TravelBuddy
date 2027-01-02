@@ -7,6 +7,7 @@ library;
 import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show ByteData, FontLoader;
 import 'package:flutter_test/flutter_test.dart';
@@ -39,6 +40,7 @@ import '../conversation/fakes.dart';
 import 'gherkin.dart';
 
 import 'package:travelbuddy/guide/conversation_screen.dart';
+import 'package:travelbuddy/guide/guide_profile.dart';
 import 'package:travelbuddy/notifications/reminder_platform.dart';
 import 'package:travelbuddy/screens/privacy_screen.dart';
 import 'package:travelbuddy/guide/talk_limit.dart';
@@ -125,6 +127,7 @@ class World {
   FakeWorker? worker;
   late ChildCardBook cards;
   late RideBook rides;
+  late GuideProfile guide;
   late MeetingPointBook meeting;
   late FakeLauncher launcher;
   State? conversation;
@@ -134,6 +137,7 @@ class World {
   // Lina's real live session, against stand-ins for Gemini Live and the server.
   LiveSession? live;
   FakeTransport? liveTransport;
+  Map<String, Object?>? liveFacts;
   ActionDone? liveDone;
 }
 
@@ -182,6 +186,7 @@ Future<void> ensureApp(WidgetTester t) async {
       wallet: w.wallet,
       childCards: w.cards,
       rides: w.rides,
+      guide: w.guide,
       meetingPoints: w.meeting,
     ),
   );
@@ -610,39 +615,8 @@ final steps = <StepDef>[
   }),
   // ---------------------------------------------- Lina's real live session
   StepDef(RegExp(r'^Lina.s live session calls "(\S+)"$'), (t, a) async {
-    await ensureApp(t);
-    final transport = FakeTransport();
-    final session = LiveSession(
-      actions: actions(t),
-      worker: FakeWorker().client(),
-      connect: (_) async => transport,
-    );
-    w
-      ..live = session
-      ..liveTransport = transport;
-    // Starting waits for the server's setupComplete, which is sent once the
-    // setup message has gone out.
-    final starting = session.start();
-    await settle(
-      t,
-      Future<void>.value(),
-      until: () => transport.sent.isNotEmpty,
-    );
-    transport.server({'setupComplete': {}});
-    await settle(t, starting, until: () => session.status == LiveStatus.ready);
-    transport.server({
-      'toolCall': {
-        'functionCalls': [
-          {'id': 'c1', 'name': a[0], 'args': <String, Object?>{}},
-        ],
-      },
-    });
-    await settle(
-      t,
-      Future<void>.value(),
-      until: () => transport.sent.any((m) => m.containsKey('toolResponse')),
-    );
-    final outcome = session.outcomes.single;
+    await _liveCall(t, a[0], const {});
+    final outcome = w.live!.outcomes.single;
     expect(outcome, isA<ActionDone>(), reason: '$outcome');
     w.liveDone = outcome as ActionDone;
     await t.pumpAndSettle();
@@ -818,9 +792,69 @@ void main() {
         ..medication = await currentMedication(reminders)
         ..cards = await ChildCardBook.load(photos: NoPhotos())
         ..rides = await RideBook.load(photos: NoPhotos())
+        ..guide = await GuideProfile.load()
         ..meeting = await MeetingPointBook.load(photos: NoPhotos())
         ..launcher = FakeLauncher();
       UrlLauncherPlatform.instance = w.launcher;
     },
   );
+}
+
+/// Lina's real live session over a stand-in for the Live API, on the app's
+/// own actions; started once per scenario.
+Future<LiveSession> _liveSession(WidgetTester t) async {
+  if (w.live case final live?) return live;
+  await ensureApp(t);
+  final transport = FakeTransport();
+  final session = LiveSession(
+    actions: actions(t),
+    worker: FakeWorker().client(),
+    connect: (_) async => transport,
+  );
+  w
+    ..live = session
+    ..liveTransport = transport;
+  // Starting waits for the server's setupComplete, which is sent once the
+  // setup message has gone out.
+  final starting = session.start();
+  await settle(t, Future<void>.value(), until: () => transport.sent.isNotEmpty);
+  transport.server({'setupComplete': {}});
+  await settle(t, starting, until: () => session.status == LiveStatus.ready);
+  addTearDown(() {
+    w
+      ..live = null
+      ..liveTransport = null;
+  });
+  return session;
+}
+
+/// Lina calls [name]; returns what she is told back.
+Future<Map<String, Object?>> _liveCall(
+  WidgetTester t,
+  String name,
+  Map<String, Object?> args,
+) async {
+  await _liveSession(t);
+  final transport = w.liveTransport!;
+  final before = transport.sent.length;
+  transport.server({
+    'toolCall': {
+      'functionCalls': [
+        {'id': 'c${transport.sent.length}', 'name': name, 'args': args},
+      ],
+    },
+  });
+  await settle(
+    t,
+    Future<void>.value(),
+    until: () =>
+        transport.sent.skip(before).any((m) => m.containsKey('toolResponse')),
+  );
+  final response = transport.sent
+      .skip(before)
+      .lastWhere((m) => m.containsKey('toolResponse'));
+  final one =
+      ((response['toolResponse']! as Map)['functionResponses'] as List).single
+          as Map;
+  return (one['response'] as Map).cast<String, Object?>();
 }

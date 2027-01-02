@@ -41,6 +41,7 @@ import '../settings/app_settings.dart';
 import '../trips/trip_book.dart';
 import 'guide_face.dart';
 import 'talk_limit.dart';
+import 'tap_request.dart';
 import 'guide_name.dart';
 import 'interpreter_languages.dart';
 import 'live_guide_voice.dart';
@@ -776,6 +777,43 @@ class _ConversationScreenState extends State<ConversationScreen> {
     );
   }
 
+  final _tapKey = GlobalKey();
+  bool _tapBusy = false;
+  int _tapsSeen = 0;
+
+  /// Brings a newly prepared request into view, once.
+  void _showNewTap(LiveSession live) {
+    final n = live.waiting.length;
+    if (n > _tapsSeen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final c = _tapKey.currentContext;
+        if (c != null && c.mounted) {
+          Scrollable.ensureVisible(
+            c,
+            duration: const Duration(milliseconds: 250),
+            alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+          );
+        }
+      });
+    }
+    _tapsSeen = n;
+  }
+
+  Future<void> _confirmTap(LiveSession live, ActionNeedsTap r) async {
+    if (_tapBusy) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).saveFailed;
+    setState(() => _tapBusy = true);
+    try {
+      final o = await live.confirm(r);
+      if (o is! ActionDone) {
+        messenger.showSnackBar(SnackBar(content: Text(failed)));
+      }
+    } finally {
+      if (mounted) setState(() => _tapBusy = false);
+    }
+  }
+
   /// The small floating face: same picture and mouth, or the same video.
   Widget _bubble(
     BuildContext context,
@@ -848,6 +886,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final interpreter = widget.interpreter;
     final live = _live;
     final talking = _phase == _Phase.talking;
+    if (live != null) _showNewTap(live);
     final status = _status(l, name);
     final room = _room;
     return ListView(
@@ -925,6 +964,20 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 : theme.textTheme.titleMedium,
             textScaler: headingScaler(context),
           ),
+        ],
+        // What she prepared that waits for the traveler's tap (DAT-04).
+        if (!interpreter && live != null && live.waiting.isNotEmpty) ...[
+          for (final r in live.waiting) ...[
+            const SizedBox(height: TbSpace.gap),
+            TapRequestCard(
+              key: r == live.waiting.first ? _tapKey : null,
+              request: r,
+              guideName: name,
+              busy: _tapBusy,
+              onConfirm: () => _confirmTap(live, r),
+              onDecline: () => live.decline(r),
+            ),
+          ],
         ],
         // Where her answer came from when she searched: Google's search
         // suggestions (its terms: shown with the answer, unchanged, at

@@ -379,6 +379,18 @@ void main() {
       expect(p.memories, isEmpty);
       await r.perform('guide.remember', {'text': 'Allergic to nuts'});
       await r.perform('guide.remember', {'text': 'Prefers trains'});
+      // What to keep in mind, read without changing the screen.
+      final mind = await r.invoke(
+        'guide.keepInMind',
+        const {},
+        origin: ActionOrigin.model,
+      );
+      expect(mind, isA<ActionDone>());
+      expect((mind as ActionDone).record.result.show, isNull);
+      expect(
+        [for (final m in mind.facts['keepInMind']! as List) (m as Map)['text']],
+        ['Allergic to nuts', 'Prefers trains'],
+      );
       final first = p.memories.first;
       final forgot = await r.invoke('guide.forget', {
         'memoryId': first.id,

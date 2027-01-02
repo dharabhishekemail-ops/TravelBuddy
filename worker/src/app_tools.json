@@ -1072,6 +1072,15 @@
     }
   },
   {
+    "name": "guide.keepInMind",
+    "description": "What the traveler asked Lina to keep in mind (an allergy, a diet, a need, a preference), without changing the screen.  Check it before suggesting food, places, activities or medicines.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
     "name": "guide.setName",
     "description": "Renames Lina; an empty name gives her back her own.",
     "parameters": {

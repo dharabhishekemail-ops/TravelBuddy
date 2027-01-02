@@ -1971,6 +1971,23 @@ List<AppAction> guideActions(GuideProfile p) => [
   ),
   AppAction(
     const ActionSpec(
+      name: 'guide.keepInMind',
+      description:
+          'What the traveler asked Lina to keep in mind (an allergy, a diet, '
+          'a need, a preference), without changing the screen.  Check it '
+          'before suggesting food, places, activities or medicines.',
+      risk: ActionRisk.look,
+    ),
+    (_) async => ActionResult(
+      facts: {
+        'keepInMind': [
+          for (final m in p.memories) {'id': m.id, 'text': m.text},
+        ],
+      },
+    ),
+  ),
+  AppAction(
+    const ActionSpec(
       name: 'guide.setName',
       description: 'Renames Lina; an empty name gives her back her own.',
       risk: ActionRisk.change,

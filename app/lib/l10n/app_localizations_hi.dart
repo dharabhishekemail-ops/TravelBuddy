@@ -861,7 +861,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'इसी फ़ोन पर रखा जाता है; TravelBuddy इसे कहीं नहीं भेजता, पर आपके फ़ोन के अपने बैकअप में यह शामिल हो सकता है। $name आपसे बात कर पाने पर इनसे आपकी मदद करेगी। कभी भी कुछ भी मिटा दें।';
+    return 'इस फ़ोन पर सहेजा गया; फ़ोन के अपने बैकअप में यह शामिल हो सकता है। $name से बात करते समय, काम आने पर वह इन्हें पढ़ती है, और ये आपकी बातचीत के साथ Google के Gemini को जाते हैं। कभी भी कुछ भी हटाएँ।';
   }
 
   @override
@@ -1367,7 +1367,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return '$name से बात और दुभाषिया: आप जो कहते हैं वह जवाब या अनुवाद के लिए Google के Gemini को जाता है। TravelBuddy का सर्वर उसे प्राप्त नहीं करता।';
+    return '$name से बात और दुभाषिया: आप जो कहते हैं, वह जवाब या अनुवाद के लिए Google के Gemini को जाता है, साथ में वह भी जो $name आपको जवाब देने के लिए ऐप से पढ़ती है, जैसे कोई यात्रा, टिकट, दवा या जो उसे याद है। TravelBuddy का सर्वर इसे नहीं पाता।';
   }
 
   @override
@@ -2650,4 +2650,70 @@ class AppLocalizationsHi extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'यहाँ से बैठे: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name को आपकी मंज़ूरी चाहिए';
+  }
+
+  @override
+  String get tapConfirm => 'पुष्टि करें';
+
+  @override
+  String get tapNotNow => 'अभी नहीं';
+
+  @override
+  String get tapRemember => 'यह याद रखें';
+
+  @override
+  String get tapForgetAll => 'याद रखी हर बात भूल जाएँ';
+
+  @override
+  String get tapAddTraveler => 'यात्रा में यात्री जोड़ें';
+
+  @override
+  String get tapDeleteTrip => 'यह यात्रा हटाएँ';
+
+  @override
+  String get tapSaveWallet => 'वॉलेट में सहेजें';
+
+  @override
+  String get tapMarkUsed => 'इस्तेमाल हुआ चिह्नित करें';
+
+  @override
+  String get tapMarkNotUsed => 'इस्तेमाल नहीं हुआ चिह्नित करें';
+
+  @override
+  String get tapDeleteWallet => 'वॉलेट से हटाएँ';
+
+  @override
+  String get tapSaveChildCard => 'बच्चे का कार्ड सहेजें';
+
+  @override
+  String get tapDeleteChildCard => 'बच्चे का कार्ड हटाएँ';
+
+  @override
+  String get tapConfirmMedicine => 'दवा की पुष्टि करें और रिमाइंडर चालू करें';
+
+  @override
+  String get tapDeleteMedicine => 'दवा और उसका इतिहास हटाएँ';
+
+  @override
+  String get tapRecordDose => 'खुराक दर्ज करें';
+
+  @override
+  String get tapMedicineNames =>
+      'रिमाइंडर में दवा के नाम दिखाने का तरीका बदलें';
+
+  @override
+  String get tapSetting => 'एक सेटिंग बदलें';
+
+  @override
+  String get tapDeleteAll => 'इस फ़ोन पर सब कुछ हटाएँ';
+
+  @override
+  String get tapDiscardSetAside => 'रिकवरी के बाद रखी कॉपी हटाएँ';
+
+  @override
+  String get tapGoAhead => 'आगे बढ़ें';
 }

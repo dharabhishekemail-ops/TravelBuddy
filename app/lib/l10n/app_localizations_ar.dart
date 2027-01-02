@@ -857,7 +857,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'محفوظة على هذا الهاتف؛ لا يرسلها TravelBuddy إلى أي مكان، لكن قد تتضمنها النسخة الاحتياطية لهاتفك. ستستخدمها $name لمساعدتك عندما تستطيع التحدث معك. احذف أي شيء في أي وقت.';
+    return 'محفوظة على هذا الهاتف؛ وقد تتضمنها النسخة الاحتياطية للهاتف نفسه. أثناء حديثك مع $name تقرؤها عندما تفيد، وتُرسل إلى Gemini من Google مع محادثتك. احذف ما تشاء في أي وقت.';
   }
 
   @override
@@ -1369,7 +1369,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return 'التحدث مع $name والمترجم: ما تقوله يُرسل إلى Gemini من Google للرد عليه أو ترجمته. ولا يتلقاه خادم TravelBuddy.';
+    return 'التحدث مع $name والمترجم: ما تقوله يُرسل إلى Gemini من Google للرد عليه أو ترجمته، مع ما تقرؤه $name من التطبيق لتجيبك، مثل رحلة أو تذكرة أو دواء أو ما تتذكره. لا يتلقاه خادم TravelBuddy.';
   }
 
   @override
@@ -2678,4 +2678,69 @@ class AppLocalizationsAr extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'مكان الركوب: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name تحتاج إلى موافقتك';
+  }
+
+  @override
+  String get tapConfirm => 'تأكيد';
+
+  @override
+  String get tapNotNow => 'ليس الآن';
+
+  @override
+  String get tapRemember => 'تذكُّر هذا';
+
+  @override
+  String get tapForgetAll => 'نسيان كل ما تم تذكّره';
+
+  @override
+  String get tapAddTraveler => 'إضافة مسافر إلى الرحلة';
+
+  @override
+  String get tapDeleteTrip => 'حذف هذه الرحلة';
+
+  @override
+  String get tapSaveWallet => 'الحفظ في المحفظة';
+
+  @override
+  String get tapMarkUsed => 'وضع علامة مستخدَم';
+
+  @override
+  String get tapMarkNotUsed => 'وضع علامة غير مستخدَم';
+
+  @override
+  String get tapDeleteWallet => 'الحذف من المحفظة';
+
+  @override
+  String get tapSaveChildCard => 'حفظ بطاقة الطفل';
+
+  @override
+  String get tapDeleteChildCard => 'حذف بطاقة الطفل';
+
+  @override
+  String get tapConfirmMedicine => 'تأكيد الدواء وتشغيل تذكيراته';
+
+  @override
+  String get tapDeleteMedicine => 'حذف الدواء وسجله';
+
+  @override
+  String get tapRecordDose => 'تسجيل الجرعة';
+
+  @override
+  String get tapMedicineNames => 'تغيير طريقة عرض أسماء الأدوية في التذكيرات';
+
+  @override
+  String get tapSetting => 'تغيير إعداد';
+
+  @override
+  String get tapDeleteAll => 'حذف كل شيء على هذا الهاتف';
+
+  @override
+  String get tapDiscardSetAside => 'حذف النسخة المحفوظة بعد الاستعادة';
+
+  @override
+  String get tapGoAhead => 'متابعة';
 }

@@ -863,7 +863,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Lưu trên điện thoại này; TravelBuddy không gửi đi đâu, nhưng bản sao lưu của điện thoại có thể bao gồm. $name sẽ dùng những điều này để giúp bạn khi có thể trò chuyện với bạn. Xóa bất cứ lúc nào.';
+    return 'Lưu trên điện thoại này; bản sao lưu của chính điện thoại có thể bao gồm. Khi bạn trò chuyện với $name, cô ấy đọc khi có ích và chúng được gửi đến Gemini của Google cùng cuộc trò chuyện. Xóa bất cứ điều gì, bất cứ lúc nào.';
   }
 
   @override
@@ -1365,7 +1365,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return 'Trò chuyện với $name và Phiên dịch: những gì bạn nói được gửi đến Gemini của Google để trả lời hoặc dịch. Máy chủ của TravelBuddy không nhận được.';
+    return 'Trò chuyện với $name và Phiên dịch: điều bạn nói được gửi đến Gemini của Google để trả lời hoặc dịch, cùng với những gì $name đọc từ ứng dụng để trả lời bạn, như chuyến đi, vé, thuốc hay điều cô ấy ghi nhớ. Máy chủ TravelBuddy không nhận được.';
   }
 
   @override
@@ -2639,4 +2639,69 @@ class AppLocalizationsVi extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'Đón tại: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name cần bạn đồng ý';
+  }
+
+  @override
+  String get tapConfirm => 'Xác nhận';
+
+  @override
+  String get tapNotNow => 'Để sau';
+
+  @override
+  String get tapRemember => 'Ghi nhớ điều này';
+
+  @override
+  String get tapForgetAll => 'Quên mọi điều đã ghi nhớ';
+
+  @override
+  String get tapAddTraveler => 'Thêm người đi cùng vào chuyến đi';
+
+  @override
+  String get tapDeleteTrip => 'Xóa chuyến đi này';
+
+  @override
+  String get tapSaveWallet => 'Lưu vào Ví';
+
+  @override
+  String get tapMarkUsed => 'Đánh dấu đã dùng';
+
+  @override
+  String get tapMarkNotUsed => 'Đánh dấu chưa dùng';
+
+  @override
+  String get tapDeleteWallet => 'Xóa khỏi Ví';
+
+  @override
+  String get tapSaveChildCard => 'Lưu thẻ trẻ em';
+
+  @override
+  String get tapDeleteChildCard => 'Xóa thẻ trẻ em';
+
+  @override
+  String get tapConfirmMedicine => 'Xác nhận thuốc và bật lời nhắc';
+
+  @override
+  String get tapDeleteMedicine => 'Xóa thuốc và lịch sử';
+
+  @override
+  String get tapRecordDose => 'Ghi lại liều dùng';
+
+  @override
+  String get tapMedicineNames => 'Đổi cách lời nhắc hiển thị tên thuốc';
+
+  @override
+  String get tapSetting => 'Đổi một cài đặt';
+
+  @override
+  String get tapDeleteAll => 'Xóa mọi thứ trên điện thoại này';
+
+  @override
+  String get tapDiscardSetAside => 'Xóa bản sao giữ lại sau khi khôi phục';
+
+  @override
+  String get tapGoAhead => 'Tiếp tục';
 }

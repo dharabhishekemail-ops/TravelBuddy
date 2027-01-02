@@ -11,7 +11,7 @@ Feature: Talking with Lina and through her
     And her reply is not a word-for-word reading of the screen
     And every number and name she says is on the screen
 
-  @pending @HUM-04
+  @HUM-04
   Scenario: She remembers what I told her, and forgets on request
     Given I told Lina "I'm allergic to nuts"
     When I ask "What can I eat here?"

@@ -862,7 +862,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String memoriesPrivacy(String name) {
-    return 'Bu telefonda saklanır; TravelBuddy bunları hiçbir yere göndermez, ama telefonunun kendi yedeği içerebilir. $name seninle konuşabildiğinde sana yardım etmek için bunları kullanacak. İstediğini istediğin zaman sil.';
+    return 'Bu telefonda saklanır; telefonun kendi yedeği bunları içerebilir. $name ile konuşurken işe yaradığında bunları okur ve konuşmanızla birlikte Google\'ın Gemini\'ına gider. İstediğinizi istediğiniz zaman silin.';
   }
 
   @override
@@ -1365,7 +1365,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String privacyLina(String name) {
-    return '$name ile konuşma ve Tercüman: söyledikleriniz yanıtlanmak veya çevrilmek üzere Google\'ın Gemini\'sine gider. TravelBuddy\'nin sunucusu bunları almaz.';
+    return '$name ile konuşma ve Tercüman: söyledikleriniz yanıtlanmak veya çevrilmek üzere Google\'ın Gemini\'ına gider; $name size yanıt vermek için uygulamadan okuduklarıyla birlikte (bir seyahat, bilet, ilaç veya hatırladıkları gibi). TravelBuddy\'nin sunucusu bunu almaz.';
   }
 
   @override
@@ -2646,4 +2646,70 @@ class AppLocalizationsTr extends AppLocalizations {
   String rideSharePlace(String place) {
     return 'Biniş yeri: $place';
   }
+
+  @override
+  String tapTitle(String name) {
+    return '$name onayınızı bekliyor';
+  }
+
+  @override
+  String get tapConfirm => 'Onayla';
+
+  @override
+  String get tapNotNow => 'Şimdi değil';
+
+  @override
+  String get tapRemember => 'Bunu hatırla';
+
+  @override
+  String get tapForgetAll => 'Hatırlanan her şeyi unut';
+
+  @override
+  String get tapAddTraveler => 'Seyahate yolcu ekle';
+
+  @override
+  String get tapDeleteTrip => 'Bu seyahati sil';
+
+  @override
+  String get tapSaveWallet => 'Cüzdana kaydet';
+
+  @override
+  String get tapMarkUsed => 'Kullanıldı olarak işaretle';
+
+  @override
+  String get tapMarkNotUsed => 'Kullanılmadı olarak işaretle';
+
+  @override
+  String get tapDeleteWallet => 'Cüzdandan sil';
+
+  @override
+  String get tapSaveChildCard => 'Çocuk kartını kaydet';
+
+  @override
+  String get tapDeleteChildCard => 'Çocuk kartını sil';
+
+  @override
+  String get tapConfirmMedicine => 'İlacı onayla ve hatırlatıcılarını aç';
+
+  @override
+  String get tapDeleteMedicine => 'İlacı ve geçmişini sil';
+
+  @override
+  String get tapRecordDose => 'Dozu kaydet';
+
+  @override
+  String get tapMedicineNames =>
+      'Hatırlatıcılarda ilaç adlarının gösterimini değiştir';
+
+  @override
+  String get tapSetting => 'Bir ayarı değiştir';
+
+  @override
+  String get tapDeleteAll => 'Bu telefondaki her şeyi sil';
+
+  @override
+  String get tapDiscardSetAside => 'Kurtarmadan sonra saklanan kopyayı sil';
+
+  @override
+  String get tapGoAhead => 'Devam et';
 }
