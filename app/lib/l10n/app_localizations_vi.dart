@@ -2590,4 +2590,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String planNoneBody(String name) {
     return 'Hãy nhờ $name lên kế hoạch: kế hoạch của cô ấy, kèm nguồn, sẽ hiện ở đây.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'Bạn trả $to $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from trả bạn $amount';
+  }
 }

@@ -709,5 +709,7 @@
   "staysReferenceHint": "أظهره عند تسجيل الوصول واستخدمه لإدارة الحجز مع الفندق.",
   "staysTestBooking": "حجز تجريبي: ليس حجزًا حقيقيًا.",
   "planNone": "لا توجد خطة لهذه الرحلة",
-  "planNoneBody": "اطلب من {name} أن تخطط لها: تظهر خطتها مع مصادرها هنا."
+  "planNoneBody": "اطلب من {name} أن تخطط لها: تظهر خطتها مع مصادرها هنا.",
+  "costYouPay": "تدفع لـ {to} مبلغ {amount}",
+  "costPaysYou": "{from} يدفع لك مبلغ {amount}"
 }

@@ -709,3 +709,5 @@ staysReferenceHint,Under the hotel booking reference.,Show it at check-in and us
 staysTestBooking,Booked in the provider's test mode.,Test booking: not a real reservation.,測試訂房：並非真實訂房。,,
 planNone,Plan page when the trip's plan has been removed.,This trip has no plan,這次旅行還沒有計劃,,
 planNoneBody,Under planNone; name is the guide's name.,"Ask {name} to plan it: her plan, with its sources, appears here.",請{name}來規劃：她的計劃和來源會顯示在這裡。,,
+costYouPay,"Settle-up line when the phone's owner is the one who pays. {to} is another traveler's name, {amount} formatted money.",You pay {to} {amount},你付給 {to} {amount},,
+costPaysYou,"Settle-up line when another traveler pays the phone's owner. {from} is that traveler's name, {amount} formatted money.",{from} pays you {amount},{from} 付給你 {amount},,

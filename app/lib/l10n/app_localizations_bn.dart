@@ -2585,4 +2585,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String planNoneBody(String name) {
     return '$name-কে পরিকল্পনা করতে বলুন: তার পরিকল্পনা, সূত্রসহ, এখানে দেখা যাবে।';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'আপনি $to-কে $amount দেবেন';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from আপনাকে $amount দেবেন';
+  }
 }

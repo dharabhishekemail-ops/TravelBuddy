@@ -2578,4 +2578,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String planNoneBody(String name) {
     return 'ขอให้ $name วางแผนให้ แผนของเธอพร้อมแหล่งที่มาจะแสดงที่นี่';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'คุณจ่ายให้ $to $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from จ่ายให้คุณ $amount';
+  }
 }

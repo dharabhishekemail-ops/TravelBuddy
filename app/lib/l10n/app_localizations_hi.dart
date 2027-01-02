@@ -2601,4 +2601,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String planNoneBody(String name) {
     return '$name से योजना बनाने को कहें: उसकी योजना, स्रोतों के साथ, यहाँ दिखेगी।';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'आप $to को $amount दें';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from आपको $amount दें';
+  }
 }

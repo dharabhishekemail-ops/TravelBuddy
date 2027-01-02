@@ -709,5 +709,7 @@
   "staysReferenceHint": "入住时出示，并用它与酒店管理预订。",
   "staysTestBooking": "测试预订：并非真实预订。",
   "planNone": "这次旅行还没有计划",
-  "planNoneBody": "请{name}来规划：她的计划和来源会显示在这里。"
+  "planNoneBody": "请{name}来规划：她的计划和来源会显示在这里。",
+  "costYouPay": "你付给 {to} {amount}",
+  "costPaysYou": "{from} 付给你 {amount}"
 }

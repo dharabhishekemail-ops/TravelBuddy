@@ -709,5 +709,7 @@
   "staysReferenceHint": "Présentez-la à l'arrivée et utilisez-la pour gérer la réservation avec l'hôtel.",
   "staysTestBooking": "Réservation test : pas une vraie réservation.",
   "planNone": "Ce voyage n'a pas de programme",
-  "planNoneBody": "Demandez à {name} de le préparer : son programme, avec ses sources, s'affiche ici."
+  "planNoneBody": "Demandez à {name} de le préparer : son programme, avec ses sources, s'affiche ici.",
+  "costYouPay": "Vous versez {amount} à {to}",
+  "costPaysYou": "{from} vous verse {amount}"
 }

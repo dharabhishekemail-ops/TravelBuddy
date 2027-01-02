@@ -2596,4 +2596,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String planNoneBody(String name) {
     return '$name adlı rehberden planlamasını isteyin: planı, kaynaklarıyla birlikte burada görünür.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'Siz ödersiniz: $to, $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from size öder: $amount';
+  }
 }

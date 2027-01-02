@@ -2490,6 +2490,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String planNoneBody(String name) {
     return '请$name来规划：她的计划和来源会显示在这里。';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return '你付给 $to $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from 付给你 $amount';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4976,5 +4986,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String planNoneBody(String name) {
     return '請$name來規劃：她的計劃和來源會顯示在這裡。';
+  }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return '你付給 $to $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from 付給你 $amount';
   }
 }

@@ -2622,4 +2622,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String planNoneBody(String name) {
     return 'Demandez à $name de le préparer : son programme, avec ses sources, s\'affiche ici.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'Vous versez $amount à $to';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from vous verse $amount';
+  }
 }

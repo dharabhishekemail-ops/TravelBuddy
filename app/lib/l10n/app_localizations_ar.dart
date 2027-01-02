@@ -2629,4 +2629,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String planNoneBody(String name) {
     return 'اطلب من $name أن تخطط لها: تظهر خطتها مع مصادرها هنا.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'تدفع لـ $to مبلغ $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from يدفع لك مبلغ $amount';
+  }
 }

@@ -2601,4 +2601,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String planNoneBody(String name) {
     return 'Ask $name to plan it: her plan, with its sources, appears here.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'You pay $to $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from pays you $amount';
+  }
 }

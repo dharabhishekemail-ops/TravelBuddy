@@ -2643,4 +2643,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String planNoneBody(String name) {
     return '$name может составить план: попросите её, и план с источниками появится здесь.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'Вы платите $amount — получатель: $to';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from платит вам $amount';
+  }
 }

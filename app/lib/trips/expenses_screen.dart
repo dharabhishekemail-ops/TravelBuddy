@@ -62,6 +62,24 @@ String _person(AppLocalizations l, TripBook book, String id) {
   return t == null ? '?' : travelerName(l, t);
 }
 
+/// One settle-up line, with "you" in its place when the phone's owner pays
+/// or is paid: "You pay Asha $20", "Asha pays you $20", not "pays You".
+String _transfer(
+  AppLocalizations l,
+  TripBook book,
+  String from,
+  String to,
+  String amount,
+) {
+  if (book.traveler(from)?.isSelf ?? false) {
+    return l.costYouPay(_person(l, book, to), amount);
+  }
+  if (book.traveler(to)?.isSelf ?? false) {
+    return l.costPaysYou(_person(l, book, from), amount);
+  }
+  return l.costPays(_person(l, book, from), _person(l, book, to), amount);
+}
+
 /// The trip card's line for its costs, or null with none.
 String? costSummary(BuildContext context, Trip trip) {
   final costs = trip.costs;
@@ -234,11 +252,7 @@ class ExpensesScreen extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 2),
                             child: Text(
-                              l.costPays(
-                                _person(l, book, t.from),
-                                _person(l, book, t.to),
-                                money(t.amount),
-                              ),
+                              _transfer(l, book, t.from, t.to, money(t.amount)),
                               key: Key('cost-pay-${t.from}-${t.to}'),
                               style: theme.textTheme.titleMedium,
                             ),

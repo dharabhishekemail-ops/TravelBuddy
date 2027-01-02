@@ -2523,4 +2523,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String planNoneBody(String name) {
     return '$name에게 일정을 부탁하세요. 출처와 함께 여기에 표시됩니다.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return '내가 $to에게 $amount 지급';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from이(가) 나에게 $amount 지급';
+  }
 }

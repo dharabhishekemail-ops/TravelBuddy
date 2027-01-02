@@ -709,5 +709,7 @@
   "staysReferenceHint": "Girişte gösterin ve otelle rezervasyonu yönetmek için kullanın.",
   "staysTestBooking": "Test rezervasyonu: gerçek bir rezervasyon değil.",
   "planNone": "Bu gezinin planı yok",
-  "planNoneBody": "{name} adlı rehberden planlamasını isteyin: planı, kaynaklarıyla birlikte burada görünür."
+  "planNoneBody": "{name} adlı rehberden planlamasını isteyin: planı, kaynaklarıyla birlikte burada görünür.",
+  "costYouPay": "Siz ödersiniz: {to}, {amount}",
+  "costPaysYou": "{from} size öder: {amount}"
 }

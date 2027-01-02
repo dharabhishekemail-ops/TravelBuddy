@@ -3598,5 +3598,29 @@
         "type": "String"
       }
     }
+  },
+  "costYouPay": "You pay {to} {amount}",
+  "@costYouPay": {
+    "description": "Settle-up line when the phone's owner is the one who pays. {to} is another traveler's name, {amount} formatted money.",
+    "placeholders": {
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costPaysYou": "{from} pays you {amount}",
+  "@costPaysYou": {
+    "description": "Settle-up line when another traveler pays the phone's owner. {from} is that traveler's name, {amount} formatted money.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

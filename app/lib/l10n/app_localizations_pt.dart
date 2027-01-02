@@ -2607,4 +2607,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String planNoneBody(String name) {
     return 'Peça a $name para a planear: o plano dela, com as fontes, aparece aqui.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'Você paga $amount a $to';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from paga $amount a você';
+  }
 }

@@ -204,7 +204,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('₹1,200.00'), findsWidgets);
       expect(find.text('You pays Mum ₹600.00'), findsNothing);
-      expect(find.text('Mum pays You ₹600.00'), findsOneWidget);
+      expect(find.text('Mum pays you ₹600.00'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('cost-add')));
       await tester.pumpAndSettle();
@@ -235,8 +235,22 @@ void main() {
         tester.widget<Text>(find.byKey(const Key('cost-total'))).data,
         '₹2,115.00',
       );
-      expect(find.text('Mum pays You ₹142.50'), findsOneWidget);
+      expect(find.text('Mum pays you ₹142.50'), findsOneWidget);
       expect(find.textContaining('Rate entered by you'), findsOneWidget);
+
+      // Mum pays a dinner of 1,000: now the phone's owner owes her.
+      // 2,115 + 1,000 = 3,115, share 1,557.50; paid 1,200: pays 357.50.
+      await tester.tap(find.byKey(const Key('cost-add')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('cost-title')), 'Dinner');
+      await tester.enterText(find.byKey(const Key('cost-amount')), '1000');
+      await tester.tap(find.byKey(const Key('cost-paid-by')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Mum').last);
+      await tester.pumpAndSettle();
+      await scrollAndTap(tester, const Key('cost-save'));
+      await tester.pumpAndSettle();
+      expect(find.text('You pay Mum ₹357.50'), findsOneWidget);
     });
 
     testWidgets('a narrow phone at 2x text: nothing overflows', (tester) async {

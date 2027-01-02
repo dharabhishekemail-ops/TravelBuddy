@@ -4385,6 +4385,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask {name} to plan it: her plan, with its sources, appears here.'**
   String planNoneBody(String name);
+
+  /// Settle-up line when the phone's owner is the one who pays. {to} is another traveler's name, {amount} formatted money.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay {to} {amount}'**
+  String costYouPay(String to, String amount);
+
+  /// Settle-up line when another traveler pays the phone's owner. {from} is that traveler's name, {amount} formatted money.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} pays you {amount}'**
+  String costPaysYou(String from, String amount);
 }
 
 class _AppLocalizationsDelegate

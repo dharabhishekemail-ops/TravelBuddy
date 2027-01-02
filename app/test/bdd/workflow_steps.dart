@@ -1329,8 +1329,18 @@ final workflowSteps = <StepDef>[
     final trip = w.trips.active!;
     final friend = w.trips.travelers.firstWhere((x) => x.name == a[0]).id;
     final me = w.trips.self!.id;
-    expect(find.byKey(Key('cost-pay-$friend-$me')), findsOneWidget);
+    final line = find.byKey(Key('cost-pay-$friend-$me'));
+    expect(line, findsOneWidget);
     expect(trip.travelerIds, containsAll([me, friend]));
+    // Worded for the owner in the phone's language ("Ayesha pays you …"),
+    // never the name-slot sentence with "You" dropped in.
+    final l = AppLocalizations.of(t.element(line));
+    final text = t.widget<Text>(line).data!;
+    const slot = 'AMOUNTSLOT';
+    final pattern = RegExp(
+      '^${RegExp.escape(l.costPaysYou(a[0], slot)).replaceAll(slot, '.+')}\$',
+    );
+    expect(text, matches(pattern));
   }),
   StepDef(RegExp(r'^the wallet lists "(.+)"$'), (t, a) async {
     final back = find.byType(BackButton);

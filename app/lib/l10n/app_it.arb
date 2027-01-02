@@ -709,5 +709,7 @@
   "staysReferenceHint": "Mostralo al check-in e usalo per gestire la prenotazione con l'hotel.",
   "staysTestBooking": "Prenotazione di prova: non è una prenotazione reale.",
   "planNone": "Questo viaggio non ha un piano",
-  "planNoneBody": "Chiedi a {name} di pianificarlo: il suo piano, con le fonti, compare qui."
+  "planNoneBody": "Chiedi a {name} di pianificarlo: il suo piano, con le fonti, compare qui.",
+  "costYouPay": "Paghi {amount} a {to}",
+  "costPaysYou": "{from} ti paga {amount}"
 }

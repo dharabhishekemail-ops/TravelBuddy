@@ -2513,4 +2513,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String planNoneBody(String name) {
     return '$nameにプランを頼むと、出典付きのプランがここに表示されます。';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'あなたが$toに$amountを払う';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$fromからあなたに$amount';
+  }
 }

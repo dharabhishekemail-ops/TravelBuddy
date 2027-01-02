@@ -709,5 +709,7 @@
   "staysReferenceHint": "Tunjukkan saat check-in dan gunakan untuk mengelola pemesanan dengan hotel.",
   "staysTestBooking": "Pemesanan uji: bukan reservasi sungguhan.",
   "planNone": "Perjalanan ini belum punya rencana",
-  "planNoneBody": "Minta {name} merencanakannya: rencananya, beserta sumbernya, muncul di sini."
+  "planNoneBody": "Minta {name} merencanakannya: rencananya, beserta sumbernya, muncul di sini.",
+  "costYouPay": "Anda membayar {to} {amount}",
+  "costPaysYou": "{from} membayar Anda {amount}"
 }

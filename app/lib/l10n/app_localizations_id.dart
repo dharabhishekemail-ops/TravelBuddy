@@ -2597,4 +2597,14 @@ class AppLocalizationsId extends AppLocalizations {
   String planNoneBody(String name) {
     return 'Minta $name merencanakannya: rencananya, beserta sumbernya, muncul di sini.';
   }
+
+  @override
+  String costYouPay(String to, String amount) {
+    return 'Anda membayar $to $amount';
+  }
+
+  @override
+  String costPaysYou(String from, String amount) {
+    return '$from membayar Anda $amount';
+  }
 }

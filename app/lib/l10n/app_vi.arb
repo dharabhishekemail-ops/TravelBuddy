@@ -709,5 +709,7 @@
   "staysReferenceHint": "Xuất trình khi nhận phòng và dùng để quản lý đặt phòng với khách sạn.",
   "staysTestBooking": "Đặt phòng thử: không phải đặt phòng thật.",
   "planNone": "Chuyến đi này chưa có kế hoạch",
-  "planNoneBody": "Hãy nhờ {name} lên kế hoạch: kế hoạch của cô ấy, kèm nguồn, sẽ hiện ở đây."
+  "planNoneBody": "Hãy nhờ {name} lên kế hoạch: kế hoạch của cô ấy, kèm nguồn, sẽ hiện ở đây.",
+  "costYouPay": "Bạn trả {to} {amount}",
+  "costPaysYou": "{from} trả bạn {amount}"
 }
