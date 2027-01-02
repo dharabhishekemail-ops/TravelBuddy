@@ -2914,4 +2914,252 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'Pembatalan di TravelBuddy belum tersedia saat ini. Hubungi maskapai dengan kode pemesanan.';
+
+  @override
+  String get checkInTitle => 'Lapor aman';
+
+  @override
+  String get checkInSubtitle =>
+      'Jika Anda tidak lapor tepat waktu, orang tepercaya dikirimi email';
+
+  @override
+  String get checkInIntro =>
+      'Pergi sendirian? Tetapkan waktu. Jika sesaat setelahnya Anda belum lapor, kontak Anda menerima satu email berisi rencana Anda dan, jika Anda mau, lokasi Anda. Server TravelBuddy yang mengirimnya, jadi tetap berfungsi meski ponsel mati atau hilang.';
+
+  @override
+  String get checkInOff =>
+      'Peringatan lapor aman belum diaktifkan. Setelah aktif, Anda bisa mengaturnya di sini.';
+
+  @override
+  String get checkInWho => 'Siapa yang diberi tahu';
+
+  @override
+  String get checkInYourName => 'Nama Anda, seperti ia mengenal Anda';
+
+  @override
+  String get checkInContactName => 'Namanya';
+
+  @override
+  String get checkInContactEmail => 'Emailnya';
+
+  @override
+  String get checkInNameInvalid => 'Gunakan huruf saja.';
+
+  @override
+  String get checkInEmailInvalid => 'Masukkan alamat email.';
+
+  @override
+  String get checkInAsk => 'Minta konfirmasi';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'Kami mengirim tautan ke $contact. Anda bisa mulai setelah ia menekan Konfirmasi di dalamnya.';
+  }
+
+  @override
+  String get checkInRecheck => 'Periksa lagi';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact sudah mengonfirmasi alamatnya.';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact telah menghentikan email dari TravelBuddy. Pilih orang lain.';
+  }
+
+  @override
+  String get checkInWhen => 'Kapan Anda akan lapor?';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String get checkInPickTime => 'Pilih waktu';
+
+  @override
+  String checkInDueText(String time) {
+    return 'Lapor sebelum $time';
+  }
+
+  @override
+  String get checkInTimeInvalid =>
+      'Pilih waktu antara 5 menit dan 24 jam dari sekarang.';
+
+  @override
+  String get checkInGrace => 'Kirim email setelah';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'Jika $minutes menit setelah waktu itu Anda belum lapor, $contact menerima satu email.';
+  }
+
+  @override
+  String get checkInPlan => 'Rencana Anda (opsional)';
+
+  @override
+  String get checkInPlanHint => 'Ke mana Anda pergi dan bagaimana Anda kembali';
+
+  @override
+  String get checkInShare => 'Sertakan lokasi saya';
+
+  @override
+  String get checkInShareText =>
+      'Hanya dikirim jika Anda tidak lapor: lokasi terakhir yang diketahui, dengan waktu dan akurasinya.';
+
+  @override
+  String get checkInStart => 'Mulai lapor aman';
+
+  @override
+  String get checkInChannels => 'Cara memberi tahu';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return 'Email ke $contact';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'Email';
+
+  @override
+  String get checkInChannelSms => 'Pesan teks (SMS)';
+
+  @override
+  String get checkInChannelApp => 'Notifikasi di aplikasi TravelBuddy-nya';
+
+  @override
+  String get checkInReady => 'Siap';
+
+  @override
+  String get checkInNotAvailable => 'Belum tersedia';
+
+  @override
+  String checkInSentAt(String time) {
+    return 'Terkirim pukul $time';
+  }
+
+  @override
+  String get checkInNotSent => 'Tidak dapat dikirim';
+
+  @override
+  String get checkInBy => 'Lapor sebelum';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return 'Sisa $hours jam $minutes mnt';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return 'Sisa $minutes mnt';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'Jika Anda tidak lapor, $contact dikirimi email pukul $time.';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'Waktu lapor Anda sudah lewat. Lapor sekarang, atau $contact dikirimi email pukul $time.';
+  }
+
+  @override
+  String get checkInSafe => 'Saya aman: akhiri';
+
+  @override
+  String get checkInExtend => 'Tambah 30 menit';
+
+  @override
+  String get checkInEnded => 'Lapor aman berakhir. Tidak ada yang dikirim.';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'Lapor aman berakhir. Beri tahu $contact bahwa Anda aman.';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'Anda tidak lapor. $contact dikirimi email pukul $time.';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'Anda tidak lapor, tetapi email ke $contact tidak dapat dikirim. Jika butuh bantuan, hubungi nomor darurat setempat.';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'Server terakhir mendapat kabar dari ponsel ini pukul $time.';
+  }
+
+  @override
+  String get checkInReminders =>
+      'Ponsel ini akan mengingatkan Anda sebelum waktunya.';
+
+  @override
+  String get checkInRemindersOff =>
+      'Notifikasi mati, jadi ponsel ini tidak akan mengingatkan Anda. Perhatikan waktunya.';
+
+  @override
+  String get checkInNoLocation =>
+      'Lokasi Anda tidak dapat dibaca, jadi tidak disertakan.';
+
+  @override
+  String get checkInReminderTitle => 'Waktunya lapor';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return 'Lapor sebelum $time';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'Buka TravelBuddy dan ketuk Saya aman, atau $contact dikirimi email pukul $time.';
+  }
+
+  @override
+  String get checkInChannelName => 'Pengingat lapor aman';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact belum mengonfirmasi. Minta ia membuka email dan menekan Konfirmasi.';
+  }
+
+  @override
+  String get checkInTroubleGone =>
+      'Server tidak lagi menyimpan lapor aman ini. Sudah berakhir.';
+
+  @override
+  String get checkInTroubleLimit =>
+      'Ponsel ini sudah mencapai batas hari ini. Coba lagi besok.';
+
+  @override
+  String get checkInTroubleOffline =>
+      'Tidak ada koneksi. Tidak ada yang berubah: coba lagi saat online.';
+
+  @override
+  String get checkInTroubleBusy =>
+      'Server sedang sibuk. Tidak ada yang berubah: coba lagi sebentar lagi.';
+
+  @override
+  String get checkInTroubleRejected =>
+      'Tidak berhasil. Tidak ada yang berubah.';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'Lapor aman Anda akan diakhiri dulu: $contact tidak akan dikirimi email.';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'Lapor aman: selama berjalan, nama Anda, nama dan email kontak Anda, rencana Anda, dan lokasi Anda jika Anda mau, dikirim ke server TravelBuddy. Jika Anda tidak lapor, kontak Anda menerimanya dalam satu email. Server menghapus lapor aman saat berakhir (yang terlewat sehari kemudian) dan melupakan alamat kontak setelah setahun tidak dipakai, atau langsung jika ia menghentikan email.';
 }

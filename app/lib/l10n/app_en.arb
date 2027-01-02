@@ -4017,5 +4017,384 @@
   "walletCancelOff": "Cancelling in TravelBuddy is not open right now. Contact the airline with the reference.",
   "@walletCancelOff": {
     "description": "Cancelling is switched off."
+  },
+  "checkInTitle": "Check-in",
+  "@checkInTitle": {
+    "description": "Title of the check-in timer page: if the traveler does not check in by a time, their contact is e-mailed."
+  },
+  "checkInSubtitle": "If you don't check in on time, someone you trust is e-mailed",
+  "@checkInSubtitle": {
+    "description": "Under the Check-in row on the Help page."
+  },
+  "checkInIntro": "Going somewhere alone? Set a time. If you have not checked in shortly after it, your contact gets one e-mail with your plan and, if you choose, where you were. The TravelBuddy server sends it, so it works even if your phone is off or lost.",
+  "@checkInIntro": {
+    "description": "Top of the check-in page."
+  },
+  "checkInOff": "Check-in alerts are not switched on yet. When they are, you can set one here.",
+  "@checkInOff": {
+    "description": "Shown while the server has check-in alerts off."
+  },
+  "checkInWho": "Who is told",
+  "@checkInWho": {
+    "description": "Heading above the contact's name and e-mail."
+  },
+  "checkInYourName": "Your name, as they know you",
+  "@checkInYourName": {
+    "description": "Field: the traveler's name as their contact knows it; used in the e-mail."
+  },
+  "checkInContactName": "Their name",
+  "@checkInContactName": {
+    "description": "Field: the contact's name."
+  },
+  "checkInContactEmail": "Their e-mail",
+  "@checkInContactEmail": {
+    "description": "Field: the contact's e-mail address."
+  },
+  "checkInNameInvalid": "Use letters only.",
+  "@checkInNameInvalid": {
+    "description": "Error under a name field with digits or symbols."
+  },
+  "checkInEmailInvalid": "Enter an e-mail address.",
+  "@checkInEmailInvalid": {
+    "description": "Error under the e-mail field."
+  },
+  "checkInAsk": "Ask them to confirm",
+  "@checkInAsk": {
+    "description": "Button: e-mails the contact a link to confirm they agree."
+  },
+  "checkInAsked": "We e-mailed {contact} a link. You can start once they press Confirm in it.",
+  "@checkInAsked": {
+    "description": "After asking the contact. {contact} is the contact's name (keep it in the base form).",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInRecheck": "Check again",
+  "@checkInRecheck": {
+    "description": "Button: asks the server whether the contact has confirmed."
+  },
+  "checkInConfirmed": "{contact} has confirmed their address.",
+  "@checkInConfirmed": {
+    "description": "{contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInStopped": "{contact} has stopped e-mails from TravelBuddy. Choose someone else.",
+  "@checkInStopped": {
+    "description": "{contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInWhen": "When will you check in?",
+  "@checkInWhen": {
+    "description": "Heading above the time choices."
+  },
+  "checkInChipMinutes": "{minutes} min",
+  "@checkInChipMinutes": {
+    "description": "A chip: a number of minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInChipHours": "{hours} h",
+  "@checkInChipHours": {
+    "description": "A chip: a number of hours.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInPickTime": "Pick a time",
+  "@checkInPickTime": {
+    "description": "Chip: opens a clock to choose the check-in time."
+  },
+  "checkInDueText": "Check in by {time}",
+  "@checkInDueText": {
+    "description": "The chosen check-in time. {time} is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInTimeInvalid": "Pick a time between 5 minutes and 24 hours from now.",
+  "@checkInTimeInvalid": {
+    "description": "Error when the picked time is too soon or too late."
+  },
+  "checkInGrace": "E-mail them after",
+  "@checkInGrace": {
+    "description": "Heading above the grace period choices (10, 15, 30 min)."
+  },
+  "checkInGraceText": "If you have not checked in {minutes} minutes after that time, {contact} gets one e-mail.",
+  "@checkInGraceText": {
+    "description": "{contact} is the contact's name; {minutes} is 10, 15 or 30.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInPlan": "Your plan (optional)",
+  "@checkInPlan": {
+    "description": "Field: where the traveler is going, sent in the alert."
+  },
+  "checkInPlanHint": "Where you are going and how you will get back",
+  "@checkInPlanHint": {
+    "description": "Hint inside the plan field."
+  },
+  "checkInShare": "Include where I am",
+  "@checkInShare": {
+    "description": "Switch: share the last known location in the alert."
+  },
+  "checkInShareText": "Sent only if you miss the check-in: your last known position, with its time and accuracy.",
+  "@checkInShareText": {
+    "description": "Under the location switch."
+  },
+  "checkInStart": "Start check-in",
+  "@checkInStart": {
+    "description": "Button: starts the check-in timer."
+  },
+  "checkInChannels": "How they are told",
+  "@checkInChannels": {
+    "description": "Heading of the channel list: e-mail, SMS, app."
+  },
+  "checkInChannelEmail": "E-mail to {contact}",
+  "@checkInChannelEmail": {
+    "description": "Channel row. {contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInChannelEmailAny": "E-mail",
+  "@checkInChannelEmailAny": {
+    "description": "Channel row before a contact is entered."
+  },
+  "checkInChannelSms": "Text message (SMS)",
+  "@checkInChannelSms": {
+    "description": "Channel row."
+  },
+  "checkInChannelApp": "Notification in their TravelBuddy app",
+  "@checkInChannelApp": {
+    "description": "Channel row."
+  },
+  "checkInReady": "Ready",
+  "@checkInReady": {
+    "description": "Channel status: set up."
+  },
+  "checkInNotAvailable": "Not available yet",
+  "@checkInNotAvailable": {
+    "description": "Channel status: not built yet."
+  },
+  "checkInSentAt": "Sent at {time}",
+  "@checkInSentAt": {
+    "description": "Channel status. {time} is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInNotSent": "Could not be sent",
+  "@checkInNotSent": {
+    "description": "Channel status: the e-mail failed."
+  },
+  "checkInBy": "Check in by",
+  "@checkInBy": {
+    "description": "Label above the big check-in time."
+  },
+  "checkInLeftHours": "{hours} h {minutes} min left",
+  "@checkInLeftHours": {
+    "description": "Time left until the check-in time.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInLeftMinutes": "{minutes} min left",
+  "@checkInLeftMinutes": {
+    "description": "Time left until the check-in time.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "checkInAlertAt": "If you have not checked in, {contact} is e-mailed at {time}.",
+  "@checkInAlertAt": {
+    "description": "{contact} is the contact's name; {time} a clock time.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInOverdue": "Your check-in time has passed. Check in now, or {contact} is e-mailed at {time}.",
+  "@checkInOverdue": {
+    "description": "{contact} is the contact's name; {time} a clock time.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInSafe": "I'm safe: end check-in",
+  "@checkInSafe": {
+    "description": "Main button of a running check-in."
+  },
+  "checkInExtend": "Add 30 minutes",
+  "@checkInExtend": {
+    "description": "Button: moves the check-in time 30 minutes later."
+  },
+  "checkInEnded": "Check-in ended. Nothing was sent.",
+  "@checkInEnded": {
+    "description": "Message after ending a check-in in time."
+  },
+  "checkInEndedAfterAlert": "Check-in ended. Tell {contact} you are safe.",
+  "@checkInEndedAfterAlert": {
+    "description": "Message after ending a missed check-in. {contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInMissedSent": "You missed the check-in. {contact} was e-mailed at {time}.",
+  "@checkInMissedSent": {
+    "description": "{contact} is the contact's name; {time} a clock time.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInMissedFailed": "You missed the check-in, but the e-mail to {contact} could not be sent. If you need help, call the local emergency number.",
+  "@checkInMissedFailed": {
+    "description": "{contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInLastHeard": "The server last heard from this phone at {time}.",
+  "@checkInLastHeard": {
+    "description": "{time} is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInReminders": "This phone will remind you before your check-in time.",
+  "@checkInReminders": {
+    "description": "Under a running check-in when reminders are set."
+  },
+  "checkInRemindersOff": "Notifications are off, so this phone will not remind you. Keep an eye on the time.",
+  "@checkInRemindersOff": {
+    "description": "When notifications are not allowed."
+  },
+  "checkInNoLocation": "Your location could not be read, so it is not included.",
+  "@checkInNoLocation": {
+    "description": "When sharing was chosen but no position was found."
+  },
+  "checkInReminderTitle": "Time to check in",
+  "@checkInReminderTitle": {
+    "description": "Title of the notification at the check-in time."
+  },
+  "checkInReminderSoonTitle": "Check in by {time}",
+  "@checkInReminderSoonTitle": {
+    "description": "Title of the notification 10 minutes before. {time} is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInReminderBody": "Open TravelBuddy and tap I'm safe, or {contact} is e-mailed at {time}.",
+  "@checkInReminderBody": {
+    "description": "Notification text. Name the button as checkInSafe names it. {contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInChannelName": "Check-in reminders",
+  "@checkInChannelName": {
+    "description": "Name of the notification channel in the phone's settings."
+  },
+  "checkInTroubleNotConfirmed": "{contact} has not confirmed yet. Ask them to open the e-mail and press Confirm.",
+  "@checkInTroubleNotConfirmed": {
+    "description": "{contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInTroubleGone": "The server no longer has this check-in. It has ended.",
+  "@checkInTroubleGone": {
+    "description": "Error."
+  },
+  "checkInTroubleLimit": "This phone has reached today's limit. Try again tomorrow.",
+  "@checkInTroubleLimit": {
+    "description": "Error."
+  },
+  "checkInTroubleOffline": "No connection. Nothing changed: try again when you are online.",
+  "@checkInTroubleOffline": {
+    "description": "Error."
+  },
+  "checkInTroubleBusy": "The server is busy. Nothing changed: try again in a moment.",
+  "@checkInTroubleBusy": {
+    "description": "Error."
+  },
+  "checkInTroubleRejected": "That did not work. Nothing changed.",
+  "@checkInTroubleRejected": {
+    "description": "Error."
+  },
+  "checkInDeleteNote": "Your check-in will be ended first: {contact} will not be e-mailed.",
+  "@checkInDeleteNote": {
+    "description": "In the delete-everything dialog while a check-in runs. {contact} is the contact's name.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyCheckIn": "Check-in: while one runs, your name, your contact's name and e-mail, your plan and, if you choose, your location go to TravelBuddy's server. If you miss it, your contact gets them in one e-mail. The server deletes a check-in when it ends (a missed one a day later), and forgets a contact's address after a year without use or at once if they stop the e-mails.",
+  "@privacyCheckIn": {
+    "description": "Privacy page: what the check-in sends and keeps."
   }
 }

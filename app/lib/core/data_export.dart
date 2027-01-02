@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:share_plus/share_plus.dart';
 
 import '../guide/guide_profile.dart';
+import '../safety/checkin.dart';
 import '../kids/child_card_book.dart';
 import '../kids/meeting_point_book.dart';
 import '../medication/medication_book.dart';
@@ -45,6 +46,7 @@ DataExport buildExport({
   RideBook? rides,
   MeetingPointBook? meetingPoints,
   GuideProfile? guide,
+  CheckInBook? checkIn,
   required DateTime now,
   required String appVersion,
 }) {
@@ -87,6 +89,17 @@ DataExport buildExport({
         'callMe': ?guide.callMe,
         'tone': guide.tone.name,
         'memories': [for (final m in guide.memories) m.toJson()],
+      },
+    // SOL-01: the contact and a running check-in, without its secret (the
+    // key that answers it on the server stays on the phone).
+    if (checkIn != null && (checkIn.contact != null || checkIn.active != null))
+      'checkIn': {
+        'contact': ?checkIn.contact?.toJson(),
+        if (checkIn.active case final c?)
+          'running': {
+            for (final e in c.toJson().entries)
+              if (e.key != 'secret' && e.key != 'id') e.key: e.value,
+          },
       },
   };
   return DataExport(

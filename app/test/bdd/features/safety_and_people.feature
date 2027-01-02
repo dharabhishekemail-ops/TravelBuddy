@@ -2,13 +2,29 @@ Feature: Safety for solo travelers, women, children, families and groups
   The red card of Help is real and tested in help_emergency.feature.  The
   scenarios below need location, contacts, messaging or camera: @pending.
 
-  @pending @SOL-01 @SOL-04 @SAF-04
-  Scenario: Returning late alone: a lit route and a check-in on arrival
+  @SOL-01 @SAF-04
+  Scenario: Going back alone at night: my contact is e-mailed once if I miss my check-in
+    Given the app is open
+    And check-in alerts are on
+    When I ask Lina "I'm walking back alone tonight, tell someone if I don't make it"
+    Then the check-in page opens, and Lina was told none is running and only e-mail is available
+    When I am "Nusrat" and I name "Rita" at "Rita@Example.com" as my contact
+    And Rita presses Confirm in the e-mail
+    And I set a check-in in 1 hour with the plan "Dinner in Gulshan, taxi back"
+    Then the page shows when to check in and when Rita is e-mailed
+    And this phone will remind me before the time
+    And a text message and the contact's app are shown as not available yet
+    When I miss the check-in and come back to the page
+    Then the page says Rita was e-mailed, and when
+    When I tap I'm safe
+    Then the check-in is ended, Rita is to be told I am safe, and the reminders are gone
+
+  @pending @SOL-04
+  Scenario: Returning late alone: a lit route
     Given it is 23:30 and I walk back to my hotel alone
     When I ask Lina "Get me back safely"
     Then the route prefers main, lit streets and says so
-    And when I arrive a check-in asks if I am fine
-    And if I don't answer in 10 minutes my trusted contact is told where I last was
+    # Needs a sourced street-lighting layer; none is licensed yet.
 
   @pending @SOL-02 @DAT-05
   Scenario: Arriving at night offline: the briefing still works
@@ -61,10 +77,12 @@ Feature: Safety for solo travelers, women, children, families and groups
     And the nearest police station is one tap away, in the phone's maps app
 
   @pending @SAF-04
-  Scenario: A trusted contact without the app still gets the alert
+  Scenario: A trusted contact without the app also gets a text message
     Given my trusted contact has no TravelBuddy app
     When a check-in is missed
-    Then the contact gets an SMS and an e-mail with my last known place
+    Then the contact gets an SMS with my last known place
+    # The e-mail is built (SOL-01, above).  SMS waits for a provider and a
+    # monthly cap that Abhishek approves (decision 11).
 
   @pending @WSF-01
   Scenario: A discreet SOS that does not show on the screen

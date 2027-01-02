@@ -15,10 +15,16 @@
 //   POST /v1/travel/stays/rates     every room and rate of one hotel
 //   POST /v1/travel/stays/quote     one rate priced just before checkout
 //   POST /v1/travel/stays/book      the booking, at the quoted price only, and only with a provider TEST token
+//   POST /v1/travel/flights/cancel(/confirm)  the airline's cancel terms, then the cancellation (AGT-05)
+//   POST /v1/checkin/contact(/status)  a safety contact asked to confirm their address once (SOL-01)
+//   GET/POST /v1/checkin/confirm|stop  the contact's own links: a page with a button
+//   POST /v1/checkin/start|ping|extend|end|status  one check-in, alerting the contact once if missed
 //
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
 import { FaceError, faceIdOf, faceRequest, mintFaceToken } from './face.js';
+import { CheckIn, CheckInError, CONTACT_KEY, SECRET_FORMAT, checkContact, checkDue, checkEmail, checkHandle,
+  checkLocation, checkStart, contactKey, page, randomToken } from './checkin.js';
 import { installOf, newInstall, orderToken, orderTokenOk } from './install.js';
 import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
@@ -28,7 +34,7 @@ import { TravelError, checkBooking, checkCancel, checkFlightSearch, checkOffer, 
   checkStayResult, checkStaySearch, duffelStays, duffelSupply, isTestToken } from './travel.js';
 
 // The Durable Object class must be exported by the Worker's main module.
-export { Usage };
+export { CheckIn, Usage };
 
 export const VERSION = '0.1.0';
 const MAX_BODY = 64 * 1024;
@@ -84,6 +90,10 @@ export function settings(env) {
     travelSearchDailyCap: intVar(env.TRAVEL_SEARCH_DAILY, 0),
     travelSearchInstallCap: intVar(env.TRAVEL_SEARCH_INSTALL_DAILY, 0),
     travelBookInstallCap: intVar(env.TRAVEL_BOOK_INSTALL_DAILY, 0),
+    // Check-in timer (SOL-01): e-mail to a confirmed contact; off unless exactly "true", the CHECKINS Durable
+    // Object exists and an e-mail provider key is set.  SMS and push are not built: never claimed.
+    checkinEnabled: env.CHECKIN_ENABLED === 'true' && Boolean(env.EMAIL_API_KEY) && Boolean(env.CHECKINS),
+    checkinInstallCap: intVar(env.CHECKIN_INSTALL_DAILY, 0),
   };
 }
 
@@ -121,6 +131,10 @@ const REFUSED = {
   travelinstall: [429, 'install-cap', 'This phone has used today\'s flight searches.'],
   bookinstall: [429, 'install-cap', 'This phone has made today\'s bookings.'],
   cancelinstall: [429, 'install-cap', 'This phone has asked for today\'s cancellations.'],
+  checkininstall: [429, 'install-cap', 'This phone has set today\'s check-ins.'],
+  checkinmail: [429, 'install-cap', 'This address has been asked already today. Try again tomorrow.'],
+  checkincontact: [429, 'install-cap', 'This phone has asked enough contacts today.'],
+  checkinping: [429, 'install-cap', 'Too many check-in updates from this phone today.'],
   order: [409, 'booking-pending', 'This offer is already booked or being booked. Check your email before trying again.'],
 };
 
@@ -389,6 +403,121 @@ async function travel(request, env, deps, kind) {
   }
 }
 
+// ---- Check-in timer (SOL-01) ----------------------------------------------------------------------------------
+
+function checkinStub(env, name) {
+  return env.CHECKINS.get(env.CHECKINS.idFromName(name));
+}
+
+async function doCall(env, name, path, body) {
+  const res = await checkinStub(env, name).fetch(`https://checkin${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body ?? {}),
+  });
+  if (!res.ok) throw new CheckInError(503, 'checkin-unavailable', 'Check-in is busy. Try again in a moment.');
+  return res.json();
+}
+
+async function checkin(request, env, deps, kind) {
+  const s = settings(env);
+  // The switch stops new check-ins and new contacts.  A check-in already running can still be answered,
+  // extended or ended: turning the switch off must never leave a traveler unable to say they are safe.
+  const opening = kind === 'start' || kind.startsWith('contact');
+  if (!env.CHECKINS || (opening && !s.checkinEnabled)) {
+    return problem(503, 'checkin-off', 'Check-in alerts are not switched on yet.');
+  }
+  if (!env.INSTALL_SIGNING_KEY || !env.USAGE) return problem(503, 'not-configured', 'The server is not set up for this yet.');
+  const install = await installFrom(request, env, deps);
+  if (!install) return problem(401, 'no-install', 'Register this install (again).');
+  const { body, error } = await readJson(request);
+  if (error) return error;
+  const now = deps.now();
+  const origin = new URL(request.url).origin;
+  try {
+    if (kind === 'contact/status') {
+      const email = checkEmail(body.email);
+      const st = await doCall(env, `contact:${await contactKey(email)}`, '/contact/status');
+      return json(200, { confirmed: st.confirmed, stopped: st.stopped });
+    }
+    if (kind === 'contact') {
+      const c = checkContact(body);
+      const key = await contactKey(c.email);
+      const st = await doCall(env, `contact:${key}`, '/contact/status');
+      if (st.confirmed || st.stopped) return json(200, { confirmed: st.confirmed, stopped: st.stopped, sent: false });
+      // A confirmation e-mail goes to an address nobody has confirmed yet: few per phone, per address and per
+      // network, so the app cannot be used to send mail to strangers.
+      const taken = await take(env.USAGE, [{ key: `checkincontact:${install}`, cap: 3 },
+        { key: `checkinmail:${key}`, cap: 2 }, { key: `ip:${addressOf(request)}:checkinmail`, cap: 6 }], now);
+      if (!taken.ok) return refused(taken.key);
+      const r = await doCall(env, `contact:${key}`, '/contact/request', { ...c, baseUrl: origin, key });
+      return json(200, r);
+    }
+    if (kind === 'start') {
+      const c = checkStart(body, now);
+      const key = await contactKey(c.email);
+      const usable = await doCall(env, `contact:${key}`, '/contact/usable');
+      if (!usable.ok) return problem(409, 'contact-not-confirmed', 'The contact has not confirmed their address yet.');
+      const taken = await take(env.USAGE, [{ key: `checkininstall:${install}`, cap: s.checkinInstallCap }], now);
+      if (!taken.ok) return refused(taken.key);
+      const id = randomToken(16);
+      const secret = randomToken(32);
+      const r = await doCall(env, `checkin:${id}`, '/start', { ...c, secret, key,
+        stopUrl: `${origin}/v1/checkin/stop?c=${key}&t=${usable.stopToken}` });
+      if (!r.ok) return problem(409, 'checkin-exists', 'Try again.');
+      return json(200, { id, secret, state: 'active', dueAt: new Date(c.dueAt).toISOString(),
+        channels: { email: true, sms: false, push: false } });
+    }
+    const h = checkHandle(body);
+    if (kind === 'ping') {
+      const taken = await take(env.USAGE, [{ key: `checkinping:${install}`, cap: 600 }], now);
+      if (!taken.ok) return refused(taken.key);
+    }
+    const extra = kind === 'ping' ? { location: checkLocation(body.location) }
+      : kind === 'extend' ? { dueAt: checkDue(body.dueAt, now) } : {};
+    const r = await doCall(env, `checkin:${h.id}`, `/${kind}`, { secret: h.secret, ...extra });
+    if (!r.ok && r.error === 'gone') return problem(404, 'checkin-gone', 'This check-in has ended.');
+    if (!r.ok && r.error === 'alerted') return json(409, { ...r, error: 'checkin-alerted' });
+    return json(200, r);
+  } catch (e) {
+    if (e instanceof CheckInError) return problem(e.status, e.code, e.message);
+    throw e;
+  }
+}
+
+/** The contact's links: GET shows a page with a button; only its POST confirms or stops. */
+async function contactLink(request, env, url) {
+  const stop = url.pathname.endsWith('/stop');
+  let c = url.searchParams.get('c');
+  let t = url.searchParams.get('t');
+  if (request.method === 'POST') {
+    const form = new URLSearchParams(await request.text());
+    c = form.get('c');
+    t = form.get('t');
+  }
+  if (!env.CHECKINS || !c || !CONTACT_KEY.test(c) || !t || !SECRET_FORMAT.test(t)) {
+    return page('This link is not valid', 'It may have been copied only in part. Nothing was changed.');
+  }
+  if (request.method === 'GET') {
+    return stop
+      ? page('Stop TravelBuddy e-mail?', 'Press the button and no TravelBuddy e-mail will be sent to this address ' +
+        'again, including check-in alerts.', { c, t, label: 'Stop all e-mail' })
+      : page('Be a safety contact?', 'Press Confirm to agree: if the traveler who added you misses a check-in, you ' +
+        'will get one e-mail with their last known location and plan. Nothing else is sent.',
+      { c, t, label: 'Confirm' });
+  }
+  let r;
+  try {
+    r = await doCall(env, `contact:${c}`, stop ? '/contact/stop' : '/contact/confirm', { token: t });
+  } catch {
+    return page('Please try again', 'The service did not answer. Nothing was changed.');
+  }
+  if (!r.ok) return page('This link is not valid', 'It may have expired or been used. Nothing was changed.');
+  return stop
+    ? page('Stopped', 'No TravelBuddy e-mail will be sent to this address again.')
+    : page('Confirmed', 'Thank you. You will only hear from TravelBuddy if the traveler misses a check-in.');
+}
+
 export async function handle(request, env, deps = {}) {
   const d = { fetch: deps.fetch ?? fetch, now: deps.now ?? Date.now, supply: deps.supply, stays: deps.stays };
   const url = new URL(request.url);
@@ -405,13 +534,16 @@ export async function handle(request, env, deps = {}) {
           face: Boolean(env.SIMLI_API_KEY),
           maps: Boolean(env.MAPS_SERVER_KEY),
           travel: Boolean(env.DUFFEL_ACCESS_TOKEN),
+          email: Boolean(env.EMAIL_API_KEY),
+          checkins: Boolean(env.CHECKINS),
         },
       });
     case 'GET /v1/config': {
       const s = settings(env);
       return json(200, { live: { enabled: s.liveEnabled, model: s.model }, face: { enabled: s.faceEnabled },
         places: { enabled: s.placesEnabled }, routes: { enabled: s.routesEnabled },
-        travel: { enabled: s.travelEnabled, booking: s.travelBooking, test: s.travelTest, stays: s.staysEnabled } });
+        travel: { enabled: s.travelEnabled, booking: s.travelBooking, test: s.travelTest, stays: s.staysEnabled },
+        checkin: { enabled: s.checkinEnabled, email: s.checkinEnabled, sms: false, push: false } });
     }
     case 'POST /v1/install': {
       if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
@@ -449,6 +581,19 @@ export async function handle(request, env, deps = {}) {
       return travel(request, env, d, 'cancel');
     case 'POST /v1/travel/flights/cancel/confirm':
       return travel(request, env, d, 'cancel-confirm');
+    case 'POST /v1/checkin/contact':
+    case 'POST /v1/checkin/contact/status':
+    case 'POST /v1/checkin/start':
+    case 'POST /v1/checkin/ping':
+    case 'POST /v1/checkin/extend':
+    case 'POST /v1/checkin/end':
+    case 'POST /v1/checkin/status':
+      return checkin(request, env, d, url.pathname.slice('/v1/checkin/'.length));
+    case 'GET /v1/checkin/confirm':
+    case 'POST /v1/checkin/confirm':
+    case 'GET /v1/checkin/stop':
+    case 'POST /v1/checkin/stop':
+      return contactLink(request, env, url);
     case 'POST /v1/travel/stays/search':
       return travel(request, env, d, 'stays-search');
     case 'POST /v1/travel/stays/rates':
@@ -462,7 +607,8 @@ export async function handle(request, env, deps = {}) {
         '/v1/route', '/v1/travel/places', '/v1/travel/flights/search', '/v1/travel/flights/offer',
         '/v1/travel/flights/book', '/v1/travel/flights/cancel', '/v1/travel/flights/cancel/confirm',
         '/v1/travel/stays/search', '/v1/travel/stays/rates', '/v1/travel/stays/quote',
-        '/v1/travel/stays/book'];
+        '/v1/travel/stays/book', '/v1/checkin/contact', '/v1/checkin/contact/status', '/v1/checkin/start',
+        '/v1/checkin/ping', '/v1/checkin/extend', '/v1/checkin/end', '/v1/checkin/status'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

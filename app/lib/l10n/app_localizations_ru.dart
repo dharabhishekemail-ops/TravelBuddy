@@ -2966,4 +2966,251 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'Отмена в TravelBuddy сейчас недоступна. Обратитесь в авиакомпанию с номером брони.';
+
+  @override
+  String get checkInTitle => 'Отметка';
+
+  @override
+  String get checkInSubtitle =>
+      'Если вы не отметитесь вовремя, доверенный человек получит письмо';
+
+  @override
+  String get checkInIntro =>
+      'Идёте куда-то одни? Укажите время. Если вскоре после него вы не отметитесь, ваш контакт получит одно письмо с вашим планом и, если хотите, местом, где вы были. Письмо отправляет сервер TravelBuddy, поэтому это работает, даже если телефон выключен или потерян.';
+
+  @override
+  String get checkInOff =>
+      'Оповещения об отметке пока не включены. Когда их включат, здесь можно будет их настроить.';
+
+  @override
+  String get checkInWho => 'Кого оповестить';
+
+  @override
+  String get checkInYourName => 'Ваше имя, как вас знает этот человек';
+
+  @override
+  String get checkInContactName => 'Имя контакта';
+
+  @override
+  String get checkInContactEmail => 'E-mail контакта';
+
+  @override
+  String get checkInNameInvalid => 'Только буквы.';
+
+  @override
+  String get checkInEmailInvalid => 'Введите адрес e-mail.';
+
+  @override
+  String get checkInAsk => 'Попросить подтвердить';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'Ссылка отправлена. Контакт: $contact. Можно начать, когда в письме нажмут «Подтвердить».';
+  }
+
+  @override
+  String get checkInRecheck => 'Проверить снова';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact подтверждает адрес.';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact отказывается от писем TravelBuddy. Выберите другого человека.';
+  }
+
+  @override
+  String get checkInWhen => 'Когда вы отметитесь?';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours ч';
+  }
+
+  @override
+  String get checkInPickTime => 'Выбрать время';
+
+  @override
+  String checkInDueText(String time) {
+    return 'Отметиться до $time';
+  }
+
+  @override
+  String get checkInTimeInvalid =>
+      'Выберите время от 5 минут до 24 часов от текущего.';
+
+  @override
+  String get checkInGrace => 'Письмо отправить через';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'Если через $minutes мин после этого времени вы не отметитесь, $contact получит одно письмо.';
+  }
+
+  @override
+  String get checkInPlan => 'Ваш план (необязательно)';
+
+  @override
+  String get checkInPlanHint => 'Куда вы идёте и как вернётесь';
+
+  @override
+  String get checkInShare => 'Добавить, где я';
+
+  @override
+  String get checkInShareText =>
+      'Отправляется, только если вы не отметитесь: последнее известное место, его время и точность.';
+
+  @override
+  String get checkInStart => 'Начать отметку';
+
+  @override
+  String get checkInChannels => 'Как оповестить';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return 'Письмо (получатель: $contact)';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'Письмо';
+
+  @override
+  String get checkInChannelSms => 'SMS';
+
+  @override
+  String get checkInChannelApp =>
+      'Уведомление в приложении TravelBuddy контакта';
+
+  @override
+  String get checkInReady => 'Готово';
+
+  @override
+  String get checkInNotAvailable => 'Пока недоступно';
+
+  @override
+  String checkInSentAt(String time) {
+    return 'Отправлено в $time';
+  }
+
+  @override
+  String get checkInNotSent => 'Не удалось отправить';
+
+  @override
+  String get checkInBy => 'Отметиться до';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return 'Осталось $hours ч $minutes мин';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return 'Осталось $minutes мин';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'Если вы не отметитесь, $contact получит письмо в $time.';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'Время отметки прошло. Отметьтесь сейчас, иначе $contact получит письмо в $time.';
+  }
+
+  @override
+  String get checkInSafe => 'Всё в порядке: завершить';
+
+  @override
+  String get checkInExtend => 'Ещё 30 минут';
+
+  @override
+  String get checkInEnded => 'Отметка завершена. Ничего не отправлено.';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'Отметка завершена. Сообщите, что вы в безопасности (контакт: $contact).';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'Вы пропустили отметку. $contact получил(а) письмо в $time.';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'Вы пропустили отметку, но письмо не удалось отправить (контакт: $contact). Если нужна помощь, звоните по местному номеру экстренных служб.';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'Последняя связь сервера с этим телефоном: $time.';
+  }
+
+  @override
+  String get checkInReminders => 'Телефон напомнит вам до времени отметки.';
+
+  @override
+  String get checkInRemindersOff =>
+      'Уведомления выключены, поэтому телефон не напомнит. Следите за временем.';
+
+  @override
+  String get checkInNoLocation =>
+      'Не удалось определить ваше место, поэтому оно не добавлено.';
+
+  @override
+  String get checkInReminderTitle => 'Пора отметиться';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return 'Отметьтесь до $time';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'Откройте TravelBuddy и нажмите «Всё в порядке», иначе $contact получит письмо в $time.';
+  }
+
+  @override
+  String get checkInChannelName => 'Напоминания об отметке';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact пока не подтверждает адрес. Попросите открыть письмо и нажать «Подтвердить».';
+  }
+
+  @override
+  String get checkInTroubleGone =>
+      'На сервере больше нет этой отметки. Она завершена.';
+
+  @override
+  String get checkInTroubleLimit =>
+      'Этот телефон исчерпал лимит на сегодня. Попробуйте завтра.';
+
+  @override
+  String get checkInTroubleOffline =>
+      'Нет связи. Ничего не изменилось: попробуйте, когда будете в сети.';
+
+  @override
+  String get checkInTroubleBusy =>
+      'Сервер занят. Ничего не изменилось: попробуйте чуть позже.';
+
+  @override
+  String get checkInTroubleRejected => 'Не получилось. Ничего не изменилось.';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'Сначала отметка будет завершена: $contact не получит письмо.';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'Отметка: пока она идёт, ваше имя, имя и e-mail контакта, ваш план и, если хотите, ваше место передаются на сервер TravelBuddy. Если вы не отметитесь, контакт получит их в одном письме. Сервер удаляет отметку, когда она завершается (пропущенную — через сутки), и забывает адрес контакта через год без использования или сразу, если контакт отказывается от писем.';
 }

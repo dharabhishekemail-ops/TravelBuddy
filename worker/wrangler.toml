@@ -5,6 +5,8 @@
 #   GEMINI_API_KEY        paid-tier key of the travelbuddy Google Cloud project (RELEASE_SETUP.md E)
 #   INSTALL_SIGNING_KEY   any long random string; signs the install tokens the app keeps
 #   SIMLI_API_KEY         Lina's video face (Simli, free plan, no card): docs/research/AVATAR_REALTIME_20261224.md
+#   DUFFEL_ACCESS_TOKEN   flights and hotels (Duffel test token for now)
+#   EMAIL_API_KEY         check-in alerts (SOL-01): the e-mail provider's key, from support@radarsuite.org
 name = "travelbuddy"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -61,11 +63,27 @@ TRAVEL_SEARCH_DAILY = "200"
 TRAVEL_SEARCH_INSTALL_DAILY = "30"
 TRAVEL_BOOK_INSTALL_DAILY = "3"
 
+# Check-in timer (SOL-01, decision 11): if the traveler does not answer a check-in, one e-mail to their confirmed
+# safety contact.  Off until Abhishek has an e-mail sending account for support@radarsuite.org and its key in the
+# EMAIL_API_KEY secret (docs/research/CHECKIN_EMAIL.md); then "true".  SMS and push are not built and never claimed.
+CHECKIN_ENABLED = "false"
+CHECKIN_INSTALL_DAILY = "10"
+EMAIL_FROM = "TravelBuddy <support@radarsuite.org>"
+
 # The counters: one Durable Object, strongly consistent (free plan: SQLite-backed).
 [[durable_objects.bindings]]
 name = "USAGE"
 class_name = "Usage"
 
+# Check-ins and safety contacts: one Durable Object each, with an alarm (free plan: SQLite-backed).
+[[durable_objects.bindings]]
+name = "CHECKINS"
+class_name = "CheckIn"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Usage"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["CheckIn"]

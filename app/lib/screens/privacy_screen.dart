@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/action_registry.dart';
 import '../core/data_export.dart';
+import '../safety/checkin.dart';
 import '../guide/guide_name.dart';
 import '../guide/guide_profile.dart';
 import '../screens/settings_screen.dart' show SettingsScreen;
@@ -48,6 +49,8 @@ class PrivacyScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final now = DateTime.now();
+    final checkIn = await CheckInBook.shared();
+    if (!context.mounted) return;
     final export = buildExport(
       trips: TripScope.of(context),
       medication: MedicationScope.of(context),
@@ -56,6 +59,7 @@ class PrivacyScreen extends StatelessWidget {
       rides: RideScope.maybeOf(context),
       meetingPoints: MeetingPointScope.maybeOf(context),
       guide: GuideProfileScope.maybeOf(context),
+      checkIn: checkIn,
       now: now,
       appVersion: SettingsScreen.appVersion,
     );
@@ -76,10 +80,18 @@ class PrivacyScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final actions = ActionScope.of(context);
     final messenger = ScaffoldMessenger.of(context);
+    final running = (await CheckInBook.shared()).active;
+    if (!context.mounted) return;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        content: Text(l.privacyDeleteConfirm),
+        content: Text(
+          running == null
+              ? l.privacyDeleteConfirm
+              : '${l.privacyDeleteConfirm}\n\n'
+                    '${l.checkInDeleteNote(running.contact.name)}',
+          key: const Key('privacy-delete-text'),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -188,6 +200,7 @@ class PrivacyScreen extends StatelessWidget {
             sent('maps', Icons.map_outlined, l.privacyMaps(name)),
             sent('server', Icons.dns_outlined, l.privacyServer),
             sent('booking', Icons.open_in_new, l.privacyBooking),
+            sent('checkin', Icons.timer_outlined, l.privacyCheckIn),
             heading(l.privacyPermissions),
             Text(l.privacyPermissionsText, style: muted),
             const SizedBox(height: 8),

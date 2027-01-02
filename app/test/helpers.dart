@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/safety/checkin.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
 import 'package:travelbuddy/l10n/ui_locales.g.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
@@ -28,6 +29,8 @@ void useDiskRegistry() {
 /// as seen unless the test says otherwise.
 Future<AppSettings> freshSettings([Map<String, Object> prefs = const {}]) {
   SharedPreferences.setMockInitialValues({TripBook.welcomeKey: true, ...prefs});
+  // The check-in store is loaded once per app run; a fresh phone has none.
+  CheckInBook.resetShared();
   return AppSettings.load();
 }
 
@@ -97,6 +100,21 @@ class FakeReminderPlatform implements ReminderPlatform {
               .toList()
         : const [];
     return scheduled;
+  }
+
+  /// The check-in reminders the app last asked for (SOL-01).
+  List<ScheduledReminder> checkIns = const [];
+  String? checkInChannel;
+
+  @override
+  Future<List<ScheduledReminder>> replaceCheckInReminders(
+    List<ScheduledReminder> reminders, {
+    required String channelName,
+  }) async {
+    checkInChannel = channelName;
+    final ok = asked && allowed != ReminderDelivery.off;
+    checkIns = ok ? reminders : const [];
+    return checkIns;
   }
 }
 

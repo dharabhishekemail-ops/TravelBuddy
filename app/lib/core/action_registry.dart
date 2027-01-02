@@ -207,6 +207,9 @@ enum AppScreen {
   /// A lost wallet, cards or passport: the steps, in order (SAF-02).
   lost,
   family,
+
+  /// The check-in timer (SOL-01).
+  checkIn,
   directions,
   place,
 

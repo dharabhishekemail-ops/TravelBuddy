@@ -2784,6 +2784,242 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get walletCancelOff => '目前无法在 TravelBuddy 中取消。请凭预订编号联系航空公司。';
+
+  @override
+  String get checkInTitle => '报平安';
+
+  @override
+  String get checkInSubtitle => '如果你没按时报平安，信任的人会收到邮件';
+
+  @override
+  String get checkInIntro =>
+      '独自出门？设定一个时间。如果到时没多久你还没报平安，你的联系人会收到一封邮件，里面有你的计划，还可以附上你所在的位置。由 TravelBuddy 服务器发送，所以即使手机关机或丢失也能送达。';
+
+  @override
+  String get checkInOff => '报平安提醒尚未开启。开启后，你可以在这里设置。';
+
+  @override
+  String get checkInWho => '通知谁';
+
+  @override
+  String get checkInYourName => '对方认识的你的名字';
+
+  @override
+  String get checkInContactName => '对方的名字';
+
+  @override
+  String get checkInContactEmail => '对方的邮箱';
+
+  @override
+  String get checkInNameInvalid => '只能使用文字字母。';
+
+  @override
+  String get checkInEmailInvalid => '请输入邮箱地址。';
+
+  @override
+  String get checkInAsk => '请对方确认';
+
+  @override
+  String checkInAsked(String contact) {
+    return '已给$contact发送链接。对方在邮件中点击“确认”后即可开始。';
+  }
+
+  @override
+  String get checkInRecheck => '再次检查';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact已确认邮箱地址。';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact已停止接收 TravelBuddy 的邮件。请选择其他人。';
+  }
+
+  @override
+  String get checkInWhen => '你何时报平安？';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String get checkInPickTime => '选择时间';
+
+  @override
+  String checkInDueText(String time) {
+    return '请在 $time 前报平安';
+  }
+
+  @override
+  String get checkInTimeInvalid => '请选择从现在起 5 分钟到 24 小时之间的时间。';
+
+  @override
+  String get checkInGrace => '多久后发邮件';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return '如果到点后 $minutes 分钟你还没报平安，$contact会收到一封邮件。';
+  }
+
+  @override
+  String get checkInPlan => '你的计划（可选）';
+
+  @override
+  String get checkInPlanHint => '你要去哪里，怎么回来';
+
+  @override
+  String get checkInShare => '附上我的位置';
+
+  @override
+  String get checkInShareText => '仅在你错过报平安时发送：你最后已知的位置，以及其时间和精度。';
+
+  @override
+  String get checkInStart => '开始报平安';
+
+  @override
+  String get checkInChannels => '通知方式';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return '发邮件给$contact';
+  }
+
+  @override
+  String get checkInChannelEmailAny => '邮件';
+
+  @override
+  String get checkInChannelSms => '短信（SMS）';
+
+  @override
+  String get checkInChannelApp => '对方 TravelBuddy 应用内通知';
+
+  @override
+  String get checkInReady => '已就绪';
+
+  @override
+  String get checkInNotAvailable => '暂不可用';
+
+  @override
+  String checkInSentAt(String time) {
+    return '已于 $time 发送';
+  }
+
+  @override
+  String get checkInNotSent => '无法发送';
+
+  @override
+  String get checkInBy => '报平安截止';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return '还剩 $hours 小时 $minutes 分钟';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return '还剩 $minutes 分钟';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return '如果你没报平安，$contact会在 $time 收到邮件。';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return '报平安时间已过。现在就报平安，否则$contact会在 $time 收到邮件。';
+  }
+
+  @override
+  String get checkInSafe => '我很安全：结束';
+
+  @override
+  String get checkInExtend => '延长 30 分钟';
+
+  @override
+  String get checkInEnded => '已结束报平安。未发送任何内容。';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return '已结束报平安。请告诉$contact你很安全。';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return '你错过了报平安。$contact已于 $time 收到邮件。';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return '你错过了报平安，但发给$contact的邮件未能发送。如需帮助，请拨打当地紧急电话。';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return '服务器最后一次收到这部手机的消息是在 $time。';
+  }
+
+  @override
+  String get checkInReminders => '这部手机会在报平安时间前提醒你。';
+
+  @override
+  String get checkInRemindersOff => '通知已关闭，这部手机不会提醒你。请留意时间。';
+
+  @override
+  String get checkInNoLocation => '无法读取你的位置，因此未附上。';
+
+  @override
+  String get checkInReminderTitle => '该报平安了';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return '请在 $time 前报平安';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return '打开 TravelBuddy 并点击“我很安全”，否则$contact会在 $time 收到邮件。';
+  }
+
+  @override
+  String get checkInChannelName => '报平安提醒';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact还没有确认。请让对方打开邮件并点击“确认”。';
+  }
+
+  @override
+  String get checkInTroubleGone => '服务器上已没有这次报平安，它已结束。';
+
+  @override
+  String get checkInTroubleLimit => '这部手机已达到今天的上限。请明天再试。';
+
+  @override
+  String get checkInTroubleOffline => '没有网络连接。未做任何更改：联网后再试。';
+
+  @override
+  String get checkInTroubleBusy => '服务器繁忙。未做任何更改：请稍后再试。';
+
+  @override
+  String get checkInTroubleRejected => '操作未成功。未做任何更改。';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return '会先结束你的报平安：$contact不会收到邮件。';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      '报平安：进行期间，你的名字、联系人的名字和邮箱、你的计划，以及你选择附上的位置会发送到 TravelBuddy 服务器。如果你错过报平安，联系人会在一封邮件中收到这些信息。报平安结束后服务器会删除它（错过的在一天后删除）；联系人的邮箱在一年未使用后，或对方停止接收邮件时立即被删除。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5565,4 +5801,240 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get walletCancelOff => '目前無法在 TravelBuddy 中取消。請憑訂位代號聯絡航空公司。';
+
+  @override
+  String get checkInTitle => '報平安';
+
+  @override
+  String get checkInSubtitle => '如果你沒準時報平安，信任的人會收到電子郵件';
+
+  @override
+  String get checkInIntro =>
+      '獨自出門？設定一個時間。如果到時不久你還沒報平安，你的聯絡人會收到一封電子郵件，內含你的計畫，也可附上你所在的位置。由 TravelBuddy 伺服器寄出，所以即使手機關機或遺失也能送達。';
+
+  @override
+  String get checkInOff => '報平安提醒尚未開啟。開啟後，你可以在這裡設定。';
+
+  @override
+  String get checkInWho => '通知誰';
+
+  @override
+  String get checkInYourName => '對方認識的你的名字';
+
+  @override
+  String get checkInContactName => '對方的名字';
+
+  @override
+  String get checkInContactEmail => '對方的電子郵件';
+
+  @override
+  String get checkInNameInvalid => '只能使用文字字母。';
+
+  @override
+  String get checkInEmailInvalid => '請輸入電子郵件地址。';
+
+  @override
+  String get checkInAsk => '請對方確認';
+
+  @override
+  String checkInAsked(String contact) {
+    return '已寄連結給$contact。對方在郵件中點選「確認」後即可開始。';
+  }
+
+  @override
+  String get checkInRecheck => '再次檢查';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact已確認電子郵件地址。';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact已停止接收 TravelBuddy 的郵件。請選擇其他人。';
+  }
+
+  @override
+  String get checkInWhen => '你何時報平安？';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String get checkInPickTime => '選擇時間';
+
+  @override
+  String checkInDueText(String time) {
+    return '請在 $time 前報平安';
+  }
+
+  @override
+  String get checkInTimeInvalid => '請選擇從現在起 5 分鐘到 24 小時之間的時間。';
+
+  @override
+  String get checkInGrace => '多久後寄郵件';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return '如果到點後 $minutes 分鐘你還沒報平安，$contact會收到一封郵件。';
+  }
+
+  @override
+  String get checkInPlan => '你的計畫（選填）';
+
+  @override
+  String get checkInPlanHint => '你要去哪裡，怎麼回來';
+
+  @override
+  String get checkInShare => '附上我的位置';
+
+  @override
+  String get checkInShareText => '只在你錯過報平安時寄出：你最後已知的位置，以及其時間和精確度。';
+
+  @override
+  String get checkInStart => '開始報平安';
+
+  @override
+  String get checkInChannels => '通知方式';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return '寄郵件給$contact';
+  }
+
+  @override
+  String get checkInChannelEmailAny => '電子郵件';
+
+  @override
+  String get checkInChannelSms => '簡訊（SMS）';
+
+  @override
+  String get checkInChannelApp => '對方 TravelBuddy App 內通知';
+
+  @override
+  String get checkInReady => '已就緒';
+
+  @override
+  String get checkInNotAvailable => '尚未提供';
+
+  @override
+  String checkInSentAt(String time) {
+    return '已於 $time 寄出';
+  }
+
+  @override
+  String get checkInNotSent => '無法寄出';
+
+  @override
+  String get checkInBy => '報平安期限';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return '還剩 $hours 小時 $minutes 分鐘';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return '還剩 $minutes 分鐘';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return '如果你沒報平安，$contact會在 $time 收到郵件。';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return '報平安時間已過。現在就報平安，否則$contact會在 $time 收到郵件。';
+  }
+
+  @override
+  String get checkInSafe => '我很安全：結束';
+
+  @override
+  String get checkInExtend => '延長 30 分鐘';
+
+  @override
+  String get checkInEnded => '已結束報平安。沒有寄出任何內容。';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return '已結束報平安。請告訴$contact你很安全。';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return '你錯過了報平安。$contact已於 $time 收到郵件。';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return '你錯過了報平安，但寄給$contact的郵件未能寄出。如需協助，請撥打當地緊急電話。';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return '伺服器最後一次收到這支手機的訊息是在 $time。';
+  }
+
+  @override
+  String get checkInReminders => '這支手機會在報平安時間前提醒你。';
+
+  @override
+  String get checkInRemindersOff => '通知已關閉，這支手機不會提醒你。請留意時間。';
+
+  @override
+  String get checkInNoLocation => '無法讀取你的位置，因此未附上。';
+
+  @override
+  String get checkInReminderTitle => '該報平安了';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return '請在 $time 前報平安';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return '開啟 TravelBuddy 並點選「我很安全」，否則$contact會在 $time 收到郵件。';
+  }
+
+  @override
+  String get checkInChannelName => '報平安提醒';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact還沒有確認。請對方開啟郵件並點選「確認」。';
+  }
+
+  @override
+  String get checkInTroubleGone => '伺服器上已沒有這次報平安，它已結束。';
+
+  @override
+  String get checkInTroubleLimit => '這支手機已達今天的上限。請明天再試。';
+
+  @override
+  String get checkInTroubleOffline => '沒有網路連線。未做任何變更：連線後再試。';
+
+  @override
+  String get checkInTroubleBusy => '伺服器忙碌中。未做任何變更：請稍後再試。';
+
+  @override
+  String get checkInTroubleRejected => '操作未成功。未做任何變更。';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return '會先結束你的報平安：$contact不會收到郵件。';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      '報平安：進行期間，你的名字、聯絡人的名字和電子郵件、你的計畫，以及你選擇附上的位置會傳送到 TravelBuddy 伺服器。如果你錯過報平安，聯絡人會在一封郵件中收到這些資訊。報平安結束後伺服器會刪除它（錯過的在一天後刪除）；聯絡人的電子郵件在一年未使用後，或對方停止接收郵件時立即被刪除。';
 }

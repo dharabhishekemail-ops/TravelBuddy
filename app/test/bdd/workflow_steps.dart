@@ -106,6 +106,26 @@ class _AskingLocator implements Locator {
 
 _AskingLocator? _asking;
 
+/// Back to the top of the check-in page, as a swipe down would.  (A drag in
+/// the test could start on a text field and select text instead.)
+Future<void> _checkInTop(WidgetTester t) async {
+  t
+      .state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(CheckInScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      )
+      .position
+      .jumpTo(0);
+  await t.pumpAndSettle();
+}
+
+FakeCheckIn? _checkIns;
+FakeReminderPlatform? _checkInPhone;
+
 final workflowSteps = <StepDef>[
   // ---- Lina books flights (WP-39), against a stand-in for the provider.
   StepDef(
@@ -1426,6 +1446,179 @@ final workflowSteps = <StepDef>[
       expect(shown, hasLength(5));
     },
   ),
+  // SOL-01: the check-in timer, against a stand-in for the server.  The
+  // traveler sets it; Lina only opens the page.
+  StepDef(RegExp(r'^check-in alerts are on$'), (t, a) async {
+    _checkIns = FakeCheckIn();
+    _checkInPhone = FakeReminderPlatform();
+    checkInService = _checkIns;
+    checkInOpen = true;
+    checkInReminderPlatform = _checkInPhone!;
+    checkInZone = () async => 'Asia/Dhaka';
+    CheckInBook.resetShared();
+    addTearDown(() {
+      checkInService = null;
+      checkInOpen = false;
+      CheckInBook.resetShared();
+    });
+  }),
+  StepDef(
+    RegExp(
+      r'''^I ask Lina "I'm walking back alone tonight, tell someone if I don't make it"$''',
+    ),
+    (t, a) async {
+      final rules = _linaRules();
+      expect(rules, contains('call help.checkIn'));
+      expect(
+        rules,
+        contains('You cannot set, extend or end a check-in yourself'),
+      );
+      w.liveFacts = await _liveCall(t, 'help.checkIn', const {});
+      await t.pumpAndSettle();
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^the check-in page opens, and Lina was told none is running and only e-mail is available$',
+    ),
+    (t, a) async {
+      expect(w.liveFacts!['status'], 'done');
+      final facts = w.liveFacts!['facts']! as Map;
+      expect(facts['running'], isFalse);
+      expect(facts['available'], isTrue);
+      expect((facts['channels']! as Map)['sms'], 'not available yet');
+      expect(find.byType(CheckInScreen), findsOneWidget);
+      await _show(t, const Key('checkin-intro'));
+    },
+  ),
+  StepDef(RegExp(r'^I am "(.+)" and I name "(.+)" at "(.+)" as my contact$'), (
+    t,
+    a,
+  ) async {
+    await _type(t, const Key('checkin-traveler'), a[0]);
+    await _type(t, const Key('checkin-contact-name'), a[1]);
+    await _type(t, const Key('checkin-contact-email'), a[2]);
+    await _tap(t, const Key('checkin-ask'));
+    expect(_checkIns!.asked.single.email, a[2].toLowerCase());
+    await _show(t, const Key('checkin-asked'));
+    expect(find.textContaining('We e-mailed ${a[1]} a link'), findsOneWidget);
+    // Not confirmed: no check-in can name them yet.
+    await _tap(t, const Key('checkin-when-60'));
+    await _show(t, const Key('checkin-start'));
+    expect(
+      t
+          .widget<ButtonStyleButton>(find.byKey(const Key('checkin-start')))
+          .onPressed,
+      isNull,
+    );
+  }),
+  StepDef(RegExp(r'^(\w+) presses Confirm in the e-mail$'), (t, a) async {
+    _checkIns!.state = ContactState.confirmed;
+    await _checkInTop(t);
+    await _tap(t, const Key('checkin-recheck'));
+    await _checkInTop(t);
+    await _show(t, const Key('checkin-confirmed'));
+    expect(find.text('${a[0]} has confirmed their address.'), findsOneWidget);
+  }),
+  StepDef(RegExp(r'^I set a check-in in 1 hour with the plan "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    await _checkInTop(t);
+    await _tap(t, const Key('checkin-when-60'));
+    await _type(t, const Key('checkin-plan'), a[0]);
+    await _tap(t, const Key('checkin-start'));
+    final started = _checkIns!.started!;
+    expect(started['plan'], a[0]);
+    expect(started['grace'], 15);
+    expect(started['share'], isFalse);
+    final lead = (started['dueAt']! as DateTime).difference(DateTime.now());
+    expect(lead.inMinutes, inInclusiveRange(58, 60));
+  }),
+  StepDef(
+    RegExp(r'^the page shows when to check in and when (\w+) is e-mailed$'),
+    (t, a) async {
+      await _show(t, const Key('checkin-running'));
+      expect(find.byKey(const Key('checkin-due')), findsOneWidget);
+      await _show(t, const Key('checkin-alert-at'));
+      expect(
+        t.widget<Text>(find.byKey(const Key('checkin-alert-at'))).data,
+        startsWith('If you have not checked in, ${a[0]} is e-mailed at'),
+      );
+    },
+  ),
+  StepDef(RegExp(r'^this phone will remind me before the time$'), (t, a) async {
+    expect(_checkInPhone!.checkIns.map((r) => r.key), ['soon', 'due']);
+    await _show(t, const Key('checkin-reminders'));
+  }),
+  StepDef(
+    RegExp(
+      r"^a text message and the contact's app are shown as not available yet$",
+    ),
+    (t, a) async {
+      await _show(t, const Key('checkin-channel-app'));
+      for (final k in ['sms', 'app']) {
+        expect(
+          t.widget<Text>(find.byKey(Key('checkin-channel-$k'))).data,
+          'Not available yet',
+        );
+      }
+      expect(
+        t.widget<Text>(find.byKey(const Key('checkin-channel-email'))).data,
+        'Ready',
+      );
+    },
+  ),
+  StepDef(RegExp(r'^I miss the check-in and come back to the page$'), (
+    t,
+    a,
+  ) async {
+    final due = _checkIns!.due!;
+    _checkIns!
+      ..alerted = true
+      ..sentAt = due.add(const Duration(minutes: 15));
+    final back = find.byType(BackButton);
+    if (back.evaluate().isNotEmpty) {
+      await t.tap(back.first);
+      await t.pumpAndSettle();
+    }
+    await t.tap(find.byKey(const Key('tab-help')));
+    await t.pumpAndSettle();
+    await _tap(t, const Key('help-checkin'));
+  }),
+  StepDef(RegExp(r'^the page says (\w+) was e-mailed, and when$'), (
+    t,
+    a,
+  ) async {
+    await _show(t, const Key('checkin-missed-sent'));
+    expect(
+      find.textContaining('You missed the check-in. ${a[0]} was e-mailed at'),
+      findsOneWidget,
+    );
+    await _show(t, const Key('checkin-channel-email'));
+    expect(
+      t.widget<Text>(find.byKey(const Key('checkin-channel-email'))).data,
+      startsWith('Sent at'),
+    );
+    expect(find.byKey(const Key('checkin-extend')), findsNothing);
+  }),
+  StepDef(RegExp(r"^I tap I'm safe$"), (t, a) async {
+    await _tap(t, const Key('checkin-safe'));
+  }),
+  StepDef(
+    RegExp(
+      r'^the check-in is ended, (\w+) is to be told I am safe, and the reminders are gone$',
+    ),
+    (t, a) async {
+      expect(_checkIns!.ended, 1);
+      expect(
+        find.text('Check-in ended. Tell ${a[0]} you are safe.'),
+        findsOneWidget,
+      );
+      expect(_checkInPhone!.checkIns, isEmpty);
+      expect((await CheckInBook.shared()).active, isNull);
+    },
+  ),
   // KID-03: family needs.  Lina's rule sends her to help.family; the page
   // lists the same needs, each opening the maps app, which is the source.
   StepDef(RegExp(r'''^I ask Lina "Where's a baby-changing room\?"$'''), (
@@ -1854,15 +2047,28 @@ final workflowSteps = <StepDef>[
         expect('${prefs.get(k)}', isNot(contains('Kyoto')), reason: k);
         expect('${prefs.get(k)}', isNot(contains('nuts')), reason: k);
       }
-      // The service: nothing it stores holds a trip or a memory.
+      // The service: nothing it stores holds a trip or a memory.  Besides
+      // the usage counts, only the check-in (SOL-01) stores anything: a
+      // running check-in, deleted when it ends (delete everything ends it
+      // first), and a contact's own confirmation or stop, which is theirs.
+      const stored = {
+        'limits.js': {'usage'},
+        'checkin.js': {'contact', 'stopToken', 'checkin'},
+      };
       for (final f in Directory('../worker/src').listSync().whereType<File>()) {
         if (!f.path.endsWith('.js')) continue;
+        final name = f.uri.pathSegments.last;
         for (final m in RegExp(
           r"\.put\('(\w+)'",
         ).allMatches(f.readAsStringSync())) {
-          expect(m.group(1), 'usage', reason: '${f.path} stores ${m.group(1)}');
+          expect(
+            stored[name] ?? const <String>{},
+            contains(m.group(1)),
+            reason: '${f.path} stores ${m.group(1)}',
+          );
         }
       }
+      expect(_checkIns?.ended ?? 0, 0, reason: 'no check-in was running');
       final trips = await _liveCall(t, 'trip.list', const {});
       expect((trips['facts']! as Map)['trips'], isEmpty);
       final mind = await _liveCall(t, 'guide.keepInMind', const {});

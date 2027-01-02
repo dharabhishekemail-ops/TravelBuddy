@@ -2888,4 +2888,249 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'ตอนนี้ยังยกเลิกใน TravelBuddy ไม่ได้ โปรดติดต่อสายการบินพร้อมรหัสการจอง';
+
+  @override
+  String get checkInTitle => 'เช็กอินความปลอดภัย';
+
+  @override
+  String get checkInSubtitle =>
+      'หากคุณไม่เช็กอินตามเวลา คนที่คุณไว้ใจจะได้รับอีเมล';
+
+  @override
+  String get checkInIntro =>
+      'ออกไปคนเดียว? ตั้งเวลาไว้ หากเลยเวลาไปสักพักแล้วคุณยังไม่เช็กอิน ผู้ติดต่อของคุณจะได้รับอีเมลหนึ่งฉบับพร้อมแผนของคุณ และตำแหน่งที่คุณอยู่หากคุณเลือก เซิร์ฟเวอร์ TravelBuddy เป็นผู้ส่ง จึงใช้ได้แม้โทรศัพท์จะปิดหรือหาย';
+
+  @override
+  String get checkInOff =>
+      'การแจ้งเตือนเช็กอินยังไม่เปิด เมื่อเปิดแล้ว คุณจะตั้งได้ที่นี่';
+
+  @override
+  String get checkInWho => 'แจ้งใคร';
+
+  @override
+  String get checkInYourName => 'ชื่อของคุณตามที่เขารู้จัก';
+
+  @override
+  String get checkInContactName => 'ชื่อของเขา';
+
+  @override
+  String get checkInContactEmail => 'อีเมลของเขา';
+
+  @override
+  String get checkInNameInvalid => 'ใช้ตัวอักษรเท่านั้น';
+
+  @override
+  String get checkInEmailInvalid => 'กรอกที่อยู่อีเมล';
+
+  @override
+  String get checkInAsk => 'ขอให้ยืนยัน';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'เราส่งลิงก์ไปให้ $contact แล้ว เริ่มได้เมื่อเขากดยืนยันในอีเมล';
+  }
+
+  @override
+  String get checkInRecheck => 'ตรวจอีกครั้ง';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact ยืนยันที่อยู่อีเมลแล้ว';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact หยุดรับอีเมลจาก TravelBuddy แล้ว โปรดเลือกคนอื่น';
+  }
+
+  @override
+  String get checkInWhen => 'คุณจะเช็กอินเมื่อไร?';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes นาที';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours ชม.';
+  }
+
+  @override
+  String get checkInPickTime => 'เลือกเวลา';
+
+  @override
+  String checkInDueText(String time) {
+    return 'เช็กอินภายใน $time';
+  }
+
+  @override
+  String get checkInTimeInvalid =>
+      'เลือกเวลาตั้งแต่ 5 นาทีถึง 24 ชั่วโมงนับจากนี้';
+
+  @override
+  String get checkInGrace => 'ส่งอีเมลหลังจาก';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'หากเลยเวลานั้นไป $minutes นาทีแล้วคุณยังไม่เช็กอิน $contact จะได้รับอีเมลหนึ่งฉบับ';
+  }
+
+  @override
+  String get checkInPlan => 'แผนของคุณ (ไม่บังคับ)';
+
+  @override
+  String get checkInPlanHint => 'คุณจะไปไหนและจะกลับอย่างไร';
+
+  @override
+  String get checkInShare => 'แนบตำแหน่งของฉัน';
+
+  @override
+  String get checkInShareText =>
+      'ส่งเฉพาะเมื่อคุณพลาดการเช็กอิน: ตำแหน่งล่าสุดที่ทราบ พร้อมเวลาและความแม่นยำ';
+
+  @override
+  String get checkInStart => 'เริ่มเช็กอิน';
+
+  @override
+  String get checkInChannels => 'วิธีแจ้ง';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return 'อีเมลถึง $contact';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'อีเมล';
+
+  @override
+  String get checkInChannelSms => 'ข้อความ (SMS)';
+
+  @override
+  String get checkInChannelApp => 'การแจ้งเตือนในแอป TravelBuddy ของเขา';
+
+  @override
+  String get checkInReady => 'พร้อม';
+
+  @override
+  String get checkInNotAvailable => 'ยังไม่พร้อมใช้งาน';
+
+  @override
+  String checkInSentAt(String time) {
+    return 'ส่งเมื่อ $time';
+  }
+
+  @override
+  String get checkInNotSent => 'ส่งไม่ได้';
+
+  @override
+  String get checkInBy => 'เช็กอินภายใน';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return 'เหลือ $hours ชม. $minutes นาที';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return 'เหลือ $minutes นาที';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'หากคุณไม่เช็กอิน $contact จะได้รับอีเมลเวลา $time';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'เลยเวลาเช็กอินแล้ว เช็กอินตอนนี้ ไม่เช่นนั้น $contact จะได้รับอีเมลเวลา $time';
+  }
+
+  @override
+  String get checkInSafe => 'ฉันปลอดภัย: จบ';
+
+  @override
+  String get checkInExtend => 'เพิ่ม 30 นาที';
+
+  @override
+  String get checkInEnded => 'จบการเช็กอินแล้ว ไม่มีการส่งอะไร';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'จบการเช็กอินแล้ว บอก $contact ว่าคุณปลอดภัย';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'คุณพลาดการเช็กอิน $contact ได้รับอีเมลเมื่อ $time';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'คุณพลาดการเช็กอิน แต่ส่งอีเมลถึง $contact ไม่ได้ หากต้องการความช่วยเหลือ โทรหาหมายเลขฉุกเฉินในพื้นที่';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'เซิร์ฟเวอร์ได้รับสัญญาณจากโทรศัพท์นี้ครั้งล่าสุดเมื่อ $time';
+  }
+
+  @override
+  String get checkInReminders => 'โทรศัพท์นี้จะเตือนคุณก่อนถึงเวลาเช็กอิน';
+
+  @override
+  String get checkInRemindersOff =>
+      'การแจ้งเตือนปิดอยู่ โทรศัพท์นี้จึงเตือนไม่ได้ โปรดดูเวลาไว้';
+
+  @override
+  String get checkInNoLocation => 'อ่านตำแหน่งของคุณไม่ได้ จึงไม่ได้แนบไป';
+
+  @override
+  String get checkInReminderTitle => 'ถึงเวลาเช็กอิน';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return 'เช็กอินภายใน $time';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'เปิด TravelBuddy แล้วแตะ ฉันปลอดภัย ไม่เช่นนั้น $contact จะได้รับอีเมลเวลา $time';
+  }
+
+  @override
+  String get checkInChannelName => 'การเตือนเช็กอิน';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact ยังไม่ได้ยืนยัน ขอให้เขาเปิดอีเมลแล้วกดยืนยัน';
+  }
+
+  @override
+  String get checkInTroubleGone =>
+      'เซิร์ฟเวอร์ไม่มีการเช็กอินนี้แล้ว มันจบไปแล้ว';
+
+  @override
+  String get checkInTroubleLimit =>
+      'โทรศัพท์นี้ใช้ครบขีดจำกัดวันนี้แล้ว ลองใหม่พรุ่งนี้';
+
+  @override
+  String get checkInTroubleOffline =>
+      'ไม่มีการเชื่อมต่อ ไม่มีอะไรเปลี่ยน: ลองใหม่เมื่อออนไลน์';
+
+  @override
+  String get checkInTroubleBusy =>
+      'เซิร์ฟเวอร์ไม่ว่าง ไม่มีอะไรเปลี่ยน: ลองใหม่อีกสักครู่';
+
+  @override
+  String get checkInTroubleRejected => 'ทำไม่สำเร็จ ไม่มีอะไรเปลี่ยน';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'การเช็กอินของคุณจะจบก่อน: $contact จะไม่ได้รับอีเมล';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'เช็กอินความปลอดภัย: ระหว่างที่ทำงานอยู่ ชื่อของคุณ ชื่อและอีเมลของผู้ติดต่อ แผนของคุณ และตำแหน่งหากคุณเลือก จะถูกส่งไปยังเซิร์ฟเวอร์ TravelBuddy หากคุณพลาดการเช็กอิน ผู้ติดต่อจะได้รับข้อมูลเหล่านี้ในอีเมลหนึ่งฉบับ เซิร์ฟเวอร์จะลบการเช็กอินเมื่อจบ (ที่พลาดจะลบหลังจากหนึ่งวัน) และลืมที่อยู่ของผู้ติดต่อเมื่อไม่ได้ใช้หนึ่งปี หรือทันทีหากเขาหยุดรับอีเมล';
 }

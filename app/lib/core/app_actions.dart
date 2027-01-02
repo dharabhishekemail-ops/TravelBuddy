@@ -32,6 +32,8 @@ import '../wallet/wallet_book.dart';
 import 'action_registry.dart';
 import '../screens/family_screen.dart';
 import '../screens/lost_screen.dart';
+import '../safety/checkin.dart';
+import '../safety/checkin_screen.dart' show checkInOpen;
 import '../l10n/app_localizations.dart';
 import 'stored_changes.dart';
 import '../location/directions.dart';
@@ -60,6 +62,7 @@ ActionRegistry buildAppActions({
     ..registerAll(helpActions(trips))
     ..register(lostAction(locale ?? () => const Locale('en')))
     ..register(familyAction(locale ?? () => const Locale('en')))
+    ..register(checkInAction())
     ..registerAll(tripActions(trips))
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
@@ -188,6 +191,44 @@ AppAction familyAction(Locale Function() locale) => AppAction(
         'source': 'each button opens the phone\'s maps app nearby',
       },
       show: const Presentation(AppScreen.family),
+    );
+  },
+);
+
+/// SOL-01: Lina opens the check-in page.  She cannot set, extend or end a
+/// check-in: the traveler does it there, after their contact confirmed.
+AppAction checkInAction() => AppAction(
+  const ActionSpec(
+    name: 'help.checkIn',
+    description:
+        'When the traveler goes out alone, expects to be back late, or wants '
+        'someone told if they do not get back: opens the check-in page.  They '
+        'set a time there; if they have not checked in shortly after it, '
+        'their confirmed contact gets one e-mail with their plan and, if they '
+        'chose, their last known location.  You cannot set, extend or end a '
+        'check-in.  Facts: whether new check-ins are available, whether one '
+        'is running, and its times.  Only e-mail; text messages and app '
+        'notifications to the contact are not available yet.',
+    risk: ActionRisk.look,
+  ),
+  (a) async {
+    final running = (await CheckInBook.shared()).active;
+    return ActionResult(
+      facts: {
+        'available': checkInOpen,
+        'running': running != null,
+        if (running != null) ...{
+          'checkInBy': running.dueAt.toUtc().toIso8601String(),
+          'contactEmailedAt': running.alertAt.toUtc().toIso8601String(),
+          'missed': running.missed,
+        },
+        'channels': {
+          'email': checkInOpen ? 'available' : 'not available yet',
+          'sms': 'not available yet',
+          'contactApp': 'not available yet',
+        },
+      },
+      show: const Presentation(AppScreen.checkIn),
     );
   },
 );
@@ -1978,11 +2019,15 @@ List<AppAction> privacyActions({
           'items, ride records and child cards with their photos, medicines '
           'and their '
           'reminders, what Lina remembers and the names chosen for her and '
-          'the traveler, and the random install code the server counts use '
+          'the traveler, the check-in contact (a running check-in is ended '
+          'first), and the random install code the server counts use '
           'by.  Settings stay.  It cannot be undone.',
       risk: ActionRisk.commit,
     ),
     (_) async {
+      // A running check-in is ended on the server first (SOL-01): otherwise
+      // the contact would be e-mailed about a phone that deleted it.
+      await (await CheckInBook.shared()).eraseAll(service: checkInService);
       // Medicines first: their reminders are cancelled with them.
       await medication.eraseAll();
       await wallet?.eraseAll();

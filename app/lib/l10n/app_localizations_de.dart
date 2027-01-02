@@ -2934,4 +2934,253 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'Stornieren in TravelBuddy ist gerade nicht möglich. Wende dich mit der Buchungsnummer an die Airline.';
+
+  @override
+  String get checkInTitle => 'Check-in';
+
+  @override
+  String get checkInSubtitle =>
+      'Wenn du dich nicht rechtzeitig meldest, bekommt eine Vertrauensperson eine E-Mail';
+
+  @override
+  String get checkInIntro =>
+      'Allein unterwegs? Leg eine Zeit fest. Hast du dich kurz danach nicht gemeldet, bekommt dein Kontakt eine E-Mail mit deinem Plan und, wenn du willst, deinem Standort. Der TravelBuddy-Server schickt sie, also klappt das auch, wenn dein Handy aus oder weg ist.';
+
+  @override
+  String get checkInOff =>
+      'Check-in-Warnungen sind noch nicht eingeschaltet. Sobald sie es sind, kannst du hier eine einrichten.';
+
+  @override
+  String get checkInWho => 'Wer benachrichtigt wird';
+
+  @override
+  String get checkInYourName => 'Dein Name, wie die Person dich kennt';
+
+  @override
+  String get checkInContactName => 'Name der Person';
+
+  @override
+  String get checkInContactEmail => 'E-Mail der Person';
+
+  @override
+  String get checkInNameInvalid => 'Nur Buchstaben.';
+
+  @override
+  String get checkInEmailInvalid => 'Gib eine E-Mail-Adresse ein.';
+
+  @override
+  String get checkInAsk => 'Um Bestätigung bitten';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'Wir haben $contact einen Link geschickt. Du kannst starten, sobald dort auf Bestätigen getippt wurde.';
+  }
+
+  @override
+  String get checkInRecheck => 'Erneut prüfen';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact hat die Adresse bestätigt.';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact hat E-Mails von TravelBuddy abbestellt. Wähle jemand anderen.';
+  }
+
+  @override
+  String get checkInWhen => 'Wann meldest du dich?';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes Min.';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours Std.';
+  }
+
+  @override
+  String get checkInPickTime => 'Uhrzeit wählen';
+
+  @override
+  String checkInDueText(String time) {
+    return 'Melde dich bis $time';
+  }
+
+  @override
+  String get checkInTimeInvalid =>
+      'Wähle eine Zeit zwischen 5 Minuten und 24 Stunden ab jetzt.';
+
+  @override
+  String get checkInGrace => 'E-Mail senden nach';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'Hast du dich $minutes Minuten danach nicht gemeldet, bekommt $contact eine E-Mail.';
+  }
+
+  @override
+  String get checkInPlan => 'Dein Plan (optional)';
+
+  @override
+  String get checkInPlanHint => 'Wohin du gehst und wie du zurückkommst';
+
+  @override
+  String get checkInShare => 'Meinen Standort mitsenden';
+
+  @override
+  String get checkInShareText =>
+      'Nur wenn du dich nicht meldest: dein letzter bekannter Standort mit Uhrzeit und Genauigkeit.';
+
+  @override
+  String get checkInStart => 'Check-in starten';
+
+  @override
+  String get checkInChannels => 'So wird benachrichtigt';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return 'E-Mail an $contact';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'E-Mail';
+
+  @override
+  String get checkInChannelSms => 'SMS';
+
+  @override
+  String get checkInChannelApp =>
+      'Mitteilung in der TravelBuddy-App der Person';
+
+  @override
+  String get checkInReady => 'Bereit';
+
+  @override
+  String get checkInNotAvailable => 'Noch nicht verfügbar';
+
+  @override
+  String checkInSentAt(String time) {
+    return 'Gesendet um $time';
+  }
+
+  @override
+  String get checkInNotSent => 'Konnte nicht gesendet werden';
+
+  @override
+  String get checkInBy => 'Melde dich bis';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return 'Noch $hours Std. $minutes Min.';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return 'Noch $minutes Min.';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'Wenn du dich nicht meldest, bekommt $contact um $time eine E-Mail.';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'Deine Check-in-Zeit ist vorbei. Melde dich jetzt, sonst bekommt $contact um $time eine E-Mail.';
+  }
+
+  @override
+  String get checkInSafe => 'Alles gut: Check-in beenden';
+
+  @override
+  String get checkInExtend => '30 Minuten mehr';
+
+  @override
+  String get checkInEnded => 'Check-in beendet. Es wurde nichts gesendet.';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'Check-in beendet. Sag $contact, dass alles gut ist.';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'Du hast dich nicht gemeldet. $contact hat um $time eine E-Mail bekommen.';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'Du hast dich nicht gemeldet, aber die E-Mail an $contact konnte nicht gesendet werden. Wenn du Hilfe brauchst, ruf den örtlichen Notruf an.';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'Der Server hat zuletzt um $time von diesem Handy gehört.';
+  }
+
+  @override
+  String get checkInReminders =>
+      'Dieses Handy erinnert dich vor deiner Check-in-Zeit.';
+
+  @override
+  String get checkInRemindersOff =>
+      'Mitteilungen sind aus, daher erinnert dich dieses Handy nicht. Behalte die Zeit im Blick.';
+
+  @override
+  String get checkInNoLocation =>
+      'Dein Standort konnte nicht gelesen werden und wird nicht mitgesendet.';
+
+  @override
+  String get checkInReminderTitle => 'Zeit für deinen Check-in';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return 'Melde dich bis $time';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'Öffne TravelBuddy und tippe auf Alles gut, sonst bekommt $contact um $time eine E-Mail.';
+  }
+
+  @override
+  String get checkInChannelName => 'Check-in-Erinnerungen';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact hat noch nicht bestätigt. Bitte darum, die E-Mail zu öffnen und auf Bestätigen zu tippen.';
+  }
+
+  @override
+  String get checkInTroubleGone =>
+      'Der Server hat diesen Check-in nicht mehr. Er ist beendet.';
+
+  @override
+  String get checkInTroubleLimit =>
+      'Dieses Handy hat das heutige Limit erreicht. Versuch es morgen wieder.';
+
+  @override
+  String get checkInTroubleOffline =>
+      'Keine Verbindung. Nichts wurde geändert: Versuch es, wenn du online bist.';
+
+  @override
+  String get checkInTroubleBusy =>
+      'Der Server ist ausgelastet. Nichts wurde geändert: Versuch es gleich noch mal.';
+
+  @override
+  String get checkInTroubleRejected =>
+      'Das hat nicht geklappt. Nichts wurde geändert.';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'Dein Check-in wird zuerst beendet: $contact bekommt keine E-Mail.';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'Check-in: Solange einer läuft, gehen dein Name, Name und E-Mail deines Kontakts, dein Plan und, wenn du willst, dein Standort an den TravelBuddy-Server. Meldest du dich nicht, bekommt dein Kontakt sie in einer E-Mail. Der Server löscht einen Check-in, wenn er endet (einen verpassten einen Tag später), und vergisst die Adresse eines Kontakts nach einem Jahr ohne Nutzung oder sofort, wenn E-Mails abbestellt werden.';
 }

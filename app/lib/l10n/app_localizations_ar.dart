@@ -2943,4 +2943,246 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'الإلغاء في TravelBuddy غير متاح الآن. تواصل مع شركة الطيران برقم الحجز.';
+
+  @override
+  String get checkInTitle => 'تسجيل الوصول';
+
+  @override
+  String get checkInSubtitle =>
+      'إن لم تسجّل وصولك في الوقت المحدد، تصل رسالة بريد إلى شخص تثق به';
+
+  @override
+  String get checkInIntro =>
+      'ستخرج وحدك؟ حدّد وقتًا. إن لم تسجّل وصولك بعده بقليل، يتلقى جهة اتصالك رسالة بريد واحدة بخطتك، ومكانك إن أردت. يرسلها خادم TravelBuddy، لذا تعمل حتى إن كان هاتفك مطفأً أو مفقودًا.';
+
+  @override
+  String get checkInOff =>
+      'تنبيهات تسجيل الوصول غير مفعّلة بعد. عند تفعيلها يمكنك ضبط واحد هنا.';
+
+  @override
+  String get checkInWho => 'من يُبلَّغ';
+
+  @override
+  String get checkInYourName => 'اسمك كما يعرفك';
+
+  @override
+  String get checkInContactName => 'اسمه';
+
+  @override
+  String get checkInContactEmail => 'بريده الإلكتروني';
+
+  @override
+  String get checkInNameInvalid => 'استخدم الحروف فقط.';
+
+  @override
+  String get checkInEmailInvalid => 'أدخل عنوان بريد إلكتروني.';
+
+  @override
+  String get checkInAsk => 'اطلب منه التأكيد';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'أرسلنا رابطًا إلى $contact. يمكنك البدء بعد الضغط على «تأكيد» فيه.';
+  }
+
+  @override
+  String get checkInRecheck => 'تحقّق مجددًا';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return 'أكّد $contact عنوان بريده.';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return 'أوقف $contact رسائل TravelBuddy. اختر شخصًا آخر.';
+  }
+
+  @override
+  String get checkInWhen => 'متى ستسجّل وصولك؟';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours س';
+  }
+
+  @override
+  String get checkInPickTime => 'اختر وقتًا';
+
+  @override
+  String checkInDueText(String time) {
+    return 'سجّل وصولك قبل $time';
+  }
+
+  @override
+  String get checkInTimeInvalid => 'اختر وقتًا بين 5 دقائق و24 ساعة من الآن.';
+
+  @override
+  String get checkInGrace => 'أرسل البريد بعد';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'إن لم تسجّل وصولك بعد $minutes دقيقة من ذلك الوقت، يتلقى $contact رسالة بريد واحدة.';
+  }
+
+  @override
+  String get checkInPlan => 'خطتك (اختياري)';
+
+  @override
+  String get checkInPlanHint => 'إلى أين تذهب وكيف ستعود';
+
+  @override
+  String get checkInShare => 'أرفق مكاني';
+
+  @override
+  String get checkInShareText =>
+      'لا يُرسل إلا إن فاتك تسجيل الوصول: آخر موقع معروف لك، مع وقته ودقته.';
+
+  @override
+  String get checkInStart => 'ابدأ تسجيل الوصول';
+
+  @override
+  String get checkInChannels => 'طريقة الإبلاغ';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return 'بريد إلى $contact';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'بريد إلكتروني';
+
+  @override
+  String get checkInChannelSms => 'رسالة نصية (SMS)';
+
+  @override
+  String get checkInChannelApp => 'إشعار في تطبيق TravelBuddy لديه';
+
+  @override
+  String get checkInReady => 'جاهز';
+
+  @override
+  String get checkInNotAvailable => 'غير متاح بعد';
+
+  @override
+  String checkInSentAt(String time) {
+    return 'أُرسل عند $time';
+  }
+
+  @override
+  String get checkInNotSent => 'تعذّر الإرسال';
+
+  @override
+  String get checkInBy => 'سجّل وصولك قبل';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return 'بقي $hours س $minutes د';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return 'بقي $minutes د';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'إن لم تسجّل وصولك، يتلقى $contact رسالة بريد عند $time.';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'مضى وقت تسجيل الوصول. سجّل الآن، وإلا يتلقى $contact رسالة بريد عند $time.';
+  }
+
+  @override
+  String get checkInSafe => 'أنا بخير: إنهاء';
+
+  @override
+  String get checkInExtend => 'أضف 30 دقيقة';
+
+  @override
+  String get checkInEnded => 'انتهى تسجيل الوصول. لم يُرسل شيء.';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'انتهى تسجيل الوصول. أخبر $contact أنك بخير.';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'فاتك تسجيل الوصول. تلقى $contact رسالة بريد عند $time.';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'فاتك تسجيل الوصول، لكن تعذّر إرسال البريد إلى $contact. إن احتجت مساعدة فاتصل برقم الطوارئ المحلي.';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'آخر اتصال للخادم بهذا الهاتف كان عند $time.';
+  }
+
+  @override
+  String get checkInReminders => 'سيذكّرك هذا الهاتف قبل وقت تسجيل الوصول.';
+
+  @override
+  String get checkInRemindersOff =>
+      'الإشعارات متوقفة، لذا لن يذكّرك هذا الهاتف. انتبه للوقت.';
+
+  @override
+  String get checkInNoLocation => 'تعذّرت قراءة موقعك، لذا لم يُرفق.';
+
+  @override
+  String get checkInReminderTitle => 'حان وقت تسجيل الوصول';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return 'سجّل وصولك قبل $time';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'افتح TravelBuddy واضغط «أنا بخير»، وإلا يتلقى $contact رسالة بريد عند $time.';
+  }
+
+  @override
+  String get checkInChannelName => 'تذكيرات تسجيل الوصول';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return 'لم يؤكّد $contact بعد. اطلب منه فتح الرسالة والضغط على «تأكيد».';
+  }
+
+  @override
+  String get checkInTroubleGone => 'لم يعد هذا التسجيل لدى الخادم. لقد انتهى.';
+
+  @override
+  String get checkInTroubleLimit => 'بلغ هذا الهاتف حدّ اليوم. حاول غدًا.';
+
+  @override
+  String get checkInTroubleOffline =>
+      'لا يوجد اتصال. لم يتغيّر شيء: حاول عند الاتصال.';
+
+  @override
+  String get checkInTroubleBusy =>
+      'الخادم مشغول. لم يتغيّر شيء: حاول بعد قليل.';
+
+  @override
+  String get checkInTroubleRejected => 'لم ينجح ذلك. لم يتغيّر شيء.';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'سيُنهى تسجيل وصولك أولًا: لن يتلقى $contact أي رسالة.';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'تسجيل الوصول: أثناء سريانه، يُرسل اسمك واسم جهة اتصالك وبريدها وخطتك، وموقعك إن أردت، إلى خادم TravelBuddy. إن فاتك التسجيل، تتلقاها جهة اتصالك في رسالة بريد واحدة. يحذف الخادم التسجيل عند انتهائه (والفائت بعد يوم)، وينسى عنوان جهة الاتصال بعد سنة دون استخدام أو فورًا إن أوقفت الرسائل.';
 }

@@ -30,6 +30,7 @@
             "here",
             "lost",
             "family",
+            "checkIn",
             "directions",
             "place",
             "flights",
@@ -292,6 +293,15 @@
   {
     "name": "help.family",
     "description": "When the traveler needs toilets, a baby-changing or nursing room, a pharmacy, a playground or family-friendly food nearby: opens the family page, where each button opens the phone's maps app at that category near them.  Do not name a place from memory; say which button to tap.  With a stroller: flag a route or station with stairs only, and say \"not known\" when the source does not say whether there is a lift or step-free access.  Child fares and free ages: call them estimates unless a source is shown.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "help.checkIn",
+    "description": "When the traveler goes out alone, expects to be back late, or wants someone told if they do not get back: opens the check-in page.  They set a time there; if they have not checked in shortly after it, their confirmed contact gets one e-mail with their plan and, if they chose, their last known location.  You cannot set, extend or end a check-in.  Facts: whether new check-ins are available, whether one is running, and its times.  Only e-mail; text messages and app notifications to the contact are not available yet.",
     "parameters": {
       "type": "object",
       "properties": {},
@@ -1205,7 +1215,7 @@
   },
   {
     "name": "privacy.deleteAll",
-    "description": "Deletes everything kept on this phone: trips and travelers, wallet items, ride records and child cards with their photos, medicines and their reminders, what Lina remembers and the names chosen for her and the traveler, and the random install code the server counts use by.  Settings stay.  It cannot be undone. The traveler must tap to confirm; say it is prepared, not done.",
+    "description": "Deletes everything kept on this phone: trips and travelers, wallet items, ride records and child cards with their photos, medicines and their reminders, what Lina remembers and the names chosen for her and the traveler, the check-in contact (a running check-in is ended first), and the random install code the server counts use by.  Settings stay.  It cannot be undone. The traveler must tap to confirm; say it is prepared, not done.",
     "parameters": {
       "type": "object",
       "properties": {},

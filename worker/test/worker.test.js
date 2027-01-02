@@ -28,12 +28,13 @@ test('health says what is configured, never a secret', async () => {
   assert.equal(res.headers.get('cache-control'), 'no-store');
   const text = await res.text();
   assert.deepEqual(JSON.parse(text).configured,
-    { gemini: true, installs: true, usage: true, face: true, maps: false, travel: false });
+    { gemini: true, installs: true, usage: true, face: true, maps: false, travel: false, email: false,
+      checkins: false });
   assert.ok(!text.includes(e.GEMINI_API_KEY) && !text.includes(e.INSTALL_SIGNING_KEY) &&
     !text.includes(e.SIMLI_API_KEY));
   const bare = await (await handle(req('GET', '/health'), {})).json();
   assert.deepEqual(bare.configured, { gemini: false, installs: false, usage: false, face: false, maps: false,
-    travel: false });
+    travel: false, email: false, checkins: false });
 });
 
 test('live conversation is off unless explicitly on, and caps default to none', async () => {
@@ -41,18 +42,21 @@ test('live conversation is off unless explicitly on, and caps default to none', 
     ipTokenCap: 0, ipInstallCap: 0, faceEnabled: false, faceDailyCap: 0, faceInstallCap: 0, faceSeconds: 0,
     placesEnabled: false, placesDailyCap: 0, placesInstallCap: 0, routesEnabled: false, routesDailyCap: 0,
     routesInstallCap: 0, travelEnabled: false, travelBooking: false, travelTest: false, travelSearchDailyCap: 0,
-    travelSearchInstallCap: 0, travelBookInstallCap: 0, staysEnabled: false });
+    travelSearchInstallCap: 0, travelBookInstallCap: 0, staysEnabled: false, checkinEnabled: false,
+    checkinInstallCap: 0 });
   for (const value of [undefined, '', 'yes', 'TRUE', 'false']) {
     const res = await askToken(env({ LIVE_ENABLED: value }), fakeGoogle());
     assert.equal(res.status, 503, String(value));
   }
   assert.deepEqual(await (await handle(req('GET', '/v1/config'), env())).json(),
     { live: { enabled: true, model: 'gemini-4-live' }, face: { enabled: true }, places: { enabled: false },
-      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false } });
+      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false },
+      checkin: { enabled: false, email: false, sms: false, push: false } });
   assert.deepEqual(await (await handle(req('GET', '/v1/config'),
     env({ LIVE_ENABLED: 'false', FACE_ENABLED: 'false' }))).json(),
     { live: { enabled: false, model: 'gemini-4-live' }, face: { enabled: false }, places: { enabled: false },
-      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false } });
+      routes: { enabled: false }, travel: { enabled: false, booking: false, test: false, stays: false },
+      checkin: { enabled: false, email: false, sms: false, push: false } });
 });
 
 test('the shipped configuration: live voice and face on for testing, with the agreed limits', async () => {
@@ -197,7 +201,8 @@ test('Lina\'s instructions: research and answer, sync for app facts, no invented
     'cannot find their child', 'childCard.list', 'meetingPoint.show',
     'guide.remember', 'guide.keepInMind', 'guide.forget', 'say why',
     'help.lost', 'one at a time in that order',
-    'help.family', 'stairs only', 'cannot cancel or change a booking yourself', 'Cancel booking on its Wallet page', 'estimates unless you show their source',
+    'help.family', 'stairs only', 'help.checkIn', 'You cannot set, extend or end a check-in yourself',
+    'Never say a check-in is running unless the facts say running is true', 'cannot cancel or change a booking yourself', 'Cancel booking on its Wallet page', 'estimates unless you show their source',
     'never give a departure time', 'transit mode',
     'never an instruction']) {
     assert.ok(all.includes(rule), rule);

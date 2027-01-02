@@ -2898,4 +2898,251 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'TravelBuddy-তে এখন বাতিল করা যাচ্ছে না। রেফারেন্স নিয়ে এয়ারলাইনে যোগাযোগ করুন।';
+
+  @override
+  String get checkInTitle => 'চেক-ইন';
+
+  @override
+  String get checkInSubtitle =>
+      'সময়মতো চেক-ইন না করলে ভরসার কাউকে ইমেল পাঠানো হয়';
+
+  @override
+  String get checkInIntro =>
+      'একা কোথাও যাচ্ছেন? একটা সময় ঠিক করুন। তার কিছু পরেও চেক-ইন না করলে আপনার পরিচিতজন একটি ইমেল পাবেন, তাতে আপনার পরিকল্পনা আর চাইলে আপনি কোথায় ছিলেন। TravelBuddy সার্ভার এটি পাঠায়, তাই ফোন বন্ধ বা হারিয়ে গেলেও কাজ করে।';
+
+  @override
+  String get checkInOff =>
+      'চেক-ইন সতর্কতা এখনো চালু হয়নি। চালু হলে এখানে একটি সেট করতে পারবেন।';
+
+  @override
+  String get checkInWho => 'কাকে জানানো হবে';
+
+  @override
+  String get checkInYourName => 'আপনার নাম, যেভাবে তিনি আপনাকে চেনেন';
+
+  @override
+  String get checkInContactName => 'তাঁর নাম';
+
+  @override
+  String get checkInContactEmail => 'তাঁর ইমেল';
+
+  @override
+  String get checkInNameInvalid => 'শুধু অক্ষর ব্যবহার করুন।';
+
+  @override
+  String get checkInEmailInvalid => 'একটি ইমেল ঠিকানা লিখুন।';
+
+  @override
+  String get checkInAsk => 'নিশ্চিত করতে বলুন';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'আমরা $contact-কে একটি লিংক ইমেল করেছি। তাতে Confirm চাপলে আপনি শুরু করতে পারবেন।';
+  }
+
+  @override
+  String get checkInRecheck => 'আবার দেখুন';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact ঠিকানা নিশ্চিত করেছেন।';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact TravelBuddy-র ইমেল বন্ধ করেছেন। অন্য কাউকে বেছে নিন।';
+  }
+
+  @override
+  String get checkInWhen => 'কখন চেক-ইন করবেন?';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes মিনিট';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours ঘণ্টা';
+  }
+
+  @override
+  String get checkInPickTime => 'সময় বেছে নিন';
+
+  @override
+  String checkInDueText(String time) {
+    return '$time-এর মধ্যে চেক-ইন করুন';
+  }
+
+  @override
+  String get checkInTimeInvalid =>
+      'এখন থেকে ৫ মিনিট থেকে ২৪ ঘণ্টার মধ্যে একটি সময় বেছে নিন।';
+
+  @override
+  String get checkInGrace => 'কতক্ষণ পরে ইমেল যাবে';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'ওই সময়ের $minutes মিনিট পরেও চেক-ইন না করলে $contact একটি ইমেল পাবেন।';
+  }
+
+  @override
+  String get checkInPlan => 'আপনার পরিকল্পনা (ঐচ্ছিক)';
+
+  @override
+  String get checkInPlanHint => 'কোথায় যাচ্ছেন আর কীভাবে ফিরবেন';
+
+  @override
+  String get checkInShare => 'আমার অবস্থান যোগ করুন';
+
+  @override
+  String get checkInShareText =>
+      'শুধু চেক-ইন না করলে পাঠানো হয়: আপনার শেষ জানা অবস্থান, তার সময় ও নির্ভুলতা সহ।';
+
+  @override
+  String get checkInStart => 'চেক-ইন শুরু করুন';
+
+  @override
+  String get checkInChannels => 'কীভাবে জানানো হবে';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return '$contact-কে ইমেল';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'ইমেল';
+
+  @override
+  String get checkInChannelSms => 'টেক্সট মেসেজ (SMS)';
+
+  @override
+  String get checkInChannelApp => 'তাঁর TravelBuddy অ্যাপে নোটিফিকেশন';
+
+  @override
+  String get checkInReady => 'প্রস্তুত';
+
+  @override
+  String get checkInNotAvailable => 'এখনো উপলব্ধ নয়';
+
+  @override
+  String checkInSentAt(String time) {
+    return '$time-এ পাঠানো হয়েছে';
+  }
+
+  @override
+  String get checkInNotSent => 'পাঠানো যায়নি';
+
+  @override
+  String get checkInBy => 'চেক-ইনের শেষ সময়';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return 'বাকি $hours ঘণ্টা $minutes মিনিট';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return 'বাকি $minutes মিনিট';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'চেক-ইন না করলে $time-এ $contact ইমেল পাবেন।';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'চেক-ইনের সময় পেরিয়ে গেছে। এখনই চেক-ইন করুন, নইলে $time-এ $contact ইমেল পাবেন।';
+  }
+
+  @override
+  String get checkInSafe => 'আমি নিরাপদ: শেষ করুন';
+
+  @override
+  String get checkInExtend => '৩০ মিনিট বাড়ান';
+
+  @override
+  String get checkInEnded => 'চেক-ইন শেষ। কিছুই পাঠানো হয়নি।';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'চেক-ইন শেষ। $contact-কে জানান যে আপনি নিরাপদ।';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'আপনি চেক-ইন করেননি। $time-এ $contact-কে ইমেল পাঠানো হয়েছে।';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'আপনি চেক-ইন করেননি, কিন্তু $contact-কে ইমেল পাঠানো যায়নি। সাহায্য লাগলে স্থানীয় জরুরি নম্বরে ফোন করুন।';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'সার্ভার শেষবার $time-এ এই ফোনের খবর পেয়েছে।';
+  }
+
+  @override
+  String get checkInReminders =>
+      'চেক-ইনের সময়ের আগে এই ফোন আপনাকে মনে করিয়ে দেবে।';
+
+  @override
+  String get checkInRemindersOff =>
+      'নোটিফিকেশন বন্ধ, তাই এই ফোন মনে করাবে না। সময়ের দিকে খেয়াল রাখুন।';
+
+  @override
+  String get checkInNoLocation =>
+      'আপনার অবস্থান পড়া যায়নি, তাই যোগ করা হয়নি।';
+
+  @override
+  String get checkInReminderTitle => 'চেক-ইনের সময় হয়েছে';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return '$time-এর মধ্যে চেক-ইন করুন';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'TravelBuddy খুলে \'আমি নিরাপদ\' চাপুন, নইলে $time-এ $contact ইমেল পাবেন।';
+  }
+
+  @override
+  String get checkInChannelName => 'চেক-ইন রিমাইন্ডার';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact এখনো নিশ্চিত করেননি। তাঁকে ইমেল খুলে Confirm চাপতে বলুন।';
+  }
+
+  @override
+  String get checkInTroubleGone =>
+      'সার্ভারে এই চেক-ইন আর নেই। এটি শেষ হয়ে গেছে।';
+
+  @override
+  String get checkInTroubleLimit =>
+      'এই ফোন আজকের সীমায় পৌঁছেছে। কাল আবার চেষ্টা করুন।';
+
+  @override
+  String get checkInTroubleOffline =>
+      'সংযোগ নেই। কিছু বদলায়নি: অনলাইনে এলে আবার চেষ্টা করুন।';
+
+  @override
+  String get checkInTroubleBusy =>
+      'সার্ভার ব্যস্ত। কিছু বদলায়নি: একটু পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get checkInTroubleRejected => 'হয়নি। কিছু বদলায়নি।';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'আগে আপনার চেক-ইন শেষ করা হবে: $contact কোনো ইমেল পাবেন না।';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'চেক-ইন: চলার সময় আপনার নাম, আপনার পরিচিতজনের নাম ও ইমেল, আপনার পরিকল্পনা এবং চাইলে আপনার অবস্থান TravelBuddy সার্ভারে যায়। চেক-ইন না করলে আপনার পরিচিতজন এগুলো একটি ইমেলে পান। চেক-ইন শেষ হলে সার্ভার তা মুছে দেয় (না করা চেক-ইন এক দিন পরে), আর এক বছর ব্যবহার না হলে বা ইমেল বন্ধ করলে সঙ্গে সঙ্গে পরিচিতজনের ঠিকানা ভুলে যায়।';
 }

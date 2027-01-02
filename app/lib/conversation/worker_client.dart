@@ -81,6 +81,7 @@ class LiveConfig {
     this.travelEnabled = false,
     this.bookingEnabled = false,
     this.staysEnabled = false,
+    this.checkInEnabled = false,
   });
   final bool enabled;
   final String model;
@@ -103,6 +104,9 @@ class LiveConfig {
 
   /// Hotel search through the server's travel provider (its own switch).
   final bool staysEnabled;
+
+  /// New check-ins can be set (SOL-01): the server can e-mail a contact.
+  final bool checkInEnabled;
 }
 
 /// A credit Google requires beside each place photo.
@@ -251,6 +255,7 @@ class WorkerClient {
       bookingEnabled:
           on('travel') && (json['travel'] as Map?)?['booking'] == true,
       staysEnabled: on('travel') && (json['travel'] as Map?)?['stays'] == true,
+      checkInEnabled: on('checkin'),
     );
   }
 

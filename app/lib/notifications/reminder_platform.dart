@@ -74,7 +74,22 @@ abstract class ReminderPlatform {
     required String channelName,
     bool Function(String key, bool named)? clearDelivered,
   });
+
+  /// SOL-01: the check-in reminders (shortly before and at the due time)
+  /// replace any earlier ones; an empty list cancels them.  Medicine
+  /// reminders are never touched.  Returns the reminders set: none when
+  /// notifications are off (the check-in page then says so).
+  Future<List<ScheduledReminder>> replaceCheckInReminders(
+    List<ScheduledReminder> reminders, {
+    required String channelName,
+  });
 }
+
+/// Android notification channel of check-in reminders.
+const checkInChannelId = 'checkin';
+
+/// Check-in reminders carry this payload prefix.
+const checkInPayloadPrefix = 'checkin:';
 
 /// Android notification channel of medicine reminders.
 const medicineChannelId = 'medicine';
@@ -308,6 +323,75 @@ class LocalNotificationsPlatform implements ReminderPlatform {
       }
     }
     return set..sort((a, b) => a.atUtc.compareTo(b.atUtc));
+  }
+
+  @override
+  Future<List<ScheduledReminder>> replaceCheckInReminders(
+    List<ScheduledReminder> reminders, {
+    required String channelName,
+  }) async {
+    await _init();
+    ensureTimeZones();
+    for (final p in await _plugin.pendingNotificationRequests()) {
+      if (!(p.payload ?? '').startsWith(checkInPayloadPrefix)) continue;
+      try {
+        await _plugin.cancel(id: p.id);
+      } catch (_) {}
+    }
+    if (reminders.isEmpty) return const [];
+    final allowed = await delivery();
+    if (allowed != ReminderDelivery.onTime &&
+        allowed != ReminderDelivery.mayBeLate) {
+      return const [];
+    }
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    await android?.createNotificationChannel(
+      AndroidNotificationChannel(
+        checkInChannelId,
+        channelName,
+        importance: Importance.high,
+      ),
+    );
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        checkInChannelId,
+        channelName,
+        importance: Importance.high,
+        priority: Priority.high,
+        // The contact's name stays off a secure lock screen.
+        visibility: NotificationVisibility.private,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+    final mode = allowed == ReminderDelivery.onTime
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+    final earliest = DateTime.now().toUtc().add(const Duration(seconds: 5));
+    final set = <ScheduledReminder>[];
+    for (final r in reminders) {
+      if (!r.atUtc.isAfter(earliest)) continue;
+      for (final m in {mode, AndroidScheduleMode.inexactAllowWhileIdle}) {
+        try {
+          await _plugin.zonedSchedule(
+            id: r.id,
+            scheduledDate: tz.TZDateTime.from(r.atUtc, tz.getLocation('UTC')),
+            notificationDetails: details,
+            androidScheduleMode: m,
+            title: r.title,
+            body: r.body,
+            payload: '$checkInPayloadPrefix${r.key}',
+          );
+          set.add(r);
+          break;
+        } catch (_) {
+          continue;
+        }
+      }
+    }
+    return set;
   }
 
   /// Clears delivered medicine notifications [clearDelivered] answers true

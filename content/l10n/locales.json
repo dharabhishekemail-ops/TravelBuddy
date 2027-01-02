@@ -30,7 +30,8 @@
       "flightsTitleMiss",
       "flightsTitleDr",
       "staysTitle",
-      "staysAllInclusive"
+      "staysAllInclusive",
+      "checkInTitle"
     ],
     "es": [
       "fieldCapital",
@@ -46,7 +47,9 @@
       "flightsTitleMrs",
       "flightsTitleMiss",
       "flightsTitleDr",
-      "flightsHours"
+      "flightsHours",
+      "checkInChipMinutes",
+      "checkInChipHours"
     ],
     "fr": [
       "emergencyPolice",
@@ -66,7 +69,10 @@
       "flightsTitleMrs",
       "flightsTitleMiss",
       "flightsTitleDr",
-      "flightsHours"
+      "flightsHours",
+      "checkInChipMinutes",
+      "checkInChipHours",
+      "checkInChannelEmailAny"
     ],
     "it": [
       "valueNo",
@@ -86,7 +92,10 @@
       "flightsTitleMiss",
       "flightsTitleDr",
       "flightsHours",
-      "staysAllInclusive"
+      "staysAllInclusive",
+      "checkInChipMinutes",
+      "checkInChipHours",
+      "checkInChannelEmailAny"
     ],
     "pt": [
       "fieldCapital",
@@ -99,7 +108,10 @@
       "flightsTitleMrs",
       "flightsTitleMiss",
       "flightsTitleDr",
-      "flightsHours"
+      "flightsHours",
+      "checkInChipMinutes",
+      "checkInChipHours",
+      "checkInChannelEmailAny"
     ],
     "id": [
       "walletKindPass",

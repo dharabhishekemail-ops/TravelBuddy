@@ -2904,4 +2904,251 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'Hiện chưa thể hủy trong TravelBuddy. Hãy liên hệ hãng bay với mã đặt chỗ.';
+
+  @override
+  String get checkInTitle => 'Báo an toàn';
+
+  @override
+  String get checkInSubtitle =>
+      'Nếu bạn không báo đúng giờ, người bạn tin sẽ nhận email';
+
+  @override
+  String get checkInIntro =>
+      'Đi một mình? Hãy đặt giờ. Nếu ngay sau giờ đó bạn chưa báo, liên hệ của bạn sẽ nhận một email kèm kế hoạch của bạn và, nếu bạn muốn, nơi bạn đã ở. Máy chủ TravelBuddy gửi email này, nên vẫn hoạt động kể cả khi điện thoại tắt hoặc bị mất.';
+
+  @override
+  String get checkInOff =>
+      'Cảnh báo báo an toàn chưa được bật. Khi bật, bạn có thể đặt tại đây.';
+
+  @override
+  String get checkInWho => 'Báo cho ai';
+
+  @override
+  String get checkInYourName => 'Tên bạn, theo cách họ biết bạn';
+
+  @override
+  String get checkInContactName => 'Tên của họ';
+
+  @override
+  String get checkInContactEmail => 'Email của họ';
+
+  @override
+  String get checkInNameInvalid => 'Chỉ dùng chữ cái.';
+
+  @override
+  String get checkInEmailInvalid => 'Nhập địa chỉ email.';
+
+  @override
+  String get checkInAsk => 'Nhờ họ xác nhận';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'Chúng tôi đã gửi liên kết cho $contact. Bạn có thể bắt đầu khi họ bấm Xác nhận trong đó.';
+  }
+
+  @override
+  String get checkInRecheck => 'Kiểm tra lại';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact đã xác nhận địa chỉ.';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact đã chặn email từ TravelBuddy. Hãy chọn người khác.';
+  }
+
+  @override
+  String get checkInWhen => 'Khi nào bạn sẽ báo?';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours giờ';
+  }
+
+  @override
+  String get checkInPickTime => 'Chọn giờ';
+
+  @override
+  String checkInDueText(String time) {
+    return 'Báo trước $time';
+  }
+
+  @override
+  String get checkInTimeInvalid =>
+      'Chọn thời điểm từ 5 phút đến 24 giờ kể từ bây giờ.';
+
+  @override
+  String get checkInGrace => 'Gửi email sau';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'Nếu $minutes phút sau giờ đó bạn chưa báo, $contact sẽ nhận một email.';
+  }
+
+  @override
+  String get checkInPlan => 'Kế hoạch của bạn (không bắt buộc)';
+
+  @override
+  String get checkInPlanHint => 'Bạn đi đâu và sẽ về bằng cách nào';
+
+  @override
+  String get checkInShare => 'Kèm vị trí của tôi';
+
+  @override
+  String get checkInShareText =>
+      'Chỉ gửi nếu bạn không báo: vị trí cuối cùng đã biết, kèm thời gian và độ chính xác.';
+
+  @override
+  String get checkInStart => 'Bắt đầu báo an toàn';
+
+  @override
+  String get checkInChannels => 'Cách báo cho họ';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return 'Email cho $contact';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'Email';
+
+  @override
+  String get checkInChannelSms => 'Tin nhắn (SMS)';
+
+  @override
+  String get checkInChannelApp => 'Thông báo trong ứng dụng TravelBuddy của họ';
+
+  @override
+  String get checkInReady => 'Sẵn sàng';
+
+  @override
+  String get checkInNotAvailable => 'Chưa có';
+
+  @override
+  String checkInSentAt(String time) {
+    return 'Đã gửi lúc $time';
+  }
+
+  @override
+  String get checkInNotSent => 'Không gửi được';
+
+  @override
+  String get checkInBy => 'Báo trước';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return 'Còn $hours giờ $minutes phút';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return 'Còn $minutes phút';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'Nếu bạn không báo, $contact sẽ nhận email lúc $time.';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'Đã quá giờ báo. Báo ngay, nếu không $contact sẽ nhận email lúc $time.';
+  }
+
+  @override
+  String get checkInSafe => 'Tôi an toàn: kết thúc';
+
+  @override
+  String get checkInExtend => 'Thêm 30 phút';
+
+  @override
+  String get checkInEnded => 'Đã kết thúc. Không có gì được gửi.';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'Đã kết thúc. Hãy báo $contact rằng bạn an toàn.';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'Bạn đã không báo. $contact đã nhận email lúc $time.';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'Bạn đã không báo, nhưng không gửi được email cho $contact. Nếu cần giúp đỡ, hãy gọi số khẩn cấp địa phương.';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'Máy chủ nhận tín hiệu từ điện thoại này lần cuối lúc $time.';
+  }
+
+  @override
+  String get checkInReminders => 'Điện thoại này sẽ nhắc bạn trước giờ báo.';
+
+  @override
+  String get checkInRemindersOff =>
+      'Thông báo đang tắt nên điện thoại này sẽ không nhắc bạn. Hãy để ý giờ.';
+
+  @override
+  String get checkInNoLocation =>
+      'Không đọc được vị trí của bạn nên không kèm theo.';
+
+  @override
+  String get checkInReminderTitle => 'Đến giờ báo an toàn';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return 'Báo trước $time';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'Mở TravelBuddy và chạm Tôi an toàn, nếu không $contact sẽ nhận email lúc $time.';
+  }
+
+  @override
+  String get checkInChannelName => 'Nhắc báo an toàn';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact chưa xác nhận. Nhờ họ mở email và bấm Xác nhận.';
+  }
+
+  @override
+  String get checkInTroubleGone =>
+      'Máy chủ không còn lần báo này. Nó đã kết thúc.';
+
+  @override
+  String get checkInTroubleLimit =>
+      'Điện thoại này đã đạt giới hạn hôm nay. Hãy thử lại ngày mai.';
+
+  @override
+  String get checkInTroubleOffline =>
+      'Không có kết nối. Không có gì thay đổi: hãy thử lại khi trực tuyến.';
+
+  @override
+  String get checkInTroubleBusy =>
+      'Máy chủ đang bận. Không có gì thay đổi: hãy thử lại sau ít phút.';
+
+  @override
+  String get checkInTroubleRejected =>
+      'Không thành công. Không có gì thay đổi.';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'Lần báo an toàn sẽ được kết thúc trước: $contact sẽ không nhận email.';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'Báo an toàn: trong khi đang chạy, tên bạn, tên và email của liên hệ, kế hoạch của bạn và, nếu bạn muốn, vị trí của bạn được gửi tới máy chủ TravelBuddy. Nếu bạn không báo, liên hệ sẽ nhận những thông tin đó trong một email. Máy chủ xóa lần báo khi kết thúc (lần bị lỡ thì sau một ngày) và quên địa chỉ liên hệ sau một năm không dùng, hoặc ngay lập tức nếu họ chặn email.';
 }

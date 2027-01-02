@@ -4907,6 +4907,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelling in TravelBuddy is not open right now. Contact the airline with the reference.'**
   String get walletCancelOff;
+
+  /// Title of the check-in timer page: if the traveler does not check in by a time, their contact is e-mailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get checkInTitle;
+
+  /// Under the Check-in row on the Help page.
+  ///
+  /// In en, this message translates to:
+  /// **'If you don\'t check in on time, someone you trust is e-mailed'**
+  String get checkInSubtitle;
+
+  /// Top of the check-in page.
+  ///
+  /// In en, this message translates to:
+  /// **'Going somewhere alone? Set a time. If you have not checked in shortly after it, your contact gets one e-mail with your plan and, if you choose, where you were. The TravelBuddy server sends it, so it works even if your phone is off or lost.'**
+  String get checkInIntro;
+
+  /// Shown while the server has check-in alerts off.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in alerts are not switched on yet. When they are, you can set one here.'**
+  String get checkInOff;
+
+  /// Heading above the contact's name and e-mail.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is told'**
+  String get checkInWho;
+
+  /// Field: the traveler's name as their contact knows it; used in the e-mail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, as they know you'**
+  String get checkInYourName;
+
+  /// Field: the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Their name'**
+  String get checkInContactName;
+
+  /// Field: the contact's e-mail address.
+  ///
+  /// In en, this message translates to:
+  /// **'Their e-mail'**
+  String get checkInContactEmail;
+
+  /// Error under a name field with digits or symbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Use letters only.'**
+  String get checkInNameInvalid;
+
+  /// Error under the e-mail field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an e-mail address.'**
+  String get checkInEmailInvalid;
+
+  /// Button: e-mails the contact a link to confirm they agree.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them to confirm'**
+  String get checkInAsk;
+
+  /// After asking the contact. {contact} is the contact's name (keep it in the base form).
+  ///
+  /// In en, this message translates to:
+  /// **'We e-mailed {contact} a link. You can start once they press Confirm in it.'**
+  String checkInAsked(String contact);
+
+  /// Button: asks the server whether the contact has confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get checkInRecheck;
+
+  /// {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{contact} has confirmed their address.'**
+  String checkInConfirmed(String contact);
+
+  /// {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{contact} has stopped e-mails from TravelBuddy. Choose someone else.'**
+  String checkInStopped(String contact);
+
+  /// Heading above the time choices.
+  ///
+  /// In en, this message translates to:
+  /// **'When will you check in?'**
+  String get checkInWhen;
+
+  /// A chip: a number of minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String checkInChipMinutes(int minutes);
+
+  /// A chip: a number of hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String checkInChipHours(int hours);
+
+  /// Chip: opens a clock to choose the check-in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get checkInPickTime;
+
+  /// The chosen check-in time. {time} is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in by {time}'**
+  String checkInDueText(String time);
+
+  /// Error when the picked time is too soon or too late.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time between 5 minutes and 24 hours from now.'**
+  String get checkInTimeInvalid;
+
+  /// Heading above the grace period choices (10, 15, 30 min).
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail them after'**
+  String get checkInGrace;
+
+  /// {contact} is the contact's name; {minutes} is 10, 15 or 30.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have not checked in {minutes} minutes after that time, {contact} gets one e-mail.'**
+  String checkInGraceText(String contact, int minutes);
+
+  /// Field: where the traveler is going, sent in the alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan (optional)'**
+  String get checkInPlan;
+
+  /// Hint inside the plan field.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are going and how you will get back'**
+  String get checkInPlanHint;
+
+  /// Switch: share the last known location in the alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Include where I am'**
+  String get checkInShare;
+
+  /// Under the location switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent only if you miss the check-in: your last known position, with its time and accuracy.'**
+  String get checkInShareText;
+
+  /// Button: starts the check-in timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start check-in'**
+  String get checkInStart;
+
+  /// Heading of the channel list: e-mail, SMS, app.
+  ///
+  /// In en, this message translates to:
+  /// **'How they are told'**
+  String get checkInChannels;
+
+  /// Channel row. {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail to {contact}'**
+  String checkInChannelEmail(String contact);
+
+  /// Channel row before a contact is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get checkInChannelEmailAny;
+
+  /// Channel row.
+  ///
+  /// In en, this message translates to:
+  /// **'Text message (SMS)'**
+  String get checkInChannelSms;
+
+  /// Channel row.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification in their TravelBuddy app'**
+  String get checkInChannelApp;
+
+  /// Channel status: set up.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get checkInReady;
+
+  /// Channel status: not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available yet'**
+  String get checkInNotAvailable;
+
+  /// Channel status. {time} is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent at {time}'**
+  String checkInSentAt(String time);
+
+  /// Channel status: the e-mail failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be sent'**
+  String get checkInNotSent;
+
+  /// Label above the big check-in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in by'**
+  String get checkInBy;
+
+  /// Time left until the check-in time.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min left'**
+  String checkInLeftHours(int hours, int minutes);
+
+  /// Time left until the check-in time.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min left'**
+  String checkInLeftMinutes(int minutes);
+
+  /// {contact} is the contact's name; {time} a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have not checked in, {contact} is e-mailed at {time}.'**
+  String checkInAlertAt(String contact, String time);
+
+  /// {contact} is the contact's name; {time} a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-in time has passed. Check in now, or {contact} is e-mailed at {time}.'**
+  String checkInOverdue(String contact, String time);
+
+  /// Main button of a running check-in.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m safe: end check-in'**
+  String get checkInSafe;
+
+  /// Button: moves the check-in time 30 minutes later.
+  ///
+  /// In en, this message translates to:
+  /// **'Add 30 minutes'**
+  String get checkInExtend;
+
+  /// Message after ending a check-in in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in ended. Nothing was sent.'**
+  String get checkInEnded;
+
+  /// Message after ending a missed check-in. {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in ended. Tell {contact} you are safe.'**
+  String checkInEndedAfterAlert(String contact);
+
+  /// {contact} is the contact's name; {time} a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed the check-in. {contact} was e-mailed at {time}.'**
+  String checkInMissedSent(String contact, String time);
+
+  /// {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed the check-in, but the e-mail to {contact} could not be sent. If you need help, call the local emergency number.'**
+  String checkInMissedFailed(String contact);
+
+  /// {time} is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'The server last heard from this phone at {time}.'**
+  String checkInLastHeard(String time);
+
+  /// Under a running check-in when reminders are set.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone will remind you before your check-in time.'**
+  String get checkInReminders;
+
+  /// When notifications are not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off, so this phone will not remind you. Keep an eye on the time.'**
+  String get checkInRemindersOff;
+
+  /// When sharing was chosen but no position was found.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location could not be read, so it is not included.'**
+  String get checkInNoLocation;
+
+  /// Title of the notification at the check-in time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to check in'**
+  String get checkInReminderTitle;
+
+  /// Title of the notification 10 minutes before. {time} is a clock time.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in by {time}'**
+  String checkInReminderSoonTitle(String time);
+
+  /// Notification text. Name the button as checkInSafe names it. {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Open TravelBuddy and tap I\'m safe, or {contact} is e-mailed at {time}.'**
+  String checkInReminderBody(String contact, String time);
+
+  /// Name of the notification channel in the phone's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in reminders'**
+  String get checkInChannelName;
+
+  /// {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{contact} has not confirmed yet. Ask them to open the e-mail and press Confirm.'**
+  String checkInTroubleNotConfirmed(String contact);
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'The server no longer has this check-in. It has ended.'**
+  String get checkInTroubleGone;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has reached today\'s limit. Try again tomorrow.'**
+  String get checkInTroubleLimit;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Nothing changed: try again when you are online.'**
+  String get checkInTroubleOffline;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is busy. Nothing changed: try again in a moment.'**
+  String get checkInTroubleBusy;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing changed.'**
+  String get checkInTroubleRejected;
+
+  /// In the delete-everything dialog while a check-in runs. {contact} is the contact's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Your check-in will be ended first: {contact} will not be e-mailed.'**
+  String checkInDeleteNote(String contact);
+
+  /// Privacy page: what the check-in sends and keeps.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in: while one runs, your name, your contact\'s name and e-mail, your plan and, if you choose, your location go to TravelBuddy\'s server. If you miss it, your contact gets them in one e-mail. The server deletes a check-in when it ends (a missed one a day later), and forgets a contact\'s address after a year without use or at once if they stop the e-mails.'**
+  String get privacyCheckIn;
 }
 
 class _AppLocalizationsDelegate

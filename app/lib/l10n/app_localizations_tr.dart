@@ -2914,4 +2914,249 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get walletCancelOff =>
       'TravelBuddy\'de iptal şu anda açık değil. Rezervasyon koduyla havayoluna başvurun.';
+
+  @override
+  String get checkInTitle => 'Güvenlik bildirimi';
+
+  @override
+  String get checkInSubtitle =>
+      'Zamanında bildirim yapmazsan güvendiğin birine e-posta gider';
+
+  @override
+  String get checkInIntro =>
+      'Tek başına mı çıkıyorsun? Bir saat belirle. O saatten kısa süre sonra hâlâ bildirim yapmadıysan, kişin planını ve istersen nerede olduğunu içeren tek bir e-posta alır. TravelBuddy sunucusu gönderir, bu yüzden telefonun kapalı ya da kayıp olsa da çalışır.';
+
+  @override
+  String get checkInOff =>
+      'Güvenlik bildirimi uyarıları henüz açık değil. Açıldığında buradan ayarlayabilirsin.';
+
+  @override
+  String get checkInWho => 'Kime haber verilecek';
+
+  @override
+  String get checkInYourName => 'Seni tanıdığı adınla adın';
+
+  @override
+  String get checkInContactName => 'Kişinin adı';
+
+  @override
+  String get checkInContactEmail => 'Kişinin e-postası';
+
+  @override
+  String get checkInNameInvalid => 'Yalnızca harf kullan.';
+
+  @override
+  String get checkInEmailInvalid => 'Bir e-posta adresi gir.';
+
+  @override
+  String get checkInAsk => 'Onay iste';
+
+  @override
+  String checkInAsked(String contact) {
+    return 'Bağlantıyı gönderdik. Kişi: $contact. E-postadaki Onayla\'ya basıldığında başlayabilirsin.';
+  }
+
+  @override
+  String get checkInRecheck => 'Tekrar kontrol et';
+
+  @override
+  String checkInConfirmed(String contact) {
+    return '$contact adresini onayladı.';
+  }
+
+  @override
+  String checkInStopped(String contact) {
+    return '$contact TravelBuddy e-postalarını durdurdu. Başka birini seç.';
+  }
+
+  @override
+  String get checkInWhen => 'Ne zaman bildirim yapacaksın?';
+
+  @override
+  String checkInChipMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String checkInChipHours(int hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String get checkInPickTime => 'Saat seç';
+
+  @override
+  String checkInDueText(String time) {
+    return '$time saatine kadar bildirim yap';
+  }
+
+  @override
+  String get checkInTimeInvalid =>
+      'Şu andan itibaren 5 dakika ile 24 saat arasında bir saat seç.';
+
+  @override
+  String get checkInGrace => 'E-posta gönderme süresi';
+
+  @override
+  String checkInGraceText(String contact, int minutes) {
+    return 'O saatten $minutes dakika sonra hâlâ bildirim yapmadıysan $contact tek bir e-posta alır.';
+  }
+
+  @override
+  String get checkInPlan => 'Planın (isteğe bağlı)';
+
+  @override
+  String get checkInPlanHint => 'Nereye gidiyorsun ve nasıl döneceksin';
+
+  @override
+  String get checkInShare => 'Konumumu ekle';
+
+  @override
+  String get checkInShareText =>
+      'Yalnızca bildirimi kaçırırsan gönderilir: bilinen son konumun, saati ve doğruluğuyla.';
+
+  @override
+  String get checkInStart => 'Bildirimi başlat';
+
+  @override
+  String get checkInChannels => 'Nasıl haber verilir';
+
+  @override
+  String checkInChannelEmail(String contact) {
+    return 'E-posta (alıcı: $contact)';
+  }
+
+  @override
+  String get checkInChannelEmailAny => 'E-posta';
+
+  @override
+  String get checkInChannelSms => 'Kısa mesaj (SMS)';
+
+  @override
+  String get checkInChannelApp => 'Kişinin TravelBuddy uygulamasında bildirim';
+
+  @override
+  String get checkInReady => 'Hazır';
+
+  @override
+  String get checkInNotAvailable => 'Henüz yok';
+
+  @override
+  String checkInSentAt(String time) {
+    return '$time saatinde gönderildi';
+  }
+
+  @override
+  String get checkInNotSent => 'Gönderilemedi';
+
+  @override
+  String get checkInBy => 'Son bildirim saati';
+
+  @override
+  String checkInLeftHours(int hours, int minutes) {
+    return '$hours sa $minutes dk kaldı';
+  }
+
+  @override
+  String checkInLeftMinutes(int minutes) {
+    return '$minutes dk kaldı';
+  }
+
+  @override
+  String checkInAlertAt(String contact, String time) {
+    return 'Bildirim yapmazsan $contact saat $time olunca e-posta alır.';
+  }
+
+  @override
+  String checkInOverdue(String contact, String time) {
+    return 'Bildirim saatin geçti. Şimdi bildirim yap, yoksa $contact saat $time olunca e-posta alır.';
+  }
+
+  @override
+  String get checkInSafe => 'İyiyim: bitir';
+
+  @override
+  String get checkInExtend => '30 dakika ekle';
+
+  @override
+  String get checkInEnded => 'Bildirim bitti. Hiçbir şey gönderilmedi.';
+
+  @override
+  String checkInEndedAfterAlert(String contact) {
+    return 'Bildirim bitti. İyi olduğunu haber ver (kişi: $contact).';
+  }
+
+  @override
+  String checkInMissedSent(String contact, String time) {
+    return 'Bildirimi kaçırdın. $contact saat $time olunca e-posta aldı.';
+  }
+
+  @override
+  String checkInMissedFailed(String contact) {
+    return 'Bildirimi kaçırdın ama e-posta gönderilemedi (kişi: $contact). Yardıma ihtiyacın varsa yerel acil durum numarasını ara.';
+  }
+
+  @override
+  String checkInLastHeard(String time) {
+    return 'Sunucu bu telefondan en son $time saatinde haber aldı.';
+  }
+
+  @override
+  String get checkInReminders =>
+      'Bu telefon bildirim saatinden önce sana hatırlatacak.';
+
+  @override
+  String get checkInRemindersOff =>
+      'Bildirimler kapalı, bu yüzden bu telefon hatırlatmayacak. Saati takip et.';
+
+  @override
+  String get checkInNoLocation => 'Konumun okunamadı, bu yüzden eklenmedi.';
+
+  @override
+  String get checkInReminderTitle => 'Bildirim zamanı';
+
+  @override
+  String checkInReminderSoonTitle(String time) {
+    return '$time saatine kadar bildirim yap';
+  }
+
+  @override
+  String checkInReminderBody(String contact, String time) {
+    return 'TravelBuddy\'yi aç ve İyiyim\'e dokun, yoksa $contact saat $time olunca e-posta alır.';
+  }
+
+  @override
+  String get checkInChannelName => 'Güvenlik bildirimi hatırlatmaları';
+
+  @override
+  String checkInTroubleNotConfirmed(String contact) {
+    return '$contact henüz onaylamadı. E-postayı açıp Onayla\'ya basmasını iste.';
+  }
+
+  @override
+  String get checkInTroubleGone => 'Sunucuda bu bildirim artık yok. Sona erdi.';
+
+  @override
+  String get checkInTroubleLimit =>
+      'Bu telefon bugünkü sınıra ulaştı. Yarın tekrar dene.';
+
+  @override
+  String get checkInTroubleOffline =>
+      'Bağlantı yok. Hiçbir şey değişmedi: çevrimiçi olunca tekrar dene.';
+
+  @override
+  String get checkInTroubleBusy =>
+      'Sunucu meşgul. Hiçbir şey değişmedi: biraz sonra tekrar dene.';
+
+  @override
+  String get checkInTroubleRejected => 'Olmadı. Hiçbir şey değişmedi.';
+
+  @override
+  String checkInDeleteNote(String contact) {
+    return 'Önce bildirimin bitirilecek: $contact e-posta almayacak.';
+  }
+
+  @override
+  String get privacyCheckIn =>
+      'Güvenlik bildirimi: sürerken adın, kişinin adı ve e-postası, planın ve istersen konumun TravelBuddy sunucusuna gider. Bildirimi kaçırırsan kişi bunları tek bir e-postayla alır. Sunucu, bildirim bitince onu siler (kaçırılanı bir gün sonra) ve kişinin adresini bir yıl kullanılmazsa ya da e-postaları durdurursa hemen unutur.';
 }

@@ -19,6 +19,9 @@ import 'guide/guide_profile.dart';
 import 'kids/child_card_book.dart';
 import 'kids/meeting_point_book.dart';
 import 'medication/medication_book.dart';
+import 'location/here.dart';
+import 'safety/checkin.dart';
+import 'safety/checkin_screen.dart';
 import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
 import 'theme/fonts.dart';
@@ -60,11 +63,39 @@ Future<void> main() async {
           bookingOpen: c.bookingEnabled,
         );
       }
+      // Check-in alerts (SOL-01): new check-ins only while the server can
+      // e-mail; a running one can always be answered.
+      checkInOpen = c?.checkInEnabled ?? false;
       // Hotels: their own switch (the provider grants them separately).
       if (c != null && c.staysEnabled) {
         staySupply = ServerStaySupply(worker, bookingOpen: c.bookingEnabled);
       }
     }),
+  );
+  // A running check-in keeps the server in touch while the app is open.
+  checkInService = ServerCheckIn(worker);
+  unawaited(
+    CheckInBook.shared().then(
+      (book) => CheckInKeeper(
+        book: book,
+        service: checkInService!,
+        locate: () async {
+          try {
+            final here = await locator.locate(
+              WidgetsBinding.instance.platformDispatcher.locale,
+            );
+            return (
+              lat: here.latitude,
+              lng: here.longitude,
+              accuracy: here.accuracyMeters,
+              at: here.at,
+            );
+          } on HereUnavailable {
+            return null;
+          }
+        },
+      ).attach(),
+    ),
   );
   routeLine = (route, language) => routeFromServer(worker, route, language);
   placeLookup = (query, language) async =>

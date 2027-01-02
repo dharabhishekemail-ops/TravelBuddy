@@ -46,7 +46,9 @@ void main() {
     for (final MapEntry(:key, :value) in ru.entries) {
       if (key.startsWith('@') || value is! String) continue;
       for (final m in RegExp(
-        r'([\p{L}]+)\s+\{name\}',
+        // The guide's name and a check-in contact's name (SOL-01), both typed
+        // by the traveller.
+        r'([\p{L}]+)\s+\{(?:name|contact)\}',
         unicode: true,
       ).allMatches(value)) {
         if (needsCase.contains(m.group(1)!.toLowerCase())) {
@@ -65,7 +67,7 @@ void main() {
       for (final MapEntry(:key, :value) in tr.entries)
         if (!key.startsWith('@') &&
             value is String &&
-            RegExp(r"\{name\}['\u2019]").hasMatch(value))
+            RegExp(r"\{(?:name|contact)\}['\u2019]").hasMatch(value))
           '$key: $value',
     ];
     expect(found, isEmpty);

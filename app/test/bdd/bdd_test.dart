@@ -23,6 +23,8 @@ import 'package:travelbuddy/medication/medication_screens.dart';
 import 'package:travelbuddy/registry/coverage_screen.dart';
 import 'package:travelbuddy/registry/registry.dart';
 import 'package:travelbuddy/screens/companion_screen.dart';
+import 'package:travelbuddy/safety/checkin.dart';
+import 'package:travelbuddy/safety/checkin_screen.dart';
 import 'package:travelbuddy/screens/family_screen.dart';
 import 'package:travelbuddy/screens/help_screen.dart';
 import 'package:travelbuddy/screens/settings_screen.dart';
@@ -43,6 +45,7 @@ import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../helpers.dart';
+import '../safety/fake_checkin.dart';
 import '../conversation/fakes.dart';
 import 'gherkin.dart';
 
@@ -791,6 +794,7 @@ void main() {
     steps,
     setUpWorld: (t) async {
       SharedPreferences.setMockInitialValues({'welcome.seen': true});
+      CheckInBook.resetShared();
       phoneSurface(t);
       final reminders = FakeReminderPlatform();
       w = World()
