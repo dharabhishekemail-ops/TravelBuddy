@@ -2804,4 +2804,88 @@ class AppLocalizationsTh extends AppLocalizations {
   String familyFares(String name) {
     return 'ค่าโดยสารเด็กและอายุที่ไม่ต้องเสียค่าโดยสารแตกต่างกันตามผู้ให้บริการ $nameจะระบุค่าโดยสารเด็กว่าเป็นค่าประมาณ เว้นแต่จะแสดงแหล่งที่มา';
   }
+
+  @override
+  String get walletCancelBooking => 'ยกเลิกการจอง';
+
+  @override
+  String get walletCancelTitle => 'ยกเลิกการจองนี้ไหม';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'สายการบินคืนเงิน $amount';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'ค่าโดยสารนี้ไม่มีการคืนเงิน';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'สายการบินยังไม่ได้บอกว่าจะคืนเงินเท่าไร';
+
+  @override
+  String get walletCancelToPayment => 'เงินจะคืนไปยังช่องทางที่ใช้ชำระการจอง';
+
+  @override
+  String get walletCancelToVoucher => 'คืนเป็นบัตรกำนัลของสายการบิน ไม่ใช่เงิน';
+
+  @override
+  String get walletCancelCredits =>
+      'สายการบินยังออกเครดิตสำหรับเที่ยวบินภายหลังด้วย';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'เงื่อนไขนี้ใช้ได้ถึง $time';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'การจองทดสอบ: ไม่มีใครจ่ายเงิน จึงไม่มีเงินเคลื่อนไหว';
+
+  @override
+  String get walletCancelKeep => 'เก็บการจองไว้';
+
+  @override
+  String get walletCancelled => 'ยกเลิกการจองแล้ว';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'ยกเลิกกับสายการบินแล้ว คืนเงิน: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'ยกเลิกแล้ว';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'ยกเลิกกับสายการบินเมื่อ $date';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'การจองนี้ทำบนโทรศัพท์เครื่องอื่น โปรดยกเลิกกับสายการบินโดยใช้รหัสการจอง';
+
+  @override
+  String get walletCancelRefused =>
+      'สายการบินยกเลิกที่นี่ไม่ได้ โปรดติดต่อสายการบินพร้อมรหัสการจอง';
+
+  @override
+  String get walletCancelExpired =>
+      'เงื่อนไขนั้นหมดอายุแล้ว ขอเงื่อนไขปัจจุบันอีกครั้ง';
+
+  @override
+  String get walletCancelOffline =>
+      'สายการบินไม่ตอบ ไม่มีอะไรถูกยกเลิก ลองอีกครั้ง';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'คำตอบหายระหว่างทาง โปรดตรวจอีเมลก่อนลองใหม่ การจองอาจถูกยกเลิกแล้ว';
+
+  @override
+  String get walletCancelLimit =>
+      'โทรศัพท์เครื่องนี้ขอบ่อยเกินไปวันนี้ ลองใหม่พรุ่งนี้';
+
+  @override
+  String get walletCancelOff =>
+      'ตอนนี้ยังยกเลิกใน TravelBuddy ไม่ได้ โปรดติดต่อสายการบินพร้อมรหัสการจอง';
 }

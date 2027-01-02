@@ -2813,4 +2813,89 @@ class AppLocalizationsBn extends AppLocalizations {
   String familyFares(String name) {
     return 'শিশুদের ভাড়া ও বিনা ভাড়ার বয়স অপারেটর অনুযায়ী আলাদা। উৎস না দেখালে $name শিশুদের ভাড়াকে আনুমানিক বলে চিহ্নিত করে।';
   }
+
+  @override
+  String get walletCancelBooking => 'বুকিং বাতিল করুন';
+
+  @override
+  String get walletCancelTitle => 'এই বুকিং বাতিল করবেন?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'এয়ারলাইন $amount ফেরত দেয়।';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'এই ভাড়ায় কোনো ফেরত নেই।';
+
+  @override
+  String get walletCancelRefundUnknown => 'এয়ারলাইন কত ফেরত দেবে তা জানায়নি।';
+
+  @override
+  String get walletCancelToPayment =>
+      'যেভাবে বুকিংয়ের টাকা দেওয়া হয়েছিল সেভাবেই ফেরত যাবে।';
+
+  @override
+  String get walletCancelToVoucher =>
+      'টাকা নয়, এয়ারলাইনের ভাউচার হিসেবে আসবে।';
+
+  @override
+  String get walletCancelCredits =>
+      'এয়ারলাইন পরের কোনো ফ্লাইটের জন্য ক্রেডিটও দেয়।';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'এই শর্ত $time পর্যন্ত বহাল।';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'টেস্ট বুকিং: কেউ টাকা দেয়নি, তাই কোনো টাকা লেনদেন হয় না।';
+
+  @override
+  String get walletCancelKeep => 'বুকিং রাখুন';
+
+  @override
+  String get walletCancelled => 'বুকিং বাতিল হয়েছে।';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'এয়ারলাইনে বাতিল। ফেরত: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'বাতিল';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return '$date তারিখে এয়ারলাইনে বাতিল হয়েছে।';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'এই বুকিং অন্য ফোন থেকে করা হয়েছিল। রেফারেন্স দিয়ে এয়ারলাইনে বাতিল করুন।';
+
+  @override
+  String get walletCancelRefused =>
+      'এয়ারলাইন এখানে এটি বাতিল করতে পারে না। রেফারেন্স নিয়ে এয়ারলাইনে যোগাযোগ করুন।';
+
+  @override
+  String get walletCancelExpired =>
+      'ওই শর্তের মেয়াদ শেষ। বর্তমান শর্ত আবার জানতে চান।';
+
+  @override
+  String get walletCancelOffline =>
+      'এয়ারলাইন থেকে সাড়া নেই। কিছুই বাতিল হয়নি; আবার চেষ্টা করুন।';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'উত্তরটি পথে হারিয়ে গেছে। আবার চেষ্টার আগে ইমেইল দেখুন: বুকিং হয়তো বাতিল হয়ে গেছে।';
+
+  @override
+  String get walletCancelLimit =>
+      'এই ফোন আজ অনেকবার জানতে চেয়েছে। কাল আবার চেষ্টা করুন।';
+
+  @override
+  String get walletCancelOff =>
+      'TravelBuddy-তে এখন বাতিল করা যাচ্ছে না। রেফারেন্স নিয়ে এয়ারলাইনে যোগাযোগ করুন।';
 }

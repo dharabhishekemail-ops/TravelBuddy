@@ -2736,4 +2736,83 @@ class AppLocalizationsJa extends AppLocalizations {
   String familyFares(String name) {
     return '子ども運賃や無料になる年齢は事業者によって異なります。$nameは出典を示さない限り、子ども運賃を目安として表示します。';
   }
+
+  @override
+  String get walletCancelBooking => '予約をキャンセル';
+
+  @override
+  String get walletCancelTitle => 'この予約をキャンセルしますか？';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return '航空会社の返金額は$amountです。';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'この運賃は返金されません。';
+
+  @override
+  String get walletCancelRefundUnknown => '航空会社は返金額を示していません。';
+
+  @override
+  String get walletCancelToPayment => '予約の支払い方法に返金されます。';
+
+  @override
+  String get walletCancelToVoucher => 'お金ではなく航空会社のバウチャーで返金されます。';
+
+  @override
+  String get walletCancelCredits => '航空会社は後日のフライトに使えるクレジットも発行します。';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'この条件は$timeまで有効です。';
+  }
+
+  @override
+  String get walletCancelTest => 'テスト予約：誰も支払っていないため、お金は動きません。';
+
+  @override
+  String get walletCancelKeep => '予約を残す';
+
+  @override
+  String get walletCancelled => '予約をキャンセルしました。';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return '航空会社でキャンセル済み。返金：$amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'キャンセル済み';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return '$dateに航空会社でキャンセル済み。';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'この予約は別の電話で行われました。予約番号を使って航空会社でキャンセルしてください。';
+
+  @override
+  String get walletCancelRefused =>
+      '航空会社はここではキャンセルできません。予約番号を伝えて航空会社に連絡してください。';
+
+  @override
+  String get walletCancelExpired => '条件の期限が切れました。もう一度最新の条件を確認してください。';
+
+  @override
+  String get walletCancelOffline =>
+      '航空会社から応答がありません。何もキャンセルされていません。もう一度お試しください。';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      '応答が途中で失われました。再試行する前にメールを確認してください。予約はキャンセルされている可能性があります。';
+
+  @override
+  String get walletCancelLimit => 'この電話から今日はリクエストが多すぎます。明日もう一度お試しください。';
+
+  @override
+  String get walletCancelOff =>
+      'TravelBuddyでのキャンセルは現在利用できません。予約番号を伝えて航空会社に連絡してください。';
 }

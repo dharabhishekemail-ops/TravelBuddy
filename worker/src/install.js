@@ -18,6 +18,26 @@ async function hmac(secret, text) {
   return b64url(await crypto.subtle.sign('HMAC', key, enc.encode(text)));
 }
 
+/** Equal in constant time: signatures are never compared with ===. */
+function sameText(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+/**
+ * A booking's cancel token (AGT-05): proves that this install made the order, so only the phone that booked can
+ * cancel it.  The server keeps nothing; the token is kept with the booking on the phone.
+ */
+export async function orderToken(secret, install, orderId) {
+  return hmac(secret, `order:${install}:${orderId}`);
+}
+
+export async function orderTokenOk(secret, install, orderId, token) {
+  return sameText(token, await orderToken(secret, install, orderId));
+}
+
 /** A new install: a random id and a token that proves the server issued it, and when. */
 export async function newInstall(secret, now = Date.now()) {
   const id = b64url(crypto.getRandomValues(new Uint8Array(16)));

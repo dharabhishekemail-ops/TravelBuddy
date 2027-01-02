@@ -2880,4 +2880,90 @@ class AppLocalizationsRu extends AppLocalizations {
   String familyFares(String name) {
     return 'Детские тарифы и возраст бесплатного проезда зависят от перевозчика. $name помечает детский тариф как оценку, если не показывает источник.';
   }
+
+  @override
+  String get walletCancelBooking => 'Отменить бронь';
+
+  @override
+  String get walletCancelTitle => 'Отменить эту бронь?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'Авиакомпания возвращает $amount.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'По этому тарифу возврата нет.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'Авиакомпания не сообщила сумму возврата.';
+
+  @override
+  String get walletCancelToPayment =>
+      'Деньги вернутся тем же способом, каким оплачена бронь.';
+
+  @override
+  String get walletCancelToVoucher =>
+      'Возврат придёт ваучером авиакомпании, а не деньгами.';
+
+  @override
+  String get walletCancelCredits =>
+      'Авиакомпания также даёт кредит на будущий перелёт.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'Эти условия действуют до $time.';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'Тестовая бронь: никто не платил, деньги не двигаются.';
+
+  @override
+  String get walletCancelKeep => 'Оставить бронь';
+
+  @override
+  String get walletCancelled => 'Бронь отменена.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'Отменено в авиакомпании. Возврат: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'Отменено';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'Отменено в авиакомпании $date.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'Эта бронь сделана на другом телефоне. Отмените её в авиакомпании по номеру брони.';
+
+  @override
+  String get walletCancelRefused =>
+      'Авиакомпания не может отменить её здесь. Обратитесь в авиакомпанию с номером брони.';
+
+  @override
+  String get walletCancelExpired =>
+      'Срок этих условий истёк. Запросите актуальные условия снова.';
+
+  @override
+  String get walletCancelOffline =>
+      'Авиакомпания не отвечает. Ничего не отменено; попробуйте ещё раз.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'Ответ потерялся по дороге. Проверьте почту, прежде чем пробовать снова: бронь может быть уже отменена.';
+
+  @override
+  String get walletCancelLimit =>
+      'С этого телефона сегодня было слишком много запросов. Попробуйте завтра.';
+
+  @override
+  String get walletCancelOff =>
+      'Отмена в TravelBuddy сейчас недоступна. Обратитесь в авиакомпанию с номером брони.';
 }

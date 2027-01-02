@@ -9,6 +9,7 @@
 library;
 
 import '../conversation/worker_client.dart';
+import '../wallet/wallet_book.dart' show BookingOrder;
 
 /// An airport or a city as the provider knows it.
 class FlightPlace {
@@ -400,9 +401,13 @@ class FlightBooking {
     required this.total,
     required this.offer,
     this.test = false,
+    this.cancelToken = '',
   });
   final String reference;
   final String orderId;
+
+  /// Signed by the server for this phone: only this phone can cancel it.
+  final String cancelToken;
   final Money total;
   final FlightOffer offer;
   final bool test;
@@ -444,6 +449,82 @@ class FlightRefused implements Exception {
   String toString() => 'FlightRefused($trouble)';
 }
 
+/// The airline's terms for cancelling an order (AGT-05), as the provider
+/// gave them: the refund (null when the fare has none, or it is not known),
+/// where it goes, and until when the terms hold.  Confirmed once
+/// [confirmedAt] is set.
+class CancelTerms {
+  const CancelTerms({
+    required this.cancellationId,
+    this.refund,
+    this.refundTo,
+    this.credits = 0,
+    this.expiresAt,
+    this.confirmedAt,
+    this.test = false,
+  });
+
+  final String cancellationId;
+  final Money? refund;
+
+  /// The provider's word: balance, card, original_form_of_payment,
+  /// voucher, arc_bsp_cash, awaiting_payment.
+  final String? refundTo;
+
+  /// Airline credits issued instead of, or beside, the refund.
+  final int credits;
+  final DateTime? expiresAt;
+  final DateTime? confirmedAt;
+  final bool test;
+
+  static CancelTerms? fromJson(Map<String, Object?> j) {
+    final id = j['cancellationId'];
+    if (id is! String || id.isEmpty) return null;
+    DateTime? at(String k) =>
+        j[k] is String ? DateTime.tryParse(j[k]! as String) : null;
+    return CancelTerms(
+      cancellationId: id,
+      refund: Money.fromJson(j['refund']),
+      refundTo: j['refundTo'] is String ? j['refundTo']! as String : null,
+      credits: j['credits'] is int ? j['credits']! as int : 0,
+      expiresAt: at('expiresAt'),
+      confirmedAt: at('confirmedAt'),
+      test: j['test'] == true,
+    );
+  }
+}
+
+/// Why a cancellation did not go through, in terms the Wallet can say.
+enum CancelTrouble {
+  /// Cancelling in the app is not open (switched off, or no provider).
+  off,
+
+  /// The order was made on another phone.
+  notYours,
+
+  /// The airline will not cancel it here.
+  refused,
+
+  /// The terms ran out: ask again.
+  expired,
+
+  /// Today's limit for this phone.
+  limit,
+
+  /// No answer; nothing was cancelled.
+  offline,
+
+  /// Confirm was sent but no answer came back: it may be cancelled.
+  unconfirmed,
+}
+
+class CancelRefused implements Exception {
+  const CancelRefused(this.trouble);
+  final CancelTrouble trouble;
+  @override
+  String toString() => 'CancelRefused($trouble)';
+}
+
 /// The travel supply as the app sees it; the server's in the app, a fake in
 /// tests.
 abstract interface class FlightSupply {
@@ -456,6 +537,12 @@ abstract interface class FlightSupply {
     FlightOffer offer,
     List<FlightPassenger> passengers,
   );
+
+  /// The airline's terms for cancelling [order]; nothing is cancelled.
+  Future<CancelTerms> cancelTerms(BookingOrder order);
+
+  /// Cancels [order] on the terms [cancellationId] named.
+  Future<CancelTerms> cancel(BookingOrder order, String cancellationId);
 }
 
 /// Set at start when the server has flights on (main.dart); null otherwise,
@@ -549,6 +636,57 @@ class ServerFlightSupply implements FlightSupply {
       total: Money.fromJson(j['total']) ?? offer.total,
       offer: FlightOffer.fromJson(j['offer']) ?? offer,
       test: j['test'] == true,
+      cancelToken: j['cancelToken'] is String
+          ? j['cancelToken']! as String
+          : '',
     );
   }
+
+  Future<CancelTerms> _cancelPost(
+    String path,
+    Map<String, Object?> body, {
+    required bool confirming,
+  }) async {
+    Map<String, Object?> j;
+    try {
+      j = await worker.post(path, body);
+    } on WorkerRefused catch (e) {
+      final trouble = switch (e.detail) {
+        'travel-off' || 'not-configured' || 'booking-off' => CancelTrouble.off,
+        'not-your-booking' => CancelTrouble.notYours,
+        'cancel-refused' || 'bad-travel' => CancelTrouble.refused,
+        'cancel-expired' => CancelTrouble.expired,
+        'daily-cap' || 'install-cap' || 'address-cap' => CancelTrouble.limit,
+        _ => CancelTrouble.offline,
+      };
+      // Lost on the way back while confirming: it may be cancelled.
+      throw CancelRefused(
+        confirming && trouble == CancelTrouble.offline
+            ? CancelTrouble.unconfirmed
+            : trouble,
+      );
+    }
+    final terms = CancelTerms.fromJson(j);
+    if (terms == null || (confirming && terms.confirmedAt == null)) {
+      throw CancelRefused(
+        confirming ? CancelTrouble.unconfirmed : CancelTrouble.offline,
+      );
+    }
+    return terms;
+  }
+
+  @override
+  Future<CancelTerms> cancelTerms(BookingOrder order) => _cancelPost(
+    '/v1/travel/flights/cancel',
+    {'orderId': order.orderId, 'token': order.token},
+    confirming: false,
+  );
+
+  @override
+  Future<CancelTerms> cancel(BookingOrder order, String cancellationId) =>
+      _cancelPost('/v1/travel/flights/cancel/confirm', {
+        'orderId': order.orderId,
+        'token': order.token,
+        'cancellationId': cancellationId,
+      }, confirming: true);
 }

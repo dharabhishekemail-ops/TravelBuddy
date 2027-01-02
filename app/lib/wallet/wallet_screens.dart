@@ -22,6 +22,7 @@ import '../trips/models.dart';
 import '../widgets/run_safely.dart';
 import '../widgets/tb_notice.dart';
 import '../widgets/tb_rows.dart';
+import 'booking_cancel.dart';
 import 'wallet_book.dart';
 
 /// Today's date on the phone; tests set it.
@@ -80,6 +81,11 @@ class _StatusChip extends StatelessWidget {
       WalletStatus.expired => (l.walletStatusExpired, c.error, c.onError),
       WalletStatus.used => (
         l.walletStatusUsed,
+        c.surfaceContainerHighest,
+        c.onSurfaceVariant,
+      ),
+      WalletStatus.cancelled => (
+        l.walletStatusCancelled,
         c.surfaceContainerHighest,
         c.onSurfaceVariant,
       ),
@@ -163,7 +169,9 @@ class WalletScreen extends StatelessWidget {
           ready.add(i);
         case WalletStatus.upcoming:
           upcoming.add(i);
-        case WalletStatus.expired || WalletStatus.used:
+        case WalletStatus.expired ||
+            WalletStatus.used ||
+            WalletStatus.cancelled:
           past.add(i);
       }
     }
@@ -360,6 +368,12 @@ class WalletItemView extends StatelessWidget {
         c.onSurfaceVariant,
         Icons.check_circle_outline,
       ),
+      WalletStatus.cancelled => (
+        l.walletCancelledBanner(_date(context, item.cancelledOn!)),
+        c.surfaceContainerHighest,
+        c.onSurfaceVariant,
+        Icons.event_busy_outlined,
+      ),
       WalletStatus.valid => null,
     };
     return Scaffold(
@@ -495,8 +509,10 @@ class WalletItemView extends StatelessWidget {
                   style: theme.textTheme.bodyLarge,
                 ),
               ),
-            // An expired item cannot be used, so it is not marked used.
-            if (status != WalletStatus.expired) ...[
+            // An expired or cancelled item cannot be used, so it is not
+            // marked used.
+            if (status != WalletStatus.expired &&
+                status != WalletStatus.cancelled) ...[
               const SizedBox(height: TbSpace.section),
               OutlinedButton.icon(
                 key: const Key('wallet-mark-used'),
@@ -510,6 +526,14 @@ class WalletItemView extends StatelessWidget {
                   }),
                 ),
               ),
+            ],
+            // A booking made in TravelBuddy is cancelled through the
+            // provider, on its terms (AGT-05).
+            if (item.order != null &&
+                status != WalletStatus.cancelled &&
+                status != WalletStatus.expired) ...[
+              const SizedBox(height: TbSpace.gap),
+              CancelBookingButton(key: Key('cancel-${item.id}'), item: item),
             ],
           ],
         ),

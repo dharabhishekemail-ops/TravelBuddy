@@ -3909,5 +3909,113 @@
         "type": "String"
       }
     }
+  },
+  "walletCancelBooking": "Cancel booking",
+  "@walletCancelBooking": {
+    "description": "Button on a booking made in the app, and the confirm button in the cancel dialog."
+  },
+  "walletCancelTitle": "Cancel this booking?",
+  "@walletCancelTitle": {
+    "description": "Title of the dialog showing the airline's cancellation terms."
+  },
+  "walletCancelRefund": "The airline refunds {amount}.",
+  "@walletCancelRefund": {
+    "description": "In the cancel dialog. {amount} is a price with currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCancelNoRefund": "This fare has no refund.",
+  "@walletCancelNoRefund": {
+    "description": "In the cancel dialog when the airline refunds nothing."
+  },
+  "walletCancelRefundUnknown": "The airline has not said how much it refunds.",
+  "@walletCancelRefundUnknown": {
+    "description": "In the cancel dialog when the refund amount is unknown."
+  },
+  "walletCancelToPayment": "It goes back to the way the booking was paid.",
+  "@walletCancelToPayment": {
+    "description": "Where the refund goes: the card or account that paid."
+  },
+  "walletCancelToVoucher": "It comes as an airline voucher, not money.",
+  "@walletCancelToVoucher": {
+    "description": "Where the refund goes: a voucher."
+  },
+  "walletCancelCredits": "The airline also issues credit for a later flight.",
+  "@walletCancelCredits": {
+    "description": "In the cancel dialog when airline credits are issued."
+  },
+  "walletCancelUntil": "These terms hold until {time}.",
+  "@walletCancelUntil": {
+    "description": "In the cancel dialog. {time} is a date and time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCancelTest": "Test booking: nobody paid, so no money moves.",
+  "@walletCancelTest": {
+    "description": "In the cancel dialog for a booking made in test mode."
+  },
+  "walletCancelKeep": "Keep booking",
+  "@walletCancelKeep": {
+    "description": "Dialog button that closes without cancelling."
+  },
+  "walletCancelled": "Booking cancelled.",
+  "@walletCancelled": {
+    "description": "Shown briefly after the airline confirmed the cancellation."
+  },
+  "walletCancelledNote": "Cancelled with the airline. Refund: {amount}",
+  "@walletCancelledNote": {
+    "description": "Added to the booking's notes after cancelling. {amount} is a price, or a dash when none.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletStatusCancelled": "Cancelled",
+  "@walletStatusCancelled": {
+    "description": "Status badge of a cancelled booking."
+  },
+  "walletCancelledBanner": "Cancelled with the airline on {date}.",
+  "@walletCancelledBanner": {
+    "description": "Banner on a cancelled booking. {date} is a date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCancelNotYours": "This booking was made on another phone. Cancel it with the airline, using the reference.",
+  "@walletCancelNotYours": {
+    "description": "The server refused: the booking belongs to another phone."
+  },
+  "walletCancelRefused": "The airline cannot cancel it here. Contact the airline with the reference.",
+  "@walletCancelRefused": {
+    "description": "The airline refused to cancel through the app."
+  },
+  "walletCancelExpired": "Those terms ran out. Ask again for the current terms.",
+  "@walletCancelExpired": {
+    "description": "The cancellation terms expired before confirming."
+  },
+  "walletCancelOffline": "No answer from the airline. Nothing was cancelled; try again.",
+  "@walletCancelOffline": {
+    "description": "No network or no answer while asking."
+  },
+  "walletCancelUnconfirmed": "The answer was lost on the way. Check your email before trying again: the booking may be cancelled.",
+  "@walletCancelUnconfirmed": {
+    "description": "The confirm was sent but no answer came."
+  },
+  "walletCancelLimit": "This phone has asked too often today. Try again tomorrow.",
+  "@walletCancelLimit": {
+    "description": "Daily limit reached."
+  },
+  "walletCancelOff": "Cancelling in TravelBuddy is not open right now. Contact the airline with the reference.",
+  "@walletCancelOff": {
+    "description": "Cancelling is switched off."
   }
 }

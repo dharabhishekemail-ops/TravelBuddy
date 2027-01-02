@@ -465,6 +465,12 @@ void main() {
       'medication/medication_screens.dart': ['savePlan'],
       // Housekeeping of the traveler's own trip editor before a save.
       'trips/trip_editor.dart': ['ensureSelf'],
+      // AGT-04/05: the provider's order, kept on the booking item that
+      // wallet.save made, and a cancellation the airline confirmed.  Both
+      // come only from the provider's answer to the traveler's own tap;
+      // Lina never books or cancels (money), so they have no action.
+      'travel/flight_screens.dart': ['save'],
+      'wallet/booking_cancel.dart': ['save'],
     };
     const mutators = [
       'createTrip',
@@ -510,7 +516,7 @@ void main() {
 
     test('screens change data only through actions', () {
       final pattern = RegExp(
-        r'\b(?:book|settings|medication|cards|profile|guide|wallet|trips|childCards)\s*\.\s*'
+        r'\b(?:book|settings|medication|cards|profile|guide|wallet|trips|childCards)!?\s*\.\s*'
         '(${mutators.join('|')})'
         r'\s*\(',
       );

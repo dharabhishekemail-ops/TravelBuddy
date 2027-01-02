@@ -12,7 +12,40 @@ enum WalletKind { ticket, pass, booking, document }
 
 /// Where an item stands on a given day (WAL-06).  Never "valid" once its last
 /// day has passed (WAL-03).
-enum WalletStatus { valid, upcoming, expired, used }
+enum WalletStatus { valid, upcoming, expired, used, cancelled }
+
+/// A booking made in TravelBuddy (AGT-04, AGT-05): the provider's order and
+/// the cancel token the server signed for this phone, so only this phone can
+/// ask to cancel it.  Kept with the item; never given to Lina.
+class BookingOrder {
+  const BookingOrder({
+    required this.orderId,
+    required this.token,
+    this.test = false,
+  });
+
+  final String orderId;
+  final String token;
+
+  /// Made with the provider's test token: nobody paid for it.
+  final bool test;
+
+  Map<String, Object?> toJson() => {
+    'orderId': orderId,
+    'token': token,
+    'test': test,
+  };
+
+  static BookingOrder? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final id = j['orderId'];
+    final token = j['token'];
+    if (id is! String || id.isEmpty || token is! String || token.isEmpty) {
+      return null;
+    }
+    return BookingOrder(orderId: id, token: token, test: j['test'] == true);
+  }
+}
 
 /// A ticket, pass, booking or document kept on this phone (WAL-01): the
 /// original photo unchanged, and the details the traveler entered or
@@ -29,6 +62,8 @@ class WalletItem {
     this.used = false,
     this.notes = '',
     this.photo,
+    this.order,
+    this.cancelledOn,
   });
 
   final String id;
@@ -50,10 +85,36 @@ class WalletItem {
   /// File name of the original photo, if any.
   final String? photo;
 
+  /// The provider's order, for a booking made in TravelBuddy.
+  final BookingOrder? order;
+
+  /// The day the booking was cancelled with the provider (AGT-05).
+  final CalendarDate? cancelledOn;
+
+  /// The same item with [order], [cancelledOn] or [notes] changed.
+  WalletItem withBooking({
+    BookingOrder? order,
+    CalendarDate? cancelledOn,
+    String? notes,
+  }) => WalletItem(
+    id: id,
+    kind: kind,
+    title: title,
+    holder: holder,
+    validFrom: validFrom,
+    validUntil: validUntil,
+    used: used,
+    notes: notes ?? this.notes,
+    photo: photo,
+    order: order ?? this.order,
+    cancelledOn: cancelledOn ?? this.cancelledOn,
+  );
+
   /// Its standing on [today] (the phone's date).
   WalletStatus statusOn(CalendarDate today) {
     final until = validUntil;
     final from = validFrom;
+    if (cancelledOn != null) return WalletStatus.cancelled;
     if (until != null && today > until) return WalletStatus.expired;
     if (used) return WalletStatus.used;
     if (from != null && today < from) return WalletStatus.upcoming;
@@ -70,6 +131,8 @@ class WalletItem {
     'used': used,
     'notes': notes,
     'photo': photo,
+    'order': ?order?.toJson(),
+    'cancelledOn': ?cancelledOn?.toString(),
   };
 
   /// Every field is checked here, so a bad entry is set aside at start.
@@ -99,6 +162,8 @@ class WalletItem {
         final String p => photoName(p),
         _ => null,
       },
+      order: BookingOrder.fromJson(j['order']),
+      cancelledOn: date('cancelledOn'),
     );
   }
 }

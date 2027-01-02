@@ -2842,4 +2842,90 @@ class AppLocalizationsIt extends AppLocalizations {
   String familyFares(String name) {
     return 'Tariffe ridotte per bambini ed età gratuite cambiano secondo l\'operatore. $name indica una tariffa bambini come stima, a meno che ne mostri la fonte.';
   }
+
+  @override
+  String get walletCancelBooking => 'Annulla prenotazione';
+
+  @override
+  String get walletCancelTitle => 'Annullare questa prenotazione?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'La compagnia rimborsa $amount.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'Questa tariffa non è rimborsabile.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'La compagnia non ha detto quanto rimborsa.';
+
+  @override
+  String get walletCancelToPayment =>
+      'Torna al metodo con cui è stata pagata la prenotazione.';
+
+  @override
+  String get walletCancelToVoucher =>
+      'Arriva come voucher della compagnia, non in denaro.';
+
+  @override
+  String get walletCancelCredits =>
+      'La compagnia emette anche un credito per un volo futuro.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'Queste condizioni valgono fino al $time.';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'Prenotazione di prova: nessuno ha pagato, nessun denaro si muove.';
+
+  @override
+  String get walletCancelKeep => 'Tieni la prenotazione';
+
+  @override
+  String get walletCancelled => 'Prenotazione annullata.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'Annullata con la compagnia. Rimborso: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'Annullata';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'Annullata con la compagnia il $date.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'Questa prenotazione è stata fatta su un altro telefono. Annullala con la compagnia usando il codice.';
+
+  @override
+  String get walletCancelRefused =>
+      'La compagnia non può annullarla qui. Contatta la compagnia con il codice.';
+
+  @override
+  String get walletCancelExpired =>
+      'Queste condizioni sono scadute. Chiedi di nuovo quelle attuali.';
+
+  @override
+  String get walletCancelOffline =>
+      'Nessuna risposta dalla compagnia. Non è stato annullato nulla; riprova.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'La risposta si è persa per strada. Controlla la tua email prima di riprovare: la prenotazione potrebbe essere annullata.';
+
+  @override
+  String get walletCancelLimit =>
+      'Questo telefono ha chiesto troppe volte oggi. Riprova domani.';
+
+  @override
+  String get walletCancelOff =>
+      'L\'annullamento in TravelBuddy non è disponibile ora. Contatta la compagnia con il codice.';
 }

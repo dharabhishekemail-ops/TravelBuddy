@@ -2818,4 +2818,90 @@ class AppLocalizationsVi extends AppLocalizations {
   String familyFares(String name) {
     return 'Giá vé trẻ em và độ tuổi miễn phí khác nhau theo nhà khai thác. $name ghi giá vé trẻ em là ước tính trừ khi cô ấy đưa ra nguồn.';
   }
+
+  @override
+  String get walletCancelBooking => 'Hủy đặt chỗ';
+
+  @override
+  String get walletCancelTitle => 'Hủy đặt chỗ này?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'Hãng bay hoàn $amount.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'Giá vé này không được hoàn tiền.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'Hãng bay chưa cho biết hoàn bao nhiêu.';
+
+  @override
+  String get walletCancelToPayment =>
+      'Tiền sẽ trả về phương thức đã dùng để thanh toán.';
+
+  @override
+  String get walletCancelToVoucher =>
+      'Hoàn dưới dạng phiếu của hãng bay, không phải tiền.';
+
+  @override
+  String get walletCancelCredits =>
+      'Hãng bay cũng cấp tín dụng cho chuyến bay sau.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'Các điều kiện này có hiệu lực đến $time.';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'Đặt chỗ thử nghiệm: không ai trả tiền nên không có tiền di chuyển.';
+
+  @override
+  String get walletCancelKeep => 'Giữ đặt chỗ';
+
+  @override
+  String get walletCancelled => 'Đã hủy đặt chỗ.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'Đã hủy với hãng bay. Hoàn tiền: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'Đã hủy';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'Đã hủy với hãng bay ngày $date.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'Đặt chỗ này được thực hiện trên điện thoại khác. Hãy hủy với hãng bay bằng mã đặt chỗ.';
+
+  @override
+  String get walletCancelRefused =>
+      'Hãng bay không thể hủy tại đây. Hãy liên hệ hãng bay với mã đặt chỗ.';
+
+  @override
+  String get walletCancelExpired =>
+      'Các điều kiện đó đã hết hạn. Hãy hỏi lại điều kiện hiện tại.';
+
+  @override
+  String get walletCancelOffline =>
+      'Hãng bay không phản hồi. Chưa có gì bị hủy; hãy thử lại.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'Câu trả lời bị mất trên đường. Hãy kiểm tra email trước khi thử lại: đặt chỗ có thể đã bị hủy.';
+
+  @override
+  String get walletCancelLimit =>
+      'Điện thoại này đã hỏi quá nhiều lần hôm nay. Hãy thử lại vào ngày mai.';
+
+  @override
+  String get walletCancelOff =>
+      'Hiện chưa thể hủy trong TravelBuddy. Hãy liên hệ hãng bay với mã đặt chỗ.';
 }

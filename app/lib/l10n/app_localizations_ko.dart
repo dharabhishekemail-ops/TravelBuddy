@@ -2746,4 +2746,81 @@ class AppLocalizationsKo extends AppLocalizations {
   String familyFares(String name) {
     return '어린이 요금과 무료 나이는 운영사마다 다릅니다. $name은(는) 출처를 보여 주지 않는 한 어린이 요금을 추정치로 표시합니다.';
   }
+
+  @override
+  String get walletCancelBooking => '예약 취소';
+
+  @override
+  String get walletCancelTitle => '이 예약을 취소할까요?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return '항공사가 $amount을(를) 환불합니다.';
+  }
+
+  @override
+  String get walletCancelNoRefund => '이 운임은 환불되지 않습니다.';
+
+  @override
+  String get walletCancelRefundUnknown => '항공사가 환불 금액을 알려 주지 않았습니다.';
+
+  @override
+  String get walletCancelToPayment => '예약을 결제한 수단으로 환불됩니다.';
+
+  @override
+  String get walletCancelToVoucher => '현금이 아닌 항공사 바우처로 환불됩니다.';
+
+  @override
+  String get walletCancelCredits => '항공사가 나중 항공편에 쓸 크레딧도 발행합니다.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return '이 조건은 $time까지 유효합니다.';
+  }
+
+  @override
+  String get walletCancelTest => '테스트 예약: 아무도 결제하지 않아 돈이 움직이지 않습니다.';
+
+  @override
+  String get walletCancelKeep => '예약 유지';
+
+  @override
+  String get walletCancelled => '예약이 취소되었습니다.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return '항공사에서 취소됨. 환불: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => '취소됨';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return '$date에 항공사에서 취소됨.';
+  }
+
+  @override
+  String get walletCancelNotYours => '이 예약은 다른 휴대폰에서 했습니다. 예약 번호로 항공사에서 취소하세요.';
+
+  @override
+  String get walletCancelRefused =>
+      '항공사가 여기서는 취소할 수 없습니다. 예약 번호를 가지고 항공사에 문의하세요.';
+
+  @override
+  String get walletCancelExpired => '조건이 만료되었습니다. 현재 조건을 다시 요청하세요.';
+
+  @override
+  String get walletCancelOffline => '항공사 응답이 없습니다. 아무것도 취소되지 않았으니 다시 시도하세요.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      '응답이 도중에 사라졌습니다. 다시 시도하기 전에 이메일을 확인하세요. 예약이 취소되었을 수 있습니다.';
+
+  @override
+  String get walletCancelLimit => '이 휴대폰은 오늘 요청을 너무 많이 했습니다. 내일 다시 시도하세요.';
+
+  @override
+  String get walletCancelOff =>
+      '지금은 TravelBuddy에서 취소할 수 없습니다. 예약 번호를 가지고 항공사에 문의하세요.';
 }

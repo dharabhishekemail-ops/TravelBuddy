@@ -15,6 +15,8 @@ import 'package:travelbuddy/screens/trip_screen.dart' show openBookingLink;
 import 'package:travelbuddy/shell/home_shell.dart';
 import 'package:travelbuddy/travel/flight_screens.dart';
 import 'package:travelbuddy/travel/flights.dart';
+import 'package:travelbuddy/trips/models.dart';
+import 'package:travelbuddy/wallet/wallet_screens.dart';
 import 'package:travelbuddy/wallet/wallet_book.dart';
 
 import '../helpers.dart';
@@ -117,6 +119,11 @@ class FakeSupply implements FlightSupply {
   ];
   FlightTrouble? searchFails;
   FlightTrouble? bookFails;
+  CancelTrouble? termsFail;
+  CancelTrouble? cancelFails;
+  Money? refund = const Money('120.00', 'USD');
+  final cancelled = <String>[];
+  final asked = <String>[];
   String? priceNow;
   final searches = <FlightSearch>[];
   final booked = <(FlightOffer, List<FlightPassenger>)>[];
@@ -185,9 +192,39 @@ class FakeSupply implements FlightSupply {
     booked.add((o, p));
     return FlightBooking(
       reference: 'RZPNX8',
-      orderId: 'ord_1',
+      orderId: 'ord_0000TEST',
       total: o.total,
       offer: o,
+      test: test,
+      cancelToken: 'tok-for-this-phone',
+    );
+  }
+
+  @override
+  Future<CancelTerms> cancelTerms(BookingOrder order) async {
+    asked.add(order.orderId);
+    if (termsFail case final t?) throw CancelRefused(t);
+    if (order.token != 'tok-for-this-phone') {
+      throw const CancelRefused(CancelTrouble.notYours);
+    }
+    return CancelTerms(
+      cancellationId: 'ore_1',
+      refund: refund,
+      refundTo: 'balance',
+      expiresAt: DateTime.utc(2027, 1, 3, 10),
+      test: test,
+    );
+  }
+
+  @override
+  Future<CancelTerms> cancel(BookingOrder order, String id) async {
+    if (cancelFails case final t?) throw CancelRefused(t);
+    cancelled.add(order.orderId);
+    return CancelTerms(
+      cancellationId: id,
+      refund: refund,
+      refundTo: 'balance',
+      confirmedAt: DateTime.utc(2027, 1, 2, 12),
       test: test,
     );
   }
@@ -420,6 +457,10 @@ void main() {
       expect(item.notes, contains('Booking reference: RZPNX8'));
       expect(item.notes, contains('ZZ100 DAC'));
       expect(item.notes, contains('Test booking'));
+      // The order stays with the item, so this phone can cancel it later.
+      expect(item.order?.orderId, 'ord_0000TEST');
+      expect(item.order?.token, 'tok-for-this-phone');
+      expect(item.order?.test, isTrue);
 
       // The reference copies; Done goes home.
       String? copied;
@@ -440,6 +481,211 @@ void main() {
       expect(find.byType(FlightBookedScreen), findsNothing);
     },
   );
+
+  group('cancel a booking from the Wallet (AGT-05)', () {
+    Future<(WalletBook, String)> booked(WidgetTester tester) async {
+      // Settings first: they start from empty storage.
+      final settings = await freshSettings({'welcome.seen': true});
+      final wallet = await WalletBook.load(photos: MemoryPhotos());
+      final id = wallet.newId();
+      await wallet.save(
+        WalletItem(
+          id: id,
+          kind: WalletKind.booking,
+          title: 'Flight Dhaka to Moscow',
+          validFrom: CalendarDate.fromDateTime(
+            DateTime.now().add(const Duration(days: 14)),
+          ),
+          notes: 'Booking reference: RZPNX8',
+          order: const BookingOrder(
+            orderId: 'ord_0000TEST',
+            token: 'tok-for-this-phone',
+            test: true,
+          ),
+        ),
+      );
+      phoneSurface(tester, height: 1400);
+      await tester.pumpWidget(
+        TravelBuddyApp(
+          settings: settings,
+          book: await currentBook(),
+          medication: await currentMedication(),
+          wallet: wallet,
+          home: WalletItemView(itemId: id),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return (wallet, id);
+    }
+
+    testWidgets('the airline\'s terms first; Keep changes nothing; Cancel '
+        'cancels once and the item says so', (tester) async {
+      final (wallet, id) = await booked(tester);
+      await scrollAndTap(tester, const Key('wallet-cancel'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('wallet-cancel-terms')), findsOneWidget);
+      expect(find.text(r'The airline refunds $120.00.'), findsOneWidget);
+      expect(
+        find.text('It goes back to the way the booking was paid.'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('wallet-cancel-until')), findsOneWidget);
+      expect(
+        find.text('Test booking: nobody paid, so no money moves.'),
+        findsOneWidget,
+      );
+      // Keep: nothing cancelled.
+      await tester.tap(find.byKey(const Key('wallet-cancel-keep')));
+      await tester.pumpAndSettle();
+      expect(supply.cancelled, isEmpty);
+      expect(wallet.item(id)!.cancelledOn, isNull);
+
+      await scrollAndTap(tester, const Key('wallet-cancel'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('wallet-cancel-confirm')));
+      await tester.pumpAndSettle();
+      expect(supply.cancelled, ['ord_0000TEST']);
+      expect(find.text('Booking cancelled.'), findsOneWidget);
+      final item = wallet.item(id)!;
+      expect(item.cancelledOn, isNotNull);
+      expect(
+        item.notes,
+        endsWith(r'Cancelled with the airline. Refund: $120.00'),
+      );
+      expect(
+        item.statusOn(CalendarDate.fromDateTime(DateTime.now())),
+        WalletStatus.cancelled,
+      );
+      // The page shows it cancelled; no second cancel and no "mark used".
+      expect(find.text('Cancelled'), findsWidgets);
+      expect(find.textContaining('Cancelled with the airline on'), findsOne);
+      expect(find.byKey(const Key('wallet-cancel')), findsNothing);
+      expect(find.byKey(const Key('wallet-mark-used')), findsNothing);
+      // Kept across a restart, with its order.
+      final again = await WalletBook.load(photos: MemoryPhotos());
+      expect(again.item(id)!.cancelledOn, item.cancelledOn);
+      expect(again.item(id)!.order?.orderId, 'ord_0000TEST');
+    });
+
+    testWidgets('a fare with no refund says so, never a made-up figure', (
+      tester,
+    ) async {
+      supply.refund = const Money('0.00', 'USD');
+      await booked(tester);
+      await scrollAndTap(tester, const Key('wallet-cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('This fare has no refund.'), findsOneWidget);
+      expect(find.byKey(const Key('wallet-cancel-to')), findsNothing);
+      await tester.tap(find.byKey(const Key('wallet-cancel-keep')));
+      await tester.pumpAndSettle();
+      supply.refund = null;
+      await scrollAndTap(tester, const Key('wallet-cancel'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('The airline has not said how much it refunds.'),
+        findsOneWidget,
+      );
+    });
+
+    for (final (step, trouble, text) in [
+      (
+        'asking',
+        CancelTrouble.notYours,
+        'This booking was made on another phone.',
+      ),
+      ('asking', CancelTrouble.refused, 'The airline cannot cancel it here.'),
+      ('asking', CancelTrouble.offline, 'Nothing was cancelled; try again.'),
+      ('asking', CancelTrouble.limit, 'asked too often today'),
+      ('confirming', CancelTrouble.expired, 'Those terms ran out.'),
+      (
+        'confirming',
+        CancelTrouble.unconfirmed,
+        'Check your email before trying again',
+      ),
+    ]) {
+      testWidgets('$trouble while $step: said plainly, item unchanged', (
+        tester,
+      ) async {
+        if (step == 'asking') {
+          supply.termsFail = trouble;
+        } else {
+          supply.cancelFails = trouble;
+        }
+        final (wallet, id) = await booked(tester);
+        await scrollAndTap(tester, const Key('wallet-cancel'));
+        await tester.pumpAndSettle();
+        if (step == 'confirming') {
+          await tester.tap(find.byKey(const Key('wallet-cancel-confirm')));
+          await tester.pumpAndSettle();
+        }
+        expect(find.byKey(const Key('wallet-cancel-trouble')), findsOneWidget);
+        expect(find.textContaining(text), findsOneWidget);
+        expect(wallet.item(id)!.cancelledOn, isNull);
+        expect(supply.cancelled, isEmpty);
+        // The button is there to try again.
+        expect(find.byKey(const Key('wallet-cancel')), findsOneWidget);
+      });
+    }
+
+    testWidgets('without the server\'s travel supply: contact the airline', (
+      tester,
+    ) async {
+      flightSupply = null;
+      await booked(tester);
+      await scrollAndTap(tester, const Key('wallet-cancel'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Contact the airline with the reference'),
+        findsOneWidget,
+      );
+    });
+
+    for (final loc in ['de', 'ar', 'ru']) {
+      testWidgets('the terms fit 320 points at 200 % text ($loc)', (
+        tester,
+      ) async {
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final settings = await freshSettings({
+          'welcome.seen': true,
+          'settings.locale': loc,
+        });
+        final wallet = await WalletBook.load(photos: MemoryPhotos());
+        final id = wallet.newId();
+        await wallet.save(
+          WalletItem(
+            id: id,
+            kind: WalletKind.booking,
+            title: 'Flight',
+            order: const BookingOrder(
+              orderId: 'ord_0000TEST',
+              token: 'tok-for-this-phone',
+            ),
+          ),
+        );
+        phoneSurface(tester, width: 320);
+        supply.termsFail = null;
+        await tester.pumpWidget(
+          TravelBuddyApp(
+            settings: settings,
+            book: await currentBook(),
+            medication: await currentMedication(),
+            wallet: wallet,
+            home: WalletItemView(itemId: id),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await scrollAndTap(tester, const Key('wallet-cancel'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.byKey(const Key('wallet-cancel-terms')), findsOneWidget);
+        expect(find.byKey(const Key('wallet-cancel-confirm')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('wallet-cancel-keep')));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 
   testWidgets(
     'a re-priced fare is shown old and new before booking; a gone fare sends back to search',

@@ -2830,4 +2830,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String familyFares(String name) {
     return 'Child fares and free ages differ by operator. $name marks a child fare as an estimate unless she shows its source.';
   }
+
+  @override
+  String get walletCancelBooking => 'Cancel booking';
+
+  @override
+  String get walletCancelTitle => 'Cancel this booking?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'The airline refunds $amount.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'This fare has no refund.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'The airline has not said how much it refunds.';
+
+  @override
+  String get walletCancelToPayment =>
+      'It goes back to the way the booking was paid.';
+
+  @override
+  String get walletCancelToVoucher =>
+      'It comes as an airline voucher, not money.';
+
+  @override
+  String get walletCancelCredits =>
+      'The airline also issues credit for a later flight.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'These terms hold until $time.';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'Test booking: nobody paid, so no money moves.';
+
+  @override
+  String get walletCancelKeep => 'Keep booking';
+
+  @override
+  String get walletCancelled => 'Booking cancelled.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'Cancelled with the airline. Refund: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'Cancelled';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'Cancelled with the airline on $date.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'This booking was made on another phone. Cancel it with the airline, using the reference.';
+
+  @override
+  String get walletCancelRefused =>
+      'The airline cannot cancel it here. Contact the airline with the reference.';
+
+  @override
+  String get walletCancelExpired =>
+      'Those terms ran out. Ask again for the current terms.';
+
+  @override
+  String get walletCancelOffline =>
+      'No answer from the airline. Nothing was cancelled; try again.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'The answer was lost on the way. Check your email before trying again: the booking may be cancelled.';
+
+  @override
+  String get walletCancelLimit =>
+      'This phone has asked too often today. Try again tomorrow.';
+
+  @override
+  String get walletCancelOff =>
+      'Cancelling in TravelBuddy is not open right now. Contact the airline with the reference.';
 }

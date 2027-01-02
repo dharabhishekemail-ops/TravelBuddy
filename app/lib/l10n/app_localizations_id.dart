@@ -2829,4 +2829,89 @@ class AppLocalizationsId extends AppLocalizations {
   String familyFares(String name) {
     return 'Tarif anak dan usia gratis berbeda per operator. $name menandai tarif anak sebagai perkiraan kecuali ia menunjukkan sumbernya.';
   }
+
+  @override
+  String get walletCancelBooking => 'Batalkan pemesanan';
+
+  @override
+  String get walletCancelTitle => 'Batalkan pemesanan ini?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'Maskapai mengembalikan $amount.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'Tarif ini tidak dapat dikembalikan.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'Maskapai belum menyebut berapa yang dikembalikan.';
+
+  @override
+  String get walletCancelToPayment => 'Dana kembali ke cara pemesanan dibayar.';
+
+  @override
+  String get walletCancelToVoucher =>
+      'Dana datang sebagai voucher maskapai, bukan uang.';
+
+  @override
+  String get walletCancelCredits =>
+      'Maskapai juga memberi kredit untuk penerbangan berikutnya.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'Ketentuan ini berlaku sampai $time.';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'Pemesanan uji: tidak ada yang membayar, jadi tidak ada uang yang berpindah.';
+
+  @override
+  String get walletCancelKeep => 'Pertahankan pemesanan';
+
+  @override
+  String get walletCancelled => 'Pemesanan dibatalkan.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'Dibatalkan di maskapai. Pengembalian: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'Dibatalkan';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'Dibatalkan di maskapai pada $date.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'Pemesanan ini dibuat di ponsel lain. Batalkan di maskapai dengan kode pemesanan.';
+
+  @override
+  String get walletCancelRefused =>
+      'Maskapai tidak bisa membatalkannya di sini. Hubungi maskapai dengan kode pemesanan.';
+
+  @override
+  String get walletCancelExpired =>
+      'Ketentuan itu sudah kedaluwarsa. Minta ketentuan terbaru lagi.';
+
+  @override
+  String get walletCancelOffline =>
+      'Maskapai tidak menjawab. Tidak ada yang dibatalkan; coba lagi.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'Jawaban hilang di jalan. Periksa email sebelum mencoba lagi: pemesanan mungkin sudah dibatalkan.';
+
+  @override
+  String get walletCancelLimit =>
+      'Ponsel ini sudah terlalu sering meminta hari ini. Coba lagi besok.';
+
+  @override
+  String get walletCancelOff =>
+      'Pembatalan di TravelBuddy belum tersedia saat ini. Hubungi maskapai dengan kode pemesanan.';
 }

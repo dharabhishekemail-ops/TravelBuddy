@@ -2848,4 +2848,90 @@ class AppLocalizationsDe extends AppLocalizations {
   String familyFares(String name) {
     return 'Kinderpreise und Freialter sind je nach Betreiber verschieden. $name kennzeichnet einen Kinderpreis als Schätzung, wenn sie keine Quelle zeigt.';
   }
+
+  @override
+  String get walletCancelBooking => 'Buchung stornieren';
+
+  @override
+  String get walletCancelTitle => 'Diese Buchung stornieren?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'Die Airline erstattet $amount.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'Dieser Tarif wird nicht erstattet.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'Die Airline hat nicht gesagt, wie viel sie erstattet.';
+
+  @override
+  String get walletCancelToPayment =>
+      'Das Geld geht an das Zahlungsmittel der Buchung zurück.';
+
+  @override
+  String get walletCancelToVoucher =>
+      'Es kommt als Gutschein der Airline, nicht als Geld.';
+
+  @override
+  String get walletCancelCredits =>
+      'Die Airline gibt zusätzlich ein Guthaben für einen späteren Flug.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'Diese Bedingungen gelten bis $time.';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'Testbuchung: Niemand hat bezahlt, es fließt kein Geld.';
+
+  @override
+  String get walletCancelKeep => 'Buchung behalten';
+
+  @override
+  String get walletCancelled => 'Buchung storniert.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'Bei der Airline storniert. Erstattung: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'Storniert';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'Am $date bei der Airline storniert.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'Diese Buchung wurde auf einem anderen Telefon gemacht. Storniere sie bei der Airline mit der Buchungsnummer.';
+
+  @override
+  String get walletCancelRefused =>
+      'Die Airline kann sie hier nicht stornieren. Wende dich mit der Buchungsnummer an die Airline.';
+
+  @override
+  String get walletCancelExpired =>
+      'Diese Bedingungen sind abgelaufen. Frag erneut nach den aktuellen.';
+
+  @override
+  String get walletCancelOffline =>
+      'Keine Antwort von der Airline. Nichts wurde storniert; versuche es noch einmal.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'Die Antwort ging unterwegs verloren. Prüfe deine E-Mails, bevor du es erneut versuchst: Die Buchung ist vielleicht storniert.';
+
+  @override
+  String get walletCancelLimit =>
+      'Dieses Telefon hat heute zu oft gefragt. Versuche es morgen wieder.';
+
+  @override
+  String get walletCancelOff =>
+      'Stornieren in TravelBuddy ist gerade nicht möglich. Wende dich mit der Buchungsnummer an die Airline.';
 }

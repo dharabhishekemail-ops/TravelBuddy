@@ -2860,4 +2860,87 @@ class AppLocalizationsAr extends AppLocalizations {
   String familyFares(String name) {
     return 'تختلف أسعار الأطفال وأعمار الإعفاء حسب المشغّل. تعرض $name سعر الطفل على أنه تقدير ما لم تُظهر مصدره.';
   }
+
+  @override
+  String get walletCancelBooking => 'إلغاء الحجز';
+
+  @override
+  String get walletCancelTitle => 'هل تريد إلغاء هذا الحجز؟';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'تستردّ شركة الطيران $amount.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'هذه الأجرة غير قابلة للاسترداد.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'لم تذكر شركة الطيران قيمة الاسترداد.';
+
+  @override
+  String get walletCancelToPayment =>
+      'يعود المبلغ إلى وسيلة الدفع التي دُفع بها الحجز.';
+
+  @override
+  String get walletCancelToVoucher => 'يأتي كقسيمة من شركة الطيران، لا كمال.';
+
+  @override
+  String get walletCancelCredits =>
+      'تُصدر شركة الطيران أيضًا رصيدًا لرحلة لاحقة.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'هذه الشروط سارية حتى $time.';
+  }
+
+  @override
+  String get walletCancelTest => 'حجز تجريبي: لم يدفع أحد، فلا تنتقل أي أموال.';
+
+  @override
+  String get walletCancelKeep => 'الإبقاء على الحجز';
+
+  @override
+  String get walletCancelled => 'أُلغي الحجز.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'أُلغي لدى شركة الطيران. الاسترداد: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'ملغى';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return 'أُلغي لدى شركة الطيران في $date.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'تمّ هذا الحجز على هاتف آخر. ألغِه لدى شركة الطيران باستخدام رقم الحجز.';
+
+  @override
+  String get walletCancelRefused =>
+      'لا تستطيع شركة الطيران إلغاءه هنا. تواصل معها برقم الحجز.';
+
+  @override
+  String get walletCancelExpired =>
+      'انتهت صلاحية تلك الشروط. اطلب الشروط الحالية مرة أخرى.';
+
+  @override
+  String get walletCancelOffline =>
+      'لا ردّ من شركة الطيران. لم يُلغَ شيء؛ حاول مرة أخرى.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'ضاع الرد في الطريق. تحقّق من بريدك قبل المحاولة مجددًا: ربما أُلغي الحجز.';
+
+  @override
+  String get walletCancelLimit => 'طلب هذا الهاتف مرات كثيرة اليوم. حاول غدًا.';
+
+  @override
+  String get walletCancelOff =>
+      'الإلغاء في TravelBuddy غير متاح الآن. تواصل مع شركة الطيران برقم الحجز.';
 }

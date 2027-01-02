@@ -2710,6 +2710,80 @@ class AppLocalizationsZh extends AppLocalizations {
   String familyFares(String name) {
     return '儿童票价和免票年龄因运营方而异。除非$name给出来源，否则她会把儿童票价标为估计。';
   }
+
+  @override
+  String get walletCancelBooking => '取消预订';
+
+  @override
+  String get walletCancelTitle => '取消这个预订？';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return '航空公司退款$amount。';
+  }
+
+  @override
+  String get walletCancelNoRefund => '此票价不退款。';
+
+  @override
+  String get walletCancelRefundUnknown => '航空公司尚未说明退款金额。';
+
+  @override
+  String get walletCancelToPayment => '退回到预订时的付款方式。';
+
+  @override
+  String get walletCancelToVoucher => '以航空公司代金券形式退回，而不是现金。';
+
+  @override
+  String get walletCancelCredits => '航空公司还会发放可用于以后航班的额度。';
+
+  @override
+  String walletCancelUntil(String time) {
+    return '这些条件有效至$time。';
+  }
+
+  @override
+  String get walletCancelTest => '测试预订：没有人付款，因此不会有资金变动。';
+
+  @override
+  String get walletCancelKeep => '保留预订';
+
+  @override
+  String get walletCancelled => '预订已取消。';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return '已在航空公司取消。退款：$amount';
+  }
+
+  @override
+  String get walletStatusCancelled => '已取消';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return '已于$date在航空公司取消。';
+  }
+
+  @override
+  String get walletCancelNotYours => '此预订是在另一部手机上完成的。请凭预订编号向航空公司取消。';
+
+  @override
+  String get walletCancelRefused => '航空公司无法在这里取消。请凭预订编号联系航空公司。';
+
+  @override
+  String get walletCancelExpired => '这些条件已过期。请重新查询当前条件。';
+
+  @override
+  String get walletCancelOffline => '航空公司没有响应。没有取消任何内容，请重试。';
+
+  @override
+  String get walletCancelUnconfirmed => '回复在途中丢失。重试前请先查看邮件：预订可能已被取消。';
+
+  @override
+  String get walletCancelLimit => '此手机今天请求次数过多。请明天再试。';
+
+  @override
+  String get walletCancelOff => '目前无法在 TravelBuddy 中取消。请凭预订编号联系航空公司。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5417,4 +5491,78 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String familyFares(String name) {
     return '兒童票價和免票年齡因營運者而異。除非$name給出來源，否則她會把兒童票價標為估計。';
   }
+
+  @override
+  String get walletCancelBooking => '取消訂位';
+
+  @override
+  String get walletCancelTitle => '取消這個訂位？';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return '航空公司退款$amount。';
+  }
+
+  @override
+  String get walletCancelNoRefund => '此票價不退款。';
+
+  @override
+  String get walletCancelRefundUnknown => '航空公司尚未說明退款金額。';
+
+  @override
+  String get walletCancelToPayment => '退回訂位時的付款方式。';
+
+  @override
+  String get walletCancelToVoucher => '以航空公司抵用券退回，而不是現金。';
+
+  @override
+  String get walletCancelCredits => '航空公司還會發放可用於之後航班的額度。';
+
+  @override
+  String walletCancelUntil(String time) {
+    return '這些條件有效至$time。';
+  }
+
+  @override
+  String get walletCancelTest => '測試訂位：沒有人付款，因此不會有金流。';
+
+  @override
+  String get walletCancelKeep => '保留訂位';
+
+  @override
+  String get walletCancelled => '訂位已取消。';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return '已在航空公司取消。退款：$amount';
+  }
+
+  @override
+  String get walletStatusCancelled => '已取消';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return '已於$date在航空公司取消。';
+  }
+
+  @override
+  String get walletCancelNotYours => '此訂位是在另一支手機上完成的。請憑訂位代號向航空公司取消。';
+
+  @override
+  String get walletCancelRefused => '航空公司無法在這裡取消。請憑訂位代號聯絡航空公司。';
+
+  @override
+  String get walletCancelExpired => '這些條件已過期。請重新查詢目前的條件。';
+
+  @override
+  String get walletCancelOffline => '航空公司沒有回應。沒有取消任何內容，請再試一次。';
+
+  @override
+  String get walletCancelUnconfirmed => '回覆在途中遺失。重試前請先查看電子郵件：訂位可能已被取消。';
+
+  @override
+  String get walletCancelLimit => '此手機今天的請求次數過多。請明天再試。';
+
+  @override
+  String get walletCancelOff => '目前無法在 TravelBuddy 中取消。請憑訂位代號聯絡航空公司。';
 }

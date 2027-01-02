@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:travelbuddy/conversation/worker_client.dart';
 import 'package:travelbuddy/travel/flights.dart';
+import 'package:travelbuddy/wallet/wallet_book.dart' show BookingOrder;
 
 import '../helpers.dart';
 import 'flights_test.dart' show FakeSupply;
@@ -121,6 +122,7 @@ void main() {
           'total': {'amount': '320.00', 'currency': 'USD'},
           'offer': cheap,
           'test': true,
+          'cancelToken': 'signed-for-this-phone',
         },
       ),
     });
@@ -128,6 +130,7 @@ void main() {
     final b = await server.supply().book(offer, [traveler]);
     expect(b.reference, 'RZPNX8');
     expect(b.orderId, 'ord_1');
+    expect(b.cancelToken, 'signed-for-this-phone');
     expect(b.test, isTrue);
     final sent = server.calls.single.$2;
     expect(sent['offerId'], 'off_cheap');
@@ -135,6 +138,93 @@ void main() {
     expect(sent['currency'], 'USD');
     final p = (sent['passengers']! as List).single as Map;
     expect(p['givenName'] ?? p['given_name'], 'Nusrat');
+  });
+
+  group('cancelling (AGT-05)', () {
+    const order = BookingOrder(orderId: 'ord_1', token: 'tok');
+    final terms = {
+      'cancellationId': 'ore_1',
+      'refund': {'amount': '90.80', 'currency': 'GBP'},
+      'refundTo': 'balance',
+      'credits': 0,
+      'expiresAt': '2027-01-03T10:00:00Z',
+      'confirmedAt': null,
+      'test': true,
+    };
+
+    test(
+      'terms, then confirm: the order, its token and the terms named',
+      () async {
+        final server = TravelServer({
+          '/v1/travel/flights/cancel': (200, terms),
+          '/v1/travel/flights/cancel/confirm': (
+            200,
+            {...terms, 'confirmedAt': '2027-01-02T12:00:00Z'},
+          ),
+        });
+        final s = server.supply();
+        final t = await s.cancelTerms(order);
+        expect(t.cancellationId, 'ore_1');
+        expect(t.refund, const Money('90.80', 'GBP'));
+        expect(t.expiresAt, DateTime.utc(2027, 1, 3, 10));
+        expect(t.test, isTrue);
+        expect(server.calls.last.$2, {'orderId': 'ord_1', 'token': 'tok'});
+        final done = await s.cancel(order, t.cancellationId);
+        expect(done.confirmedAt, DateTime.utc(2027, 1, 2, 12));
+        expect(server.calls.last.$2, {
+          'orderId': 'ord_1',
+          'token': 'tok',
+          'cancellationId': 'ore_1',
+        });
+      },
+    );
+
+    test(
+      'a confirm without confirmedAt, or lost, may have cancelled it',
+      () async {
+        for (final answer in [
+          (200, terms),
+          (502, <String, Object?>{'error': 'travel-unavailable'}),
+        ]) {
+          final s = TravelServer({'/v1/travel/flights/cancel/confirm': answer})
+              .supply();
+          await expectLater(
+            s.cancel(order, 'ore_1'),
+            throwsA(
+              isA<CancelRefused>().having(
+                (e) => e.trouble,
+                'trouble',
+                CancelTrouble.unconfirmed,
+              ),
+            ),
+          );
+        }
+      },
+    );
+
+    test('every refusal becomes its own reason', () async {
+      final expected = {
+        'booking-off': CancelTrouble.off,
+        'travel-off': CancelTrouble.off,
+        'not-your-booking': CancelTrouble.notYours,
+        'cancel-refused': CancelTrouble.refused,
+        'cancel-expired': CancelTrouble.expired,
+        'install-cap': CancelTrouble.limit,
+        'travel-unavailable': CancelTrouble.offline,
+      };
+      for (final MapEntry(key: code, value: trouble) in expected.entries) {
+        final s = TravelServer({
+          '/v1/travel/flights/cancel': (409, {'error': code}),
+        }).supply();
+        await expectLater(
+          s.cancelTerms(order),
+          throwsA(
+            isA<CancelRefused>().having((e) => e.trouble, 'trouble', trouble),
+          ),
+          reason: code,
+        );
+      }
+    });
   });
 
   test(

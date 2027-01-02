@@ -1663,6 +1663,8 @@ List<AppAction> walletActions(
             notes: text('notes', old?.notes),
             photo:
                 shown ?? (a.has('photo') ? a.get<String>('photo') : old?.photo),
+            order: old?.order,
+            cancelledOn: old?.cancelledOn,
           ),
         );
         return ActionResult(
@@ -1697,6 +1699,8 @@ List<AppAction> walletActions(
             used: used,
             notes: old.notes,
             photo: old.photo,
+            order: old.order,
+            cancelledOn: old.cancelledOn,
           ),
         );
         return ActionResult(

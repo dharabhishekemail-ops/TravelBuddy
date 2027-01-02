@@ -4775,6 +4775,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Child fares and free ages differ by operator. {name} marks a child fare as an estimate unless she shows its source.'**
   String familyFares(String name);
+
+  /// Button on a booking made in the app, and the confirm button in the cancel dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get walletCancelBooking;
+
+  /// Title of the dialog showing the airline's cancellation terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get walletCancelTitle;
+
+  /// In the cancel dialog. {amount} is a price with currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The airline refunds {amount}.'**
+  String walletCancelRefund(String amount);
+
+  /// In the cancel dialog when the airline refunds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'This fare has no refund.'**
+  String get walletCancelNoRefund;
+
+  /// In the cancel dialog when the refund amount is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The airline has not said how much it refunds.'**
+  String get walletCancelRefundUnknown;
+
+  /// Where the refund goes: the card or account that paid.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes back to the way the booking was paid.'**
+  String get walletCancelToPayment;
+
+  /// Where the refund goes: a voucher.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes as an airline voucher, not money.'**
+  String get walletCancelToVoucher;
+
+  /// In the cancel dialog when airline credits are issued.
+  ///
+  /// In en, this message translates to:
+  /// **'The airline also issues credit for a later flight.'**
+  String get walletCancelCredits;
+
+  /// In the cancel dialog. {time} is a date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'These terms hold until {time}.'**
+  String walletCancelUntil(String time);
+
+  /// In the cancel dialog for a booking made in test mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Test booking: nobody paid, so no money moves.'**
+  String get walletCancelTest;
+
+  /// Dialog button that closes without cancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep booking'**
+  String get walletCancelKeep;
+
+  /// Shown briefly after the airline confirmed the cancellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled.'**
+  String get walletCancelled;
+
+  /// Added to the booking's notes after cancelling. {amount} is a price, or a dash when none.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled with the airline. Refund: {amount}'**
+  String walletCancelledNote(String amount);
+
+  /// Status badge of a cancelled booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get walletStatusCancelled;
+
+  /// Banner on a cancelled booking. {date} is a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled with the airline on {date}.'**
+  String walletCancelledBanner(String date);
+
+  /// The server refused: the booking belongs to another phone.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking was made on another phone. Cancel it with the airline, using the reference.'**
+  String get walletCancelNotYours;
+
+  /// The airline refused to cancel through the app.
+  ///
+  /// In en, this message translates to:
+  /// **'The airline cannot cancel it here. Contact the airline with the reference.'**
+  String get walletCancelRefused;
+
+  /// The cancellation terms expired before confirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Those terms ran out. Ask again for the current terms.'**
+  String get walletCancelExpired;
+
+  /// No network or no answer while asking.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the airline. Nothing was cancelled; try again.'**
+  String get walletCancelOffline;
+
+  /// The confirm was sent but no answer came.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer was lost on the way. Check your email before trying again: the booking may be cancelled.'**
+  String get walletCancelUnconfirmed;
+
+  /// Daily limit reached.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has asked too often today. Try again tomorrow.'**
+  String get walletCancelLimit;
+
+  /// Cancelling is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling in TravelBuddy is not open right now. Contact the airline with the reference.'**
+  String get walletCancelOff;
 }
 
 class _AppLocalizationsDelegate

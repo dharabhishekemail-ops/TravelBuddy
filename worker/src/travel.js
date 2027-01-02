@@ -20,6 +20,9 @@ const IATA = /^[A-Z]{3}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const OFFER_ID = /^off_[A-Za-z0-9]{6,60}$/;
 const PASSENGER_ID = /^pas_[A-Za-z0-9]{6,60}$/;
+const ORDER_ID = /^ord_[A-Za-z0-9]{6,60}$/;
+const CANCELLATION_ID = /^ore_[A-Za-z0-9]{6,60}$/;
+const TOKEN = /^[A-Za-z0-9_-]{43}$/;
 const AMOUNT = /^\d{1,9}(\.\d{1,4})?$/;
 const CURRENCY = /^[A-Z]{3}$/;
 const PHONE = /^\+[1-9]\d{6,14}$/;
@@ -124,6 +127,53 @@ export function checkBooking(body, today) {
     };
   });
   return { offerId, amount: body.amount, currency: body.currency, passengers };
+}
+
+/**
+ * Checks a cancellation (AGT-05): { orderId, token } to ask the airline's terms, plus { cancellationId } to
+ * confirm them.  The token is the order's cancel token, checked against the install by the caller.
+ */
+export function checkCancel(body, confirm) {
+  if (typeof body.orderId !== 'string' || !ORDER_ID.test(body.orderId)) throw bad('orderId is not an order.');
+  if (typeof body.token !== 'string' || !TOKEN.test(body.token)) throw bad('token is not a cancel token.');
+  if (!confirm) return { orderId: body.orderId, token: body.token };
+  if (typeof body.cancellationId !== 'string' || !CANCELLATION_ID.test(body.cancellationId)) {
+    throw bad('cancellationId is not a cancellation.');
+  }
+  return { orderId: body.orderId, token: body.token, cancellationId: body.cancellationId };
+}
+
+/** The provider's answers, in a cancellation's terms: refused by the airline, or the terms ran out. */
+async function cancelCall(call) {
+  try {
+    return await call();
+  } catch (e) {
+    if (!(e instanceof TravelError)) throw e;
+    if (e.code === 'travel-refused') {
+      throw new TravelError(422, 'cancel-refused', 'The airline cannot cancel this booking here. Contact the airline.');
+    }
+    if (e.code === 'offer-gone') {
+      throw new TravelError(409, 'cancel-expired', 'Those terms are no longer available. Ask again for current terms.');
+    }
+    throw e;
+  }
+}
+
+/** Duffel's pending or confirmed cancellation, as the app reads it; the refund is the airline's, never ours. */
+export function normalizeCancellation(c, orderId) {
+  if (!c || typeof c !== 'object' || !CANCELLATION_ID.test(str(c.id) ?? '')) return null;
+  if (str(c.order_id) !== orderId) return null;
+  const amount = str(c.refund_amount);
+  const currency = str(c.refund_currency);
+  return {
+    cancellationId: c.id,
+    refund: amount !== null && AMOUNT.test(amount) && currency !== null && CURRENCY.test(currency)
+      ? { amount, currency } : null,
+    refundTo: str(c.refund_to),
+    credits: Array.isArray(c.airline_credits) ? c.airline_credits.length : 0,
+    expiresAt: str(c.expires_at),
+    confirmedAt: str(c.confirmed_at),
+  };
 }
 
 // ---- Duffel ---------------------------------------------------------------------------------------------------
@@ -279,6 +329,24 @@ export function duffelSupply(token, f) {
       const offer = normalizeOffer(data);
       if (!offer) throw new TravelError(502, 'travel-unavailable', 'The provider sent an offer we cannot read.');
       return offer;
+    },
+
+    async cancelQuote({ orderId }) {
+      // A pending cancellation: the airline's refund for this order, to show before anything is cancelled.
+      const data = await cancelCall(() => duffel(token, f, 'POST', '/air/order_cancellations', { order_id: orderId }));
+      const c = normalizeCancellation(data, orderId);
+      if (!c) throw new TravelError(502, 'travel-unavailable', 'The provider sent an answer we cannot read.');
+      return c;
+    },
+
+    async cancelConfirm({ orderId, cancellationId }) {
+      const data = await cancelCall(
+        () => duffel(token, f, 'POST', `/air/order_cancellations/${cancellationId}/actions/confirm`));
+      const c = normalizeCancellation(data, orderId);
+      if (!c || !c.confirmedAt) {
+        throw new TravelError(502, 'travel-unavailable', 'The provider did not confirm the cancellation.');
+      }
+      return c;
     },
 
     async book(b) {

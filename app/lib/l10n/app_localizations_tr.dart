@@ -2828,4 +2828,90 @@ class AppLocalizationsTr extends AppLocalizations {
   String familyFares(String name) {
     return 'Çocuk ücretleri ve ücretsiz yaşlar işletmeciye göre değişir. $name kaynağını göstermediği sürece çocuk ücretini tahmin olarak belirtir.';
   }
+
+  @override
+  String get walletCancelBooking => 'Rezervasyonu iptal et';
+
+  @override
+  String get walletCancelTitle => 'Bu rezervasyon iptal edilsin mi?';
+
+  @override
+  String walletCancelRefund(String amount) {
+    return 'Havayolu $amount iade ediyor.';
+  }
+
+  @override
+  String get walletCancelNoRefund => 'Bu ücret iade edilmiyor.';
+
+  @override
+  String get walletCancelRefundUnknown =>
+      'Havayolu ne kadar iade edeceğini söylemedi.';
+
+  @override
+  String get walletCancelToPayment =>
+      'Rezervasyonun ödendiği yönteme geri döner.';
+
+  @override
+  String get walletCancelToVoucher =>
+      'Para olarak değil, havayolu kuponu olarak gelir.';
+
+  @override
+  String get walletCancelCredits =>
+      'Havayolu ayrıca sonraki bir uçuş için kredi verir.';
+
+  @override
+  String walletCancelUntil(String time) {
+    return 'Bu koşullar $time tarihine kadar geçerli.';
+  }
+
+  @override
+  String get walletCancelTest =>
+      'Test rezervasyonu: kimse ödeme yapmadı, para hareket etmez.';
+
+  @override
+  String get walletCancelKeep => 'Rezervasyonu koru';
+
+  @override
+  String get walletCancelled => 'Rezervasyon iptal edildi.';
+
+  @override
+  String walletCancelledNote(String amount) {
+    return 'Havayolunda iptal edildi. İade: $amount';
+  }
+
+  @override
+  String get walletStatusCancelled => 'İptal edildi';
+
+  @override
+  String walletCancelledBanner(String date) {
+    return '$date tarihinde havayolunda iptal edildi.';
+  }
+
+  @override
+  String get walletCancelNotYours =>
+      'Bu rezervasyon başka bir telefondan yapıldı. Rezervasyon koduyla havayolundan iptal edin.';
+
+  @override
+  String get walletCancelRefused =>
+      'Havayolu burada iptal edemiyor. Rezervasyon koduyla havayoluna başvurun.';
+
+  @override
+  String get walletCancelExpired =>
+      'Bu koşulların süresi doldu. Güncel koşulları yeniden isteyin.';
+
+  @override
+  String get walletCancelOffline =>
+      'Havayolundan yanıt yok. Hiçbir şey iptal edilmedi; tekrar deneyin.';
+
+  @override
+  String get walletCancelUnconfirmed =>
+      'Yanıt yolda kayboldu. Tekrar denemeden önce e-postanıza bakın: rezervasyon iptal edilmiş olabilir.';
+
+  @override
+  String get walletCancelLimit =>
+      'Bu telefon bugün çok fazla istekte bulundu. Yarın tekrar deneyin.';
+
+  @override
+  String get walletCancelOff =>
+      'TravelBuddy\'de iptal şu anda açık değil. Rezervasyon koduyla havayoluna başvurun.';
 }

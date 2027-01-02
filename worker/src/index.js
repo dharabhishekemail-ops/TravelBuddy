@@ -19,12 +19,12 @@
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
 import { FaceError, faceIdOf, faceRequest, mintFaceToken } from './face.js';
-import { installOf, newInstall } from './install.js';
+import { installOf, newInstall, orderToken, orderTokenOk } from './install.js';
 import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
 import { SchemaError, pickTools } from './schema.js';
 import { PlacesError, checkPlace, checkRoute, findPlace, findRoute } from './places.js';
-import { TravelError, checkBooking, checkFlightSearch, checkOffer, checkPlaces, checkStayBooking, checkStayRate,
+import { TravelError, checkBooking, checkCancel, checkFlightSearch, checkOffer, checkPlaces, checkStayBooking, checkStayRate,
   checkStayResult, checkStaySearch, duffelStays, duffelSupply, isTestToken } from './travel.js';
 
 // The Durable Object class must be exported by the Worker's main module.
@@ -120,6 +120,7 @@ const REFUSED = {
   travel: [429, 'daily-cap', 'Flight searches have reached today\'s limit. Try again tomorrow.'],
   travelinstall: [429, 'install-cap', 'This phone has used today\'s flight searches.'],
   bookinstall: [429, 'install-cap', 'This phone has made today\'s bookings.'],
+  cancelinstall: [429, 'install-cap', 'This phone has asked for today\'s cancellations.'],
   order: [409, 'booking-pending', 'This offer is already booked or being booked. Check your email before trying again.'],
 };
 
@@ -301,7 +302,7 @@ async function travel(request, env, deps, kind) {
   const stay = kind.startsWith('stays-');
   if (!s.travelEnabled) return problem(503, 'travel-off', 'Flight booking is switched off for now.');
   if (stay && !s.staysEnabled) return problem(503, 'stays-off', 'Hotel booking is switched off for now.');
-  if ((kind === 'book' || kind === 'stays-book') && !s.travelBooking) {
+  if ((kind === 'book' || kind === 'stays-book' || kind.startsWith('cancel')) && !s.travelBooking) {
     return problem(503, 'booking-off', 'Booking in TravelBuddy is not open yet. Use the airline or a booking site.');
   }
   if (!env.INSTALL_SIGNING_KEY || !env.USAGE) {
@@ -324,10 +325,17 @@ async function travel(request, env, deps, kind) {
       'stays-rates': () => checkStayResult(body),
       'stays-quote': () => checkStayRate(body),
       'stays-book': () => checkStayBooking(body),
+      cancel: () => checkCancel(body, false),
+      'cancel-confirm': () => checkCancel(body, true),
     }[kind]();
   } catch (e) {
     if (e instanceof TravelError) return problem(e.status, e.code, e.message);
     throw e;
+  }
+  // Only the phone that booked can cancel: the token from its booking answer, signed for this install.
+  if (kind.startsWith('cancel') &&
+      !await orderTokenOk(env.INSTALL_SIGNING_KEY, install, checked.orderId, checked.token)) {
+    return problem(403, 'not-your-booking', 'This booking was made on another phone.');
   }
   // Place suggestions are free at the provider and asked letter by letter: counted only per network, loosely.
   const entries = kind === 'places'
@@ -338,7 +346,9 @@ async function travel(request, env, deps, kind) {
       // after an offer expires).
       ? [{ key: `bookinstall:${install}`, cap: s.travelBookInstallCap },
         { key: `order:${checked.offerId ?? checked.quoteId}`, cap: 1 }]
-      : [{ key: 'travel', cap: s.travelSearchDailyCap }, { key: `travelinstall:${install}`, cap: s.travelSearchInstallCap },
+      : kind.startsWith('cancel')
+        ? [{ key: `cancelinstall:${install}`, cap: s.travelBookInstallCap * 3 }]
+        : [{ key: 'travel', cap: s.travelSearchDailyCap }, { key: `travelinstall:${install}`, cap: s.travelSearchInstallCap },
         { key: `ip:${addressOf(request)}:travel`, cap: s.travelSearchInstallCap * 2 }];
   let taken;
   try {
@@ -360,7 +370,12 @@ async function travel(request, env, deps, kind) {
       'stays-rates': () => supply.stayRates(checked),
       'stays-quote': () => supply.quote(checked),
       'stays-book': () => supply.bookStay(checked),
+      cancel: () => supply.cancelQuote(checked),
+      'cancel-confirm': () => supply.cancelConfirm(checked),
     }[kind]();
+    if (kind === 'book' && answer.orderId) {
+      answer.cancelToken = await orderToken(env.INSTALL_SIGNING_KEY, install, answer.orderId);
+    }
     return json(200, { ...answer, test: s.travelTest });
   } catch (e) {
     // A booking the provider refused is not counted against the phone; neither is a failed search.  An
@@ -430,6 +445,10 @@ export async function handle(request, env, deps = {}) {
       return travel(request, env, d, 'offer');
     case 'POST /v1/travel/flights/book':
       return travel(request, env, d, 'book');
+    case 'POST /v1/travel/flights/cancel':
+      return travel(request, env, d, 'cancel');
+    case 'POST /v1/travel/flights/cancel/confirm':
+      return travel(request, env, d, 'cancel-confirm');
     case 'POST /v1/travel/stays/search':
       return travel(request, env, d, 'stays-search');
     case 'POST /v1/travel/stays/rates':
@@ -441,7 +460,8 @@ export async function handle(request, env, deps = {}) {
     default: {
       const known = ['/health', '/v1/config', '/v1/install', '/v1/live/token', '/v1/face/token', '/v1/place',
         '/v1/route', '/v1/travel/places', '/v1/travel/flights/search', '/v1/travel/flights/offer',
-        '/v1/travel/flights/book', '/v1/travel/stays/search', '/v1/travel/stays/rates', '/v1/travel/stays/quote',
+        '/v1/travel/flights/book', '/v1/travel/flights/cancel', '/v1/travel/flights/cancel/confirm',
+        '/v1/travel/stays/search', '/v1/travel/stays/rates', '/v1/travel/stays/quote',
         '/v1/travel/stays/book'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')

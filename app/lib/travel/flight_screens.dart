@@ -23,6 +23,7 @@ import '../theme/tb_layout.dart';
 import '../widgets/tb_notice.dart';
 import '../widgets/tb_page.dart';
 import '../widgets/tb_rows.dart';
+import '../wallet/wallet_book.dart' show BookingOrder, WalletScope;
 import 'flights.dart';
 import 'stays.dart';
 
@@ -1271,6 +1272,7 @@ class _FlightCheckoutScreenState extends State<FlightCheckoutScreen> {
       _trouble = null;
     });
     final actions = ActionScope.of(context);
+    final wallet = WalletScope.maybeOf(context);
     final navigator = Navigator.of(context);
     final tag = _tag(context);
     try {
@@ -1282,7 +1284,7 @@ class _FlightCheckoutScreenState extends State<FlightCheckoutScreen> {
       final names = [for (final p in people) '${p.givenName} ${p.familyName}']
           .join(', ');
       try {
-        await actions.perform('wallet.save', {
+        final saved = await actions.perform('wallet.save', {
           'kind': 'booking',
           'title': l.flightsWalletTitle(
             _placeName(first.from),
@@ -1302,6 +1304,23 @@ class _FlightCheckoutScreenState extends State<FlightCheckoutScreen> {
             if (done.test) l.flightsTestBooking,
           ].join('\n'),
         });
+        // The order and its cancel token stay with the item, so this phone
+        // can cancel it later on the airline's terms (AGT-05).
+        final id = saved.facts['id'];
+        final item = id is String ? wallet?.item(id) : null;
+        if (item != null &&
+            done.orderId.isNotEmpty &&
+            done.cancelToken.isNotEmpty) {
+          await wallet!.save(
+            item.withBooking(
+              order: BookingOrder(
+                orderId: done.orderId,
+                token: done.cancelToken,
+                test: done.test,
+              ),
+            ),
+          );
+        }
       } on Object {
         // The booking stands; the screen still shows its reference.
       }

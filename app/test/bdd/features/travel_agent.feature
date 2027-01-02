@@ -90,6 +90,16 @@ Feature: Lina as travel agent: plan, choose, book, and offers without app releas
     And nothing is booked until I tap to confirm
     And a booking is shown as booked only after the provider confirms it
 
+  @AGT-05 @AGT-04
+  Scenario: I cancel a booking from the Wallet, on the airline's terms, shown first
+    Given flights can be booked in test mode
+    When I ask Lina to book the 09:00 flight from DAC to MOW
+    And nothing is booked until I tap to confirm
+    And a booking is shown as booked only after the provider confirms it
+    And I open the booking in the Wallet and tap Cancel booking
+    Then the airline's refund and its deadline are shown before anything is cancelled
+    And after I confirm, the booking is cancelled once and the Wallet says so
+
   @AGT-04 @KID-01
   Scenario: A provider without in-app booking hands off with my choice filled in
     Given hotel booking is on in the provider's test mode with hotels in Moscow

@@ -2278,6 +2278,57 @@ final workflowSteps = <StepDef>[
     );
     expect(text, matches(pattern));
   }),
+  // AGT-05: cancelling through the provider, from the Wallet item the
+  // booking made, with the airline's terms shown before the confirm.
+  StepDef(
+    RegExp(r'^I open the booking in the Wallet and tap Cancel booking$'),
+    (t, a) async {
+      await _tap(t, const Key('flights-done'));
+      await t.tap(find.byKey(const Key('tab-wallet')));
+      await t.pumpAndSettle();
+      final booking = w.wallet.items.singleWhere(
+        (i) => i.kind == WalletKind.booking,
+      );
+      expect(booking.order?.orderId, 'ord_0000TEST');
+      await _tap(t, Key('wallet-item-${booking.id}'));
+      await _tap(t, const Key('wallet-cancel'));
+    },
+  ),
+  StepDef(
+    RegExp(
+      r"^the airline's refund and its deadline are shown before anything is cancelled$",
+    ),
+    (t, a) async {
+      expect(find.byKey(const Key('wallet-cancel-terms')), findsOneWidget);
+      expect(find.text(r'The airline refunds $120.00.'), findsOneWidget);
+      expect(find.byKey(const Key('wallet-cancel-until')), findsOneWidget);
+      expect(find.byKey(const Key('wallet-cancel-test')), findsOneWidget);
+      expect(w.flights!.cancelled, isEmpty);
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^after I confirm, the booking is cancelled once and the Wallet says so$',
+    ),
+    (t, a) async {
+      await t.tap(find.byKey(const Key('wallet-cancel-confirm')));
+      await t.pumpAndSettle();
+      expect(w.flights!.cancelled, ['ord_0000TEST']);
+      final booking = w.wallet.items.singleWhere(
+        (i) => i.kind == WalletKind.booking,
+      );
+      expect(booking.cancelledOn, isNotNull);
+      expect(find.byKey(const Key('wallet-cancel')), findsNothing);
+      await _show(t, const Key('wallet-status'));
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('wallet-status')),
+          matching: find.text('Cancelled'),
+        ),
+        findsOneWidget,
+      );
+    },
+  ),
   StepDef(RegExp(r'^the wallet lists "(.+)"$'), (t, a) async {
     final back = find.byType(BackButton);
     if (back.evaluate().isNotEmpty) {

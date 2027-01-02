@@ -46,7 +46,7 @@ function offer(id, amount, { stops = 0, docs = false, currency = 'USD' } = {}) {
 }
 
 // Duffel, faked: records every call; answers places, offer requests, offers and orders.
-function fakeDuffel({ offers = [], priceNow, fail, orderError } = {}) {
+function fakeDuffel({ offers = [], priceNow, fail, orderError, cancelError, refund = '120.00' } = {}) {
   const calls = [];
   return {
     calls,
@@ -74,6 +74,19 @@ function fakeDuffel({ offers = [], priceNow, fail, orderError } = {}) {
         const o = offers.find((x) => x.id === body.data.selected_offers[0]);
         return Response.json({ data: { id: 'ord_0000TEST', booking_reference: 'RZPNX8', total_amount: o.total_amount,
           total_currency: o.total_currency } });
+      }
+      if (u.pathname === '/air/order_cancellations') {
+        if (cancelError) return Response.json({ errors: [{ code: cancelError }] }, { status: 422 });
+        return Response.json({ data: { id: 'ore_0000CANCEL', order_id: body.data.order_id, refund_amount: refund,
+          refund_currency: 'GBP', refund_to: 'balance', expires_at: '2027-01-03T10:00:00Z', confirmed_at: null,
+          airline_credits: [], live_mode: false } });
+      }
+      const c = /^\/air\/order_cancellations\/(ore_\w+)\/actions\/confirm$/.exec(u.pathname);
+      if (c) {
+        if (c[1] !== 'ore_0000CANCEL') return Response.json({ errors: [{ code: 'not_found' }] }, { status: 404 });
+        return Response.json({ data: { id: c[1], order_id: 'ord_0000TEST', refund_amount: refund,
+          refund_currency: 'GBP', refund_to: 'balance', expires_at: null, confirmed_at: '2027-01-02T12:00:00Z',
+          airline_credits: [] } });
       }
       return new Response('{}', { status: 404 });
     },
@@ -282,6 +295,57 @@ test('one order per offer: a retry, a second tap or a second phone cannot buy it
   assert.equal((await (await ask(e, refused, '/v1/travel/flights/book', refBody, t)).json()).error, 'travel-refused');
   const fine = fakeDuffel({ offers: [offer('off_0000REFU01', '320.00')] });
   assert.equal((await ask(e, fine, '/v1/travel/flights/book', refBody, t)).status, 200);
+});
+
+test('cancel (AGT-05): the airline\'s terms first, then cancelled on the traveler\'s confirm, by the phone that booked only', async () => {
+  const e = on();
+  const duffel = fakeDuffel({ offers: [offer('off_0000CHEAP1', '320.00')] });
+  const t = await register(e);
+  const booked = await (await ask(e, duffel, '/v1/travel/flights/book',
+    { offerId: 'off_0000CHEAP1', amount: '320.00', currency: 'USD', passengers: [traveler] }, t)).json();
+  assert.equal(booked.orderId, 'ord_0000TEST');
+  assert.match(booked.cancelToken, /^[A-Za-z0-9_-]{43}$/);
+  const order = { orderId: booked.orderId, token: booked.cancelToken };
+
+  // Terms: nothing is cancelled by asking.
+  const q = await ask(e, duffel, '/v1/travel/flights/cancel', order, t);
+  assert.equal(q.status, 200);
+  const terms = await q.json();
+  assert.deepEqual(terms, { cancellationId: 'ore_0000CANCEL', refund: { amount: '120.00', currency: 'GBP' },
+    refundTo: 'balance', credits: 0, expiresAt: '2027-01-03T10:00:00Z', confirmedAt: null, test: true });
+  assert.equal(duffel.calls.filter((c) => c.path.endsWith('/actions/confirm')).length, 0);
+
+  // Another phone, or a made-up token, cannot cancel it.
+  const t2 = await register(e);
+  const other = await ask(e, duffel, '/v1/travel/flights/cancel', order, t2);
+  assert.equal(other.status, 403);
+  assert.equal((await other.json()).error, 'not-your-booking');
+  const forged = await ask(e, duffel, '/v1/travel/flights/cancel/confirm',
+    { ...order, token: 'A'.repeat(43), cancellationId: 'ore_0000CANCEL' }, t);
+  assert.equal((await forged.json()).error, 'not-your-booking');
+  assert.equal(duffel.calls.filter((c) => c.path.endsWith('/actions/confirm')).length, 0);
+
+  // Confirmed: the refund is the airline's figure.
+  const done = await (await ask(e, duffel, '/v1/travel/flights/cancel/confirm',
+    { ...order, cancellationId: terms.cancellationId }, t)).json();
+  assert.equal(done.confirmedAt, '2027-01-02T12:00:00Z');
+  assert.deepEqual(done.refund, { amount: '120.00', currency: 'GBP' });
+
+  // Refused by the airline, expired terms, bad input, booking switched off.
+  const no = fakeDuffel({ cancelError: 'order_not_cancellable' });
+  assert.equal((await (await ask(e, no, '/v1/travel/flights/cancel', order, t)).json()).error, 'cancel-refused');
+  const stale = await ask(e, duffel, '/v1/travel/flights/cancel/confirm',
+    { ...order, cancellationId: 'ore_0000OLDONE' }, t);
+  assert.equal((await stale.json()).error, 'cancel-expired');
+  assert.equal((await ask(e, duffel, '/v1/travel/flights/cancel', { orderId: 'x', token: 'y' }, t)).status, 400);
+  const off = on({ DUFFEL_ACCESS_TOKEN: 'duffel_live_x' });
+  assert.equal((await (await ask(off, duffel, '/v1/travel/flights/cancel', order, await register(off))).json()).error,
+    'booking-off');
+
+  // A non-refundable fare says so: no refund figure, never a made-up one.
+  const none = fakeDuffel({ refund: null });
+  const nr = await (await ask(e, none, '/v1/travel/flights/cancel', order, t)).json();
+  assert.equal(nr.refund, null);
 });
 
 test('passenger details are checked as the airline needs them', () => {
