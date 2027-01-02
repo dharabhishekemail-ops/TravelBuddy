@@ -194,6 +194,35 @@ class FakeSupply implements FlightSupply {
 }
 
 void main() {
+  testWidgets('a route reads in the page direction', (tester) async {
+    late String ltr, rtl;
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Builder(
+          builder: (c) {
+            ltr = routeText(c, 'Dhaka', 'Moscow');
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    await tester.pumpWidget(
+      Directionality(
+        textDirection: TextDirection.rtl,
+        child: Builder(
+          builder: (c) {
+            rtl = routeText(c, 'Dhaka', 'Moscow');
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(ltr, 'Dhaka → Moscow');
+    // Right-to-left marks around the arrow: the origin shows on the right.
+    expect(rtl, 'Dhaka\u200F ← \u200FMoscow');
+  });
+
   setUp(useDiskRegistry);
   late FakeSupply supply;
   setUp(() {

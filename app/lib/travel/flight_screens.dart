@@ -119,6 +119,14 @@ String troubleText(FlightTrouble t, AppLocalizations l) => switch (t) {
 
 // ---- search ---------------------------------------------------------------------------------
 
+/// "[from] → [to]", read in the page's direction: in Arabic the origin
+/// is on the right and the arrow points left, as the route line below it
+/// (place names in Latin letters would otherwise run left to right).
+String routeText(BuildContext context, String from, String to) =>
+    Directionality.of(context) == TextDirection.rtl
+    ? '$from\u200F ← \u200F$to'
+    : '$from → $to';
+
 class FlightSearchScreen extends StatefulWidget {
   const FlightSearchScreen({
     super.key,
@@ -859,7 +867,9 @@ class _FlightResultsScreenState extends State<FlightResultsScreen> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: PageTitle('${_placeName(s.from)} → ${_placeName(s.to)}'),
+        title: PageTitle(
+          routeText(context, _placeName(s.from), _placeName(s.to)),
+        ),
       ),
       body: PageColumn(
         child: RefreshIndicator(
@@ -1034,11 +1044,30 @@ class SliceLine extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '${slice.departAt.hhmm} ${slice.from.code} → '
-                '${slice.arriveAt.hhmm}${shift > 0 ? ' +$shift' : ''} '
-                '${slice.to.code}',
-                style: time,
+              // Each end reads left to right ("07:30 DAC"); the ends and
+              // the arrow follow the page, so in Arabic the origin is on
+              // the right, as on the route line.
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  Text(
+                    '${slice.departAt.hhmm} ${slice.from.code}',
+                    textDirection: TextDirection.ltr,
+                    style: time,
+                  ),
+                  Icon(
+                    Icons.arrow_forward,
+                    size: scaler.scale((time?.fontSize ?? 22) * 0.8),
+                    color: time?.color,
+                  ),
+                  Text(
+                    '${slice.arriveAt.hhmm}${shift > 0 ? ' +$shift' : ''} '
+                    '${slice.to.code}',
+                    textDirection: TextDirection.ltr,
+                    style: time,
+                  ),
+                ],
               ),
               Text(middle, style: code),
             ],
