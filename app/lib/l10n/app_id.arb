@@ -754,5 +754,6 @@
   "lostStepBlock": "Blokir kartu Anda sekarang, meski dompet mungkin ditemukan: di aplikasi bank Anda, atau lewat nomor telepon di situs webnya.",
   "lostStepPolice": "Laporkan ke kantor polisi terdekat dan minta nomor laporan: bank dan asuransi memintanya.",
   "lostStepPassport": "Jika paspor atau kartu identitas Anda ada di dalamnya, hubungi kedutaan atau konsulat negara Anda untuk penggantinya.",
-  "lostStepWallet": "Tiket, pass, dan pemesanan Anda di Dompet TravelBuddy masih ada di ponsel ini."
+  "lostStepWallet": "Tiket, pass, dan pemesanan Anda di Dompet TravelBuddy masih ada di ponsel ini.",
+  "tapKeepsPhoto": "Foto yang Anda tunjukkan disimpan sebagai aslinya."
 }

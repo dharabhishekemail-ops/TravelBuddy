@@ -70,6 +70,10 @@ TapSummary tapSummary(BuildContext context, ActionNeedsTap request) {
         text('title') ?? item(text('itemId')),
         text('holder'),
         _span(date(text('validFrom')), date(text('validUntil'))),
+        // What Lina read off the ticket (train, car, seat, reference):
+        // checked here, before it is kept.
+        text('notes'),
+        if (a['useShownPhoto'] == true) l.tapKeepsPhoto,
       ],
       false,
     ),

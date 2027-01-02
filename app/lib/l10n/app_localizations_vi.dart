@@ -2743,4 +2743,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'Vé, thẻ đi lại và đặt chỗ trong mục Ví của TravelBuddy vẫn còn trên điện thoại này.';
+
+  @override
+  String get tapKeepsPhoto => 'Ảnh bạn đã cho xem được giữ làm bản gốc.';
 }

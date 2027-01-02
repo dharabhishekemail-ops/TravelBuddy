@@ -2662,4 +2662,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lostStepWallet => 'ウォレットのチケット、パス、予約はこの電話にそのまま残っています。';
+
+  @override
+  String get tapKeepsPhoto => '見せた写真は原本として保存されます。';
 }

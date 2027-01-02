@@ -2737,4 +2737,8 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'ওয়ালেটে আপনার টিকিট, পাস আর বুকিং এখনও এই ফোনে আছে।';
+
+  @override
+  String get tapKeepsPhoto =>
+      'আপনি যে ছবি দেখিয়েছেন সেটি মূল হিসেবে রাখা হয়।';
 }

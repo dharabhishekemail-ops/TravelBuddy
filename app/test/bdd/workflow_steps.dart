@@ -1438,6 +1438,109 @@ final workflowSteps = <StepDef>[
       expect(u.queryParameters['query'], 'police station');
     },
   ),
+  // WAL-01, ART-01/04/05: a paper ticket shown to the camera.  Lina reads
+  // it and prepares the Wallet item; its train, date, car and seat are on
+  // the card to check, and nothing is kept before the tap.  The photo is
+  // kept as the original.
+  StepDef(RegExp(r'^I photograph a paper rail ticket$'), (t, a) async {
+    shownPhoto.set(Uint8List.fromList(List.filled(64, 7)), DateTime.now());
+    addTearDown(shownPhoto.clear);
+    await ensureApp(t);
+  }),
+  StepDef(RegExp(r'^the app reads it$'), (t, a) async {
+    final day = DateTime.now().add(const Duration(days: 3));
+    final iso = CalendarDate.fromDateTime(day).toString();
+    final r = await _liveCall(t, 'wallet.save', {
+      'kind': 'ticket',
+      'title': 'Shinkansen Nozomi 21, Tokyo to Kyoto',
+      'validFrom': iso,
+      'validUntil': iso,
+      'notes': 'Car 7, seat 12A',
+      'useShownPhoto': true,
+    });
+    expect(r['status'], 'waiting-for-tap');
+  }),
+  StepDef(
+    RegExp(
+      r'^date, train, car and seat are shown for me to confirm before saving$',
+    ),
+    (t, a) async {
+      final live = w.live!;
+      final request = live.waiting.single;
+      var tapped = false;
+      unawaited(
+        Navigator.of(shell(t)).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              body: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  TapRequestCard(
+                    request: request,
+                    guideName: 'Lina',
+                    onConfirm: () => tapped = true,
+                    onDecline: () => live.decline(request),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      final l = lookupAppLocalizations(const Locale('en'));
+      final card = find.byKey(const Key('tap-wallet.save'));
+      for (final want in [
+        'Shinkansen Nozomi 21, Tokyo to Kyoto',
+        'Car 7, seat 12A',
+        l.tapKeepsPhoto,
+      ]) {
+        expect(
+          find.descendant(of: card, matching: find.textContaining(want)),
+          findsOneWidget,
+          reason: want,
+        );
+      }
+      final day = DateTime.now().add(const Duration(days: 3));
+      expect(
+        find.descendant(
+          of: card,
+          matching: find.textContaining(DateFormat.yMMMd('en').format(day)),
+        ),
+        findsOneWidget,
+      );
+      expect(w.wallet.items, isEmpty, reason: 'nothing kept before the tap');
+      await t.tap(find.byKey(const Key('tap-confirm')));
+      await t.pump();
+      expect(tapped, isTrue);
+      // What the conversation does on that tap.  The photo is written to
+      // a file: real time passes while the app's own queue is pumped.
+      ActionOutcome? outcome;
+      unawaited(live.confirm(request).then((o) => outcome = o));
+      for (var i = 0; i < 40 && outcome == null; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await t.pump();
+      }
+      await t.pumpAndSettle();
+      expect(outcome, isA<ActionDone>());
+      final item = w.wallet.items.single;
+      expect(item.notes, 'Car 7, seat 12A');
+      expect(item.kind, WalletKind.ticket);
+    },
+  ),
+  StepDef(RegExp(r'^the original image is kept$'), (t, a) async {
+    // Kept with the item, in the Wallet's own photos, to show at the gate.
+    final item = w.wallet.items.single;
+    expect(item.photo, '${item.id}.jpg');
+    // The camera photo itself is held in memory only, and forgotten after
+    // half an hour (or when the conversation ends).
+    expect(
+      shownPhoto.take(DateTime.now().add(const Duration(minutes: 31))),
+      isNull,
+    );
+  }),
   StepDef(RegExp(r'^I told Lina "(.+)"$'), (t, a) async {
     final told = await _liveCall(t, 'guide.remember', {'text': a[0]});
     expect(told['status'], 'waiting-for-tap');

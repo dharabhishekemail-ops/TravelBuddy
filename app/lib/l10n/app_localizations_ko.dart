@@ -2672,4 +2672,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lostStepWallet => 'TravelBuddy 지갑 탭의 티켓, 패스, 예약은 이 휴대폰에 그대로 있습니다.';
+
+  @override
+  String get tapKeepsPhoto => '보여 준 사진이 원본으로 저장됩니다.';
 }

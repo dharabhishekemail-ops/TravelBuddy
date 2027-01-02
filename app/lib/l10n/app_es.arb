@@ -754,5 +754,6 @@
   "lostStepBlock": "Bloquea tus tarjetas ahora, aunque la cartera pueda aparecer: en la app de tu banco o en el teléfono de su web.",
   "lostStepPolice": "Denúncialo en la comisaría más cercana y pide un número de denuncia: bancos y aseguradoras lo piden.",
   "lostStepPassport": "Si llevabas el pasaporte o el documento de identidad, contacta con la embajada o el consulado de tu país para reponerlo.",
-  "lostStepWallet": "Tus billetes, pases y reservas de la Cartera de TravelBuddy siguen en este teléfono."
+  "lostStepWallet": "Tus billetes, pases y reservas de la Cartera de TravelBuddy siguen en este teléfono.",
+  "tapKeepsPhoto": "La foto que mostraste se guarda como original."
 }

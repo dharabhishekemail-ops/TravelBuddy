@@ -2755,4 +2755,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'Your tickets, passes and bookings in TravelBuddy\'s Wallet are still on this phone.';
+
+  @override
+  String get tapKeepsPhoto => 'The photo you showed is kept as the original.';
 }

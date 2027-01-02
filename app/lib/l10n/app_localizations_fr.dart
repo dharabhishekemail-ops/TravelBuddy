@@ -2780,4 +2780,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'Vos billets, pass et réservations du Portefeuille de TravelBuddy sont toujours sur ce téléphone.';
+
+  @override
+  String get tapKeepsPhoto =>
+      'La photo que vous avez montrée est gardée comme original.';
 }

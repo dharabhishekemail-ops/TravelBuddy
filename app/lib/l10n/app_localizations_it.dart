@@ -2766,4 +2766,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'I tuoi biglietti, abbonamenti e prenotazioni nel Portafoglio di TravelBuddy sono ancora su questo telefono.';
+
+  @override
+  String get tapKeepsPhoto =>
+      'La foto che hai mostrato viene conservata come originale.';
 }

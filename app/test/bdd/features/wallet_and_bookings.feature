@@ -5,7 +5,7 @@ Feature: Wallet: tickets, passes, bookings, documents, and buying them
   scenarios; reading tickets (OCR), times of day and buying (WP-19, WP-33)
   are still @pending.
 
-  @pending @WAL-01 @ART-01 @ART-04 @ART-05
+  @WAL-01 @ART-01 @ART-04 @ART-05
   Scenario: Import a ticket from a photo and confirm the important fields
     Given I photograph a paper rail ticket
     When the app reads it

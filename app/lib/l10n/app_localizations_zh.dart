@@ -2636,6 +2636,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lostStepWallet => '票夹里的车票、通行证和预订仍在这部手机上。';
+
+  @override
+  String get tapKeepsPhoto => '你展示的照片会作为原件保存。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5269,4 +5272,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get lostStepWallet => '票夾裡的車票、通行證和預訂仍在這支手機上。';
+
+  @override
+  String get tapKeepsPhoto => '你展示的照片會作為原件保存。';
 }

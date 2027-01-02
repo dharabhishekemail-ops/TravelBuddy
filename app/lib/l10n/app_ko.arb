@@ -754,5 +754,6 @@
   "lostStepBlock": "지갑을 찾을 수도 있더라도 지금 카드를 정지하세요. 은행 앱에서, 또는 은행 웹사이트의 전화번호로.",
   "lostStepPolice": "가장 가까운 경찰서에 신고하고 신고 번호를 받으세요. 은행과 보험사가 요구합니다.",
   "lostStepPassport": "여권이나 신분증이 들어 있었다면 자국 대사관이나 영사관에 재발급을 문의하세요.",
-  "lostStepWallet": "TravelBuddy 지갑 탭의 티켓, 패스, 예약은 이 휴대폰에 그대로 있습니다."
+  "lostStepWallet": "TravelBuddy 지갑 탭의 티켓, 패스, 예약은 이 휴대폰에 그대로 있습니다.",
+  "tapKeepsPhoto": "보여 준 사진이 원본으로 저장됩니다."
 }

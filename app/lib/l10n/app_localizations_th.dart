@@ -2730,4 +2730,7 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'ตั๋ว บัตรผ่าน และการจองในแท็บกระเป๋าของ TravelBuddy ยังอยู่ในโทรศัพท์เครื่องนี้';
+
+  @override
+  String get tapKeepsPhoto => 'รูปที่คุณแสดงจะถูกเก็บไว้เป็นต้นฉบับ';
 }

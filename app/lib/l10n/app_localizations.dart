@@ -4655,6 +4655,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your tickets, passes and bookings in TravelBuddy\'s Wallet are still on this phone.'**
   String get lostStepWallet;
+
+  /// Line on the card that asks to save a ticket to the Wallet: the camera photo the traveler showed the guide is kept with it, to show at the gate.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo you showed is kept as the original.'**
+  String get tapKeepsPhoto;
 }
 
 class _AppLocalizationsDelegate

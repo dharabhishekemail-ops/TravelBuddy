@@ -2771,4 +2771,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'Deine Tickets, Pässe und Buchungen in der Wallet sind weiter auf diesem Telefon.';
+
+  @override
+  String get tapKeepsPhoto =>
+      'Das Foto, das du gezeigt hast, wird als Original gespeichert.';
 }

@@ -2771,4 +2771,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'Tus billetes, pases y reservas de la Cartera de TravelBuddy siguen en este teléfono.';
+
+  @override
+  String get tapKeepsPhoto => 'La foto que mostraste se guarda como original.';
 }

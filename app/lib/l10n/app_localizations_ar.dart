@@ -2781,4 +2781,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'تذاكرك وبطاقات التنقل والحجوزات في محفظة TravelBuddy ما زالت على هذا الهاتف.';
+
+  @override
+  String get tapKeepsPhoto => 'تُحفظ الصورة التي عرضتها بوصفها الأصل.';
 }

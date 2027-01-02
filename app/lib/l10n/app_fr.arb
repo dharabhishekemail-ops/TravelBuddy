@@ -754,5 +754,6 @@
   "lostStepBlock": "Faites opposition sur vos cartes maintenant, même si le portefeuille peut réapparaître : dans l'app de votre banque ou au numéro indiqué sur son site.",
   "lostStepPolice": "Déclarez-le au commissariat le plus proche et demandez un numéro de déclaration : banques et assureurs le demandent.",
   "lostStepPassport": "Si votre passeport ou votre pièce d'identité s'y trouvait, contactez l'ambassade ou le consulat de votre pays pour le remplacer.",
-  "lostStepWallet": "Vos billets, pass et réservations du Portefeuille de TravelBuddy sont toujours sur ce téléphone."
+  "lostStepWallet": "Vos billets, pass et réservations du Portefeuille de TravelBuddy sont toujours sur ce téléphone.",
+  "tapKeepsPhoto": "La photo que vous avez montrée est gardée comme original."
 }

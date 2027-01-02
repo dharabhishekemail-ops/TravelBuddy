@@ -2753,4 +2753,8 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'Tiket, pass, dan pemesanan Anda di Dompet TravelBuddy masih ada di ponsel ini.';
+
+  @override
+  String get tapKeepsPhoto =>
+      'Foto yang Anda tunjukkan disimpan sebagai aslinya.';
 }

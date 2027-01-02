@@ -754,5 +754,6 @@
   "lostStepBlock": "Bloqueie seus cartões agora, mesmo que a carteira possa aparecer: no app do seu banco ou pelo telefone do site dele.",
   "lostStepPolice": "Registre a ocorrência na delegacia mais próxima e peça o número do boletim: bancos e seguradoras pedem.",
   "lostStepPassport": "Se seu passaporte ou documento estava nela, contate a embaixada ou o consulado do seu país para substituí-lo.",
-  "lostStepWallet": "Suas passagens, passes e reservas na Carteira do TravelBuddy continuam neste telefone."
+  "lostStepWallet": "Suas passagens, passes e reservas na Carteira do TravelBuddy continuam neste telefone.",
+  "tapKeepsPhoto": "A foto que você mostrou fica guardada como original."
 }

@@ -754,5 +754,6 @@
   "lostStepBlock": "Cüzdan bulunabilecek olsa bile kartlarınızı şimdi bloke edin: bankanızın uygulamasından ya da web sitesindeki telefon numarasından.",
   "lostStepPolice": "En yakın karakola bildirin ve bir tutanak numarası isteyin: bankalar ve sigortacılar bunu sorar.",
   "lostStepPassport": "Pasaportunuz ya da kimliğiniz içindeyse, yenisi için ülkenizin büyükelçiliği ya da konsolosluğuyla iletişime geçin.",
-  "lostStepWallet": "TravelBuddy Cüzdan'ındaki biletleriniz, kartlarınız ve rezervasyonlarınız hâlâ bu telefonda."
+  "lostStepWallet": "TravelBuddy Cüzdan'ındaki biletleriniz, kartlarınız ve rezervasyonlarınız hâlâ bu telefonda.",
+  "tapKeepsPhoto": "Gösterdiğiniz fotoğraf asıl olarak saklanır."
 }

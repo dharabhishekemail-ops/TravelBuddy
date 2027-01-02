@@ -2751,4 +2751,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'TravelBuddy Cüzdan\'ındaki biletleriniz, kartlarınız ve rezervasyonlarınız hâlâ bu telefonda.';
+
+  @override
+  String get tapKeepsPhoto => 'Gösterdiğiniz fotoğraf asıl olarak saklanır.';
 }

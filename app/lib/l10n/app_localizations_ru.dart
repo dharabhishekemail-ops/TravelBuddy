@@ -2799,4 +2799,8 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get lostStepWallet =>
       'Ваши билеты, проездные и брони в разделе «Кошелёк» по-прежнему на этом телефоне.';
+
+  @override
+  String get tapKeepsPhoto =>
+      'Фото, которое вы показали, сохраняется как оригинал.';
 }

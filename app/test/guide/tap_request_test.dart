@@ -60,6 +60,21 @@ void main() {
         }),
         ['Save to the Wallet', 'JR Pass', 'Apr 10, 2027 – Apr 17, 2027'],
       ),
+      'wallet.save from a photo': (
+        req('wallet.save', {
+          'kind': 'ticket',
+          'title': 'Nozomi 21, Tokyo to Kyoto',
+          'validFrom': '2027-04-15',
+          'notes': 'Car 7, seat 12A',
+          'useShownPhoto': true,
+        }),
+        [
+          'Save to the Wallet',
+          'Nozomi 21, Tokyo to Kyoto',
+          'Car 7, seat 12A',
+          'The photo you showed is kept as the original.',
+        ],
+      ),
       'wallet.markUsed': (
         req('wallet.markUsed', {'itemId': 'x', 'used': true}),
         ['Mark as used'],

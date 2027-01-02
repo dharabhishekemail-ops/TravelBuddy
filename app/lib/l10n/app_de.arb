@@ -754,5 +754,6 @@
   "lostStepBlock": "Sperr deine Karten jetzt, auch wenn die Geldbörse wieder auftauchen könnte: in der App deiner Bank oder über die Nummer auf ihrer Website.",
   "lostStepPolice": "Melde es bei der nächsten Polizeiwache und lass dir eine Vorgangsnummer geben: Banken und Versicherungen fragen danach.",
   "lostStepPassport": "Waren dein Pass oder Ausweis darin, wende dich an die Botschaft oder das Konsulat deines Landes für einen Ersatz.",
-  "lostStepWallet": "Deine Tickets, Pässe und Buchungen in der Wallet sind weiter auf diesem Telefon."
+  "lostStepWallet": "Deine Tickets, Pässe und Buchungen in der Wallet sind weiter auf diesem Telefon.",
+  "tapKeepsPhoto": "Das Foto, das du gezeigt hast, wird als Original gespeichert."
 }
