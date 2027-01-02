@@ -3647,4 +3647,69 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'グループに投票してもらう';
+
+  @override
+  String get arrivalTitle => '到着時の案内';
+
+  @override
+  String get arrivalRowNote => '最初の夜、緊急番号、お金。オフラインで使えます。';
+
+  @override
+  String arrivalIn(String country) {
+    return '$countryに到着';
+  }
+
+  @override
+  String get arrivalSaved => 'ここにある情報はすべて端末に保存され、通信なしで使えます。';
+
+  @override
+  String get arrivalStayTitle => '最初の夜';
+
+  @override
+  String get arrivalStayNone =>
+      'ウォレットに最初の夜の予約がまだありません。出発前に追加すれば、到着時にここに表示されます。';
+
+  @override
+  String get arrivalStayAdd => 'ウォレットに予約を追加';
+
+  @override
+  String get arrivalDirections => '地図アプリで経路を表示';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return '$countryのタクシーや公共交通の一般的な料金はまだ確認されていないため、表示していません。';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => '緊急番号';
+
+  @override
+  String get arrivalMoneyTitle => 'お金と電話';
+
+  @override
+  String get arrivalCurrency => '現地通貨';
+
+  @override
+  String get arrivalCallingCode => '国番号';
+
+  @override
+  String arrivalFacts(String date) {
+    return '通貨と国番号は公開情報より（$date時点）。';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return '$countryでの現金やSIM・eSIMの入手先はまだ確認されていません。';
+  }
+
+  @override
+  String get arrivalScamsTitle => '詐欺と習慣';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return '$countryのよくある詐欺や現地の習慣はまだ確認されていないため、推測せず何も表示していません。';
+  }
+
+  @override
+  String get arrivalNoCountry => 'TravelBuddyはこの旅行の国をまだ知らないため、案内はありません。';
 }

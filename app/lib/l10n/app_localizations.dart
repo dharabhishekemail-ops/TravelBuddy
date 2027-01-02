@@ -6257,6 +6257,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask the group to vote'**
   String get tapAskGroup;
+
+  /// Trip card row and page title: what to know on landing, offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival briefing'**
+  String get arrivalTitle;
+
+  /// Trip card: note under the arrival briefing row.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first night, emergency numbers, money. Works offline.'**
+  String get arrivalRowNote;
+
+  /// Arrival briefing: heading; country is a country name.
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving in {country}'**
+  String arrivalIn(String country);
+
+  /// Arrival briefing: the page works offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything here is saved on your phone and works with no connection.'**
+  String get arrivalSaved;
+
+  /// Arrival briefing: heading of the first night's bookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first night'**
+  String get arrivalStayTitle;
+
+  /// Arrival briefing: no booking covers the trip's first day.
+  ///
+  /// In en, this message translates to:
+  /// **'No booking for your first night in the Wallet yet. Add it before you fly, and it is here when you land.'**
+  String get arrivalStayNone;
+
+  /// Arrival briefing: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a booking to the Wallet'**
+  String get arrivalStayAdd;
+
+  /// Arrival briefing: tapping a booking opens directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions in your maps app'**
+  String get arrivalDirections;
+
+  /// Arrival briefing: no reviewed fares; country is a country name.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual taxi and public transport fares in {country} have not been checked yet, so none are shown.'**
+  String arrivalFaresNone(String country);
+
+  /// Arrival briefing: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency numbers'**
+  String get arrivalEmergencyTitle;
+
+  /// Arrival briefing: heading of currency and calling code.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and phone'**
+  String get arrivalMoneyTitle;
+
+  /// Arrival briefing: label under the currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Local currency'**
+  String get arrivalCurrency;
+
+  /// Arrival briefing: label under a code like +81.
+  ///
+  /// In en, this message translates to:
+  /// **'Country calling code'**
+  String get arrivalCallingCode;
+
+  /// Arrival briefing: where these facts come from; date like 2026-12-06.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency and calling code from public sources, as of {date}.'**
+  String arrivalFacts(String date);
+
+  /// Arrival briefing: no reviewed advice; country is a country name.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to get cash and a SIM or eSIM in {country} has not been checked yet.'**
+  String arrivalCashSimNone(String country);
+
+  /// Arrival briefing: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Scams and customs'**
+  String get arrivalScamsTitle;
+
+  /// Arrival briefing: no reviewed content; country is a country name.
+  ///
+  /// In en, this message translates to:
+  /// **'Common scams and local customs in {country} have not been reviewed yet, so none are shown rather than guessed.'**
+  String arrivalScamsNone(String country);
+
+  /// Arrival briefing: the registry has no such country.
+  ///
+  /// In en, this message translates to:
+  /// **'TravelBuddy does not know this trip\'s country yet, so there is no briefing.'**
+  String get arrivalNoCountry;
 }
 
 class _AppLocalizationsDelegate

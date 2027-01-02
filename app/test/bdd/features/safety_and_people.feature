@@ -26,12 +26,15 @@ Feature: Safety for solo travelers, women, children, families and groups
     Then the route prefers main, lit streets and says so
     # Needs a sourced street-lighting layer; none is licensed yet.
 
-  @pending @SOL-02 @DAT-05
+  @SOL-02 @DAT-05
   Scenario: Arriving at night offline: the briefing still works
-    Given I land at 01:10 with no data connection
-    When I open Today
+    Given a trip to JP called "Tokyo nights" from 2027-04-12 to 2027-04-18
+    And my first night's hotel "Hotel Gracery Shinjuku" at "1-19-1 Kabukicho, Shinjuku" is in the Wallet
+    And I land at 01:10 with no data connection
+    When I open the trip's arrival briefing
     Then I see how to get to my hotel, the emergency numbers and the local currency
-    And everything is marked as saved before the flight
+    And everything is marked as saved on the phone, with where each fact comes from
+    And what nobody has checked yet is said, not guessed
 
   @pending @SOL-03 @HUM-02 @DAT-06
   Scenario: Is this taxi fare usual?

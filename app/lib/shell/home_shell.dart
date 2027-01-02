@@ -20,6 +20,7 @@ import '../medication/medication_book.dart';
 import '../medication/medication_screens.dart';
 import '../registry/coverage_screen.dart';
 import '../screens/settings_screen.dart';
+import '../trips/arrival_screen.dart';
 import '../trips/group_vote_screen.dart';
 import '../trips/group_where_screen.dart';
 import '../trips/shared_trip_screen.dart';
@@ -234,6 +235,8 @@ class _HomeShellState extends State<HomeShell> {
           push(GroupWhereScreen(tripId: id!));
         case AppScreen.groupVote:
           push(GroupVoteScreen(tripId: id!));
+        case AppScreen.arrival:
+          push(ArrivalScreen(tripId: id!));
         case AppScreen.directions:
           push(const DirectionsScreen());
         case AppScreen.place:

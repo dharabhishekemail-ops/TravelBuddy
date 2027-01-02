@@ -3867,4 +3867,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'اطلب من المجموعة التصويت';
+
+  @override
+  String get arrivalTitle => 'الوصول';
+
+  @override
+  String get arrivalRowNote =>
+      'ليلتك الأولى وأرقام الطوارئ والمال. يعمل دون اتصال.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'الوصول إلى $country';
+  }
+
+  @override
+  String get arrivalSaved => 'كل ما هنا محفوظ على هاتفك ويعمل دون اتصال.';
+
+  @override
+  String get arrivalStayTitle => 'ليلتك الأولى';
+
+  @override
+  String get arrivalStayNone =>
+      'لا يوجد في المحفظة حجز لليلتك الأولى بعد. أضفه قبل السفر وستجده هنا عند الهبوط.';
+
+  @override
+  String get arrivalStayAdd => 'إضافة حجز إلى المحفظة';
+
+  @override
+  String get arrivalDirections => 'الاتجاهات في تطبيق الخرائط';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'لم يتم التحقق بعد من أجرة سيارات الأجرة والنقل العام المعتادة في $country، لذلك لا تُعرض.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'أرقام الطوارئ';
+
+  @override
+  String get arrivalMoneyTitle => 'المال والهاتف';
+
+  @override
+  String get arrivalCurrency => 'العملة المحلية';
+
+  @override
+  String get arrivalCallingCode => 'رمز الاتصال الدولي للبلد';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'العملة ورمز الاتصال من مصادر عامة، حتى $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'لم يتم التحقق بعد من أماكن الحصول على النقود وشريحة SIM أو eSIM في $country.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'الاحتيال والعادات';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'لم تتم مراجعة أساليب الاحتيال الشائعة والعادات المحلية في $country بعد، لذلك لا يُعرض شيء بدلًا من التخمين.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'لا يعرف TravelBuddy بلد هذه الرحلة بعد، لذلك لا توجد معلومات وصول.';
 }

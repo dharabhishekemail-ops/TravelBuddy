@@ -3766,4 +3766,72 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'দলকে ভোট দিতে বলুন';
+
+  @override
+  String get arrivalTitle => 'পৌঁছানোর পর';
+
+  @override
+  String get arrivalRowNote =>
+      'আপনার প্রথম রাত, জরুরি নম্বর, টাকা। ইন্টারনেট ছাড়াই চলে।';
+
+  @override
+  String arrivalIn(String country) {
+    return '$country পৌঁছে';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'এখানকার সবকিছু আপনার ফোনে সংরক্ষিত এবং সংযোগ ছাড়াই চলে।';
+
+  @override
+  String get arrivalStayTitle => 'আপনার প্রথম রাত';
+
+  @override
+  String get arrivalStayNone =>
+      'ওয়ালেটে এখনো আপনার প্রথম রাতের কোনো বুকিং নেই। যাত্রার আগে যোগ করুন, নামার পর এখানে পাবেন।';
+
+  @override
+  String get arrivalStayAdd => 'ওয়ালেটে বুকিং যোগ করুন';
+
+  @override
+  String get arrivalDirections => 'আপনার ম্যাপস অ্যাপে পথনির্দেশ';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return '$country-এর ট্যাক্সি ও গণপরিবহনের সাধারণ ভাড়া এখনো যাচাই করা হয়নি, তাই দেখানো হয় না।';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'জরুরি নম্বর';
+
+  @override
+  String get arrivalMoneyTitle => 'টাকা ও ফোন';
+
+  @override
+  String get arrivalCurrency => 'স্থানীয় মুদ্রা';
+
+  @override
+  String get arrivalCallingCode => 'দেশের কলিং কোড';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'মুদ্রা ও কলিং কোড সর্বজনীন উৎস থেকে, $date অনুযায়ী।';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return '$country-এ নগদ টাকা এবং SIM বা eSIM কোথায় পাওয়া যায়, তা এখনো যাচাই করা হয়নি।';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'প্রতারণা ও রীতিনীতি';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return '$country-এর সাধারণ প্রতারণা ও স্থানীয় রীতিনীতি এখনো যাচাই করা হয়নি, তাই অনুমান না করে কিছুই দেখানো হয় না।';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy এখনো এই ভ্রমণের দেশটি চেনে না, তাই কোনো তথ্য নেই।';
 }

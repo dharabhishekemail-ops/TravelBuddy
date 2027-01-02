@@ -3854,4 +3854,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Demander au groupe de voter';
+
+  @override
+  String get arrivalTitle => 'Arrivée';
+
+  @override
+  String get arrivalRowNote =>
+      'Votre première nuit, numéros d\'urgence, argent. Fonctionne hors ligne.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Arrivée : $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Tout ce qui figure ici est enregistré sur votre téléphone et fonctionne sans connexion.';
+
+  @override
+  String get arrivalStayTitle => 'Votre première nuit';
+
+  @override
+  String get arrivalStayNone =>
+      'Aucune réservation pour votre première nuit dans le Portefeuille pour l\'instant. Ajoutez-la avant de partir, elle sera ici à l\'atterrissage.';
+
+  @override
+  String get arrivalStayAdd => 'Ajouter une réservation au Portefeuille';
+
+  @override
+  String get arrivalDirections => 'Itinéraire dans votre app de cartes';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'Les tarifs habituels des taxis et des transports en commun pour $country n\'ont pas encore été vérifiés ; aucun n\'est donc affiché.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Numéros d\'urgence';
+
+  @override
+  String get arrivalMoneyTitle => 'Argent et téléphone';
+
+  @override
+  String get arrivalCurrency => 'Monnaie locale';
+
+  @override
+  String get arrivalCallingCode => 'Indicatif téléphonique du pays';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Monnaie et indicatif issus de sources publiques, au $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Où trouver des espèces et une carte SIM ou eSIM pour $country n\'a pas encore été vérifié.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Arnaques et coutumes';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Les arnaques courantes et les coutumes locales pour $country n\'ont pas encore été vérifiées ; rien n\'est donc affiché plutôt que deviné.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy ne connaît pas encore le pays de ce voyage ; il n\'y a donc pas de fiche d\'arrivée.';
 }

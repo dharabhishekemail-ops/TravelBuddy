@@ -235,7 +235,7 @@ class _EmergencyCardState extends State<_EmergencyCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _CallButton(
+                EmergencyCallButton(
                   key: Key('help-call-${line.dial}'),
                   label: [for (final s in line.services) labels[s]!]
                       .join(kDotSeparator),
@@ -301,8 +301,8 @@ class _EmergencyCardState extends State<_EmergencyCard> {
 
 /// One emergency service: what it is, and its number large enough to read in
 /// a hurry.  The whole button opens the dialer.
-class _CallButton extends StatelessWidget {
-  const _CallButton({
+class EmergencyCallButton extends StatelessWidget {
+  const EmergencyCallButton({
     super.key,
     required this.label,
     required this.number,

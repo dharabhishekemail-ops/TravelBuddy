@@ -215,6 +215,7 @@ enum AppScreen {
   sharedTrip,
   groupWhere,
   groupVote,
+  arrival,
   directions,
   place,
 

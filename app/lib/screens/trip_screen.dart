@@ -9,6 +9,7 @@ import '../theme/tb_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/run_safely.dart';
 import '../registry/registry.dart';
+import '../trips/arrival_screen.dart';
 import '../trips/booking_links.dart';
 import '../trips/budget_screen.dart';
 import '../trips/expenses_screen.dart';
@@ -439,6 +440,15 @@ class _TripCardState extends State<_TripCard> {
           _ShareRow(
             tripId: trip.id,
             onTap: () => push(SharedTripScreen(tripId: trip.id)),
+          ),
+          divider(),
+          // SOL-02: what to know on landing, all on the phone.
+          TbRow(
+            key: Key('trip-arrival-${trip.id}'),
+            icon: Icons.flight_land_outlined,
+            title: l.arrivalTitle,
+            subtitle: l.arrivalRowNote,
+            onTap: () => push(ArrivalScreen(tripId: trip.id)),
           ),
           divider(),
           // Only true while both rows hand off; the pages in the app say

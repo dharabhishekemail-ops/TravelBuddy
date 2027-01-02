@@ -3843,4 +3843,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Die Gruppe abstimmen lassen';
+
+  @override
+  String get arrivalTitle => 'Ankunft';
+
+  @override
+  String get arrivalRowNote =>
+      'Deine erste Nacht, Notrufnummern, Geld. Funktioniert offline.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Ankunft: $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Alles hier ist auf deinem Handy gespeichert und funktioniert ohne Verbindung.';
+
+  @override
+  String get arrivalStayTitle => 'Deine erste Nacht';
+
+  @override
+  String get arrivalStayNone =>
+      'Noch keine Buchung für deine erste Nacht in der Wallet. Füge sie vor dem Flug hinzu, dann ist sie bei der Landung hier.';
+
+  @override
+  String get arrivalStayAdd => 'Buchung zur Wallet hinzufügen';
+
+  @override
+  String get arrivalDirections => 'Route in deiner Karten-App';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'Übliche Taxi- und Nahverkehrspreise für $country sind noch nicht geprüft, deshalb werden keine angezeigt.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Notrufnummern';
+
+  @override
+  String get arrivalMoneyTitle => 'Geld und Telefon';
+
+  @override
+  String get arrivalCurrency => 'Landeswährung';
+
+  @override
+  String get arrivalCallingCode => 'Landesvorwahl';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Währung und Vorwahl aus öffentlichen Quellen, Stand $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Wo es Bargeld und eine SIM oder eSIM gibt, ist für $country noch nicht geprüft.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Betrugsmaschen und Bräuche';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Übliche Betrugsmaschen und Bräuche für $country sind noch nicht geprüft, deshalb wird nichts angezeigt statt geraten.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy kennt das Land dieser Reise noch nicht, deshalb gibt es keine Ankunftsinfo.';
 }

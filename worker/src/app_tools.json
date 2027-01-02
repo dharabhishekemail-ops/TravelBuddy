@@ -34,6 +34,7 @@
             "sharedTrip",
             "groupWhere",
             "groupVote",
+            "arrival",
             "directions",
             "place",
             "flights",
@@ -308,6 +309,20 @@
     "parameters": {
       "type": "object",
       "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "trip.arrival",
+    "description": "The arrival briefing of a trip (default: the active one), offline: the Wallet bookings for the first night, emergency numbers, currency and calling code, with their dates; opens the page.  Fares, cash and SIM, scams and customs listed in notReviewed have no reviewed facts: say so; never quote fares or scams from memory.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip id, from trip.list; empty for the active trip."
+        }
+      },
       "required": []
     }
   },

@@ -3751,4 +3751,71 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'ขอให้กลุ่มโหวต';
+
+  @override
+  String get arrivalTitle => 'เมื่อเดินทางถึง';
+
+  @override
+  String get arrivalRowNote => 'คืนแรก เบอร์ฉุกเฉิน เงิน ใช้ได้แม้ไม่มีเน็ต';
+
+  @override
+  String arrivalIn(String country) {
+    return 'เดินทางถึง$country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'ทุกอย่างในหน้านี้บันทึกไว้ในโทรศัพท์และใช้ได้แม้ไม่มีการเชื่อมต่อ';
+
+  @override
+  String get arrivalStayTitle => 'คืนแรกของคุณ';
+
+  @override
+  String get arrivalStayNone =>
+      'ยังไม่มีการจองสำหรับคืนแรกในกระเป๋า เพิ่มก่อนบิน แล้วจะอยู่ที่นี่เมื่อเครื่องลง';
+
+  @override
+  String get arrivalStayAdd => 'เพิ่มการจองลงในกระเป๋า';
+
+  @override
+  String get arrivalDirections => 'เส้นทางในแอปแผนที่ของคุณ';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'ค่าแท็กซี่และขนส่งสาธารณะตามปกติใน$countryยังไม่ได้ตรวจสอบ จึงไม่แสดง';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'เบอร์ฉุกเฉิน';
+
+  @override
+  String get arrivalMoneyTitle => 'เงินและโทรศัพท์';
+
+  @override
+  String get arrivalCurrency => 'สกุลเงินท้องถิ่น';
+
+  @override
+  String get arrivalCallingCode => 'รหัสโทรศัพท์ของประเทศ';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'สกุลเงินและรหัสโทรศัพท์จากแหล่งข้อมูลสาธารณะ ณ $date';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'ที่แลกเงินสดและซื้อซิมหรือ eSIM ใน$countryยังไม่ได้ตรวจสอบ';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'มิจฉาชีพและธรรมเนียม';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'กลโกงที่พบบ่อยและธรรมเนียมท้องถิ่นใน$countryยังไม่ได้ตรวจสอบ จึงไม่แสดงแทนการเดา';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy ยังไม่รู้จักประเทศของทริปนี้ จึงไม่มีข้อมูลเมื่อเดินทางถึง';
 }

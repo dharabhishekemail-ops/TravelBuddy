@@ -5273,5 +5273,102 @@
   "tapAskGroup": "Ask the group to vote",
   "@tapAskGroup": {
     "description": "Confirmation card: Lina wants to ask the group a question."
+  },
+  "arrivalTitle": "Arrival briefing",
+  "@arrivalTitle": {
+    "description": "Trip card row and page title: what to know on landing, offline."
+  },
+  "arrivalRowNote": "Your first night, emergency numbers, money. Works offline.",
+  "@arrivalRowNote": {
+    "description": "Trip card: note under the arrival briefing row."
+  },
+  "arrivalIn": "Arriving in {country}",
+  "@arrivalIn": {
+    "description": "Arrival briefing: heading; country is a country name.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivalSaved": "Everything here is saved on your phone and works with no connection.",
+  "@arrivalSaved": {
+    "description": "Arrival briefing: the page works offline."
+  },
+  "arrivalStayTitle": "Your first night",
+  "@arrivalStayTitle": {
+    "description": "Arrival briefing: heading of the first night's bookings."
+  },
+  "arrivalStayNone": "No booking for your first night in the Wallet yet. Add it before you fly, and it is here when you land.",
+  "@arrivalStayNone": {
+    "description": "Arrival briefing: no booking covers the trip's first day."
+  },
+  "arrivalStayAdd": "Add a booking to the Wallet",
+  "@arrivalStayAdd": {
+    "description": "Arrival briefing: button."
+  },
+  "arrivalDirections": "Directions in your maps app",
+  "@arrivalDirections": {
+    "description": "Arrival briefing: tapping a booking opens directions."
+  },
+  "arrivalFaresNone": "Usual taxi and public transport fares in {country} have not been checked yet, so none are shown.",
+  "@arrivalFaresNone": {
+    "description": "Arrival briefing: no reviewed fares; country is a country name.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivalEmergencyTitle": "Emergency numbers",
+  "@arrivalEmergencyTitle": {
+    "description": "Arrival briefing: heading."
+  },
+  "arrivalMoneyTitle": "Money and phone",
+  "@arrivalMoneyTitle": {
+    "description": "Arrival briefing: heading of currency and calling code."
+  },
+  "arrivalCurrency": "Local currency",
+  "@arrivalCurrency": {
+    "description": "Arrival briefing: label under the currency."
+  },
+  "arrivalCallingCode": "Country calling code",
+  "@arrivalCallingCode": {
+    "description": "Arrival briefing: label under a code like +81."
+  },
+  "arrivalFacts": "Currency and calling code from public sources, as of {date}.",
+  "@arrivalFacts": {
+    "description": "Arrival briefing: where these facts come from; date like 2026-12-06.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivalCashSimNone": "Where to get cash and a SIM or eSIM in {country} has not been checked yet.",
+  "@arrivalCashSimNone": {
+    "description": "Arrival briefing: no reviewed advice; country is a country name.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivalScamsTitle": "Scams and customs",
+  "@arrivalScamsTitle": {
+    "description": "Arrival briefing: heading."
+  },
+  "arrivalScamsNone": "Common scams and local customs in {country} have not been reviewed yet, so none are shown rather than guessed.",
+  "@arrivalScamsNone": {
+    "description": "Arrival briefing: no reviewed content; country is a country name.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivalNoCountry": "TravelBuddy does not know this trip's country yet, so there is no briefing.",
+  "@arrivalNoCountry": {
+    "description": "Arrival briefing: the registry has no such country."
   }
 }

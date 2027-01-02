@@ -593,6 +593,134 @@ final groupSteps = <StepDef>[
 ];
 
 final workflowSteps = <StepDef>[
+  // ------------------------------------------------ SOL-02 arrival briefing
+  StepDef(
+    RegExp(r'''^my first night's hotel "(.+)" at "(.+)" is in the Wallet$'''),
+    (t, a) async {
+      final trip = w.trips.active!;
+      await w.wallet.save(
+        WalletItem(
+          id: w.wallet.newId(),
+          kind: WalletKind.booking,
+          title: a[0],
+          notes: a[1],
+          validFrom: trip.start,
+          validUntil: CalendarDate(
+            trip.start!.year,
+            trip.start!.month,
+            trip.start!.day + 2,
+          ),
+        ),
+      );
+      // The hotel for later nights is not the first night's.
+      await w.wallet.save(
+        WalletItem(
+          id: w.wallet.newId(),
+          kind: WalletKind.booking,
+          title: 'Ryokan for later',
+          validFrom: CalendarDate(
+            trip.start!.year,
+            trip.start!.month,
+            trip.start!.day + 2,
+          ),
+          validUntil: trip.end,
+        ),
+      );
+    },
+  ),
+  StepDef(RegExp(r"^I land at (\d\d:\d\d) with no data connection$"), (
+    t,
+    a,
+  ) async {
+    // No connection at all: any network call fails as it would in the
+    // air, so whatever the page shows came from the phone.
+    final before = HttpOverrides.current;
+    HttpOverrides.global = _NoNetwork();
+    addTearDown(() => HttpOverrides.global = before);
+  }),
+  StepDef(RegExp(r"^I open the trip's arrival briefing$"), (t, a) async {
+    await ensureApp(t);
+    await t.tap(find.byKey(const Key('tab-trip')));
+    await t.pumpAndSettle();
+    await _tap(t, Key('trip-arrival-${w.trips.active!.id}'));
+    await _files(t);
+  }),
+  StepDef(
+    RegExp(
+      r"^I see how to get to my hotel, the emergency numbers and the local currency$",
+    ),
+    (t, a) async {
+      expect(find.text('Arriving in Japan'), findsOneWidget);
+      final hotel = w.wallet.items.firstWhere(
+        (i) => i.title == 'Hotel Gracery Shinjuku',
+      );
+      final later = w.wallet.items.firstWhere(
+        (i) => i.title == 'Ryokan for later',
+      );
+      expect(find.byKey(Key('arrival-stay-${later.id}')), findsNothing);
+      final opened = <Uri>[];
+      final before = openHereLink;
+      openHereLink = (u) async {
+        opened.add(u);
+        return true;
+      };
+      addTearDown(() => openHereLink = before);
+      await _tap(t, Key('arrival-stay-${hotel.id}'));
+      expect(
+        opened.single.queryParameters['query'],
+        'Hotel Gracery Shinjuku, 1-19-1 Kabukicho, Shinjuku',
+      );
+      await _show(t, const Key('arrival-call-110'));
+      expect(find.byKey(const Key('arrival-call-119')), findsOneWidget);
+      await _tap(t, const Key('arrival-call-110'));
+      expect(w.launcher.opened.last, 'tel:110');
+      await _show(t, const Key('arrival-currency'));
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('arrival-currency')),
+          matching: find.textContaining('JPY'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('+81'), findsOneWidget);
+    },
+  ),
+  StepDef(
+    RegExp(
+      r"^everything is marked as saved on the phone, with where each fact comes from$",
+    ),
+    (t, a) async {
+      await _showAbove(t, const Key('arrival-saved'));
+      expect(
+        find.text(
+          'Everything here is saved on your phone and works with no '
+          'connection.',
+        ),
+        findsOneWidget,
+      );
+      await _show(t, const Key('arrival-emergency-source'));
+      expect(find.textContaining('Taken from a public source on'), findsOne);
+      await _show(t, const Key('arrival-facts-date'));
+      expect(find.textContaining('from public sources, as of'), findsOne);
+    },
+  ),
+  StepDef(RegExp(r"^what nobody has checked yet is said, not guessed$"), (
+    t,
+    a,
+  ) async {
+    await _showAbove(t, const Key('arrival-fares-none'));
+    expect(
+      find.textContaining('fares in Japan have not been checked yet'),
+      findsOne,
+    );
+    await _show(t, const Key('arrival-scams-none'));
+    expect(find.byKey(const Key('arrival-cash-none')), findsOne);
+    expect(
+      find.textContaining('have not been reviewed yet, so none are shown'),
+      findsOne,
+    );
+    expect(t.takeException(), isNull);
+  }),
   ...groupSteps,
   // ---- Lina books flights (WP-39), against a stand-in for the provider.
   StepDef(
@@ -3396,3 +3524,10 @@ String _linaRules() =>
     File('../worker/src/lina.js')
         .readAsStringSync()
         .replaceAll(RegExp(r"'\s*\+\s*'"), '');
+
+/// The phone in the air: every connection fails.
+class _NoNetwork extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) =>
+      throw const SocketException('no data connection');
+}

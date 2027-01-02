@@ -3660,4 +3660,69 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tapAskGroup => '그룹에 투표 요청';
+
+  @override
+  String get arrivalTitle => '도착 안내';
+
+  @override
+  String get arrivalRowNote => '첫날 밤, 긴급 번호, 돈. 오프라인에서도 작동합니다.';
+
+  @override
+  String arrivalIn(String country) {
+    return '$country 도착';
+  }
+
+  @override
+  String get arrivalSaved => '여기 있는 모든 정보는 휴대폰에 저장되어 연결 없이도 작동합니다.';
+
+  @override
+  String get arrivalStayTitle => '첫날 밤';
+
+  @override
+  String get arrivalStayNone =>
+      '아직 지갑에 첫날 밤 예약이 없습니다. 출발 전에 추가하면 도착했을 때 여기에 있습니다.';
+
+  @override
+  String get arrivalStayAdd => '지갑에 예약 추가';
+
+  @override
+  String get arrivalDirections => '지도 앱에서 길 안내';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return '$country의 일반적인 택시 및 대중교통 요금은 아직 확인되지 않아 표시하지 않습니다.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => '긴급 번호';
+
+  @override
+  String get arrivalMoneyTitle => '돈과 전화';
+
+  @override
+  String get arrivalCurrency => '현지 통화';
+
+  @override
+  String get arrivalCallingCode => '국가 번호';
+
+  @override
+  String arrivalFacts(String date) {
+    return '통화와 국가 번호는 공개 자료 기준, $date 현재.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return '$country에서 현금과 SIM 또는 eSIM을 구할 곳은 아직 확인되지 않았습니다.';
+  }
+
+  @override
+  String get arrivalScamsTitle => '사기와 관습';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return '$country의 흔한 사기와 현지 관습은 아직 검토되지 않아 추측하지 않고 표시하지 않습니다.';
+  }
+
+  @override
+  String get arrivalNoCountry => 'TravelBuddy가 아직 이 여행의 국가를 알지 못해 안내가 없습니다.';
 }

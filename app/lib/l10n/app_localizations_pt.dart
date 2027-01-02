@@ -3834,4 +3834,72 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Pedir ao grupo para votar';
+
+  @override
+  String get arrivalTitle => 'Chegada';
+
+  @override
+  String get arrivalRowNote =>
+      'Sua primeira noite, números de emergência, dinheiro. Funciona offline.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Chegada: $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Tudo aqui está salvo no seu telefone e funciona sem conexão.';
+
+  @override
+  String get arrivalStayTitle => 'Sua primeira noite';
+
+  @override
+  String get arrivalStayNone =>
+      'Ainda não há na Carteira uma reserva para a primeira noite. Adicione-a antes de viajar e ela estará aqui quando você pousar.';
+
+  @override
+  String get arrivalStayAdd => 'Adicionar uma reserva à Carteira';
+
+  @override
+  String get arrivalDirections => 'Rotas no seu app de mapas';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'As tarifas habituais de táxi e transporte público em $country ainda não foram verificadas, por isso não são mostradas.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Números de emergência';
+
+  @override
+  String get arrivalMoneyTitle => 'Dinheiro e telefone';
+
+  @override
+  String get arrivalCurrency => 'Moeda local';
+
+  @override
+  String get arrivalCallingCode => 'Código de discagem do país';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Moeda e código de fontes públicas, em $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Onde conseguir dinheiro e um chip SIM ou eSIM em $country ainda não foi verificado.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Golpes e costumes';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Os golpes comuns e os costumes locais em $country ainda não foram revisados, por isso nada é mostrado em vez de suposto.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'O TravelBuddy ainda não conhece o país desta viagem, então não há informações de chegada.';
 }

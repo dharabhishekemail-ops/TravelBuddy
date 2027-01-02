@@ -3770,4 +3770,72 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Đề nghị nhóm bình chọn';
+
+  @override
+  String get arrivalTitle => 'Khi đến nơi';
+
+  @override
+  String get arrivalRowNote =>
+      'Đêm đầu tiên, số khẩn cấp, tiền. Dùng được khi không có mạng.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Đến $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Mọi thứ ở đây đã lưu trên điện thoại và dùng được khi không có kết nối.';
+
+  @override
+  String get arrivalStayTitle => 'Đêm đầu tiên của bạn';
+
+  @override
+  String get arrivalStayNone =>
+      'Ví chưa có đặt chỗ nào cho đêm đầu tiên. Hãy thêm trước khi bay, khi hạ cánh bạn sẽ thấy ở đây.';
+
+  @override
+  String get arrivalStayAdd => 'Thêm đặt chỗ vào Ví';
+
+  @override
+  String get arrivalDirections => 'Chỉ đường trong ứng dụng bản đồ';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'Giá taxi và phương tiện công cộng thông thường ở $country chưa được kiểm tra nên không hiển thị.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Số khẩn cấp';
+
+  @override
+  String get arrivalMoneyTitle => 'Tiền và điện thoại';
+
+  @override
+  String get arrivalCurrency => 'Tiền tệ địa phương';
+
+  @override
+  String get arrivalCallingCode => 'Mã gọi quốc gia';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Tiền tệ và mã gọi từ nguồn công khai, tính đến $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Nơi lấy tiền mặt và SIM hoặc eSIM ở $country chưa được kiểm tra.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Lừa đảo và phong tục';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Các trò lừa đảo phổ biến và phong tục địa phương ở $country chưa được xem xét nên không hiển thị thay vì đoán.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy chưa biết quốc gia của chuyến đi này nên chưa có thông tin khi đến nơi.';
 }

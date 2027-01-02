@@ -11,6 +11,7 @@ import 'package:travelbuddy/conversation/live_session.dart'
 import 'package:travelbuddy/safety/checkin.dart';
 import 'package:travelbuddy/safety/checkin_screen.dart';
 import 'package:travelbuddy/trips/group_vote.dart';
+import 'package:travelbuddy/trips/arrival_screen.dart';
 import 'package:travelbuddy/trips/group_vote_screen.dart';
 import 'package:travelbuddy/trips/group_where.dart';
 import 'package:travelbuddy/trips/group_where_screen.dart';
@@ -74,6 +75,7 @@ void main() {
       Widget Function(String) home, {
       Future<void> Function()? before,
       Future<void> Function(String tripId)? withTrip,
+      Future<void> Function(WalletBook wallet)? withWallet,
     }) async {
       phoneSurface(tester, height: 2000);
       final settings = await freshSettings();
@@ -107,6 +109,7 @@ void main() {
       await wallet.save(
         WalletItem(id: wallet.newId(), kind: WalletKind.pass, title: 'Museum'),
       );
+      await withWallet?.call(wallet);
       await tester.pumpWidget(
         TravelBuddyApp(
           settings: settings,
@@ -565,6 +568,43 @@ void main() {
           await tester.pumpAndSettle();
           expect(
             find.byKey(Key(full ? 'vote-poll' : 'vote-none')),
+            findsOneWidget,
+          );
+          await meetsAll(tester);
+          handle.dispose();
+        },
+      );
+    }
+
+    for (final booked in [false, true]) {
+      testWidgets(
+        'arrival briefing, ${booked ? 'first night booked' : 'nothing booked'} ($mode)',
+        (tester) async {
+          final handle = tester.ensureSemantics();
+          await show(
+            tester,
+            (id) => ArrivalScreen(tripId: id),
+            withWallet: (wallet) async {
+              if (!booked) return;
+              await wallet.save(
+                WalletItem(
+                  id: wallet.newId(),
+                  kind: WalletKind.booking,
+                  title: 'Hotel Gracery Shinjuku',
+                  notes: '1-19-1 Kabukicho, Shinjuku',
+                  validFrom: const CalendarDate(2027, 4, 12),
+                  validUntil: const CalendarDate(2027, 4, 14),
+                ),
+              );
+            },
+          );
+          await tester.pumpAndSettle();
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 200)),
+          );
+          await tester.pumpAndSettle();
+          expect(
+            find.byKey(Key(booked ? 'arrival-title' : 'arrival-stay-none')),
             findsOneWidget,
           );
           await meetsAll(tester);

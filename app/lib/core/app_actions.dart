@@ -21,6 +21,7 @@ import '../l10n/ui_locales.g.dart';
 import '../medication/medication.dart';
 import '../medication/medication_book.dart';
 import '../registry/coverage_screen.dart' show emergencyLines;
+import '../trips/arrival_screen.dart' show arrivalBookings;
 import '../registry/registry.dart';
 import '../safety/ride_book.dart';
 import '../settings/app_settings.dart';
@@ -71,6 +72,13 @@ ActionRegistry buildAppActions({
     ..register(lostAction(locale ?? () => const Locale('en')))
     ..register(familyAction(locale ?? () => const Locale('en')))
     ..register(checkInAction())
+    ..register(
+      arrivalAction(
+        trips,
+        wallet,
+        () => CalendarDate.fromDateTime((clock ?? DateTime.now)()),
+      ),
+    )
     ..registerAll(tripActions(trips, locale))
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
@@ -321,6 +329,87 @@ List<AppAction> helpActions(TripBook book) => [
     },
   ),
 ];
+
+/// The arrival briefing (SOL-02): the same facts as the page, all on the
+/// phone.  What nobody has reviewed yet is named as such, so Lina says so
+/// instead of filling the gap from memory.
+AppAction arrivalAction(
+  TripBook book,
+  WalletBook? wallet,
+  CalendarDate Function() today,
+) => AppAction(
+  const ActionSpec(
+    name: 'trip.arrival',
+    description:
+        'The arrival briefing of a trip (default: the active one), offline: '
+        'the Wallet bookings for the first night, emergency numbers, '
+        'currency and calling code, with their dates; opens the page.  '
+        'Fares, cash and SIM, scams and customs listed in notReviewed have '
+        'no reviewed facts: say so; never quote fares or scams from memory.',
+    risk: ActionRisk.look,
+    params: [
+      ParamSpec(
+        'tripId',
+        ParamKind.text,
+        'The trip id, from trip.list; empty for the active trip.',
+      ),
+    ],
+  ),
+  (a) async {
+    final asked = a.get<String>('tripId')?.trim();
+    final trip = asked == null || asked.isEmpty
+        ? book.active
+        : book.trip(asked);
+    if (trip == null) {
+      if (asked == null || asked.isEmpty) {
+        return const ActionResult(facts: {'reason': 'no active trip'});
+      }
+      throw ArgumentError('Unknown trip $asked');
+    }
+    final registry = await Registry.load();
+    final country = registry.country(trip.destination);
+    final show = Presentation(AppScreen.arrival, id: trip.id);
+    if (country == null) {
+      return ActionResult(
+        facts: {'trip': trip.title, 'known': false},
+        show: show,
+      );
+    }
+    final em = country.emergency;
+    return ActionResult(
+      facts: {
+        'trip': trip.title,
+        'country': country.name,
+        'savedOnPhone': true,
+        'firstNight': [
+          for (final b in arrivalBookings(
+            trip,
+            wallet?.items ?? const [],
+            today(),
+          ))
+            {
+              'title': b.title,
+              if (b.notes.trim().isNotEmpty) 'notes': b.notes.trim(),
+              'from': b.validFrom?.toString(),
+              'until': b.validUntil?.toString(),
+            },
+        ],
+        'directions': 'each booking opens directions in the maps app',
+        'emergency': em.isKnown
+            ? [
+                for (final line in emergencyLines(em))
+                  {'number': line.shown, 'services': line.services},
+              ]
+            : 'not in the registry',
+        'currencies': [for (final c in country.currencies) c.code],
+        'callingCode': country.callingCode,
+        'factsAsOf': registry.generatedOn,
+        'notReviewed': ['fares', 'cashAndSim', 'scamsAndCustoms'],
+      },
+      show: show,
+    );
+  },
+);
 
 // ---------------------------------------------------------------- trips
 

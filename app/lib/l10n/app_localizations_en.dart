@@ -3821,4 +3821,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Ask the group to vote';
+
+  @override
+  String get arrivalTitle => 'Arrival briefing';
+
+  @override
+  String get arrivalRowNote =>
+      'Your first night, emergency numbers, money. Works offline.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Arriving in $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Everything here is saved on your phone and works with no connection.';
+
+  @override
+  String get arrivalStayTitle => 'Your first night';
+
+  @override
+  String get arrivalStayNone =>
+      'No booking for your first night in the Wallet yet. Add it before you fly, and it is here when you land.';
+
+  @override
+  String get arrivalStayAdd => 'Add a booking to the Wallet';
+
+  @override
+  String get arrivalDirections => 'Directions in your maps app';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'Usual taxi and public transport fares in $country have not been checked yet, so none are shown.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Emergency numbers';
+
+  @override
+  String get arrivalMoneyTitle => 'Money and phone';
+
+  @override
+  String get arrivalCurrency => 'Local currency';
+
+  @override
+  String get arrivalCallingCode => 'Country calling code';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Currency and calling code from public sources, as of $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Where to get cash and a SIM or eSIM in $country has not been checked yet.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Scams and customs';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Common scams and local customs in $country have not been reviewed yet, so none are shown rather than guessed.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy does not know this trip\'s country yet, so there is no briefing.';
 }

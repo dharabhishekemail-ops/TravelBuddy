@@ -3782,4 +3782,72 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Minta grup memilih';
+
+  @override
+  String get arrivalTitle => 'Kedatangan';
+
+  @override
+  String get arrivalRowNote =>
+      'Malam pertama, nomor darurat, uang. Bisa tanpa koneksi.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Tiba di $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Semua yang ada di sini tersimpan di ponsel Anda dan bisa dipakai tanpa koneksi.';
+
+  @override
+  String get arrivalStayTitle => 'Malam pertama Anda';
+
+  @override
+  String get arrivalStayNone =>
+      'Belum ada pemesanan untuk malam pertama Anda di Dompet. Tambahkan sebelum terbang, dan pemesanan itu ada di sini saat Anda mendarat.';
+
+  @override
+  String get arrivalStayAdd => 'Tambahkan pemesanan ke Dompet';
+
+  @override
+  String get arrivalDirections => 'Petunjuk arah di aplikasi peta Anda';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'Tarif taksi dan transportasi umum yang biasa di $country belum diperiksa, jadi tidak ditampilkan.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Nomor darurat';
+
+  @override
+  String get arrivalMoneyTitle => 'Uang dan telepon';
+
+  @override
+  String get arrivalCurrency => 'Mata uang lokal';
+
+  @override
+  String get arrivalCallingCode => 'Kode telepon negara';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Mata uang dan kode telepon dari sumber publik, per $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Tempat mendapatkan uang tunai dan SIM atau eSIM di $country belum diperiksa.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Penipuan dan adat';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Penipuan umum dan adat setempat di $country belum ditinjau, jadi tidak ada yang ditampilkan daripada menebak.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy belum mengenal negara perjalanan ini, jadi belum ada info kedatangan.';
 }

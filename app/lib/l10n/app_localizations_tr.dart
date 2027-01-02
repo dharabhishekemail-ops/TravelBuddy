@@ -3778,4 +3778,72 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Gruptan oy iste';
+
+  @override
+  String get arrivalTitle => 'Varış';
+
+  @override
+  String get arrivalRowNote =>
+      'İlk geceniz, acil numaralar, para. Çevrimdışı çalışır.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Varış: $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Buradaki her şey telefonunuza kaydedildi ve bağlantı olmadan çalışır.';
+
+  @override
+  String get arrivalStayTitle => 'İlk geceniz';
+
+  @override
+  String get arrivalStayNone =>
+      'Cüzdan\'da henüz ilk geceniz için bir rezervasyon yok. Uçmadan önce ekleyin, indiğinizde burada olsun.';
+
+  @override
+  String get arrivalStayAdd => 'Cüzdan\'a rezervasyon ekle';
+
+  @override
+  String get arrivalDirections => 'Harita uygulamanızda yol tarifi';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'Olağan taksi ve toplu taşıma ücretleri henüz kontrol edilmedi, bu yüzden gösterilmiyor. Ülke: $country.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Acil numaralar';
+
+  @override
+  String get arrivalMoneyTitle => 'Para ve telefon';
+
+  @override
+  String get arrivalCurrency => 'Yerel para birimi';
+
+  @override
+  String get arrivalCallingCode => 'Ülke telefon kodu';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Para birimi ve telefon kodu herkese açık kaynaklardan, tarih: $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Nakit ve SIM ya da eSIM nereden alınır henüz kontrol edilmedi. Ülke: $country.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Dolandırıcılık ve gelenekler';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Yaygın dolandırıcılıklar ve yerel gelenekler henüz incelenmedi, bu yüzden tahmin yerine hiçbir şey gösterilmiyor. Ülke: $country.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy bu seyahatin ülkesini henüz bilmiyor, bu yüzden varış özeti yok.';
 }

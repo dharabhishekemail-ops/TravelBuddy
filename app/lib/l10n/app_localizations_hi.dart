@@ -3803,4 +3803,72 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'समूह से वोट करवाएँ';
+
+  @override
+  String get arrivalTitle => 'पहुँचने पर';
+
+  @override
+  String get arrivalRowNote =>
+      'आपकी पहली रात, आपातकालीन नंबर, पैसे। बिना इंटरनेट के चलता है।';
+
+  @override
+  String arrivalIn(String country) {
+    return '$country पहुँचने पर';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'यहाँ की हर चीज़ आपके फ़ोन में सहेजी है और बिना कनेक्शन के चलती है।';
+
+  @override
+  String get arrivalStayTitle => 'आपकी पहली रात';
+
+  @override
+  String get arrivalStayNone =>
+      'वॉलेट में अभी आपकी पहली रात की कोई बुकिंग नहीं है। उड़ान से पहले जोड़ें, उतरने पर यह यहाँ मिलेगी।';
+
+  @override
+  String get arrivalStayAdd => 'वॉलेट में बुकिंग जोड़ें';
+
+  @override
+  String get arrivalDirections => 'अपने मैप्स ऐप में रास्ता';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return '$country में टैक्सी और सार्वजनिक परिवहन के सामान्य किराए अभी जाँचे नहीं गए हैं, इसलिए नहीं दिखाए जाते।';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'आपातकालीन नंबर';
+
+  @override
+  String get arrivalMoneyTitle => 'पैसे और फ़ोन';
+
+  @override
+  String get arrivalCurrency => 'स्थानीय मुद्रा';
+
+  @override
+  String get arrivalCallingCode => 'देश का कॉलिंग कोड';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'मुद्रा और कॉलिंग कोड सार्वजनिक स्रोतों से, $date तक।';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return '$country में नकद और SIM या eSIM कहाँ मिलेगा, यह अभी जाँचा नहीं गया है।';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'धोखाधड़ी और रीति-रिवाज़';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return '$country की आम धोखाधड़ी और स्थानीय रीति-रिवाज़ अभी जाँचे नहीं गए हैं, इसलिए अनुमान लगाने के बजाय कुछ नहीं दिखाया जाता।';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy को अभी इस यात्रा का देश नहीं पता, इसलिए कोई जानकारी नहीं है।';
 }

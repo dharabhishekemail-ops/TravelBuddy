@@ -3867,4 +3867,72 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tapAskGroup => 'Предложить группе проголосовать';
+
+  @override
+  String get arrivalTitle => 'Прибытие';
+
+  @override
+  String get arrivalRowNote =>
+      'Первая ночь, экстренные номера, деньги. Работает без сети.';
+
+  @override
+  String arrivalIn(String country) {
+    return 'Прибытие: $country';
+  }
+
+  @override
+  String get arrivalSaved =>
+      'Всё здесь сохранено на телефоне и работает без подключения.';
+
+  @override
+  String get arrivalStayTitle => 'Первая ночь';
+
+  @override
+  String get arrivalStayNone =>
+      'В Кошельке пока нет брони на первую ночь. Добавьте её до вылета, и после посадки она будет здесь.';
+
+  @override
+  String get arrivalStayAdd => 'Добавить бронь в Кошелёк';
+
+  @override
+  String get arrivalDirections => 'Маршрут в приложении карт';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return 'Обычные цены на такси и общественный транспорт ещё не проверены, поэтому не показаны. Страна: $country.';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => 'Экстренные номера';
+
+  @override
+  String get arrivalMoneyTitle => 'Деньги и телефон';
+
+  @override
+  String get arrivalCurrency => 'Местная валюта';
+
+  @override
+  String get arrivalCallingCode => 'Телефонный код страны';
+
+  @override
+  String arrivalFacts(String date) {
+    return 'Валюта и код страны из открытых источников, данные на $date.';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return 'Где взять наличные и SIM или eSIM, ещё не проверено. Страна: $country.';
+  }
+
+  @override
+  String get arrivalScamsTitle => 'Мошенничество и обычаи';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return 'Частые виды мошенничества и местные обычаи ещё не проверены, поэтому ничего не показано, чтобы не гадать. Страна: $country.';
+  }
+
+  @override
+  String get arrivalNoCountry =>
+      'TravelBuddy пока не знает страну этой поездки, поэтому сводки нет.';
 }

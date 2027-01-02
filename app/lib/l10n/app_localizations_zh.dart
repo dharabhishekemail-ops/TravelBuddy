@@ -3610,6 +3610,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tapAskGroup => '请小组投票';
+
+  @override
+  String get arrivalTitle => '抵达须知';
+
+  @override
+  String get arrivalRowNote => '第一晚、紧急电话、钱。离线可用。';
+
+  @override
+  String arrivalIn(String country) {
+    return '抵达$country';
+  }
+
+  @override
+  String get arrivalSaved => '这里的所有内容都已保存在手机上，无网络也能使用。';
+
+  @override
+  String get arrivalStayTitle => '第一晚';
+
+  @override
+  String get arrivalStayNone => '票夹里还没有第一晚的预订。出发前添加，落地时就能在这里看到。';
+
+  @override
+  String get arrivalStayAdd => '在票夹中添加预订';
+
+  @override
+  String get arrivalDirections => '在地图应用中查看路线';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return '$country的常见出租车和公共交通费用尚未核实，因此不显示。';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => '紧急电话';
+
+  @override
+  String get arrivalMoneyTitle => '钱和电话';
+
+  @override
+  String get arrivalCurrency => '当地货币';
+
+  @override
+  String get arrivalCallingCode => '国家电话区号';
+
+  @override
+  String arrivalFacts(String date) {
+    return '货币和区号来自公开资料，截至$date。';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return '$country的取现地点和 SIM 或 eSIM 购买地点尚未核实。';
+  }
+
+  @override
+  String get arrivalScamsTitle => '骗局与习俗';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return '$country的常见骗局和当地习俗尚未审核，因此不作猜测，不显示任何内容。';
+  }
+
+  @override
+  String get arrivalNoCountry => 'TravelBuddy 还不认识这次旅行的国家，因此没有抵达须知。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -7217,4 +7281,68 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tapAskGroup => '請群組投票';
+
+  @override
+  String get arrivalTitle => '抵達須知';
+
+  @override
+  String get arrivalRowNote => '第一晚、緊急電話、錢。離線可用。';
+
+  @override
+  String arrivalIn(String country) {
+    return '抵達$country';
+  }
+
+  @override
+  String get arrivalSaved => '這裡的所有內容都已儲存在手機上，沒有網路也能使用。';
+
+  @override
+  String get arrivalStayTitle => '第一晚';
+
+  @override
+  String get arrivalStayNone => '票夾裡還沒有第一晚的訂房。出發前新增，落地時就能在這裡看到。';
+
+  @override
+  String get arrivalStayAdd => '在票夾中新增預訂';
+
+  @override
+  String get arrivalDirections => '在地圖 App 中查看路線';
+
+  @override
+  String arrivalFaresNone(String country) {
+    return '$country的一般計程車和大眾運輸費用尚未核實，因此不顯示。';
+  }
+
+  @override
+  String get arrivalEmergencyTitle => '緊急電話';
+
+  @override
+  String get arrivalMoneyTitle => '錢和電話';
+
+  @override
+  String get arrivalCurrency => '當地貨幣';
+
+  @override
+  String get arrivalCallingCode => '國際電話國碼';
+
+  @override
+  String arrivalFacts(String date) {
+    return '貨幣和國碼來自公開資料，截至$date。';
+  }
+
+  @override
+  String arrivalCashSimNone(String country) {
+    return '$country的提款地點和 SIM 或 eSIM 購買地點尚未核實。';
+  }
+
+  @override
+  String get arrivalScamsTitle => '詐騙與習俗';
+
+  @override
+  String arrivalScamsNone(String country) {
+    return '$country的常見詐騙和當地習俗尚未審核，因此不加猜測，不顯示任何內容。';
+  }
+
+  @override
+  String get arrivalNoCountry => 'TravelBuddy 還不認識這趟旅行的國家，因此沒有抵達須知。';
 }
