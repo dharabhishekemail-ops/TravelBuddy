@@ -20,6 +20,7 @@
 //   GET/POST /v1/checkin/confirm|stop  the contact's own links: a page with a button
 //   POST /v1/checkin/start|ping|extend|end|status  one check-in, alerting the contact once if missed
 //   POST /v1/group/share|join|invite|sync|leave  a trip shared across phones by invitation (GRP-01)
+//   POST /v1/group/where|point            where members chose to show they are, and a meeting point (GRP-03)
 //
 // Every answer is JSON and never cached.  No secret is ever put in an answer or an error message.
 
@@ -27,7 +28,7 @@ import { FaceError, faceIdOf, faceRequest, mintFaceToken } from './face.js';
 import { CheckIn, CheckInError, CONTACT_KEY, SECRET_FORMAT, checkContact, checkDue, checkEmail, checkHandle,
   checkLocation, checkStart, contactKey, page, randomToken } from './checkin.js';
 import { GroupError, SharedTrip, checkAccess, checkChanges, checkItems, checkName, inviteText, newCode,
-  newGroupId, newMemberId, newSecret, parseInvite } from './group.js';
+  newGroupId, newMemberId, newSecret, parseInvite, checkPosition, checkPoint } from './group.js';
 import { installOf, newInstall, orderToken, orderTokenOk } from './install.js';
 import { checkLanguage, mintToken, tokenRequest } from './live.js';
 import { Usage, give, take } from './limits.js';
@@ -143,6 +144,7 @@ const REFUSED = {
   groupshare: [429, 'install-cap', 'This phone has shared enough trips today.'],
   groupjoin: [429, 'install-cap', 'Too many invitations tried today.'],
   groupsync: [429, 'install-cap', 'Too many shared-trip updates from this phone today.'],
+  groupwhere: [429, 'install-cap', 'Too many location updates from this phone today.'],
   order: [409, 'booking-pending', 'This offer is already booked or being booked. Check your email before trying again.'],
 };
 
@@ -439,6 +441,7 @@ function groupRefused(r) {
 
 async function group(request, env, deps, kind) {
   const s = settings(env);
+  // Stopping, leaving and reading always work; starting something new needs the switch.
   const opening = kind === 'share' || kind === 'join' || kind === 'invite';
   if (!env.GROUPS || (opening && !s.groupsEnabled)) {
     return problem(503, 'group-off', 'Sharing trips is not switched on yet.');
@@ -491,6 +494,29 @@ async function group(request, env, deps, kind) {
       const taken = await take(env.USAGE, [{ key: `groupsync:${install}`, cap: 3000 }], now);
       if (!taken.ok) return refused(taken.key);
       const r = await groupCall(env, a.groupId, '/sync', { ...a, changes, since });
+      if (!r.ok) return groupRefused(r);
+      const { ok, ...view } = r;
+      return json(200, view);
+    }
+    if (kind === 'where') {
+      const stop = body.stop === true;
+      const position = !stop && body.position !== undefined && body.position !== null
+        ? checkPosition(body.position, now) : null;
+      if (position && !s.groupsEnabled) return problem(503, 'group-off', 'Sharing trips is not switched on yet.');
+      // Every 30 seconds for 12 hours is 1,440: room for two trips.
+      const taken = await take(env.USAGE, [{ key: `groupwhere:${install}`, cap: 3000 }], now);
+      if (!taken.ok) return refused(taken.key);
+      const r = await groupCall(env, a.groupId, '/where', { ...a, stop, position });
+      if (!r.ok) return groupRefused(r);
+      const { ok, ...view } = r;
+      return json(200, view);
+    }
+    if (kind === 'point') {
+      const point = body.point === null ? null : checkPoint(body.point, now);
+      if (point && !s.groupsEnabled) return problem(503, 'group-off', 'Sharing trips is not switched on yet.');
+      const taken = await take(env.USAGE, [{ key: `groupwhere:${install}`, cap: 3000 }], now);
+      if (!taken.ok) return refused(taken.key);
+      const r = await groupCall(env, a.groupId, '/point', { ...a, point });
       if (!r.ok) return groupRefused(r);
       const { ok, ...view } = r;
       return json(200, view);
@@ -701,6 +727,8 @@ export async function handle(request, env, deps = {}) {
     case 'POST /v1/group/invite':
     case 'POST /v1/group/sync':
     case 'POST /v1/group/leave':
+    case 'POST /v1/group/where':
+    case 'POST /v1/group/point':
       return group(request, env, d, url.pathname.slice('/v1/group/'.length));
     case 'POST /v1/travel/stays/search':
       return travel(request, env, d, 'stays-search');
@@ -717,7 +745,8 @@ export async function handle(request, env, deps = {}) {
         '/v1/travel/stays/search', '/v1/travel/stays/rates', '/v1/travel/stays/quote',
         '/v1/travel/stays/book', '/v1/checkin/contact', '/v1/checkin/contact/status', '/v1/checkin/start',
         '/v1/checkin/ping', '/v1/checkin/extend', '/v1/checkin/end', '/v1/checkin/status', '/v1/group/share',
-        '/v1/group/join', '/v1/group/invite', '/v1/group/sync', '/v1/group/leave'];
+        '/v1/group/join', '/v1/group/invite', '/v1/group/sync', '/v1/group/leave', '/v1/group/where',
+        '/v1/group/point'];
       return known.includes(url.pathname)
         ? problem(405, 'method', 'Method not allowed.')
         : problem(404, 'not-found', 'No such route.');

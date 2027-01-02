@@ -2,4 +2,4 @@
 "NSCameraUsageDescription" = "لالتقاط صورة لبطاقة الطفل.";
 "NSPhotoLibraryUsageDescription" = "لاختيار صورة لبطاقة الطفل.";
 "NSMicrophoneUsageDescription" = "لتتحدث مع لينا، مرشدتك بالذكاء الاصطناعي.";
-"NSLocationWhenInUseUsageDescription" = "لكي تعرف لينا مكانك عندما تسألها عن شيء قريب. فقط أثناء استخدامك للتطبيق.";
+"NSLocationWhenInUseUsageDescription" = "لكي تعرف لينا مكانك عندما تسألها عن شيء قريب، ولكي تُظهر مكانك لرفاق رحلتك المشتركة عندما تختار ذلك. فقط أثناء استخدامك للتطبيق.";

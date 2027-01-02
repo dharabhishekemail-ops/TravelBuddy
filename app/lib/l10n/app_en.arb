@@ -4748,5 +4748,259 @@
   "privacySharedTrips": "Shared trips: a shared trip's title, place, dates, plan, budget, travellers' names and costs, and the names of the people sharing it, are on TravelBuddy's server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.",
   "@privacySharedTrips": {
     "description": "Privacy page: what sharing a trip stores on the server."
+  },
+  "groupWhereTitle": "Where everyone is",
+  "@groupWhereTitle": {
+    "description": "Sharing page: row and page title for members' positions and the meeting point."
+  },
+  "groupWhereRowNote": "Show each other where you are, and agree on a meeting point",
+  "@groupWhereRowNote": {
+    "description": "Sharing page: note under the row."
+  },
+  "groupWhereShowing": "{count, plural, =1{1 person is showing where they are} other{{count} people are showing where they are}}",
+  "@groupWhereShowing": {
+    "description": "Sharing page: how many members show their position now.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupPointTitle": "Meeting point",
+  "@groupPointTitle": {
+    "description": "Where everyone is: heading."
+  },
+  "groupPointNone": "No meeting point yet. Set one where you are standing, so everyone can find it.",
+  "@groupPointNone": {
+    "description": "Where everyone is: no meeting point."
+  },
+  "groupPointSetHere": "Set a meeting point here",
+  "@groupPointSetHere": {
+    "description": "Where everyone is: button."
+  },
+  "groupPointMoveHere": "Move it here",
+  "@groupPointMoveHere": {
+    "description": "Where everyone is: button that moves the meeting point to where the traveller stands."
+  },
+  "groupPointClear": "Clear the meeting point",
+  "@groupPointClear": {
+    "description": "Where everyone is: button."
+  },
+  "groupPointAt": "Meet at {time}",
+  "@groupPointAt": {
+    "description": "Where everyone is: when to meet; time is a clock time, maybe with a date.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPointNoTime": "No time agreed",
+  "@groupPointNoTime": {
+    "description": "Where everyone is: the meeting point has no time."
+  },
+  "groupPointBy": "Set by {name} at {time}",
+  "@groupPointBy": {
+    "description": "Where everyone is: who set the meeting point and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPointByYou": "Set by you at {time}",
+  "@groupPointByYou": {
+    "description": "Where everyone is: the traveller set the meeting point.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupPointWalk": "Walk there",
+  "@groupPointWalk": {
+    "description": "Where everyone is: button that opens walking directions in the maps app."
+  },
+  "groupPointDialogTitle": "A meeting point where you are",
+  "@groupPointDialogTitle": {
+    "description": "Dialog title."
+  },
+  "groupPointHereNote": "The point is where you are standing now. Everyone sharing this trip will see it.",
+  "@groupPointHereNote": {
+    "description": "Dialog: where the point will be."
+  },
+  "groupPointLabel": "What to call it",
+  "@groupPointLabel": {
+    "description": "Dialog: field for the meeting point's name."
+  },
+  "groupPointLabelHint": "For example: the east gate of the market",
+  "@groupPointLabelHint": {
+    "description": "Dialog: example name."
+  },
+  "groupPointLabelInvalid": "Give it a name of up to 80 characters.",
+  "@groupPointLabelInvalid": {
+    "description": "Dialog: the name is missing or too long."
+  },
+  "groupPointTime": "Time to meet (optional)",
+  "@groupPointTime": {
+    "description": "Dialog: label of the time."
+  },
+  "groupPointPickTime": "Choose a time",
+  "@groupPointPickTime": {
+    "description": "Dialog: button that opens the time picker."
+  },
+  "groupPointRemoveTime": "Remove the time",
+  "@groupPointRemoveTime": {
+    "description": "Dialog: button that removes the chosen time."
+  },
+  "groupPointSave": "Set the meeting point",
+  "@groupPointSave": {
+    "description": "Dialog: confirm button."
+  },
+  "groupEveryone": "Everyone",
+  "@groupEveryone": {
+    "description": "Where everyone is: heading of the members."
+  },
+  "groupWalkToPoint": "{minutes, plural, =1{About 1 min walk to the meeting point} other{About {minutes} min walk to the meeting point}}",
+  "@groupWalkToPoint": {
+    "description": "Where everyone is: estimated walk from a member to the meeting point.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "groupWalkFromYou": "{minutes, plural, =1{About 1 min walk from you} other{About {minutes} min walk from you}}",
+  "@groupWalkFromYou": {
+    "description": "Where everyone is: estimated walk from the traveller to a member.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "groupAway": "{distance} away",
+  "@groupAway": {
+    "description": "Where everyone is: too far to walk; distance is like '12 km'.",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "groupUpdatedNow": "Updated just now",
+  "@groupUpdatedNow": {
+    "description": "Where everyone is: the position is less than a minute old."
+  },
+  "groupUpdatedAgo": "{minutes, plural, =1{Updated 1 min ago} other{Updated {minutes} min ago}}",
+  "@groupUpdatedAgo": {
+    "description": "Where everyone is: the position's age.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "groupLastSeen": "Last seen at {time}",
+  "@groupLastSeen": {
+    "description": "Where everyone is: the position is old; the member may have moved.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupNotShowing": "Not showing where they are",
+  "@groupNotShowing": {
+    "description": "Where everyone is: a member who does not show their position."
+  },
+  "groupYouNotShowing": "You are not showing where you are",
+  "@groupYouNotShowing": {
+    "description": "Where everyone is: the traveller does not show their position."
+  },
+  "groupOnMap": "Show {name} on the map",
+  "@groupOnMap": {
+    "description": "Where everyone is: button label for a member's position.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupWalkNote": "Walking times are estimates from the straight-line distance. The maps app shows the real route.",
+  "@groupWalkNote": {
+    "description": "Where everyone is: note."
+  },
+  "groupYourLocation": "Your location",
+  "@groupYourLocation": {
+    "description": "Where everyone is: heading."
+  },
+  "groupShowIntro": "Show the others where you are, for as long as you choose. It is sent only while TravelBuddy is open on your phone, and stops by itself.",
+  "@groupShowIntro": {
+    "description": "Where everyone is: what showing the position does. TravelBuddy is the app's name."
+  },
+  "groupShowHours": "{hours, plural, =1{1 hour} other{{hours} hours}}",
+  "@groupShowHours": {
+    "description": "Where everyone is: a choice of how long to show the position.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "groupShowButton": "Show where I am",
+  "@groupShowButton": {
+    "description": "Where everyone is: button."
+  },
+  "groupShowingUntil": "The others can see where you are until {time}.",
+  "@groupShowingUntil": {
+    "description": "Where everyone is: the traveller shows their position until a time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "groupShowingNote": "Sent while TravelBuddy is open. When it is closed, the others see when you were last seen.",
+  "@groupShowingNote": {
+    "description": "Where everyone is: note. TravelBuddy is the app's name."
+  },
+  "groupStopShowing": "Stop showing where I am",
+  "@groupStopShowing": {
+    "description": "Where everyone is: button."
+  },
+  "distMeters": "{n} m",
+  "@distMeters": {
+    "description": "A distance in metres; n is a number.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "distKm": "{n} km",
+  "@distKm": {
+    "description": "A distance in kilometres; n is a number.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "distMiles": "{n} mi",
+  "@distMiles": {
+    "description": "A distance in miles; n is a number.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyGroupLocation": "Where you are, only while you show it to a shared trip: your position goes to TravelBuddy's server for the people sharing that trip, and is deleted when the time you chose ends, when you stop or when you leave the trip. A meeting point is deleted 3 hours after its time (a day if it has none).",
+  "@privacyGroupLocation": {
+    "description": "Privacy page: what showing one's position to a shared trip stores on the server."
   }
 }

@@ -5705,6 +5705,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared trips: a shared trip\'s title, place, dates, plan, budget, travellers\' names and costs, and the names of the people sharing it, are on TravelBuddy\'s server until 30 days after the trip ends (a year for a trip without dates), or until everyone has stopped sharing.'**
   String get privacySharedTrips;
+
+  /// Sharing page: row and page title for members' positions and the meeting point.
+  ///
+  /// In en, this message translates to:
+  /// **'Where everyone is'**
+  String get groupWhereTitle;
+
+  /// Sharing page: note under the row.
+  ///
+  /// In en, this message translates to:
+  /// **'Show each other where you are, and agree on a meeting point'**
+  String get groupWhereRowNote;
+
+  /// Sharing page: how many members show their position now.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person is showing where they are} other{{count} people are showing where they are}}'**
+  String groupWhereShowing(int count);
+
+  /// Where everyone is: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get groupPointTitle;
+
+  /// Where everyone is: no meeting point.
+  ///
+  /// In en, this message translates to:
+  /// **'No meeting point yet. Set one where you are standing, so everyone can find it.'**
+  String get groupPointNone;
+
+  /// Where everyone is: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a meeting point here'**
+  String get groupPointSetHere;
+
+  /// Where everyone is: button that moves the meeting point to where the traveller stands.
+  ///
+  /// In en, this message translates to:
+  /// **'Move it here'**
+  String get groupPointMoveHere;
+
+  /// Where everyone is: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the meeting point'**
+  String get groupPointClear;
+
+  /// Where everyone is: when to meet; time is a clock time, maybe with a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet at {time}'**
+  String groupPointAt(String time);
+
+  /// Where everyone is: the meeting point has no time.
+  ///
+  /// In en, this message translates to:
+  /// **'No time agreed'**
+  String get groupPointNoTime;
+
+  /// Where everyone is: who set the meeting point and when.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by {name} at {time}'**
+  String groupPointBy(String name, String time);
+
+  /// Where everyone is: the traveller set the meeting point.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by you at {time}'**
+  String groupPointByYou(String time);
+
+  /// Where everyone is: button that opens walking directions in the maps app.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk there'**
+  String get groupPointWalk;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'A meeting point where you are'**
+  String get groupPointDialogTitle;
+
+  /// Dialog: where the point will be.
+  ///
+  /// In en, this message translates to:
+  /// **'The point is where you are standing now. Everyone sharing this trip will see it.'**
+  String get groupPointHereNote;
+
+  /// Dialog: field for the meeting point's name.
+  ///
+  /// In en, this message translates to:
+  /// **'What to call it'**
+  String get groupPointLabel;
+
+  /// Dialog: example name.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: the east gate of the market'**
+  String get groupPointLabelHint;
+
+  /// Dialog: the name is missing or too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name of up to 80 characters.'**
+  String get groupPointLabelInvalid;
+
+  /// Dialog: label of the time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to meet (optional)'**
+  String get groupPointTime;
+
+  /// Dialog: button that opens the time picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get groupPointPickTime;
+
+  /// Dialog: button that removes the chosen time.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the time'**
+  String get groupPointRemoveTime;
+
+  /// Dialog: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the meeting point'**
+  String get groupPointSave;
+
+  /// Where everyone is: heading of the members.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get groupEveryone;
+
+  /// Where everyone is: estimated walk from a member to the meeting point.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{About 1 min walk to the meeting point} other{About {minutes} min walk to the meeting point}}'**
+  String groupWalkToPoint(int minutes);
+
+  /// Where everyone is: estimated walk from the traveller to a member.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{About 1 min walk from you} other{About {minutes} min walk from you}}'**
+  String groupWalkFromYou(int minutes);
+
+  /// Where everyone is: too far to walk; distance is like '12 km'.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} away'**
+  String groupAway(String distance);
+
+  /// Where everyone is: the position is less than a minute old.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated just now'**
+  String get groupUpdatedNow;
+
+  /// Where everyone is: the position's age.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{Updated 1 min ago} other{Updated {minutes} min ago}}'**
+  String groupUpdatedAgo(int minutes);
+
+  /// Where everyone is: the position is old; the member may have moved.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen at {time}'**
+  String groupLastSeen(String time);
+
+  /// Where everyone is: a member who does not show their position.
+  ///
+  /// In en, this message translates to:
+  /// **'Not showing where they are'**
+  String get groupNotShowing;
+
+  /// Where everyone is: the traveller does not show their position.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not showing where you are'**
+  String get groupYouNotShowing;
+
+  /// Where everyone is: button label for a member's position.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {name} on the map'**
+  String groupOnMap(String name);
+
+  /// Where everyone is: note.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking times are estimates from the straight-line distance. The maps app shows the real route.'**
+  String get groupWalkNote;
+
+  /// Where everyone is: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location'**
+  String get groupYourLocation;
+
+  /// Where everyone is: what showing the position does. TravelBuddy is the app's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the others where you are, for as long as you choose. It is sent only while TravelBuddy is open on your phone, and stops by itself.'**
+  String get groupShowIntro;
+
+  /// Where everyone is: a choice of how long to show the position.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{1 hour} other{{hours} hours}}'**
+  String groupShowHours(int hours);
+
+  /// Where everyone is: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Show where I am'**
+  String get groupShowButton;
+
+  /// Where everyone is: the traveller shows their position until a time.
+  ///
+  /// In en, this message translates to:
+  /// **'The others can see where you are until {time}.'**
+  String groupShowingUntil(String time);
+
+  /// Where everyone is: note. TravelBuddy is the app's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent while TravelBuddy is open. When it is closed, the others see when you were last seen.'**
+  String get groupShowingNote;
+
+  /// Where everyone is: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop showing where I am'**
+  String get groupStopShowing;
+
+  /// A distance in metres; n is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} m'**
+  String distMeters(String n);
+
+  /// A distance in kilometres; n is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} km'**
+  String distKm(String n);
+
+  /// A distance in miles; n is a number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} mi'**
+  String distMiles(String n);
+
+  /// Privacy page: what showing one's position to a shared trip stores on the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you are, only while you show it to a shared trip: your position goes to TravelBuddy\'s server for the people sharing that trip, and is deleted when the time you chose ends, when you stop or when you leave the trip. A meeting point is deleted 3 hours after its time (a day if it has none).'**
+  String get privacyGroupLocation;
 }
 
 class _AppLocalizationsDelegate

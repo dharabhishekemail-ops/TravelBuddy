@@ -32,6 +32,7 @@
             "family",
             "checkIn",
             "sharedTrip",
+            "groupWhere",
             "directions",
             "place",
             "flights",
@@ -312,6 +313,20 @@
   {
     "name": "trip.share",
     "description": "When the traveler wants travel companions to see or change a trip on their own phones, or asks who it is shared with or about changes made on two phones: opens the sharing page for the trip (the active one when no tripId).  The traveler shares it there and sends the invitation; a companion joins on the Trip tab with Join a shared trip.  You cannot share, join, stop sharing or choose between two versions.  Shared: title, place, dates, plan, budget, travelers' names and shared costs; never wallet, medicines, child cards, check-ins or conversations.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tripId": {
+          "type": "string",
+          "description": "The trip; the active one if not given."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "group.where",
+    "description": "Where the people sharing a trip (the active one when no tripId) are, and the group's meeting point with its time: opens the page Where everyone is.  Gives each member's estimated walk to the meeting point and how old their position is (someone whose phone is closed shows as last seen, never as there now), or that they do not show where they are.  Use it to tell each traveller, in their own language, where and when to meet.  You cannot show anyone's position, set or move the meeting point: the traveller does that on the page.  Walks are straight-line estimates; the maps app has the route.",
     "parameters": {
       "type": "object",
       "properties": {

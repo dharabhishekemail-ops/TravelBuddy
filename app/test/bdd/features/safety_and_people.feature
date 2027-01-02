@@ -79,12 +79,19 @@ Feature: Safety for solo travelers, women, children, families and groups
     When I stop sharing the trip
     Then the trip stays on my phone and Rita's phone sees that I left
 
-  @pending @GRP-03
-  Scenario: A group trip keeps everyone on the same meeting point
-    Given a group of five on the same trip
-    When the meeting point changes
-    Then everyone's screen shows the new point and time
-    And Lina tells each person in their own language
+  @GRP-03 @HUM-03
+  Scenario: A group that splits up finds each other at one meeting point
+    Given a trip to JP called "Kyoto" from 2027-04-12 to 2027-04-18
+    And sharing trips is on
+    When I share the trip from its card as "Nusrat" and send the invitation
+    And "Rita" joins it on her phone
+    And Rita, 1.1 km north of the market, shows where she is and sets the meeting point "Nishiki Market, east gate" in two hours
+    Then Where everyone is shows the point, its time, that Rita set it, and her walk of about 19 minutes
+    And Lina's answer gives the same point, time and walk, and that I do not show where I am
+    When I show where I am for 1 hour
+    Then Rita sees where I am until an hour from now
+    When I stop showing where I am
+    Then Rita no longer sees where I am
 
   @SAF-02
   Scenario: A lost wallet: calm steps, in order

@@ -3298,4 +3298,174 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       '共有された旅行：共有旅行のタイトル・場所・日程・プラン・予算・旅行者の名前・費用と、共有している人の名前は、旅行終了から30日後（日程のない旅行は1年後）まで、または全員が共有をやめるまでTravelBuddyのサーバーに保存されます。';
+
+  @override
+  String get groupWhereTitle => 'みんなの居場所';
+
+  @override
+  String get groupWhereRowNote => 'お互いの居場所を見せ合い、集合場所を決めます';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count人が居場所を表示中',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => '集合場所';
+
+  @override
+  String get groupPointNone => '集合場所はまだありません。みんなが見つけられるよう、今いる場所に決めてください。';
+
+  @override
+  String get groupPointSetHere => 'ここを集合場所にする';
+
+  @override
+  String get groupPointMoveHere => 'ここに移す';
+
+  @override
+  String get groupPointClear => '集合場所を消す';
+
+  @override
+  String groupPointAt(String time) {
+    return '$timeに集合';
+  }
+
+  @override
+  String get groupPointNoTime => '時刻は未定';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return '$nameさんが$timeに設定';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return 'あなたが$timeに設定';
+  }
+
+  @override
+  String get groupPointWalk => '歩いて行く';
+
+  @override
+  String get groupPointDialogTitle => '今いる場所を集合場所に';
+
+  @override
+  String get groupPointHereNote => '集合場所は、あなたが今立っている場所です。この旅行を共有している全員に表示されます。';
+
+  @override
+  String get groupPointLabel => '呼び名';
+
+  @override
+  String get groupPointLabelHint => '例：市場の東門';
+
+  @override
+  String get groupPointLabelInvalid => '80文字以内の名前を付けてください。';
+
+  @override
+  String get groupPointTime => '集合時刻（任意）';
+
+  @override
+  String get groupPointPickTime => '時刻を選ぶ';
+
+  @override
+  String get groupPointRemoveTime => '時刻を外す';
+
+  @override
+  String get groupPointSave => '集合場所を決める';
+
+  @override
+  String get groupEveryone => 'メンバー';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return '集合場所まで徒歩約$minutes分';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return 'あなたから徒歩約$minutes分';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return '$distance先';
+  }
+
+  @override
+  String get groupUpdatedNow => 'たった今更新';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return '$minutes分前に更新';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return '最終確認 $time';
+  }
+
+  @override
+  String get groupNotShowing => '居場所を表示していません';
+
+  @override
+  String get groupYouNotShowing => 'あなたは居場所を表示していません';
+
+  @override
+  String groupOnMap(String name) {
+    return '$nameさんを地図で見る';
+  }
+
+  @override
+  String get groupWalkNote => '徒歩時間は直線距離からの目安です。実際の道順は地図アプリで確認できます。';
+
+  @override
+  String get groupYourLocation => 'あなたの居場所';
+
+  @override
+  String get groupShowIntro =>
+      '選んだ時間だけ、ほかのメンバーに居場所を見せます。送信されるのはスマートフォンでTravelBuddyを開いている間だけで、時間が来ると自動で止まります。';
+
+  @override
+  String groupShowHours(int hours) {
+    return '$hours時間';
+  }
+
+  @override
+  String get groupShowButton => '居場所を表示する';
+
+  @override
+  String groupShowingUntil(String time) {
+    return '$timeまで、ほかのメンバーにあなたの居場所が表示されます。';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'TravelBuddyを開いている間に送信します。閉じているときは、最後に確認された時刻が表示されます。';
+
+  @override
+  String get groupStopShowing => '居場所の表示をやめる';
+
+  @override
+  String distMeters(String n) {
+    return '$n m';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n km';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n マイル';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      '居場所（共有した旅行に表示している間だけ）：位置情報はその旅行を共有している人のためにTravelBuddyのサーバーに送られ、選んだ時間が終わったとき、表示をやめたとき、旅行から抜けたときに削除されます。集合場所は集合時刻の3時間後（時刻がなければ1日後）に削除されます。';
 }

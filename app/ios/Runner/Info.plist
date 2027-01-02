@@ -131,6 +131,6 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>So you can talk with Lina, your AI guide.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>So Lina can tell where you are when you ask her something nearby. Only while you use the app.</string>
+	<string>So Lina can tell where you are when you ask her something nearby, and so you can show the companions you share a trip with where you are, when you choose to. Only while you use the app.</string>
 </dict>
 </plist>

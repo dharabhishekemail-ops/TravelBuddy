@@ -3425,4 +3425,185 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       'साझा यात्राएँ: साझा यात्रा का शीर्षक, जगह, तारीख़ें, योजना, बजट, यात्रियों के नाम और खर्च, और उसे साझा करने वालों के नाम TravelBuddy के सर्वर पर यात्रा ख़त्म होने के 30 दिन बाद तक (बिना तारीख़ वाली यात्रा के लिए एक साल) या सभी के साझा करना बंद करने तक रहते हैं।';
+
+  @override
+  String get groupWhereTitle => 'कौन कहाँ है';
+
+  @override
+  String get groupWhereRowNote =>
+      'एक-दूसरे को दिखाएँ कि आप कहाँ हैं, और मिलने की जगह तय करें';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लोग दिखा रहे हैं कि वे कहाँ हैं',
+      one: '1 व्यक्ति दिखा रहा है कि वह कहाँ है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => 'मिलने की जगह';
+
+  @override
+  String get groupPointNone =>
+      'अभी कोई मिलने की जगह नहीं है। जहाँ आप खड़े हैं वहीं एक तय करें, ताकि सब उसे ढूँढ सकें।';
+
+  @override
+  String get groupPointSetHere => 'मिलने की जगह यहीं तय करें';
+
+  @override
+  String get groupPointMoveHere => 'इसे यहाँ ले आएँ';
+
+  @override
+  String get groupPointClear => 'मिलने की जगह हटाएँ';
+
+  @override
+  String groupPointAt(String time) {
+    return '$time बजे मिलें';
+  }
+
+  @override
+  String get groupPointNoTime => 'समय तय नहीं';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return '$name ने $time बजे तय की';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return 'आपने $time बजे तय की';
+  }
+
+  @override
+  String get groupPointWalk => 'पैदल जाएँ';
+
+  @override
+  String get groupPointDialogTitle => 'जहाँ आप हैं, वहाँ मिलने की जगह';
+
+  @override
+  String get groupPointHereNote =>
+      'जगह वही है जहाँ आप अभी खड़े हैं। इस यात्रा को साझा करने वाले सभी लोग इसे देखेंगे।';
+
+  @override
+  String get groupPointLabel => 'इसे क्या कहें';
+
+  @override
+  String get groupPointLabelHint => 'जैसे: बाज़ार का पूर्वी गेट';
+
+  @override
+  String get groupPointLabelInvalid => 'इसे 80 अक्षरों तक का नाम दें।';
+
+  @override
+  String get groupPointTime => 'मिलने का समय (वैकल्पिक)';
+
+  @override
+  String get groupPointPickTime => 'समय चुनें';
+
+  @override
+  String get groupPointRemoveTime => 'समय हटाएँ';
+
+  @override
+  String get groupPointSave => 'मिलने की जगह तय करें';
+
+  @override
+  String get groupEveryone => 'सभी';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return 'मिलने की जगह तक पैदल लगभग $minutes मिनट';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return 'आपसे पैदल लगभग $minutes मिनट';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return '$distance दूर';
+  }
+
+  @override
+  String get groupUpdatedNow => 'अभी अपडेट हुआ';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return '$minutes मिनट पहले अपडेट हुआ';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return 'आख़िरी बार $time बजे दिखे';
+  }
+
+  @override
+  String get groupNotShowing => 'अपनी जगह नहीं दिखा रहे';
+
+  @override
+  String get groupYouNotShowing => 'आप अपनी जगह नहीं दिखा रहे हैं';
+
+  @override
+  String groupOnMap(String name) {
+    return '$name को नक्शे पर दिखाएँ';
+  }
+
+  @override
+  String get groupWalkNote =>
+      'पैदल समय सीधी दूरी से लगाए गए अनुमान हैं। असली रास्ता नक्शे वाला ऐप दिखाता है।';
+
+  @override
+  String get groupYourLocation => 'आपकी जगह';
+
+  @override
+  String get groupShowIntro =>
+      'दूसरों को दिखाएँ कि आप कहाँ हैं, जितनी देर आप चुनें। यह तभी भेजी जाती है जब आपके फ़ोन पर TravelBuddy खुला हो, और अपने-आप रुक जाती है।';
+
+  @override
+  String groupShowHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours घंटे',
+      one: '1 घंटा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupShowButton => 'मेरी जगह दिखाएँ';
+
+  @override
+  String groupShowingUntil(String time) {
+    return 'दूसरे $time बजे तक देख सकते हैं कि आप कहाँ हैं।';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'TravelBuddy खुला रहने तक भेजी जाती है। बंद होने पर दूसरे देखते हैं कि आप आख़िरी बार कब दिखे।';
+
+  @override
+  String get groupStopShowing => 'मेरी जगह दिखाना बंद करें';
+
+  @override
+  String distMeters(String n) {
+    return '$n मी';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n किमी';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n मील';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      'आप कहाँ हैं, सिर्फ़ तब तक जब तक आप इसे किसी साझा यात्रा को दिखाते हैं: आपकी जगह उस यात्रा को साझा करने वाले लोगों के लिए TravelBuddy के सर्वर पर जाती है, और आपका चुना समय ख़त्म होने पर, दिखाना बंद करने पर या यात्रा छोड़ने पर मिटा दी जाती है। मिलने की जगह उसके समय के 3 घंटे बाद मिटा दी जाती है (समय न हो तो एक दिन बाद)।';
 }

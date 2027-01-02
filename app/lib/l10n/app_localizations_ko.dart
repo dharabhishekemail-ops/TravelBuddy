@@ -3309,4 +3309,174 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       '공유된 여행: 공유 여행의 제목, 장소, 날짜, 일정, 예산, 여행자 이름과 경비, 그리고 공유하는 사람들의 이름은 여행이 끝나고 30일 후까지(날짜 없는 여행은 1년) 또는 모두가 공유를 멈출 때까지 TravelBuddy 서버에 보관됩니다.';
+
+  @override
+  String get groupWhereTitle => '모두 어디에 있나요';
+
+  @override
+  String get groupWhereRowNote => '서로 위치를 보여 주고 만날 장소를 정하세요';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count명이 위치를 보여 주는 중',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => '만날 장소';
+
+  @override
+  String get groupPointNone => '아직 만날 장소가 없습니다. 모두 찾을 수 있도록 지금 서 있는 곳으로 정하세요.';
+
+  @override
+  String get groupPointSetHere => '여기를 만날 장소로 정하기';
+
+  @override
+  String get groupPointMoveHere => '여기로 옮기기';
+
+  @override
+  String get groupPointClear => '만날 장소 지우기';
+
+  @override
+  String groupPointAt(String time) {
+    return '$time에 만나요';
+  }
+
+  @override
+  String get groupPointNoTime => '시간 미정';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return '정한 사람: $name, $time';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return '내가 정함, $time';
+  }
+
+  @override
+  String get groupPointWalk => '걸어서 가기';
+
+  @override
+  String get groupPointDialogTitle => '지금 있는 곳을 만날 장소로';
+
+  @override
+  String get groupPointHereNote => '만날 장소는 지금 서 있는 곳입니다. 이 여행을 공유하는 모두에게 보입니다.';
+
+  @override
+  String get groupPointLabel => '부를 이름';
+
+  @override
+  String get groupPointLabelHint => '예: 시장 동문';
+
+  @override
+  String get groupPointLabelInvalid => '80자 이내로 이름을 지어 주세요.';
+
+  @override
+  String get groupPointTime => '만날 시간(선택)';
+
+  @override
+  String get groupPointPickTime => '시간 선택';
+
+  @override
+  String get groupPointRemoveTime => '시간 빼기';
+
+  @override
+  String get groupPointSave => '만날 장소 정하기';
+
+  @override
+  String get groupEveryone => '모두';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return '만날 장소까지 걸어서 약 $minutes분';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return '나에게서 걸어서 약 $minutes분';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return '$distance 떨어짐';
+  }
+
+  @override
+  String get groupUpdatedNow => '방금 업데이트됨';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return '$minutes분 전 업데이트됨';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return '마지막 확인 $time';
+  }
+
+  @override
+  String get groupNotShowing => '위치를 보여 주지 않음';
+
+  @override
+  String get groupYouNotShowing => '내 위치를 보여 주지 않고 있습니다';
+
+  @override
+  String groupOnMap(String name) {
+    return '지도에서 보기: $name';
+  }
+
+  @override
+  String get groupWalkNote => '걷는 시간은 직선 거리로 어림한 값입니다. 실제 길은 지도 앱에서 볼 수 있습니다.';
+
+  @override
+  String get groupYourLocation => '내 위치';
+
+  @override
+  String get groupShowIntro =>
+      '고른 시간 동안 다른 사람에게 내 위치를 보여 줍니다. 휴대폰에서 TravelBuddy가 열려 있을 때만 보내며, 시간이 되면 저절로 멈춥니다.';
+
+  @override
+  String groupShowHours(int hours) {
+    return '$hours시간';
+  }
+
+  @override
+  String get groupShowButton => '내 위치 보여 주기';
+
+  @override
+  String groupShowingUntil(String time) {
+    return '$time까지 다른 사람이 내 위치를 볼 수 있습니다.';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'TravelBuddy가 열려 있는 동안 보냅니다. 닫혀 있으면 다른 사람에게는 마지막으로 확인된 시간이 보입니다.';
+
+  @override
+  String get groupStopShowing => '내 위치 그만 보여 주기';
+
+  @override
+  String distMeters(String n) {
+    return '${n}m';
+  }
+
+  @override
+  String distKm(String n) {
+    return '${n}km';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n마일';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      '내 위치(공유 여행에 보여 주는 동안만): 위치는 그 여행을 공유하는 사람들을 위해 TravelBuddy 서버로 가며, 고른 시간이 끝나거나 그만 보여 주거나 여행에서 나가면 삭제됩니다. 만날 장소는 약속 시간 3시간 뒤(시간이 없으면 하루 뒤)에 삭제됩니다.';
 }

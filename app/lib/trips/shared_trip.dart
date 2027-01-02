@@ -438,6 +438,30 @@ class GroupBook extends ChangeNotifier {
   Future<void> remove(String tripId) async {
     _links.remove(tripId);
     await _prefs.remove('$prefix$tripId');
+    await _prefs.remove('$wherePrefix$tripId');
+    notifyListeners();
+  }
+
+  /// GRP-03: until when this phone shows the group where it is (null: not
+  /// showing, or the time has passed).
+  static const wherePrefix = 'groupwhere.';
+
+  DateTime? whereUntil(String tripId, DateTime now) {
+    final ms = _prefs.getInt('$wherePrefix$tripId');
+    if (ms == null) return null;
+    final t = DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
+    return t.isAfter(now) ? t : null;
+  }
+
+  Future<void> setWhereUntil(String tripId, DateTime? until) async {
+    if (until == null) {
+      await _prefs.remove('$wherePrefix$tripId');
+    } else {
+      await _prefs.setInt(
+        '$wherePrefix$tripId',
+        until.toUtc().millisecondsSinceEpoch,
+      );
+    }
     notifyListeners();
   }
 }
@@ -846,6 +870,24 @@ class GroupSync {
       }
     }
     await groups.remove(tripId);
+  }
+
+  /// A member's request about a shared trip other than syncing (GRP-03's
+  /// positions and meeting point).  A trip this phone is no longer in is
+  /// marked gone.
+  Future<Map<String, Object?>> memberCall(
+    String path,
+    String tripId, [
+    Map<String, Object?> extra = const {},
+  ]) async {
+    final l = groups.link(tripId);
+    if (l == null || l.gone) throw const GroupRefused(GroupTrouble.gone);
+    try {
+      return await _post(path, {..._access(l), ...extra});
+    } on GroupRefused catch (e) {
+      if (e.trouble == GroupTrouble.gone) await _gone(l);
+      rethrow;
+    }
   }
 
   Future<void> _gone(GroupLink l) =>

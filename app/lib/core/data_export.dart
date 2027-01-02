@@ -107,6 +107,10 @@ DataExport buildExport({
             'stillShared': !g.gone,
             'lastSync': g.lastSync?.toIso8601String(),
             'deletedFromServerBy': g.expiresAt?.toIso8601String(),
+            // GRP-03: until when this phone shows the group where it is.
+            'showingMyLocationUntil': groups
+                .whereUntil(g.tripId, now.toUtc())
+                ?.toIso8601String(),
           },
       ],
     // SOL-01: the contact and a running check-in, without its secret (the

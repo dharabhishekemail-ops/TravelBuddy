@@ -28,6 +28,7 @@ import '../trips/booking_links.dart';
 import '../travel/flight_actions.dart';
 import '../travel/stay_actions.dart';
 import '../trips/costs.dart';
+import '../trips/group_where.dart';
 import '../trips/models.dart';
 import '../trips/shared_trip.dart';
 import '../trips/trip_book.dart';
@@ -69,7 +70,7 @@ ActionRegistry buildAppActions({
     ..register(lostAction(locale ?? () => const Locale('en')))
     ..register(familyAction(locale ?? () => const Locale('en')))
     ..register(checkInAction())
-    ..registerAll(tripActions(trips))
+    ..registerAll(tripActions(trips, locale))
     ..registerAll(medicationActions(medication))
     ..registerAll(settingsActions(settings));
   if (childCards != null) registry.registerAll(childCardActions(childCards));
@@ -415,7 +416,7 @@ Map<String, Object?> _tripFacts(Trip t, Trip? active) => {
   },
 };
 
-List<AppAction> tripActions(TripBook book) => [
+List<AppAction> tripActions(TripBook book, [Locale Function()? locale]) => [
   // GRP-01: Lina opens the sharing page; only the traveler shares, joins or
   // stops, there (a name and an invitation are theirs to give).
   AppAction(
@@ -467,6 +468,100 @@ List<AppAction> tripActions(TripBook book) => [
           if (link?.gone ?? false) 'noLongerShared': true,
         },
         show: Presentation(AppScreen.sharedTrip, id: trip.id),
+      );
+    },
+  ),
+  AppAction(
+    const ActionSpec(
+      name: 'group.where',
+      description:
+          'Where the people sharing a trip (the active one when no tripId) '
+          'are, and the group\'s meeting point with its time: opens the page '
+          'Where everyone is.  Gives each member\'s estimated walk to the '
+          'meeting point and how old their position is (someone whose phone '
+          'is closed shows as last seen, never as there now), or that they do '
+          'not show where they are.  Use it to tell each traveller, in their '
+          'own language, where and when to meet.  You cannot show anyone\'s '
+          'position, set or move the meeting point: the traveller does that '
+          'on the page.  Walks are straight-line estimates; the maps app has '
+          'the route.',
+      risk: ActionRisk.look,
+      params: [
+        ParamSpec(
+          'tripId',
+          ParamKind.text,
+          'The trip; the active one if not given.',
+        ),
+      ],
+    ),
+    (a) async {
+      final id = a.get<String>('tripId');
+      final trip = id == null ? book.active : book.trip(id);
+      if (trip == null) {
+        return const ActionResult(
+          facts: {'found': false, 'reason': 'no such trip or no active trip'},
+        );
+      }
+      final link = (await GroupBook.shared()).link(trip.id);
+      final service = groupWhere;
+      if (link == null || link.gone || service == null) {
+        return ActionResult(
+          facts: {'found': true, 'trip': trip.title, 'shared': false},
+          show: Presentation(AppScreen.sharedTrip, id: trip.id),
+        );
+      }
+      GroupWhere? w;
+      String? trouble;
+      try {
+        w = await service.refresh(
+          trip.id,
+          (locale ?? () => const Locale('en'))(),
+        );
+      } on GroupRefused catch (e) {
+        // Offline: the last answer, with its age.
+        w = service.last(trip.id);
+        trouble = e.trouble.name;
+      }
+      final now = service.clock().toUtc();
+      final point = w?.point;
+      return ActionResult(
+        facts: {
+          'found': true,
+          'trip': trip.title,
+          'shared': true,
+          'meetingPoint': point == null
+              ? null
+              : {
+                  'label': point.label,
+                  'meetAtLocal': point.meetAt?.toLocal().toIso8601String(),
+                  'setBy': point.by == link.memberId ? 'you' : point.byName,
+                },
+          'members': [
+            for (final m in link.members)
+              if (w?.of(m.id) case final p?)
+                {
+                  'name': m.id == link.memberId ? 'you' : m.name,
+                  'showsWhereTheyAre': true,
+                  'positionMinutesOld': now.difference(p.at).inMinutes,
+                  'lastSeenNotCurrent': now.difference(p.at) >= whereFresh,
+                  if (point != null)
+                    'estimatedWalkMinutesToMeetingPoint': walkMinutes(
+                      metersBetween(p.lat, p.lng, point.lat, point.lng),
+                    ),
+                }
+              else
+                {
+                  'name': m.id == link.memberId ? 'you' : m.name,
+                  'showsWhereTheyAre': false,
+                },
+          ],
+          'youShowUntilLocal': service
+              .sharingUntil(trip.id)
+              ?.toLocal()
+              .toIso8601String(),
+          'trouble': ?trouble,
+        },
+        show: Presentation(AppScreen.groupWhere, id: trip.id),
       );
     },
   ),

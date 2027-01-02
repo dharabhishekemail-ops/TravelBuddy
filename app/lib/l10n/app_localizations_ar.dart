@@ -3448,4 +3448,217 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       'الرحلات المُشارَكة: عنوان الرحلة المُشارَكة ومكانها وتواريخها وخطتها وميزانيتها وأسماء المسافرين وتكاليفها، وأسماء المشاركين فيها، تبقى على خادم TravelBuddy حتى 30 يومًا بعد انتهاء الرحلة (سنة للرحلة بلا تواريخ)، أو حتى يتوقف الجميع عن المشاركة.';
+
+  @override
+  String get groupWhereTitle => 'أين الجميع';
+
+  @override
+  String get groupWhereRowNote => 'أروا بعضكم أين أنتم، واتفقوا على نقطة لقاء';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شخص يُظهرون أماكنهم',
+      many: '$count شخصًا يُظهرون أماكنهم',
+      few: '$count أشخاص يُظهرون أماكنهم',
+      two: 'شخصان يُظهران مكانهما',
+      one: 'شخص واحد يُظهر مكانه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => 'نقطة اللقاء';
+
+  @override
+  String get groupPointNone =>
+      'لا توجد نقطة لقاء بعد. حدّد واحدة حيث تقف، ليجدها الجميع.';
+
+  @override
+  String get groupPointSetHere => 'تحديد نقطة لقاء هنا';
+
+  @override
+  String get groupPointMoveHere => 'نقلها إلى هنا';
+
+  @override
+  String get groupPointClear => 'إزالة نقطة اللقاء';
+
+  @override
+  String groupPointAt(String time) {
+    return 'اللقاء الساعة $time';
+  }
+
+  @override
+  String get groupPointNoTime => 'لم يُتفق على وقت';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return 'حدّدها $name الساعة $time';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return 'حدّدتها أنت الساعة $time';
+  }
+
+  @override
+  String get groupPointWalk => 'الذهاب سيرًا';
+
+  @override
+  String get groupPointDialogTitle => 'نقطة لقاء حيث أنت';
+
+  @override
+  String get groupPointHereNote =>
+      'النقطة هي المكان الذي تقف فيه الآن. سيراها كل من يشارك هذه الرحلة.';
+
+  @override
+  String get groupPointLabel => 'ماذا نسميها';
+
+  @override
+  String get groupPointLabelHint => 'مثلًا: البوابة الشرقية للسوق';
+
+  @override
+  String get groupPointLabelInvalid => 'أعطها اسمًا لا يزيد على 80 حرفًا.';
+
+  @override
+  String get groupPointTime => 'وقت اللقاء (اختياري)';
+
+  @override
+  String get groupPointPickTime => 'اختيار وقت';
+
+  @override
+  String get groupPointRemoveTime => 'إزالة الوقت';
+
+  @override
+  String get groupPointSave => 'تحديد نقطة اللقاء';
+
+  @override
+  String get groupEveryone => 'الجميع';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'نحو $minutes دقيقة سيرًا إلى نقطة اللقاء',
+      many: 'نحو $minutes دقيقة سيرًا إلى نقطة اللقاء',
+      few: 'نحو $minutes دقائق سيرًا إلى نقطة اللقاء',
+      two: 'نحو دقيقتين سيرًا إلى نقطة اللقاء',
+      one: 'نحو دقيقة سيرًا إلى نقطة اللقاء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'نحو $minutes دقيقة سيرًا منك',
+      many: 'نحو $minutes دقيقة سيرًا منك',
+      few: 'نحو $minutes دقائق سيرًا منك',
+      two: 'نحو دقيقتين سيرًا منك',
+      one: 'نحو دقيقة سيرًا منك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return 'على بعد $distance';
+  }
+
+  @override
+  String get groupUpdatedNow => 'حُدّث الآن';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'حُدّث قبل $minutes دقيقة',
+      many: 'حُدّث قبل $minutes دقيقة',
+      few: 'حُدّث قبل $minutes دقائق',
+      two: 'حُدّث قبل دقيقتين',
+      one: 'حُدّث قبل دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return 'آخر ظهور الساعة $time';
+  }
+
+  @override
+  String get groupNotShowing => 'لا يُظهر مكانه';
+
+  @override
+  String get groupYouNotShowing => 'أنت لا تُظهر مكانك';
+
+  @override
+  String groupOnMap(String name) {
+    return 'إظهار $name على الخريطة';
+  }
+
+  @override
+  String get groupWalkNote =>
+      'أوقات السير تقديرية حسب المسافة المستقيمة. تطبيق الخرائط يُظهر الطريق الفعلي.';
+
+  @override
+  String get groupYourLocation => 'موقعك';
+
+  @override
+  String get groupShowIntro =>
+      'أرِ الآخرين مكانك للمدة التي تختارها. لا يُرسل إلا وتطبيق TravelBuddy مفتوح على هاتفك، ويتوقف من تلقاء نفسه.';
+
+  @override
+  String groupShowHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours ساعة',
+      many: '$hours ساعة',
+      few: '$hours ساعات',
+      two: 'ساعتان',
+      one: 'ساعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupShowButton => 'إظهار مكاني';
+
+  @override
+  String groupShowingUntil(String time) {
+    return 'يستطيع الآخرون رؤية مكانك حتى الساعة $time.';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'يُرسل ما دام TravelBuddy مفتوحًا. عندما يُغلق، يرى الآخرون آخر مرة ظهرت فيها.';
+
+  @override
+  String get groupStopShowing => 'إيقاف إظهار مكاني';
+
+  @override
+  String distMeters(String n) {
+    return '$n م';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n كم';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n ميل';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      'مكانك، فقط ما دمت تُظهره لرحلة مشتركة: يذهب موقعك إلى خادم TravelBuddy للأشخاص الذين يشاركون تلك الرحلة، ويُحذف عند انتهاء المدة التي اخترتها، أو عندما تتوقف، أو عندما تغادر الرحلة. تُحذف نقطة اللقاء بعد 3 ساعات من موعدها (بعد يوم إن لم يكن لها موعد).';
 }

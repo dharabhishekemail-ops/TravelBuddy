@@ -10,6 +10,9 @@ import 'package:travelbuddy/conversation/live_session.dart'
     show LivePause, pausedTalk;
 import 'package:travelbuddy/safety/checkin.dart';
 import 'package:travelbuddy/safety/checkin_screen.dart';
+import 'package:travelbuddy/trips/group_where.dart';
+import 'package:travelbuddy/trips/group_where_screen.dart';
+import 'package:travelbuddy/location/here.dart';
 import 'package:travelbuddy/trips/shared_trip.dart';
 import 'package:travelbuddy/trips/shared_trip_screen.dart';
 import 'package:travelbuddy/screens/family_screen.dart';
@@ -429,6 +432,83 @@ void main() {
       handle.dispose();
     });
 
+    for (final full in [false, true]) {
+      testWidgets(
+        'where everyone is, ${full ? 'a meeting point, two shown' : 'nobody shown yet'} ($mode)',
+        (tester) async {
+          final handle = tester.ensureSemantics();
+          final server = FakeGroupServer();
+          DateTime now() =>
+              DateTime.fromMillisecondsSinceEpoch(server.now, isUtc: true);
+          addTearDown(() {
+            groupsOpen = false;
+            groupSync = null;
+            groupWhere = null;
+            locator = PhoneLocator();
+          });
+          await show(
+            tester,
+            (id) => GroupWhereScreen(tripId: id),
+            withTrip: (id) async {
+              groupsOpen = true;
+              groupSync = GroupSync(
+                book: await currentBook(),
+                groups: await GroupBook.shared(),
+                worker: server.client(),
+              );
+              groupWhere = GroupWhereService(sync: groupSync!, now: now);
+              locator = _StillLocator();
+              final link = await groupSync!.share(id, 'Nusrat');
+              final rita = await server.call('join', {
+                'invite': link.invite,
+                'name': 'Rita',
+              });
+              await groupSync!.sync(id);
+              if (!full) return;
+              final access = {
+                'groupId': rita['groupId'],
+                'memberId': rita['memberId'],
+                'secret': rita['secret'],
+              };
+              await server.call('where', {
+                ...access,
+                'position': {
+                  'lat': 35.01503,
+                  'lng': 135.76488,
+                  'until': now()
+                      .add(const Duration(hours: 1))
+                      .toIso8601String(),
+                },
+              });
+              await server.call('point', {
+                ...access,
+                'point': {
+                  'lat': 35.00503,
+                  'lng': 135.76488,
+                  'label': 'Nishiki Market, east gate',
+                  'meetAt': now()
+                      .add(const Duration(hours: 2))
+                      .toIso8601String(),
+                },
+              });
+              await groupWhere!.start(
+                id,
+                const Duration(hours: 1),
+                const Locale('en'),
+              );
+            },
+          );
+          await tester.pumpAndSettle();
+          expect(
+            find.byKey(Key(full ? 'where-point' : 'where-point-none')),
+            findsOneWidget,
+          );
+          await meetsAll(tester);
+          handle.dispose();
+        },
+      );
+    }
+
     testWidgets('your data and privacy ($mode)', (tester) async {
       final handle = tester.ensureSemantics();
       await show(tester, (_) => const PrivacyScreen());
@@ -436,4 +516,18 @@ void main() {
       handle.dispose();
     });
   }
+}
+
+/// A phone standing at Nishiki Market.
+class _StillLocator implements Locator {
+  @override
+  Future<Here> locate(Locale locale) async => Here(
+    latitude: 35.00503,
+    longitude: 135.76488,
+    accuracyMeters: 10,
+    at: DateTime.utc(2027, 1, 2, 9),
+  );
+
+  @override
+  Future<void> openSettings(HereProblem problem) async {}
 }

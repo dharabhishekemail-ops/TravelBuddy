@@ -18,6 +18,9 @@ class AlarmStorage {
   async put(k, v) {
     this.data.set(k, structuredClone(v));
   }
+  async delete(k) {
+    this.data.delete(k);
+  }
   async deleteAll() {
     this.data.clear();
   }
@@ -237,4 +240,95 @@ test('inputs are checked: keys, sizes, names, member count', async () => {
   }
   const late = await w.register();
   assert.equal((await w.ask('/v1/group/join', { name: 'Late', invite: s.invite }, late)).json.error, 'group-full');
+});
+
+// GRP-03: where everyone is, and a meeting point.
+const iso = (t) => new Date(t).toISOString();
+const HOUR = 3600000;
+
+test('GRP-03: each member opts in; positions end on time or on stop; an old one shows when it was taken', async () => {
+  const w = world();
+  const { a, b, A, B } = await shared(w);
+  // Nobody shows anything until they choose to.
+  let r = await w.ask('/v1/group/where', { ...B }, b);
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  assert.deepEqual(r.json.positions, []);
+  r = await w.ask('/v1/group/where', { ...A, position: { lat: 35.0050123456, lng: 135.764, acc: 12,
+    until: iso(w.now + HOUR) } }, a);
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  // Rita sees Nusrat's position, rounded to about a metre, with when it was taken and until when.
+  r = await w.ask('/v1/group/where', { ...B }, b);
+  assert.deepEqual(r.json.positions.map((p) => [p.name, p.lat, p.lng, p.acc, p.at, p.until]),
+    [['Nusrat', 35.00501, 135.764, 12, iso(NOW), iso(NOW + HOUR)]]);
+  // Twenty minutes later nothing new arrived: still the same time of taking (last seen, not present).
+  w.now += 20 * 60000;
+  r = await w.ask('/v1/group/where', { ...B }, b);
+  assert.equal(r.json.positions[0].at, iso(NOW));
+  // Past its time it is gone, from the answer and from storage (the alarm).
+  w.now = NOW + HOUR + 1;
+  await w.env.GROUPS.tick();
+  const x = [...w.env.GROUPS.objects.values()][0];
+  assert.equal(x.storage.data.has('where'), false);
+  assert.deepEqual((await w.ask('/v1/group/where', { ...B }, b)).json.positions, []);
+  // Stopping takes it away at once.
+  await w.ask('/v1/group/where', { ...B, position: { lat: 35, lng: 135.7, until: iso(w.now + HOUR) } }, b);
+  assert.equal((await w.ask('/v1/group/where', { ...A }, a)).json.positions.length, 1);
+  r = await w.ask('/v1/group/where', { ...B, stop: true }, b);
+  assert.deepEqual(r.json.positions, []);
+  // Never longer than 12 hours, whatever the phone asks.
+  r = await w.ask('/v1/group/where', { ...A, position: { lat: 35, lng: 135.7, until: iso(w.now + 48 * HOUR) } }, a);
+  assert.equal(r.json.positions[0].until, iso(w.now + 12 * HOUR));
+});
+
+test('GRP-03: a meeting point with its time reaches everyone; it ends 3 hours after; leaving takes a position away',
+  async () => {
+    const w = world();
+    const { a, b, A, B } = await shared(w);
+    const meetAt = iso(NOW + 2 * HOUR);
+    let r = await w.ask('/v1/group/point', { ...A, point: { lat: 35.00503, lng: 135.76488, label: 'Nishiki Market, east gate', meetAt } }, a);
+    assert.equal(r.status, 200, JSON.stringify(r.json));
+    r = await w.ask('/v1/group/where', { ...B }, b);
+    assert.deepEqual({ ...r.json.point }, { lat: 35.00503, lng: 135.76488, label: 'Nishiki Market, east gate',
+      meetAt, by: A.memberId, byName: 'Nusrat', at: iso(NOW) });
+    // Rita moves it; Nusrat sees who did.
+    r = await w.ask('/v1/group/point', { ...B, point: { lat: 35.0037, lng: 135.7681, label: 'Shijo bridge', meetAt: null } }, b);
+    assert.equal((await w.ask('/v1/group/where', { ...A }, a)).json.point.byName, 'Rita');
+    // A point with no time lasts a day; with a time, three hours past it.
+    w.now += 24 * HOUR + 1;
+    await w.env.GROUPS.tick();
+    assert.equal((await w.ask('/v1/group/where', { ...A }, a)).json.point, null);
+    await w.ask('/v1/group/point', { ...A, point: { lat: 35, lng: 135.7, label: 'Station', meetAt: iso(w.now + HOUR) } }, a);
+    w.now += 4 * HOUR;
+    assert.equal((await w.ask('/v1/group/where', { ...B }, b)).json.point, null);
+    // Cleared by anyone, at once.
+    await w.ask('/v1/group/point', { ...A, point: { lat: 35, lng: 135.7, label: 'Station', meetAt: null } }, a);
+    assert.equal((await w.ask('/v1/group/point', { ...B, point: null }, b)).json.point, null);
+    // Leaving takes the position with it.
+    await w.ask('/v1/group/where', { ...B, position: { lat: 35, lng: 135.7, until: iso(w.now + HOUR) } }, b);
+    await w.ask('/v1/group/leave', { ...B }, b);
+    assert.deepEqual((await w.ask('/v1/group/where', { ...A }, a)).json.positions, []);
+    // A member no longer in the trip reads nothing.
+    assert.equal((await w.ask('/v1/group/where', { ...B }, b)).json.error, 'group-gone');
+  });
+
+test('GRP-03: inputs are checked; switched off, nobody starts showing a position, but stopping works', async () => {
+  const w = world();
+  const { a, A } = await shared(w);
+  const bad = async (body) => (await w.ask('/v1/group/where', { ...A, ...body }, a)).json.error;
+  assert.equal(await bad({ position: { lat: 91, lng: 0, until: iso(w.now + HOUR) } }), 'bad-group');
+  assert.equal(await bad({ position: { lat: 10, lng: 'x', until: iso(w.now + HOUR) } }), 'bad-group');
+  assert.equal(await bad({ position: { lat: 10, lng: 10, until: iso(w.now - 1) } }), 'bad-group');
+  const badPoint = async (point) => (await w.ask('/v1/group/point', { ...A, point }, a)).json.error;
+  assert.equal(await badPoint({ lat: 10, lng: 10, label: '' }), 'bad-group');
+  assert.equal(await badPoint({ lat: 10, lng: 10, label: 'x'.repeat(81) }), 'bad-group');
+  assert.equal(await badPoint({ lat: 10, lng: 10, label: 'a\nb' }), 'bad-group');
+  assert.equal(await badPoint({ lat: 10, lng: 10, label: 'Gate', meetAt: iso(w.now + 3 * 86400000) }), 'bad-group');
+  assert.equal((await w.ask('/v1/group/where', { ...A, secret: 'x'.repeat(43) }, a)).json.error, 'group-gone');
+  await w.ask('/v1/group/where', { ...A, position: { lat: 10, lng: 10, until: iso(w.now + HOUR) } }, a);
+  w.env.GROUPS_ENABLED = 'false';
+  assert.equal(await bad({ position: { lat: 10, lng: 10, until: iso(w.now + HOUR) } }), 'group-off');
+  assert.equal(await badPoint({ lat: 10, lng: 10, label: 'Gate' }), 'group-off');
+  const r = await w.ask('/v1/group/where', { ...A, stop: true }, a);
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.positions, []);
 });

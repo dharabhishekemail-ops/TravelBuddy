@@ -3422,4 +3422,178 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       'Perjalanan bersama: judul, tempat, tanggal, rencana, anggaran, nama pelancong, dan biaya perjalanan bersama, serta nama orang yang berbagi, disimpan di server TravelBuddy sampai 30 hari setelah perjalanan berakhir (setahun untuk perjalanan tanpa tanggal), atau sampai semua orang berhenti berbagi.';
+
+  @override
+  String get groupWhereTitle => 'Di mana semua orang';
+
+  @override
+  String get groupWhereRowNote =>
+      'Tunjukkan satu sama lain di mana kalian berada, dan sepakati titik kumpul';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count orang menunjukkan lokasinya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => 'Titik kumpul';
+
+  @override
+  String get groupPointNone =>
+      'Belum ada titik kumpul. Tetapkan satu di tempat Anda berdiri, agar semua bisa menemukannya.';
+
+  @override
+  String get groupPointSetHere => 'Tetapkan titik kumpul di sini';
+
+  @override
+  String get groupPointMoveHere => 'Pindahkan ke sini';
+
+  @override
+  String get groupPointClear => 'Hapus titik kumpul';
+
+  @override
+  String groupPointAt(String time) {
+    return 'Bertemu pukul $time';
+  }
+
+  @override
+  String get groupPointNoTime => 'Belum ada jam yang disepakati';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return 'Ditetapkan oleh $name pukul $time';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return 'Ditetapkan oleh Anda pukul $time';
+  }
+
+  @override
+  String get groupPointWalk => 'Jalan kaki ke sana';
+
+  @override
+  String get groupPointDialogTitle => 'Titik kumpul di tempat Anda';
+
+  @override
+  String get groupPointHereNote =>
+      'Titiknya adalah tempat Anda berdiri sekarang. Semua yang berbagi perjalanan ini akan melihatnya.';
+
+  @override
+  String get groupPointLabel => 'Namanya';
+
+  @override
+  String get groupPointLabelHint => 'Misalnya: gerbang timur pasar';
+
+  @override
+  String get groupPointLabelInvalid => 'Beri nama paling banyak 80 karakter.';
+
+  @override
+  String get groupPointTime => 'Jam bertemu (opsional)';
+
+  @override
+  String get groupPointPickTime => 'Pilih jam';
+
+  @override
+  String get groupPointRemoveTime => 'Hapus jam';
+
+  @override
+  String get groupPointSave => 'Tetapkan titik kumpul';
+
+  @override
+  String get groupEveryone => 'Semua orang';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return 'Sekitar $minutes mnt jalan kaki ke titik kumpul';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return 'Sekitar $minutes mnt jalan kaki dari Anda';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return 'Berjarak $distance';
+  }
+
+  @override
+  String get groupUpdatedNow => 'Baru saja diperbarui';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return 'Diperbarui $minutes mnt lalu';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return 'Terakhir terlihat pukul $time';
+  }
+
+  @override
+  String get groupNotShowing => 'Tidak menunjukkan lokasinya';
+
+  @override
+  String get groupYouNotShowing => 'Anda tidak menunjukkan lokasi Anda';
+
+  @override
+  String groupOnMap(String name) {
+    return 'Lihat $name di peta';
+  }
+
+  @override
+  String get groupWalkNote =>
+      'Waktu jalan kaki adalah perkiraan dari jarak garis lurus. Aplikasi peta menunjukkan rute sebenarnya.';
+
+  @override
+  String get groupYourLocation => 'Lokasi Anda';
+
+  @override
+  String get groupShowIntro =>
+      'Tunjukkan kepada yang lain di mana Anda berada, selama yang Anda pilih. Lokasi hanya dikirim saat TravelBuddy terbuka di ponsel Anda, dan berhenti sendiri.';
+
+  @override
+  String groupShowHours(int hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String get groupShowButton => 'Tunjukkan lokasi saya';
+
+  @override
+  String groupShowingUntil(String time) {
+    return 'Yang lain dapat melihat lokasi Anda sampai pukul $time.';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'Dikirim selama TravelBuddy terbuka. Saat ditutup, yang lain melihat kapan Anda terakhir terlihat.';
+
+  @override
+  String get groupStopShowing => 'Berhenti menunjukkan lokasi saya';
+
+  @override
+  String distMeters(String n) {
+    return '$n m';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n km';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n mil';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      'Lokasi Anda, hanya selama Anda menunjukkannya kepada perjalanan bersama: posisi Anda dikirim ke server TravelBuddy untuk orang-orang yang berbagi perjalanan itu, dan dihapus saat waktu yang Anda pilih berakhir, saat Anda berhenti, atau saat Anda keluar dari perjalanan. Titik kumpul dihapus 3 jam setelah jamnya (satu hari jika tidak ada jam).';
 }

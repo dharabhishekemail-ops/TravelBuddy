@@ -2,4 +2,4 @@
 "NSCameraUsageDescription" = "Pour prendre une photo pour une carte enfant.";
 "NSPhotoLibraryUsageDescription" = "Pour choisir une photo pour une carte enfant.";
 "NSMicrophoneUsageDescription" = "Pour parler avec Lina, votre guide IA.";
-"NSLocationWhenInUseUsageDescription" = "Pour que Lina sache où vous êtes quand vous lui demandez quelque chose à proximité. Seulement pendant l'utilisation de l'app.";
+"NSLocationWhenInUseUsageDescription" = "Pour que Lina sache où vous êtes quand vous lui demandez quelque chose à proximité, et pour montrer où vous êtes à vos compagnons d'un voyage partagé, quand vous le choisissez. Seulement pendant l'utilisation de l'app.";

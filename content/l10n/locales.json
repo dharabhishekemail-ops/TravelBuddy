@@ -33,7 +33,10 @@
       "staysAllInclusive",
       "checkInTitle",
       "groupPartPlan",
-      "groupPartBudget"
+      "groupPartBudget",
+      "distMeters",
+      "distKm",
+      "distMiles"
     ],
     "es": [
       "fieldCapital",
@@ -52,7 +55,10 @@
       "flightsHours",
       "checkInChipMinutes",
       "checkInChipHours",
-      "groupPartPlan"
+      "groupPartPlan",
+      "distMeters",
+      "distKm",
+      "distMiles"
     ],
     "fr": [
       "emergencyPolice",
@@ -78,7 +84,10 @@
       "checkInChannelEmailAny",
       "groupInvite",
       "groupPartBudget",
-      "groupJoinCode"
+      "groupJoinCode",
+      "distMeters",
+      "distKm",
+      "distMiles"
     ],
     "it": [
       "valueNo",
@@ -102,7 +111,10 @@
       "checkInChipMinutes",
       "checkInChipHours",
       "checkInChannelEmailAny",
-      "groupPartBudget"
+      "groupPartBudget",
+      "distMeters",
+      "distKm",
+      "distMiles"
     ],
     "pt": [
       "fieldCapital",
@@ -118,7 +130,10 @@
       "flightsHours",
       "checkInChipMinutes",
       "checkInChipHours",
-      "checkInChannelEmailAny"
+      "checkInChannelEmailAny",
+      "distMeters",
+      "distKm",
+      "distMiles"
     ],
     "id": [
       "walletKindPass",
@@ -129,7 +144,9 @@
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "distMeters",
+      "distKm"
     ],
     "tr": [
       "tripPlan",
@@ -140,7 +157,9 @@
       "flightsTitleMrs",
       "flightsTitleMiss",
       "flightsTitleDr",
-      "groupPartPlan"
+      "groupPartPlan",
+      "distMeters",
+      "distKm"
     ],
     "vi": [
       "flightsEmail",
@@ -148,7 +167,9 @@
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "distMeters",
+      "distKm"
     ],
     "ar": [
       "flightsTitleMr",
@@ -176,7 +197,9 @@
       "flightsTitleMs",
       "flightsTitleMrs",
       "flightsTitleMiss",
-      "flightsTitleDr"
+      "flightsTitleDr",
+      "distMeters",
+      "distKm"
     ],
     "ko": [
       "flightsTitleMr",

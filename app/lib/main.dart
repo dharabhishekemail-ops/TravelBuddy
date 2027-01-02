@@ -25,6 +25,7 @@ import 'safety/checkin_screen.dart';
 import 'safety/ride_book.dart';
 import 'settings/app_settings.dart';
 import 'theme/fonts.dart';
+import 'trips/group_where.dart';
 import 'trips/shared_trip.dart';
 import 'trips/trip_book.dart';
 import 'wallet/wallet_book.dart';
@@ -105,6 +106,13 @@ Future<void> main() async {
     GroupBook.shared().then((groups) {
       groupSync = GroupSync(book: book, groups: groups, worker: worker);
       GroupKeeper(groupSync!, book);
+      // Where everyone is (GRP-03): only while the traveller shows it and
+      // the app is open.
+      groupWhere = GroupWhereService(sync: groupSync!);
+      WhereKeeper(
+        groupWhere!,
+        () => WidgetsBinding.instance.platformDispatcher.locale,
+      );
     }),
   );
   routeLine = (route, language) => routeFromServer(worker, route, language);

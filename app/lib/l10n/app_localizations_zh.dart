@@ -3262,6 +3262,175 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       '共享行程：共享行程的标题、地点、日期、行程安排、预算、旅行者姓名和费用，以及共享者的姓名，会保存在 TravelBuddy 服务器上，直到行程结束后 30 天（无日期的行程为一年），或直到所有人都停止共享。';
+
+  @override
+  String get groupWhereTitle => '大家在哪儿';
+
+  @override
+  String get groupWhereRowNote => '互相显示所在位置，并约定集合点';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 人正在显示位置',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => '集合点';
+
+  @override
+  String get groupPointNone => '还没有集合点。在你所站的地方设一个，方便大家找到。';
+
+  @override
+  String get groupPointSetHere => '在这里设集合点';
+
+  @override
+  String get groupPointMoveHere => '移到这里';
+
+  @override
+  String get groupPointClear => '清除集合点';
+
+  @override
+  String groupPointAt(String time) {
+    return '$time集合';
+  }
+
+  @override
+  String get groupPointNoTime => '未约定时间';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return '由$name于$time设定';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return '由你于$time设定';
+  }
+
+  @override
+  String get groupPointWalk => '步行前往';
+
+  @override
+  String get groupPointDialogTitle => '在你所在的地方设集合点';
+
+  @override
+  String get groupPointHereNote => '集合点就是你现在站的地方。共享这趟旅行的每个人都会看到。';
+
+  @override
+  String get groupPointLabel => '名称';
+
+  @override
+  String get groupPointLabelHint => '例如：市场东门';
+
+  @override
+  String get groupPointLabelInvalid => '请起一个不超过 80 个字符的名称。';
+
+  @override
+  String get groupPointTime => '集合时间（可选）';
+
+  @override
+  String get groupPointPickTime => '选择时间';
+
+  @override
+  String get groupPointRemoveTime => '去掉时间';
+
+  @override
+  String get groupPointSave => '设定集合点';
+
+  @override
+  String get groupEveryone => '所有人';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return '步行到集合点约 $minutes 分钟';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return '离你步行约 $minutes 分钟';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return '相距 $distance';
+  }
+
+  @override
+  String get groupUpdatedNow => '刚刚更新';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return '$minutes 分钟前更新';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return '最后一次出现于 $time';
+  }
+
+  @override
+  String get groupNotShowing => '未显示位置';
+
+  @override
+  String get groupYouNotShowing => '你没有显示自己的位置';
+
+  @override
+  String groupOnMap(String name) {
+    return '在地图上查看$name';
+  }
+
+  @override
+  String get groupWalkNote => '步行时间是按直线距离估算的。实际路线请看地图应用。';
+
+  @override
+  String get groupYourLocation => '你的位置';
+
+  @override
+  String get groupShowIntro =>
+      '在你选定的时间内，让其他人看到你在哪儿。只在手机上打开 TravelBuddy 时发送，到时间会自动停止。';
+
+  @override
+  String groupShowHours(int hours) {
+    return '$hours 小时';
+  }
+
+  @override
+  String get groupShowButton => '显示我的位置';
+
+  @override
+  String groupShowingUntil(String time) {
+    return '其他人在 $time 之前可以看到你的位置。';
+  }
+
+  @override
+  String get groupShowingNote => 'TravelBuddy 打开时发送。关闭后，其他人看到的是你最后一次出现的时间。';
+
+  @override
+  String get groupStopShowing => '停止显示我的位置';
+
+  @override
+  String distMeters(String n) {
+    return '$n 米';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n 公里';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n 英里';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      '你的位置（仅在你向共享旅行显示时）：你的位置会发送到 TravelBuddy 的服务器，供共享该旅行的人查看；在你选定的时间结束、你停止显示或离开旅行时删除。集合点在集合时间 3 小时后删除（没有时间则一天后）。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -6521,4 +6690,173 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get privacySharedTrips =>
       '共享行程：共享行程的標題、地點、日期、行程安排、預算、旅行者姓名和費用，以及共享者的姓名，會保存在 TravelBuddy 伺服器上，直到行程結束後 30 天（無日期的行程為一年），或直到所有人都停止共享。';
+
+  @override
+  String get groupWhereTitle => '大家在哪裡';
+
+  @override
+  String get groupWhereRowNote => '互相顯示所在位置，並約好集合點';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 人正在顯示位置',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => '集合點';
+
+  @override
+  String get groupPointNone => '還沒有集合點。在你站的地方設一個，方便大家找到。';
+
+  @override
+  String get groupPointSetHere => '在這裡設集合點';
+
+  @override
+  String get groupPointMoveHere => '移到這裡';
+
+  @override
+  String get groupPointClear => '清除集合點';
+
+  @override
+  String groupPointAt(String time) {
+    return '$time集合';
+  }
+
+  @override
+  String get groupPointNoTime => '未約定時間';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return '由$name於$time設定';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return '由你於$time設定';
+  }
+
+  @override
+  String get groupPointWalk => '步行前往';
+
+  @override
+  String get groupPointDialogTitle => '在你所在的地方設集合點';
+
+  @override
+  String get groupPointHereNote => '集合點就是你現在站的地方。共享這趟旅行的每個人都會看到。';
+
+  @override
+  String get groupPointLabel => '名稱';
+
+  @override
+  String get groupPointLabelHint => '例如：市場東門';
+
+  @override
+  String get groupPointLabelInvalid => '請取一個不超過 80 個字元的名稱。';
+
+  @override
+  String get groupPointTime => '集合時間（選填）';
+
+  @override
+  String get groupPointPickTime => '選擇時間';
+
+  @override
+  String get groupPointRemoveTime => '移除時間';
+
+  @override
+  String get groupPointSave => '設定集合點';
+
+  @override
+  String get groupEveryone => '所有人';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return '步行到集合點約 $minutes 分鐘';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return '離你步行約 $minutes 分鐘';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return '相距 $distance';
+  }
+
+  @override
+  String get groupUpdatedNow => '剛剛更新';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return '$minutes 分鐘前更新';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return '最後一次出現於 $time';
+  }
+
+  @override
+  String get groupNotShowing => '未顯示位置';
+
+  @override
+  String get groupYouNotShowing => '你沒有顯示自己的位置';
+
+  @override
+  String groupOnMap(String name) {
+    return '在地圖上查看$name';
+  }
+
+  @override
+  String get groupWalkNote => '步行時間是依直線距離估算的。實際路線請看地圖 App。';
+
+  @override
+  String get groupYourLocation => '你的位置';
+
+  @override
+  String get groupShowIntro =>
+      '在你選定的時間內，讓其他人看到你在哪裡。只在手機上開著 TravelBuddy 時傳送，時間到會自動停止。';
+
+  @override
+  String groupShowHours(int hours) {
+    return '$hours 小時';
+  }
+
+  @override
+  String get groupShowButton => '顯示我的位置';
+
+  @override
+  String groupShowingUntil(String time) {
+    return '其他人在 $time 之前可以看到你的位置。';
+  }
+
+  @override
+  String get groupShowingNote => 'TravelBuddy 開著時傳送。關閉後，其他人看到的是你最後一次出現的時間。';
+
+  @override
+  String get groupStopShowing => '停止顯示我的位置';
+
+  @override
+  String distMeters(String n) {
+    return '$n 公尺';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n 公里';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n 英里';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      '你的位置（僅在你向共享旅行顯示時）：你的位置會傳送到 TravelBuddy 的伺服器，供共享該旅行的人查看；在你選定的時間結束、你停止顯示或離開旅行時刪除。集合點在集合時間 3 小時後刪除（沒有時間則一天後）。';
 }

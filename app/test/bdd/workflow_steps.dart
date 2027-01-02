@@ -161,6 +161,15 @@ Future<Map<String, Object?>> _ritaSees() => _groups!.call('sync', {
   'changes': const <Object>[],
 });
 
+DateTime _serverNow() =>
+    DateTime.fromMillisecondsSinceEpoch(_groups!.now, isUtc: true);
+
+String _clockOf(DateTime t) => keepTogether(
+  const DefaultMaterialLocalizations().formatTimeOfDay(
+    TimeOfDay.fromDateTime(t.toLocal()),
+  ),
+);
+
 /// Rita's phone sends one change to the trip, on the version it has.
 Future<void> _ritaEdits(Map<String, Object?> Function(Map) change) async {
   final now = await _ritaSees();
@@ -222,6 +231,138 @@ final groupSteps = <StepDef>[
       book: w.trips,
       groups: await GroupBook.shared(),
       worker: _groups!.client(),
+    );
+    // GRP-03 runs on the server's clock; the phone stands at the market.
+    groupWhere = GroupWhereService(sync: groupSync!, now: _serverNow);
+    locator = _FakeLocator(
+      Here(
+        latitude: 35.00503,
+        longitude: 135.76488,
+        accuracyMeters: 10,
+        at: _serverNow(),
+      ),
+    );
+    addTearDown(() => locator = PhoneLocator());
+  }),
+  StepDef(RegExp(r'^"(.+)" joins it on her phone$'), (t, a) async {
+    _rita = await _groups!.call('join', {
+      'invite': findInvitation(_invitations.single),
+      'name': a[0],
+    });
+    expect(_rita!['error'], isNull);
+    await groupSync!.sync(w.trips.active!.id);
+  }),
+  StepDef(
+    RegExp(
+      r'^Rita, 1.1 km north of the market, shows where she is and sets the '
+      r'meeting point "(.+)" in two hours$',
+    ),
+    (t, a) async {
+      final now = _serverNow();
+      await _groups!.call('where', {
+        ..._ritaAccess(),
+        'position': {
+          'lat': 35.01503,
+          'lng': 135.76488,
+          'until': now.add(const Duration(hours: 1)).toIso8601String(),
+        },
+      });
+      await _groups!.call('point', {
+        ..._ritaAccess(),
+        'point': {
+          'lat': 35.00503,
+          'lng': 135.76488,
+          'label': a[0],
+          'meetAt': now.add(const Duration(hours: 2)).toIso8601String(),
+        },
+      });
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^Where everyone is shows the point, its time, that Rita set it, and '
+      r'her walk of about (\d+) minutes$',
+    ),
+    (t, a) async {
+      await _openSharing(t);
+      await _tap(t, const Key('group-where'));
+      expect(find.byType(GroupWhereScreen), findsOneWidget);
+      final now = _serverNow();
+      expect(find.text('Nishiki Market, east gate'), findsOneWidget);
+      expect(
+        find.text('Meet at ${_clockOf(now.add(const Duration(hours: 2)))}'),
+        findsOneWidget,
+      );
+      expect(find.text('Set by Rita at ${_clockOf(now)}'), findsOneWidget);
+      await _show(t, Key('where-member-${_rita!['memberId']}'));
+      expect(
+        find.text(
+          'About ${a[0]} min walk to the meeting point · Updated just now',
+        ),
+        findsOneWidget,
+      );
+    },
+  ),
+  StepDef(
+    RegExp(
+      r"^Lina's answer gives the same point, time and walk, and that I do "
+      r'not show where I am$',
+    ),
+    (t, a) async {
+      final o = await actions(t)
+          .invoke('group.where', const {}, origin: ActionOrigin.model);
+      await t.pumpAndSettle();
+      final facts = (o as ActionDone).facts;
+      final point = facts['meetingPoint']! as Map;
+      expect(point['label'], 'Nishiki Market, east gate');
+      expect(point['setBy'], 'Rita');
+      expect(
+        DateTime.parse(point['meetAtLocal']! as String),
+        _serverNow().add(const Duration(hours: 2)).toLocal(),
+      );
+      final members = (facts['members']! as List).cast<Map<Object?, Object?>>();
+      expect(
+        members.firstWhere(
+          (m) => m['name'] == 'Rita',
+        )['estimatedWalkMinutesToMeetingPoint'],
+        19,
+      );
+      expect(
+        members.firstWhere((m) => m['name'] == 'you')['showsWhereTheyAre'],
+        isFalse,
+      );
+      // Her answer is what the page shows: the page is open.
+      expect(find.byType(GroupWhereScreen), findsOneWidget);
+    },
+  ),
+  StepDef(RegExp(r'^I show where I am for 1 hour$'), (t, a) async {
+    await _tap(t, const Key('where-for-1'));
+    await _tap(t, const Key('where-show'));
+    await _show(t, const Key('where-showing-until'));
+  }),
+  StepDef(RegExp(r'^Rita sees where I am until an hour from now$'), (
+    t,
+    a,
+  ) async {
+    final seen = await _groups!.call('where', _ritaAccess());
+    final p = (seen['positions']! as List)
+        .cast<Map<Object?, Object?>>()
+        .singleWhere((p) => p['name'] == 'Nusrat');
+    expect(p['lat'], 35.00503);
+    expect(
+      p['until'],
+      _serverNow().add(const Duration(hours: 1)).toIso8601String(),
+    );
+  }),
+  StepDef(RegExp(r'^I stop showing where I am$'), (t, a) async {
+    await _tap(t, const Key('where-stop'));
+    await _show(t, const Key('where-not-showing'));
+  }),
+  StepDef(RegExp(r'^Rita no longer sees where I am$'), (t, a) async {
+    final seen = await _groups!.call('where', _ritaAccess());
+    expect(
+      [for (final p in seen['positions']! as List) (p as Map)['name']],
+      ['Rita'],
     );
   }),
   StepDef(
@@ -2390,11 +2531,13 @@ final workflowSteps = <StepDef>[
       // first), and a contact's own confirmation or stop, which is theirs;
       // and a shared trip (GRP-01), which stays for the others sharing it
       // (delete everything takes this phone out of it first) and is deleted
-      // when the last one leaves or 30 days after the trip.
+      // when the last one leaves or 30 days after the trip; with it, the
+      // positions members chose to show and the meeting point (GRP-03),
+      // each deleted when its time ends.
       const stored = {
         'limits.js': {'usage'},
         'checkin.js': {'contact', 'stopToken', 'checkin'},
-        'group.js': {'group'},
+        'group.js': {'group', 'where'},
       };
       for (final f in Directory('../worker/src').listSync().whereType<File>()) {
         if (!f.path.endsWith('.js')) continue;

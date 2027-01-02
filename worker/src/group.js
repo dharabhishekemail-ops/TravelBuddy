@@ -5,6 +5,13 @@
 // (keep mine / use theirs), so nobody's edit is silently overwritten.  Joining needs an invitation code that
 // expires after 7 days; leaving ends a member's access at once; the whole trip is deleted when the last member
 // leaves, or 30 days after the trip ends (a year after it was shared when it has no dates).
+//
+// GRP-03: where everyone is, and a meeting point.  Each member chooses to show the others their position for a
+// limited time (at most 12 hours), and can stop at any time; only positions still within their time are ever
+// returned, with the time they were taken, so a member whose phone has gone quiet shows as last seen, never as
+// present.  A meeting point (a place the member setting it stands at, a label and an optional time) is kept until
+// three hours after its time (a day when it has none).  Positions and the point live apart from the shared items
+// ('where'), are never versioned, and go when their time ends, when a member stops or leaves, or with the trip.
 import { randomToken, sha256hex } from './checkin.js';
 
 export class GroupError extends Error {
@@ -100,6 +107,49 @@ export function expiryFor(items, now) {
   return now + KEEP_UNDATED_DAYS * DAY;
 }
 
+export const MAX_WHERE_HOURS = 12;
+const POINT_AFTER_MEET = 3 * 3600000;
+const POINT_UNTIMED = DAY;
+const HOUR = 3600000;
+
+const num = (v, lo, hi, what) => {
+  if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi) throw bad(`${what} out of range.`);
+  return v;
+};
+// About a metre: no more precise than a phone's position, no less useful.
+const round5 = (v) => Math.round(v * 1e5) / 1e5;
+
+/** A position a member shows the group, with when it was taken and until when it may be shown. */
+export function checkPosition(p, now) {
+  if (typeof p !== 'object' || p === null) throw bad('position must be an object.');
+  const lat = round5(num(p.lat, -90, 90, 'lat'));
+  const lng = round5(num(p.lng, -180, 180, 'lng'));
+  const acc = Math.round(num(p.acc ?? 0, 0, 100000, 'acc'));
+  const until = Date.parse(p.until ?? '');
+  if (!Number.isFinite(until) || until <= now) throw bad('until must be a time in the future.');
+  return { lat, lng, acc, until: Math.min(until, now + MAX_WHERE_HOURS * HOUR) };
+}
+
+/** A meeting point: where, a short label, and (optionally) when. */
+export function checkPoint(p, now) {
+  if (typeof p !== 'object' || p === null) throw bad('point must be an object.');
+  const label = typeof p.label === 'string' ? p.label.trim() : '';
+  if (label.length < 1 || label.length > 80 || /[\u0000-\u001f\u007f]/.test(label)) throw bad('label: 1 to 80 characters.');
+  let meetAt = null;
+  if (p.meetAt !== undefined && p.meetAt !== null) {
+    meetAt = Date.parse(p.meetAt);
+    if (!Number.isFinite(meetAt) || meetAt < now - HOUR || meetAt > now + 2 * DAY) {
+      throw bad('meetAt must be within the next two days.');
+    }
+  }
+  return {
+    lat: round5(num(p.lat, -90, 90, 'lat')),
+    lng: round5(num(p.lng, -180, 180, 'lng')),
+    label,
+    meetAt,
+  };
+}
+
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
 export class SharedTrip {
@@ -118,6 +168,8 @@ export class SharedTrip {
       '/invite': () => this.invite(body),
       '/sync': () => this.sync(body),
       '/leave': () => this.leave(body),
+      '/where': () => this.where(body),
+      '/point': () => this.point(body),
     }[path];
     if (!handler) return Response.json({ ok: false, error: 'unknown' }, { status: 404 });
     return Response.json(await handler());
@@ -227,6 +279,11 @@ export class SharedTrip {
     const m = await this.member(g, b.memberId, b.secret);
     if (!m) return { ok: true, left: true };
     delete g.members[b.memberId];
+    const w = await this.whereState();
+    if (w.positions[b.memberId]) {
+      delete w.positions[b.memberId];
+      await this.saveWhere(w, g);
+    }
     if (Object.keys(g.members).length === 0) {
       await this.storage.deleteAll();
       await this.storage.deleteAlarm();
@@ -239,8 +296,71 @@ export class SharedTrip {
 
   async alarm() {
     const g = await this.state();
-    if (g && g.expiresAt > this.now()) return this.storage.setAlarm(g.expiresAt);
-    await this.storage.deleteAll();
+    if (!g || g.expiresAt <= this.now()) return this.storage.deleteAll();
+    // Positions and a meeting point past their time go now, not at the next visit.
+    await this.saveWhere(await this.whereState(), g);
+  }
+
+  /** Positions and the meeting point, without anything past its time. */
+  async whereState() {
+    const w = (await this.storage.get('where')) ?? { positions: {}, point: null };
+    const now = this.now();
+    for (const [id, p] of Object.entries(w.positions)) if (p.until <= now) delete w.positions[id];
+    if (w.point && w.point.ends <= now) w.point = null;
+    return w;
+  }
+
+  /** Stores (or deletes) the positions and point, and sets the alarm for the first to end. */
+  async saveWhere(w, g) {
+    const ends = [...Object.values(w.positions).map((p) => p.until), ...(w.point ? [w.point.ends] : [])];
+    if (ends.length === 0) await this.storage.delete('where');
+    else await this.storage.put('where', w);
+    await this.storage.setAlarm(Math.min(g.expiresAt, ...ends));
+  }
+
+  whereView(g, w) {
+    const positions = [];
+    for (const [id, p] of Object.entries(w.positions)) {
+      const m = g.members[id];
+      if (!m) continue;
+      positions.push({ id, name: m.name, lat: p.lat, lng: p.lng, acc: p.acc,
+        at: new Date(p.at).toISOString(), until: new Date(p.until).toISOString() });
+    }
+    const pt = w.point;
+    return {
+      positions,
+      point: pt && {
+        lat: pt.lat, lng: pt.lng, label: pt.label, meetAt: pt.meetAt === null ? null : new Date(pt.meetAt).toISOString(),
+        by: pt.by, byName: g.members[pt.by]?.name ?? pt.byName, at: new Date(pt.at).toISOString(),
+      },
+    };
+  }
+
+  /** Shows the group where this member is (share), stops showing it (stop), or only reads. */
+  async where(b) {
+    const g = await this.state();
+    if (!(await this.member(g, b.memberId, b.secret))) return { ok: false, error: 'gone' };
+    const w = await this.whereState();
+    const now = this.now();
+    if (b.stop) delete w.positions[b.memberId];
+    else if (b.position) w.positions[b.memberId] = { ...b.position, at: now };
+    await this.saveWhere(w, g);
+    return { ok: true, ...this.whereView(g, w) };
+  }
+
+  /** Sets (or clears, with null) the group's meeting point. */
+  async point(b) {
+    const g = await this.state();
+    const m = await this.member(g, b.memberId, b.secret);
+    if (!m) return { ok: false, error: 'gone' };
+    const w = await this.whereState();
+    const now = this.now();
+    w.point = b.point && {
+      ...b.point, by: b.memberId, byName: m.name, at: now,
+      ends: b.point.meetAt === null ? now + POINT_UNTIMED : b.point.meetAt + POINT_AFTER_MEET,
+    };
+    await this.saveWhere(w, g);
+    return { ok: true, ...this.whereView(g, w) };
   }
 }
 

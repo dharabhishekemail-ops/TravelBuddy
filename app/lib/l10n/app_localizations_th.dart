@@ -3393,4 +3393,178 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       'ทริปที่แชร์: ชื่อ สถานที่ วันที่ แผน งบประมาณ ชื่อผู้เดินทาง และค่าใช้จ่ายของทริปที่แชร์ รวมถึงชื่อของผู้ที่แชร์ จะเก็บไว้บนเซิร์ฟเวอร์ของ TravelBuddy จนถึง 30 วันหลังจบทริป (หนึ่งปีสำหรับทริปที่ไม่มีวันที่) หรือจนกว่าทุกคนจะเลิกแชร์';
+
+  @override
+  String get groupWhereTitle => 'ทุกคนอยู่ที่ไหน';
+
+  @override
+  String get groupWhereRowNote =>
+      'แสดงให้กันและกันเห็นว่าอยู่ที่ไหน และตกลงจุดนัดพบ';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count คนกำลังแสดงตำแหน่งของตน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => 'จุดนัดพบ';
+
+  @override
+  String get groupPointNone =>
+      'ยังไม่มีจุดนัดพบ ตั้งจุดตรงที่คุณยืนอยู่ เพื่อให้ทุกคนหาเจอ';
+
+  @override
+  String get groupPointSetHere => 'ตั้งจุดนัดพบที่นี่';
+
+  @override
+  String get groupPointMoveHere => 'ย้ายมาที่นี่';
+
+  @override
+  String get groupPointClear => 'ลบจุดนัดพบ';
+
+  @override
+  String groupPointAt(String time) {
+    return 'นัดพบเวลา $time';
+  }
+
+  @override
+  String get groupPointNoTime => 'ยังไม่ได้นัดเวลา';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return 'ตั้งโดย $name เวลา $time';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return 'คุณตั้งไว้เวลา $time';
+  }
+
+  @override
+  String get groupPointWalk => 'เดินไปที่นั่น';
+
+  @override
+  String get groupPointDialogTitle => 'จุดนัดพบตรงที่คุณอยู่';
+
+  @override
+  String get groupPointHereNote =>
+      'จุดนี้คือที่ที่คุณยืนอยู่ตอนนี้ ทุกคนที่แชร์ทริปนี้จะเห็น';
+
+  @override
+  String get groupPointLabel => 'ตั้งชื่อว่าอะไร';
+
+  @override
+  String get groupPointLabelHint => 'เช่น ประตูฝั่งตะวันออกของตลาด';
+
+  @override
+  String get groupPointLabelInvalid => 'ตั้งชื่อยาวไม่เกิน 80 ตัวอักษร';
+
+  @override
+  String get groupPointTime => 'เวลานัดพบ (ไม่บังคับ)';
+
+  @override
+  String get groupPointPickTime => 'เลือกเวลา';
+
+  @override
+  String get groupPointRemoveTime => 'ลบเวลา';
+
+  @override
+  String get groupPointSave => 'ตั้งจุดนัดพบ';
+
+  @override
+  String get groupEveryone => 'ทุกคน';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return 'เดินไปจุดนัดพบประมาณ $minutes นาที';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return 'เดินจากคุณประมาณ $minutes นาที';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return 'ห่างออกไป $distance';
+  }
+
+  @override
+  String get groupUpdatedNow => 'อัปเดตเมื่อสักครู่';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return 'อัปเดตเมื่อ $minutes นาทีที่แล้ว';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return 'เห็นล่าสุดเวลา $time';
+  }
+
+  @override
+  String get groupNotShowing => 'ไม่ได้แสดงตำแหน่ง';
+
+  @override
+  String get groupYouNotShowing => 'คุณไม่ได้แสดงตำแหน่งของคุณ';
+
+  @override
+  String groupOnMap(String name) {
+    return 'ดู $name บนแผนที่';
+  }
+
+  @override
+  String get groupWalkNote =>
+      'เวลาเดินเป็นการประมาณจากระยะทางเส้นตรง แอปแผนที่จะแสดงเส้นทางจริง';
+
+  @override
+  String get groupYourLocation => 'ตำแหน่งของคุณ';
+
+  @override
+  String get groupShowIntro =>
+      'แสดงให้คนอื่นเห็นว่าคุณอยู่ที่ไหน นานเท่าที่คุณเลือก ส่งเฉพาะตอนที่ TravelBuddy เปิดอยู่บนโทรศัพท์ของคุณ และหยุดเอง';
+
+  @override
+  String groupShowHours(int hours) {
+    return '$hours ชั่วโมง';
+  }
+
+  @override
+  String get groupShowButton => 'แสดงว่าฉันอยู่ที่ไหน';
+
+  @override
+  String groupShowingUntil(String time) {
+    return 'คนอื่นเห็นว่าคุณอยู่ที่ไหนได้จนถึง $time';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'ส่งขณะที่ TravelBuddy เปิดอยู่ เมื่อปิด คนอื่นจะเห็นว่าเห็นคุณล่าสุดเมื่อไร';
+
+  @override
+  String get groupStopShowing => 'หยุดแสดงว่าฉันอยู่ที่ไหน';
+
+  @override
+  String distMeters(String n) {
+    return '$n ม.';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n กม.';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n ไมล์';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      'ตำแหน่งของคุณ เฉพาะตอนที่คุณแสดงให้ทริปที่แชร์เห็น: ตำแหน่งจะไปยังเซิร์ฟเวอร์ของ TravelBuddy สำหรับคนที่แชร์ทริปนั้น และถูกลบเมื่อหมดเวลาที่คุณเลือก เมื่อคุณหยุด หรือเมื่อคุณออกจากทริป จุดนัดพบจะถูกลบ 3 ชั่วโมงหลังเวลานัด (หนึ่งวันถ้าไม่มีเวลานัด)';
 }

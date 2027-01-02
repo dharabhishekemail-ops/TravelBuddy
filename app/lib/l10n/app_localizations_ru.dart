@@ -3476,4 +3476,190 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       'Общие поездки: название, место, даты, план, бюджет, имена путешественников и расходы общей поездки, а также имена её участников хранятся на сервере TravelBuddy до 30 дней после окончания поездки (год — для поездки без дат) или пока все не перестанут делиться.';
+
+  @override
+  String get groupWhereTitle => 'Где все';
+
+  @override
+  String get groupWhereRowNote =>
+      'Показывайте друг другу, где вы, и договоритесь о месте встречи';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count человека показывают, где они',
+      many: '$count человек показывают, где они',
+      few: '$count человека показывают, где они',
+      one: '$count человек показывает, где он',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => 'Место встречи';
+
+  @override
+  String get groupPointNone =>
+      'Места встречи пока нет. Назначьте его там, где вы стоите, чтобы все его нашли.';
+
+  @override
+  String get groupPointSetHere => 'Назначить место встречи здесь';
+
+  @override
+  String get groupPointMoveHere => 'Перенести сюда';
+
+  @override
+  String get groupPointClear => 'Убрать место встречи';
+
+  @override
+  String groupPointAt(String time) {
+    return 'Встреча в $time';
+  }
+
+  @override
+  String get groupPointNoTime => 'Время не назначено';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return 'Назначено: $name, $time';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return 'Назначено вами, $time';
+  }
+
+  @override
+  String get groupPointWalk => 'Пешком туда';
+
+  @override
+  String get groupPointDialogTitle => 'Место встречи там, где вы';
+
+  @override
+  String get groupPointHereNote =>
+      'Место встречи — там, где вы стоите сейчас. Его увидят все, с кем вы делите эту поездку.';
+
+  @override
+  String get groupPointLabel => 'Как его назвать';
+
+  @override
+  String get groupPointLabelHint => 'Например: восточные ворота рынка';
+
+  @override
+  String get groupPointLabelInvalid =>
+      'Дайте ему название длиной до 80 символов.';
+
+  @override
+  String get groupPointTime => 'Время встречи (необязательно)';
+
+  @override
+  String get groupPointPickTime => 'Выбрать время';
+
+  @override
+  String get groupPointRemoveTime => 'Убрать время';
+
+  @override
+  String get groupPointSave => 'Назначить место встречи';
+
+  @override
+  String get groupEveryone => 'Все';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return 'Около $minutes мин пешком до места встречи';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return 'Около $minutes мин пешком от вас';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return 'Расстояние: $distance';
+  }
+
+  @override
+  String get groupUpdatedNow => 'Обновлено только что';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return 'Обновлено $minutes мин назад';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return 'Последний раз в $time';
+  }
+
+  @override
+  String get groupNotShowing => 'Не показывает, где находится';
+
+  @override
+  String get groupYouNotShowing => 'Вы не показываете, где находитесь';
+
+  @override
+  String groupOnMap(String name) {
+    return 'На карте: $name';
+  }
+
+  @override
+  String get groupWalkNote =>
+      'Время пешком — оценка по прямой. Настоящий маршрут покажет приложение карт.';
+
+  @override
+  String get groupYourLocation => 'Ваше местоположение';
+
+  @override
+  String get groupShowIntro =>
+      'Покажите остальным, где вы, на выбранное время. Местоположение отправляется, только пока TravelBuddy открыт на вашем телефоне, и перестаёт само.';
+
+  @override
+  String groupShowHours(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: '$hours часа',
+      many: '$hours часов',
+      few: '$hours часа',
+      one: '$hours час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupShowButton => 'Показать, где я';
+
+  @override
+  String groupShowingUntil(String time) {
+    return 'Остальные видят, где вы, до $time.';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'Отправляется, пока TravelBuddy открыт. Когда он закрыт, остальные видят, когда вас видели последний раз.';
+
+  @override
+  String get groupStopShowing => 'Больше не показывать, где я';
+
+  @override
+  String distMeters(String n) {
+    return '$n м';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n км';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n ми';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      'Где вы находитесь — только пока вы показываете это участникам общей поездки: ваше местоположение идёт на сервер TravelBuddy для людей, с которыми вы делите поездку, и удаляется, когда выбранное время заканчивается, когда вы перестаёте показывать его или выходите из поездки. Место встречи удаляется через 3 часа после назначенного времени (через сутки, если времени нет).';
 }

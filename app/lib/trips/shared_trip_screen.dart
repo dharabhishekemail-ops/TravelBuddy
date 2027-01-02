@@ -14,6 +14,8 @@ import '../theme/tb_layout.dart';
 import '../theme/tb_theme.dart' show weighted;
 import '../widgets/tb_notice.dart';
 import '../widgets/tb_rows.dart';
+import 'group_where.dart';
+import 'group_where_screen.dart';
 import 'models.dart';
 import 'shared_trip.dart';
 import 'trip_book.dart';
@@ -564,6 +566,42 @@ class _SharedTripScreenState extends State<SharedTripScreen> {
           ),
         ),
       ),
+      const SizedBox(height: TbSpace.gap),
+      // GRP-03: where everyone is, and the meeting point.
+      if (groupWhere != null)
+        ListenableBuilder(
+          listenable: groupWhere!,
+          builder: (context, _) {
+            final w = groupWhere!.last(widget.tripId);
+            final showing = w?.positions.length ?? 0;
+            final point = w?.point;
+            return TbRowGroup(
+              children: [
+                TbRow(
+                  key: const Key('group-where'),
+                  icon: Icons.share_location,
+                  title: l.groupWhereTitle,
+                  subtitle: [
+                    if (point != null) point.label,
+                    showing > 0
+                        ? l.groupWhereShowing(showing)
+                        : point == null
+                        ? l.groupWhereRowNote
+                        : null,
+                  ].nonNulls.join(' · '),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => GroupWhereScreen(
+                        tripId: widget.tripId,
+                        now: widget.now,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       const SizedBox(height: TbSpace.section),
       _heading(theme, l.groupMembers),
       TbRowGroup(

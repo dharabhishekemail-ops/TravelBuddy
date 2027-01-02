@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:travelbuddy/trips/group_where.dart';
 import 'package:travelbuddy/trips/shared_trip.dart';
 import 'package:travelbuddy/safety/checkin.dart';
 import 'package:travelbuddy/l10n/app_localizations.dart';
@@ -34,6 +35,7 @@ Future<AppSettings> freshSettings([Map<String, Object> prefs = const {}]) {
   CheckInBook.resetShared();
   GroupBook.resetShared();
   groupSync = null;
+  groupWhere = null;
   groupsOpen = false;
   return AppSettings.load();
 }

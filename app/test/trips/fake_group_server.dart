@@ -1,7 +1,9 @@
 /// A stand-in for TravelBuddy's shared-trip server (GRP-01), with the same
 /// rules as worker/src/group.js: versions per item, a change on an older
 /// version is a conflict, invitations expire after 7 days, leaving ends
-/// access.  Phones reach it through [WorkerClient]'s send.
+/// access; positions end on their time (at most 12 hours), the meeting
+/// point 3 hours after its time (a day without one).  Phones reach it
+/// through [WorkerClient]'s send.
 library;
 
 import 'dart:convert';
@@ -25,6 +27,12 @@ class FakeGroup {
   final Map<String, FakeItem> items = {};
   String? invite;
   int inviteExpires = 0;
+
+  /// GRP-03: positions (member id -> lat, lng, acc, at, until) and the
+  /// meeting point.
+  final Map<String, Map<String, Object?>> positions = {};
+  Map<String, Object?>? point;
+  int pointEnds = 0;
 }
 
 class FakeGroupServer {
@@ -96,7 +104,12 @@ class FakeGroupServer {
     }
     final b = (jsonDecode(body ?? '{}') as Map).cast<String, Object?>();
     final kind = uri.path.replaceFirst('/v1/group/', '');
-    if (!enabled && (kind == 'share' || kind == 'join' || kind == 'invite')) {
+    if (!enabled &&
+        (kind == 'share' ||
+            kind == 'join' ||
+            kind == 'invite' ||
+            (kind == 'where' && b['position'] != null) ||
+            (kind == 'point' && b['point'] != null))) {
       return _no(503, 'group-off');
     }
     switch (kind) {
@@ -198,14 +211,83 @@ class FakeGroupServer {
           'conflicts': conflicts,
           ..._view(g, b['since'] as int? ?? 0),
         });
+      case 'where':
+        _prune(g);
+        if (b['stop'] == true) {
+          g.positions.remove(memberId);
+        } else if (b['position'] case final Map<Object?, Object?> p) {
+          final until = DateTime.parse(p['until']! as String)
+              .millisecondsSinceEpoch;
+          g.positions[memberId] = {
+            'lat': p['lat'],
+            'lng': p['lng'],
+            'acc': p['acc'] ?? 0,
+            'at': now,
+            'until': min(until, now + 12 * 3600000),
+          };
+        }
+        return _ok(_whereView(g));
+      case 'point':
+        _prune(g);
+        if (b['point'] case final Map<Object?, Object?> p) {
+          final meetAt = p['meetAt'] == null
+              ? null
+              : DateTime.parse(p['meetAt']! as String).millisecondsSinceEpoch;
+          g.point = {
+            'lat': p['lat'],
+            'lng': p['lng'],
+            'label': '${p['label']}'.trim(),
+            'meetAt': meetAt,
+            'by': memberId,
+            'byName': me.$1,
+            'at': now,
+          };
+          g.pointEnds = meetAt == null ? now + 86400000 : meetAt + 3 * 3600000;
+        } else {
+          g.point = null;
+        }
+        return _ok(_whereView(g));
       case 'leave':
         g.members.remove(memberId);
+        g.positions.remove(memberId);
         g.left.add({'id': memberId, 'name': me.$1, 'at': now});
         if (g.members.isEmpty) groups.remove(b['groupId']);
         return _ok({'left': true, 'deleted': g.members.isEmpty});
     }
     return _no(404, 'not-found');
   }
+
+  void _prune(FakeGroup g) {
+    g.positions.removeWhere((_, p) => (p['until']! as int) <= now);
+    if (g.point != null && g.pointEnds <= now) g.point = null;
+  }
+
+  String _iso(int ms) =>
+      DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true).toIso8601String();
+
+  Map<String, Object?> _whereView(FakeGroup g) => {
+    'positions': [
+      for (final e in g.positions.entries)
+        if (g.members[e.key] case final m?)
+          {
+            'id': e.key,
+            'name': m.$1,
+            'lat': e.value['lat'],
+            'lng': e.value['lng'],
+            'acc': e.value['acc'],
+            'at': _iso(e.value['at']! as int),
+            'until': _iso(e.value['until']! as int),
+          },
+    ],
+    'point': switch (g.point) {
+      null => null,
+      final p => {
+        ...p,
+        'meetAt': p['meetAt'] == null ? null : _iso(p['meetAt']! as int),
+        'at': _iso(p['at']! as int),
+      },
+    },
+  };
 
   /// Another phone's call, straight to the server (a companion in a test).
   Future<Map<String, Object?>> call(

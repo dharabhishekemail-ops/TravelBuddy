@@ -213,6 +213,7 @@ enum AppScreen {
 
   /// Sharing a trip with companions' phones (GRP-01).
   sharedTrip,
+  groupWhere,
   directions,
   place,
 

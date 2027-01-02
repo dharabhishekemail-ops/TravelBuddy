@@ -3420,4 +3420,179 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get privacySharedTrips =>
       'Paylaşılan geziler: paylaşılan bir gezinin başlığı, yeri, tarihleri, planı, bütçesi, gezginlerin adları ve masrafları ile onu paylaşan kişilerin adları, gezi bittikten 30 gün sonrasına kadar (tarihsiz bir gezi için bir yıl) ya da herkes paylaşmayı bırakana kadar TravelBuddy sunucusunda kalır.';
+
+  @override
+  String get groupWhereTitle => 'Herkes nerede';
+
+  @override
+  String get groupWhereRowNote =>
+      'Birbirinize nerede olduğunuzu gösterin ve bir buluşma noktasında anlaşın';
+
+  @override
+  String groupWhereShowing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kişi nerede olduğunu gösteriyor',
+      one: '1 kişi nerede olduğunu gösteriyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupPointTitle => 'Buluşma noktası';
+
+  @override
+  String get groupPointNone =>
+      'Henüz buluşma noktası yok. Herkes bulabilsin diye durduğunuz yerde bir tane belirleyin.';
+
+  @override
+  String get groupPointSetHere => 'Buluşma noktasını burada belirle';
+
+  @override
+  String get groupPointMoveHere => 'Buraya taşı';
+
+  @override
+  String get groupPointClear => 'Buluşma noktasını kaldır';
+
+  @override
+  String groupPointAt(String time) {
+    return 'Buluşma saati: $time';
+  }
+
+  @override
+  String get groupPointNoTime => 'Saat kararlaştırılmadı';
+
+  @override
+  String groupPointBy(String name, String time) {
+    return 'Belirleyen: $name, saat $time';
+  }
+
+  @override
+  String groupPointByYou(String time) {
+    return 'Sizin belirlediğiniz, saat $time';
+  }
+
+  @override
+  String get groupPointWalk => 'Yürüyerek git';
+
+  @override
+  String get groupPointDialogTitle => 'Bulunduğunuz yerde bir buluşma noktası';
+
+  @override
+  String get groupPointHereNote =>
+      'Nokta, şu anda durduğunuz yerdir. Bu geziyi paylaşan herkes görecek.';
+
+  @override
+  String get groupPointLabel => 'Adı ne olsun';
+
+  @override
+  String get groupPointLabelHint => 'Örneğin: çarşının doğu kapısı';
+
+  @override
+  String get groupPointLabelInvalid => 'En fazla 80 karakterlik bir ad verin.';
+
+  @override
+  String get groupPointTime => 'Buluşma saati (isteğe bağlı)';
+
+  @override
+  String get groupPointPickTime => 'Saat seç';
+
+  @override
+  String get groupPointRemoveTime => 'Saati kaldır';
+
+  @override
+  String get groupPointSave => 'Buluşma noktasını belirle';
+
+  @override
+  String get groupEveryone => 'Herkes';
+
+  @override
+  String groupWalkToPoint(int minutes) {
+    return 'Buluşma noktasına yürüyerek yaklaşık $minutes dk';
+  }
+
+  @override
+  String groupWalkFromYou(int minutes) {
+    return 'Size yürüyerek yaklaşık $minutes dk';
+  }
+
+  @override
+  String groupAway(String distance) {
+    return 'Uzaklık: $distance';
+  }
+
+  @override
+  String get groupUpdatedNow => 'Az önce güncellendi';
+
+  @override
+  String groupUpdatedAgo(int minutes) {
+    return '$minutes dk önce güncellendi';
+  }
+
+  @override
+  String groupLastSeen(String time) {
+    return 'Son görülme: $time';
+  }
+
+  @override
+  String get groupNotShowing => 'Nerede olduğunu göstermiyor';
+
+  @override
+  String get groupYouNotShowing => 'Nerede olduğunuzu göstermiyorsunuz';
+
+  @override
+  String groupOnMap(String name) {
+    return 'Haritada göster: $name';
+  }
+
+  @override
+  String get groupWalkNote =>
+      'Yürüme süreleri kuş uçuşu mesafeye göre tahmindir. Gerçek yolu harita uygulaması gösterir.';
+
+  @override
+  String get groupYourLocation => 'Konumunuz';
+
+  @override
+  String get groupShowIntro =>
+      'Diğerlerine nerede olduğunuzu seçtiğiniz süre boyunca gösterin. Yalnızca TravelBuddy telefonunuzda açıkken gönderilir ve kendiliğinden durur.';
+
+  @override
+  String groupShowHours(int hours) {
+    return '$hours saat';
+  }
+
+  @override
+  String get groupShowButton => 'Nerede olduğumu göster';
+
+  @override
+  String groupShowingUntil(String time) {
+    return 'Diğerleri nerede olduğunuzu saat $time olana dek görebilir.';
+  }
+
+  @override
+  String get groupShowingNote =>
+      'TravelBuddy açıkken gönderilir. Kapalıyken diğerleri sizi en son ne zaman gördüklerini görür.';
+
+  @override
+  String get groupStopShowing => 'Nerede olduğumu göstermeyi bırak';
+
+  @override
+  String distMeters(String n) {
+    return '$n m';
+  }
+
+  @override
+  String distKm(String n) {
+    return '$n km';
+  }
+
+  @override
+  String distMiles(String n) {
+    return '$n mil';
+  }
+
+  @override
+  String get privacyGroupLocation =>
+      'Nerede olduğunuz, yalnızca bunu paylaşılan bir geziye gösterdiğiniz sürece: konumunuz o geziyi paylaşan kişiler için TravelBuddy\'nin sunucusuna gider ve seçtiğiniz süre bitince, göstermeyi bırakınca ya da geziden ayrılınca silinir. Bir buluşma noktası, saatinden 3 saat sonra (saati yoksa bir gün sonra) silinir.';
 }
