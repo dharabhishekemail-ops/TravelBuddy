@@ -74,8 +74,13 @@ class ConversationScreen extends StatefulWidget {
     this.onTalkingChanged,
     this.onSpeakingChanged,
     this.onMinimize,
+    this.onTapWaiting,
     this.photo,
   });
+
+  /// Across screens (LinaCall): Lina prepared something that waits for the
+  /// traveler's tap, so a small conversation opens again to show it.
+  final VoidCallback? onTapWaiting;
 
   /// Camera help: a photo to show Lina, as JPEG bytes, or null when the
   /// traveler cancels.  Test seam; the app uses the phone's camera and photos.
@@ -785,6 +790,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void _showNewTap(LiveSession live) {
     final n = live.waiting.length;
     if (n > _tapsSeen) {
+      final open = widget.onTapWaiting;
+      if (open != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => open());
+      }
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final c = _tapKey.currentContext;
         if (c != null && c.mounted) {

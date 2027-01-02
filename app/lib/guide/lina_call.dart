@@ -64,6 +64,7 @@ class LinaCall extends ChangeNotifier {
         onTalkingChanged: _setTalking,
         onSpeakingChanged: _setSpeaking,
         onMinimize: minimize,
+        onTapWaiting: expand,
       );
       // Already open: show the new one in its place.
       notifyListeners();

@@ -201,6 +201,7 @@ void main() {
       'told; Not now runs nothing', (tester) async {
     SharedPreferences.setMockInitialValues({'welcome.seen': true});
     phoneSurface(tester, height: 1600);
+    var reopened = 0;
     late TripBook book;
     late AppSettings settings;
     late ActionRegistry a;
@@ -239,6 +240,7 @@ void main() {
               openFace: (_) async => r.link,
               connectLive: (_) async => r.live,
               clock: r.clock.call,
+              onTapWaiting: () => reopened++,
             ),
           ),
         ),
@@ -263,6 +265,7 @@ void main() {
     });
     await settle(tester, r.clock);
     expect(find.byType(TapRequestCard), findsNWidgets(2));
+    expect(reopened, 1, reason: 'a small conversation opens to show them');
     expect(find.text('Lina needs your OK'), findsNWidgets(2));
     expect(find.text('Change a setting'), findsOneWidget);
     expect(find.text('Light'), findsOneWidget);

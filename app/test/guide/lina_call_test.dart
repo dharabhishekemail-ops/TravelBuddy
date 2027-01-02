@@ -37,6 +37,23 @@ void main() {
   State conversation(WidgetTester tester) =>
       tester.state(find.byType(ConversationScreen, skipOffstage: false));
 
+  testWidgets('something waiting for a tap brings a small conversation back', (
+    tester,
+  ) async {
+    final context = await show(tester);
+    openConversation(context, worker: FakeWorker().client());
+    await tester.pumpAndSettle();
+    final call = callOf(tester);
+    call.screen!.onTalkingChanged!(true);
+    await tester.tap(find.byKey(const Key('conv-minimize')));
+    await tester.pumpAndSettle();
+    expect(call.expanded, isFalse);
+    call.screen!.onTapWaiting!();
+    await tester.pumpAndSettle();
+    expect(call.expanded, isTrue);
+    expect(find.byType(ConversationScreen).hitTestable(), findsOne);
+  });
+
   testWidgets('a screen Lina opens makes her small; she goes on talking', (
     tester,
   ) async {
