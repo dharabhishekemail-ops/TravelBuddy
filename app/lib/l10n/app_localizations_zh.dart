@@ -1321,7 +1321,8 @@ class AppLocalizationsZh extends AppLocalizations {
       'TravelBuddy 的服务器：一个随机安装码，用于统计每日使用次数。没有姓名、行程或对话内容。';
 
   @override
-  String get privacyBooking => '查找航班和查找住宿：点按时，地点、日期和人数会发送到服务商的网站。';
+  String get privacyBooking =>
+      '查找航班和查找住宿：你搜索的内容（地点、日期、旅客人数）经由 TravelBuddy 的服务器发送给旅行服务商 Duffel；点按预订链接时会直接发送到该网站。在应用内预订时，旅客的姓名、出生日期、电子邮件和电话以同样的方式发送给 Duffel 以及航空公司或酒店。我们的服务器不保留任何内容。';
 
   @override
   String get privacyNoTracking => '没有广告，没有跟踪，没有分析。';
@@ -3920,7 +3921,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       'TravelBuddy 的伺服器：一個隨機安裝碼，用於統計每日使用次數。沒有姓名、行程或對話內容。';
 
   @override
-  String get privacyBooking => '尋找航班和尋找住宿：點按時，地點、日期和人數會傳送到服務商的網站。';
+  String get privacyBooking =>
+      '查找航班和查找住宿：你搜尋的內容（地點、日期、旅客人數）經由 TravelBuddy 的伺服器傳送給旅遊服務商 Duffel；點按預訂連結時會直接傳送到該網站。在應用程式內預訂時，旅客的姓名、出生日期、電子郵件和電話以同樣的方式傳送給 Duffel 以及航空公司或飯店。我們的伺服器不保留任何內容。';
 
   @override
   String get privacyNoTracking => '沒有廣告，沒有追蹤，沒有分析。';

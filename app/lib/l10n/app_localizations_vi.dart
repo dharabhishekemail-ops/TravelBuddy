@@ -1379,7 +1379,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacyBooking =>
-      'Tìm chuyến bay và Tìm chỗ ở: địa điểm, ngày và số người đi được gửi đến trang của nhà cung cấp khi bạn chạm.';
+      'Tìm chuyến bay và Tìm chỗ ở: điều bạn tìm (địa điểm, ngày, số người đi) đi qua máy chủ TravelBuddy đến nhà cung cấp du lịch Duffel; liên kết đặt chỗ gửi thẳng đến trang đó khi bạn chạm vào. Khi bạn đặt trong ứng dụng, tên, ngày sinh, email và số điện thoại của người đi được gửi theo cùng đường đến Duffel và hãng bay hoặc khách sạn. Máy chủ của chúng tôi không giữ lại gì.';
 
   @override
   String get privacyNoTracking =>

@@ -1332,7 +1332,8 @@ class AppLocalizationsJa extends AppLocalizations {
       'TravelBuddyのサーバー：1日の利用回数を数えるためのランダムなインストールコードだけ。名前・旅行・会話は送られません。';
 
   @override
-  String get privacyBooking => '航空券を探す・宿泊先を探す：タップしたときに、場所・日付・人数が提供元のサイトに送られます。';
+  String get privacyBooking =>
+      'フライト検索と宿泊検索：検索内容（場所、日付、人数）はTravelBuddyのサーバーを通って旅行事業者のDuffelに送られます。予約リンクはタップしたときにそのサイトへ直接送ります。アプリで予約すると、旅行者の名前、生年月日、メール、電話番号が同じ経路でDuffelと航空会社またはホテルに送られます。当社のサーバーには何も残りません。';
 
   @override
   String get privacyNoTracking => '広告なし、トラッキングなし、分析なし。';

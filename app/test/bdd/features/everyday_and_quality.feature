@@ -49,8 +49,10 @@ Feature: Everyday use, accessibility, privacy, money and reliability
     When I ask "What should I do now?"
     Then the train comes first and the medicine second, both with times
 
-  @pending @PRV-02
+  @PRV-02
   Scenario: Guests and data I share are under my control
+    Given a trip to JP called "Kyoto"
+    And I told Lina "I'm allergic to nuts"
     When I delete my trip data
     Then it is gone from the phone and the service, and Lina no longer knows it
 
@@ -64,7 +66,7 @@ Feature: Everyday use, accessibility, privacy, money and reliability
     Given a destination whose content pack is not released
     Then the app says what is limited there before I rely on it
 
-  @pending @NFR-05
+  @NFR-05
   Scenario: A bad release can be rolled back without losing data
     Given a release with a fault is rolled back
     Then trips, medicines and wallet items are unchanged

@@ -1445,6 +1445,127 @@ final workflowSteps = <StepDef>[
       );
     },
   ),
+  // NFR-05: a release with a fault is replaced by the one before it.  The
+  // newer release's data, with fields the older one does not know, is read
+  // by the older app, used and changed, and nothing is lost.
+  StepDef(RegExp(r'^a release with a fault is rolled back$'), (t, a) async {
+    await w.trips.createTrip(title: 'Kyoto in spring', destination: 'JP');
+    await w.wallet.save(
+      const WalletItem(
+        id: 'w1',
+        kind: WalletKind.ticket,
+        title: 'Shinkansen Nozomi 21',
+      ),
+    );
+    await w.medication.savePlan(
+      MedicationPlan(
+        id: 'm1',
+        label: 'Metformin 500 mg',
+        instructions: 'One tablet with breakfast.',
+        original: DoseSchedule(
+          zone: 'Asia/Kolkata',
+          times: [LocalTime.parse('08:00')],
+        ),
+        startDate: const CalendarDate(2027, 1, 1),
+      ),
+    );
+    final prefs = await SharedPreferences.getInstance();
+    for (final (key, list) in _rollbackStores) {
+      final j = jsonDecode(prefs.getString(key)!) as Map<String, dynamic>;
+      j['version'] = 2;
+      j['fromNewer'] = true;
+      for (final r in j[list] as List) {
+        (r as Map)['fromNewer'] = 'kept';
+      }
+      await prefs.setString(key, jsonEncode(j));
+    }
+    // The older release starts on that data.
+    w
+      ..trips = await TripBook.load()
+      ..wallet = await WalletBook.load(photos: NoPhotos())
+      ..medication = await currentMedication(w.reminders);
+    await ensureApp(t);
+  }),
+  StepDef(RegExp(r'^trips, medicines and wallet items are unchanged$'), (
+    t,
+    a,
+  ) async {
+    expect(w.trips.recoveredFromCorruption, isFalse);
+    expect(w.medication.recoveredFromCorruption, isFalse);
+    expect(w.trips.trips.single.title, 'Kyoto in spring');
+    expect(w.wallet.items.single.title, 'Shinkansen Nozomi 21');
+    expect(w.medication.plans.single.label, 'Metformin 500 mg');
+    // On their screens, and changed there by the older release.
+    await t.tap(find.byKey(const Key('tab-trip')));
+    await t.pumpAndSettle();
+    expect(find.text('Kyoto in spring'), findsWidgets);
+    await w.trips.updateTrip(
+      w.trips.trips.single.copyWith(title: 'Kyoto in April'),
+    );
+    await w.medication.setShowNames(true);
+    await w.wallet.save(
+      const WalletItem(
+        id: 'w1',
+        kind: WalletKind.ticket,
+        title: 'Shinkansen Nozomi 21',
+        used: true,
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(find.text('Kyoto in April'), findsWidgets);
+    // The newer release's fields are all still stored for when it returns.
+    final prefs = await SharedPreferences.getInstance();
+    for (final (key, list) in _rollbackStores) {
+      final j = jsonDecode(prefs.getString(key)!) as Map<String, dynamic>;
+      expect(j['fromNewer'], isTrue, reason: key);
+      expect(
+        (j[list] as List).every((r) => (r as Map)['fromNewer'] == 'kept'),
+        isTrue,
+        reason: key,
+      );
+    }
+  }),
+  // PRV-02: deleting is complete.  On the phone nothing of the trip is
+  // left; the service never had it (its only storage is the daily use
+  // count); and Lina, asking the app, finds nothing.
+  StepDef(RegExp(r'^I delete my trip data$'), (t, a) async {
+    final back = find.byType(BackButton);
+    while (back.evaluate().isNotEmpty) {
+      await t.tap(back.first);
+      await t.pumpAndSettle();
+    }
+    await _openMore(t, 'more-privacy');
+    await _files(t);
+    await _tap(t, const Key('privacy-delete'));
+    await _tap(t, const Key('privacy-confirm-delete'));
+    await _files(t);
+  }),
+  StepDef(
+    RegExp(
+      r'^it is gone from the phone and the service, and Lina no longer knows '
+      r'it$',
+    ),
+    (t, a) async {
+      final prefs = await SharedPreferences.getInstance();
+      for (final k in prefs.getKeys()) {
+        expect('${prefs.get(k)}', isNot(contains('Kyoto')), reason: k);
+        expect('${prefs.get(k)}', isNot(contains('nuts')), reason: k);
+      }
+      // The service: nothing it stores holds a trip or a memory.
+      for (final f in Directory('../worker/src').listSync().whereType<File>()) {
+        if (!f.path.endsWith('.js')) continue;
+        for (final m in RegExp(
+          r"\.put\('(\w+)'",
+        ).allMatches(f.readAsStringSync())) {
+          expect(m.group(1), 'usage', reason: '${f.path} stores ${m.group(1)}');
+        }
+      }
+      final trips = await _liveCall(t, 'trip.list', const {});
+      expect((trips['facts']! as Map)['trips'], isEmpty);
+      final mind = await _liveCall(t, 'guide.keepInMind', const {});
+      expect((mind['facts']! as Map)['keepInMind'], isEmpty);
+    },
+  ),
   StepDef(RegExp(r'^I start a conversation with Lina$'), (t, a) async {
     openConversation(shell(t), worker: FakeWorker().client());
     await t.pumpAndSettle();
@@ -1732,3 +1853,9 @@ class _RidePhotos extends NamedPhotos {
   Future<String> keep(String sourcePath, String recordId) async =>
       '$recordId-${sourcePath.split('/').last}';
 }
+
+const _rollbackStores = [
+  (TripBook.storeKey, 'trips'),
+  (WalletBook.storeKey, 'items'),
+  (MedicationBook.storeKey, 'plans'),
+];

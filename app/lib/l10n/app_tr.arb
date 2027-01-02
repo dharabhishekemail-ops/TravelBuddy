@@ -382,7 +382,7 @@
   "privacyLina": "{name} ile konuşma ve Tercüman: söyledikleriniz yanıtlanmak veya çevrilmek üzere Google'ın Gemini'ına gider; {name} size yanıt vermek için uygulamadan okuduklarıyla birlikte (bir seyahat, bilet, ilaç veya hatırladıkları gibi). TravelBuddy'nin sunucusu bunu almaz.",
   "privacyFace": "{name} adlı rehberin video yüzü: yalnızca {name} adlı rehberin kendi sesi, yüzünü hareket ettiren Simli'ye gider. Sizin sesiniz gitmez.",
   "privacyServer": "TravelBuddy'nin sunucusu: günlük kullanımı saymak için rastgele bir kurulum kodu. Ad, gezi veya söz yok.",
-  "privacyBooking": "Uçuş ara ve Konaklama ara: dokunduğunuzda yer, tarihler ve yolcu sayısı sağlayıcının sitesine gider.",
+  "privacyBooking": "Uçuş ve konaklama bulma: aradığınız şey (yerler, tarihler, yolcu sayısı) TravelBuddy'nin sunucusu üzerinden seyahat sağlayıcısı Duffel'a gider; bir rezervasyon bağlantısı dokunduğunuzda bunu doğrudan o siteye gönderir. Uygulamada rezervasyon yaptığınızda yolcuların adları, doğum tarihleri, e-postası ve telefonu aynı yoldan Duffel'a ve havayolu ya da otele gider. Sunucumuz bunların hiçbirini saklamaz.",
   "privacyNoTracking": "Reklam yok, izleme yok, analiz yok.",
   "privacyPermissions": "İzinler",
   "privacyPermissionsText": "Mikrofon, kamera, fotoğraflar ve bildirimler ilk gerektiğinde istenir. İstediğiniz zaman değiştirebilirsiniz.",

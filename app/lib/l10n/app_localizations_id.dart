@@ -1382,7 +1382,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyBooking =>
-      'Cari penerbangan dan Cari penginapan: tempat, tanggal, dan jumlah pelancong dikirim ke situs penyedia saat Anda mengetuk.';
+      'Cari penerbangan dan Cari penginapan: yang Anda cari (tempat, tanggal, jumlah pelancong) melewati server TravelBuddy ke penyedia perjalanan, Duffel; tautan pemesanan mengirimnya langsung ke situs itu saat Anda mengetuknya. Saat Anda memesan di aplikasi, nama, tanggal lahir, email, dan telepon pelancong dikirim dengan cara yang sama ke Duffel dan maskapai atau hotel. Server kami tidak menyimpan apa pun.';
 
   @override
   String get privacyNoTracking =>

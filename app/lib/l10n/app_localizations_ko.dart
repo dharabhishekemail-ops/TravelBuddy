@@ -1339,7 +1339,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyBooking =>
-      '항공편 찾기와 숙소 찾기: 탭하면 장소, 날짜, 여행자 수가 제공업체 사이트로 전송됩니다.';
+      '항공편 찾기와 숙소 찾기: 검색한 내용(장소, 날짜, 인원)은 TravelBuddy 서버를 거쳐 여행 공급자 Duffel로 전송되며, 예약 링크는 탭할 때 해당 사이트로 바로 보냅니다. 앱에서 예약하면 여행자의 이름, 생년월일, 이메일, 전화번호가 같은 경로로 Duffel과 항공사 또는 호텔에 전송됩니다. 저희 서버에는 아무것도 남지 않습니다.';
 
   @override
   String get privacyNoTracking => '광고 없음, 추적 없음, 분석 없음.';

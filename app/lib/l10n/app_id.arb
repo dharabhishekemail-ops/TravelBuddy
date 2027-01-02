@@ -382,7 +382,7 @@
   "privacyLina": "Bicara dengan {name} dan Penerjemah: yang Anda ucapkan dikirim ke Gemini milik Google untuk dijawab atau diterjemahkan, bersama apa yang dibaca {name} dari aplikasi untuk menjawab Anda, seperti perjalanan, tiket, obat, atau hal yang ia ingat. Server TravelBuddy tidak menerimanya.",
   "privacyFace": "Wajah video {name}: hanya suara {name} sendiri yang dikirim ke Simli, yang menggerakkan wajahnya. Suara Anda tidak.",
   "privacyServer": "Server TravelBuddy: kode instalasi acak untuk menghitung penggunaan harian. Tanpa nama, perjalanan, atau kata-kata.",
-  "privacyBooking": "Cari penerbangan dan Cari penginapan: tempat, tanggal, dan jumlah pelancong dikirim ke situs penyedia saat Anda mengetuk.",
+  "privacyBooking": "Cari penerbangan dan Cari penginapan: yang Anda cari (tempat, tanggal, jumlah pelancong) melewati server TravelBuddy ke penyedia perjalanan, Duffel; tautan pemesanan mengirimnya langsung ke situs itu saat Anda mengetuknya. Saat Anda memesan di aplikasi, nama, tanggal lahir, email, dan telepon pelancong dikirim dengan cara yang sama ke Duffel dan maskapai atau hotel. Server kami tidak menyimpan apa pun.",
   "privacyNoTracking": "Tanpa iklan, tanpa pelacakan, tanpa analitik.",
   "privacyPermissions": "Izin",
   "privacyPermissionsText": "Mikrofon, kamera, foto, dan notifikasi diminta saat pertama kali diperlukan. Anda bisa mengubahnya kapan saja.",

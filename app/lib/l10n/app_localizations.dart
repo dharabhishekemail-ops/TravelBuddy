@@ -2421,7 +2421,7 @@ abstract class AppLocalizations {
   /// What the booking links send.
   ///
   /// In en, this message translates to:
-  /// **'Find flights and Find stays: the place, dates and number of travelers go to the provider\'s site when you tap.'**
+  /// **'Find flights and Find stays: what you search for (places, dates, number of travelers) goes through TravelBuddy\'s server to the travel provider, Duffel; a booking link sends it straight to that site when you tap it. When you book in the app, the travelers\' names, dates of birth, email and phone go the same way to Duffel and the airline or hotel. Our server keeps none of it.'**
   String get privacyBooking;
 
   /// Statement on the data page.

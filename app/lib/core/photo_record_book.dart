@@ -1,4 +1,7 @@
 import 'dart:async';
+
+import 'future_fields.dart';
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -229,11 +232,15 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
       _pendingStore = null;
       return;
     }
+    _future.keepTop(j, {'version', _listKey});
     final list = j[_listKey];
     if (list != null && list is! List) _recovered = true;
     for (final e in list is List ? list : const []) {
       try {
-        _records.add(decode((e as Map).cast<String, Object?>()));
+        final m = (e as Map).cast<String, Object?>();
+        final r = decode(m);
+        _records.add(r);
+        _future.keep(idOf(r), m, encode(r));
       } catch (_) {
         _recovered = true;
       }
@@ -276,10 +283,15 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
     _pendingBackup = null;
   }
 
-  String _encode() => jsonEncode({
-    'version': 1,
-    _listKey: [for (final r in _records) encode(r)],
-  });
+  String _encode() => jsonEncode(
+    _future.top({
+      'version': 1,
+      _listKey: [for (final r in _records) _future.onto(idOf(r), encode(r))],
+    }),
+  );
+
+  /// What a newer release stored that this one does not know (NFR-05).
+  final FutureFields _future = FutureFields();
 
   /// One change at a time; a refused write puts the records back as they
   /// were and passes the error on.  [stored] runs once the store holds the
@@ -412,6 +424,7 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
   /// Deletes every record, its photo and its backup copies, then every copy
   /// of unreadable data (PRV-02: delete everything).
   Future<void> eraseAll() async {
+    _future.clear();
     for (final id in [for (final r in _records) idOf(r)]) {
       await delete(id);
     }

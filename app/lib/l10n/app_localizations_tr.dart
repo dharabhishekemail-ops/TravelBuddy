@@ -1379,7 +1379,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyBooking =>
-      'Uçuş ara ve Konaklama ara: dokunduğunuzda yer, tarihler ve yolcu sayısı sağlayıcının sitesine gider.';
+      'Uçuş ve konaklama bulma: aradığınız şey (yerler, tarihler, yolcu sayısı) TravelBuddy\'nin sunucusu üzerinden seyahat sağlayıcısı Duffel\'a gider; bir rezervasyon bağlantısı dokunduğunuzda bunu doğrudan o siteye gönderir. Uygulamada rezervasyon yaptığınızda yolcuların adları, doğum tarihleri, e-postası ve telefonu aynı yoldan Duffel\'a ve havayolu ya da otele gider. Sunucumuz bunların hiçbirini saklamaz.';
 
   @override
   String get privacyNoTracking => 'Reklam yok, izleme yok, analiz yok.';

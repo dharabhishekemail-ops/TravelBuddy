@@ -382,7 +382,7 @@
   "privacyLina": "Parlare con {name} e l'Interprete: ciò che dici va a Gemini di Google per ricevere risposta o traduzione, insieme a ciò che {name} legge dall'app per risponderti, come un viaggio, un biglietto, un farmaco o ciò che ricorda. Il server di TravelBuddy non lo riceve.",
   "privacyFace": "Il volto video di {name}: solo la voce di {name} va a Simli, che ne muove il volto. La tua voce no.",
   "privacyServer": "Il server di TravelBuddy: un codice di installazione casuale, per contare l'uso giornaliero. Nessun nome, viaggio o parola.",
-  "privacyBooking": "Cerca voli e Cerca alloggi: il luogo, le date e il numero di viaggiatori vanno al sito del fornitore quando tocchi.",
+  "privacyBooking": "Cerca voli e Cerca alloggi: ciò che cerchi (luoghi, date, numero di viaggiatori) passa dal server di TravelBuddy al fornitore di viaggi, Duffel; un link di prenotazione lo invia direttamente a quel sito quando lo tocchi. Quando prenoti nell'app, nomi, date di nascita, email e telefono dei viaggiatori seguono la stessa strada verso Duffel e la compagnia aerea o l'hotel. Il nostro server non ne conserva nulla.",
   "privacyNoTracking": "Niente pubblicità, niente tracciamento, niente analisi.",
   "privacyPermissions": "Autorizzazioni",
   "privacyPermissionsText": "Microfono, fotocamera, foto e notifiche vengono richiesti quando servono la prima volta. Puoi cambiarli in qualsiasi momento.",

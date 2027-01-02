@@ -76,6 +76,39 @@ void main() {
     });
   });
 
+  test('deleting a ride removes both its photos; replacing one removes only '
+      'that one', () async {
+    SharedPreferences.setMockInitialValues({});
+    final photos = MemoryPhotos();
+    final book = await RideBook.load(photos: photos, now: () => now);
+    final r = RideRecord(
+      id: 'r1',
+      plate: 'X1',
+      at: now,
+      photo: 'r1-car.jpg',
+      idPhoto: 'r1-id.jpg',
+    );
+    await book.save(r);
+    await book.save(
+      RideRecord(
+        id: 'r1',
+        plate: 'X1',
+        at: now,
+        photo: 'r1-car.jpg',
+        idPhoto: 'r1-id2.jpg',
+      ),
+    );
+    for (var i = 0; i < 5; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(photos.removed, ['r1-id.jpg']);
+    await book.delete('r1');
+    for (var i = 0; i < 5; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(photos.removed, ['r1-id.jpg', 'r1-car.jpg', 'r1-id2.jpg']);
+  });
+
   group('actions', () {
     Future<(RideBook, ActionRegistry)> world() async {
       SharedPreferences.setMockInitialValues({});

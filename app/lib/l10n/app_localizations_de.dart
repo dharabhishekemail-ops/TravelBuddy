@@ -1389,7 +1389,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyBooking =>
-      'Flüge suchen und Unterkünfte suchen: Ort, Daten und Anzahl der Reisenden gehen beim Tippen an die Website des Anbieters.';
+      'Flüge und Unterkünfte finden: Was du suchst (Orte, Daten, Anzahl der Reisenden), geht über den Server von TravelBuddy an den Reiseanbieter Duffel; ein Buchungslink schickt es direkt an diese Seite, wenn du ihn antippst. Wenn du in der App buchst, gehen Namen, Geburtsdaten, E-Mail und Telefon der Reisenden auf demselben Weg an Duffel und die Fluglinie oder das Hotel. Unser Server speichert nichts davon.';
 
   @override
   String get privacyNoTracking =>

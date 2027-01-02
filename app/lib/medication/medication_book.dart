@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import '../core/future_fields.dart';
+
 import 'dart:math';
 
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -84,6 +87,7 @@ class MedicationBook extends ChangeNotifier {
   /// Deletes every plan with its history and reminders, and every copy of
   /// unreadable data (PRV-02: delete everything).
   Future<void> eraseAll() async {
+    _future.clear();
     for (final id in [for (final p in _plans) p.id]) {
       await deletePlan(id);
     }
@@ -161,9 +165,13 @@ class MedicationBook extends ChangeNotifier {
       return const [];
     }
 
+    _future.keepTop(j, const {'version', 'plans', 'log', 'showNames'});
     for (final p in listOf('plans')) {
       try {
-        _plans.add(MedicationPlan.fromJson((p as Map).cast()));
+        final m = (p as Map).cast<String, Object?>();
+        final plan = MedicationPlan.fromJson(m);
+        _plans.add(plan);
+        _future.keep(plan.id, m, plan.toJson());
       } catch (_) {
         _recovered = true;
       }
@@ -243,12 +251,17 @@ class MedicationBook extends ChangeNotifier {
     }
   }
 
-  String _encode() => jsonEncode({
-    'version': 1,
-    'plans': [for (final p in _plans) p.toJson()],
-    'log': [for (final r in _log.records) r.toJson()],
-    'showNames': _showNames,
-  });
+  String _encode() => jsonEncode(
+    _future.top({
+      'version': 1,
+      'plans': [for (final p in _plans) _future.onto(p.id, p.toJson())],
+      'log': [for (final r in _log.records) r.toJson()],
+      'showNames': _showNames,
+    }),
+  );
+
+  /// What a newer release stored that this one does not know (NFR-05).
+  final FutureFields _future = FutureFields();
 
   final ChangeQueue _changes = ChangeQueue();
 

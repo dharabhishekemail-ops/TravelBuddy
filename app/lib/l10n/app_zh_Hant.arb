@@ -382,7 +382,7 @@
   "privacyLina": "與{name}對話和口譯：你說的話會傳送給 Google 的 Gemini 來回答或翻譯，{name}為回答你而從應用程式讀取的內容（例如旅行、票券、藥品或她記住的事）也會一併傳送。TravelBuddy 的伺服器不會收到。",
   "privacyFace": "{name}的視訊形象：只有{name}自己的聲音會傳送到 Simli，用來驅動她的臉部。你的聲音不會。",
   "privacyServer": "TravelBuddy 的伺服器：一個隨機安裝碼，用於統計每日使用次數。沒有姓名、行程或對話內容。",
-  "privacyBooking": "尋找航班和尋找住宿：點按時，地點、日期和人數會傳送到服務商的網站。",
+  "privacyBooking": "查找航班和查找住宿：你搜尋的內容（地點、日期、旅客人數）經由 TravelBuddy 的伺服器傳送給旅遊服務商 Duffel；點按預訂連結時會直接傳送到該網站。在應用程式內預訂時，旅客的姓名、出生日期、電子郵件和電話以同樣的方式傳送給 Duffel 以及航空公司或飯店。我們的伺服器不保留任何內容。",
   "privacyNoTracking": "沒有廣告，沒有追蹤，沒有分析。",
   "privacyPermissions": "權限",
   "privacyPermissionsText": "麥克風、相機、照片和通知會在首次需要時請求。你可以隨時更改。",

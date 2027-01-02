@@ -1,4 +1,7 @@
 import 'dart:convert';
+
+import '../core/future_fields.dart';
+
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -42,6 +45,7 @@ class TripBook extends ChangeNotifier {
   final Random _random = Random.secure();
 
   final List<Trip> _trips = [];
+  final FutureFields _future = FutureFields();
   final List<Traveler> _travelers = [];
   String? _activeId;
   bool _recoveredFromCorruption = false;
@@ -125,16 +129,23 @@ class TripBook extends ChangeNotifier {
       return const [];
     }
 
+    _future.keepTop(j, const {'version', 'travelers', 'trips', 'active'});
     for (final e in listOf('travelers')) {
       try {
-        _travelers.add(Traveler.fromJson((e as Map).cast<String, Object?>()));
+        final m = (e as Map).cast<String, Object?>();
+        final t = Traveler.fromJson(m);
+        _travelers.add(t);
+        _future.keep('traveler:${t.id}', m, t.toJson());
       } catch (_) {
         _recoveredFromCorruption = true;
       }
     }
     for (final e in listOf('trips')) {
       try {
-        _trips.add(Trip.fromJson((e as Map).cast<String, Object?>()));
+        final m = (e as Map).cast<String, Object?>();
+        final t = Trip.fromJson(m);
+        _trips.add(t);
+        _future.keep('trip:${t.id}', m, t.toJson());
       } catch (_) {
         _recoveredFromCorruption = true;
       }
@@ -224,12 +235,19 @@ class TripBook extends ChangeNotifier {
     }
   }
 
-  String _encode() => jsonEncode({
-    'version': 1,
-    'travelers': [for (final t in _travelers) t.toJson()],
-    'trips': [for (final t in _trips) t.toJson()],
-    'active': _activeId,
-  });
+  String _encode() => jsonEncode(
+    _future.top({
+      'version': 1,
+      'travelers': [
+        for (final t in _travelers)
+          _future.onto('traveler:${t.id}', t.toJson()),
+      ],
+      'trips': [
+        for (final t in _trips) _future.onto('trip:${t.id}', t.toJson()),
+      ],
+      'active': _activeId,
+    }),
+  );
 
   final ChangeQueue _changes = ChangeQueue();
 
@@ -273,6 +291,7 @@ class TripBook extends ChangeNotifier {
   /// Deletes every trip and traveler, every copy of unreadable data, and
   /// the welcome's "seen" mark (PRV-02: delete everything).
   Future<void> eraseAll() async {
+    _future.clear();
     await _change(() {
       _trips.clear();
       _travelers.clear();
