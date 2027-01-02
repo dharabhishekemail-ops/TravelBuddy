@@ -2635,4 +2635,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Start over';
+
+  @override
+  String get rideIdPhoto => 'Driver\'s ID card (optional)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Where drivers show an ID card, a photo of it helps if you ever need to find the car again.';
+
+  @override
+  String get ridePlace => 'Where you got in (optional)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Picked up at: $place';
+  }
 }

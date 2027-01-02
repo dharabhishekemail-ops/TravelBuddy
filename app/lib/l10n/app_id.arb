@@ -718,5 +718,9 @@
   "hereTypedNote": "Anda mengetik tempat ini. {name} memakainya sampai lokasi ponsel diizinkan.",
   "hereTypeAgain": "Ketik tempat lain",
   "tripDraftRestored": "Anda sedang menambahkan perjalanan ini saat TravelBuddy tertutup. Semua yang Anda isi masih ada.",
-  "tripDraftStartOver": "Mulai dari awal"
+  "tripDraftStartOver": "Mulai dari awal",
+  "rideIdPhoto": "Kartu identitas pengemudi (opsional)",
+  "rideIdPhotoNote": "Jika pengemudi memajang kartu identitas, fotonya membantu bila Anda perlu menemukan mobilnya lagi.",
+  "ridePlace": "Tempat Anda naik (opsional)",
+  "rideSharePlace": "Dijemput di: {place}"
 }

@@ -718,5 +718,9 @@
   "hereTypedNote": "Você digitou este lugar. {name} o usa até que a localização do telefone seja permitida.",
   "hereTypeAgain": "Digitar outro lugar",
   "tripDraftRestored": "Você estava adicionando esta viagem quando o TravelBuddy fechou. Tudo o que você digitou continua aqui.",
-  "tripDraftStartOver": "Recomeçar"
+  "tripDraftStartOver": "Recomeçar",
+  "rideIdPhoto": "Identificação do motorista (opcional)",
+  "rideIdPhotoNote": "Onde os motoristas mostram uma identificação, uma foto ajuda se você precisar encontrar o carro depois.",
+  "ridePlace": "Onde você embarcou (opcional)",
+  "rideSharePlace": "Embarque em: {place}"
 }

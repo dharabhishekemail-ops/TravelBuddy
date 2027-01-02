@@ -116,7 +116,10 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
   T decode(Map<String, Object?> json);
   Map<String, Object?> encode(T record);
   String idOf(T record);
-  String? photoOf(T record);
+
+  /// The file names of the record's photos (none, one, or several: a ride
+  /// keeps the car and the driver's ID card).
+  List<String> photosOf(T record);
 
   /// Throws [ArgumentError] for a record that may not be saved.
   void check(T record) {}
@@ -184,7 +187,7 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
 
   bool _photoInUse(String name) =>
       _pinned.contains(name) ||
-      _records.any((r) => photoOf(r) != null && photoName(photoOf(r)!) == name);
+      _records.any((r) => photosOf(r).any((p) => photoName(p) == name));
 
   /// The full path to show a photo, or null.  Null for a photo also while
   /// the folder is not known yet: the lookup is (re)started and the book
@@ -287,7 +290,7 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
         final before = List.of(_records);
         _pinned = {
           for (final r in before)
-            if (photoOf(r) != null) photoName(photoOf(r)!),
+            for (final p in photosOf(r)) photoName(p),
         };
         final R result;
         try {
@@ -331,13 +334,13 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
   Future<void> save(T record) {
     check(record);
     final id = idOf(record);
-    String? old;
+    var old = const <String>[];
     return _change(
       () {
         // Read inside the queued change, so overlapping saves each see the
-        // photo the one before them stored.
+        // photos the one before them stored.
         final was = this.record(id);
-        old = was == null ? null : photoOf(was);
+        old = was == null ? const [] : photosOf(was);
         final i = _records.indexWhere((r) => idOf(r) == id);
         if (i < 0) {
           _records.add(record);
@@ -346,10 +349,10 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
         }
       },
       stored: () async {
-        final previous = old;
+        final now = photosOf(record);
         // Not awaited: a slow photo folder never holds up the save.
-        if (previous != null && previous != photoOf(record)) {
-          unawaited(discardPhoto(previous));
+        for (final previous in old) {
+          if (!now.contains(previous)) unawaited(discardPhoto(previous));
         }
       },
     );
@@ -357,17 +360,18 @@ abstract class PhotoRecordBook<T> extends ChangeNotifier {
 
   /// Deletes a record, its photo and its copies in backups (PRV-02).
   Future<void> delete(String id) {
-    String? photo;
+    var photos = const <String>[];
     return _change(
       () {
         final was = record(id);
-        photo = was == null ? null : photoOf(was);
+        photos = was == null ? const [] : photosOf(was);
         _records.removeWhere((r) => idOf(r) == id);
       },
       stored: () async {
-        final p = photo;
         // Not awaited: a slow photo folder never holds up the delete.
-        if (p != null) unawaited(discardPhoto(p));
+        for (final p in photos) {
+          unawaited(discardPhoto(p));
+        }
         try {
           await _scrubBackups(id);
         } catch (_) {}

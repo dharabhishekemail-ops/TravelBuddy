@@ -2612,4 +2612,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'เริ่มใหม่';
+
+  @override
+  String get rideIdPhoto => 'บัตรประจำตัวคนขับ (ไม่บังคับ)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'ที่ที่คนขับแสดงบัตรประจำตัว การถ่ายรูปไว้ช่วยได้หากต้องตามหารถคันนี้';
+
+  @override
+  String get ridePlace => 'จุดที่ขึ้นรถ (ไม่บังคับ)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'ขึ้นรถที่: $place';
+  }
 }

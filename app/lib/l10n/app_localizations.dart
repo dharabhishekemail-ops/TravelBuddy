@@ -4439,6 +4439,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start over'**
   String get tripDraftStartOver;
+
+  /// Heading on the ride record: a photo of the ID card many taxi drivers must display.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s ID card (optional)'**
+  String get rideIdPhoto;
+
+  /// Note under that heading in the ride editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Where drivers show an ID card, a photo of it helps if you ever need to find the car again.'**
+  String get rideIdPhotoNote;
+
+  /// Label of a field on the ride editor: the pick-up place. Filled in when the app already knows where the traveler is.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you got in (optional)'**
+  String get ridePlace;
+
+  /// Line of a shared ride record: where the ride started.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up at: {place}'**
+  String rideSharePlace(String place);
 }
 
 class _AppLocalizationsDelegate

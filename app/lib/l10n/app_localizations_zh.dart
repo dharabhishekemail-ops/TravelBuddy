@@ -2523,6 +2523,20 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => '重新开始';
+
+  @override
+  String get rideIdPhoto => '司机证件（可选）';
+
+  @override
+  String get rideIdPhotoNote => '司机出示证件时，拍下照片有助于日后找到这辆车。';
+
+  @override
+  String get ridePlace => '上车地点（可选）';
+
+  @override
+  String rideSharePlace(String place) {
+    return '上车地点：$place';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5043,4 +5057,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tripDraftStartOver => '重新開始';
+
+  @override
+  String get rideIdPhoto => '司機證件（選填）';
+
+  @override
+  String get rideIdPhotoNote => '司機出示證件時，拍下照片有助於日後找到這輛車。';
+
+  @override
+  String get ridePlace => '上車地點（選填）';
+
+  @override
+  String rideSharePlace(String place) {
+    return '上車地點：$place';
+  }
 }

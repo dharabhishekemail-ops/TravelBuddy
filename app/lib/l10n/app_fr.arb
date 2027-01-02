@@ -718,5 +718,9 @@
   "hereTypedNote": "Vous avez saisi ce lieu. {name} l'utilise tant que la localisation du téléphone n'est pas autorisée.",
   "hereTypeAgain": "Saisir un autre lieu",
   "tripDraftRestored": "Vous ajoutiez ce voyage quand TravelBuddy s'est fermé. Tout ce que vous aviez saisi est encore là.",
-  "tripDraftStartOver": "Recommencer"
+  "tripDraftStartOver": "Recommencer",
+  "rideIdPhoto": "Carte professionnelle du chauffeur (facultatif)",
+  "rideIdPhotoNote": "Là où les chauffeurs affichent une carte, une photo aide si vous devez un jour retrouver la voiture.",
+  "ridePlace": "Où vous êtes monté (facultatif)",
+  "rideSharePlace": "Pris en charge à : {place}"
 }

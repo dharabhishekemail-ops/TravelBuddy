@@ -718,3 +718,7 @@ hereTypedNote,Note under a typed place on the Where you are screen. {name} is th
 hereTypeAgain,Button to change the typed place.,Type another place,Scrivi un altro luogo,,
 tripDraftRestored,Notice at the top of the New trip screen when it reopens with the fields of a trip that was being typed when the phone closed the app.,You were adding this trip when TravelBuddy closed. Everything you entered is still here.,Stavi aggiungendo questo viaggio quando TravelBuddy si è chiuso. Tutto quello che avevi inserito è ancora qui.,,
 tripDraftStartOver,Button in that notice: clears the fields to begin a new trip from nothing.,Start over,Ricomincia,,
+rideIdPhoto,Heading on the ride record: a photo of the ID card many taxi drivers must display.,Driver's ID card (optional),Tesserino dell'autista (facoltativo),,
+rideIdPhotoNote,Note under that heading in the ride editor.,"Where drivers show an ID card, a photo of it helps if you ever need to find the car again.","Dove gli autisti espongono un tesserino, una foto aiuta se un giorno dovessi ritrovare l'auto.",,
+ridePlace,Label of a field on the ride editor: the pick-up place. Filled in when the app already knows where the traveler is.,Where you got in (optional),Dove sei salito (facoltativo),,
+rideSharePlace,Line of a shared ride record: where the ride started.,Picked up at: {place},Preso a: {place},,

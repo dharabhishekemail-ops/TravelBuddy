@@ -132,7 +132,7 @@ class WalletBook extends PhotoRecordBook<WalletItem> {
   String idOf(WalletItem record) => record.id;
 
   @override
-  String? photoOf(WalletItem record) => record.photo;
+  List<String> photosOf(WalletItem record) => [?record.photo];
 
   @override
   void check(WalletItem record) {

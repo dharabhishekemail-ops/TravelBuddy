@@ -2677,4 +2677,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Начать заново';
+
+  @override
+  String get rideIdPhoto => 'Удостоверение водителя (необязательно)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Где водители показывают удостоверение, его фото поможет, если понадобится найти машину.';
+
+  @override
+  String get ridePlace => 'Где вы сели (необязательно)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Посадка: $place';
+  }
 }

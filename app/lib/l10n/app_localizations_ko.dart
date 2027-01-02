@@ -2557,4 +2557,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => '처음부터 다시';
+
+  @override
+  String get rideIdPhoto => '운전자 자격증 (선택)';
+
+  @override
+  String get rideIdPhotoNote =>
+      '운전자가 자격증을 게시하는 곳이라면, 사진을 찍어 두면 나중에 차를 찾을 때 도움이 됩니다.';
+
+  @override
+  String get ridePlace => '탑승한 곳 (선택)';
+
+  @override
+  String rideSharePlace(String place) {
+    return '탑승 위치: $place';
+  }
 }

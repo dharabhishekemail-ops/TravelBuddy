@@ -718,5 +718,9 @@
   "hereTypedNote": "Du hast diesen Ort eingegeben. {name} nutzt ihn, bis der Standort des Telefons erlaubt ist.",
   "hereTypeAgain": "Anderen Ort eingeben",
   "tripDraftRestored": "Du hast diese Reise gerade angelegt, als TravelBuddy geschlossen wurde. Alles, was du eingegeben hast, ist noch da.",
-  "tripDraftStartOver": "Neu beginnen"
+  "tripDraftStartOver": "Neu beginnen",
+  "rideIdPhoto": "Ausweis des Fahrers (optional)",
+  "rideIdPhotoNote": "Wo Fahrer einen Ausweis zeigen, hilft ein Foto davon, falls du das Auto je wiederfinden musst.",
+  "ridePlace": "Wo du eingestiegen bist (optional)",
+  "rideSharePlace": "Abgeholt bei: {place}"
 }

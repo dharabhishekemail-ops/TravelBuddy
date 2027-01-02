@@ -2631,4 +2631,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Baştan başla';
+
+  @override
+  String get rideIdPhoto => 'Sürücünün kimlik kartı (isteğe bağlı)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Sürücülerin kimlik kartı gösterdiği yerlerde, fotoğrafı aracı yeniden bulmanız gerekirse işe yarar.';
+
+  @override
+  String get ridePlace => 'Bindiğiniz yer (isteğe bağlı)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Biniş yeri: $place';
+  }
 }

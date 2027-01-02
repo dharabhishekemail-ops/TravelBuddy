@@ -2632,4 +2632,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Mulai dari awal';
+
+  @override
+  String get rideIdPhoto => 'Kartu identitas pengemudi (opsional)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Jika pengemudi memajang kartu identitas, fotonya membantu bila Anda perlu menemukan mobilnya lagi.';
+
+  @override
+  String get ridePlace => 'Tempat Anda naik (opsional)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Dijemput di: $place';
+  }
 }

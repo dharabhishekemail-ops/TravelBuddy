@@ -2663,4 +2663,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'البدء من جديد';
+
+  @override
+  String get rideIdPhoto => 'بطاقة هوية السائق (اختياري)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'حيث يعرض السائقون بطاقة هوية، تساعد صورتها إن احتجت يومًا إلى العثور على السيارة.';
+
+  @override
+  String get ridePlace => 'مكان الركوب (اختياري)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'مكان الركوب: $place';
+  }
 }

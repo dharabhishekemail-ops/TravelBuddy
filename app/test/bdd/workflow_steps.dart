@@ -1263,6 +1263,88 @@ final workflowSteps = <StepDef>[
     await _tap(t, const Key('ride-save'));
     await _files(t);
   }),
+  StepDef(RegExp(r'^TravelBuddy already found where I am: "(.+)"$'), (
+    t,
+    a,
+  ) async {
+    hereState.here = Here(
+      latitude: 34.7055,
+      longitude: 135.4983,
+      accuracyMeters: 20,
+      at: DateTime.now().toUtc(),
+      place: a[0],
+    );
+    addTearDown(() => hereState.here = null);
+  }),
+  StepDef(RegExp(r"^I photograph the taxi's plate and the driver's ID card$"), (
+    t,
+    a,
+  ) async {
+    // Photos kept under their own names, as on the phone; the camera is
+    // the stand-in that hands back a picture.
+    w.rides = await RideBook.load(photos: _RidePhotos());
+    final picker = ridePicker;
+    final sharer = rideSharer;
+    var next = '/camera/plate.jpg';
+    ridePicker = (_) async => next;
+    rideSharer = (text, photos) async => _rideShared.add((text, photos));
+    _rideShared.clear();
+    addTearDown(() {
+      ridePicker = picker;
+      rideSharer = sharer;
+    });
+    await ensureApp(t);
+    await t.tap(find.byKey(const Key('tab-help')));
+    await t.pumpAndSettle();
+    await _tap(t, const Key('help-rides'));
+    await _tap(t, const Key('ride-add'));
+    await _tap(t, const Key('ride-photo-take'));
+    await _files(t);
+    await _type(t, const Key('ride-plate-field'), 'osaka 500 a 12-34');
+    next = '/camera/licence.jpg';
+    await _tap(t, const Key('ride-id-take'));
+    await _files(t);
+    await _tap(t, const Key('ride-save'));
+    await _files(t);
+  }),
+  StepDef(
+    RegExp(
+      r'^both are saved with the time and place, and shared with my trusted '
+      r'contact if I choose$',
+    ),
+    (t, a) async {
+      final r = w.rides.rides.single;
+      expect(r.plate, 'OSAKA 500 A 12-34');
+      expect(r.photo, '${r.id}-plate.jpg');
+      expect(r.idPhoto, '${r.id}-licence.jpg');
+      expect(r.place, hereState.here!.place, reason: 'where I already was');
+      expect(DateTime.now().toUtc().difference(r.at).inMinutes, lessThan(2));
+      expect(find.byType(RideView).hitTestable(), findsOneWidget);
+      await _show(t, const Key('ride-place'));
+      await _show(t, const Key('ride-id-photo'));
+      expect(_rideShared, isEmpty, reason: 'nothing is sent by itself');
+      // The traveller chooses to share: both photos go, with what and where.
+      final dir = Directory('${Directory.systemTemp.path}/tb-bdd');
+      await t.runAsync(() async {
+        await dir.create(recursive: true);
+        for (final n in [r.photo!, r.idPhoto!]) {
+          await File('${dir.path}/$n').writeAsBytes(const [0]);
+        }
+      });
+      await _tap(t, const Key('ride-share'));
+      for (var i = 0; i < 20 && _rideShared.isEmpty; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await t.pump();
+      }
+      final (text, photos) = _rideShared.single;
+      expect(text, contains('OSAKA 500 A 12-34'));
+      expect(text, contains(hereState.here!.place));
+      expect(photos.map((p) => p.split('/').last), [r.photo, r.idPhoto]);
+      await t.runAsync(() => dir.delete(recursive: true));
+    },
+  ),
   StepDef(RegExp(r'^I start a conversation with Lina$'), (t, a) async {
     openConversation(shell(t), worker: FakeWorker().client());
     await t.pumpAndSettle();
@@ -1540,4 +1622,13 @@ Future<void> _openMore(WidgetTester t, String key) async {
   await t.tap(find.byKey(const Key('tab-more')));
   await t.pumpAndSettle();
   await _tap(t, Key(key));
+}
+
+final List<(String, List<String>)> _rideShared = [];
+
+/// Ride photos named after the picture taken, in the scenario's folder.
+class _RidePhotos extends NamedPhotos {
+  @override
+  Future<String> keep(String sourcePath, String recordId) async =>
+      '$recordId-${sourcePath.split('/').last}';
 }

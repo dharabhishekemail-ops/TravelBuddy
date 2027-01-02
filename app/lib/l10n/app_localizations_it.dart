@@ -2646,4 +2646,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Ricomincia';
+
+  @override
+  String get rideIdPhoto => 'Tesserino dell\'autista (facoltativo)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Dove gli autisti espongono un tesserino, una foto aiuta se un giorno dovessi ritrovare l\'auto.';
+
+  @override
+  String get ridePlace => 'Dove sei salito (facoltativo)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Preso a: $place';
+  }
 }

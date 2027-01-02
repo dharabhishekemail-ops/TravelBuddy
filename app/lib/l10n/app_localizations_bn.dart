@@ -2619,4 +2619,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'আবার শুরু করুন';
+
+  @override
+  String get rideIdPhoto => 'চালকের পরিচয়পত্র (ঐচ্ছিক)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'যেখানে চালকেরা পরিচয়পত্র দেখান, তার ছবি থাকলে পরে গাড়িটি খুঁজতে সুবিধা হয়।';
+
+  @override
+  String get ridePlace => 'কোথায় উঠেছেন (ঐচ্ছিক)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'ওঠার জায়গা: $place';
+  }
 }

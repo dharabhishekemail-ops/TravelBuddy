@@ -118,7 +118,7 @@ class MeetingPointBook extends PhotoRecordBook<MeetingPoint> {
   String idOf(MeetingPoint record) => record.id;
 
   @override
-  String? photoOf(MeetingPoint record) => record.photo;
+  List<String> photosOf(MeetingPoint record) => [?record.photo];
 
   @override
   void check(MeetingPoint record) {

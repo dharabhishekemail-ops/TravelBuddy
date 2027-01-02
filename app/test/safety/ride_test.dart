@@ -25,7 +25,7 @@ class MemoryPhotos implements PhotoStore {
   String? fileFor(String name) => '/nowhere/$name';
   @override
   Future<String> keep(String sourcePath, String recordId) async =>
-      '$recordId.jpg';
+      sourcePath.contains('licence') ? '$recordId-id.jpg' : '$recordId.jpg';
   @override
   Future<void> remove(String name) async => removed.add(name);
   @override
@@ -118,9 +118,12 @@ void main() {
   });
 
   group('screens', () {
-    late List<(String, String?)> shared;
+    late List<(String, List<String>)> shared;
+
+    var nextPick = '/tmp/car.jpg';
 
     Future<RideBook> show(WidgetTester tester, {double width = 400}) async {
+      nextPick = '/tmp/car.jpg';
       phoneSurface(tester, width: width, height: 1000);
       shared = [];
       final settings = await freshSettings();
@@ -132,8 +135,8 @@ void main() {
           medication: await currentMedication(),
           rides: rides,
           home: RideListScreen(
-            picker: (_) async => '/tmp/car.jpg',
-            sharer: (text, photo) async => shared.add((text, photo)),
+            picker: (_) async => nextPick,
+            sharer: (text, photos) async => shared.add((text, photos)),
           ),
         ),
       );
@@ -159,6 +162,13 @@ void main() {
         'ka01ab1234',
       );
       await tester.enterText(find.byKey(const Key('ride-car')), 'White Toyota');
+      await tester.enterText(
+        find.byKey(const Key('ride-place-field')),
+        'Osaka Station, north exit',
+      );
+      nextPick = '/tmp/licence.jpg';
+      await scrollAndTap(tester, const Key('ride-id-choose'));
+      await tester.pumpAndSettle();
       await scrollAndTap(tester, const Key('ride-save'));
       await tester.pumpAndSettle();
       final saved = rides.rides.single;
@@ -166,25 +176,37 @@ void main() {
         (saved.plate, saved.car, saved.photo),
         ('KA01AB1234', 'White Toyota', '${saved.id}.jpg'),
       );
+      expect(saved.idPhoto, '${saved.id}-id.jpg');
+      expect(saved.place, 'Osaka Station, north exit');
+      expect(rides.photosOf(saved), ['${saved.id}.jpg', '${saved.id}-id.jpg']);
+      expect(find.byKey(const Key('ride-place')), findsOneWidget);
       expect(find.byType(RideView), findsOneWidget);
       expect(find.text('KA01AB1234'), findsOneWidget);
 
       await scrollAndTap(tester, const Key('ride-share'));
-      // Whether the photo file exists is asked of the real file system.
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
+      // Whether the photo files exist is asked of the real file system.
+      for (var i = 0; i < 20 && shared.isEmpty; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump();
+      }
       await tester.pumpAndSettle();
-      final (text, photo) = shared.single;
+      final (text, photos) = shared.single;
       expect(text, contains('number plate KA01AB1234.'));
       expect(text, contains('Car: White Toyota.'));
-      expect(photo, isNull, reason: 'the stand-in photo has no file');
+      expect(text, contains('Picked up at: Osaka Station, north exit'));
+      expect(photos, isEmpty, reason: 'the stand-in photos have no file');
 
       await tester.tap(find.byKey(const Key('ride-delete')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('ride-confirm-delete')));
       await tester.pumpAndSettle();
       expect(rides.rides, isEmpty);
+      // Both photos go with the record (PRV-02).
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
       expect(find.byKey(const Key('ride-empty')), findsOneWidget);
     });
 

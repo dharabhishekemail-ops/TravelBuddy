@@ -1685,7 +1685,8 @@ List<AppAction> rideActions(RideBook book) => [
       name: 'ride.list',
       description:
           'Lists the ride records (taxi or ride-hail: number plate, car, '
-          'time), newest first, and opens the page where the traveler '
+          'time, where the traveler got in, whether the driver\'s ID card '
+          'was photographed), newest first, and opens the page where the traveler '
           'records a ride before getting in.',
       risk: ActionRisk.look,
     ),
@@ -1698,6 +1699,8 @@ List<AppAction> rideActions(RideBook book) => [
               'plate': r.plate,
               'car': r.car,
               'at': r.at.toIso8601String(),
+              if (r.place.isNotEmpty) 'place': r.place,
+              'driverIdPhoto': r.idPhoto != null,
             },
         ],
       },
@@ -1729,6 +1732,19 @@ List<AppAction> rideActions(RideBook book) => [
           nullable: true,
           sensitive: true,
         ),
+        ParamSpec(
+          'idPhoto',
+          ParamKind.text,
+          'A kept photo of the driver\'s ID card.',
+          nullable: true,
+          sensitive: true,
+        ),
+        ParamSpec(
+          'place',
+          ParamKind.text,
+          'Where the traveler got in.',
+          sensitive: true,
+        ),
       ],
     ),
     (a) async {
@@ -1744,6 +1760,8 @@ List<AppAction> rideActions(RideBook book) => [
           car: (a.get<String>('car') ?? '').trim(),
           driver: (a.get<String>('driver') ?? '').trim(),
           photo: a.get<String>('photo'),
+          idPhoto: a.get<String>('idPhoto'),
+          place: (a.get<String>('place') ?? '').trim(),
         ),
       );
       return ActionResult(

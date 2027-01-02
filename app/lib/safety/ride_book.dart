@@ -18,6 +18,8 @@ class RideRecord {
     this.car = '',
     this.driver = '',
     this.photo,
+    this.idPhoto,
+    this.place = '',
   });
 
   final String id;
@@ -35,6 +37,12 @@ class RideRecord {
   /// File name of the car's photo, if any.
   final String? photo;
 
+  /// File name of the photo of the driver's ID card, if any.
+  final String? idPhoto;
+
+  /// Where the traveler got in, as they confirmed it (may be empty).
+  final String place;
+
   Map<String, Object?> toJson() => {
     'id': id,
     'plate': plate,
@@ -42,6 +50,8 @@ class RideRecord {
     'car': car,
     'driver': driver,
     'photo': photo,
+    'idPhoto': idPhoto,
+    'place': place,
   };
 
   factory RideRecord.fromJson(Map<String, Object?> j) {
@@ -57,6 +67,11 @@ class RideRecord {
         final String p => photoName(p),
         _ => null,
       },
+      idPhoto: switch (j['idPhoto']) {
+        final String p => photoName(p),
+        _ => null,
+      },
+      place: (j['place'] as String?) ?? '',
     );
   }
 }
@@ -113,7 +128,7 @@ class RideBook extends PhotoRecordBook<RideRecord> {
   String idOf(RideRecord record) => record.id;
 
   @override
-  String? photoOf(RideRecord record) => record.photo;
+  List<String> photosOf(RideRecord record) => [?record.photo, ?record.idPhoto];
 
   @override
   void check(RideRecord record) {

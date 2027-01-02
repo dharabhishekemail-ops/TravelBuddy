@@ -718,5 +718,9 @@
   "hereTypedNote": "Bu yeri siz yazdınız. Telefonun konumuna izin verilene kadar {name} bunu kullanır.",
   "hereTypeAgain": "Başka bir yer yazın",
   "tripDraftRestored": "TravelBuddy kapandığında bu geziyi ekliyordunuz. Girdiğiniz her şey hâlâ burada.",
-  "tripDraftStartOver": "Baştan başla"
+  "tripDraftStartOver": "Baştan başla",
+  "rideIdPhoto": "Sürücünün kimlik kartı (isteğe bağlı)",
+  "rideIdPhotoNote": "Sürücülerin kimlik kartı gösterdiği yerlerde, fotoğrafı aracı yeniden bulmanız gerekirse işe yarar.",
+  "ridePlace": "Bindiğiniz yer (isteğe bağlı)",
+  "rideSharePlace": "Biniş yeri: {place}"
 }

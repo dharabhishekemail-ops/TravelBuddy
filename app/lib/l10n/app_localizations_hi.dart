@@ -2635,4 +2635,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'फिर से शुरू करें';
+
+  @override
+  String get rideIdPhoto => 'ड्राइवर का पहचान पत्र (वैकल्पिक)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'जहाँ ड्राइवर पहचान पत्र दिखाते हैं, उसकी फ़ोटो कभी गाड़ी ढूँढनी पड़े तो काम आती है।';
+
+  @override
+  String get ridePlace => 'आप कहाँ बैठे (वैकल्पिक)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'यहाँ से बैठे: $place';
+  }
 }

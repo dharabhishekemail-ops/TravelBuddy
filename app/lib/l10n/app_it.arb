@@ -718,5 +718,9 @@
   "hereTypedNote": "Hai scritto questo luogo. {name} lo usa finché la posizione del telefono non è consentita.",
   "hereTypeAgain": "Scrivi un altro luogo",
   "tripDraftRestored": "Stavi aggiungendo questo viaggio quando TravelBuddy si è chiuso. Tutto quello che avevi inserito è ancora qui.",
-  "tripDraftStartOver": "Ricomincia"
+  "tripDraftStartOver": "Ricomincia",
+  "rideIdPhoto": "Tesserino dell'autista (facoltativo)",
+  "rideIdPhotoNote": "Dove gli autisti espongono un tesserino, una foto aiuta se un giorno dovessi ritrovare l'auto.",
+  "ridePlace": "Dove sei salito (facoltativo)",
+  "rideSharePlace": "Preso a: {place}"
 }

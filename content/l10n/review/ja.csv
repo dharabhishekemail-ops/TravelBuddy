@@ -718,3 +718,7 @@ hereTypedNote,Note under a typed place on the Where you are screen. {name} is th
 hereTypeAgain,Button to change the typed place.,Type another place,別の場所を入力,,
 tripDraftRestored,Notice at the top of the New trip screen when it reopens with the fields of a trip that was being typed when the phone closed the app.,You were adding this trip when TravelBuddy closed. Everything you entered is still here.,TravelBuddy が閉じたとき、この旅行を追加している途中でした。入力した内容はすべて残っています。,,
 tripDraftStartOver,Button in that notice: clears the fields to begin a new trip from nothing.,Start over,最初からやり直す,,
+rideIdPhoto,Heading on the ride record: a photo of the ID card many taxi drivers must display.,Driver's ID card (optional),運転手の乗務員証（任意）,,
+rideIdPhotoNote,Note under that heading in the ride editor.,"Where drivers show an ID card, a photo of it helps if you ever need to find the car again.",乗務員証が掲示されている場合、その写真があれば車を探すときに役立ちます。,,
+ridePlace,Label of a field on the ride editor: the pick-up place. Filled in when the app already knows where the traveler is.,Where you got in (optional),乗車した場所（任意）,,
+rideSharePlace,Line of a shared ride record: where the ride started.,Picked up at: {place},乗車場所：{place},,

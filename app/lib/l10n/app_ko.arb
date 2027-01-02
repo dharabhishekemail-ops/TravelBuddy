@@ -718,5 +718,9 @@
   "hereTypedNote": "직접 입력한 장소입니다. 휴대전화 위치가 허용될 때까지 {name}이(가) 이 장소를 사용합니다.",
   "hereTypeAgain": "다른 장소 입력",
   "tripDraftRestored": "TravelBuddy가 닫힐 때 이 여행을 추가하던 중이었습니다. 입력한 내용은 모두 그대로 있습니다.",
-  "tripDraftStartOver": "처음부터 다시"
+  "tripDraftStartOver": "처음부터 다시",
+  "rideIdPhoto": "운전자 자격증 (선택)",
+  "rideIdPhotoNote": "운전자가 자격증을 게시하는 곳이라면, 사진을 찍어 두면 나중에 차를 찾을 때 도움이 됩니다.",
+  "ridePlace": "탑승한 곳 (선택)",
+  "rideSharePlace": "탑승 위치: {place}"
 }

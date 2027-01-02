@@ -2624,4 +2624,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Bắt đầu lại';
+
+  @override
+  String get rideIdPhoto => 'Thẻ tài xế (không bắt buộc)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Ở nơi tài xế trưng thẻ, ảnh chụp thẻ sẽ giúp bạn nếu cần tìm lại xe.';
+
+  @override
+  String get ridePlace => 'Nơi bạn lên xe (không bắt buộc)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Đón tại: $place';
+  }
 }

@@ -2649,4 +2649,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Neu beginnen';
+
+  @override
+  String get rideIdPhoto => 'Ausweis des Fahrers (optional)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Wo Fahrer einen Ausweis zeigen, hilft ein Foto davon, falls du das Auto je wiederfinden musst.';
+
+  @override
+  String get ridePlace => 'Wo du eingestiegen bist (optional)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Abgeholt bei: $place';
+  }
 }

@@ -3655,5 +3655,26 @@
   "tripDraftStartOver": "Start over",
   "@tripDraftStartOver": {
     "description": "Button in that notice: clears the fields to begin a new trip from nothing."
+  },
+  "rideIdPhoto": "Driver's ID card (optional)",
+  "@rideIdPhoto": {
+    "description": "Heading on the ride record: a photo of the ID card many taxi drivers must display."
+  },
+  "rideIdPhotoNote": "Where drivers show an ID card, a photo of it helps if you ever need to find the car again.",
+  "@rideIdPhotoNote": {
+    "description": "Note under that heading in the ride editor."
+  },
+  "ridePlace": "Where you got in (optional)",
+  "@ridePlace": {
+    "description": "Label of a field on the ride editor: the pick-up place. Filled in when the app already knows where the traveler is."
+  },
+  "rideSharePlace": "Picked up at: {place}",
+  "@rideSharePlace": {
+    "description": "Line of a shared ride record: where the ride started.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

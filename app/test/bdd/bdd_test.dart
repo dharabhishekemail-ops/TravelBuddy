@@ -50,6 +50,8 @@ import 'package:travelbuddy/kids/child_card_screens.dart'
 import 'package:travelbuddy/kids/meeting_point_book.dart';
 import 'package:travelbuddy/medication/medication_book.dart';
 import 'package:travelbuddy/safety/ride_book.dart';
+import 'package:travelbuddy/safety/ride_screens.dart'
+    show RideView, ridePicker, rideSharer;
 import 'package:travelbuddy/trips/costs.dart';
 import 'package:travelbuddy/core/actions.dart';
 import 'package:travelbuddy/medication/medication.dart';

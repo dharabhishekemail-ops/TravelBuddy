@@ -2642,4 +2642,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Recomeçar';
+
+  @override
+  String get rideIdPhoto => 'Identificação do motorista (opcional)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Onde os motoristas mostram uma identificação, uma foto ajuda se você precisar encontrar o carro depois.';
+
+  @override
+  String get ridePlace => 'Onde você embarcou (opcional)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Embarque em: $place';
+  }
 }

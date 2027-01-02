@@ -718,5 +718,9 @@
   "hereTypedNote": "這是你輸入的地點。在允許手機定位之前，{name}會使用它。",
   "hereTypeAgain": "輸入其他地點",
   "tripDraftRestored": "TravelBuddy 關閉時你正在新增這次旅行。你輸入的內容都還在。",
-  "tripDraftStartOver": "重新開始"
+  "tripDraftStartOver": "重新開始",
+  "rideIdPhoto": "司機證件（選填）",
+  "rideIdPhotoNote": "司機出示證件時，拍下照片有助於日後找到這輛車。",
+  "ridePlace": "上車地點（選填）",
+  "rideSharePlace": "上車地點：{place}"
 }

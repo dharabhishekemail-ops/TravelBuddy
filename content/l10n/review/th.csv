@@ -718,3 +718,7 @@ hereTypedNote,Note under a typed place on the Where you are screen. {name} is th
 hereTypeAgain,Button to change the typed place.,Type another place,พิมพ์สถานที่อื่น,,
 tripDraftRestored,Notice at the top of the New trip screen when it reopens with the fields of a trip that was being typed when the phone closed the app.,You were adding this trip when TravelBuddy closed. Everything you entered is still here.,คุณกำลังเพิ่มทริปนี้อยู่ตอนที่ TravelBuddy ปิดไป ข้อมูลที่กรอกไว้ยังอยู่ครบ,,
 tripDraftStartOver,Button in that notice: clears the fields to begin a new trip from nothing.,Start over,เริ่มใหม่,,
+rideIdPhoto,Heading on the ride record: a photo of the ID card many taxi drivers must display.,Driver's ID card (optional),บัตรประจำตัวคนขับ (ไม่บังคับ),,
+rideIdPhotoNote,Note under that heading in the ride editor.,"Where drivers show an ID card, a photo of it helps if you ever need to find the car again.",ที่ที่คนขับแสดงบัตรประจำตัว การถ่ายรูปไว้ช่วยได้หากต้องตามหารถคันนี้,,
+ridePlace,Label of a field on the ride editor: the pick-up place. Filled in when the app already knows where the traveler is.,Where you got in (optional),จุดที่ขึ้นรถ (ไม่บังคับ),,
+rideSharePlace,Line of a shared ride record: where the ride started.,Picked up at: {place},ขึ้นรถที่: {place},,

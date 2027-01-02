@@ -718,5 +718,9 @@
   "hereTypedNote": "كتبت هذا المكان. تستخدمه {name} حتى يُسمح بموقع الهاتف.",
   "hereTypeAgain": "اكتب مكانًا آخر",
   "tripDraftRestored": "كنت تضيف هذه الرحلة عندما أُغلق TravelBuddy. كل ما أدخلته ما زال هنا.",
-  "tripDraftStartOver": "البدء من جديد"
+  "tripDraftStartOver": "البدء من جديد",
+  "rideIdPhoto": "بطاقة هوية السائق (اختياري)",
+  "rideIdPhotoNote": "حيث يعرض السائقون بطاقة هوية، تساعد صورتها إن احتجت يومًا إلى العثور على السيارة.",
+  "ridePlace": "مكان الركوب (اختياري)",
+  "rideSharePlace": "مكان الركوب: {place}"
 }

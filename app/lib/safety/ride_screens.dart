@@ -16,16 +16,17 @@ import '../l10n/app_localizations.dart';
 import '../theme/tb_layout.dart';
 import '../theme/tb_field.dart';
 import '../widgets/run_safely.dart';
+import '../location/here.dart' show hereState;
 import 'ride_book.dart';
 
-/// Shares [text], with the photo at [photoPath] when there is one.
-typedef RideSharer = Future<void> Function(String text, String? photoPath);
+/// Shares [text], with the photos at [photos] (the car, the driver's ID).
+typedef RideSharer = Future<void> Function(String text, List<String> photos);
 
-Future<void> shareRide(String text, String? photoPath) async {
+Future<void> shareRide(String text, List<String> photos) async {
   await SharePlus.instance.share(
     ShareParams(
       text: text,
-      files: photoPath == null ? null : [XFile(photoPath)],
+      files: photos.isEmpty ? null : [for (final p in photos) XFile(p)],
     ),
   );
 }
@@ -37,6 +38,17 @@ String _when(BuildContext context, DateTime at) {
       '${ml.formatTimeOfDay(TimeOfDay.fromDateTime(local), alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context))}';
 }
 
+/// The camera or library, and the share sheet, the ride screens use;
+/// replaced in whole-app tests, where no phone is there to answer.
+@visibleForTesting
+PhotoPicker ridePicker = pickWithImagePicker;
+@visibleForTesting
+RideSharer rideSharer = shareRide;
+
+Future<String?> _pickPhoto(ImageSource source) => ridePicker(source);
+Future<void> _shareRide(String text, List<String> photos) =>
+    rideSharer(text, photos);
+
 /// What a shared ride record says, in the app's language.
 String rideShareText(BuildContext context, RideRecord r) {
   final l = AppLocalizations.of(context);
@@ -44,6 +56,7 @@ String rideShareText(BuildContext context, RideRecord r) {
     l.rideShareText(_when(context, r.at), r.plate),
     if (r.car.isNotEmpty) l.rideShareCar(r.car),
     if (r.driver.isNotEmpty) l.rideShareDriver(r.driver),
+    if (r.place.isNotEmpty) l.rideSharePlace(r.place),
   ].join('\n');
 }
 
@@ -86,8 +99,8 @@ class _Photo extends StatelessWidget {
 class RideListScreen extends StatelessWidget {
   const RideListScreen({
     super.key,
-    this.picker = pickWithImagePicker,
-    this.sharer = shareRide,
+    this.picker = _pickPhoto,
+    this.sharer = _shareRide,
   });
 
   final PhotoPicker picker;
@@ -174,7 +187,7 @@ class RideListScreen extends StatelessWidget {
 
 /// One ride: the plate large, the photo, Share and Delete.
 class RideView extends StatefulWidget {
-  const RideView({super.key, required this.rideId, this.sharer = shareRide});
+  const RideView({super.key, required this.rideId, this.sharer = _shareRide});
   final String rideId;
   final RideSharer sharer;
 
@@ -193,9 +206,12 @@ class _RideViewState extends State<RideView> {
     final text = rideShareText(context, r);
     setState(() => _sharing = true);
     try {
-      final path = book.photoFile(r.photo);
-      final exists = path != null && await File(path).exists();
-      await widget.sharer(text, exists ? path : null);
+      final photos = <String>[];
+      for (final name in book.photosOf(r)) {
+        final path = book.photoFile(name);
+        if (path != null && await File(path).exists()) photos.add(path);
+      }
+      await widget.sharer(text, photos);
     } on Object {
       messenger.showSnackBar(SnackBar(content: Text(failed)));
     } finally {
@@ -240,6 +256,20 @@ class _RideViewState extends State<RideView> {
     final r = book.ride(widget.rideId);
     if (r == null) return Scaffold(appBar: AppBar());
     final photo = book.photoFile(r.photo);
+    final idPhoto = book.photoFile(r.idPhoto);
+    Widget picture(String path, Key key) => Padding(
+      padding: const EdgeInsets.only(bottom: TbSpace.gap),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.file(
+          File(path),
+          key: key,
+          width: double.infinity,
+          fit: BoxFit.fitWidth,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      ),
+    );
     return Scaffold(
       appBar: AppBar(
         title: PageTitle(l.rideTitle),
@@ -267,18 +297,40 @@ class _RideViewState extends State<RideView> {
               Text(r.car, style: theme.textTheme.titleMedium),
             if (r.driver.isNotEmpty)
               Text(r.driver, style: theme.textTheme.bodyLarge),
-            const SizedBox(height: TbSpace.card),
-            if (photo != null)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.file(
-                  File(photo),
-                  width: double.infinity,
-                  fit: BoxFit.fitWidth,
-                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                ),
+            if (r.place.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 2, right: 8),
+                    child: Icon(
+                      Icons.place_outlined,
+                      size: MediaQuery.textScalerOf(context)
+                          .scale(20)
+                          .clamp(20, 32)
+                          .toDouble(),
+                      color: theme.colorScheme.primary,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      r.place,
+                      key: const Key('ride-place'),
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                  ),
+                ],
               ),
-            const SizedBox(height: TbSpace.section),
+            ],
+            const SizedBox(height: TbSpace.card),
+            if (photo != null) picture(photo, const Key('ride-photo')),
+            if (idPhoto != null) ...[
+              Text(l.rideIdPhoto, style: theme.textTheme.titleSmall),
+              const SizedBox(height: 4),
+              picture(idPhoto, const Key('ride-id-photo')),
+            ],
+            const SizedBox(height: TbSpace.gap),
             FilledButton.icon(
               key: const Key('ride-share'),
               icon: const Icon(Icons.ios_share),
@@ -303,8 +355,8 @@ class _RideViewState extends State<RideView> {
 class RideEditorScreen extends StatefulWidget {
   const RideEditorScreen({
     super.key,
-    this.picker = pickWithImagePicker,
-    this.sharer = shareRide,
+    this.picker = _pickPhoto,
+    this.sharer = _shareRide,
   });
 
   final PhotoPicker picker;
@@ -318,8 +370,10 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
   final _plate = TextEditingController();
   final _car = TextEditingController();
   final _driver = TextEditingController();
+  final _place = TextEditingController();
   late final String _id;
   String? _photo;
+  String? _idPhoto;
   String? _error;
   bool _busy = false;
   bool _saved = false;
@@ -331,20 +385,23 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
     if (_book != null) return;
     final book = _book = RideScope.of(context);
     _id = book.newId();
+    // Where the traveler is, if already known (never asked for here).
+    _place.text = hereState.here?.place ?? hereState.typed ?? '';
   }
 
   @override
   void dispose() {
     // A photo taken but never saved is not left behind.
-    final p = _photo;
-    if (!_saved && p != null) _book?.discardPhoto(p);
-    for (final c in [_plate, _car, _driver]) {
+    for (final p in [?_photo, ?_idPhoto]) {
+      if (!_saved) _book?.discardPhoto(p);
+    }
+    for (final c in [_plate, _car, _driver, _place]) {
       c.dispose();
     }
     super.dispose();
   }
 
-  Future<void> _pick(ImageSource source) async {
+  Future<void> _pick(ImageSource source, {bool id = false}) async {
     if (_busy) return;
     final book = RideScope.of(context);
     final failed = AppLocalizations.of(context).saveFailed;
@@ -357,8 +414,8 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
         unawaited(book.discardPhoto(kept));
         return;
       }
-      final old = _photo;
-      setState(() => _photo = kept);
+      final old = id ? _idPhoto : _photo;
+      setState(() => id ? _idPhoto = kept : _photo = kept);
       if (old != null) unawaited(book.discardPhoto(old));
     } on Object {
       if (mounted) setState(() => _error = failed);
@@ -387,6 +444,8 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
         'car': _car.text,
         'driver': _driver.text,
         'photo': _photo,
+        'idPhoto': _idPhoto,
+        'place': _place.text,
       });
     } on Object {
       if (mounted) {
@@ -474,6 +533,56 @@ class _RideEditorScreenState extends State<RideEditorScreen> {
                   textCapitalization: TextCapitalization.words,
                   decoration: d,
                 ),
+              ),
+              const SizedBox(height: TbSpace.gap),
+              TbLabelled(
+                label: l.ridePlace,
+                base: const InputDecoration(border: OutlineInputBorder()),
+                field: (d) => TextField(
+                  key: const Key('ride-place-field'),
+                  controller: _place,
+                  decoration: d,
+                ),
+              ),
+              const SizedBox(height: TbSpace.section),
+              // The driver's ID card, where drivers show one (WSF-02).
+              Text(l.rideIdPhoto, style: theme.textTheme.titleSmall),
+              const SizedBox(height: 4),
+              Text(
+                l.rideIdPhotoNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  _Photo(path: book.photoFile(_idPhoto), size: 72),
+                  const SizedBox(width: TbSpace.gap),
+                  Expanded(
+                    child: Wrap(
+                      spacing: 8,
+                      children: [
+                        TextButton.icon(
+                          key: const Key('ride-id-take'),
+                          icon: const Icon(Icons.badge_outlined),
+                          label: Text(l.childCardPhotoTake),
+                          onPressed: _busy
+                              ? null
+                              : () => _pick(ImageSource.camera, id: true),
+                        ),
+                        TextButton.icon(
+                          key: const Key('ride-id-choose'),
+                          icon: const Icon(Icons.photo_library_outlined),
+                          label: Text(l.childCardPhotoChoose),
+                          onPressed: _busy
+                              ? null
+                              : () => _pick(ImageSource.gallery, id: true),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: TbSpace.gap),
               Text(

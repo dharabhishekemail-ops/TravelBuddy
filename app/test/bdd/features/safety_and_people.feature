@@ -72,8 +72,10 @@ Feature: Safety for solo travelers, women, children, families and groups
     Then my trusted contact gets my live position without any visible alert on my screen
     And Lina says nothing aloud
 
-  @pending @WSF-02
+  @WSF-02
   Scenario: A ride record kept with my trip
+    Given a trip to JP called "Osaka"
+    And TravelBuddy already found where I am: "Osaka Station, north exit"
     When I photograph the taxi's plate and the driver's ID card
     Then both are saved with the time and place, and shared with my trusted contact if I choose
 

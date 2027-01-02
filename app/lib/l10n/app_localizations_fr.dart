@@ -2657,4 +2657,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => 'Recommencer';
+
+  @override
+  String get rideIdPhoto => 'Carte professionnelle du chauffeur (facultatif)';
+
+  @override
+  String get rideIdPhotoNote =>
+      'Là où les chauffeurs affichent une carte, une photo aide si vous devez un jour retrouver la voiture.';
+
+  @override
+  String get ridePlace => 'Où vous êtes monté (facultatif)';
+
+  @override
+  String rideSharePlace(String place) {
+    return 'Pris en charge à : $place';
+  }
 }

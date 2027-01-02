@@ -718,5 +718,9 @@
   "hereTypedNote": "Bạn đã nhập nơi này. {name} dùng nơi này cho đến khi vị trí của điện thoại được cho phép.",
   "hereTypeAgain": "Nhập nơi khác",
   "tripDraftRestored": "Bạn đang thêm chuyến đi này khi TravelBuddy bị đóng. Mọi thứ bạn đã nhập vẫn còn đây.",
-  "tripDraftStartOver": "Bắt đầu lại"
+  "tripDraftStartOver": "Bắt đầu lại",
+  "rideIdPhoto": "Thẻ tài xế (không bắt buộc)",
+  "rideIdPhotoNote": "Ở nơi tài xế trưng thẻ, ảnh chụp thẻ sẽ giúp bạn nếu cần tìm lại xe.",
+  "ridePlace": "Nơi bạn lên xe (không bắt buộc)",
+  "rideSharePlace": "Đón tại: {place}"
 }

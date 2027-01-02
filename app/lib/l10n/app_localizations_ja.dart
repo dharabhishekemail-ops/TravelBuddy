@@ -2547,4 +2547,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tripDraftStartOver => '最初からやり直す';
+
+  @override
+  String get rideIdPhoto => '運転手の乗務員証（任意）';
+
+  @override
+  String get rideIdPhotoNote => '乗務員証が掲示されている場合、その写真があれば車を探すときに役立ちます。';
+
+  @override
+  String get ridePlace => '乗車した場所（任意）';
+
+  @override
+  String rideSharePlace(String place) {
+    return '乗車場所：$place';
+  }
 }

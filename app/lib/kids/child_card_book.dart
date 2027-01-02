@@ -119,7 +119,7 @@ class ChildCardBook extends PhotoRecordBook<ChildCard> {
   String idOf(ChildCard record) => record.id;
 
   @override
-  String? photoOf(ChildCard record) => record.photo;
+  List<String> photosOf(ChildCard record) => [?record.photo];
 
   @override
   void check(ChildCard record) {

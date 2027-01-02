@@ -718,3 +718,7 @@ hereTypedNote,Note under a typed place on the Where you are screen. {name} is th
 hereTypeAgain,Button to change the typed place.,Type another place,Başka bir yer yazın,,
 tripDraftRestored,Notice at the top of the New trip screen when it reopens with the fields of a trip that was being typed when the phone closed the app.,You were adding this trip when TravelBuddy closed. Everything you entered is still here.,TravelBuddy kapandığında bu geziyi ekliyordunuz. Girdiğiniz her şey hâlâ burada.,,
 tripDraftStartOver,Button in that notice: clears the fields to begin a new trip from nothing.,Start over,Baştan başla,,
+rideIdPhoto,Heading on the ride record: a photo of the ID card many taxi drivers must display.,Driver's ID card (optional),Sürücünün kimlik kartı (isteğe bağlı),,
+rideIdPhotoNote,Note under that heading in the ride editor.,"Where drivers show an ID card, a photo of it helps if you ever need to find the car again.","Sürücülerin kimlik kartı gösterdiği yerlerde, fotoğrafı aracı yeniden bulmanız gerekirse işe yarar.",,
+ridePlace,Label of a field on the ride editor: the pick-up place. Filled in when the app already knows where the traveler is.,Where you got in (optional),Bindiğiniz yer (isteğe bağlı),,
+rideSharePlace,Line of a shared ride record: where the ride started.,Picked up at: {place},Biniş yeri: {place},,
