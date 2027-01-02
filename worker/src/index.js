@@ -120,6 +120,7 @@ const REFUSED = {
   travel: [429, 'daily-cap', 'Flight searches have reached today\'s limit. Try again tomorrow.'],
   travelinstall: [429, 'install-cap', 'This phone has used today\'s flight searches.'],
   bookinstall: [429, 'install-cap', 'This phone has made today\'s bookings.'],
+  order: [409, 'booking-pending', 'This offer is already booked or being booked. Check your email before trying again.'],
 };
 
 function refused(key) {
@@ -332,7 +333,11 @@ async function travel(request, env, deps, kind) {
   const entries = kind === 'places'
     ? [{ key: `ip:${addressOf(request)}:travelplaces`, cap: s.travelSearchInstallCap * 40 }]
     : kind === 'book' || kind === 'stays-book'
-      ? [{ key: `bookinstall:${install}`, cap: s.travelBookInstallCap }]
+      // One order per offer or quote, whoever asks: a retry after a lost answer, a second tap or a second
+      // phone cannot buy it twice (the counter is strongly consistent; it resets with the UTC day, long
+      // after an offer expires).
+      ? [{ key: `bookinstall:${install}`, cap: s.travelBookInstallCap },
+        { key: `order:${checked.offerId ?? checked.quoteId}`, cap: 1 }]
       : [{ key: 'travel', cap: s.travelSearchDailyCap }, { key: `travelinstall:${install}`, cap: s.travelSearchInstallCap },
         { key: `ip:${addressOf(request)}:travel`, cap: s.travelSearchInstallCap * 2 }];
   let taken;
@@ -358,8 +363,12 @@ async function travel(request, env, deps, kind) {
     }[kind]();
     return json(200, { ...answer, test: s.travelTest });
   } catch (e) {
-    // A booking the provider refused is not counted against the phone; neither is a failed search.
-    await give(env.USAGE, entries.map((x) => x.key), now).catch(() => {});
+    // A booking the provider refused is not counted against the phone; neither is a failed search.  An
+    // answer that never came, or an error from the provider while ordering, may still be an order: its offer
+    // stays taken (the app says to check email; a new search gives new offers).
+    const refusedByProvider = e instanceof TravelError && e.code !== 'travel-unavailable';
+    const back = entries.map((x) => x.key).filter((k) => refusedByProvider || !k.startsWith('order:'));
+    await give(env.USAGE, back, now).catch(() => {});
     if (e instanceof TravelError) return problem(e.status, e.code, e.message);
     throw e;
   }

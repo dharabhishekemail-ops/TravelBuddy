@@ -174,11 +174,12 @@ void main() {
       'daily-cap': FlightTrouble.limit,
       'install-cap': FlightTrouble.limit,
       'travel-unavailable': FlightTrouble.offline,
+      'booking-pending': FlightTrouble.unconfirmed,
     };
     final offer = FlightOffer.fromJson(cheap)!;
     for (final MapEntry(key: code, value: trouble) in expected.entries) {
       final status = switch (code) {
-        'offer-gone' || 'price-changed' => 409,
+        'offer-gone' || 'price-changed' || 'booking-pending' => 409,
         'travel-refused' || 'documents-required' => 422,
         'daily-cap' || 'install-cap' => 429,
         _ => 503,

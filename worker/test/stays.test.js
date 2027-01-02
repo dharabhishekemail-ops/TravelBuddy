@@ -184,8 +184,13 @@ test('booking: at the quoted price only, from the test balance, with the referen
     accommodation_special_requests: 'A quiet room, please' });
   assert.equal('payment' in sent, false);
 
+  // The same quote again: already booked, never a second time.
+  const again = await ask(e, fakeDuffel(), '/v1/travel/stays/book', booking, t);
+  assert.equal((await again.json()).error, 'booking-pending');
+
   const changed = fakeDuffel({ priceNow: '390.00' });
-  const moved = await ask(e, changed, '/v1/travel/stays/book', booking, t);
+  const e2 = on();
+  const moved = await ask(e2, changed, '/v1/travel/stays/book', booking, await register(e2));
   assert.equal(moved.status, 409);
   assert.equal((await moved.json()).error, 'price-changed');
   assert.equal(changed.calls.some((c) => c.path === '/stays/bookings'), false, 'nothing booked');

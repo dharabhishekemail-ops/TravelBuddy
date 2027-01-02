@@ -32,12 +32,14 @@ Feature: Wallet: tickets, passes, bookings, documents, and buying them
     When I ask Lina "Show my mother's ticket"
     Then her ticket is shown, with her name, not mine
 
-  @pending @WAL-04 @WAL-05 @DAT-04
-  Scenario: Buying a ticket never happens without my tap
-    Given I ask Lina to buy two tickets for the 18:10 to Kyoto
-    Then the screen shows price, seats and seller for me to confirm
-    And nothing is bought until I tap
-    And a confirmation link opened twice does not buy twice
+  @WAL-04 @WAL-05 @DAT-04
+  Scenario: Buying a ticket never happens without my tap, and never twice
+    Given flights can be booked in test mode
+    When I ask Lina to book the 09:00 flight from DAC to MOW
+    Then the screen shows the full price with every fee, the cancellation terms, the baggage and the traveler names
+    And nothing is booked until I tap to confirm
+    And a booking is shown as booked only after the provider confirms it
+    And a fare already ordered is never ordered again, and I am told to check my email
 
   @pending @ART-02 @ART-03 @ART-06
   Scenario: Reading a menu or sign live keeps its meaning and structure

@@ -1926,16 +1926,65 @@ final workflowSteps = <StepDef>[
         isEmpty,
       );
       expect(w.flights!.booked, isEmpty);
-      // It confirms: booked, at the price that was on the screen.
+      // It confirms: booked, at the price that was on the screen.  Two
+      // quick taps book once.
       w.flights!.bookFails = null;
-      await _tap(t, const Key('flights-book'));
+      await _show(t, const Key('flights-book'));
+      await t.tap(find.byKey(const Key('flights-book')));
+      await t.tap(find.byKey(const Key('flights-book')), warnIfMissed: false);
+      await t.pump();
       await _files(t);
       expect(find.byKey(const Key('flights-booked')), findsOneWidget);
-      expect(w.flights!.booked.single.$1.total, const Money('455.50', 'USD'));
+      expect(
+        w.flights!.booked.single.$1.total,
+        const Money('455.50', 'USD'),
+        reason: 'booked once',
+      );
       expect(
         w.wallet.items.where((i) => i.kind == WalletKind.booking),
         hasLength(1),
       );
+    },
+  ),
+  StepDef(
+    RegExp(
+      r'^a fare already ordered is never ordered again, and I am told to check my email$',
+    ),
+    (t, a) async {
+      // The server orders each fare once, whoever asks (worker test "one
+      // order per offer"); its refusal is the "check your email" answer.
+      final server = File('../worker/src/index.js').readAsStringSync();
+      expect(
+        server,
+        contains('key: `order:\${checked.offerId ?? checked.quoteId}`, cap: 1'),
+      );
+      expect(
+        File('../worker/test/travel.test.js').readAsStringSync(),
+        contains('one order per offer'),
+      );
+      final supply = ServerFlightSupply(
+        WorkerClient(
+          Uri.parse('https://tb.test'),
+          send: (m, u, h, b) async => u.path == '/v1/install'
+              ? (200, '{"token":"inst_1"}')
+              : (409, '{"error":"booking-pending"}'),
+        ),
+        bookingOpen: true,
+      );
+      final offer = w.flights!.booked.single.$1;
+      await expectLater(
+        supply.book(offer, w.flights!.booked.single.$2),
+        throwsA(
+          isA<FlightRefused>().having(
+            (e) => e.trouble,
+            'trouble',
+            FlightTrouble.unconfirmed,
+          ),
+        ),
+      );
+      final l = lookupAppLocalizations(const Locale('en'));
+      expect(l.flightsUnconfirmed, contains('Check your email'));
+      expect(w.flights!.booked, hasLength(1));
     },
   ),
   StepDef(RegExp(r'^I start a conversation with Lina$'), (t, a) async {

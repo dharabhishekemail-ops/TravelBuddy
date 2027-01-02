@@ -481,6 +481,8 @@ class ServerFlightSupply implements FlightSupply {
         'booking-off' => FlightTrouble.bookingOff,
         'offer-gone' => FlightTrouble.offerGone,
         'price-changed' => FlightTrouble.priceChanged,
+        // The server has this offer ordered or being ordered already.
+        'booking-pending' => FlightTrouble.unconfirmed,
         'travel-refused' ||
         'documents-required' ||
         'bad-travel' => FlightTrouble.refused,

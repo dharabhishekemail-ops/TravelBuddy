@@ -248,6 +248,42 @@ test('booking never pays from a live balance, never at a changed price, never wi
   assert.ok(!wrong.calls.some((c) => c.path === '/air/orders'));
 });
 
+test('one order per offer: a retry, a second tap or a second phone cannot buy it twice', async () => {
+  const e = on();
+  const duffel = fakeDuffel({ offers: [offer('off_0000CHEAP1', '320.00')] });
+  const body = { offerId: 'off_0000CHEAP1', amount: '320.00', currency: 'USD', passengers: [traveler] };
+  const t = await register(e);
+  const [a, b] = await Promise.all([ask(e, duffel, '/v1/travel/flights/book', body, t),
+    ask(e, duffel, '/v1/travel/flights/book', body, t)]);
+  assert.deepEqual([a.status, b.status].sort(), [200, 409]);
+  const second = a.status === 409 ? a : b;
+  assert.equal((await second.json()).error, 'booking-pending');
+  const t2 = await register(e);
+  const again = await ask(e, duffel, '/v1/travel/flights/book', body, t2);
+  assert.equal(again.status, 409, 'another phone');
+  assert.equal(duffel.calls.filter((c) => c.path === '/air/orders').length, 1);
+
+  // The provider did not answer while ordering: the order may exist, so the offer stays taken.
+  const lost = fakeDuffel({ offers: [offer('off_0000LOST01', '320.00')] });
+  const orig = lost.fetch;
+  lost.fetch = async (url, init) => {
+    if (new URL(String(url)).pathname === '/air/orders') throw new Error('connection reset');
+    return orig(url, init);
+  };
+  const lostBody = { ...body, offerId: 'off_0000LOST01' };
+  const r1 = await ask(e, lost, '/v1/travel/flights/book', lostBody, t);
+  assert.equal((await r1.json()).error, 'travel-unavailable');
+  const r2 = await ask(e, duffel, '/v1/travel/flights/book', lostBody, t);
+  assert.equal((await r2.json()).error, 'booking-pending');
+
+  // A clear refusal gives the offer back: a retry with the right details can book it.
+  const refused = fakeDuffel({ offers: [offer('off_0000REFU01', '320.00')], orderError: 'invalid_passenger' });
+  const refBody = { ...body, offerId: 'off_0000REFU01' };
+  assert.equal((await (await ask(e, refused, '/v1/travel/flights/book', refBody, t)).json()).error, 'travel-refused');
+  const fine = fakeDuffel({ offers: [offer('off_0000REFU01', '320.00')] });
+  assert.equal((await ask(e, fine, '/v1/travel/flights/book', refBody, t)).status, 200);
+});
+
 test('passenger details are checked as the airline needs them', () => {
   const b = { offerId: 'off_0000CHEAP1', amount: '320.00', currency: 'USD' };
   for (const p of [{ ...traveler, title: 'sir' }, { ...traveler, givenName: '' }, { ...traveler, familyName: 'J4han' },
