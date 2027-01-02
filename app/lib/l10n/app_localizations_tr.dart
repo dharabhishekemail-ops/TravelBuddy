@@ -1737,7 +1737,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String convShowLina(String name) {
-    return '$name\'ya göster';
+    return '$name görsün';
   }
 
   @override
@@ -1757,12 +1757,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String privacyCamera(String name) {
-    return '$name\'ya gösterdiğiniz fotoğraflar: yalnızca Göster\'e dokunduğunuzda Google\'ın Gemini\'sine gönderilir, asla saklanmaz.';
+    return '$name görsün diye gösterdiğiniz fotoğraflar: yalnızca Göster\'e dokunduğunuzda Google\'ın Gemini\'sine gönderilir, asla saklanmaz.';
   }
 
   @override
   String guideVideoFace(String name) {
-    return '$name\'nın video yüzü';
+    return 'Video yüz: $name';
   }
 
   @override
@@ -1798,7 +1798,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String dirNote(String name) {
-    return '$name\'nın notu';
+    return '$name öneriyor';
   }
 
   @override
@@ -1807,7 +1807,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String walletShareTip(String name) {
-    return 'E-postadaki veya Dosyalar\'daki biletleri TravelBuddy\'ye paylaşın ya da kamerayla $name\'ya gösterin.';
+    return 'E-postadaki veya Dosyalar\'daki biletleri TravelBuddy\'ye paylaşın ya da kameraya tutun: $name görsün.';
   }
 
   @override

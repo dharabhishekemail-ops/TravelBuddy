@@ -378,7 +378,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripDataRecovered =>
-      'Einige gespeicherte Reisen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüfen Sie Ihre Reisen und fügen Sie fehlende hinzu.';
+      'Einige gespeicherte Reisen konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüf deine Reisen und füg fehlende hinzu.';
 
   @override
   String get travelerAdd => 'Reisende Person hinzufügen';
@@ -640,7 +640,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get saveFailed =>
-      'Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.';
+      'Speichern fehlgeschlagen. Bitte versuch es noch einmal.';
 
   @override
   String get childCardLost => 'Ich habe mich verlaufen. Bitte hilf mir.';
@@ -697,7 +697,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get childCardFieldPhone => 'Telefonnummer eines Elternteils';
 
   @override
-  String get childCardFieldStay => 'Wo Sie wohnen (optional)';
+  String get childCardFieldStay => 'Wo ihr wohnt (optional)';
 
   @override
   String get childCardPhotoTake => 'Foto aufnehmen';
@@ -713,7 +713,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get childCardNoTrip =>
-      'Wählen Sie eine aktive Reise, damit die Karte auch in der Landessprache erscheint.';
+      'Wähl eine aktive Reise, damit die Karte auch in der Landessprache erscheint.';
 
   @override
   String childCardNoLocal(String language) {
@@ -721,14 +721,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get childCardNeedName => 'Geben Sie den Namen des Kindes ein.';
+  String get childCardNeedName => 'Gib den Namen des Kindes ein.';
 
   @override
-  String get childCardNeedPhone =>
-      'Geben Sie eine Telefonnummer zum Anrufen ein.';
+  String get childCardNeedPhone => 'Gib eine Telefonnummer zum Anrufen ein.';
 
   @override
-  String get childCardAgeInvalid => 'Geben Sie ein Alter von 0 bis 17 ein.';
+  String get childCardAgeInvalid => 'Gib ein Alter von 0 bis 17 ein.';
 
   @override
   String childCardDeleteConfirm(String name) {
@@ -737,7 +736,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get childCardPrivacy =>
-      'Auf diesem Telefon gespeichert. TravelBuddy sendet sie nirgendwohin, außer Sie teilen sie, aber die eigene Sicherung Ihres Telefons kann sie enthalten.';
+      'Auf diesem Telefon gespeichert. TravelBuddy sendet sie nirgendwohin, außer du teilst sie; die eigene Sicherung deines Telefons kann sie aber enthalten.';
 
   @override
   String get childCardEmpty => 'Noch keine Kinderkarten.';
@@ -747,11 +746,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get childCardRecovered =>
-      'Einige gespeicherte Kinderkarten konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüfen Sie die Liste und fügen Sie fehlende hinzu.';
+      'Einige gespeicherte Kinderkarten konnten nicht gelesen werden und wurden auf diesem Telefon beiseitegelegt. Prüf die Liste und füg fehlende hinzu.';
 
   @override
   String get childCardShareFailed =>
-      'Die Karte konnte nicht geteilt werden. Bitte versuchen Sie es erneut.';
+      'Die Karte konnte nicht geteilt werden. Bitte versuch es noch einmal.';
 
   @override
   String get childCardNoLocalKnown =>
@@ -1198,7 +1197,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get interpYouSpeak => 'Du sprichst';
 
   @override
-  String get interpTheySpeak => 'Sie sprechen';
+  String get interpTheySpeak => 'Die andere Person spricht';
 
   @override
   String get interpChoose => 'Sprache wählen';
@@ -1970,7 +1969,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get walletSectionDetails => 'Details';
 
   @override
-  String get medYourPlans => 'Ihre Medikamente';
+  String get medYourPlans => 'Deine Medikamente';
 
   @override
   String get flightsTitle => 'Flüge';

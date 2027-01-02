@@ -1,4 +1,5 @@
 // GLB-02: Lina's name can be changed by the traveller, so Russian cannot
+// (nor Turkish, whose suffixes follow the name's vowels)
 // decline it ("с Линой", "Заметка Лины").  Every Russian string keeps the name
 // in the nominative: it never follows a preposition or a word that would
 // need another case (found in the 200 % audit: "Поговорить с Лина").
@@ -53,6 +54,38 @@ void main() {
         }
       }
     }
+    expect(found, isEmpty);
+  });
+
+  test('Turkish never adds a suffix to a name (Lina\'ya but Ali\'ye)', () {
+    final tr = jsonDecode(
+      File('lib/l10n/app_tr.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final found = [
+      for (final MapEntry(:key, :value) in tr.entries)
+        if (!key.startsWith('@') &&
+            value is String &&
+            RegExp(r"\{name\}['\u2019]").hasMatch(value))
+          '$key: $value',
+    ];
+    expect(found, isEmpty);
+  });
+
+  test('German says du throughout, never the formal Sie to the traveller', () {
+    final de = jsonDecode(
+      File('lib/l10n/app_de.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    // "Geben Sie", "versuchen Sie", "Ihnen", "Ihres Telefons"; "Sie öffnen
+    // sich" (they open) and "Ihr Name" (her name) are not addressing anyone.
+    final formal = RegExp(
+      r'\b\p{L}+en Sie\b|\bIhnen\b|\bIhre?s? (Telefons?|Reisen)\b',
+      unicode: true,
+    );
+    final found = [
+      for (final MapEntry(:key, :value) in de.entries)
+        if (!key.startsWith('@') && value is String && formal.hasMatch(value))
+          '$key: $value',
+    ];
     expect(found, isEmpty);
   });
 }

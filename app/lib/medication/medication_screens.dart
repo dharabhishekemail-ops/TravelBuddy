@@ -667,6 +667,13 @@ class _MedicationEditorScreenState extends State<MedicationEditorScreen> {
                       key: const Key('med-label'),
                       controller: _label,
                       decoration: d,
+                      // The name must be read back whole ("…modified-release
+                      // tablets"), so it wraps instead of scrolling out of
+                      // sight; Enter still moves on, it never adds a line.
+                      minLines: 1,
+                      maxLines: 3,
+                      keyboardType: TextInputType.text,
+                      textInputAction: TextInputAction.next,
                       onChanged: (_) => setState(() {}),
                     ),
                   ),

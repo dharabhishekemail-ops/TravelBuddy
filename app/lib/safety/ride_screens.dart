@@ -145,7 +145,11 @@ class RideListScreen extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: TbSpace.gap),
                 child: ListTile(
                   key: Key('ride-${r.id}'),
-                  leading: _Photo(path: book.photoFile(r.photo), size: 48),
+                  // At very large text the plate needs the row's width; the
+                  // photo stays on the ride's own page (TbRow's rule).
+                  leading: MediaQuery.textScalerOf(context).scale(16) > 24
+                      ? null
+                      : _Photo(path: book.photoFile(r.photo), size: 48),
                   title: Text(r.plate, style: theme.textTheme.titleMedium),
                   subtitle: Text(
                     [
