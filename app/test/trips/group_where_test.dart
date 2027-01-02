@@ -215,6 +215,33 @@ void main() {
       expect((await mine.refresh(tripId, const Locale('en'))).point, isNull);
     });
 
+    test('location switched off while showing: it stops and the server '
+        'forgets, with no asking again every minute', () async {
+      await mine.start(tripId, const Duration(hours: 3), const Locale('en'));
+      here.problem = HereProblem.denied;
+      server.now += 60000;
+      await mine.tick(const Locale('en'));
+      expect(mine.sharingUntil(tripId), isNull);
+      expect(mine.hasWork, isFalse);
+      expect((await server.call('where', rita))['positions'], isEmpty);
+      final asked = here.asked;
+      await mine.tick(const Locale('en'));
+      expect(here.asked, asked);
+    });
+
+    test('a stop made offline is sent when the phone is back online', () async {
+      await mine.start(tripId, const Duration(hours: 3), const Locale('en'));
+      server.offline = true;
+      await expectLater(mine.stop(tripId), throwsA(isA<GroupRefused>()));
+      expect(mine.sharingUntil(tripId), isNull, reason: 'stopped here at once');
+      expect(mine.hasWork, isTrue);
+      server.offline = false;
+      expect((await server.call('where', rita))['positions'], hasLength(1));
+      await mine.tick(const Locale('en'));
+      expect((await server.call('where', rita))['positions'], isEmpty);
+      expect(mine.hasWork, isFalse);
+    });
+
     test(
       'without a position nothing is sent, and the reason is given',
       () async {

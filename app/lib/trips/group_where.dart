@@ -180,6 +180,10 @@ class GroupWhereService extends ChangeNotifier {
   final DateTime Function() _now;
   final Map<String, GroupWhere> _last = {};
 
+  /// Stops not yet heard by the server (made offline): sent again at the
+  /// next refresh or tick.
+  final Set<String> _stopPending = {};
+
   /// The service's clock, which the page uses too.
   DateTime Function() get clock => _now;
 
@@ -213,16 +217,28 @@ class GroupWhereService extends ChangeNotifier {
     if (until != null) {
       try {
         here = await locator.locate(locale);
-      } on HereUnavailable {
+      } on HereUnavailable catch (e) {
         here = null;
+        if (e.problem != HereProblem.failed) {
+          // Location switched off or no longer allowed: stop showing it,
+          // rather than ask the traveller again every minute.
+          await sync.groups.setWhereUntil(tripId, null);
+          _stopPending.add(tripId);
+        }
       }
     }
-    return _keep(
+    final stop = _stopPending.contains(tripId);
+    final w = _keep(
       tripId,
       await sync.memberCall('where', tripId, {
-        if (here != null && until != null) 'position': _position(here, until),
+        if (stop)
+          'stop': true
+        else if (here != null && until != null)
+          'position': _position(here, until),
       }),
     );
+    if (stop) _stopPending.remove(tripId);
+    return w;
   }
 
   /// Starts showing the group where this phone is, for [d].  Throws
@@ -242,13 +258,16 @@ class GroupWhereService extends ChangeNotifier {
 
   /// Stops at once: the server deletes the position.  Offline, the phone
   /// stops sending and the position ends by its time.
-  Future<GroupWhere?> stop(String tripId) async {
+  Future<GroupWhere> stop(String tripId) async {
     await sync.groups.setWhereUntil(tripId, null);
+    _stopPending.add(tripId);
     notifyListeners();
-    return _keep(
+    final w = _keep(
       tripId,
       await sync.memberCall('where', tripId, {'stop': true}),
     );
+    _stopPending.remove(tripId);
+    return w;
   }
 
   /// Sets the meeting point where this phone is, with [label] and an
@@ -283,12 +302,21 @@ class GroupWhereService extends ChangeNotifier {
   ];
 
   /// Sends a fresh position to every trip this phone is showing it to.
+  /// Whether the keeper has anything to send.
+  bool get hasWork => _stopPending.isNotEmpty || sharingTrips.isNotEmpty;
+
+  /// Sends a fresh position to every trip this phone is showing it to, and
+  /// any stop the server has not heard yet.
   Future<void> tick(Locale locale) async {
-    for (final tripId in sharingTrips) {
+    for (final tripId in {..._stopPending, ...sharingTrips}) {
       try {
         await refresh(tripId, locale);
+      } on GroupRefused catch (e) {
+        // Gone: nothing left to stop.  Offline: tried again next time; the
+        // others see the last position with its age.
+        if (e.trouble == GroupTrouble.gone) _stopPending.remove(tripId);
       } on Object {
-        // Offline or refused: the others see the last one with its age.
+        // Tried again next time.
       }
     }
   }
@@ -311,7 +339,7 @@ class WhereKeeper with WidgetsBindingObserver {
   bool _resumed = true;
 
   void _run() {
-    if (!_resumed || service.sharingTrips.isEmpty) return;
+    if (!_resumed || !service.hasWork) return;
     unawaited(service.tick(locale()));
   }
 
